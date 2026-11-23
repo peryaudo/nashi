@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
+# Watches the supervisor loop for the session that oversees it. Exits, printing a status, when a
+# cycle session shows a permission prompt, when a cycle ends without its marker, when the
+# supervisor window is gone, or after the given number of seconds (default 7200).
+set -uo pipefail
+cd "$(dirname "$0")/.."
+. harness/env.sh
+limit="${1:-7200}"
+log="$NASHI_STATE/supervisor.log"
+base=$(wc -l < "$log")
+deadline=$(( $(date +%s) + limit ))
+reason="time limit"
+while [ "$(date +%s)" -lt "$deadline" ]; do
+  sleep 60
+  window=$(tmux list-windows -F '#{window_name}' | grep '^nashi-cycle-' | tail -1)
+  if [ -n "$window" ] && tmux capture-pane -p -t "$window" | grep -qE '❯ 1\. Yes|Do you want to|Esc to cancel'; then
+    reason="prompt in $window"
+    tmux capture-pane -p -t "$window" | tail -25
+    break
+  fi
+  if tail -n +$((base + 1)) "$log" | grep -qE 'without a marker|supervisor exits'; then
+    reason="supervisor event"
+    break
+  fi
+  if ! tmux list-windows -F '#{window_name}' | grep -qx nashi-supervisor; then
+    reason="supervisor window gone"
+    break
+  fi
+done
+echo "--- watch: $reason"
+tail -5 "$log"
+git log --oneline | head -8
+grep -n 'Current milestone' PROGRESS.md
