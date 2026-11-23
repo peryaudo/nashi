@@ -38,14 +38,29 @@ def main():
         json.dump({"id": job_id, "kind": args.kind, "probes": args.probes}, f)
     os.rename(tmp, os.path.join(queue, job_id + ".json"))
     start = "[ -f \"$HOME/.nashi.env\" ] && . \"$HOME/.nashi.env\"; exec '%s/oracle-daemon'" % here
-    with open(os.path.join(state, "oracle-daemon.log"), "a") as log:
-        subprocess.Popen(["bash", "-c", start], cwd=root, stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True)
+
+    def spawn():
+        # Starting is idempotent: a second daemon exits at once when the lock is held.
+        with open(os.path.join(state, "oracle-daemon.log"), "a") as log:
+            subprocess.Popen(["bash", "-c", start], cwd=root, stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True)
+
+    spawn()
+    last_spawn = time.monotonic()
     result_path = os.path.join(results, job_id + ".json")
     deadline = time.monotonic() + args.timeout
     while not os.path.exists(result_path):
         if time.monotonic() > deadline:
-            print(json.dumps({"id": job_id, "ok": False, "queued": True, "error": "no result yet; the job stays queued"}))
+            keep = args.kind == "run"  # probe runs stay queued for when the Mac returns (PROMPT.md §3)
+            if not keep:
+                try:
+                    os.remove(os.path.join(queue, job_id + ".json"))
+                except OSError:
+                    pass
+            print(json.dumps({"id": job_id, "ok": False, "queued": keep, "error": "no result within %ds" % args.timeout}))
             return 6
+        if time.monotonic() - last_spawn > 5:  # the daemon may have exited idle just as the request arrived
+            spawn()
+            last_spawn = time.monotonic()
         time.sleep(0.2)
     with open(result_path) as f:
         result = json.load(f)

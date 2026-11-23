@@ -13,10 +13,7 @@ Nashi is at the very beginning. Nothing in the list of planned frameworks is usa
 - Conformance: no probes have been judged yet; no framework is usable yet
 <!-- status:end -->
 
-- What it will and will not do: it reimplements Apple's frameworks so that behavior observable
-  through public APIs matches the iOS simulator; it does not reproduce how iOS looks, and it is not a
-  substitute for App Store builds or real devices.
-- Known limitations: [docs/known-gaps.md](docs/known-gaps.md).
+Known limitations: [docs/known-gaps.md](docs/known-gaps.md).
 
 ## License
 

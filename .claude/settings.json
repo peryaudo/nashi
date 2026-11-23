@@ -1,6 +1,9 @@
 {
   "model": "claude-fable-5-2",
-  "availableModels": ["claude-fable-5-2", "claude-opus-5-5"],
+  "availableModels": [
+    "claude-fable-5-2",
+    "claude-opus-5-5"
+  ],
   "permissions": {
     "deny": [
       "Bash(git stash:*)",
@@ -23,13 +26,14 @@
       "Bash(swift run:*)",
       "Bash(swift symbolgraph-extract:*)",
       "Bash(swift-api-digester:*)",
+      "Bash(gh:*)",
       "Edit(/PROMPT.md)"
     ]
   },
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash|Write|Edit|MultiEdit|NotebookEdit|Read|Grep|Glob",
+        "matcher": "Bash|Write|Edit|MultiEdit|NotebookEdit|Read|Grep|Glob|WebFetch|WebSearch",
         "hooks": [
           {
             "type": "command",

@@ -57,12 +57,21 @@ def tail(log_path, lines=40):
 
 
 def process(batch):
-    stamp = min(os.path.basename(p) for p in batch)[:-5]
-    log_path = os.path.join(LOGS, stamp + ".log")
+    log_path = os.path.join(LOGS, "%d.log" % time.time_ns())
     requests = []
     for path in batch:
-        with open(path) as f:
-            requests.append((path, json.load(f)))
+        try:
+            with open(path) as f:
+                request = json.load(f)
+            if not re.match(r"^[A-Za-z0-9_-]+$", request["id"]):
+                raise ValueError("bad id")
+            requests.append((path, request))
+        except (OSError, ValueError, KeyError, TypeError):
+            # A malformed request must not stop the daemon or block the queue.
+            os.makedirs(os.path.join(STATE, "rejected"), exist_ok=True)
+            os.rename(path, os.path.join(STATE, "rejected", os.path.basename(path)))
+    if not requests:
+        return
     want_tests = any(r.get("test") for _, r in requests)
     filters = sorted({r["filter"] for _, r in requests if r.get("test") and r.get("filter")})
     unfiltered = any(r.get("test") and not r.get("filter") for _, r in requests)

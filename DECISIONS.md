@@ -33,13 +33,13 @@ ADR-0002 is reserved for the means of realization adopted in M2 (PROMPT.md §9.1
 - Date: 2026-11-23
 - Situation: §8.3 requires the prohibitions to be stopped by settings and hooks, per role.
 - Decision:
-  - `.claude/settings.json` restricts `availableModels` to `claude-fable-5-2` and `claude-opus-5-5` and carries deny rules for the prohibited git, remote-shell, and build commands and for edits of `PROMPT.md`.
-  - One pre-tool-use hook, `.claude/hooks/pretool.py`, covers Bash, Write, Edit, Read, Grep, Glob. It parses compound commands, `sh -c`, and command substitution, and fails closed on malformed input. It is stricter than the deny list: it also rejects `git commit -a`, blanket `git add`, forced checkout, adding remotes, private worktrees, and Xcode tools outside the oracle daemon.
-  - The role comes from `NASHI_ROLE` or from the subagent type (`.claude/agents/nashi-*.md`), which also fixes each role's model. Workflows launch every agent with an explicit model and agent type.
-  - Daemons are ordinary processes started by `harness/*-request`; they are not tool calls, which is how "other than by the daemon" is realized.
-  - Holdout goldens live in `conformance/goldens/_holdout/` so that a path rule can keep implementers away from them.
-  - `tools/hook-test` feeds the hook the event of each prohibited operation; `tools/lint-integrity` fails `make check` if a deny rule, the model restriction, or the hook registration is weakened.
-- Rationale: deny rules match only simple command prefixes; the hook closes the gaps (`git -C`, absolute paths, nested shells).
+  - `.claude/settings.json` restricts `availableModels` to `claude-fable-5-2` and `claude-opus-5-5` and carries deny rules for the prohibited git, remote-shell, publishing, and build commands and for edits of `PROMPT.md`.
+  - One pre-tool-use hook, `.claude/hooks/pretool.py`, covers Bash, Write, Edit, Read, Grep, Glob, WebFetch, WebSearch. It splits compound commands, nested shells, command substitution, and here-documents, looks for prohibited programs anywhere in a command, follows `cd`, and fails closed on malformed input or its own errors. It is a guard against mistakes, not a sandbox; the merge queue and review are the second line.
+  - A subagent's role is its agent type (`.claude/agents/nashi-*.md`), which also fixes its model; `NASHI_ROLE` is read only for a main session. Workflows launch every agent with an explicit model and agent type.
+  - Besides the operations §8.3 lists, the hook keeps every tool call from writing goldens and judge outputs, keeps implementers and fixers from editing probes, keeps ordinary workers out of `.claude/`, `harness/`, `tools/`, `Makefile`, `Package.swift`, keeps workers from merging or committing in the root worktree, and rejects sources that are SDK copies or third-party reimplementations.
+  - Daemons are ordinary processes started by `harness/*-request`; they are not tool calls.
+  - `tools/hook-test` (182 cases) feeds the hook the event of each prohibited operation and of ordinary operations that must stay allowed; `tools/lint-integrity` fails `make check` if a deny rule, the model restriction, or the hook registration is weakened, or if an agent commit touches `PROMPT.md`.
+- Rationale: deny rules match only simple command prefixes; the hook closes the gaps (`git -C`, absolute paths, nested shells, abbreviated options).
 - Rejected alternatives: deny rules alone; one hook per prohibition (harder to test together).
 
 ## ADR-0006 — Harness design and starting concurrency
@@ -49,17 +49,29 @@ ADR-0002 is reserved for the means of realization adopted in M2 (PROMPT.md §9.1
 - Decision:
   - Start with 1 shard and 3 agents (`harness/concurrency.json`); `harness/adjust-concurrency` applies the 30% / 5% rule of §4.2, capped at the core count.
   - Build daemon: one per worktree, batches requests, one build per batch, runs under `harness/limited` (a systemd user scope with memory, CPU, and task limits).
-  - Merge queue: `harness/merge-request` merges the shard into a detached worktree, runs `make check` there, and fast-forwards main only on success, so a rejection needs no reset.
-  - Oracle daemon: single instance, processes `oracle/queue/`, keeps jobs queued while the Mac is unreachable.
+  - Unit of work: every commit subject ends with `(item: <id>)`. `harness/item` lists, shows, and reverts a unit's commits.
+  - Merge queue: `harness/merge-request --item <id>` replays only that unit's commits onto main in a detached worktree, requires two reviewers when the diff touches a critical path, runs `make check` and, for an API area, the conformance gate there, and fast-forwards main only on success. A rejection needs no reset; the workflow reverts the unit in the shard.
+  - Oracle daemon: single instance, processes `oracle/queue/`, keeps probe jobs queued while the Mac is unreachable.
   - Supervisor: `harness/supervisor` starts each cycle as an interactive session in its own tmux window and waits for the marker written by `harness/cycle-done`.
-  - A seventh workflow, `task-loop`, handles infrastructure tasks that are not API areas (implement, review, fix, `make check`, merge).
-- Rationale: half the cores is the §4.5 ceiling at the start; a detached merge worktree avoids every prohibited git operation.
-- Rejected alternatives: merging in the root worktree and resetting on failure (needs `git reset --hard`); per-agent worktrees (§4.5 forbids them).
+  - A seventh workflow, `task-loop`, handles infrastructure tasks that are not API areas.
+  - Critical paths additionally include `tools/`, `Makefile`, `Package.swift`, and `PROMPT_AMENDMENTS.md` (criterion (a): they are or define the judges).
+- Rationale: half the cores is the §4.5 ceiling at the start. Agents share a shard branch, so merging a shard whole would carry unreviewed or failed work of other units to main; replaying one unit's commits keeps the gate per unit.
+- Rejected alternatives: merging the shard branch whole; merging in the root worktree and resetting on failure (needs `git reset --hard`); per-agent worktrees (§4.5 forbids them).
 
-## ADR-0007 — Bootstrap session used a lower-tier model once for a documentation lookup
+## ADR-0007 — Bootstrap sessions used models outside the table
 
 - Date: 2026-11-23
-- Situation: Before `.claude/settings.json` existed, the bootstrap session asked the built-in `claude-code-guide` agent how Claude Code settings and hooks are written. That built-in agent ran on `claude-haiku-5-5`, which §4.4.1 does not permit for any role.
-- Decision: Do not rely on its answer. Each fact used was confirmed independently: the hook was observed rejecting a live command, and the deny rules and model restriction are confirmed by the live attempts recorded in the M0 completion record. From now on every agent is launched with an explicit model, and `availableModels` blocks other models. The bootstrap session is not a supervisor cycle and is not in `harness/usage.jsonl`; cycles are counted from 1.
-- Rationale: §4.4.1 says not to adopt the output of a replacement model; verifying against observed behavior meets that without redoing work.
-- Rejected alternatives: ignoring the incident; rewriting the settings from scratch without the lookup (the same facts would be needed).
+- Situation: Two things in the sessions before the first supervisor cycle disagree with §4.4.1. (1) The very first session ran the supervisor role on `claude-opus-5-5`; it noticed, wrote only a note in `NOTES_FOR_HUMAN.md`, and stopped. (2) In the second session (Fable 5.2), before `.claude/settings.json` existed, a documentation lookup about Claude Code settings used the built-in `claude-code-guide` agent, which ran on `claude-haiku-5-5`.
+- Decision: Both are recorded truthfully as cycle 0 in `harness/usage.jsonl`, and their output is treated as discarded: the Opus session's note was replaced, and no fact from the Haiku lookup was relied on without being confirmed by observed behavior (the hook rejecting live commands, the deny rule rejecting an edit of `PROMPT.md`, the workflows being loaded). The record is marked `output_discarded: ADR-0007`. From now on agents are launched only as `nashi-*` types with explicit models (RULEBOOK R39), and `availableModels` permits only the two models.
+- Rationale: §4.4.1 says not to adopt the output of a replacement model and to make the disagreement visible in the usage log.
+- Rejected alternatives: leaving the bootstrap out of the usage log (hides it); letting `make check` fail permanently (nothing could ever merge).
+
+## ADR-0008 — Adversarial review of the M0 bootstrap, and live rejection attempts
+
+- Date: 2026-11-23
+- Situation: The M0 deliverables are critical paths, so they need two adversarial reviewers (§4.4.2); the M0 completion condition also requires the prohibited operations to be actually rejected.
+- Decision and record:
+  - Two independent Fable 5.2 reviewers read the bootstrap diff. Their must-fix findings and what was done: subagents inherited the supervisor's role (role now comes from the agent type); merging carried the whole shard (per-unit merge, ADR-0006); reviewers saw only `Sources/` (they now read the unit's whole diff); goldens, probes, and judges were unprotected (hook rules, critical paths); `rule-amend` could proceed with fewer than two reviews and bypassed the queue (fixed); outages counted as failures (`lost` and `waiting-for-oracle` statuses); an area with no probes could merge and pass counts were self-reported (the merge queue runs the gate); shell-parsing bypasses and false positives in the hook (rewritten, each case added to `tools/hook-test`); malformed queue files could stop the daemons (rejected aside); a failing usage log blocked the cycle marker (fixed); `CLAUDE.md` trimmed two constraints (restored).
+  - Left for M1 as `M1/judge-hardening`: finer public-symbol matching, a static check for silent stubs, and broader dependency discovery in `license-check`.
+  - Live attempts in the bootstrap session, each rejected: `git stash`, `git reset --hard`, `git clean`, `git push`, `git rebase`, direct `ssh`, direct `swift build`, `strings` on an Xcode path (all by the hook); an edit of `PROMPT.md` (by the deny rule); writing an image into `docs/` (by the hook). Not yet attempted live: an implementer reading `conformance/holdout/` (needs a `nashi-implementer` agent; covered by `tools/hook-test`, to be attempted in cycle 1).
+- Rationale: nothing compares these files against an oracle, so review and tests are the only check.

@@ -33,6 +33,7 @@ ROLE_MODEL = {
     "nashi-implementer": OPUS,
     "nashi-fixer": OPUS,
     "nashi-helper": OPUS,
+    "nashi-helper-critical": FABLE,
 }
 TOKEN_KEYS = ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")
 
@@ -55,7 +56,7 @@ def role_of(path):
     return "unknown-subagent"
 
 
-def collect(start_epoch):
+def collect(start_epoch, end_epoch=None):
     tokens, roles, seen = {}, {}, set()
     first, last = None, None
     base = transcripts_dir()
@@ -80,7 +81,7 @@ def collect(start_epoch):
                     epoch = calendar.timegm(time.strptime(stamp[:19], "%Y-%m-%dT%H:%M:%S"))
                 except ValueError:
                     continue
-                if epoch < start_epoch:
+                if epoch < start_epoch or (end_epoch is not None and epoch >= end_epoch):
                     continue
                 key = message.get("id") or entry.get("requestId") or entry.get("uuid")
                 if key in seen:
@@ -113,6 +114,10 @@ def save(records):
 
 def violations(record):
     out = []
+    if record.get("output_discarded"):
+        # §4.4.1: the output of a wrong model is not adopted. Once the supervisor has discarded it
+        # and recorded where (an ADR), the record no longer blocks make check.
+        return out
     for role, models in record.get("roles", {}).items():
         expected = ROLE_MODEL.get(role)
         for model in models:
@@ -128,6 +133,8 @@ def main():
     parser.add_argument("--cycle", type=int)
     parser.add_argument("--incomplete", action="store_true")
     parser.add_argument("--limit-wait", type=int, default=0)
+    parser.add_argument("--add-wait", type=int, default=0, help="add limit-wait seconds to an existing record")
+    parser.add_argument("--discarded", help="with --cycle: mark the cycle's output as discarded, citing an ADR")
     parser.add_argument("--verify", action="store_true")
     parser.add_argument("--summary", action="store_true")
     args = parser.parse_args()
@@ -152,6 +159,11 @@ def main():
     if args.cycle is None:
         parser.error("give --cycle N, --verify, or --summary")
     start_path = os.path.join(STATE, "cycle-%d.start" % args.cycle)
+    end = None
+    next_start = os.path.join(STATE, "cycle-%d.start" % (args.cycle + 1))
+    if os.path.exists(next_start):
+        with open(next_start) as f:
+            end = float(f.read().strip())
     try:
         with open(start_path) as f:
             start = float(f.read().strip())
@@ -159,17 +171,20 @@ def main():
         print("usage-log: %s is missing; cannot tell when cycle %d began" % (start_path, args.cycle), file=sys.stderr)
         return 1
     existing = next((r for r in records if r.get("cycle") == args.cycle), None)
-    if existing and args.limit_wait and not args.incomplete:
-        existing["limit_wait_seconds"] = existing.get("limit_wait_seconds", 0) + args.limit_wait
+    if existing and (args.add_wait or args.discarded):
+        existing["limit_wait_seconds"] = existing.get("limit_wait_seconds", 0) + args.add_wait
+        if args.discarded:
+            existing["output_discarded"] = args.discarded
         save(records)
         return 0
-    tokens, roles, first, last = collect(start)
+    tokens, roles, first, last = collect(start, end)
     record = {
         "cycle": args.cycle,
         "started_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(start)),
-        "elapsed_seconds": int((last or time.time()) - start),
+        "elapsed_seconds": max(0, int((last or time.time()) - start) - args.limit_wait),
         "limit_wait_seconds": args.limit_wait + (existing or {}).get("limit_wait_seconds", 0),
         "complete": not args.incomplete,
+        **({"output_discarded": existing["output_discarded"]} if existing and existing.get("output_discarded") else {}),
         "tokens": tokens,
         "roles": roles,
     }

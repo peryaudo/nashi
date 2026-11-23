@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: Apache-2.0
 """Pre-tool-use hook enforcing PROMPT.md §2 and §8.3.
 
-Reads the hook event JSON on stdin. Exit 0 allows the call; exit 2 rejects it
-and the reason on stderr is returned to the agent.
+Reads the hook event JSON on stdin. Exit 0 allows the call; exit 2 rejects it and the reason on
+stderr is returned to the agent. Malformed input is rejected.
 
-The role of the calling agent comes from the NASHI_ROLE environment variable
-or, failing that, from the event's agent_type (subagent definition name).
+The hook stops mistakes by cooperating agents; it parses shell text heuristically and is not a
+sandbox. The judges (make check, the merge queue, adversarial review) are the second line.
 """
 import json
 import os
@@ -14,29 +14,65 @@ import re
 import shlex
 import sys
 
-IMAGE_EXT = r"\.(png|jpe?g|gif|webp|heic|heif|tiff?|bmp|ico|icns|pdf)"
-IMAGE_PATH = re.compile(r"(^|/)(conformance|docs)/(?!fixtures/)[^\s'\";|&<>]*" + IMAGE_EXT + r"$", re.I)
-FIXTURE_PATH = re.compile(r"(^|/)conformance/fixtures/")
+ROOT = os.path.realpath(os.environ.get("CLAUDE_PROJECT_DIR") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+
+IMAGE_EXT = r"\.(png|jpe?g|gif|webp|heic|heif|tiff?|bmp|ico|icns)$"
+IMAGE_PATH = re.compile(r"(^|/)(conformance/(?!fixtures/)|docs/)(.*/)?[^/]*" + IMAGE_EXT, re.I)
+IMAGE_DIR = re.compile(r"(^|/)(conformance(?!/fixtures)|docs)(/|$)")
 PROMPT_PATH = re.compile(r"(^|/)PROMPT\.md$")
 HOLDOUT_PATH = re.compile(r"(^|/)conformance/(holdout|goldens/_holdout)(/|$)")
-# Apple SDK / Xcode / simulator-runtime locations and API-description file kinds.
-SDK_PATH = re.compile(
-    r"(\.sdk(/|\b)|Xcode[^/\s]*\.app|CoreSimulator|\.simruntime|\.platform(/|\b)|"
-    r"/Library/Developer|\.swiftinterface\b|\.tbd\b|\.framework(/|\b)|\.swiftmodule\b|xcrun\s+--show-sdk)"
-)
-EXTRACT_ALWAYS = {"swift-api-digester", "swift-symbolgraph-extract", "class-dump", "class-dump-z", "dsdump", "jtool", "jtool2"}
-EXTRACT_ON_SDK = {
-    "nm", "otool", "strings", "objdump", "llvm-nm", "llvm-objdump", "llvm-otool", "llvm-strings",
-    "dyld_info", "dwarfdump", "llvm-dwarfdump", "readelf", "llvm-readelf", "lipo", "tapi", "xxd", "hexdump",
-    "cat", "less", "more", "head", "tail", "grep", "egrep", "fgrep", "rg", "ag", "find", "ls", "cp", "scp",
-    "rsync", "tar", "zip", "ditto", "open", "sed", "awk", "bat", "view", "vim", "vi", "nano", "tree", "du", "file",
-    "python", "python3", "plutil", "mdfind", "locate",
-}
-REMOTE_TOOLS = {"ssh", "scp", "rsync", "sftp", "mosh", "autossh", "sshpass"}
-WRITE_CMDS = {"tee", "mv", "cp", "rm", "truncate", "dd", "chmod", "chown", "ln", "install", "touch", "unlink", "shred", "patch", "rsync"}
-RULES_PROTECTED = re.compile(r"(^|/)(CLAUDE\.md|RULEBOOK\.md)$")
-HARNESS_PROTECTED = re.compile(r"(^|/)(\.claude/|harness/)")
+HOLDOUT_WORD = re.compile(r"conformance/holdout|goldens/_holdout|\bHOLDOUT=|--holdout\b")
+GOLDEN_PATH = re.compile(r"(^|/)conformance/(goldens/|PASSING\.txt$|STATUS\.json$|quarantine\.txt$)")
+PROBE_PATH = re.compile(r"(^|/)conformance/(probes|holdout|regressions)/")
+RULES_PROTECTED = re.compile(r"(^|/)(CLAUDE\.md|RULEBOOK\.md|PROMPT_AMENDMENTS\.md)$")
+HARNESS_PROTECTED = re.compile(r"(^|/)(\.claude/|harness/(?!state/)|tools/|Makefile$|Package\.swift$)")
+# Locations of Apple's SDK, Xcode, and simulator runtimes, and API-description files inside them.
+APPLE_PLACE = r"(\.sdk(/|$)|Xcode[^/\s]*\.app|CoreSimulator|\.simruntime|iPhone(OS|Simulator)\.platform|/Library/Developer|/Applications/Xcode)"
+SDK_PATH = re.compile(APPLE_PLACE + r"|xcrun\s+--show-sdk|[A-Za-z]+\.framework/\S|(^|/)(UIKit|SwiftUI|Foundation|CoreGraphics|QuartzCore|CoreText|Combine)[^/]*\.(swiftinterface|tbd)$")
+# Network sources that would deliver SDK contents or a third-party reimplementation (§2.1.2, §2.2.1).
+FORBIDDEN_SOURCE = re.compile(
+    r"(\.sdk(/|\b)|\.tbd\b|\.swiftinterface\b|/Headers/\w+\.h\b|theos/sdks|xcode-?sdk|sdks?/iPhone|iPhoneOS\d|"
+    r"gnustep|openswiftui|tokamak|darling|winobjc|cocotron|apportable|libs-base|libs-gui|libs-corebase|uikit-cross-platform|OpenCombine)", re.I)
+
+SHELLS = {"sh", "bash", "zsh", "dash", "ksh", "eval", "source", "."}
+SEPARATORS = {";", "&&", "||", "|", "&", "|&", "(", ")", "{", "}", "\n", "!", "do", "then", "else", "elif", "if", "while", "until", "fi", "done", "time"}
+WRAPPERS = {"sudo", "env", "command", "exec", "nohup", "nice", "ionice", "timeout", "xargs", "stdbuf", "setsid", "builtin", "caffeinate", "limited", "watch", "chronic", "unbuffer"}
+# Programs whose arguments are text or lookups, not commands to run.
+INERT = {"echo", "printf", "which", "type", "man", "grep", "egrep", "fgrep", "rg", "ag", "apt", "apt-get", "apt-cache", "dpkg", "cat", "ls", "sed", "awk",
+         "head", "tail", "wc", "test", "[", "basename", "dirname", "export", "hook-test", "pgrep", "pkill", "killall", "ps"}
+REMOTE_TOOLS = {"ssh", "scp", "rsync", "sftp", "mosh", "autossh", "sshpass", "ssh-copy-id"}
+XCODE_TOOLS = {"xcrun", "xcodebuild", "simctl", "xcode-select"}
+EXTRACT_ALWAYS = {"swift-api-digester", "swift-symbolgraph-extract", "class-dump", "class-dump-z", "dsdump", "jtool", "jtool2", "symbolgraph-extract"}
+PUBLISHERS = {"gh", "hub", "glab", "twine"}
+PUBLISH_VERBS = {"npm": {"publish"}, "yarn": {"publish"}, "pnpm": {"publish"}, "cargo": {"publish"}, "gem": {"push"}, "pod": {"trunk"}, "docker": {"push"}}
+NETWORK = {"curl", "wget", "git", "pip", "pip3", "npm", "aria2c", "http", "https", "lynx", "w3m", "svn", "hg"}
+DELETE_CMDS = {"rm", "unlink", "shred"}
+MODIFY_ALL_ARGS = {"tee", "truncate", "touch", "chmod", "chown", "mv", "patch"} | DELETE_CMDS
+MODIFY_LAST_ARG = {"cp", "install", "ln", "rsync"}
+IMAGE_READERS = {"ls", "file", "stat", "cat", "du", "test", "[", "echo", "git", "head", "wc", "sha256sum", "find", "identify", "xxd", "cmp", "diff", "printf"} | DELETE_CMDS
+SEARCHERS = {"grep", "egrep", "fgrep", "rg", "ag", "find", "ls", "tree", "tar", "cp", "cat", "head", "tail", "less", "more", "awk", "sed", "wc", "du", "zip", "bat", "xxd"}
 PRIVILEGED_ROLES = {"", "supervisor", "rule-amend"}
+
+
+def deny(reason):
+    sys.stderr.write("REJECTED by .claude/hooks/pretool.py: " + reason + "\n")
+    sys.exit(2)
+
+
+def role_of(event):
+    """Role of the caller. A subagent's role is its agent type, whatever the environment says:
+    subagents inherit the supervisor session's environment. Only a main session (no agent type)
+    takes its role from NASHI_ROLE, and a main session without one is the human-started supervisor."""
+    role = (event.get("agent_type") or os.environ.get("NASHI_ROLE") or "").strip().lower()
+    return role[len("nashi-"):] if role.startswith("nashi-") else role
+
+
+def is_implementer(role):
+    return role.startswith("implementer")
+
+
+def changes_no_probes(role):
+    return is_implementer(role) or role.startswith("fixer")
 
 
 def protected_for(role):
@@ -48,98 +84,136 @@ def protected_for(role):
     return re.compile(RULES_PROTECTED.pattern + "|" + HARNESS_PROTECTED.pattern)
 
 
-def is_implementer(role):
-    return role.startswith("implementer")
-SEPARATORS = {";", "&&", "||", "|", "&", "|&", "(", ")", "{", "}", "\n", "!", "do", "then", "else"}
-WRAPPERS = {"sudo", "env", "command", "exec", "nohup", "time", "nice", "ionice", "timeout", "xargs", "stdbuf", "setsid", "builtin", "caffeinate"}
-
-
-def deny(reason):
-    sys.stderr.write("REJECTED by .claude/hooks/pretool.py: " + reason + "\n")
-    sys.exit(2)
-
-
-def role_of(event):
-    role = os.environ.get("NASHI_ROLE") or event.get("agent_type") or ""
-    role = role.strip().lower()
-    if role.startswith("nashi-"):
-        role = role[len("nashi-"):]
-    return role
-
-
-def rel(path, event):
-    """Path relative to the project root when inside it, else the path itself."""
-    if not path:
-        return ""
-    root = os.environ.get("CLAUDE_PROJECT_DIR") or event.get("cwd") or os.getcwd()
-    p = path if os.path.isabs(path) else os.path.join(event.get("cwd") or root, path)
-    p = os.path.normpath(p)
+def rel(path, base):
+    """Path relative to the worktree root it lies in ("." for a root); other paths stay absolute."""
+    p = os.path.normpath(path if os.path.isabs(path) else os.path.join(base, path))
     try:
-        real_root = os.path.realpath(root)
         real = os.path.realpath(p)
-        if real == real_root or real.startswith(real_root + os.sep):
-            r = os.path.relpath(real, real_root)
-            return re.sub(r"^\.worktrees/[^/]+(/|$)", "", r) or "."
     except OSError:
-        pass
-    return p
+        real = p
+    if real == ROOT or real.startswith(ROOT + os.sep):
+        r = os.path.relpath(real, ROOT)
+        return re.sub(r"^\.worktrees/[^/]+(/|$)", "", r) or "."
+    return real
 
 
-def split_commands(command):
-    """Split a shell command line into simple commands (lists of words)."""
-    lexer = shlex.shlex(command.replace("\\\n", " "), posix=True, punctuation_chars=";&|()<>\n")
+def in_root_worktree(directory):
+    real = os.path.realpath(directory)
+    return (real == ROOT or real.startswith(ROOT + os.sep)) and not (os.path.relpath(real, ROOT) + os.sep).startswith(".worktrees" + os.sep)
+
+
+def exposes_holdout(r):
+    """True if reading or searching r (as returned by rel) could reach the holdout."""
+    if os.path.isabs(r):
+        return ROOT == r or ROOT.startswith(r.rstrip("/") + "/")
+    return r in {".", "conformance", "conformance/goldens", ".worktrees"} or bool(HOLDOUT_PATH.search(r + "/"))
+
+
+# ---------------------------------------------------------------- shell parsing
+
+def strip_heredocs(command):
+    """Remove here-document bodies unless they are fed to a shell, where they are commands."""
+    out, lines, i = [], command.split("\n"), 0
+    while i < len(lines):
+        line = lines[i]
+        out.append(line)
+        i += 1
+        m = re.search(r"<<-?\s*(['\"]?)([A-Za-z_][A-Za-z0-9_]*)\1", line)
+        if not m:
+            continue
+        feeder = re.split(r"[;&|]+", line[:m.start()])[-1].split()
+        to_shell = any(os.path.basename(w) in SHELLS or os.path.basename(w) in REMOTE_TOOLS for w in feeder)
+        while i < len(lines) and lines[i].strip() != m.group(2):
+            if to_shell:
+                out.append(lines[i])
+            i += 1
+        i += 1
+    return "\n".join(out)
+
+
+def lex(text):
+    """Tokens of a shell line with quotes kept; None if the quoting is unbalanced."""
+    lexer = shlex.shlex(text.replace("\\\n", " "), posix=False, punctuation_chars=";&|()<>\n")
     lexer.whitespace = " \t\r"
     lexer.whitespace_split = True
     lexer.commenters = ""
     try:
-        tokens = list(lexer)
+        return list(lexer)
     except ValueError:
-        tokens = re.split(r"\s+|(?=[;&|()<>])|(?<=[;&|()<>])", command)
-    commands, current = [], []
+        return None
+
+
+def simple_commands(command, depth=0):
+    """Split shell text into simple commands: lists of unquoted words. Nested shells
+    (sh -c, eval, $(...), backticks) are expanded into further commands."""
+    tokens = lex(command)
+    if tokens is None:
+        tokens = []
+        for line in command.split("\n"):
+            line_tokens = lex(line)
+            if line_tokens is None:
+                line_tokens = [t for t in re.split(r"\s+|(?=[;&|()<>])|(?<=[;&|()<>])", line.replace("'", " ").replace('"', " ")) if t]
+            tokens += line_tokens + ["\n"]
+    commands, current, nested = [], [], []
     for tok in tokens:
         if tok in SEPARATORS or (tok and set(tok) <= set(";&|()\n")):
             if current:
                 commands.append(current)
             current = []
-        else:
-            current.append(tok)
+            continue
+        literal = len(tok) >= 2 and tok[0] == "'" and tok[-1] == "'"
+        word = tok[1:-1] if literal or (len(tok) >= 2 and tok[0] == '"' and tok[-1] == '"') else re.sub(r"(?<!\\)['\"]", "", tok)
+        if not literal and depth < 4:
+            for inner in re.findall(r"\$\(((?:[^()]|\([^()]*\))*)\)|`([^`]*)`", word):
+                nested.append(inner[0] or inner[1])
+        current.append(word)
     if current:
         commands.append(current)
-    expanded = []
+    result = []
     for words in commands:
-        expanded.append(words)
-        # Commands hidden in `sh -c '...'`, `bash -lc "..."`, `eval '...'`, $(...) and backticks.
+        result.append(words)
         for i, w in enumerate(words):
-            base = os.path.basename(w)
-            if base in {"sh", "bash", "zsh", "dash", "eval"}:
+            if os.path.basename(w) in SHELLS - {"source", "."} and depth < 4:
                 for arg in words[i + 1:]:
-                    if not arg.startswith("-") and (" " in arg or base == "eval"):
-                        expanded.extend(split_commands(arg))
-            for inner in re.findall(r"\$\(([^()]*)\)|`([^`]*)`", w):
-                expanded.extend(split_commands(inner[0] or inner[1]))
-    return expanded
+                    if not arg.startswith("-") and (" " in arg or ";" in arg or os.path.basename(w) == "eval"):
+                        result.extend(simple_commands(arg, depth + 1))
+    for inner in nested:
+        result.extend(simple_commands(inner, depth + 1))
+    return result
 
 
 def program(words):
-    """(program basename, argument words) after assignments and wrappers."""
+    """(index of the program word, its basename) after assignments, redirections, and wrappers."""
     i = 0
     while i < len(words):
         w = words[i]
+        base = os.path.basename(w)
         if re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", w):
             i += 1
-        elif os.path.basename(w) in WRAPPERS:
+        elif re.match(r"^\d*[<>]+&?\d*$", w):
+            i += 1 if re.search(r"&\d$", w) else 2
+        elif re.match(r"^\d+$", w) and i + 1 < len(words) and re.match(r"^[<>]", words[i + 1]):
             i += 1
-            while i < len(words) and (words[i].startswith("-") or re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", words[i]) or re.match(r"^\d+[smhd]?$", words[i])):
+        elif base == "command" and i + 1 < len(words) and words[i + 1] in {"-v", "-V"}:
+            return i, base
+        elif base in WRAPPERS:
+            i += 1
+            # wrapper options and their values: flags, VAR=x, durations, signal names, user names
+            while i < len(words) and (words[i].startswith("-") or re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", words[i])
+                                      or re.match(r"^\d+(\.\d+)?[smhd]?$", words[i]) or words[i - 1] in {"-s", "-u", "-g", "-k", "-n", "-c", "--signal", "--user"}):
                 i += 1
         else:
-            break
-    if i >= len(words):
-        return "", []
-    return os.path.basename(words[i]), words[i + 1:]
+            return i, base
+    return len(words), ""
+
+
+def long_opt(flag, name):
+    """True if flag is name or an abbreviation git would accept for it."""
+    flag = flag.split("=")[0]
+    return flag.startswith("--") and len(flag) >= 4 and name.startswith(flag)
 
 
 def git_subcommand(args):
-    """(subcommand, rest) skipping git's global options."""
     i = 0
     while i < len(args):
         a = args[i]
@@ -152,141 +226,246 @@ def git_subcommand(args):
     return "", []
 
 
-def check_git(args):
+def check_git(args, role, cwd):
+    directory = cwd
+    for i, a in enumerate(args[:-1]):
+        if a == "-C":
+            directory = os.path.join(directory, args[i + 1])
+        if a == "-c" and re.match(r"(?i)alias\.", args[i + 1]):
+            deny("git aliases defined on the command line are prohibited (PROMPT.md §2.4).")
     sub, rest = git_subcommand(args)
     flags = [a for a in rest if a.startswith("-")]
+    before_dashes = rest[:rest.index("--")] if "--" in rest else rest
+    worker = role not in PRIVILEGED_ROLES
+
+    def has(name):
+        return any(long_opt(f, name) for f in flags)
+
     if sub == "stash":
         deny("git stash is prohibited (PROMPT.md §2.4).")
     if sub == "clean":
         deny("git clean is prohibited (PROMPT.md §2.4).")
-    if sub == "push":
-        deny("git push is prohibited; the repository is never pushed (PROMPT.md §2.4).")
-    if sub == "reset" and any(f in {"--hard", "--merge", "--keep"} for f in flags):
-        deny("git reset --hard is prohibited (PROMPT.md §2.4).")
+    if sub in {"push", "send-email", "request-pull", "bundle", "svn"}:
+        deny("git %s is prohibited; nothing leaves this repository (PROMPT.md §2.4)." % sub)
+    if sub == "reset":
+        positional = [a for a in before_dashes if not a.startswith("-")]
+        moves = positional and "--" not in rest and any(re.search(r"HEAD|[~^@]|^[0-9a-f]{7,40}$", a) for a in positional)
+        if any(has(n) for n in ("--hard", "--soft", "--mixed", "--merge", "--keep")) or moves:
+            deny("git reset --hard, and any reset that moves the branch, is prohibited; only `git reset -- <paths>` to unstage is allowed (PROMPT.md §2.4).")
     if sub in {"rebase", "filter-branch", "filter-repo", "replace", "gc", "prune"}:
         deny("git %s rewrites or discards history and is prohibited (PROMPT.md §2.4)." % sub)
+    if sub == "pull" and (has("--rebase") or "-r" in flags or worker):
+        deny("git pull is prohibited here; there is no upstream, and rebasing rewrites history (PROMPT.md §2.4).")
     if sub == "reflog" and rest and rest[0] in {"expire", "delete"}:
         deny("git reflog %s discards history and is prohibited (PROMPT.md §2.4)." % rest[0])
-    if sub == "commit" and any(f == "--amend" or f.startswith("--fixup") or f.startswith("--squash") for f in flags):
-        deny("rewriting commits (--amend/--fixup/--squash) is prohibited (PROMPT.md §2.4). Make a new commit.")
-    if sub == "commit" and any(f in {"--all", "--include"} or re.match(r"^-[a-zA-Z]*a[a-zA-Z]*$", f) for f in flags):
-        deny("git commit -a is prohibited; commit only your files by explicit path (PROMPT.md §2.4).")
-    if sub == "add" and (any(f in {"-A", "--all", "-u", "--update"} for f in flags) or any(a in {".", "./", ":/", "*"} for a in rest)):
+    if sub == "commit":
+        if has("--amend") or has("--fixup") or has("--squash"):
+            deny("rewriting commits (--amend/--fixup/--squash) is prohibited (PROMPT.md §2.4). Make a new commit.")
+        if has("--all") or has("--include") or any(re.match(r"^-[a-zA-Z]*a[a-zA-Z]*$", f) for f in flags):
+            deny("git commit -a is prohibited; commit only your files by explicit path (PROMPT.md §2.4).")
+    if sub == "add" and (has("--all") or has("--update") or any(f in {"-A", "-u"} for f in flags) or any(a in {".", "./", ":/", "*", "**"} for a in rest)):
         deny("blanket git add is prohibited; add only your files by explicit path (PROMPT.md §2.4).")
-    if sub == "branch" and any(f in {"-D", "-f", "--force", "-M"} for f in flags):
+    if sub == "branch" and (has("--force") or any(re.match(r"^-[a-zA-Z]*[DfM]", f) for f in flags)):
         deny("forced branch deletion or move is prohibited (PROMPT.md §2.4).")
-    if sub == "update-ref" or (sub == "tag" and any(f in {"-f", "--force"} for f in flags)):
+    if sub == "update-ref" or (sub == "tag" and (has("--force") or "-f" in flags)):
         deny("direct ref rewriting is prohibited (PROMPT.md §2.4).")
-    if sub in {"checkout", "switch"} and any(f in {"-f", "--force", "--discard-changes", "-B", "-C"} for f in flags):
+    if sub in {"checkout", "switch"} and (has("--force") or has("--discard-changes") or any(re.match(r"^-[a-zA-Z]*[fBC]", f) for f in flags)):
         deny("forced checkout discards work and is prohibited (PROMPT.md §2.4).")
-    if sub in {"checkout", "restore"} and any(a in {".", "./", ":/"} for a in rest):
+    if sub in {"checkout", "restore"} and any(a in {".", "./", ":/", "*", "**", ":/*"} for a in rest):
         deny("blanket checkout/restore discards others' work and is prohibited (PROMPT.md §2.4).")
-    if sub == "remote" and rest and rest[0] in {"add", "set-url"}:
+    if sub == "remote" and rest and rest[0] in {"add", "set-url", "rename"}:
         deny("adding or changing remotes is prohibited; nothing is published (PROMPT.md §2.4).")
     if sub == "worktree" and rest and rest[0] in {"add", "remove", "prune", "move"}:
         deny("worktrees are managed by harness/shards only (PROMPT.md §4.5).")
+    if sub in {"clone", "fetch", "submodule", "ls-remote"} and any(FORBIDDEN_SOURCE.search(a) for a in rest):
+        deny("that repository is an SDK copy or a third-party reimplementation of Apple frameworks (PROMPT.md §2.1 item 2, §2.2 item 1).")
+    if worker:
+        if sub in {"merge", "cherry-pick", "am"} and not has("--abort"):
+            deny("workers do not merge; changes reach main only through harness/merge-request (PROMPT.md §4.5).")
+        if sub in {"commit", "add", "rm", "mv", "revert"} and in_root_worktree(directory):
+            deny("workers commit only inside their shard worktree, never in the root worktree (PROMPT.md §4.5).")
+    if is_implementer(role):
+        patch_view = sub in {"show", "diff", "grep"} or (sub == "log" and any(f in {"-p", "-u"} or long_opt(f, "--patch") or f.startswith("-S") or f.startswith("-G") for f in flags))
+        if patch_view:
+            pathspecs = rest[rest.index("--") + 1:] if "--" in rest else []
+            if not pathspecs or any(exposes_holdout(rel(p, directory)) or re.search(r"[*?\[]", p) for p in pathspecs):
+                deny("implementers must give git %s explicit pathspecs after `--` (for example `-- Sources/`) so that holdout probes are not shown (PROMPT.md §7.4)." % sub)
 
 
-def writes_file(command, commands, pattern):
-    """Heuristic: does the command line modify a path matching `pattern`?"""
-    for m in re.finditer(r"(?:>>?|>\|)\s*(['\"]?)([^\s'\";|&<>]+)\1", command):
-        if pattern.search(m.group(2)):
-            return True
-    for words in commands:
-        prog, args = program(words)
-        targets = [a for a in args if pattern.search(a)]
-        if not targets:
-            continue
-        if prog in WRITE_CMDS:
-            return True
-        if prog in {"sed", "perl", "ruby"} and any(re.match(r"^-[a-zA-Z]*i", a) or a.startswith("--in-place") for a in args):
-            return True
-        if prog == "git":
-            sub, _ = git_subcommand(args)
-            if sub in {"checkout", "restore", "rm", "mv", "apply", "update-index"}:
-                return True
-        if prog in {"curl", "wget", "convert", "magick", "sips", "nashi", "python", "python3", "node", "swift"}:
-            for i, a in enumerate(args):
-                if pattern.search(a) and i > 0 and args[i - 1] in {"-o", "-O", "--output", "--out"}:
-                    return True
-            if prog in {"python", "python3", "node", "perl", "ruby"}:
-                return True
-        if prog in {"convert", "magick"} and pattern.search(args[-1]):
-            return True
-    return False
+def paths_written(words, start, cwd, deleting_counts):
+    """Paths that the simple command modifies, by a conservative reading of its arguments."""
+    prog = os.path.basename(words[start]) if start < len(words) else ""
+    args = words[start + 1:]
+    out = []
+    for i, w in enumerate(words[:-1]):
+        if re.match(r"^\d*&?>{1,2}\|?$", w) or w in {"&>", "&>>"}:
+            out.append(words[i + 1])
+    positional = [a for a in args if not a.startswith("-") and not re.match(r"^\d*&?[<>]", a)]
+    if prog in MODIFY_ALL_ARGS and (deleting_counts or prog not in DELETE_CMDS):
+        out += positional
+    if prog in MODIFY_LAST_ARG and positional:
+        out.append(positional[-1])
+        if positional[-1].endswith("/") or os.path.isdir(os.path.join(cwd, positional[-1])):
+            out += [os.path.join(positional[-1], os.path.basename(src)) for src in positional[:-1]]
+    if prog == "dd":
+        out += [a[3:] for a in args if a.startswith("of=")]
+    if prog in {"sed", "perl", "ruby"} and any(re.match(r"^-[a-zA-Z]*i", a) or a.startswith("--in-place") for a in args):
+        out += positional
+    if prog == "git":
+        sub, rest = git_subcommand(args)
+        if sub in {"checkout", "restore", "rm", "mv", "update-index"} and (deleting_counts or sub != "rm"):
+            out += [a for a in rest if not a.startswith("-")]
+    for i, a in enumerate(args[:-1]):
+        if a in {"-o", "-O", "--output", "--out", "--output-document"}:
+            out.append(args[i + 1])
+    if prog in {"python", "python3", "node", "perl", "ruby"}:
+        for i, a in enumerate(args[:-1]):
+            if a in {"-c", "-e"} and re.search(r"open\(|write|unlink|remove|rename|truncate|copy|move", args[i + 1]):
+                out += re.findall(r"[\w./-]+", args[i + 1])
+    return [os.path.join(cwd, p) for p in out]
 
 
 def check_bash(event, role):
-    command = (event.get("tool_input") or {}).get("command") or ""
-    commands = split_commands(command)
+    raw = (event.get("tool_input") or {}).get("command") or ""
+    commands = simple_commands(strip_heredocs(raw))
+    cwd = event.get("cwd") or ROOT
+    image_message = "image files must not be written into conformance/ or docs/ (PROMPT.md §7.8). Only conformance/fixtures/ may hold self-made test inputs."
+    write_rules = [
+        (True, PROMPT_PATH, "PROMPT.md must not be modified (PROMPT.md §2.4). Write interpretations in PROMPT_AMENDMENTS.md."),
+        (False, IMAGE_PATH, image_message),
+        (False, GOLDEN_PATH, "goldens and judge outputs are written only by the oracle daemon and the comparator, never by hand (PROMPT.md §2.3 item 3)."),
+        (True, PROBE_PATH if changes_no_probes(role) else None, "implementers and fixers must not change probes; fix the implementation (PROMPT.md §2.3 item 3)."),
+        (True, protected_for(role), "only the supervisor and rule-amend edit CLAUDE.md, RULEBOOK.md, and PROMPT_AMENDMENTS.md, and only critical-path roles edit .claude/, harness/, tools/, Makefile, or Package.swift (PROMPT.md §8.3, §4.4.2)."),
+    ]
     for words in commands:
-        prog, args = program(words)
+        start, prog = program(words)
         if not prog:
             continue
+        args = words[start + 1:]
+        if prog == "cd" and args:
+            cwd = os.path.normpath(os.path.join(cwd, os.path.expanduser(args[-1])))
+            if is_implementer(role) and HOLDOUT_PATH.search(rel(cwd, cwd) + "/"):
+                deny("implementers must not enter the holdout (PROMPT.md §7.4).")
+            continue
+        if words[start].startswith("$") or words[start].startswith("`"):
+            deny("the program of a command must be written out, not taken from a variable or substitution, so that it can be checked.")
+
+        # -- prohibited programs, wherever they stand in the command (after find -exec, wrappers, ...)
         if prog == "git":
-            check_git(args)
-        if prog in REMOTE_TOOLS:
-            deny("direct %s is prohibited; only the oracle daemon talks to the Mac. Queue work with harness/oracle-request (PROMPT.md §4.5)." % prog)
-        if prog in {"swift", "swift-build", "swift-test", "swift-run"}:
-            sub = prog[6:] if "-" in prog else next((a for a in args if not a.startswith("-")), "")
-            if sub in {"build", "test", "run"}:
-                deny("direct swift %s is prohibited; use harness/build-request so the shard's build daemon builds (PROMPT.md §4.5)." % sub)
-            if sub in {"symbolgraph-extract", "api-digester"}:
+            check_git(args, role, cwd)
+        scan = [] if prog == "git" or prog in INERT or (prog == "command" and "-v" in words) else range(start, len(words))
+        for i in scan:
+            base = os.path.basename(words[i])
+            later = words[i + 1:]
+            if base in REMOTE_TOOLS:
+                deny("direct %s is prohibited; only the oracle daemon talks to the Mac. Queue work with harness/oracle-request (PROMPT.md §4.5)." % base)
+            if base in XCODE_TOOLS:
+                deny("Xcode tools run only on the Mac via the oracle daemon (PROMPT.md §4.5).")
+            if base == "git" and i > start:
+                check_git(later, role, cwd)
+            if base in {"swift", "swift-build", "swift-test", "swift-run", "swift-package"}:
+                verbs = {base[6:]} if "-" in base else {w for w in later if not w.startswith("-")}
+                if verbs & {"build", "test", "run"}:
+                    deny("direct swift build/test/run is prohibited; use harness/build-request so the shard's build daemon builds (PROMPT.md §4.5).")
+                if verbs & {"symbolgraph-extract", "api-digester"}:
+                    deny("API extraction tools are prohibited (PROMPT.md §2.1 item 2).")
+                if "publish" in verbs:
+                    deny("publishing packages is prohibited (PROMPT.md §2.4).")
+            if base in EXTRACT_ALWAYS:
                 deny("API extraction tools are prohibited (PROMPT.md §2.1 item 2).")
-        if prog in EXTRACT_ALWAYS or "symbolgraph-extract" in words or "swift-api-digester" in " ".join(words):
-            deny("API extraction tools are prohibited (PROMPT.md §2.1 item 2).")
-        if prog in EXTRACT_ON_SDK and any(SDK_PATH.search(a) for a in args):
+            if base in PUBLISHERS or (base in PUBLISH_VERBS and PUBLISH_VERBS[base] & set(later)):
+                deny("publishing, pull requests, and issues are prohibited (PROMPT.md §2.4).")
+        if prog not in INERT - {"cat", "ls", "grep", "egrep", "fgrep", "rg", "ag", "sed", "awk", "head", "tail", "wc"} and any(re.search(APPLE_PLACE, a) for a in args):
             deny("reading or searching the Apple SDK, Xcode, or simulator runtime is prohibited (PROMPT.md §2.1 item 2).")
-        if prog in {"xcrun", "xcodebuild", "simctl", "xcode-select"} :
-            deny("Xcode tools run only on the Mac via the oracle daemon (PROMPT.md §4.5).")
-    if writes_file(command, commands, PROMPT_PATH):
-        deny("PROMPT.md must not be modified (PROMPT.md §2.4). Write interpretations in PROMPT_AMENDMENTS.md.")
-    if writes_file(command, commands, IMAGE_PATH):
-        deny("image files must not be written into conformance/ or docs/ (PROMPT.md §7.8). Only conformance/fixtures/ may hold self-made test inputs.")
-    if is_implementer(role):
-        if re.search(r"holdout", command, re.I):
-            deny("implementers must not read or run the holdout (PROMPT.md §7.4).")
-        for words in commands:
-            prog, args = program(words)
-            if prog in {"grep", "egrep", "fgrep", "rg", "ag", "find", "cat", "ls", "tree", "tar", "cp", "git", "head", "tail", "less", "awk", "sed", "xargs", "python3", "python"}:
-                for a in args:
-                    r = rel(a, event) if not a.startswith("-") else None
-                    if r in {".", "conformance", "conformance/goldens"} or a in {"*", "conformance/*", "conformance/goldens/*", "**"}:
+        if prog not in {"echo", "printf", "git"}:
+            paths = args[1:] if prog in {"grep", "egrep", "fgrep", "rg", "ag", "sed", "awk"} else args
+            if any(SDK_PATH.search(a) for a in paths if not a.startswith("-")):
+                deny("reading or searching the Apple SDK, Xcode, or simulator runtime is prohibited (PROMPT.md §2.1 item 2).")
+        if prog in NETWORK and any(FORBIDDEN_SOURCE.search(a) for a in args):
+            deny("that source is an SDK copy or a third-party reimplementation of Apple frameworks (PROMPT.md §2.1 item 2, §2.2 item 1).")
+        if prog in {"curl", "wget", "http", "https"}:
+            for i, a in enumerate(args):
+                method = args[i + 1].upper() if a in {"-X", "--request", "--method"} and i + 1 < len(args) else ""
+                if method in {"POST", "PUT", "PATCH", "DELETE"} or re.match(r"^(-d|-F|-T|--data|--form|--upload-file|--post-data|--post-file|--body-data)", a) or re.match(r"^-X(POST|PUT|PATCH|DELETE)$", a):
+                    deny("sending data to external services is prohibited (PROMPT.md §2.4).")
+
+        # -- writes
+        for deleting_counts, pattern, message in write_rules:
+            if pattern is None:
+                continue
+            for path in paths_written(words, start, cwd, deleting_counts):
+                r = rel(path, cwd)
+                if not os.path.isabs(r) and pattern.search(r):
+                    deny(message)
+        positional = [a for a in args if not a.startswith("-")]
+        if prog not in IMAGE_READERS and any(IMAGE_PATH.search(rel(os.path.join(cwd, a), cwd)) for a in positional):
+            deny(image_message)
+        if prog in {"cp", "mv", "install", "rsync"} and len(positional) >= 2:
+            destination = rel(os.path.join(cwd, positional[-1]), cwd)
+            if IMAGE_DIR.search(destination + "/") and any(re.search(IMAGE_EXT, s, re.I) for s in positional[:-1]):
+                deny(image_message)
+
+        # -- the holdout
+        if is_implementer(role):
+            message_next = False
+            for a in args:
+                if message_next or a.startswith("!"):
+                    message_next = False
+                    continue
+                message_next = prog == "git" and a in {"-m", "--message", "-F"}
+                if HOLDOUT_WORD.search(a) or (prog not in {"echo", "printf", "git"} and re.search(r"conformance/[^/\s]*[*?\[{]", a)):
+                    deny("implementers must not read or run the holdout (PROMPT.md §7.4).")
+            if prog in SEARCHERS:
+                recursive = prog in {"rg", "ag", "find", "tree", "tar", "zip", "du"} or any(re.match(r"^-[a-zA-Z]*[rR]", a) or a == "--recursive" for a in args)
+                targets = positional[1:] if prog in {"rg", "ag", "grep", "egrep", "fgrep", "awk", "sed"} else positional
+                if prog == "find":
+                    targets = args[:next((i for i, a in enumerate(args) if a.startswith("-") or a in {"(", "!"}), len(args))]
+                for a in targets or (["."] if recursive else []):
+                    if a in {"*", "**"} or exposes_holdout(rel(os.path.join(cwd, a), cwd)):
                         deny("implementers must scope file commands below conformance/probes, conformance/goldens/<Module>, or Sources/ so the holdout is not read (PROMPT.md §7.4).")
-    protected = protected_for(role)
-    if protected and writes_file(command, commands, protected):
-        deny("this role must not edit CLAUDE.md or RULEBOOK.md, and only critical-path roles edit .claude/ or harness/ (PROMPT.md §8.3).")
 
 
 def check_write(event, role, path):
-    r = rel(path, event)
+    base = event.get("cwd") or ROOT
+    r = rel(path, base)
+    if os.path.isabs(r):
+        return  # outside the repository
     if PROMPT_PATH.search(r):
         deny("PROMPT.md must not be modified (PROMPT.md §2.4). Write interpretations in PROMPT_AMENDMENTS.md.")
     if IMAGE_PATH.search(r):
         deny("image files must not be written into conformance/ or docs/ (PROMPT.md §7.8).")
+    if GOLDEN_PATH.search(r):
+        deny("goldens and judge outputs are written only by the oracle daemon and the comparator, never by hand (PROMPT.md §2.3 item 3).")
+    if changes_no_probes(role) and PROBE_PATH.search(r):
+        deny("implementers and fixers must not change probes; fix the implementation (PROMPT.md §2.3 item 3).")
     if os.path.basename(r) == "AGENTS.md":
         deny("AGENTS.md must not be created (PROMPT.md §8.3).")
     protected = protected_for(role)
     if protected and protected.search(r):
-        deny("this role must not edit CLAUDE.md or RULEBOOK.md, and only critical-path roles edit .claude/ or harness/ (PROMPT.md §8.3).")
+        deny("only the supervisor and rule-amend edit CLAUDE.md, RULEBOOK.md, and PROMPT_AMENDMENTS.md, and only critical-path roles edit .claude/, harness/, tools/, Makefile, or Package.swift (PROMPT.md §8.3, §4.4.2).")
     if is_implementer(role) and HOLDOUT_PATH.search(r):
         deny("implementers must not touch the holdout (PROMPT.md §7.4).")
+    if role not in PRIVILEGED_ROLES and in_root_worktree(os.path.dirname(os.path.join(base, path))):
+        deny("workers edit files only inside their shard worktree (.worktrees/shard-<n>/), never in the root worktree (PROMPT.md §4.5).")
 
 
 def check_read(event, role, path, recursive):
-    r = rel(path, event) if path else "."
+    base = event.get("cwd") or ROOT
     if SDK_PATH.search(path or ""):
         deny("reading or searching the Apple SDK, Xcode, or simulator runtime is prohibited (PROMPT.md §2.1 item 2).")
     if is_implementer(role):
-        if HOLDOUT_PATH.search(r) or HOLDOUT_PATH.search(r + "/"):
+        r = rel(path, base) if path else rel(base, base)
+        if HOLDOUT_PATH.search(r + "/"):
             deny("implementers must not read conformance/holdout/ or its goldens (PROMPT.md §7.4).")
-        if recursive and r in {".", "conformance", "conformance/goldens"}:
-            deny("implementers must scope searches below conformance/probes, conformance/goldens/<Module>, or Sources/ so the holdout is not read (PROMPT.md §7.4).")
+        if recursive and exposes_holdout(r):
+            deny("implementers must give searches a path below conformance/probes, conformance/goldens/<Module>, or Sources/ so the holdout is not read (PROMPT.md §7.4).")
 
 
 def main():
     try:
         event = json.load(sys.stdin)
+        if not isinstance(event, dict):
+            raise ValueError
     except ValueError:
         deny("hook input was not valid JSON; failing closed.")
     tool = event.get("tool_name") or ""
@@ -302,13 +481,23 @@ def main():
         check_read(event, role, inp.get("file_path") or "", False)
     elif tool in {"Grep", "Glob"}:
         check_read(event, role, inp.get("path") or "", True)
-        pattern = (inp.get("glob") or "") + " " + (inp.get("pattern") or "" if tool == "Glob" else "")
+        pattern = (inp.get("glob") or "") + " " + ((inp.get("pattern") or "") if tool == "Glob" else "")
         if is_implementer(role) and re.search(r"holdout", pattern, re.I):
             deny("implementers must not read conformance/holdout/ or its goldens (PROMPT.md §7.4).")
-        if SDK_PATH.search(pattern):
+        if re.search(APPLE_PLACE + r"|\.swiftinterface|\.tbd\b", pattern):
             deny("reading or searching the Apple SDK, Xcode, or simulator runtime is prohibited (PROMPT.md §2.1 item 2).")
+    elif tool in {"WebFetch", "WebSearch"}:
+        target = " ".join(str(inp.get(k) or "") for k in ("url", "query"))
+        if FORBIDDEN_SOURCE.search(target):
+            deny("that source is an SDK copy or a third-party reimplementation of Apple frameworks (PROMPT.md §2.1 item 2, §2.2 item 1).")
     sys.exit(0)
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except SystemExit:
+        raise
+    except Exception as error:  # a bug in the hook must not open the gate
+        sys.stderr.write("REJECTED by .claude/hooks/pretool.py: the hook failed (%s: %s); failing closed.\n" % (type(error).__name__, error))
+        sys.exit(2)

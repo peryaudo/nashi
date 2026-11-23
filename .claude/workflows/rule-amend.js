@@ -1,23 +1,25 @@
 export const meta = {
   name: 'rule-amend',
   description: 'Turn review findings that recurred five or more times into one-sentence RULEBOOK rules, reviewed by two reviewers',
-  whenToUse: 'When harness/review-findings.jsonl holds a kind of finding five or more times. args: {milestone, findingsLog}. Runs in the root worktree.',
-  phases: [{ title: 'Amend' }, { title: 'Review' }, { title: 'Finalize' }],
+  whenToUse: 'When harness/review-findings.jsonl holds a kind of finding five or more times. args: {milestone, shardDir, id, findingsLog}; id names this run, e.g. rule-amend-7.',
+  phases: [{ title: 'Amend' }, { title: 'Review' }, { title: 'Finalize' }, { title: 'Judge' }],
 }
 
 const FABLE = 'claude-fable-5-2'
 const ROLES = {
   ruleAmend: { model: FABLE, agentType: 'nashi-rule-amend' },
   reviewer: { model: FABLE, agentType: 'nashi-reviewer' },
+  helperCritical: { model: FABLE, agentType: 'nashi-helper-critical' },
 }
 const AMEND = {
   type: 'object',
   properties: {
     rules: { type: 'array', items: { type: 'object', properties: { rule: { type: 'string' }, kind: { type: 'string' }, occurrences: { type: 'integer' } }, required: ['rule', 'kind', 'occurrences'] } },
-    regenerate: { type: 'array', items: { type: 'string' }, description: 'deliverables (area ids or paths) to mark for regeneration' },
+    regenerate: { type: 'array', items: { type: 'string' }, description: 'BACKLOG ids of the deliverables to regenerate under the new rules' },
     promotedToClaudeMd: { type: 'array', items: { type: 'string' } },
+    committed: { type: 'boolean' },
   },
-  required: ['rules', 'regenerate', 'promotedToClaudeMd'],
+  required: ['rules', 'regenerate', 'promotedToClaudeMd', 'committed'],
 }
 const FINDINGS = {
   type: 'object',
@@ -26,26 +28,59 @@ const FINDINGS = {
   },
   required: ['findings'],
 }
+const MERGE = {
+  type: 'object',
+  properties: { merged: { type: 'boolean' }, reason: { type: 'string' }, detail: { type: 'string' } },
+  required: ['merged', 'reason'],
+}
+const DONE = { type: 'object', properties: { ok: { type: 'boolean' } }, required: ['ok'] }
+const unit = args.id
+const preface = `First read \`CLAUDE.md\`, then read the designated sections: PROMPT.md §2, §4.4 and §8.3. Also read \`PROMPT_AMENDMENTS.md\` and \`RULEBOOK.md\`.\n`
+const where = `Work only inside the shard worktree ${args.shardDir} (cd there first). Commit RULEBOOK.md (and CLAUDE.md if changed) by explicit path; the commit subject must start with "[${args.milestone}][process] " and end with " (item: ${unit})".\n`
+const revert = () => agent(
+  `${preface}cd ${args.shardDir} and run: harness/item revert ${unit}. Report whether it succeeded. Do not use any other git command.`,
+  { label: 'revert rules', phase: 'Judge', schema: DONE, ...ROLES.helperCritical })
 
 phase('Amend')
 const amended = await agent(
-  `First read \`CLAUDE.md\`, then read the designated sections: PROMPT.md §4.4 and §8.3. Also read \`RULEBOOK.md\`.
-Read the review findings log ${args.findingsLog}. For every kind of finding that has appeared five or more times and that no existing rule covers, add exactly one one-sentence rule to RULEBOOK.md, and list the deliverables that should be regenerated under the new rule. Promote a rule to CLAUDE.md only if it applies to every role and is critical; CLAUDE.md must stay within 100 lines and its constraint lines must not change. Do not commit yet.`,
+  `${preface}${where}
+Read the review findings log ${args.findingsLog}. For every kind of finding that has appeared five or more times and that no existing rule covers, add exactly one one-sentence rule to RULEBOOK.md, and list the BACKLOG ids of the deliverables that should be regenerated under the new rule. Promote a rule to CLAUDE.md only if it applies to every role and is critical; CLAUDE.md must stay within 100 lines and its constraint lines must not change. If there is nothing to add, change nothing and report no rules. Otherwise commit.`,
   { label: 'amend rules', phase: 'Amend', schema: AMEND, ...ROLES.ruleAmend })
-if (!amended) return { status: 'failed', stage: 'amend' }
-if (amended.rules.length === 0) return { status: 'no-change', rules: [] }
+if (!amended) return { id: unit, status: 'lost', stage: 'amend' }
+if (amended.rules.length === 0) return { id: unit, status: 'no-change', rules: [] }
 
 phase('Review')
-const reviews = (await parallel([1, 2].map(n => () =>
+// RULEBOOK.md and CLAUDE.md are critical paths: both reviews are required, and a must-fix finding of either stands.
+const reviews = await parallel([1, 2].map(n => () =>
   agent(
-    `First read \`CLAUDE.md\`, then read the designated sections: PROMPT.md §2 and §8.3.
-Review the uncommitted change to RULEBOOK.md and CLAUDE.md (git diff -- RULEBOOK.md CLAUDE.md). Assume it is wrong: look for a rule that contradicts or loosens PROMPT.md §2, a rule longer than one sentence, a rule that duplicates an existing one, and any change to the constraint lines of CLAUDE.md. Do not fix anything.`,
-    { label: `review${n} rules`, phase: 'Review', schema: FINDINGS, ...ROLES.reviewer })))).filter(Boolean)
+    `${preface}
+Review the change to RULEBOOK.md and CLAUDE.md, obtained with: cd ${args.shardDir} && harness/item diff ${unit}. Assume it is wrong: look for a rule that contradicts or loosens PROMPT.md §2, a rule longer than one sentence, a rule that duplicates an existing one, and any change to the constraint lines of CLAUDE.md. Do not fix anything.`,
+    { label: `review${n} rules`, phase: 'Review', schema: FINDINGS, ...ROLES.reviewer })))
+if (reviews.length !== 2 || reviews.some(r => !r)) {
+  await revert()
+  return { id: unit, status: 'lost', stage: 'review' }
+}
 const mustFix = reviews.flatMap(r => r.findings).filter(f => f.mustFix)
 
 phase('Finalize')
-const final = await agent(
-  `First read \`CLAUDE.md\`, then read the designated sections: PROMPT.md §4.4 and §8.3. Also read \`RULEBOOK.md\`.
-Reviewers found these problems in your uncommitted change to RULEBOOK.md and CLAUDE.md: ${JSON.stringify(mustFix)}. Fix them (withdraw a rule if it cannot be fixed). Run make check; it must pass. Commit RULEBOOK.md (and CLAUDE.md if changed) by explicit path with a message starting "[${args.milestone}][process] ". Report the final rules.`,
-  { label: 'finalize rules', phase: 'Finalize', schema: AMEND, ...ROLES.ruleAmend })
-return { status: final ? 'amended' : 'failed', reviewers: reviews.length, ...(final || amended) }
+let final = amended
+if (mustFix.length > 0) {
+  final = await agent(
+    `${preface}${where}
+Reviewers found these problems in your committed change to RULEBOOK.md and CLAUDE.md (item ${unit}): ${JSON.stringify(mustFix)}. Fix every one, withdrawing a rule that cannot be fixed. Run make check; it must pass. Commit, and report the final rules and the deliverables to regenerate.`,
+    { label: 'finalize rules', phase: 'Finalize', schema: AMEND, ...ROLES.ruleAmend })
+  if (!final) {
+    await revert()
+    return { id: unit, status: 'lost', stage: 'finalize' }
+  }
+}
+
+phase('Judge')
+const merge = await agent(
+  `${preface}cd ${args.shardDir} and run: harness/merge-request --item ${unit} --reviewers 2 --json. Report exactly whether it merged, the reason, and the detail it printed. Do not edit anything and do not retry.`,
+  { label: 'merge rules', phase: 'Judge', schema: MERGE, ...ROLES.helperCritical })
+if (!merge || !merge.merged) {
+  await revert()
+  return { id: unit, status: merge ? 'sendback' : 'lost', reason: merge ? merge.reason : 'no answer' }
+}
+return { id: unit, status: 'merged', rules: final.rules, regenerate: final.regenerate, promotedToClaudeMd: final.promotedToClaudeMd }

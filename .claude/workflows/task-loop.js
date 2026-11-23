@@ -1,7 +1,7 @@
 export const meta = {
   name: 'task-loop',
   description: 'Infrastructure task: implement, adversarial review, fix, judge with make check, merge',
-  whenToUse: 'For BACKLOG items of kind task (judges, harness, tools). args: {milestone, shardDir, items: [{id, description, paths, critical, reviewers}]}.',
+  whenToUse: 'For BACKLOG items of kind task (judges, harness, tools). args: {milestone, shardDir, items: [{id, module, description, paths, critical, reviewers}]}.',
   phases: [{ title: 'Implement' }, { title: 'Review' }, { title: 'Fix' }, { title: 'Judge' }],
 }
 
@@ -16,16 +16,22 @@ const ROLES = {
   fixer: { model: OPUS, agentType: 'nashi-fixer' },
   fixerCritical: { model: FABLE, agentType: 'nashi-fixer-critical' },
   helper: { model: OPUS, agentType: 'nashi-helper' },
+  helperCritical: { model: FABLE, agentType: 'nashi-helper-critical' },
   ruleAmend: { model: FABLE, agentType: 'nashi-rule-amend' },
 }
+// Every role on a critical path runs on Fable (PROMPT.md 4.4.1).
+const implementerFor = critical => (critical ? ROLES.implementerCritical : ROLES.implementer)
+const fixerFor = critical => (critical ? ROLES.fixerCritical : ROLES.fixer)
+const helperFor = critical => (critical ? ROLES.helperCritical : ROLES.helper)
 
-const read = sections => `First read \`CLAUDE.md\`, then read the designated sections: ${sections}. Also read \`RULEBOOK.md\`.\n`
-const where = `Work only inside the shard worktree ${args.shardDir} (cd there first). Commit your files by explicit path with messages starting "[${args.milestone}][<module>] ".\n`
+const read = sections => `First read \`CLAUDE.md\`, then read the designated sections: ${sections}. Also read \`PROMPT_AMENDMENTS.md\` and \`RULEBOOK.md\`.\n`
+// All commits of one unit carry its tag; review, merge, and revert select commits by it.
+const where = unit => `Work only inside the shard worktree ${args.shardDir} (cd there first). Commit your files by explicit path; every commit subject must start with "[${args.milestone}][<module>] " and end with " (item: ${unit})".\n`
 
 const WORK = {
   type: 'object',
-  properties: { commits: { type: 'array', items: { type: 'string' } }, summary: { type: 'string' }, rootCause: { type: 'string' } },
-  required: ['commits', 'summary'],
+  properties: { committed: { type: 'boolean' }, summary: { type: 'string' }, rootCause: { type: 'string' } },
+  required: ['committed', 'summary'],
 }
 const FINDINGS = {
   type: 'object',
@@ -37,7 +43,7 @@ const FINDINGS = {
         properties: {
           file: { type: 'string' },
           line: { type: 'integer' },
-          kind: { type: 'string', description: 'short category, e.g. boundary-case, special-casing, silent-stub, spec-mismatch' },
+          kind: { type: 'string', description: 'short category, e.g. boundary-case, special-casing, silent-stub, spec-mismatch, edited-probe' },
           mustFix: { type: 'boolean' },
           problem: { type: 'string' },
           failingInput: { type: 'string' },
@@ -53,73 +59,82 @@ const VERDICT = {
   properties: {
     fixed: { type: 'integer' },
     declined: { type: 'array', items: { type: 'object', properties: { problem: { type: 'string' }, why: { type: 'string' } }, required: ['problem', 'why'] } },
-    secondReviewerNewDefects: { type: 'integer', description: 'must-fix defects that only reviewer 2 reported and that were real' },
-    commits: { type: 'array', items: { type: 'string' } },
+    secondReviewerNewDefects: { type: 'integer', description: 'real must-fix defects that reviewer 2 reported and reviewer 1 did not' },
   },
-  required: ['fixed', 'declined', 'secondReviewerNewDefects', 'commits'],
-}
-const JUDGE = {
-  type: 'object',
-  properties: { ok: { type: 'boolean' }, detail: { type: 'string' }, remaining: { type: 'integer' } },
-  required: ['ok', 'detail'],
+  required: ['fixed', 'declined', 'secondReviewerNewDefects'],
 }
 const MERGE = {
   type: 'object',
-  properties: { merged: { type: 'boolean' }, reason: { type: 'string' } },
+  properties: { merged: { type: 'boolean' }, reason: { type: 'string' }, detail: { type: 'string' } },
   required: ['merged', 'reason'],
 }
+const DONE = { type: 'object', properties: { ok: { type: 'boolean' }, detail: { type: 'string' } }, required: ['ok'] }
 
-// Adversarial review (headcount per PROMPT.md 4.4.2), adjudication on disagreement, then the fix.
-// Returns {findings, verdict} or null when an agent was lost.
+// Adversarial review of the unit's own commits (headcount per PROMPT.md 4.4.2), adjudication when
+// two reviewers disagree, then the fix. Returns {findings, verdict}, or null when an agent was lost.
 async function reviewAndFix(unit, what, critical, reviewerCount, judgeCommand) {
-  const diff = `git -C ${args.shardDir} diff main...HEAD`
+  const diff = `cd ${args.shardDir} && harness/item diff ${unit}`
   const reviewers = reviewerCount === 2 ? [1, 2] : [1]
   const reviews = (await parallel(reviewers.map(n => () =>
     agent(
       `${read('PROMPT.md §2.3 and §4.4')}
-Review the change for ${what}. Obtain the diff with: ${diff}. Read only the diff and the files it touches. Assume this change is wrong, and enumerate bugs and §2.3 violations. Do not fix anything.`,
+Review the change for ${what}. Obtain the diff with: ${diff}. Read only the diff and the files it touches. Assume this change is wrong, and enumerate bugs and §2.3 violations; a changed probe or golden, or a weakened check, is a must-fix finding. Do not fix anything.`,
       { label: `review${n} ${unit}`, phase: 'Review', schema: FINDINGS, ...ROLES.reviewer })))).map(r => (r ? r.findings : null))
-  if (reviews.some(r => r === null)) return null
+  if (reviews.length !== reviewers.length || reviews.some(r => r === null)) return null
   let findings = reviews.flat()
   if (reviews.length === 2 && reviews[0].some(f => f.mustFix) !== reviews[1].some(f => f.mustFix)) {
     const ruling = await agent(
       `${read('PROMPT.md §2.3 and §4.4')}
-Two reviewers disagree about the change for ${what} (diff: ${diff}). Reviewer 1: ${JSON.stringify(reviews[0])}. Reviewer 2: ${JSON.stringify(reviews[1])}. Decide for each must-fix finding whether it is a real defect, and return the findings with mustFix set to your ruling.`,
+Two reviewers disagree about the change for ${what} (diff: ${diff}). Reviewer 1: ${JSON.stringify(reviews[0])}. Reviewer 2: ${JSON.stringify(reviews[1])}. Decide for each must-fix finding whether it is a real defect, and return all findings with mustFix set to your ruling.`,
       { label: `adjudicate ${unit}`, phase: 'Review', schema: FINDINGS, ...ROLES.adjudicator })
     if (!ruling) return null
     findings = ruling.findings
   }
   const verdict = await agent(
-    `${read('PROMPT.md §2.3 and §7.4')}${where}
-Apply the review findings for ${what}: ${JSON.stringify(findings)}. Fix every must-fix finding, or say why it is not a defect. ${reviews.length === 2 ? `Reviewer 2 alone reported: ${JSON.stringify(reviews[1].filter(f => f.mustFix))}; count how many of those were real defects that reviewer 1 had not reported.` : 'Report 0 for secondReviewerNewDefects.'} Then run ${judgeCommand} and commit.`,
-    { label: `fix ${unit}`, phase: 'Fix', schema: VERDICT, ...(critical ? ROLES.fixerCritical : ROLES.fixer) })
+    `${read('PROMPT.md §2.3 and §7.4')}${where(unit)}
+Apply the review findings for ${what}: ${JSON.stringify(findings)}. Fix every must-fix finding, or say why it is not a defect. ${reviews.length === 2 ? `Reviewer 1 had reported: ${JSON.stringify(reviews[0].filter(f => f.mustFix).map(f => f.problem))}. For secondReviewerNewDefects, count the real defects among the findings above that reviewer 1 had not reported.` : 'Report 0 for secondReviewerNewDefects.'} Then run ${judgeCommand} and commit.`,
+    { label: `fix ${unit}`, phase: 'Fix', schema: VERDICT, ...fixerFor(critical) })
   return verdict ? { findings, verdict } : null
 }
 
-async function judgeAndMerge(unit, judgeCommand) {
-  const judged = await agent(
-    `${read('PROMPT.md §7.3 and §7.4')}${where}
-Judge ${unit}. Run ${judgeCommand} and report exactly whether everything passed, with the failing lines if not. Do not edit anything.`,
-    { label: `judge ${unit}`, phase: 'Judge', schema: JUDGE, ...ROLES.helper })
-  if (!judged || !judged.ok) return { status: 'failed', stage: 'judge', judged }
+// The merge queue is the judge: it replays only this unit's commits onto main, runs make check
+// (and the conformance gate for an area), and fast-forwards main only if everything passes.
+async function mergeUnit(unit, critical, reviewerCount, area) {
   const merge = await agent(
     `${read('PROMPT.md §4.5')}
-cd ${args.shardDir} and run harness/merge-request --json. Report whether it merged and the reason given.`,
-    { label: `merge ${unit}`, phase: 'Judge', schema: MERGE, ...ROLES.helper })
-  return { status: merge && merge.merged ? 'merged' : 'merge-rejected', reason: merge ? merge.reason : 'no answer', judged }
+cd ${args.shardDir} and run: harness/merge-request --item ${unit} --reviewers ${reviewerCount}${area ? ` --area ${area}` : ''} --json. Report exactly whether it merged, the reason, and the detail it printed. Do not edit anything and do not retry.`,
+    { label: `merge ${unit}`, phase: 'Judge', schema: MERGE, ...helperFor(critical) })
+  return merge
+}
+
+// A unit that did not reach main must not leak into other units of the shard.
+async function revertUnit(unit, critical) {
+  await agent(
+    `${read('PROMPT.md §2.4')}
+cd ${args.shardDir} and run: harness/item revert ${unit}. Report whether it succeeded. Do not use any other git command.`,
+    { label: `revert ${unit}`, phase: 'Judge', schema: DONE, ...helperFor(critical) })
+}
+
+// Statuses: merged | sendback (judged and failed: next round gets 2 reviewers) | lost (an agent
+// died or hit a limit: the item goes back on the queue without counting as a failure) | waiting-for-oracle.
+async function finish(unit, base, critical, reviewerCount, area) {
+  const merge = await mergeUnit(unit, critical, reviewerCount, area)
+  if (merge && merge.merged) return { ...base, status: 'merged' }
+  await revertUnit(unit, critical)
+  if (!merge) return { ...base, status: 'lost', stage: 'merge' }
+  return { ...base, status: 'sendback', reason: merge.reason, detail: merge.detail }
 }
 
 const results = await pipeline(args.items, async item => {
-  const what = `the task ${item.id}`
+  const base = { id: item.id, module: item.module, reviewers: item.reviewers }
   const done = await agent(
-    `${read('PROMPT.md §2.3' + (item.critical ? ' and §4.4.2' : ''))}${where}
-Carry out the task ${item.id}: ${item.description}. The files it may touch: ${(item.paths || []).join(', ') || 'as the task requires'}. Find the governing requirements in PROMPT.md (search it for the names involved) and satisfy them. Write tests that would fail if the work were wrong, wire them into make check, and make sure make check passes. Commit and report the commit hashes.`,
-    { label: `impl ${item.id}`, phase: 'Implement', schema: WORK, ...(item.critical ? ROLES.implementerCritical : ROLES.implementer) })
-  if (!done) return { id: item.id, status: 'failed', stage: 'implement' }
-  const reviewed = await reviewAndFix(item.id, what, item.critical, item.reviewers, 'make check')
-  if (!reviewed) return { id: item.id, status: 'failed', stage: 'review' }
-  const end = await judgeAndMerge(item.id, 'make check')
-  return { id: item.id, module: item.module, sampled: !!item.sampled, findings: reviewed.findings, secondReviewerNewDefects: reviewed.verdict.secondReviewerNewDefects, ...end }
+    `${read('PROMPT.md §2.3' + (item.critical ? ' and §4.4.2' : ''))}${where(item.id)}
+Carry out the task ${item.id}: ${item.description}. The files it may touch: ${(item.paths || []).join(', ') || 'as the task requires'}. Find the governing requirements in PROMPT.md (search it for the names involved) and satisfy them. Write tests that would fail if the work were wrong, wire them into make check, and make sure make check passes. Commit.`,
+    { label: `impl ${item.id}`, phase: 'Implement', schema: WORK, ...implementerFor(item.critical) })
+  if (!done) return { ...base, status: 'lost', stage: 'implement' }
+  const reviewed = await reviewAndFix(item.id, `the task ${item.id}: ${item.description}`, item.critical, item.reviewers, 'make check')
+  if (!reviewed) return { ...base, status: 'lost', stage: 'review' }
+  return finish(item.id, { ...base, findings: reviewed.findings, secondReviewerNewDefects: reviewed.verdict.secondReviewerNewDefects }, item.critical, item.reviewers, null)
 })
 
-return results.map((r, i) => r || { id: args.items[i].id, status: 'failed', stage: 'unknown' })
+return results.map((r, i) => r || { id: args.items[i].id, status: 'lost', stage: 'unknown' })

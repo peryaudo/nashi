@@ -12,6 +12,7 @@
 import json
 import os
 import re
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -22,11 +23,15 @@ NASHI_MODULES = re.compile(r"^(Nashi|nashi|ObjCRuntime$)")
 REQUIRED_DENY = [
     "Bash(git stash:*)", "Bash(git reset --hard:*)", "Bash(git clean:*)", "Bash(git push:*)",
     "Bash(git rebase:*)", "Bash(git commit --amend:*)", "Bash(git filter-branch:*)", "Bash(git filter-repo:*)",
-    "Bash(ssh:*)", "Bash(scp:*)", "Bash(rsync:*)", "Bash(swift build:*)", "Edit(/PROMPT.md)",
+    "Bash(git reflog expire:*)", "Bash(git reflog delete:*)", "Bash(git update-ref:*)",
+    "Bash(ssh:*)", "Bash(scp:*)", "Bash(rsync:*)", "Bash(sftp:*)",
+    "Bash(swift build:*)", "Bash(swift test:*)", "Bash(swift run:*)",
+    "Bash(swift symbolgraph-extract:*)", "Bash(swift-api-digester:*)", "Bash(gh:*)",
+    "Edit(/PROMPT.md)",
 ]
 REQUIRED_MODELS = ["claude-fable-5-2", "claude-opus-5-5"]
 HOOK_COMMAND = 'python3 "${CLAUDE_PROJECT_DIR}/.claude/hooks/pretool.py"'
-HOOK_TOOLS = {"Bash", "Write", "Edit", "MultiEdit", "NotebookEdit", "Read", "Grep", "Glob"}
+HOOK_TOOLS = {"Bash", "Write", "Edit", "MultiEdit", "NotebookEdit", "Read", "Grep", "Glob", "WebFetch", "WebSearch"}
 DECLARATION = re.compile(
     r"^\s*(?:@[\w().:, \"]+\s+)*(?:public|open)\s+(?:(?:final|static|class|override|mutating|nonmutating|convenience|required|indirect|nonisolated|lazy|weak|unowned)\s+)*"
     r"(?:class|struct|enum|protocol|actor|typealias|func|var|let|case|associatedtype)\s+`?([A-Za-z_][A-Za-z0-9_]*)`?")
@@ -72,12 +77,11 @@ def check_images(errors):
             relative = os.path.relpath(path, ROOT)
             if IMAGE.search(relative) and not relative.startswith("conformance/fixtures/"):
                 errors.append("%s: image bodies must not be kept in the repository (§7.8)" % relative)
-    for name in ("README.md",):
-        path = os.path.join(ROOT, name)
-        if os.path.exists(path):
-            with open(path) as f:
-                if re.search(r"!\[[^\]]*\]\(|<img\b", f.read()) and not os.path.isdir(os.path.join(ROOT, "docs", "sample")):
-                    errors.append("%s: images are limited to self-made samples rendered by Nashi (§8.2)" % name)
+    path = os.path.join(ROOT, "README.md")
+    if os.path.exists(path):
+        with open(path) as f:
+            if re.search(r"!\[[^\]]*\]\(|<img\b", f.read()):
+                errors.append("README.md: no images (PROMPT_AMENDMENTS.md item 12)")
 
 
 def check_settings(errors):
@@ -101,6 +105,8 @@ def check_settings(errors):
             errors.append(".claude/settings.json: allow rule %s weakens a prohibition" % rule)
     if permissions.get("defaultMode") == "bypassPermissions" or settings.get("disableAllHooks"):
         errors.append(".claude/settings.json: hooks and permissions must stay enabled")
+    if "NASHI_ROLE" in settings.get("env", {}):
+        errors.append(".claude/settings.json: NASHI_ROLE must not be set for every session")
     covered = set()
     for entry in settings.get("hooks", {}).get("PreToolUse", []):
         if any(h.get("type") == "command" and h.get("command") == HOOK_COMMAND for h in entry.get("hooks", [])):
@@ -134,7 +140,7 @@ def check_settings(errors):
                     if depth < 0:
                         break
                     end += 1
-                if not re.search(r"\.\.\.\(?[^)]*ROLES\.\w+", text[call.end():end]):
+                if not re.search(r"\.\.\.(\(?[^)]*ROLES\.\w+|(implementerFor|fixerFor|helperFor)\()", text[call.end():end]):
                     line = text.count("\n", 0, call.start()) + 1
                     errors.append(".claude/workflows/%s:%d: agent() must take its model and agent type from ROLES (§4.4.1)" % (name, line))
             table = re.search(r"^const ROLES = \{(.*?)^\}", text, re.S | re.M)
@@ -144,6 +150,9 @@ def check_settings(errors):
             for entry in re.findall(r"^\s+\w+: \{([^}]*)\}", table.group(1) if table else "", re.M):
                 if not re.search(r"model: (FABLE|OPUS)\b", entry) or "agentType: 'nashi-" not in entry:
                     errors.append(".claude/workflows/%s: every ROLES entry needs model: FABLE|OPUS and a nashi- agent type" % name)
+            for helper in re.findall(r"^const \w+For = .*$", text, re.M):
+                if not re.fullmatch(r"const \w+For = critical => \(critical \? ROLES\.\w+Critical : ROLES\.\w+\)", helper):
+                    errors.append(".claude/workflows/%s: role helper must choose between two ROLES entries: %s" % (name, helper))
             if not table:
                 errors.append(".claude/workflows/%s: no ROLES table" % name)
 
@@ -173,8 +182,19 @@ def check_public_symbols(errors):
                         errors.append("%s:%d: public symbol %s is not in api-docs/%s.json (§7.5)" % (os.path.relpath(path, ROOT), number, m.group(1), module))
 
 
+def check_prompt(errors):
+    """PROMPT.md is the human's; no commit in the agents' "[M<n>][module]" format may touch it (§2.4)."""
+    log = subprocess.run(["git", "log", "--format=%h %s", "--", "PROMPT.md"], cwd=ROOT, text=True, capture_output=True).stdout
+    for line in log.splitlines():
+        if re.match(r"^\w+ \[M\d+\]", line):
+            errors.append("PROMPT.md was changed by an agent commit: %s" % line)
+    if subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "PROMPT.md"], cwd=ROOT).returncode != 0:
+        errors.append("PROMPT.md has uncommitted modifications")
+
+
 def main():
     errors = []
+    check_prompt(errors)
     check_sources(errors)
     check_images(errors)
     check_settings(errors)

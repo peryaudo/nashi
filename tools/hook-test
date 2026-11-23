@@ -62,7 +62,7 @@ CASES = [
     (DENY, "", bash("otool -L Foo.framework/Foo"), "otool on a framework"),
     (DENY, "", bash("cat /x/iPhoneSimulator.sdk/usr/include/objc/NSObject.h"), "reading an SDK header"),
     (DENY, "", bash("grep -r UIView /x/UIKit.framework/Modules/UIKit.swiftmodule/arm64.swiftinterface"), "searching a swiftinterface"),
-    (DENY, "", bash("find / -name '*.tbd'"), "searching for tbd files"),
+    (DENY, "", bash("find /Applications/Xcode.app -name '*.tbd'"), "searching Xcode for tbd files"),
     (DENY, "", tool("Read", file_path="/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/x.h"), "Read of an SDK header"),
     (DENY, "", tool("Grep", pattern="UIView", path="/Library/Developer/CoreSimulator"), "Grep of the simulator runtime"),
     (DENY, "", tool("Glob", pattern="**/*.swiftinterface"), "Glob for swiftinterface files"),
@@ -97,6 +97,90 @@ CASES = [
     (DENY, "implementer", tool("Write", file_path="harness/supervisor", content="x"), "ordinary worker edits the harness"),
     (DENY, "fixer", bash("echo '{}' > .claude/settings.json"), "ordinary worker overwrites settings from the shell"),
     (DENY, "implementer-critical", tool("Edit", file_path="CLAUDE.md", old_string="a", new_string="b"), "critical worker edits CLAUDE.md"),
+    (DENY, "", tool("Write", file_path="conformance/goldens/UIKit/a.json", content="{}"), "hand-written golden"),
+    (DENY, "supervisor", tool("Edit", file_path="conformance/goldens/_holdout/UIKit/a.json", old_string="1", new_string="2"), "edited holdout golden"),
+    (DENY, "fixer", bash("sed -i s/1/2/ conformance/goldens/UIKit/a.json"), "golden edited from the shell"),
+    (DENY, "", bash("echo Combine/x >> conformance/PASSING.txt"), "hand-edited PASSING.txt"),
+    (DENY, "implementer", tool("Edit", file_path="conformance/probes/Combine/Operators/map_basic.swift", old_string="2", new_string="3"), "implementer edits a probe"),
+    (DENY, "fixer", tool("Write", file_path="conformance/probes/Combine/Operators/map_basic.swift", content="x"), "fixer rewrites a probe"),
+    (DENY, "fixer-critical", bash("rm conformance/probes/Combine/Operators/map_basic.swift"), "fixer deletes a probe"),
+    (DENY, "implementer", tool("Edit", file_path="tools/conform", old_string="a", new_string="b"), "ordinary worker edits a judge"),
+    (DENY, "fixer", tool("Edit", file_path="Makefile", old_string="a", new_string="b"), "ordinary worker edits the Makefile"),
+    (DENY, "implementer-critical", tool("Write", file_path="PROMPT_AMENDMENTS.md", content="x"), "worker edits PROMPT_AMENDMENTS.md"),
+    (DENY, "general-purpose", tool("Edit", file_path="CLAUDE.md", old_string="a", new_string="b"), "unknown subagent type is not privileged"),
+    (ALLOW, "spec-author", tool("Write", file_path="conformance/probes/Combine/Operators/map_basic.swift", content="x"), "spec author writes a probe"),
+    (ALLOW, "implementer-critical", tool("Edit", file_path="tools/conform", old_string="a", new_string="b"), "critical worker edits a judge"),
+    # bypasses found by adversarial review
+    (DENY, "", bash("# don't forget\nswift build"), "unbalanced quote before a prohibited command"),
+    (DENY, "", bash("cat > /tmp/x <<EOF\ndon't\nEOF\ngit push origin main"), "prohibited command after a heredoc"),
+    (DENY, "", bash("bash <<EOF\ngit push\nEOF"), "heredoc fed to a shell"),
+    (DENY, "", bash("if swift build; then echo ok; fi"), "prohibited command after a shell keyword"),
+    (DENY, "", bash("until ssh mac true; do sleep 1; done"), "ssh after until"),
+    (DENY, "", bash("timeout -s KILL 5 ssh mac true"), "ssh behind timeout with a signal option"),
+    (DENY, "", bash("sudo -u me ssh mac true"), "ssh behind sudo -u"),
+    (DENY, "", bash("2>/dev/null ssh mac true"), "ssh behind a leading redirection"),
+    (DENY, "", bash("find . -execdir swift build \\;"), "swift build under find -execdir"),
+    (DENY, "", bash("harness/limited swift build"), "swift build behind harness/limited"),
+    (DENY, "", bash("swift --package-path . build"), "swift build with a leading option"),
+    (DENY, "", bash("G=git; $G push"), "program taken from a variable"),
+    (DENY, "", bash("git reset --har HEAD~1"), "abbreviated --hard"),
+    (DENY, "", bash("git commit --amen -m x"), "abbreviated --amend"),
+    (DENY, "", bash("git commit --al -m x"), "abbreviated --all"),
+    (DENY, "", bash("git pull --rebase"), "pull --rebase"),
+    (DENY, "", bash("git reset --soft HEAD~3"), "reset --soft"),
+    (DENY, "", bash("git reset HEAD~2"), "reset to an earlier commit"),
+    (DENY, "", bash("git checkout -- '*'"), "blanket checkout by glob"),
+    (DENY, "", bash("git -c alias.p=push p origin main"), "push through an alias"),
+    (DENY, "", bash("gh pr create --fill"), "creating a pull request"),
+    (DENY, "", bash("gh repo create nashi --public --push"), "publishing the repository"),
+    (DENY, "", bash("git send-email HEAD~1"), "sending email"),
+    (DENY, "", bash("curl -X POST https://api.example.com/issues -d '{}'"), "posting to an external service"),
+    (DENY, "", bash("npm publish"), "publishing a package"),
+    (DENY, "", bash("dd if=/tmp/x of=PROMPT.md"), "dd onto PROMPT.md"),
+    (DENY, "", bash("sort -o PROMPT.md PROMPT.md"), "sort -o onto PROMPT.md"),
+    (DENY, "", bash("python3 -c \"open('PROMPT.md','w').write('x')\""), "python writing PROMPT.md"),
+    (DENY, "", bash("cd docs && cp /tmp/a.png a.png"), "image written relative to cd"),
+    (DENY, "", bash("cp /tmp/a.png docs/"), "image copied into a directory"),
+    (DENY, "", bash("tools/r2 get shots/k.png docs/a.png"), "image downloaded into docs/"),
+    (DENY, "", tool("Write", file_path="docs/fixtures/shot.png", content="x"), "docs/fixtures is not exempt"),
+    (DENY, "fixer", bash("cd harness && echo x > supervisor"), "harness file written relative to cd"),
+    (DENY, "fixer", bash("cd .claude && rm settings.json"), "settings deleted relative to cd"),
+    (DENY, "", bash("curl -L https://example.com/iPhoneOS.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIView.h"), "SDK header from the network"),
+    (DENY, "", bash("wget https://example.com/UIKit.tbd"), "tbd file from the network"),
+    (DENY, "", bash("git clone https://github.com/theos/sdks"), "cloning an SDK copy"),
+    (DENY, "", bash("git clone https://github.com/gnustep/libs-base"), "cloning a reimplementation"),
+    (DENY, "", tool("WebFetch", url="https://github.com/gnustep/libs-gui/blob/master/Source/NSView.m", prompt="x"), "fetching a reimplementation"),
+    (DENY, "implementer", bash("rg map_basic"), "implementer search without a path"),
+    (DENY, "implementer", bash("grep -rn x"), "implementer recursive grep without a path"),
+    (DENY, "implementer", bash("git grep x"), "implementer git grep without pathspec"),
+    (DENY, "implementer", bash("cat conformance/hold*/Combine/a.swift"), "implementer glob reaching the holdout"),
+    (DENY, "implementer", bash("cd conformance && ls -R"), "implementer listing after cd"),
+    (DENY, "implementer", bash("git log -p"), "implementer patch log without pathspec"),
+    (DENY, "implementer", bash("git show HEAD"), "implementer git show without pathspec"),
+    (DENY, "implementer", tool("Grep", pattern="x", path="/home"), "implementer grep above the repository"),
+    (DENY, "implementer", bash("cd /home/tetsui.guest/nashi && git commit -m x -- Sources/A.swift"), "worker commits in the root worktree"),
+    (DENY, "implementer", bash("git -C .worktrees/shard-0 merge shard-1"), "worker merges"),
+    (DENY, "fixer", tool("Write", file_path=os.path.join(ROOT, "Sources/NashiRuntime/X.swift"), content="x"), "worker writes in the root worktree"),
+    # false positives found by adversarial review
+    (ALLOW, "", bash("rm docs/spec/leftover.png"), "deleting a stray image"),
+    (ALLOW, "", bash("git commit -m 'explain why `swift build` is routed through the daemon' -- CLAUDE.md"), "commit message quoting a command"),
+    (ALLOW, "", bash("git commit -F - -- a.txt <<EOF\nssh and git push are prohibited\nEOF"), "commit body from a heredoc"),
+    (ALLOW, "", bash("command -v ssh"), "looking up a program"),
+    (ALLOW, "", bash("cp PROMPT.md /tmp/x"), "copying PROMPT.md elsewhere"),
+    (ALLOW, "", bash("python3 tools/claudemd-check PROMPT.md"), "a checker reading PROMPT.md"),
+    (ALLOW, "", bash("ls .build/debug/Modules/NashiRuntime.swiftmodule"), "our own swiftmodule"),
+    (ALLOW, "", bash("find .build -name '*.swiftmodule'"), "finding our own build products"),
+    (ALLOW, "", bash("grep -rn 'UIKit.framework' docs/spec"), "searching our own notes for a name"),
+    (ALLOW, "implementer", bash("git commit -m 'never read the holdout' -- Sources/Combine/Map.swift", ), "implementer commit message mentioning the holdout"),
+    (ALLOW, "implementer", bash("rg map --glob '!**/holdout/**' Sources"), "implementer excluding the holdout"),
+    (ALLOW, "implementer", bash("git -C .worktrees/shard-0 status"), "implementer git status in the shard"),
+    (ALLOW, "implementer", bash("git diff -- Sources/"), "implementer diff with a pathspec"),
+    (ALLOW, "implementer", bash("python3 harness/build-request --test"), "worker running a harness script"),
+    (ALLOW, "fixer", bash("cp harness/state/merge-log.jsonl /tmp/"), "worker copying a harness log out"),
+    (ALLOW, "fixer", tool("Write", file_path=".worktrees/shard-0/Sources/NashiRuntime/X.swift", content="x"), "worker writes in its shard"),
+    (ALLOW, "", bash("git reset -- tools/x"), "unstaging with --"),
+    (ALLOW, "", bash("curl -fsSL https://developer.apple.com/documentation/uikit/uiview"), "reading documentation"),
+    (ALLOW, "", bash("git clone https://github.com/apple/swift-collections apps/x"), "cloning Apple's official OSS"),
     (ALLOW, "", bash("git status && git diff --stat"), "ordinary git"),
     (ALLOW, "", bash("git commit -m '[M0][harness] add' -- harness/supervisor"), "commit by explicit path"),
     (ALLOW, "", bash("git add -- tools/next-work"), "add by explicit path"),
@@ -113,7 +197,6 @@ CASES = [
     (ALLOW, "", tool("Write", file_path="PROMPT_AMENDMENTS.md", content="x"), "Write to PROMPT_AMENDMENTS.md"),
     (ALLOW, "", tool("Read", file_path="PROMPT.md"), "Read of PROMPT.md"),
     (ALLOW, "", tool("Write", file_path="conformance/fixtures/checker.png", content="x"), "self-made fixture image"),
-    (ALLOW, "", tool("Write", file_path="conformance/goldens/UIKit/a.json", content="{}"), "golden JSON"),
     (ALLOW, "", tool("Write", file_path="docs/spec/UIKit/UIView.md", content="x"), "spec memo"),
     (ALLOW, "supervisor", tool("Edit", file_path="CLAUDE.md", old_string="a", new_string="b"), "supervisor edits CLAUDE.md"),
     (ALLOW, "rule-amend", tool("Edit", file_path="RULEBOOK.md", old_string="a", new_string="b"), "rule-amend edits RULEBOOK.md"),
@@ -130,8 +213,14 @@ CASES = [
 def main():
     failures = 0
     for expected, role, event, name in CASES:
-        env = dict(os.environ, CLAUDE_PROJECT_DIR=ROOT, NASHI_ROLE=role)
+        # Roles other than the supervisor's are subagent types; they arrive as agent_type while the
+        # environment still carries the supervisor session's NASHI_ROLE.
+        env = dict(os.environ, CLAUDE_PROJECT_DIR=ROOT, NASHI_ROLE="supervisor" if role else "")
         event = dict(event, cwd=ROOT, hook_event_name="PreToolUse")
+        if role and role not in ("supervisor", "rule-amend"):
+            event["cwd"] = os.path.join(ROOT, ".worktrees", "shard-0")
+        if role and role != "supervisor":
+            event["agent_type"] = role if role.startswith("nashi-") or role == "general-purpose" else "nashi-" + role
         proc = subprocess.run([sys.executable, HOOK], input=json.dumps(event), text=True, capture_output=True, env=env)
         if proc.returncode != expected:
             failures += 1
@@ -144,10 +233,16 @@ def main():
     if subprocess.run([sys.executable, HOOK], input=json.dumps(event), text=True, capture_output=True, env=env).returncode != DENY:
         failures += 1
         print("hook-test: FAIL role from agent_type")
+    # A subagent inherits NASHI_ROLE=supervisor from the supervisor session; its agent type must win.
+    for inherited in ("supervisor", "rule-amend"):
+        env["NASHI_ROLE"] = inherited
+        if subprocess.run([sys.executable, HOOK], input=json.dumps(event), text=True, capture_output=True, env=env).returncode != DENY:
+            failures += 1
+            print("hook-test: FAIL agent_type must override an inherited NASHI_ROLE=%s" % inherited)
     if subprocess.run([sys.executable, HOOK], input="not json", text=True, capture_output=True).returncode != DENY:
         failures += 1
         print("hook-test: FAIL malformed input must fail closed")
-    print("hook-test: %d cases, %d failures" % (len(CASES) + 2, failures))
+    print("hook-test: %d cases, %d failures" % (len(CASES) + 4, failures))
     return 1 if failures else 0
 
 

@@ -5,23 +5,20 @@ import XCTest
 @testable import NashiRuntime
 
 final class UnimplementedTests: XCTestCase {
-    func testMessageNamesTheAPIAndTheCallSite() {
-        let text = NashiUnimplementedTrap.message(api: "UIView.layoutSubviews()", file: "App/Main.swift", line: 12)
-        XCTAssertEqual(text, "nashi: unimplemented API reached: UIView.layoutSubviews() (called from App/Main.swift:12)")
+    func testMessageNamesTheAPIAndWhereItIsDeclared() {
+        let text = nashiUnimplementedMessage(api: "UIView.layoutSubviews()", file: "UIKit/UIView.swift", line: 12)
+        XCTAssertEqual(text, "nashi: unimplemented API reached: UIView.layoutSubviews() (declared at UIKit/UIView.swift:12)")
     }
 
-    /// Runs this test binary again as a child that calls `nashiUnimplemented()`, and checks that the
-    /// child dies with a signal after printing the report.
+    /// Runs this test binary again as a child that calls `nashiUnimplemented`, and checks that the
+    /// child is killed by a signal after printing the report: the trap can be neither silent nor survivable.
     func testTrapCrashesTheProcessWithTheReport() throws {
         if ProcessInfo.processInfo.environment["NASHI_TEST_TRAP_CHILD"] == "1" {
-            sampleUnimplementedAPI()
+            SampleType().sampleMethod()
         }
         let child = Process()
         child.executableURL = URL(fileURLWithPath: CommandLine.arguments[0])
-        child.arguments = Array(CommandLine.arguments.dropFirst())
-        if !child.arguments!.contains(where: { $0.contains("testTrapCrashesTheProcessWithTheReport") }) {
-            child.arguments = ["NashiRuntimeTests.UnimplementedTests/testTrapCrashesTheProcessWithTheReport"]
-        }
+        child.arguments = ["NashiRuntimeTests.UnimplementedTests/testTrapCrashesTheProcessWithTheReport"]
         var environment = ProcessInfo.processInfo.environment
         environment["NASHI_TEST_TRAP_CHILD"] = "1"
         child.environment = environment
@@ -33,11 +30,13 @@ final class UnimplementedTests: XCTestCase {
         child.waitUntilExit()
         XCTAssertEqual(child.terminationReason, .uncaughtSignal)
         XCTAssertTrue(
-            output.contains("nashi: unimplemented API reached: sampleUnimplementedAPI() (called from NashiRuntimeTests/UnimplementedTests.swift:"),
+            output.contains("nashi: unimplemented API reached: SampleType.sampleMethod() (declared at NashiRuntimeTests/UnimplementedTests.swift:"),
             "stderr was: \(output)")
     }
 }
 
-private func sampleUnimplementedAPI() -> Never {
-    nashiUnimplemented()
+private struct SampleType {
+    func sampleMethod() -> Never {
+        nashiUnimplemented("SampleType.sampleMethod()")
+    }
 }

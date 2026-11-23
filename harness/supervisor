@@ -54,7 +54,7 @@ while true; do
     now=$(date +%s)
     if [ "$until_epoch" -gt "$now" ]; then
       log "cycle $n done; sleeping $((until_epoch - now))s until the usage-limit reset"
-      tools/usage-log --limit-wait $((until_epoch - now)) --cycle "$n" || true
+      tools/usage-log --add-wait $((until_epoch - now)) --cycle "$n" || true
       sleep $((until_epoch - now))
     else
       log "cycle $n done"
@@ -68,7 +68,7 @@ while true; do
     delay=$(( 600 * (1 << (failures > 3 ? 3 : failures - 1)) ))
     [ "$delay" -gt 3600 ] && delay=3600
     log "cycle $n ended without a marker (failure $failures); sleeping ${delay}s"
-    tools/usage-log --cycle "$n" --incomplete --limit-wait "$delay" || true
+    tools/usage-log --cycle "$n" --incomplete || true
     sleep "$delay"
   fi
 done

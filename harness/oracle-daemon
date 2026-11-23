@@ -16,6 +16,7 @@ import fcntl
 import glob
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -104,8 +105,16 @@ def main():
             time.sleep(0.5)
             continue
         path = jobs[0]
-        with open(path) as f:
-            job = json.load(f)
+        try:
+            with open(path) as f:
+                job = json.load(f)
+            if not re.match(r"^[A-Za-z0-9_-]+$", job["id"]):
+                raise ValueError("bad id")
+        except (OSError, ValueError, KeyError, TypeError):
+            # A malformed job must not stop the daemon or block the queue.
+            os.makedirs(os.path.join(QUEUE, "rejected"), exist_ok=True)
+            os.rename(path, os.path.join(QUEUE, "rejected", os.path.basename(path)))
+            continue
         handler = KINDS.get(job.get("kind"))
         try:
             result = handler(job) if handler else {"ok": False, "error": "unknown job kind %r" % job.get("kind")}
