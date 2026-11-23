@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
+# Gateway for publishing main to origin (PROMPT_AMENDMENTS.md item 18). The human instructed on
+# 2026-11-23 that main be pushed to origin/main as work progresses. This is the only place a push
+# happens: fast-forward only, branch main only, never forced. Run by harness/supervisor after each
+# cycle and by the supervisor session; workers never run it.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+. harness/env.sh
+case "${NASHI_ROLE:-supervisor}" in supervisor) ;; *) echo "push-main: supervisor only" >&2; exit 1 ;; esac
+[ "$(git rev-parse --show-toplevel)" = "$NASHI_ROOT" ] || { echo "push-main: not the root worktree" >&2; exit 1; }
+# Refuse to publish if a credential value from the environment files appears in tracked content.
+for f in "$HOME/r2.env" "$HOME/.nashi.env"; do
+  [ -f "$f" ] || continue
+  while IFS='=' read -r key value; do
+    case "$key" in *SECRET*|*ACCESS_KEY*|*TOKEN*|*API_KEY*) ;; *) continue ;; esac
+    value=${value%\"}; value=${value#\"}; value=${value%\'}; value=${value#\'}
+    [ "${#value}" -ge 12 ] || continue
+    if git grep -qF -e "$value" main -- . ; then
+      echo "push-main: a credential value ($key) appears in tracked files; not pushing" >&2
+      exit 1
+    fi
+  done < <(sed -e 's/^export  *//' "$f")
+done
+out=$(GIT_SSH_COMMAND="ssh -o BatchMode=yes -o ConnectTimeout=20" timeout 120 git push origin main:main 2>&1)
+status=$?
+echo "$(date -u +%FT%TZ) push-main exit=$status $(git rev-parse --short main) $(echo "$out" | tail -1)" >> "$NASHI_STATE/push.log"
+echo "$out"
+exit $status
