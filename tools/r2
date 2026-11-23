@@ -56,6 +56,9 @@ def main():
         text = body.decode(errors="replace")
         if status != 200:
             print("r2: lifecycle query failed with HTTP %d: %s" % (status, re.sub(r"\s+", " ", text)[:300]))
+            if status == 403 and os.environ.get("NASHI_R2_UPLOAD_ALLOWED"):
+                print("r2: uploads are allowed by the human's instruction (%s)" % os.environ["NASHI_R2_UPLOAD_ALLOWED"])
+                return 0
             return 1
         days = [int(d) for d in re.findall(r"<Expiration>\s*<Days>(\d+)</Days>", text)]
         enabled = "<Status>Enabled</Status>" in text
@@ -67,7 +70,11 @@ def main():
         # §7.8: nothing is captured unless the 30-day expiry rule is confirmed to be in effect.
         status, body = request("GET", query="lifecycle=")
         days = [int(d) for d in re.findall(r"<Expiration>\s*<Days>(\d+)</Days>", body.decode(errors="replace"))]
-        if status != 200 or not days or min(days) > 30:
+        # When the token may not read the bucket's configuration (HTTP 403), the human's statement
+        # that uploads are allowed stands in for the check (PROMPT_AMENDMENTS.md item 19). A rule
+        # that can be read and is wrong still refuses.
+        unreadable_but_allowed = status == 403 and os.environ.get("NASHI_R2_UPLOAD_ALLOWED")
+        if not unreadable_but_allowed and (status != 200 or not days or min(days) > 30):
             print("r2: refusing to upload: the 30-day lifecycle rule could not be confirmed (HTTP %d)" % status)
             return 1
         with open(args[1], "rb") as f:
