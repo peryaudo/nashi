@@ -95,3 +95,14 @@ ADR-0002 is reserved for the means of realization adopted in M2 (PROMPT.md §9.1
 - `STATUS.json` excerpt: none; the comparator is M1 work (PROMPT_AMENDMENTS item 5). Probes: 0.
 - Unmet or open: `tools/preflight` fails one check, the R2 30-day lifecycle rule (HTTP 403 on the lifecycle query), so screenshot upload stays off (§7.8, `NOTES_FOR_HUMAN.md`). It blocks nothing that is judged.
 - §3 rows checked on completion: the Mac has no newer official runtime than the pin (preflight: Xcode 26.3, iOS 26.2 match); Swift 6.4.3 is kept; models are unchanged.
+
+## ADR-0011 — Instructions from the human on 2026-11-23: workflow approval, pushing, R2 uploads
+
+- Date: 2026-11-23 (given in the supervising session while cycle 2 ran)
+- Situation: Cycle 1 stalled for six hours at Claude Code's approval prompt for the `task-loop` workflow. Asked how to proceed, the human gave three instructions that change what the bootstrap had set up.
+- Decisions:
+  - Workflows are pre-approved: `.claude/settings.json` has the allow rule `Workflow`. The human also stated that the supervising session manages every agent it starts without asking.
+  - `main` is pushed to `origin/main` automatically (PROMPT_AMENDMENTS item 18): `harness/push-main` runs after every merge and at the end of every cycle; it pushes only `main` to `origin`, never forced, and refuses if a credential value appears in tracked files. `git push` typed by hand stays denied by the deny rule and the hook. `PROMPT.md` is not edited (§2.4 item 5 and the deny rule stand); the amendment carries the change.
+  - R2 uploads are allowed (PROMPT_AMENDMENTS item 19). This supersedes the "unmet or open" line of ADR-0010: the token still gets HTTP 403 on the bucket's lifecycle configuration, so the 30-day rule of §7.8 is not verified from the container; `tools/r2 put` uploads on the human's word when the answer is 403 and `NASHI_R2_UPLOAD_ALLOWED` is set (`harness/env.sh`). A rule that can be read and does not expire objects within 30 days still refuses. A test object `_selftest/upload-check.txt` was uploaded to check this and remains in the bucket. `tools/preflight` now passes all checks.
+- Rationale: §2.4 and §7.8 protect the human's interests (nothing published, no screenshots kept indefinitely); the human may waive them for a named destination, and each waiver is kept as narrow as the instruction.
+- Rejected alternatives: removing the `git push` deny rule (any agent could then push any branch anywhere); dropping the lifecycle check altogether (a readable wrong rule should still stop uploads); editing `PROMPT.md`.
