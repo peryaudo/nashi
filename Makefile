@@ -17,6 +17,7 @@ lint:
 	tools/readme-check
 	@for f in tools/* harness/* .claude/hooks/*; do \
 		[ -f "$$f" ] || continue; \
+		if head -1 "$$f" | grep -q '^#!' && [ ! -x "$$f" ]; then echo "lint: $$f has a shebang but is not executable"; exit 1; fi; \
 		case "$$(head -1 "$$f")" in \
 			*python3*) python3 -m py_compile "$$f" || exit 1 ;; \
 			*bash*) bash -n "$$f" || exit 1 ;; \
