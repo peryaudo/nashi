@@ -5,6 +5,9 @@
     "claude-opus-5-5"
   ],
   "permissions": {
+    "allow": [
+      "Workflow"
+    ],
     "deny": [
       "Bash(git stash:*)",
       "Bash(git reset --hard:*)",
