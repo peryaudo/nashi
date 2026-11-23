@@ -26,5 +26,7 @@ if [ "$n" != "$(cat "$NASHI_STATE/cycle" 2>/dev/null)" ]; then
   exit 2
 fi
 tools/usage-log --cycle "$n" --limit-wait "$limit_wait" || echo "cycle-done: usage-log failed; the marker is written anyway" >&2
+# Publish main (PROMPT_AMENDMENTS.md item 18); a failed push never blocks the marker.
+harness/push-main >/dev/null 2>&1 || echo "cycle-done: push to origin/main failed; it is retried at the next merge or cycle" >&2
 printf '{"cycle": %s, "sleep_until": %s}\n' "$n" "$sleep_until" > "$NASHI_STATE/cycle-$n.done"
 echo "cycle $n marked done"

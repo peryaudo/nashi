@@ -29,7 +29,7 @@ It reimplements Apple's frameworks from official documentation and oracle observ
 - [§2.3.3] Never rewrite probes or goldens to fit the implementation; only an oracle re-run updates a golden; delete or skip probes only under the §7.2 quarantine rules.
 - [§2.3.4] Never merge a change that makes a probe listed in `conformance/PASSING.txt` fail.
 - [§2.3.5] Never justify a workaround with a long excuse comment.
-- [§2.4.1] Never publish the repository, push anywhere, create issues or PRs, publish packages, or send email or posts.
+- [§2.4.1] Never publish the repository, push anywhere, create issues or PRs, publish packages, or send email or posts; the one exception, by the human's instruction, is that `main` is pushed to `origin/main` automatically by `harness/push-main` (PROMPT_AMENDMENTS item 18).
 - [§2.4.2] On `ORACLE_HOST`, change nothing but the working directory and the simulator; never install, update, or accept agreements.
 - [§2.4.3] Never run `git stash`, `git reset --hard`, `git clean`, force push, or history rewrites; commit only files you changed, by explicit path.
 - [§2.4.4] Use builds and the oracle only through their gateways (build daemon, oracle daemon).
