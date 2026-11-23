@@ -14,11 +14,13 @@ if [ -z "$cmd" ] || [ -z "$id" ]; then
   exit 2
 fi
 tag="(item: $id)"
-# --cherry-pick drops commits whose patch is already on main (units merged earlier).
-mapfile -t all < <(git log --reverse --no-merges --cherry-pick --right-only --format='%H %s' main...HEAD)
+# A commit replayed onto main by the merge queue keeps its author date and subject; those are skipped.
+on_main="$(git log --no-merges -n 5000 --format='%at %s' main)"
+mapfile -t all < <(git log --reverse --no-merges --format='%H %at %s' main..HEAD)
 commits=()
 for entry in "${all[@]}"; do
-  [[ "$entry" == *"$tag" ]] && commits+=("${entry%% *}")
+  [[ "$entry" == *"$tag" ]] || continue
+  grep -qxF -- "${entry#* }" <<< "$on_main" || commits+=("${entry%% *}")
 done
 
 case "$cmd" in

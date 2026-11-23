@@ -39,9 +39,10 @@ def critical_files(root, files):
 def attempt(root, wt, item, reviewers, area):
     mq = os.path.join(root, ".worktrees", "merge-queue")
     tag = "(item: %s)" % item
-    # --cherry-pick drops commits whose patch is already on main (units merged earlier).
-    log = git(wt, "log", "--reverse", "--no-merges", "--cherry-pick", "--right-only", "--format=%H %s", "main...HEAD").stdout.splitlines()
-    commits = [line.split(" ", 1)[0] for line in log if line.endswith(tag)]
+    # A replayed commit keeps its author date and subject; commits already replayed onto main are skipped.
+    on_main = set(git(wt, "log", "--no-merges", "-n", "5000", "--format=%at %s", "main").stdout.splitlines())
+    log = git(wt, "log", "--reverse", "--no-merges", "--format=%H %at %s", "main..HEAD").stdout.splitlines()
+    commits = [line.split(" ", 1)[0] for line in log if line.endswith(tag) and line.split(" ", 1)[1] not in on_main]
     if not commits:
         return {"merged": False, "reason": "no commits tagged %s between main and the shard HEAD" % tag}
     if git(wt, "status", "--porcelain", "--untracked-files=no").stdout.strip():
