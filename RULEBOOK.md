@@ -16,7 +16,7 @@ parentheses is where the rule comes from.
 ## Implementation
 
 - R7. Start every Nashi source file with `SPDX-License-Identifier: Apache-2.0` (§2.2).
-- R8. Give a declared but unimplemented API the body `nashiUnimplemented()` and nothing else (§2.3.2).
+- R8. Give a declared but unimplemented API the body `nashiUnimplemented("<Type.member>")`, naming the API in full, and nothing else (§2.3.2).
 - R9. Never return a made-up value or silently do nothing where real behavior is missing (§2.3.2).
 - R10. Never branch on a probe name, a golden value, or a specific test input under `Sources/` (§2.3.1).
 - R11. Fix the cause in the implementation; never edit a probe or a golden to make it pass (§2.3.3).
@@ -45,8 +45,14 @@ parentheses is where the rule comes from.
 ## Working together
 
 - R30. Edit only the files your workflow assigned to you, inside your shard's worktree (§4.5).
-- R31. Commit with `git commit -m "[M<n>][<module>] <description>" -- <paths>`, naming each file (§2.4, §5).
+- R31. Commit with `git commit -m "[M<n>][<module>] <description> (item: <id>)" -- <paths>`, naming each file and ending the subject with your unit's tag (§2.4, §5).
 - R32. Build only with `harness/build-request`, and reach the Mac only with `harness/oracle-request` (§4.5).
 - R33. Report what a judge printed, not what you expect it to print; a self-report never decides pass or fail (§4.1).
 - R34. When unsure, decide by the table in PROMPT.md §3, write an ADR in `DECISIONS.md`, and continue without asking (§3).
 - R35. Keep screenshots out of git; they go only to the R2 bucket through the oracle daemon (§7.8).
+- R36. Never make a change that causes a probe listed in `conformance/PASSING.txt` to fail (§2.3.4).
+- R37. Use only officially released Xcode and runtimes, never a beta, and never install, update, or accept anything on the Mac (§2.1.7, §2.4).
+- R38. Never copy fonts, icons, images, audio, or any other Apple asset into the repository or off the Mac (§2.1.8, §2.1.9).
+- R39. Launch agents only as `nashi-*` agent types, which fix the model; never use a built-in agent type, because it may pick a model that is not permitted (§4.4.1).
+- R40. Keep a unit's commits independent of other unmerged units, because the merge queue replays only the unit's own commits onto main (§4.5).
+- R41. Write probe and ProbeKit source in the Swift 6.2 language so that Xcode's compiler and the Linux toolchain both accept it (ADR-0003).

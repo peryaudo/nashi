@@ -34,14 +34,23 @@ def main():
         json.dump({"id": request_id, "test": args.test, "filter": args.filter}, f)
     os.rename(tmp, os.path.join(state, "requests", request_id + ".json"))
     start = ". '%s/env.sh' && exec '%s/build-daemon'" % (here, here)
-    with open(os.path.join(state, "daemon.log"), "a") as log:
-        subprocess.Popen(["bash", "-c", start], cwd=wt, stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True)
+
+    def spawn():
+        # Starting is idempotent: a second daemon exits at once when the lock is held.
+        with open(os.path.join(state, "daemon.log"), "a") as log:
+            subprocess.Popen(["bash", "-c", start], cwd=wt, stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True)
+
+    spawn()
+    last_spawn = time.monotonic()
     result_path = os.path.join(state, "results", request_id + ".json")
     deadline = time.monotonic() + args.timeout
     while not os.path.exists(result_path):
         if time.monotonic() > deadline:
             print("build-request: no answer from the build daemon within %ds (see %s)" % (args.timeout, os.path.join(state, "daemon.log")), file=sys.stderr)
             return 4
+        if time.monotonic() - last_spawn > 5:  # the daemon may have exited idle just as the request arrived
+            spawn()
+            last_spawn = time.monotonic()
         time.sleep(0.2)
     with open(result_path) as f:
         result = json.load(f)

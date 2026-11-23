@@ -64,6 +64,12 @@ def main():
     if len(args) == 2 and args[0] == "exists":
         return 0 if request("HEAD", key=args[1])[0] == 200 else 1
     if len(args) == 3 and args[0] == "put":
+        # §7.8: nothing is captured unless the 30-day expiry rule is confirmed to be in effect.
+        status, body = request("GET", query="lifecycle=")
+        days = [int(d) for d in re.findall(r"<Expiration>\s*<Days>(\d+)</Days>", body.decode(errors="replace"))]
+        if status != 200 or not days or min(days) > 30:
+            print("r2: refusing to upload: the 30-day lifecycle rule could not be confirmed (HTTP %d)" % status)
+            return 1
         with open(args[1], "rb") as f:
             status, body = request("PUT", key=args[2], body=f.read())
         if status != 200:

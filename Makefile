@@ -15,9 +15,13 @@ lint:
 	tools/hook-test
 	tools/usage-log --verify
 	tools/readme-check
-	python3 -m py_compile tools/* harness/build-daemon harness/build-request harness/merge-request \
-		harness/oracle-daemon harness/oracle-request harness/adjust-concurrency .claude/hooks/pretool.py
-	bash -n harness/supervisor harness/cycle-done harness/shards harness/limited harness/env.sh
+	@for f in tools/* harness/* .claude/hooks/*; do \
+		[ -f "$$f" ] || continue; \
+		case "$$(head -1 "$$f")" in \
+			*python3*) python3 -m py_compile "$$f" || exit 1 ;; \
+			*bash*) bash -n "$$f" || exit 1 ;; \
+		esac; \
+	done; bash -n harness/env.sh
 
 # `make check` is the gate of the merge queue. From M1 on it also runs the pass-count ratchet
 # (tools/conform --ratchet) once the comparator exists.

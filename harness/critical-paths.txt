@@ -9,13 +9,13 @@ Sources/Foundation/Memory/**
 Sources/Foundation/Bridge/**
 Sources/Foundation/RunLoop/**
 conformance/ProbeKit/**
-tools/conform
-tools/comparator/**
 oracle/**
 fuzz/*/Interpreter.swift
 fuzz/minimize/**
-tools/gen-registry
-tools/lint-integrity
+tools/**
+Makefile
+Package.swift
+PROMPT_AMENDMENTS.md
 harness/**
 .claude/**
 CLAUDE.md
