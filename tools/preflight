@@ -63,7 +63,7 @@ def main():
                 detail = "Xcode %s, %s" % (pin["xcode"]["version"], pin["runtime"]["name"]) if ok else "the Mac no longer matches oracle/ORACLE_ENV.json"
             item("oracle environment matches the pin", ok, detail)
         if all(os.environ.get(v) for v in ("R2_BUCKET", "R2_ENDPOINT", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY")):
-            status, out = sh([os.path.join(ROOT, "tools", "r2"), "lifecycle"])
+            status, out = sh(["bash", "-c", ". harness/env.sh && tools/r2 lifecycle"])
             item("R2 30-day lifecycle rule", status == 0, out[:200])
     failed = [r["item"] for r in results if not r["ok"]]
     print(json.dumps({"ok": not failed, "failed": failed}))
