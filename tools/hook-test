@@ -158,7 +158,7 @@ CASES = [
     (DENY, "implementer", bash("git log -p"), "implementer patch log without pathspec"),
     (DENY, "implementer", bash("git show HEAD"), "implementer git show without pathspec"),
     (DENY, "implementer", tool("Grep", pattern="x", path="/home"), "implementer grep above the repository"),
-    (DENY, "implementer", bash("cd /home/tetsui.guest/nashi && git commit -m x -- Sources/A.swift"), "worker commits in the root worktree"),
+    (DENY, "implementer", bash("cd %s && git commit -m x -- Sources/A.swift" % ROOT), "worker commits in the root worktree"),
     (DENY, "implementer", bash("git -C .worktrees/shard-0 merge shard-1"), "worker merges"),
     (DENY, "fixer", tool("Write", file_path=os.path.join(ROOT, "Sources/NashiRuntime/X.swift"), content="x"), "worker writes in the root worktree"),
     # false positives found by adversarial review
