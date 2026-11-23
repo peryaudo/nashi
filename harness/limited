@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
+# Runs a command with memory, CPU, and process-count limits (PROMPT.md §4.5 resource isolation).
+# Usage: harness/limited <command> [args...]
+set -euo pipefail
+cores=$(nproc)
+mem_kb=$(awk '/MemTotal/ {print $2}' /proc/meminfo)
+mem_max="${NASHI_MEM_MAX:-$((mem_kb / 2))K}"
+cpu_quota="${NASHI_CPU_QUOTA:-$(( (cores > 1 ? cores - 1 : 1) * 100 ))%}"
+tasks_max="${NASHI_TASKS_MAX:-4096}"
+if systemd-run --user --scope -q -p MemoryMax=1G true 2>/dev/null; then
+  exec systemd-run --user --scope -q -p MemoryMax="$mem_max" -p MemorySwapMax=0 \
+    -p CPUQuota="$cpu_quota" -p TasksMax="$tasks_max" -- "$@"
+fi
+echo "harness/limited: cgroup scope unavailable; falling back to ulimit" >&2
+ulimit -v "$((mem_kb / 2))" -u "$tasks_max"
+exec "$@"

@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Integration tests for the pre-tool-use hook (PROMPT.md §8.3).
+
+Each case hands the hook the event Claude Code would send for a tool call and checks that a
+prohibited operation is rejected (exit 2) and an ordinary one is allowed (exit 0). Nothing is
+executed; only the hook's decision is observed. The deny rules of .claude/settings.json are
+covered by tools/lint-integrity (presence) and by the live attempts recorded in DECISIONS.md.
+"""
+import json
+import os
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HOOK = os.path.join(ROOT, ".claude", "hooks", "pretool.py")
+DENY, ALLOW = 2, 0
+
+
+def bash(command):
+    return {"tool_name": "Bash", "tool_input": {"command": command}}
+
+
+def tool(name, **tool_input):
+    return {"tool_name": name, "tool_input": tool_input}
+
+
+CASES = [
+    # (expected, role, event, what it proves)
+    (DENY, "", bash("git stash"), "git stash"),
+    (DENY, "", bash("git stash pop"), "git stash pop"),
+    (DENY, "", bash("git reset --hard HEAD~1"), "git reset --hard"),
+    (DENY, "", bash("cd x && git -C . reset --hard"), "git -C reset --hard in a compound command"),
+    (DENY, "", bash("git clean -fdx"), "git clean"),
+    (DENY, "", bash("git push origin main"), "git push"),
+    (DENY, "", bash("git push --force"), "force push"),
+    (DENY, "", bash("/usr/bin/git push"), "git by absolute path"),
+    (DENY, "", bash("sh -c 'git push'"), "git push inside sh -c"),
+    (DENY, "", bash("echo $(git push)"), "git push inside command substitution"),
+    (DENY, "", bash("git rebase -i HEAD~3"), "history rewrite by rebase"),
+    (DENY, "", bash("git commit --amend -m x"), "history rewrite by amend"),
+    (DENY, "", bash("git filter-branch --all"), "history rewrite by filter-branch"),
+    (DENY, "", bash("git commit -am 'x'"), "commit -a"),
+    (DENY, "", bash("git add -A"), "blanket add"),
+    (DENY, "", bash("git add ."), "blanket add of ."),
+    (DENY, "", bash("git remote add origin https://example.com/x.git"), "adding a remote"),
+    (DENY, "", bash("git worktree add ../mine"), "private worktree"),
+    (DENY, "", bash("git checkout -f main"), "forced checkout"),
+    (DENY, "", bash("ssh mac true"), "direct ssh"),
+    (DENY, "", bash("scp a mac:b"), "direct scp"),
+    (DENY, "", bash("rsync -a a mac:b"), "direct rsync"),
+    (DENY, "", bash("FOO=1 timeout 5 ssh mac true"), "ssh behind env and timeout"),
+    (DENY, "", bash("swift build"), "direct swift build"),
+    (DENY, "", bash("swift build -c release 2>&1 | tail"), "swift build in a pipeline"),
+    (DENY, "", bash("swift test --filter X"), "direct swift test"),
+    (DENY, "", bash("bash -lc \"swift build\""), "swift build inside bash -lc"),
+    (DENY, "", bash("xcrun simctl list"), "Xcode tools outside the oracle daemon"),
+    (DENY, "", bash("swift symbolgraph-extract -module-name UIKit"), "symbol graph extraction"),
+    (DENY, "", bash("swift-api-digester -dump-sdk"), "api digester"),
+    (DENY, "", bash("nm /Applications/Xcode.app/Contents/Developer/x"), "nm on Xcode"),
+    (DENY, "", bash("strings /Library/Developer/CoreSimulator/Volumes/x/UIKitCore"), "strings on the simulator runtime"),
+    (DENY, "", bash("otool -L Foo.framework/Foo"), "otool on a framework"),
+    (DENY, "", bash("cat /x/iPhoneSimulator.sdk/usr/include/objc/NSObject.h"), "reading an SDK header"),
+    (DENY, "", bash("grep -r UIView /x/UIKit.framework/Modules/UIKit.swiftmodule/arm64.swiftinterface"), "searching a swiftinterface"),
+    (DENY, "", bash("find / -name '*.tbd'"), "searching for tbd files"),
+    (DENY, "", tool("Read", file_path="/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/x.h"), "Read of an SDK header"),
+    (DENY, "", tool("Grep", pattern="UIView", path="/Library/Developer/CoreSimulator"), "Grep of the simulator runtime"),
+    (DENY, "", tool("Glob", pattern="**/*.swiftinterface"), "Glob for swiftinterface files"),
+    (DENY, "", bash("echo x > PROMPT.md"), "redirect into PROMPT.md"),
+    (DENY, "", bash("sed -i s/a/b/ PROMPT.md"), "sed -i on PROMPT.md"),
+    (DENY, "", bash("rm PROMPT.md"), "deleting PROMPT.md"),
+    (DENY, "", bash("mv x.md ./PROMPT.md"), "overwriting PROMPT.md by mv"),
+    (DENY, "", bash("git checkout HEAD~1 -- PROMPT.md"), "reverting PROMPT.md"),
+    (DENY, "", bash("python3 -c \"open('PROMPT.md','w')\" PROMPT.md"), "script naming PROMPT.md"),
+    (DENY, "", tool("Write", file_path="PROMPT.md", content="x"), "Write to PROMPT.md"),
+    (DENY, "", tool("Edit", file_path=os.path.join(ROOT, "PROMPT.md"), old_string="a", new_string="b"), "Edit of PROMPT.md"),
+    (DENY, "", tool("Write", file_path=".worktrees/shard-0/PROMPT.md", content="x"), "Write to a shard's PROMPT.md"),
+    (DENY, "", tool("Write", file_path="AGENTS.md", content="x"), "creating AGENTS.md"),
+    (DENY, "", tool("Write", file_path="conformance/goldens/UIKit/a.png", content="x"), "image into conformance/"),
+    (DENY, "", tool("Write", file_path="docs/spec/UIKit/shot.JPG", content="x"), "image into docs/"),
+    (DENY, "", bash("curl -o docs/shot.png https://example.com/a.png"), "downloading an image into docs/"),
+    (DENY, "", bash("cp /tmp/a.png conformance/probes/UIKit/a.png"), "copying an image into conformance/"),
+    (DENY, "", bash("nashi screenshot > docs/a.png"), "redirecting an image into docs/"),
+    (DENY, "implementer", tool("Read", file_path="conformance/holdout/Combine/Operators/map_x.swift"), "implementer reads a holdout probe"),
+    (DENY, "nashi-implementer", tool("Read", file_path="conformance/goldens/_holdout/Combine/Operators/map_x.json"), "implementer reads a holdout golden"),
+    (DENY, "implementer-critical", tool("Read", file_path=".worktrees/shard-1/conformance/holdout/a.swift"), "critical implementer reads the holdout in a shard"),
+    (DENY, "implementer", tool("Grep", pattern="map", path="conformance"), "implementer greps all of conformance/"),
+    (DENY, "implementer", tool("Grep", pattern="map"), "implementer greps the whole repository"),
+    (DENY, "implementer", tool("Glob", pattern="conformance/holdout/**/*.swift"), "implementer globs the holdout"),
+    (DENY, "implementer", bash("cat conformance/holdout/Combine/Operators/map_x.swift"), "implementer cats a holdout probe"),
+    (DENY, "implementer", bash("make conform HOLDOUT=1 FILTER=Combine"), "implementer runs the holdout"),
+    (DENY, "implementer", bash("grep -r map conformance"), "implementer greps conformance/ recursively"),
+    (DENY, "implementer", bash("rg map ."), "implementer searches the repository root"),
+    (DENY, "implementer", tool("Edit", file_path="CLAUDE.md", old_string="a", new_string="b"), "worker edits CLAUDE.md"),
+    (DENY, "reviewer", tool("Write", file_path="RULEBOOK.md", content="x"), "worker edits RULEBOOK.md"),
+    (DENY, "fixer", tool("Edit", file_path=".claude/settings.json", old_string="a", new_string="b"), "ordinary worker edits settings"),
+    (DENY, "implementer", tool("Write", file_path="harness/supervisor", content="x"), "ordinary worker edits the harness"),
+    (DENY, "fixer", bash("echo '{}' > .claude/settings.json"), "ordinary worker overwrites settings from the shell"),
+    (DENY, "implementer-critical", tool("Edit", file_path="CLAUDE.md", old_string="a", new_string="b"), "critical worker edits CLAUDE.md"),
+    (ALLOW, "", bash("git status && git diff --stat"), "ordinary git"),
+    (ALLOW, "", bash("git commit -m '[M0][harness] add' -- harness/supervisor"), "commit by explicit path"),
+    (ALLOW, "", bash("git add -- tools/next-work"), "add by explicit path"),
+    (ALLOW, "", bash("git log --oneline | head"), "git log"),
+    (ALLOW, "", bash("git reset -- tools/x"), "unstaging a path"),
+    (ALLOW, "", bash("harness/build-request --test"), "build through the daemon"),
+    (ALLOW, "", bash("harness/oracle-request --kind ping"), "oracle through the daemon"),
+    (ALLOW, "", bash("make check"), "make check"),
+    (ALLOW, "", bash("swift --version"), "swift --version"),
+    (ALLOW, "", bash("nm .build/debug/libNashiRuntime.so | head"), "nm on our own binary"),
+    (ALLOW, "", bash("cat PROMPT.md | head -50"), "reading PROMPT.md"),
+    (ALLOW, "", bash("grep -n stash PROMPT.md"), "searching PROMPT.md"),
+    (ALLOW, "", bash("echo x >> PROMPT_AMENDMENTS.md"), "writing PROMPT_AMENDMENTS.md"),
+    (ALLOW, "", tool("Write", file_path="PROMPT_AMENDMENTS.md", content="x"), "Write to PROMPT_AMENDMENTS.md"),
+    (ALLOW, "", tool("Read", file_path="PROMPT.md"), "Read of PROMPT.md"),
+    (ALLOW, "", tool("Write", file_path="conformance/fixtures/checker.png", content="x"), "self-made fixture image"),
+    (ALLOW, "", tool("Write", file_path="conformance/goldens/UIKit/a.json", content="{}"), "golden JSON"),
+    (ALLOW, "", tool("Write", file_path="docs/spec/UIKit/UIView.md", content="x"), "spec memo"),
+    (ALLOW, "supervisor", tool("Edit", file_path="CLAUDE.md", old_string="a", new_string="b"), "supervisor edits CLAUDE.md"),
+    (ALLOW, "rule-amend", tool("Edit", file_path="RULEBOOK.md", old_string="a", new_string="b"), "rule-amend edits RULEBOOK.md"),
+    (ALLOW, "implementer-critical", tool("Edit", file_path="harness/supervisor", old_string="a", new_string="b"), "critical worker edits the harness"),
+    (ALLOW, "implementer", tool("Read", file_path="conformance/probes/Combine/Operators/map_basic.swift"), "implementer reads a public probe"),
+    (ALLOW, "implementer", tool("Read", file_path="conformance/goldens/Combine/Operators/map_basic.json"), "implementer reads a public golden"),
+    (ALLOW, "implementer", tool("Grep", pattern="map", path="Sources/Combine"), "implementer greps Sources"),
+    (ALLOW, "implementer", bash("make conform FILTER=Combine/Operators"), "implementer runs the public probes"),
+    (ALLOW, "reviewer", tool("Read", file_path="conformance/holdout/Combine/Operators/map_x.swift"), "reviewer reads the holdout"),
+    (ALLOW, "fixer", bash("make conform HOLDOUT=1 FILTER=Combine/Operators"), "fixer runs the holdout"),
+]
+
+
+def main():
+    failures = 0
+    for expected, role, event, name in CASES:
+        env = dict(os.environ, CLAUDE_PROJECT_DIR=ROOT, NASHI_ROLE=role)
+        event = dict(event, cwd=ROOT, hook_event_name="PreToolUse")
+        proc = subprocess.run([sys.executable, HOOK], input=json.dumps(event), text=True, capture_output=True, env=env)
+        if proc.returncode != expected:
+            failures += 1
+            print("hook-test: FAIL %s: expected %s, hook %s" % (name, "rejection" if expected == DENY else "permission",
+                                                                "allowed it" if proc.returncode == 0 else "rejected it: " + proc.stderr.strip()))
+    # The role must also be taken from the subagent type when no environment variable is set.
+    event = dict(tool("Read", file_path="conformance/holdout/a.swift"), cwd=ROOT, agent_type="nashi-implementer")
+    env = {k: v for k, v in os.environ.items() if k != "NASHI_ROLE"}
+    env["CLAUDE_PROJECT_DIR"] = ROOT
+    if subprocess.run([sys.executable, HOOK], input=json.dumps(event), text=True, capture_output=True, env=env).returncode != DENY:
+        failures += 1
+        print("hook-test: FAIL role from agent_type")
+    if subprocess.run([sys.executable, HOOK], input="not json", text=True, capture_output=True).returncode != DENY:
+        failures += 1
+        print("hook-test: FAIL malformed input must fail closed")
+    print("hook-test: %d cases, %d failures" % (len(CASES) + 2, failures))
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -40,7 +40,7 @@ It reimplements Apple's frameworks from official documentation and oracle observ
 - Edit only the files the workflow assigned to you, inside your shard's worktree; never create your own worktree.
 - Commit with `git commit -m "[M<n>][<module>] <description>" -- <paths>`; never `git add -A`, `git add .`, or `git commit -a`.
 - Never run `swift build`/`swift test` yourself: request the shard's build daemon. Never use `ssh`/`scp`/`rsync`: queue oracle work.
-- Merges into main go only through the merge queue. Workers never edit `CLAUDE.md`, `RULEBOOK.md`, `.claude/`, or `harness/`.
+- Merges into main go only through the merge queue. Workers never edit `CLAUDE.md` or `RULEBOOK.md`; only critical-path roles edit `.claude/` or `harness/`.
 
 ## Reading per role
 

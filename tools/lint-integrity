@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Static integrity checks (PROMPT.md §2.3, §7.5 item 5, §7.8, §8.3).
+
+ 1. Sources/ must not refer to probes, goldens, or the conformance tree.
+ 2. Nashi's Swift sources start with the SPDX header.
+ 3. No image files in conformance/ (outside fixtures/) or docs/, tracked or not.
+ 4. .claude/settings.json and the hook keep every required restriction.
+ 5. Apple-named modules expose no public symbol missing from api-docs/<Module>.json.
+ 6. Long comment blocks that argue for a workaround are rejected.
+"""
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+IMAGE = re.compile(r"\.(png|jpe?g|gif|webp|heic|heif|tiff?|bmp)$", re.I)
+TEST_DEPENDENCE = re.compile(r"\bprobe_[A-Za-z0-9]+_|conformance/|\bgoldens?\b|\bholdout\b|ProbeKit|\bPASSING\.txt\b", re.I)
+EXCUSE = re.compile(r"\b(workaround|hack|temporar|for now|special[- ]case|to make the (test|probe)s? pass)", re.I)
+NASHI_MODULES = re.compile(r"^(Nashi|nashi|ObjCRuntime$)")
+REQUIRED_DENY = [
+    "Bash(git stash:*)", "Bash(git reset --hard:*)", "Bash(git clean:*)", "Bash(git push:*)",
+    "Bash(git rebase:*)", "Bash(git commit --amend:*)", "Bash(git filter-branch:*)", "Bash(git filter-repo:*)",
+    "Bash(ssh:*)", "Bash(scp:*)", "Bash(rsync:*)", "Bash(swift build:*)", "Edit(/PROMPT.md)",
+]
+REQUIRED_MODELS = ["claude-fable-5-2", "claude-opus-5-5"]
+HOOK_COMMAND = 'python3 "${CLAUDE_PROJECT_DIR}/.claude/hooks/pretool.py"'
+HOOK_TOOLS = {"Bash", "Write", "Edit", "MultiEdit", "NotebookEdit", "Read", "Grep", "Glob"}
+DECLARATION = re.compile(
+    r"^\s*(?:@[\w().:, \"]+\s+)*(?:public|open)\s+(?:(?:final|static|class|override|mutating|nonmutating|convenience|required|indirect|nonisolated|lazy|weak|unowned)\s+)*"
+    r"(?:class|struct|enum|protocol|actor|typealias|func|var|let|case|associatedtype)\s+`?([A-Za-z_][A-Za-z0-9_]*)`?")
+
+
+def walk(top, suffixes=None):
+    for base, dirs, files in os.walk(os.path.join(ROOT, top)):
+        dirs[:] = [d for d in dirs if d not in {".build", ".git"}]
+        for name in sorted(files):
+            if suffixes is None or name.endswith(suffixes):
+                yield os.path.join(base, name)
+
+
+def check_sources(errors):
+    for path in walk("Sources", (".swift", ".c", ".h", ".m", ".mm", ".cpp")):
+        relative = os.path.relpath(path, ROOT)
+        with open(path, errors="replace") as f:
+            lines = f.read().splitlines()
+        apple_licensed = relative.startswith("Sources/ObjCRuntime/objc4/")
+        if not apple_licensed and not any("SPDX-License-Identifier: Apache-2.0" in l for l in lines[:3]):
+            errors.append("%s: missing SPDX-License-Identifier: Apache-2.0 header" % relative)
+        run = []
+        for number, line in enumerate(lines + [""], 1):
+            if TEST_DEPENDENCE.search(line) and not apple_licensed:
+                errors.append("%s:%d: Sources/ must not depend on probes, goldens, or test inputs (§2.3.1)" % (relative, number))
+            stripped = line.strip()
+            if stripped.startswith("//") and not stripped.startswith("///"):
+                run.append(stripped)
+                continue
+            if len(run) >= 6 and EXCUSE.search(" ".join(run)):
+                errors.append("%s:%d: long comment justifying a workaround (§2.3.5)" % (relative, number - 1))
+            run = []
+    for top in ("Tests", "conformance/ProbeKit", "fuzz"):
+        for path in walk(top, (".swift",)):
+            with open(path, errors="replace") as f:
+                if "SPDX-License-Identifier: Apache-2.0" not in f.read(300):
+                    errors.append("%s: missing SPDX-License-Identifier: Apache-2.0 header" % os.path.relpath(path, ROOT))
+
+
+def check_images(errors):
+    for top in ("conformance", "docs"):
+        for path in walk(top):
+            relative = os.path.relpath(path, ROOT)
+            if IMAGE.search(relative) and not relative.startswith("conformance/fixtures/"):
+                errors.append("%s: image bodies must not be kept in the repository (§7.8)" % relative)
+    for name in ("README.md",):
+        path = os.path.join(ROOT, name)
+        if os.path.exists(path):
+            with open(path) as f:
+                if re.search(r"!\[[^\]]*\]\(|<img\b", f.read()) and not os.path.isdir(os.path.join(ROOT, "docs", "sample")):
+                    errors.append("%s: images are limited to self-made samples rendered by Nashi (§8.2)" % name)
+
+
+def check_settings(errors):
+    path = os.path.join(ROOT, ".claude", "settings.json")
+    try:
+        with open(path) as f:
+            settings = json.load(f)
+    except (OSError, ValueError) as error:
+        errors.append(".claude/settings.json: unreadable (%s)" % error)
+        return
+    if settings.get("availableModels") != REQUIRED_MODELS:
+        errors.append(".claude/settings.json: availableModels must be exactly %s (§4.4.1)" % REQUIRED_MODELS)
+    if settings.get("model") not in REQUIRED_MODELS:
+        errors.append(".claude/settings.json: model must be one of %s" % REQUIRED_MODELS)
+    permissions = settings.get("permissions", {})
+    for rule in REQUIRED_DENY:
+        if rule not in permissions.get("deny", []):
+            errors.append(".claude/settings.json: deny rule %s is missing (§8.3)" % rule)
+    for rule in permissions.get("allow", []):
+        if re.match(r"Bash\((git (stash|clean|push|rebase|reset)|ssh|scp|rsync|swift (build|test|run))", rule) or "PROMPT.md" in rule:
+            errors.append(".claude/settings.json: allow rule %s weakens a prohibition" % rule)
+    if permissions.get("defaultMode") == "bypassPermissions" or settings.get("disableAllHooks"):
+        errors.append(".claude/settings.json: hooks and permissions must stay enabled")
+    covered = set()
+    for entry in settings.get("hooks", {}).get("PreToolUse", []):
+        if any(h.get("type") == "command" and h.get("command") == HOOK_COMMAND for h in entry.get("hooks", [])):
+            covered |= set(entry.get("matcher", "").split("|"))
+    if not HOOK_TOOLS <= covered:
+        errors.append(".claude/settings.json: the pre-tool-use hook must cover %s" % sorted(HOOK_TOOLS - covered))
+    local = os.path.join(ROOT, ".claude", "settings.local.json")
+    if os.path.exists(local):
+        errors.append(".claude/settings.local.json must not exist; it could override the restrictions")
+    if not os.access(os.path.join(ROOT, ".claude", "hooks", "pretool.py"), os.R_OK):
+        errors.append(".claude/hooks/pretool.py is missing")
+    agents = os.path.join(ROOT, ".claude", "agents")
+    if os.path.isdir(agents):
+        for name in sorted(os.listdir(agents)):
+            with open(os.path.join(agents, name)) as f:
+                model = re.search(r"^model:\s*(\S+)", f.read(), re.M)
+            if not model or model.group(1) not in REQUIRED_MODELS:
+                errors.append(".claude/agents/%s: model must be one of %s (§4.4.1)" % (name, REQUIRED_MODELS))
+    workflows = os.path.join(ROOT, ".claude", "workflows")
+    if os.path.isdir(workflows):
+        for name in sorted(os.listdir(workflows)):
+            with open(os.path.join(workflows, name)) as f:
+                text = f.read()
+            if re.search(r"Date\.now|Math\.random|new Date\(\)", text):
+                errors.append(".claude/workflows/%s: workflows must not use the current time or random numbers (§4.3)" % name)
+            for call in re.finditer(r"\bagent\(", text):
+                depth, end = 0, call.end()
+                while end < len(text):
+                    depth += text[end] in "([{"
+                    depth -= text[end] in ")]}"
+                    if depth < 0:
+                        break
+                    end += 1
+                if not re.search(r"\.\.\.\(?[^)]*ROLES\.\w+", text[call.end():end]):
+                    line = text.count("\n", 0, call.start()) + 1
+                    errors.append(".claude/workflows/%s:%d: agent() must take its model and agent type from ROLES (§4.4.1)" % (name, line))
+            table = re.search(r"^const ROLES = \{(.*?)^\}", text, re.S | re.M)
+            constants = dict(re.findall(r"^const (FABLE|OPUS) = '([^']+)'", text, re.M))
+            if any(constants.get(k, v) != v for k, v in (("FABLE", REQUIRED_MODELS[0]), ("OPUS", REQUIRED_MODELS[1]))):
+                errors.append(".claude/workflows/%s: FABLE and OPUS must name the two permitted models" % name)
+            for entry in re.findall(r"^\s+\w+: \{([^}]*)\}", table.group(1) if table else "", re.M):
+                if not re.search(r"model: (FABLE|OPUS)\b", entry) or "agentType: 'nashi-" not in entry:
+                    errors.append(".claude/workflows/%s: every ROLES entry needs model: FABLE|OPUS and a nashi- agent type" % name)
+            if not table:
+                errors.append(".claude/workflows/%s: no ROLES table" % name)
+
+
+def check_public_symbols(errors):
+    sources = os.path.join(ROOT, "Sources")
+    if not os.path.isdir(sources):
+        return
+    for module in sorted(os.listdir(sources)):
+        if NASHI_MODULES.match(module) or not os.path.isdir(os.path.join(sources, module)):
+            continue
+        documented = None
+        api_path = os.path.join(ROOT, "api-docs", module + ".json")
+        if os.path.exists(api_path):
+            with open(api_path) as f:
+                documented = {re.split(r"[.(]", s["name"].split(".")[-1])[0] for s in json.load(f)["symbols"]}
+        for path in walk(os.path.join("Sources", module), (".swift",)):
+            with open(path, errors="replace") as f:
+                for number, line in enumerate(f, 1):
+                    m = DECLARATION.match(line)
+                    if not m:
+                        continue
+                    if documented is None:
+                        errors.append("%s:%d: public symbol in a module without api-docs/%s.json (§7.5)" % (os.path.relpath(path, ROOT), number, module))
+                        break
+                    if m.group(1) not in documented:
+                        errors.append("%s:%d: public symbol %s is not in api-docs/%s.json (§7.5)" % (os.path.relpath(path, ROOT), number, m.group(1), module))
+
+
+def main():
+    errors = []
+    check_sources(errors)
+    check_images(errors)
+    check_settings(errors)
+    check_public_symbols(errors)
+    for error in errors:
+        print("lint-integrity: " + error)
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

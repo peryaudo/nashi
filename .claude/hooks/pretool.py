@@ -34,8 +34,22 @@ EXTRACT_ON_SDK = {
 }
 REMOTE_TOOLS = {"ssh", "scp", "rsync", "sftp", "mosh", "autossh", "sshpass"}
 WRITE_CMDS = {"tee", "mv", "cp", "rm", "truncate", "dd", "chmod", "chown", "ln", "install", "touch", "unlink", "shred", "patch", "rsync"}
-WORKER_PROTECTED = re.compile(r"(^|/)(CLAUDE\.md|RULEBOOK\.md|\.claude/|harness/)")
+RULES_PROTECTED = re.compile(r"(^|/)(CLAUDE\.md|RULEBOOK\.md)$")
+HARNESS_PROTECTED = re.compile(r"(^|/)(\.claude/|harness/)")
 PRIVILEGED_ROLES = {"", "supervisor", "rule-amend"}
+
+
+def protected_for(role):
+    """Pattern of paths the role must not modify, or None (PROMPT.md §8.3, §4.4.2)."""
+    if role in PRIVILEGED_ROLES:
+        return None
+    if role.endswith("-critical"):
+        return RULES_PROTECTED
+    return re.compile(RULES_PROTECTED.pattern + "|" + HARNESS_PROTECTED.pattern)
+
+
+def is_implementer(role):
+    return role.startswith("implementer")
 SEPARATORS = {";", "&&", "||", "|", "&", "|&", "(", ")", "{", "}", "\n", "!", "do", "then", "else"}
 WRAPPERS = {"sudo", "env", "command", "exec", "nohup", "time", "nice", "ionice", "timeout", "xargs", "stdbuf", "setsid", "builtin", "caffeinate"}
 
@@ -64,7 +78,8 @@ def rel(path, event):
         real_root = os.path.realpath(root)
         real = os.path.realpath(p)
         if real == real_root or real.startswith(real_root + os.sep):
-            return os.path.relpath(real, real_root)
+            r = os.path.relpath(real, real_root)
+            return re.sub(r"^\.worktrees/[^/]+(/|$)", "", r) or "."
     except OSError:
         pass
     return p
@@ -168,7 +183,7 @@ def check_git(args):
         deny("blanket checkout/restore discards others' work and is prohibited (PROMPT.md §2.4).")
     if sub == "remote" and rest and rest[0] in {"add", "set-url"}:
         deny("adding or changing remotes is prohibited; nothing is published (PROMPT.md §2.4).")
-    if sub == "worktree" and rest and rest[0] in {"add", "remove", "prune", "move"} and os.environ.get("NASHI_HARNESS") != "1":
+    if sub == "worktree" and rest and rest[0] in {"add", "remove", "prune", "move"}:
         deny("worktrees are managed by harness/shards only (PROMPT.md §4.5).")
 
 
@@ -228,7 +243,7 @@ def check_bash(event, role):
         deny("PROMPT.md must not be modified (PROMPT.md §2.4). Write interpretations in PROMPT_AMENDMENTS.md.")
     if writes_file(command, commands, IMAGE_PATH):
         deny("image files must not be written into conformance/ or docs/ (PROMPT.md §7.8). Only conformance/fixtures/ may hold self-made test inputs.")
-    if role == "implementer":
+    if is_implementer(role):
         if re.search(r"holdout", command, re.I):
             deny("implementers must not read or run the holdout (PROMPT.md §7.4).")
         for words in commands:
@@ -238,8 +253,9 @@ def check_bash(event, role):
                     r = rel(a, event) if not a.startswith("-") else None
                     if r in {".", "conformance", "conformance/goldens"} or a in {"*", "conformance/*", "conformance/goldens/*", "**"}:
                         deny("implementers must scope file commands below conformance/probes, conformance/goldens/<Module>, or Sources/ so the holdout is not read (PROMPT.md §7.4).")
-    if role not in PRIVILEGED_ROLES and writes_file(command, commands, WORKER_PROTECTED):
-        deny("workers must not edit CLAUDE.md, RULEBOOK.md, .claude/, or harness/ (PROMPT.md §8.3).")
+    protected = protected_for(role)
+    if protected and writes_file(command, commands, protected):
+        deny("this role must not edit CLAUDE.md or RULEBOOK.md, and only critical-path roles edit .claude/ or harness/ (PROMPT.md §8.3).")
 
 
 def check_write(event, role, path):
@@ -250,9 +266,10 @@ def check_write(event, role, path):
         deny("image files must not be written into conformance/ or docs/ (PROMPT.md §7.8).")
     if os.path.basename(r) == "AGENTS.md":
         deny("AGENTS.md must not be created (PROMPT.md §8.3).")
-    if role not in PRIVILEGED_ROLES and WORKER_PROTECTED.search(r):
-        deny("workers must not edit CLAUDE.md, RULEBOOK.md, .claude/, or harness/ (PROMPT.md §8.3).")
-    if role == "implementer" and HOLDOUT_PATH.search(r):
+    protected = protected_for(role)
+    if protected and protected.search(r):
+        deny("this role must not edit CLAUDE.md or RULEBOOK.md, and only critical-path roles edit .claude/ or harness/ (PROMPT.md §8.3).")
+    if is_implementer(role) and HOLDOUT_PATH.search(r):
         deny("implementers must not touch the holdout (PROMPT.md §7.4).")
 
 
@@ -260,7 +277,7 @@ def check_read(event, role, path, recursive):
     r = rel(path, event) if path else "."
     if SDK_PATH.search(path or ""):
         deny("reading or searching the Apple SDK, Xcode, or simulator runtime is prohibited (PROMPT.md §2.1 item 2).")
-    if role == "implementer":
+    if is_implementer(role):
         if HOLDOUT_PATH.search(r) or HOLDOUT_PATH.search(r + "/"):
             deny("implementers must not read conformance/holdout/ or its goldens (PROMPT.md §7.4).")
         if recursive and r in {".", "conformance", "conformance/goldens"}:
@@ -286,7 +303,7 @@ def main():
     elif tool in {"Grep", "Glob"}:
         check_read(event, role, inp.get("path") or "", True)
         pattern = (inp.get("glob") or "") + " " + (inp.get("pattern") or "" if tool == "Glob" else "")
-        if role == "implementer" and re.search(r"holdout", pattern, re.I):
+        if is_implementer(role) and re.search(r"holdout", pattern, re.I):
             deny("implementers must not read conformance/holdout/ or its goldens (PROMPT.md §7.4).")
         if SDK_PATH.search(pattern):
             deny("reading or searching the Apple SDK, Xcode, or simulator runtime is prohibited (PROMPT.md §2.1 item 2).")

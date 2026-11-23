@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Ask this worktree's build daemon for a build (PROMPT.md §4.5).
+
+Usage: harness/build-request [--test] [--filter <pattern>] [--json] [--timeout <seconds>]
+Exit codes: 0 success, 1 tests failed, 3 build failed, 4 the daemon did not answer.
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+import uuid
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--test", action="store_true")
+    parser.add_argument("--filter")
+    parser.add_argument("--json", action="store_true")
+    parser.add_argument("--timeout", type=float, default=3600)
+    args = parser.parse_args()
+    if args.filter:
+        args.test = True
+    wt = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip()
+    here = os.path.dirname(os.path.abspath(__file__))
+    state = os.path.join(wt, ".harness", "build")
+    for d in ("requests", "results", "logs"):
+        os.makedirs(os.path.join(state, d), exist_ok=True)
+    request_id = "%015d-%s" % (time.time_ns() // 1000000, uuid.uuid4().hex[:8])
+    tmp = os.path.join(state, "requests", request_id + ".tmp")
+    with open(tmp, "w") as f:
+        json.dump({"id": request_id, "test": args.test, "filter": args.filter}, f)
+    os.rename(tmp, os.path.join(state, "requests", request_id + ".json"))
+    start = ". '%s/env.sh' && exec '%s/build-daemon'" % (here, here)
+    with open(os.path.join(state, "daemon.log"), "a") as log:
+        subprocess.Popen(["bash", "-c", start], cwd=wt, stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True)
+    result_path = os.path.join(state, "results", request_id + ".json")
+    deadline = time.monotonic() + args.timeout
+    while not os.path.exists(result_path):
+        if time.monotonic() > deadline:
+            print("build-request: no answer from the build daemon within %ds (see %s)" % (args.timeout, os.path.join(state, "daemon.log")), file=sys.stderr)
+            return 4
+        time.sleep(0.2)
+    with open(result_path) as f:
+        result = json.load(f)
+    if args.json:
+        json.dump(result, sys.stdout, indent=1)
+        print()
+    else:
+        errors = [d for d in result["diagnostics"] if d["severity"] == "error"]
+        warnings = [d for d in result["diagnostics"] if d["severity"] == "warning"]
+        for d in errors + warnings[:20]:
+            print("%s:%d:%d: %s: %s" % (d["file"], d["line"], d["column"], d["severity"], d["message"]))
+        if result["tail"]:
+            print(result["tail"], end="")
+        status = "ok" if result["ok"] else ("build failed" if not result["build_ok"] else "tests failed")
+        print("build-request: %s (%d errors, %d warnings; log %s)" % (status, len(errors), len(warnings), result["log"]))
+    if not result["build_ok"]:
+        return 3
+    return 0 if result["ok"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,24 @@
+.build/
+.worktrees/
+.harness/
+.nashi/
+apps/*/src/
+oracle/results/
+oracle/cache/
+harness/state/
+*.pyc
+__pycache__/
+# Image bodies never go into git (PROMPT.md §7.8); self-made fixtures are the only exception.
+conformance/**/*.png
+conformance/**/*.jpg
+conformance/**/*.jpeg
+conformance/**/*.gif
+conformance/**/*.webp
+docs/**/*.png
+docs/**/*.jpg
+docs/**/*.jpeg
+docs/**/*.gif
+docs/**/*.webp
+!conformance/fixtures/**
+oracle/queue/*.json
+oracle/queue/*.tmp

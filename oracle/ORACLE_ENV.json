@@ -1,0 +1,25 @@
+{
+  "pinned_on": "2026-11-23",
+  "xcode": { "version": "26.3", "build": "17C529" },
+  "macos": { "version": "15.7.4", "build": "24G517" },
+  "oracle_swift": "6.2.4",
+  "runtime": {
+    "name": "iOS 26.2",
+    "version": "26.2",
+    "build": "23C54",
+    "identifier": "com.apple.CoreSimulator.SimRuntime.iOS-26-2"
+  },
+  "device": {
+    "name": "iPhone 17",
+    "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17",
+    "simulator_name": "Nashi-Oracle-iPhone-17"
+  },
+  "locale": "en_US_POSIX",
+  "timezone": "UTC",
+  "linux_swift": "6.4.3",
+  "test_fonts": {
+    "family": "BIZ UDGothic",
+    "regular": { "file": "conformance/fonts/BIZUDGothic-Regular.ttf", "sha256": "1e190f86ee44b54e999a02c3cd34c4fd4805aa1e9b08849332c3b573c8c869fc" },
+    "bold": { "file": "conformance/fonts/BIZUDGothic-Bold.ttf", "sha256": "d4ac5302ab946ef8b81c6a11afc6ed553b4b4d4964ead16460fb53168e4724ae" }
+  }
+}

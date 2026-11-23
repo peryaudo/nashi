@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Build daemon for one worktree (PROMPT.md §4.5).
+
+The only process allowed to run the Swift build. It batches the pending
+requests in <worktree>/.harness/build/requests/, builds once, optionally runs
+the tests once, and writes one result per request to .harness/build/results/.
+Started on demand by harness/build-request; exits after 30 idle minutes.
+"""
+import fcntl
+import glob
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+WT = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip()
+HARNESS = os.path.dirname(os.path.abspath(__file__))
+STATE = os.path.join(WT, ".harness", "build")
+REQUESTS = os.path.join(STATE, "requests")
+RESULTS = os.path.join(STATE, "results")
+LOGS = os.path.join(STATE, "logs")
+IDLE_LIMIT = 30 * 60
+DIAGNOSTIC = re.compile(r"^(?P<file>[^:\s][^:]*):(?P<line>\d+):(?P<column>\d+): (?P<severity>error|warning): (?P<message>.*)$")
+
+
+def run(args, log_path):
+    with open(log_path, "a") as log:
+        log.write("$ " + " ".join(args) + "\n")
+        log.flush()
+        proc = subprocess.run([os.path.join(HARNESS, "limited")] + args, cwd=WT, stdout=log, stderr=subprocess.STDOUT)
+    return proc.returncode
+
+
+def diagnostics(log_path):
+    seen, out = set(), []
+    with open(log_path, errors="replace") as log:
+        for line in log:
+            m = DIAGNOSTIC.match(line.rstrip("\n"))
+            if not m:
+                continue
+            d = m.groupdict()
+            d["file"] = os.path.relpath(d["file"], WT) if os.path.isabs(d["file"]) else d["file"]
+            d["line"], d["column"] = int(d["line"]), int(d["column"])
+            key = (d["file"], d["line"], d["column"], d["message"])
+            if key not in seen:
+                seen.add(key)
+                out.append(d)
+    return out
+
+
+def tail(log_path, lines=40):
+    with open(log_path, errors="replace") as log:
+        return "".join(log.readlines()[-lines:])
+
+
+def process(batch):
+    stamp = min(os.path.basename(p) for p in batch)[:-5]
+    log_path = os.path.join(LOGS, stamp + ".log")
+    requests = []
+    for path in batch:
+        with open(path) as f:
+            requests.append((path, json.load(f)))
+    want_tests = any(r.get("test") for _, r in requests)
+    filters = sorted({r["filter"] for _, r in requests if r.get("test") and r.get("filter")})
+    unfiltered = any(r.get("test") and not r.get("filter") for _, r in requests)
+    build_rc = run(["swift", "build"] + (["--build-tests"] if want_tests else []), log_path)
+    test_rc = None
+    if want_tests and build_rc == 0:
+        test_args = ["swift", "test", "--skip-build"]
+        if not unfiltered:
+            for f in filters:
+                test_args += ["--filter", f]
+        test_rc = run(test_args, log_path)
+    diags = diagnostics(log_path)
+    for path, req in requests:
+        tests_ok = None if not req.get("test") else (build_rc == 0 and test_rc == 0)
+        failed = build_rc != 0 or tests_ok is False
+        result = {
+            "id": req["id"],
+            "build_ok": build_rc == 0,
+            "tests_ok": tests_ok,
+            "ok": not failed,
+            "diagnostics": diags,
+            "log": log_path,
+            "tail": tail(log_path) if failed else "",
+        }
+        tmp = os.path.join(RESULTS, req["id"] + ".tmp")
+        with open(tmp, "w") as f:
+            json.dump(result, f, indent=1)
+        os.rename(tmp, os.path.join(RESULTS, req["id"] + ".json"))
+        os.remove(path)
+
+
+def main():
+    for d in (REQUESTS, RESULTS, LOGS):
+        os.makedirs(d, exist_ok=True)
+    lock = open(os.path.join(STATE, "lock"), "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        return 0
+    with open(os.path.join(STATE, "daemon.pid"), "w") as f:
+        f.write(str(os.getpid()))
+    idle_since = time.monotonic()
+    while True:
+        batch = sorted(glob.glob(os.path.join(REQUESTS, "*.json")))
+        if batch:
+            time.sleep(0.3)  # let requests written at the same moment join the batch
+            process(sorted(glob.glob(os.path.join(REQUESTS, "*.json"))))
+            idle_since = time.monotonic()
+        elif time.monotonic() - idle_since > IDLE_LIMIT:
+            return 0
+        else:
+            time.sleep(0.3)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

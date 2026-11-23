@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
+# Last action of a supervisor cycle (PROMPT.md §4.2 step 6): log usage, then write the marker
+# that harness/supervisor waits for.
+# Usage: harness/cycle-done <cycle-number> [--sleep-until <epoch seconds>] [--stopped]
+set -euo pipefail
+cd "$(dirname "$0")/.."
+. harness/env.sh
+n="${1:?cycle number}"
+shift
+sleep_until=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --sleep-until) sleep_until="$2"; shift 2 ;;
+    --stopped) touch "$NASHI_STATE/stopped"; shift ;;
+    *) echo "usage: harness/cycle-done <n> [--sleep-until <epoch>] [--stopped]" >&2; exit 2 ;;
+  esac
+done
+tools/usage-log --cycle "$n"
+printf '{"cycle": %s, "sleep_until": %s}\n' "$n" "$sleep_until" > "$NASHI_STATE/cycle-$n.done"
+echo "cycle $n marked done"

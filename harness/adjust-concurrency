@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Adjust agent concurrency from the time lost to usage limits (PROMPT.md §4.2, §4.5).
+
+Reads harness/usage.jsonl. If the latest cycle spent more than 30% of its time
+waiting on limits, the concurrency is halved (minimum 2 agents in 1 shard). If the
+last three cycles each stayed below 5%, it is multiplied by 1.5, up to the cap:
+4 shards x 16 agents, and never more agents than CPU cores.
+"""
+import json
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CONFIG = os.path.join(ROOT, "harness", "concurrency.json")
+USAGE = os.path.join(ROOT, "harness", "usage.jsonl")
+
+
+def wait_fraction(record):
+    total = record.get("elapsed_seconds", 0) + record.get("limit_wait_seconds", 0)
+    return record.get("limit_wait_seconds", 0) / total if total > 0 else 0.0
+
+
+def main():
+    with open(CONFIG) as f:
+        config = json.load(f)
+    records = []
+    if os.path.exists(USAGE):
+        with open(USAGE) as f:
+            records = [json.loads(line) for line in f if line.strip()]
+    if not records:
+        return
+    cap = min(64, os.cpu_count() or 2)
+    agents = config["agents"]
+    if wait_fraction(records[-1]) > 0.30:
+        agents = max(2, agents // 2)
+    elif len(records) >= 3 and all(wait_fraction(r) < 0.05 for r in records[-3:]):
+        since = config.get("raised_at_cycle", 0)
+        if records[-1].get("cycle", 0) - since >= 3:
+            agents = min(cap, max(agents + 1, int(agents * 1.5)))
+            config["raised_at_cycle"] = records[-1].get("cycle", 0)
+    if agents != config["agents"]:
+        print("concurrency: agents %d -> %d" % (config["agents"], agents))
+        config["agents"] = agents
+        config["shards"] = min(4, max(1, (agents + 15) // 16))
+        with open(CONFIG, "w") as f:
+            json.dump(config, f)
+            f.write("\n")
+
+
+if __name__ == "__main__":
+    main()

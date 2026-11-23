@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
+# Manages the shard worktrees (PROMPT.md §4.5). The only place worktrees are created.
+# Usage: harness/shards init | sync | status | path <n> | clean-caches
+set -euo pipefail
+. "$(dirname "$0")/env.sh"
+cd "$NASHI_ROOT"
+count=$(python3 -c "import json;print(json.load(open('harness/concurrency.json'))['shards'])")
+
+case "${1:-status}" in
+  init)
+    for i in $(seq 0 $((count - 1))); do
+      dir=".worktrees/shard-$i"
+      if [ ! -d "$dir" ]; then
+        if git show-ref --verify --quiet "refs/heads/shard-$i"; then
+          git worktree add -q "$dir" "shard-$i"
+        else
+          git worktree add -q -b "shard-$i" "$dir" main
+        fi
+      fi
+      echo "$NASHI_ROOT/$dir"
+    done
+    ;;
+  sync)
+    # Bring every shard up to date with main. A shard with unmerged work gets a merge commit.
+    for dir in .worktrees/shard-*; do
+      [ -d "$dir" ] || continue
+      if ! git -C "$dir" merge -q --no-edit main; then
+        git -C "$dir" merge --abort || true
+        echo "shards: $dir conflicts with main; resolve inside the shard" >&2
+        exit 1
+      fi
+    done
+    ;;
+  status)
+    for dir in .worktrees/shard-*; do
+      [ -d "$dir" ] || continue
+      echo "$dir ahead=$(git rev-list --count main.."$(basename "$dir")") dirty=$(git -C "$dir" status --porcelain | wc -l)"
+    done
+    ;;
+  path)
+    echo "$NASHI_ROOT/.worktrees/shard-${2:?shard number}"
+    ;;
+  clean-caches)
+    # Called by the supervisor when free disk space falls below 10%.
+    for dir in . .worktrees/*; do
+      [ -d "$dir/.build" ] && rm -rf "$dir/.build"
+    done
+    ;;
+  *)
+    echo "usage: harness/shards init|sync|status|path <n>|clean-caches" >&2
+    exit 2
+    ;;
+esac

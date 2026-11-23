@@ -1,0 +1,52 @@
+# RULEBOOK
+
+One sentence per rule. Every worker reads this before working. Rules are added by the supervisor and
+the `rule-amend` workflow when the same review finding recurs (PROMPT.md §4.4); the section in
+parentheses is where the rule comes from.
+
+## Sources of truth
+
+- R1. Take every fact about Apple behavior from the official documentation, Apple's official OSS, or an oracle observation, and cite which one in the spec memo (§2.1.4).
+- R2. When the documentation and the simulator disagree, implement what the simulator does, even if it looks like a bug (§3).
+- R3. Write spec memos in your own words with URLs, and never paste documentation text (§2.1.5).
+- R4. Never read, search, or copy SDK headers, `.swiftinterface`, or `.tbd` files, and never run symbol-extraction tools on Apple software (§2.1.2).
+- R5. Never look at or borrow from third-party reimplementations of Apple frameworks (§2.2.1).
+- R6. Do not implement an API that has no documentation page; record it in `docs/known-gaps.md` (§3).
+
+## Implementation
+
+- R7. Start every Nashi source file with `SPDX-License-Identifier: Apache-2.0` (§2.2).
+- R8. Give a declared but unimplemented API the body `nashiUnimplemented()` and nothing else (§2.3.2).
+- R9. Never return a made-up value or silently do nothing where real behavior is missing (§2.3.2).
+- R10. Never branch on a probe name, a golden value, or a specific test input under `Sources/` (§2.3.1).
+- R11. Fix the cause in the implementation; never edit a probe or a golden to make it pass (§2.3.3).
+- R12. If a piece of code needs a paragraph to justify it, redesign it instead of writing the paragraph (§2.3.5).
+- R13. Expose no public symbol that is missing from `api-docs/<Module>.json` (§7.5).
+- R14. Use an allowlisted FOSS library for generic machinery, and write yourself only the layer that matches Apple's API shape and behavior (§2.2.2).
+- R15. Record every new dependency in `THIRD_PARTY_NOTICES.md` and an ADR before using it (§2.2.7).
+- R16. Until M2 is complete, write only pure Swift that builds with the unmodified official toolchain (§6.3).
+- R17. Drive time only through the virtual clock; never read the wall clock in framework code (§8 L3).
+
+## Probes
+
+- R18. Name a probe function `probe_` plus its path with `/` replaced by `_`, so `Combine/Operators/map_basic` is `probe_Combine_Operators_map_basic` (§7.1).
+- R19. Make one probe check exactly one behavior and finish within one second (§7.1).
+- R20. Never depend on the current time, random numbers, the network, locale or time-zone defaults, or absolute paths in a probe; set locale and time zone explicitly (§7.1).
+- R21. Advance time in a probe with the virtual clock or by driving the RunLoop explicitly, never by sleeping (§7.1).
+- R22. Record only values that can be made into JSON, and expect floating-point numbers to be rounded to 6 decimal places (§7.1).
+- R23. Use `r.snapshot` for UI structure, and never compare what the system draws pixel by pixel (§7.1, §1).
+- R24. Sample RGBA only from content you drew yourself, at points well inside or outside shapes and away from anti-aliased edges (§7.1).
+- R25. Name the test fonts in `conformance/fonts/` explicitly in probes that check text layout strictly, and put system-font probes under `probes/<Module>/SystemFont/` (§7.1).
+- R26. Write at least three probes per public symbol (normal, boundary, interaction) and one per "unspecified" item of the spec memo (§7.6).
+- R27. Put about one probe in five into `conformance/holdout/`, chosen so that the holdout covers the same behaviors as the public set (§7.4).
+- R28. Treat an oracle build error as proof that the probe has an API name or type wrong, and correct `api-docs` from the diagnostic (§7.2).
+- R29. Call only public, documented APIs from probes (§2.1.1).
+
+## Working together
+
+- R30. Edit only the files your workflow assigned to you, inside your shard's worktree (§4.5).
+- R31. Commit with `git commit -m "[M<n>][<module>] <description>" -- <paths>`, naming each file (§2.4, §5).
+- R32. Build only with `harness/build-request`, and reach the Mac only with `harness/oracle-request` (§4.5).
+- R33. Report what a judge printed, not what you expect it to print; a self-report never decides pass or fail (§4.1).
+- R34. When unsure, decide by the table in PROMPT.md §3, write an ADR in `DECISIONS.md`, and continue without asking (§3).
+- R35. Keep screenshots out of git; they go only to the R2 bucket through the oracle daemon (§7.8).

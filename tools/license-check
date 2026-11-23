@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Cross-checks dependencies against THIRD_PARTY_NOTICES.md and the license allowlist
+(PROMPT.md §2.2). Fails on unrecorded dependencies, missing license files, licenses
+outside the allowlist, and conditional licenses used outside their conditions."""
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ALLOWED = {
+    "Apache-2.0", "MIT", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Zlib", "libpng", "libpng-2.0", "IJG", "FTL",
+    "Unicode-3.0", "Unicode-DFS-2016", "ICU", "BSL-1.0", "CC0-1.0", "Unlicense", "blessing", "0BSD",
+    "Apache-2.0 WITH LLVM-exception", "Apache-2.0 WITH Swift-exception",
+}
+# license -> kinds in which it may appear
+CONDITIONAL = {
+    "MPL-2.0": {"vendored", "system", "package"},
+    "LGPL-2.1-or-later": {"system-optional"},
+    "LGPL-2.1-only": {"system-optional"},
+    "LGPL-3.0-or-later": {"system-optional"},
+    "APSL-2.0": {"vendored-apple-oss"},
+    "OFL-1.1": {"test-only"},
+}
+KINDS = {"toolchain", "system", "system-optional", "vendored", "vendored-apple-oss", "package", "test-only"}
+LICENSE_FILES = ("LICENSE", "LICENSE.txt", "LICENSE.md", "COPYING", "COPYING.txt", "LICENCE", "APPLE_LICENSE", "NOTICE")
+
+
+def notices():
+    rows = {}
+    with open(os.path.join(ROOT, "THIRD_PARTY_NOTICES.md")) as f:
+        for line in f:
+            if not line.startswith("|"):
+                continue
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) == 6 and cells[0] not in {"Name", ""} and not set(cells[0]) <= {"-"}:
+                rows[cells[0]] = dict(zip(("name", "version", "license", "kind", "origin", "purpose"), cells))
+    return rows
+
+
+def main():
+    errors = []
+    rows = notices()
+    for name, row in rows.items():
+        license_id, kind = row["license"], row["kind"]
+        if kind not in KINDS:
+            errors.append("%s: unknown kind %r" % (name, kind))
+        if any(not row[k] for k in row):
+            errors.append("%s: every column must be filled in" % name)
+        if kind == "test-only":
+            continue  # not part of the product (§2.2 item 9); fonts are still checked below
+        if license_id in ALLOWED:
+            continue
+        if license_id in CONDITIONAL:
+            if kind not in CONDITIONAL[license_id]:
+                errors.append("%s: %s may only be used as %s" % (name, license_id, sorted(CONDITIONAL[license_id])))
+        else:
+            errors.append("%s: license %r is not on the allowlist" % (name, license_id))
+    fonts = os.path.join(ROOT, "conformance", "fonts")
+    if os.path.isdir(fonts) and any(f.lower().endswith((".ttf", ".otf", ".ttc")) for f in os.listdir(fonts)):
+        if not os.path.exists(os.path.join(fonts, "OFL.txt")):
+            errors.append("conformance/fonts/ holds fonts without OFL.txt")
+        if not any(r["license"] == "OFL-1.1" and r["kind"] == "test-only" for r in rows.values()):
+            errors.append("the test fonts are not recorded as OFL-1.1 test-only")
+    third_party = os.path.join(ROOT, "ThirdParty")
+    if os.path.isdir(third_party):
+        for name in sorted(os.listdir(third_party)):
+            path = os.path.join(third_party, name)
+            if not os.path.isdir(path):
+                continue
+            if name not in rows:
+                errors.append("ThirdParty/%s is not recorded in THIRD_PARTY_NOTICES.md" % name)
+            elif not rows[name]["kind"].startswith("vendored"):
+                errors.append("ThirdParty/%s must have kind vendored or vendored-apple-oss" % name)
+            if not any(os.path.exists(os.path.join(path, f)) for f in LICENSE_FILES):
+                errors.append("ThirdParty/%s has no license file" % name)
+    for name, row in rows.items():
+        if row["kind"].startswith("vendored") and not os.path.isdir(os.path.join(third_party, name)):
+            errors.append("%s is recorded as vendored but ThirdParty/%s does not exist" % (name, name))
+    with open(os.path.join(ROOT, "Package.swift")) as f:
+        manifest = f.read()
+    for url in re.findall(r"\.package\(\s*url:\s*\"([^\"]+)\"", manifest):
+        name = url.rstrip("/").split("/")[-1].removesuffix(".git")
+        if name not in rows or rows[name]["kind"] != "package":
+            errors.append("SwiftPM dependency %s is not recorded with kind package" % name)
+    for name in re.findall(r"pkgConfig:\s*\"([^\"]+)\"", manifest):
+        if name not in rows or not rows[name]["kind"].startswith("system"):
+            errors.append("pkg-config dependency %s is not recorded with kind system" % name)
+    for required in ("LICENSE", "NOTICE"):
+        if not os.path.exists(os.path.join(ROOT, required)):
+            errors.append("%s is missing" % required)
+    with open(os.path.join(ROOT, "LICENSE")) as f:
+        if "Apache License" not in f.read(200):
+            errors.append("LICENSE is not the Apache License")
+    for error in errors:
+        print("license-check: " + error)
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

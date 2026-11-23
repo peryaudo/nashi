@@ -1,0 +1,25 @@
+# Critical paths (PROMPT.md §4.4.2). One glob per line, relative to the repository root.
+# A change touching any of these gets Fable 5.2 for every role and two adversarial reviewers.
+# Entries are added by ADR and never removed.
+toolchain/**
+Sources/ObjCRuntime/**
+Sources/NashiRuntime/**
+Sources/Foundation/Root/**
+Sources/Foundation/Memory/**
+Sources/Foundation/Bridge/**
+Sources/Foundation/RunLoop/**
+conformance/ProbeKit/**
+tools/conform
+tools/comparator/**
+oracle/**
+fuzz/*/Interpreter.swift
+fuzz/minimize/**
+tools/gen-registry
+tools/lint-integrity
+harness/**
+.claude/**
+CLAUDE.md
+RULEBOOK.md
+Sources/UIKit/AutoLayout/Solver/**
+Sources/SwiftUI/Graph/**
+Sources/QuartzCore/Compositor/**

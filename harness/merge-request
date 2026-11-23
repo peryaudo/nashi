@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Merge queue (PROMPT.md §4.5): the single gateway from a shard branch into main.
+
+Usage: harness/merge-request [--json]      (run inside a shard worktree)
+
+Requests are serialized by a lock. Each one is merged with main inside the
+dedicated worktree .worktrees/merge-queue, `make check` (which includes the
+pass-count ratchet) runs there, and only on success is main fast-forwarded.
+A rejected request leaves main untouched.
+Exit codes: 0 merged (or nothing to merge), 1 rejected.
+"""
+import fcntl
+import json
+import os
+import re
+import subprocess
+import sys
+
+
+def git(cwd, *args, check=True):
+    proc = subprocess.run(["git", "-C", cwd] + list(args), text=True, capture_output=True)
+    if check and proc.returncode != 0:
+        raise RuntimeError("git %s failed: %s" % (" ".join(args), proc.stderr.strip() or proc.stdout.strip()))
+    return proc
+
+
+def milestone(root):
+    try:
+        with open(os.path.join(root, "PROGRESS.md")) as f:
+            m = re.search(r"^Current milestone: (M\d+)", f.read(), re.M)
+            return m.group(1) if m else "M0"
+    except OSError:
+        return "M0"
+
+
+def attempt(root, wt, branch, sha):
+    mq = os.path.join(root, ".worktrees", "merge-queue")
+    if git(wt, "status", "--porcelain", "--untracked-files=no").stdout.strip():
+        return {"merged": False, "reason": "the shard has uncommitted changes to tracked files; commit them by explicit path first"}
+    if git(root, "rev-parse", "--abbrev-ref", "HEAD").stdout.strip() != "main":
+        return {"merged": False, "reason": "the root worktree is not on main"}
+    if git(root, "merge-base", "--is-ancestor", sha, "main", check=False).returncode == 0:
+        return {"merged": True, "reason": "nothing to merge", "main": git(root, "rev-parse", "main").stdout.strip()}
+    if not os.path.isdir(mq):
+        git(root, "worktree", "add", "-q", "--detach", mq, "main")
+    git(mq, "checkout", "-q", "--detach", "main")
+    message = "[%s][merge] %s into main" % (milestone(root), branch)
+    merge = git(mq, "merge", "--no-ff", "--no-edit", "-m", message, sha, check=False)
+    if merge.returncode != 0:
+        git(mq, "merge", "--abort", check=False)
+        return {"merged": False, "reason": "conflicts with main; run `git merge main` in the shard and resolve", "detail": merge.stdout[-2000:]}
+    check = subprocess.run(["make", "-C", mq, "check"], text=True, capture_output=True)
+    if check.returncode != 0:
+        return {"merged": False, "reason": "make check failed on the merged tree", "detail": (check.stdout + check.stderr)[-4000:]}
+    merged_sha = git(mq, "rev-parse", "HEAD").stdout.strip()
+    ff = git(root, "merge", "-q", "--ff-only", merged_sha, check=False)
+    if ff.returncode != 0:
+        return {"merged": False, "reason": "main could not be fast-forwarded", "detail": ff.stderr[-2000:]}
+    git(wt, "merge", "-q", "--ff-only", "main", check=False)
+    return {"merged": True, "reason": "merged", "main": merged_sha}
+
+
+def main():
+    wt = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip()
+    common = subprocess.check_output(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], text=True).strip()
+    root = os.path.dirname(common)
+    branch = git(wt, "rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
+    sha = git(wt, "rev-parse", "HEAD").stdout.strip()
+    if wt == root or not branch.startswith("shard-"):
+        print("merge-request: run inside a shard worktree (branch shard-<n>)", file=sys.stderr)
+        return 2
+    state = os.path.join(root, "harness", "state")
+    os.makedirs(state, exist_ok=True)
+    with open(os.path.join(state, "merge.lock"), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            result = attempt(root, wt, branch, sha)
+        except RuntimeError as error:
+            result = {"merged": False, "reason": str(error)}
+    result.update({"branch": branch, "sha": sha})
+    with open(os.path.join(state, "merge-log.jsonl"), "a") as log:
+        log.write(json.dumps(result) + "\n")
+    if "--json" in sys.argv:
+        print(json.dumps(result, indent=1))
+    else:
+        print("merge-request: %s %s: %s" % (branch, "MERGED" if result["merged"] else "REJECTED", result["reason"]))
+        if result.get("detail"):
+            print(result["detail"])
+    return 0 if result["merged"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Minimal client for the private screenshot bucket (PROMPT.md §7.8). Linux side only.
+
+  tools/r2 lifecycle           print the bucket's lifecycle rules; exit 1 unless one expires objects in <= 30 days
+  tools/r2 exists <key>        exit 0 if the object exists, 1 otherwise
+  tools/r2 put <file> <key>    upload
+  tools/r2 get <key> <file>    download
+Credentials come from R2_BUCKET, R2_ENDPOINT, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY.
+"""
+import datetime
+import hashlib
+import hmac
+import os
+import re
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+
+
+def sign(key, message):
+    return hmac.new(key, message.encode(), hashlib.sha256).digest()
+
+
+def request(method, key="", query="", body=b""):
+    endpoint = os.environ["R2_ENDPOINT"].rstrip("/")
+    if "://" not in endpoint:
+        endpoint = "https://" + endpoint
+    host = urllib.parse.urlparse(endpoint).netloc
+    path = "/" + os.environ["R2_BUCKET"] + ("/" + urllib.parse.quote(key) if key else "")
+    now = datetime.datetime.now(datetime.timezone.utc)
+    amz_date, date = now.strftime("%Y%m%dT%H%M%SZ"), now.strftime("%Y%m%d")
+    payload_hash = hashlib.sha256(body).hexdigest()
+    headers = {"host": host, "x-amz-content-sha256": payload_hash, "x-amz-date": amz_date}
+    signed = ";".join(sorted(headers))
+    canonical = "\n".join([method, path, query, "".join("%s:%s\n" % (k, headers[k]) for k in sorted(headers)), signed, payload_hash])
+    scope = "%s/auto/s3/aws4_request" % date
+    to_sign = "\n".join(["AWS4-HMAC-SHA256", amz_date, scope, hashlib.sha256(canonical.encode()).hexdigest()])
+    k = sign(sign(sign(sign(("AWS4" + os.environ["R2_SECRET_ACCESS_KEY"]).encode(), date), "auto"), "s3"), "aws4_request")
+    signature = hmac.new(k, to_sign.encode(), hashlib.sha256).hexdigest()
+    headers["Authorization"] = "AWS4-HMAC-SHA256 Credential=%s/%s, SignedHeaders=%s, Signature=%s" % (
+        os.environ["R2_ACCESS_KEY_ID"], scope, signed, signature)
+    req = urllib.request.Request(endpoint + path + ("?" + query if query else ""), data=body or None, method=method, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=60) as response:
+            return response.status, response.read()
+    except urllib.error.HTTPError as error:
+        return error.code, error.read()
+
+
+def main():
+    args = sys.argv[1:]
+    if args == ["lifecycle"]:
+        status, body = request("GET", query="lifecycle=")
+        text = body.decode(errors="replace")
+        if status != 200:
+            print("r2: lifecycle query failed with HTTP %d: %s" % (status, re.sub(r"\s+", " ", text)[:300]))
+            return 1
+        days = [int(d) for d in re.findall(r"<Expiration>\s*<Days>(\d+)</Days>", text)]
+        enabled = "<Status>Enabled</Status>" in text
+        print("r2: lifecycle expiration days=%s enabled=%s" % (days, enabled))
+        return 0 if enabled and days and min(days) <= 30 else 1
+    if len(args) == 2 and args[0] == "exists":
+        return 0 if request("HEAD", key=args[1])[0] == 200 else 1
+    if len(args) == 3 and args[0] == "put":
+        with open(args[1], "rb") as f:
+            status, body = request("PUT", key=args[2], body=f.read())
+        if status != 200:
+            print("r2: put failed with HTTP %d" % status)
+        return 0 if status == 200 else 1
+    if len(args) == 3 and args[0] == "get":
+        status, body = request("GET", key=args[1])
+        if status != 200:
+            print("r2: get failed with HTTP %d" % status)
+            return 1
+        with open(args[2], "wb") as f:
+            f.write(body)
+        return 0
+    print(__doc__, file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

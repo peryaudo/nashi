@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Queue a job for the oracle daemon and wait for its result (PROMPT.md §4.5).
+
+Usage:
+  harness/oracle-request --kind ping|env [--timeout <seconds>]
+  harness/oracle-request <probe-id>... [--timeout <seconds>]
+Prints the result JSON. Exit codes: 0 ok, 1 the job failed, 6 still queued
+(the Mac is unreachable; the job stays in oracle/queue/ and runs when it returns).
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+import uuid
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--kind", choices=["ping", "env", "run"], default="run")
+    parser.add_argument("--timeout", type=float, default=1800)
+    parser.add_argument("probes", nargs="*")
+    args = parser.parse_args()
+    if args.kind == "run" and not args.probes:
+        parser.error("give probe ids, or --kind ping|env")
+    here = os.path.dirname(os.path.abspath(__file__))
+    root = os.path.dirname(here)
+    queue = os.path.join(root, "oracle", "queue")
+    results = os.path.join(root, "oracle", "results")
+    state = os.path.join(root, "harness", "state")
+    for d in (queue, results, state):
+        os.makedirs(d, exist_ok=True)
+    job_id = "%015d-%s" % (time.time_ns() // 1000000, uuid.uuid4().hex[:8])
+    tmp = os.path.join(queue, job_id + ".tmp")
+    with open(tmp, "w") as f:
+        json.dump({"id": job_id, "kind": args.kind, "probes": args.probes}, f)
+    os.rename(tmp, os.path.join(queue, job_id + ".json"))
+    start = "[ -f \"$HOME/.nashi.env\" ] && . \"$HOME/.nashi.env\"; exec '%s/oracle-daemon'" % here
+    with open(os.path.join(state, "oracle-daemon.log"), "a") as log:
+        subprocess.Popen(["bash", "-c", start], cwd=root, stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True)
+    result_path = os.path.join(results, job_id + ".json")
+    deadline = time.monotonic() + args.timeout
+    while not os.path.exists(result_path):
+        if time.monotonic() > deadline:
+            print(json.dumps({"id": job_id, "ok": False, "queued": True, "error": "no result yet; the job stays queued"}))
+            return 6
+        time.sleep(0.2)
+    with open(result_path) as f:
+        result = json.load(f)
+    print(json.dumps(result, indent=1))
+    return 0 if result.get("ok") else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

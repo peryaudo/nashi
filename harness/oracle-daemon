@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Oracle daemon (PROMPT.md §4.5, §7.2): the only process that talks to the Mac.
+
+Processes the job files in <root>/oracle/queue/*.json in name order and writes
+<root>/oracle/results/<id>.json. Started on demand by harness/oracle-request;
+exits after 30 idle minutes. While the Mac is unreachable, jobs stay queued and
+harness/state/oracle-unreachable-since records when the outage began.
+
+Job kinds:
+  ping  check that the Mac answers
+  env   report the Xcode version and the installed simulator runtimes and device types
+  run   run probes with oracle/run.sh (arrives with the M1 oracle infrastructure)
+"""
+import fcntl
+import glob
+import json
+import os
+import subprocess
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+QUEUE = os.path.join(ROOT, "oracle", "queue")
+RESULTS = os.path.join(ROOT, "oracle", "results")
+STATE = os.path.join(ROOT, "harness", "state")
+UNREACHABLE = os.path.join(STATE, "oracle-unreachable-since")
+IDLE_LIMIT = 30 * 60
+RETRY_SECONDS = 60
+SSH = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=30"]
+
+
+class Unreachable(Exception):
+    pass
+
+
+def remote(script, timeout=600):
+    """Run a shell script on the Mac inside ORACLE_REPO_DIR; returns (exit status, stdout, stderr)."""
+    host = os.environ.get("ORACLE_HOST")
+    repo = os.environ.get("ORACLE_REPO_DIR")
+    if not host or not repo:
+        raise Unreachable("ORACLE_HOST or ORACLE_REPO_DIR is not set")
+    command = "mkdir -p %s && cd %s && %s" % (repo, repo, script)
+    try:
+        proc = subprocess.run(SSH + [host, command], text=True, capture_output=True, timeout=timeout, stdin=subprocess.DEVNULL)
+    except subprocess.TimeoutExpired:
+        raise Unreachable("timed out after %ds" % timeout)
+    if proc.returncode == 255:
+        raise Unreachable(proc.stderr.strip()[-500:])
+    return proc.returncode, proc.stdout, proc.stderr
+
+
+def job_ping(job):
+    status, out, err = remote("echo nashi-oracle-ok", timeout=60)
+    return {"ok": status == 0 and "nashi-oracle-ok" in out, "stderr": err[-500:]}
+
+
+def job_env(job):
+    parts = {}
+    for key, script in (
+        ("xcodebuild_version", "xcodebuild -version"),
+        ("runtimes", "xcrun simctl list runtimes -j"),
+        ("devicetypes", "xcrun simctl list devicetypes -j"),
+        ("macos", "sw_vers"),
+        ("swift_version", "xcrun swift --version 2>&1"),
+    ):
+        status, out, err = remote(script, timeout=180)
+        if status != 0:
+            return {"ok": False, "failed": key, "stderr": err[-1000:]}
+        parts[key] = json.loads(out) if out.lstrip().startswith("{") else out.strip()
+    return {"ok": True, **parts}
+
+
+def job_run(job):
+    return {"ok": False, "error": "probe runs need oracle/run.sh, which is built in M1"}
+
+
+KINDS = {"ping": job_ping, "env": job_env, "run": job_run}
+
+
+def write_result(job, result):
+    result["id"] = job["id"]
+    result["kind"] = job.get("kind")
+    tmp = os.path.join(RESULTS, job["id"] + ".tmp")
+    with open(tmp, "w") as f:
+        json.dump(result, f, indent=1)
+    os.rename(tmp, os.path.join(RESULTS, job["id"] + ".json"))
+
+
+def main():
+    for d in (QUEUE, RESULTS, STATE):
+        os.makedirs(d, exist_ok=True)
+    lock = open(os.path.join(STATE, "oracle.lock"), "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        return 0
+    idle_since = time.monotonic()
+    while True:
+        jobs = sorted(glob.glob(os.path.join(QUEUE, "*.json")))
+        if not jobs:
+            if time.monotonic() - idle_since > IDLE_LIMIT:
+                return 0
+            time.sleep(0.5)
+            continue
+        path = jobs[0]
+        with open(path) as f:
+            job = json.load(f)
+        handler = KINDS.get(job.get("kind"))
+        try:
+            result = handler(job) if handler else {"ok": False, "error": "unknown job kind %r" % job.get("kind")}
+        except Unreachable as error:
+            if not os.path.exists(UNREACHABLE):
+                with open(UNREACHABLE, "w") as f:
+                    f.write("%d %s\n" % (time.time(), error))
+            if time.monotonic() - idle_since > IDLE_LIMIT:
+                return 0
+            time.sleep(RETRY_SECONDS)
+            continue
+        except Exception as error:  # a broken job must not block the queue
+            result = {"ok": False, "error": "%s: %s" % (type(error).__name__, error)}
+        if os.path.exists(UNREACHABLE):
+            os.remove(UNREACHABLE)
+        write_result(job, result)
+        os.remove(path)
+        idle_since = time.monotonic()
+
+
+if __name__ == "__main__":
+    sys.exit(main())
