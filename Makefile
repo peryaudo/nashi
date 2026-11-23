@@ -13,6 +13,7 @@ lint:
 	tools/lint-integrity
 	tools/license-check
 	tools/hook-test
+	tools/gen-registry --self-test
 	tools/usage-log --verify
 	tools/readme-check
 	@for f in tools/* harness/* .claude/hooks/*; do \
