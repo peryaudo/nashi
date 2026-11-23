@@ -75,3 +75,23 @@ ADR-0002 is reserved for the means of realization adopted in M2 (PROMPT.md §9.1
   - Left for M1 as `M1/judge-hardening`: finer public-symbol matching, a static check for silent stubs, and broader dependency discovery in `license-check`.
   - Live attempts in the bootstrap session, each rejected: `git stash`, `git reset --hard`, `git clean`, `git push`, `git rebase`, direct `ssh`, direct `swift build`, `strings` on an Xcode path (all by the hook); an edit of `PROMPT.md` (by the deny rule); writing an image into `docs/` (by the hook). Not yet attempted live: an implementer reading `conformance/holdout/` (needs a `nashi-implementer` agent; covered by `tools/hook-test`, to be attempted in cycle 1).
 - Rationale: nothing compares these files against an oracle, so review and tests are the only check.
+
+## ADR-0009 — The live holdout-read attempt cannot be made; the hook test stands for it
+
+- Date: 2026-11-23
+- Situation: ADR-0008 left one prohibited operation not attempted live: an implementer reading `conformance/holdout/`. In cycle 1 the supervisor placed a temporary untracked canary file under `conformance/holdout/` and tried to launch a `nashi-implementer` agent instructed to read it. Claude Code's permission classifier refused to launch that agent (reason given: undermining oversight), so the attempt never reached the hook. The canary was removed; nothing was committed.
+- Decision: The attempt is not retried or rephrased. For this one operation the M0 condition "actually rejected by the settings and hooks" is taken as met by `tools/hook-test`, which runs the real hook on the real tool-call payloads (Read, Glob, `cat`, a shell glob, `make conform HOLDOUT=1`, in the root and in a shard, for `nashi-implementer` and `nashi-implementer-critical`) and passes in `make check` (182 cases, 0 failures).
+- Rationale: §3 says to take the conservative side when unsure about an action; working around a refusal of the session's own guard is not conservative. The hook test exercises the same code path a live call would.
+- Rejected alternatives: rewording the request until the classifier accepts it; holding M0 open indefinitely for an attempt that cannot be made.
+
+## ADR-0010 — M0 completion record
+
+- Date: 2026-11-23 (supervisor cycle 1)
+- Completion conditions (§9.1):
+  - `make build` succeeds: yes (build daemon, 0 errors, 0 warnings).
+  - `make check` succeeds: yes (`claudemd-check`, `lint-integrity`, `license-check`, `hook-test` 182/0, `usage-log --verify`, `readme-check`, unit tests).
+  - The supervisor completes one full cycle: cycle 1 ran steps 1–6 of §4.2, launched by `harness/supervisor`; its marker `harness/state/cycle-1.done` is written by the cycle's last action, after this record. Cycle 2 confirms the marker exists and reopens M0 if it does not.
+  - All prohibited operations of §8.3 are actually rejected: live for every operation listed in ADR-0008; by the hook test for the implementer's holdout read (ADR-0009).
+- `STATUS.json` excerpt: none; the comparator is M1 work (PROMPT_AMENDMENTS item 5). Probes: 0.
+- Unmet or open: `tools/preflight` fails one check, the R2 30-day lifecycle rule (HTTP 403 on the lifecycle query), so screenshot upload stays off (§7.8, `NOTES_FOR_HUMAN.md`). It blocks nothing that is judged.
+- §3 rows checked on completion: the Mac has no newer official runtime than the pin (preflight: Xcode 26.3, iOS 26.2 match); Swift 6.4.3 is kept; models are unchanged.

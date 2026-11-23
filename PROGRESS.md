@@ -1,7 +1,7 @@
 # PROGRESS
 
-Current milestone: M0 (bootstrap)
-Completed milestones: none
+Current milestone: M1 (judges and oracle infrastructure)
+Completed milestones: M0
 Last preflight: 2026-11-23
 Last updated: 2026-11-23 (bootstrap session)
 
