@@ -114,6 +114,10 @@ def main():
         except RuntimeError as error:
             result = {"merged": False, "reason": str(error)}
     result.update({"item": args.item, "branch": branch, "reviewers": args.reviewers, "area": args.area})
+    if result["merged"]:
+        # Publish main (PROMPT_AMENDMENTS.md item 18); a failed push never fails the merge.
+        pushed = subprocess.run([os.path.join(root, "harness", "push-main")], capture_output=True, text=True)
+        result["pushed"] = pushed.returncode == 0
     with open(os.path.join(state, "merge-log.jsonl"), "a") as log:
         log.write(json.dumps(result) + "\n")
     if args.json:

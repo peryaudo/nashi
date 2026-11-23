@@ -65,7 +65,7 @@ workflows (their roles fix the models); never use built-in agent types.
     state files that changed, by explicit path: `PROGRESS.md BACKLOG.md DECISIONS.md NOTES_FOR_HUMAN.md
     README.md docs/known-gaps.md harness/usage.jsonl harness/attempts.json harness/review-yield.jsonl
     harness/review-findings.jsonl harness/concurrency.json harness/started_at`.
-11. Last action: `harness/cycle-done <n>`. Add `--limit-wait <seconds>` with the time this session
+11. Last action: `harness/cycle-done <n>` (it also pushes `main` to `origin/main`; so does every merge). Add `--limit-wait <seconds>` with the time this session
     spent stopped waiting for a usage limit, and `--sleep-until <epoch>` when both models are at their
     limit and the reset time is known. Never substitute another model for a role that is waiting.
 

@@ -56,3 +56,4 @@ parentheses is where the rule comes from.
 - R39. Launch agents only as `nashi-*` agent types, which fix the model; never use a built-in agent type, because it may pick a model that is not permitted (§4.4.1).
 - R40. Keep a unit's commits independent of other unmerged units, because the merge queue replays only the unit's own commits onto main (§4.5).
 - R41. Write probe and ProbeKit source in the Swift 6.2 language so that Xcode's compiler and the Linux toolchain both accept it (ADR-0003).
+- R42. Let `harness/merge-request` and `harness/cycle-done` push `main` to `origin/main` after every merge and cycle, and never push any other way, branch, or remote (PROMPT_AMENDMENTS item 18).
