@@ -375,8 +375,20 @@ class WorkflowMergeTest(unittest.TestCase):
         self.assertIn("harness/CYCLE.md step 7", usage[0])
         sendback = [entry for entry in listed.group(1).split("; ") if entry.startswith("sendback ")]
         self.assertEqual(len(sendback), 1)
-        for phrase in ("counts as a failure", "reverted false", "revertProblem", "harness/item revert did not succeed"):
+        unreverted = ("reverted false", "revertProblem", "must not run again until what revertProblem says has been done")
+        for phrase in ("counts as a failure", "harness/item revert is not known to have succeeded", "may still be in the shard") + unreverted:
             self.assertIn(phrase, sendback[0])
+        self.assertNotIn("did not succeed", usage[0], "reverted false also stands for a revert whose outcome is unknown")
+        # Every status whose result can carry reverted false says so in its own entry.
+        entries = {entry.split(" ", 1)[0]: entry for entry in listed.group(1).split("; ")}
+        carrying = set(re.findall(r"status: '([a-z-]+)',[^}\n]*\.\.\.undone\b", source))
+        self.assertEqual(carrying, {"sendback", "lost"} if name == "rule-amend" else {"sendback"})
+        for status in sorted(entries):
+            for phrase in unreverted:
+                if status in carrying:
+                    self.assertIn(phrase, entries[status], status)
+                else:
+                    self.assertNotIn(phrase, entries[status], status)
 
     def test_the_procedure_the_usage_text_cites_defines_refused(self):
         with open(os.path.join(ROOT, "harness", "CYCLE.md")) as f:
@@ -402,6 +414,14 @@ FAILED_REVERTS = [
     ({"exitStatus": 2, "detail": "usage: harness/item commits|diff|revert <id>"}, "did not exit with status 0 (relayed: 2)"),
     (None, "the helper that runs harness/item revert M1/unit gave no answer"),
 ]
+
+
+# What revertProblem says of a revert that harness/item could not make, and of running the command
+# after a revert that had succeeded. test_what_revert_problem_advises_clears_the_shard_for_real does both.
+STUCK = ("as things are it stops at the same commit every time, after first reverting the reverts it already made, so first undo "
+         "in the shard what is in the way of the commit it names (a later commit of another unit on the same lines, RULEBOOK R40, "
+         "or uncommitted changes to the same files) and then run it once more")
+RERUN_IS_HARMLESS = "after a revert that had succeeded it reverts that revert and makes it again, which leaves the same files"
 
 
 class WorkflowExitStatusTest(unittest.TestCase):
@@ -484,9 +504,21 @@ class WorkflowExitStatusTest(unittest.TestCase):
                 self.assertIs(result["reverted"], False)
                 self.assertIn(phrase, result["revertProblem"])
                 self.assertIn("the unit's commits may still be in the shard", result["revertProblem"])
-                self.assertIn("run harness/item revert M1/unit in the shard before the item runs again", result["revertProblem"])
+                self.assert_says_what_clears_it(answer, result["revertProblem"])
                 if answer and answer.get("detail"):
                     self.assertIn(answer["detail"], result["revertProblem"])
+
+    def assert_says_what_clears_it(self, answer, problem):
+        """The advice of a revert that failed is never the same command again, which fails the same way."""
+        self.assertNotIn("before the item runs again", problem)
+        self.assertIn("do not run the item again until harness/item revert M1/unit, run in the shard, has exited with status 0", problem)
+        self.assertEqual(problem.count(STUCK), 1)
+        if answer is not None and answer["exitStatus"] == 1:
+            self.assertIn(". Do not simply run it again: " + STUCK, problem)
+            self.assertNotIn("Run it once", problem)
+        else:
+            self.assertIn('. Run it once: %s; when it exits with status 1 and prints "could not revert", %s' % (RERUN_IS_HARMLESS, STUCK), problem)
+            self.assertNotIn("Do not simply run it again", problem)
 
     def test_every_sendback_before_the_merge_is_covered(self):
         reverting = []
@@ -518,6 +550,7 @@ class WorkflowExitStatusTest(unittest.TestCase):
                     else:
                         self.assertIs(result["reverted"], False)
                         self.assertIn(phrase, result["revertProblem"])
+                        self.assert_says_what_clears_it(answer, result["revertProblem"])
 
     def test_rule_amend_reports_the_revert_of_a_run_lost_after_it_committed(self):
         finding = {"findings": [{"file": "RULEBOOK.md", "kind": "k", "mustFix": True, "problem": "p"}]}
@@ -535,6 +568,7 @@ class WorkflowExitStatusTest(unittest.TestCase):
                     else:
                         self.assertIs(result["reverted"], False)
                         self.assertIn(phrase, result["revertProblem"])
+                        self.assert_says_what_clears_it(answer, result["revertProblem"])
 
     def git(self, repo, *args):
         proc = subprocess.run(["git", "-c", "core.hooksPath=/dev/null"] + list(args), cwd=repo, env=GIT_ENV, text=True, capture_output=True, timeout=60)
@@ -642,9 +676,68 @@ class WorkflowExitStatusTest(unittest.TestCase):
                 self.assertEqual((result["status"], result["reverted"]), ("sendback", False))
                 self.assertIn("did not exit with status 0 (relayed: 1)", result["revertProblem"])
                 self.assertIn("could not revert", result["revertProblem"])
+                self.assert_says_what_clears_it(failed, result["revertProblem"])
                 result, _ = self.launch(name, [["merge ", SENDBACK], ["revert ", succeeded]])
                 self.assertEqual((result["status"], result["reverted"]), ("sendback", True))
                 self.assertNotIn("revertProblem", result)
+
+    def test_what_revert_problem_advises_clears_the_shard_for_real(self):
+        root, shard = self.repository("advice")
+        self.commit(shard, "a.txt", "one\n", "[M1][x] This unit, first\n\nBody.\n\nItem: M1/unit")
+        self.commit(shard, "b.txt", "one\n", "[M1][x] This unit, second\n\nBody.\n\nItem: M1/unit")
+        self.commit(shard, "a.txt", "two\n", "[M1][x] Another unit on the same line\n\nBody.\n\nItem: M1/unit-2")
+        other = self.git(shard, "rev-parse", "HEAD").strip()
+        first = self.git(shard, "rev-parse", "HEAD~2").strip()
+        count = lambda: len(self.git(shard, "log", "--format=%H", "main..HEAD").splitlines())
+        files = lambda: self.git(shard, "ls-tree", "-r", "--name-only", "HEAD").splitlines()
+        stopped_at = "item: could not revert %s cleanly" % first
+
+        failed = self.relayed_revert(REVERT_COMMAND, shard)
+        self.assertEqual(failed["exitStatus"], 1)
+        self.assertIn(stopped_at, failed["detail"])
+        self.assertEqual((count(), "a.txt" in files(), "b.txt" in files()), (4, True, False), "the revert stopped half way")
+        for name in sorted(CASES):
+            with self.subTest(workflow=name):
+                result, _ = self.launch(name, [["merge ", SENDBACK], ["revert ", failed]])
+                self.assert_says_what_clears_it(failed, result["revertProblem"])
+                self.assertIn(stopped_at, result["revertProblem"])
+
+        # "as things are it stops at the same commit every time, after first reverting the reverts it already made"
+        again = self.relayed_revert(REVERT_COMMAND, shard)
+        self.assertEqual(again["exitStatus"], 1)
+        self.assertIn(stopped_at, again["detail"])
+        self.assertEqual((count(), "a.txt" in files(), "b.txt" in files()), (6, True, False))
+        self.assertEqual(self.git(shard, "status", "--porcelain", "--untracked-files=no"), "")
+
+        # "first undo in the shard what is in the way of the commit it names ... and then run it once more"
+        self.git(shard, "revert", "--no-edit", other)
+        cleared = self.relayed_revert(REVERT_COMMAND, shard)
+        self.assertEqual(cleared["exitStatus"], 0, cleared.get("detail"))
+        self.assertEqual(self.git(shard, "diff", "--stat", "main", "HEAD"), "", "nothing of the unit is left in the shard")
+        for name in sorted(CASES):
+            with self.subTest(workflow=name):
+                result, _ = self.launch(name, [["merge ", SENDBACK], ["revert ", cleared]])
+                self.assertIs(result["reverted"], True)
+
+        # "after a revert that had succeeded it reverts that revert and makes it again, which leaves the same files"
+        repeated = self.relayed_revert(REVERT_COMMAND, shard)
+        self.assertEqual(repeated["exitStatus"], 0, repeated.get("detail"))
+        self.assertEqual(self.git(shard, "diff", "--stat", "main", "HEAD"), "")
+        self.assertEqual(self.git(shard, "status", "--porcelain", "--untracked-files=no"), "")
+
+    def test_uncommitted_changes_in_the_way_of_the_revert_stop_it_until_they_are_gone(self):
+        root, shard = self.repository("dirty")
+        self.commit(shard, "a.txt", "one\n", "[M1][x] This unit\n\nBody.\n\nItem: M1/unit")
+        with open(os.path.join(shard, "a.txt"), "w") as f:
+            f.write("uncommitted\n")
+        for _ in range(2):
+            failed = self.relayed_revert(REVERT_COMMAND, shard)
+            self.assertEqual(failed["exitStatus"], 1)
+            self.assertIn("could not revert", failed["detail"])
+        self.git(shard, "checkout", "HEAD", "--", "a.txt")
+        cleared = self.relayed_revert(REVERT_COMMAND, shard)
+        self.assertEqual(cleared["exitStatus"], 0, cleared.get("detail"))
+        self.assertEqual(self.git(shard, "diff", "--stat", "main", "HEAD"), "")
 
 
 # The workflows that stop a unit before review, and the label and phase of each one's implementer.
