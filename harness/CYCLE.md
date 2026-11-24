@@ -41,23 +41,42 @@ workflows (their roles fix the models); never use built-in agent types.
    - `sendback` (judged and failed): `tools/next-work --record <id> fail`, and add the flag `sendback`
      to the BACKLOG line so the next round has 2 reviewers. If the reason is that critical-path files
      were touched, add the flag `critical` instead. The implementer is told only the area name.
+     The workflow reverted the unit in the shard and the result says how that went. `reverted: true`:
+     nothing more to do. `reverted: false`, or no `reverted` field at all: the revert is not known to
+     have succeeded and the unit's commits may still be in the shard, where the next run would take
+     them for its own. The failure is recorded all the same, but the item is not launched again
+     until `harness/item revert <id>` has exited with status 0 in the shard. Follow the result's
+     `revertProblem`: where it says so, run the command once; when the command exits with status 1
+     and prints `could not revert`, running it again stops at the same commit, so first undo in the
+     shard what blocks the commit it names (`git revert` a later commit of another unit on the same
+     lines; have uncommitted changes to the same files committed by their unit) and then run it
+     again. If it has not exited with status 0 by the end of the cycle, write the id and the
+     `revertProblem` under in-progress work in `PROGRESS.md`, so that the next cycle clears it
+     before it launches the item.
    - `lost` or `waiting-for-oracle`: record nothing; the item stays queued. If the cause was a usage
-     limit, see step 11.
+     limit, see step 11. A `lost` result that carries `reverted` (a `rule-amend` run lost after it
+     committed is reverted) is read as for a sendback: with `reverted: false` the item stays queued
+     and uncounted, but it is not launched again until `harness/item revert <id>` has exited with
+     status 0 in the shard, by the result's `revertProblem` (on `could not revert`, first undo what
+     blocks the commit it names), and what the cycle could not clear goes into `PROGRESS.md` the
+     same way. A `lost` result without the field was not reverted and needs none of this.
    - `refused` (`harness/merge-request` refused the unit without judging it; the result has
      `stage: merge`, and `harness/state/merge-log.jsonl` holds the refusal as a line with `status: lost`):
      record nothing with `tools/next-work`. It is not a failure (PROMPT_AMENDMENTS item 17) and it is
      never recorded as merged: an id is reused when a unit is queued again or regenerated, so commits
      on main that carry the id say nothing about this run. Running the workflow again does not clear
      a refusal, so act on the reason in the item's last merge-log line (ADR-0014):
-     - "no commits tagged": the run left nothing to judge (nothing was committed, the tag was wrong,
-       or every commit of the unit was already on main). The BACKLOG line stays open and the
-       workflow runs again in a later cycle.
+     - `not judged (lost): no commits with the trailer "Item: <id>" between main and the shard HEAD`:
+       the run left nothing to judge (nothing was committed, the trailer was wrong or outside the
+       last paragraph of the message, or every commit of the unit was already on main). The BACKLOG
+       line stays open and the workflow runs again in a later cycle.
      - any other reason: the cause lies outside the unit (another unit's uncommitted files on its
        paths, the root or merge-queue worktree, git, a judge that does not exist yet) and the
        reviewed commits are still in the shard. Do not launch the workflow again. When the cause is
        gone, run `harness/merge-request --json` in the shard with the `item`, `reviewers`, and
        `area` of that merge-log line, and record what it prints: `merged` as above; `sendback` as
-       above after `harness/item revert <id>` in the shard.
+       above, where no workflow has reverted the unit, so run `harness/item revert <id>` in the
+       shard yourself and treat any exit status other than 0 as `reverted: false` there.
      - bound: when the item's last three merge-log lines all have `status: lost`, stop retrying it:
        write the three reasons in `docs/stuck/<id>.md` and a note in `NOTES_FOR_HUMAN.md`, and take
        other work until the cause named there is gone.

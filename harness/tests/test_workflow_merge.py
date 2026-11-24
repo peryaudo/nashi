@@ -395,9 +395,82 @@ class WorkflowMergeTest(unittest.TestCase):
             cycle = f.read()
         step = re.search(r"(?ms)^7\. .*?(?=^8\. )", cycle).group(0)
         entry = re.search(r"(?ms)^   - `refused`.*?(?=^   - )", step).group(0)
+        entry = " ".join(entry.split())
         for phrase in ("never recorded as merged", "not a failure", "last three merge-log lines", "harness/merge-request --json",
-                       "harness/item revert", "no commits tagged", "docs/stuck/<id>.md"):
-            self.assertIn(phrase, " ".join(entry.split()))
+                       "run `harness/item revert <id>` in the shard yourself and treat any exit status other than 0 as `reverted: false`",
+                       "docs/stuck/<id>.md"):
+            self.assertIn(phrase, entry)
+        # The reason the entry branches on is the one harness/merge-request writes, word for word.
+        template = 'no commits with the trailer "Item: %s" between main and the shard HEAD'
+        with open(os.path.join(ROOT, "harness", "merge-request")) as f:
+            self.assertEqual(f.read().count("return lost('%s' %% item," % template), 1)
+        self.assertEqual(NO_COMMITS["reason"], MERGE_REQUEST.lost(template % "M1/unit")["reason"])
+        self.assertEqual(entry.count("- `%s`: the run left nothing to judge" % NO_COMMITS["reason"].replace("M1/unit", "<id>")), 1)
+        self.assertNotIn("no commits tagged", " ".join(step.split()), "harness/merge-request never prints that reason")
+
+    @staticmethod
+    def statuses_carrying_reverted():
+        """{status: [workflows]} for every status whose result a workflow gives the outcome of its revert."""
+        carrying = {}
+        for name in sorted(CASES):
+            with open(os.path.join(WORKFLOWS, name + ".js")) as f:
+                source = f.read()
+            for status in set(re.findall(r"status: '([a-z-]+)',[^}\n]*\.\.\.undone\b", source)):
+                carrying.setdefault(status, []).append(name)
+        return carrying
+
+    @staticmethod
+    def unreverted_gaps(cycle, carrying):
+        """What step 7 of the procedure fails to say about a result with reverted false; empty when nothing."""
+        step = re.search(r"(?ms)^7\. .*?(?=^8\. )", cycle).group(0)
+        entries = [" ".join(entry.split()) for entry in re.split(r"(?m)^   - ", step)[1:]]
+        gaps = []
+        for status, workflows in sorted(carrying.items()):
+            naming = [entry for entry in entries if re.match(r"(?:`[a-z-]+` or )*`%s`[ :(]" % re.escape(status), entry)]
+            if len(naming) != 1:
+                gaps.append("%d entries for `%s`" % (len(naming), status))
+                continue
+            for phrase in ("`reverted: false`", "`revertProblem`",
+                           "not launched again until `harness/item revert <id>` has exited with status 0 in the shard",
+                           "`could not revert`", "first undo", "blocks the commit it names", "`PROGRESS.md`"):
+                if phrase not in naming[0]:
+                    gaps.append("the entry for `%s` lacks %s" % (status, phrase))
+            if status != "sendback":
+                gaps.extend("the entry for `%s` does not name `%s`" % (status, name) for name in workflows if "`%s`" % name not in naming[0])
+        return gaps
+
+    def test_the_procedure_says_what_a_result_with_reverted_false_needs(self):
+        with open(os.path.join(ROOT, "harness", "CYCLE.md")) as f:
+            cycle = f.read()
+        carrying = self.statuses_carrying_reverted()
+        self.assertEqual(carrying["lost"], ["rule-amend"])
+        self.assertEqual(carrying["sendback"], ["area-loop", "burndown", "compile-fix", "rule-amend", "task-loop"])
+        self.assertEqual(sorted(carrying), ["lost", "sendback"])
+        self.assertEqual(self.unreverted_gaps(cycle, carrying), [])
+        # The words of the procedure are those of the field, of revertProblem, and of harness/item.
+        for name in carrying["sendback"]:
+            with open(os.path.join(WORKFLOWS, name + ".js")) as f:
+                source = f.read()
+            self.assertIn("return { reverted: false, revertProblem: ", source, name)
+            self.assertIn("do not run the item again until ${command}, run in the shard, has exited with status 0", source, name)
+            self.assertIn('when it exits with status 1 and prints "could not revert", ${stuck}', source, name)
+        with open(os.path.join(ROOT, "harness", "item")) as f:
+            item = f.read()
+        self.assertIn('echo "item: could not revert $sha cleanly; the shard needs attention" >&2\n        exit 1\n', item)
+        # The check itself: it reports a status that has no entry, and each sentence taken out of either entry.
+        self.assertEqual(self.unreverted_gaps(cycle, {"sendback": ["task-loop"], "gone": ["task-loop"]}), ["0 entries for `gone`"])
+        self.assertEqual(self.unreverted_gaps(cycle, {"waiting-for-oracle": ["x-loop"]}), ["the entry for `waiting-for-oracle` does not name `x-loop`"])
+        until = "until `harness/item revert <id>` has exited"
+        flat = re.sub(r"\s+", " ", cycle).replace(" 8. ", "\n8. ").replace(" 7. ", "\n7. ").replace(" - `", "\n   - `")
+        self.assertEqual(self.unreverted_gaps(flat, carrying), [])
+        self.assertEqual(flat.count(until), 2)
+        first, second = flat.replace(until, "until it has exited", 1), "until it has exited".join(flat.rsplit(until, 1))
+        lacks = "the entry for `%s` lacks not launched again until `harness/item revert <id>` has exited with status 0 in the shard"
+        self.assertEqual(self.unreverted_gaps(first, carrying), [lacks % "sendback"])
+        self.assertEqual(self.unreverted_gaps(second, carrying), [lacks % "lost"])
+        for phrase in ("`reverted: false`", "`revertProblem`", "`could not revert`", "first undo", "blocks the commit it names"):
+            self.assertEqual(self.unreverted_gaps(flat.replace(phrase, "x"), carrying),
+                             ["the entry for `%s` lacks %s" % (status, phrase) for status in ("lost", "sendback")])
 
 
 # Answers that make each workflow send a unit back without asking the merge queue, if it can.
