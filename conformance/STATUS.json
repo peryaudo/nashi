@@ -1,10 +1,10 @@
 {
  "holdout_total": {
-  "fail": 74,
+  "fail": 83,
   "no_golden": 0,
-  "pass": 944,
+  "pass": 1268,
   "quarantined": 0,
-  "total": 1018,
+  "total": 1351,
   "trap": 0
  },
  "modules": {
@@ -172,6 +172,24 @@
       "trap": 0
      }
     },
+    "URL": {
+     "holdout": {
+      "fail": 9,
+      "no_golden": 0,
+      "pass": 324,
+      "quarantined": 0,
+      "total": 333,
+      "trap": 0
+     },
+     "public": {
+      "fail": 41,
+      "no_golden": 0,
+      "pass": 1313,
+      "quarantined": 0,
+      "total": 1354,
+      "trap": 0
+     }
+    },
     "URLComponents": {
      "holdout": {
       "fail": 0,
@@ -191,28 +209,28 @@
      }
     }
    },
-   "fail": 256,
+   "fail": 297,
    "holdout": {
-    "fail": 74,
+    "fail": 83,
     "no_golden": 0,
-    "pass": 944,
+    "pass": 1268,
     "quarantined": 0,
-    "total": 1018,
+    "total": 1351,
     "trap": 0
    },
    "no_golden": 0,
-   "pass": 3963,
+   "pass": 5276,
    "quarantined": 1,
-   "total": 4220,
+   "total": 5574,
    "trap": 0
   }
  },
  "total": {
-  "fail": 256,
+  "fail": 297,
   "no_golden": 0,
-  "pass": 3963,
+  "pass": 5276,
   "quarantined": 1,
-  "total": 4220,
+  "total": 5574,
   "trap": 0
  }
 }
