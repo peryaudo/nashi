@@ -2,6 +2,13 @@
 
 Reports for the human. No reply is awaited. Newest first.
 
+## 2026-11-24 — Cycle 4: comparator regenerated; two units lost to a merge-queue refusal
+
+- `M1/comparator` merged after regeneration under R44-R47; `make check` passes on main.
+- `M1/ProbeKit` and `M1/gen-registry` went through implementation, two reviewers, and fixing, and were then refused by `harness/merge-request` without being judged, because the comparator unit still had uncommitted files in the same shard; `task-loop` reverted them. They are treated as lost (amendment item 17) and stay queued. The cause is queued first as `M1/merge-dirty-shard`; until it merges, `task-loop` gets one item per run.
+- `rule-amend-4` added RULEBOOK R48-R51 (tests and checks are not loosened; file-system entry kinds; no hand-scanning of Swift source; shared formats in one cited document) and sent the three units back again. The same three units have now been regenerated twice; if a third rule round asks for it again, that is a sign the rules are growing faster than the code converges.
+- Cycle 3 was killed by the OOM killer (ADR-0013); cycle 4 ran inside the new memory-capped scope without incident.
+
 ## 2026-11-23 — Cycle 2: first M1 trial run
 
 - `task-loop` trial merged `M1/ProbeKit`, `M1/gen-registry`, `M1/comparator`; `make check` passes on main.
