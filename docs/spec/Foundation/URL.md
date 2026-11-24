@@ -201,6 +201,8 @@ stands for every public probe with that prefix.
   forms without `isDirectory:` decide for a path that does not exist and for `/`. Probes:
   `init_fileURLWithPath_absent_path`, `init_fileURLWithPath_absent_path_trailing_slash`,
   `init_fileURLWithPath_root`, `init_fileURLWithPath_empty`,
+  `init_fileURLWithPath_isDirectory_empty`, `init_fileURLWithPath_isDirectory_true_empty` (the
+  empty path with `isDirectory:` false and true, which need not give the same text),
   `init_fileURLWithPath_isDirectory_true_trailing_slash`,
   `init_fileURLWithPath_isDirectory_false_trailing_slash`,
   `init_fileURLWithPath_isDirectory_question_mark`, `init_fileURLWithPath_relativeTo_empty_path`,
@@ -217,7 +219,14 @@ stands for every public probe with that prefix.
   `<part>_property_empty`, `<part>_method_true_absent`, `<part>_property_absent`,
   `<part>_method_true_relative_to_base`, `<part>_method_false_relative_to_base`,
   `<part>_property_relative_to_base`, `<part>_method_false_invalid_utf8`,
-  `<part>_property_invalid_utf8`.
+  `<part>_property_invalid_utf8`. In the `query_*_relative_to_base` probes the reference has a
+  query of its own, so they read the same with or without the base; the base question for the
+  query is settled by `query_method_true_fragment_only_reference_to_base`,
+  `query_method_false_fragment_only_reference_to_base`, and
+  `query_property_fragment_only_reference_to_base`, whose reference is a fragment alone: RFC 3986
+  section 5.2.2 gives such a reference the query of the base, so an accessor that resolves
+  returns the base's query and one that does not returns `nil`. No reference can be given a
+  fragment by its base, so the `fragment_*_relative_to_base` probes cannot tell the two apart.
 - U8. Host forms: a non-ASCII host through each of the three accessors (IDNA or Unicode text), a
   Punycode host, an IPv6 literal with and without a zone (brackets or not), a percent-encoded
   host, letter case, a `file` URL with no host and with `localhost`. Probes:
@@ -394,7 +403,9 @@ stands for every public probe with that prefix.
   of U1–U27. A mutating member is probed with the same inputs as its non-mutating twin.
 - Holdout: about one probe in five is in the holdout tree. Every holdout probe is a member of a
   family that also has public members: it runs the same statements as a public probe of the same
-  prefix on other input text (most carry the suffix `_other`).
+  prefix on other input text (most carry the suffix `_other`). The one exception is the empty
+  path given to `init(fileURLWithPath:isDirectory:)` with `true`: the empty string has no other
+  spelling, so the holdout repeats the input of `init_fileURLWithPath_isDirectory_true_empty`.
 - No probe depends on time, locale, the network, or the contents of the file system. Paths are
   made-up text (`/nashi/…`, `/probe/…`); the members that may look at the file system are given
   only `/` or a path under `/nashi-probe-absent`.
