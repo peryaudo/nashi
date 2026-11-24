@@ -1,0 +1,414 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Foundation/JSONEncoder
+
+Spec memo for the class `JSONEncoder`, its option set `OutputFormatting`, and its four nested
+strategy enumerations (PROMPT.md §7.6 step 2). Every statement is an own-words summary of the
+cited page; nothing is quoted. "Unspecified" marks what the pages do not say; each such item
+names the public probes that ask the oracle. Probe names are relative to
+`conformance/probes/Foundation/JSONEncoder/`; holdout probes are counted but never named here
+(RULEBOOK R56), so an item may have more probes than it lists. The pinned oracle is iOS 26.2
+(`oracle/ORACLE_ENV.json`).
+
+`Foundation/JSONEncoder` is a baseline area (PROMPT_AMENDMENTS item 24): `Package.swift` has no
+`Foundation` target, `import Foundation` in a probe is the toolchain's module, and this unit is
+the memo, the `api-docs` entries, the probes, and their goldens. Nothing is written under
+`Sources/` (RULEBOOK R61).
+
+## Sources
+
+Fetched 2026-11-24 from developer.apple.com, one page at a time, 1.5 seconds apart. `E/` stands
+for `https://developer.apple.com/documentation/foundation/jsonencoder/`.
+
+| Tag | Page |
+|---|---|
+| [E] | https://developer.apple.com/documentation/foundation/jsonencoder |
+| [init] | E/init() |
+| [enc] | E/encode(_:) |
+| [encP] | E/encode(_:configuration:)-721tx (provider type) |
+| [encV] | E/encode(_:configuration:)-8l39i (configuration value) |
+| [fmtP] | E/outputformatting-swift.property |
+| [fmtS] | E/outputformatting-swift.struct and below it `prettyprinted`, `sortedkeys`, `withoutescapingslashes`, `init(rawvalue:)`, `rawvalue` |
+| [keyP] | E/keyencodingstrategy-swift.property |
+| [keyE] | E/keyencodingstrategy-swift.enum |
+| [keyDef] | E/keyencodingstrategy-swift.enum/usedefaultkeys |
+| [keySnake] | E/keyencodingstrategy-swift.enum/converttosnakecase |
+| [keyCus] | E/keyencodingstrategy-swift.enum/custom(_:) |
+| [info] | E/userinfo |
+| [dateP] | E/dateencodingstrategy-swift.property |
+| [dateE] | E/dateencodingstrategy-swift.enum and below it `deferredtodate`, `iso8601`, `formatted(_:)`, `millisecondssince1970`, `secondssince1970` |
+| [dateCus] | E/dateencodingstrategy-swift.enum/custom(_:) |
+| [dataP] | E/dataencodingstrategy-swift.property |
+| [dataE] | E/dataencodingstrategy-swift.enum and below it `base64`, `deferredtodata` |
+| [dataCus] | E/dataencodingstrategy-swift.enum/custom(_:) |
+| [floatP] | E/nonconformingfloatencodingstrategy-swift.property |
+| [floatE] | E/nonconformingfloatencodingstrategy-swift.enum and below it `converttostring(positiveinfinity:negativeinfinity:nan:)`, `throw` |
+| [EE] | https://developer.apple.com/documentation/swift/encodingerror/invalidvalue(_:_:) |
+| [Enc] | https://developer.apple.com/documentation/swift/encoder |
+| [EWC] | https://developer.apple.com/documentation/foundation/encodablewithconfiguration with `encode(to:configuration:)` and `encodingconfiguration` |
+| [ECP] | https://developer.apple.com/documentation/foundation/encodingconfigurationproviding with `encodingconfiguration-swift.type.property` and `encodingconfiguration-swift.associatedtype` |
+| [CUK] | https://developer.apple.com/documentation/swift/codinguserinfokey and `init(rawvalue:)` |
+| [OS] | https://developer.apple.com/documentation/swift/optionset and https://developer.apple.com/documentation/swift/setalgebra/init() |
+| [TLE] | https://developer.apple.com/documentation/combine/toplevelencoder with `encode(_:)` and `output` |
+| [NE] | https://developer.apple.com/documentation/network/networkencoder |
+
+Facts that come from the oracle and not from a page are to be marked "Oracle observation" where
+they stand, once the goldens exist. Where a golden and a page disagree, the golden decides
+(RULEBOOK R2).
+
+## Scope
+
+- In: 47 entries of `api-docs/Foundation.json` with `"area": "Foundation/JSONEncoder"`: the
+  class and its `Sendable` conformance; `init()`; `encode(_:)`; the two
+  `encode(_:configuration:)` overloads; the six properties (`outputFormatting`,
+  `keyEncodingStrategy`, `userInfo`, `dateEncodingStrategy`, `dataEncodingStrategy`,
+  `nonConformingFloatEncodingStrategy`); the struct `OutputFormatting` with its six documented
+  conformances, three options, `init(rawValue:)`, `rawValue`, and `init()`; and the four
+  enumerations `KeyEncodingStrategy` (3 cases), `DateEncodingStrategy` (6),
+  `DataEncodingStrategy` (3), `NonConformingFloatEncodingStrategy` (2), each with its
+  `Sendable` conformance.
+- The two `encode(_:configuration:)` overloads share a `name`; an entry is identified by `name`
+  together with `declaration` and `url`.
+- `OutputFormatting.init()` is listed on [fmtS] under the options' creation, but the link there
+  leads to the encoder's own `init()`. It is recorded as a requirement member of `SetAlgebra`
+  (`requirementOf`, [OS]) with the availability of the struct.
+- Out: the conformances to `TopLevelEncoder` ([TLE], Combine) and `NetworkEncoder` ([NE],
+  Network, iOS 26.0), which [E] lists. They need a module other than Foundation and belong to
+  the areas of those modules. [TLE] is why `encode(_:)` returns `Data`: it is the protocol's
+  one method, with `Data` as the `Output`.
+- Not in `api-docs`: `Copyable`, `Escapable`, and `SendableMetatype`, which the pages list under
+  "Conforms To"; the compiler derives them and there is nothing to declare.
+- Out: the members `OutputFormatting` gets from default implementations of `OptionSet` and
+  `SetAlgebra` (`contains`, `union`, `insert`, ...). [fmtS] lists none of them; the `options_*`
+  probes use them as the interaction case.
+- Out: the protocols `Encoder`, the three container protocols, `CodingKey`, `EncodingError`,
+  `EncodableWithConfiguration`, and `EncodingConfigurationProviding`. The probes implement and
+  call them, because what the encoder hands to a value is observable only through them; their
+  entries belong to their own areas.
+- Nothing in this area is deprecated.
+
+## Documented behavior
+
+The type [E] [init]
+- A class whose instances turn values of `Encodable` types into JSON. Declared `class
+  JSONEncoder`, iOS 8.0; conforms to `Sendable`.
+- `init()` makes an encoder that can be used again and again, with default formatting and
+  default strategies.
+- The example on [E] shows a struct with three members pretty-printed as an object with the
+  members in declaration order, a space on both sides of each colon, and a two-space indent.
+  It is an example, not a statement of the format; see "Unspecified".
+
+Encoding [enc] [EE]
+- `encode(_:)` takes any `Encodable` value and returns the JSON as `Data`.
+- It throws: whatever error the value or a nested value throws while encoding itself;
+  `EncodingError.invalidValue` when the value cannot be written as a JSON array or object; and
+  `EncodingError.invalidValue` when the value holds an infinite or NaN floating-point number
+  under the default float strategy.
+- `invalidValue` carries the value that was tried and a context for debugging [EE].
+
+Encoding with a configuration [encP] [encV] [EWC] [ECP]
+- Two overloads for values of `EncodableWithConfiguration` types, both iOS 17.0, both returning
+  `Data` and throwing. One takes the configuration value itself; the other takes the type of an
+  `EncodingConfigurationProviding` whose configuration type is the value's. Their pages have no
+  description.
+- An `EncodableWithConfiguration` type encodes itself through
+  `encode(to:configuration:)`; a provider gives its configuration through the static property
+  `encodingConfiguration`.
+
+Output formatting [fmtP] [fmtS]
+- `outputFormatting` decides how readable and how large the output is and in which order the
+  elements come. Its type is the option set `OutputFormatting` over `UInt`.
+- `.prettyPrinted` (iOS 8.0): generous white space and indentation.
+- `.sortedKeys` (iOS 11.0): keys in lexicographic order.
+- `.withoutEscapingSlashes` (iOS 13.0): a slash gets no escape character in front. By
+  implication a slash is escaped without the option.
+- `init(rawValue:)` makes a value from a raw value; `rawValue` is a `let` of type `UInt`.
+- `OutputFormatting` conforms to `OptionSet`, `SetAlgebra`, `RawRepresentable`,
+  `ExpressibleByArrayLiteral`, `Equatable`, and `Sendable`. [OS] describes the convention that
+  each option is one bit of the raw value and that the set operations come for free when the
+  raw value is a fixed-width integer.
+
+Keys [keyP] [keyE] [keyDef] [keySnake] [keyCus]
+- `keyEncodingStrategy` decides how a type's coding keys become JSON keys.
+- `.useDefaultKeys` is the strategy when none is set. It leaves the names alone; names given by
+  a nested `CodingKeys` enumeration are used as they are, not the property names.
+- Strategies other than `.useDefaultKeys` may cost time, since they may look at and change every
+  key.
+- `.convertToSnakeCase` turns camel-case keys into snake-case keys in three steps: split the
+  name into words, keeping underscores at the start and the end; put an underscore between the
+  words; make the result lower case. Word boundaries are found with the character sets of
+  upper-case and lower-case letters, and the lower-casing uses the system locale. The page's
+  examples: `feeFiFoFum` and `fee_fi_fo_fum` both give `fee_fi_fo_fum`; `xmlContents` gives
+  `xml_contents`; a struct with `goldWinner`, `silverWinner`, `bronzeWinner` gets
+  `gold_winner`, `silver_winner`, `bronze_winner`.
+- `.custom` takes a function from the coding path to a coding key. It runs once for each key of
+  the value. Its argument is the sequence of keys that leads to the value being encoded, the
+  current key last; its result is the key to write. The page's example gives every key named
+  `value` the name `a.` plus the path joined by dots, so that three nested structs get
+  `a.value`, `a.b.value`, `a.b.c.value`, while the keys `b` and `c` stay.
+
+User info [info] [CUK] [Enc]
+- `userInfo` is a dictionary from `CodingUserInfoKey` to any sendable value with which the
+  caller hands context to the encoding. `Encoder` has a property of the same name [Enc], which
+  is where a value being encoded reads it.
+- A `CodingUserInfoKey` is made from a string by a failable initializer [CUK].
+
+Dates [dateP] [dateE] [dateCus]
+- `dateEncodingStrategy` defaults to `.deferredToDate`, which uses the encoding `Date` itself
+  provides.
+- `.secondsSince1970` and `.millisecondsSince1970` write the seconds and the milliseconds since
+  midnight UTC of 1 January 1970.
+- `.iso8601` (iOS 10.0) writes the date as ISO 8601 and RFC 3339 prescribe.
+- `.formatted` leaves the form to the given `DateFormatter`.
+- `.custom` calls the given function with the date and an encoder. An error it throws
+  propagates; if it encodes nothing, the encoder writes an empty JSON object in the date's
+  place.
+
+Data [dataP] [dataE] [dataCus]
+- `dataEncodingStrategy` defaults to `.base64`, which writes the bytes in Base-64.
+- `.deferredToData` uses the encoding `Data` itself provides.
+- `.custom` calls the given function with the data and an encoder. Its page says that when the
+  function throws, the encoder uses an empty container in place of the data. That differs from
+  the date page; `data_custom_throws`, `data_custom_throws_in_struct`, and
+  `data_custom_throws_after_writing` record what happens, and the golden decides (R2).
+
+Exceptional numbers [floatP] [floatE]
+- `nonConformingFloatEncodingStrategy` defaults to `.throw`, which throws when it meets an
+  infinity or a NaN.
+- `.convertToString(positiveInfinity:negativeInfinity:nan:)` writes the given string for each
+  of the three.
+
+## Unspecified: confirm with a probe
+
+Each item is followed by the public probes that record it.
+
+A new encoder
+- The raw value of the default `outputFormatting` and the content of the default `userInfo`:
+  `init_default_output_formatting`, `init_default_user_info`.
+
+Top-level values
+- [enc] says a value that is not an array or an object throws `invalidValue`. Whether that
+  still holds for a number, a string, a boolean, and nil: `encode_top_level_int`,
+  `encode_top_level_string`, `encode_top_level_bool`, `encode_top_level_double`,
+  `encode_top_level_nil`, and with a date, data, and the float strategies
+  `date_default_top_level`, `data_base64_top_level`, `float_convert_top_level`.
+- A top-level value whose `encode(to:)` asks for no container, and the same as an element:
+  `encode_value_encodes_nothing`, `encode_value_encodes_nothing_in_array`.
+
+Numbers
+- How a `Double` is written: without a fraction, with one, with an exponent, negative zero:
+  `encode_double_whole`, `encode_double_fraction`, `encode_double_exponent`,
+  `encode_double_negative_zero`.
+- Whether a `Float` gets its own shortest digits or those of the `Double` it widens to:
+  `encode_float_values`.
+- `Decimal`, also with more digits than a `Double` holds, and a `Decimal` that is not a number:
+  `encode_decimal`, `encode_decimal_long`, `float_decimal_nan`.
+- Whether the float strategy applies to `CGFloat`, and which string a negative or signaling NaN
+  gets: `float_cgfloat_infinity`, `float_convert_negative_nan`.
+
+Strings
+- The escapes of the named control characters, of the other control characters and DEL, and the
+  case of the hexadecimal digits: `encode_string_control_named`,
+  `encode_string_control_numbered`.
+- Whether characters outside ASCII, outside the basic plane, U+2028 and U+2029 are escaped, and
+  whether a decomposed character is kept: `encode_string_non_ascii`, `encode_string_emoji`,
+  `encode_string_line_separators`, `encode_string_decomposed`.
+
+Collections and Foundation types
+- Nil elements and nil dictionary values; a nil member of a synthesized conformance; an
+  explicit `encode(_:forKey:)` of a nil optional: `encode_array_optionals`,
+  `encode_dictionary_optional_values`, `encode_struct_optional_nil`,
+  `encode_keyed_optional_encode`.
+- Dictionaries whose keys are integers (and how `.sortedKeys` orders them), a string-backed
+  enum, or doubles: `encode_dictionary_int_keys`, `encode_dictionary_enum_keys`,
+  `encode_dictionary_double_keys`.
+- The forms of `URL` (also relative to a base), `UUID`, a closed range, and an enum with
+  associated values: `encode_url`, `encode_url_relative`, `encode_uuid`, `encode_range`,
+  `encode_enum_with_payload`.
+
+The encoder a value is handed
+- The coding path below a key and an array index, with the string and integer of the index
+  element: `encode_coding_path_nested`.
+- A single-value container that is never written: `encode_container_unused_single`.
+- The same key encoded twice: `encode_keyed_duplicate_key`.
+- Which part of a coding key with an integer value becomes the JSON key:
+  `encode_int_coding_key`.
+- `superEncoder()`: the key it writes under in a keyed container, its place in an unkeyed one,
+  and what is left when it is never written to: `encode_super_encoder_keyed`,
+  `encode_super_encoder_unkeyed`, `encode_super_encoder_unused`.
+
+Errors
+- The coding path, the debug description, and the attached value of `invalidValue` for an
+  exceptional number: `encode_error_path_nested`, `encode_error_debug_description`,
+  `encode_error_value_payload`.
+
+Output formatting
+- The order of keys without `.sortedKeys`: `encode_struct_key_order_unsorted`. If the oracle's
+  three runs disagree the probe is quarantined in step 5 and the order stays open.
+- The exact white space of `.prettyPrinted` for objects, arrays, and empty containers:
+  `formatting_pretty_object`, `formatting_pretty_array`, `formatting_pretty_empty_array`,
+  `formatting_pretty_empty_object`, `formatting_pretty_empty_nested`.
+- What "lexicographic" means for `.sortedKeys`: upper against lower case, digits as numbers or
+  as characters, letters outside ASCII, punctuation: `formatting_sorted_keys_case`,
+  `formatting_sorted_keys_digits`, `formatting_sorted_keys_non_ascii`,
+  `formatting_sorted_keys_punctuation`.
+- Whether the keys are sorted as written or as they were before the key strategy:
+  `formatting_sorted_keys_after_key_strategy`.
+- The raw values of the three options; whether `init(rawValue:)` keeps bits no option has; what
+  the encoder does with such bits: `options_raw_values`, `options_init_raw_value_unknown_bits`,
+  `formatting_unknown_bits`.
+
+`.convertToSnakeCase`
+- Runs of capitals, inside a name and at its end: `key_snake_upper_runs`,
+  `key_snake_upper_run_at_end`. A name that starts with a capital: `key_snake_capitalized`.
+- Digits next to capitals: `key_snake_digits`.
+- A name of underscores only, underscores inside a camel-case name, upper-case words joined by
+  underscores, the empty key: `key_snake_only_underscores`, `key_snake_inner_underscores`,
+  `key_snake_all_uppercase_words`, `key_snake_empty_key`.
+- Capitals outside ASCII; spaces, hyphens, and dots between words: `key_snake_non_ascii`,
+  `key_snake_non_letters`.
+- Whether names given by a `CodingKeys` enumeration are converted, and whether the keys of a
+  dictionary are: `key_snake_coding_keys_values`, `key_snake_dictionary_keys`.
+- Two keys that convert to one name: `key_snake_collision`.
+- Whether the coding path a nested value sees, and the coding path of an error, hold the
+  original or the converted key: `key_snake_coding_path`, `key_snake_error_path`.
+
+`.custom` for keys
+- The path element for an array index, and whether the path holds the parents' original or
+  converted keys: `key_custom_path_through_array`, `key_custom_path_after_renamed_parent`.
+- Whether the function is applied to dictionary keys, and what it gets for an integer key:
+  `key_custom_dictionary_keys`, `key_custom_int_dictionary_keys`.
+- Two keys mapped to one name; a returned key with an integer value: `key_custom_collision`,
+  `key_custom_returns_int_key`.
+- Whether the function is asked about the key of `superEncoder()`: `key_custom_super_key`.
+- The coding path a nested value sees below a changed key: `key_custom_coding_path`.
+- [keyCus] says the function runs once per key; `key_custom_call_count` counts the calls.
+
+Dates
+- The form `.deferredToDate` gives: `date_default_reference_zero` (with `date_default_fraction`,
+  `date_default_negative`, `date_default_epoch`).
+- Whether `.millisecondsSince1970` keeps fractions of a millisecond, and its digits for a
+  present-day date: `date_milliseconds_fraction`, `date_milliseconds_precision`.
+- What `.iso8601` does with fractions of a second, on both sides of 1970, and with years of
+  five digits and before year 1: `date_iso8601_fraction`, `date_iso8601_fraction_negative`,
+  `date_iso8601_year_ten_thousand`, `date_iso8601_before_common_era`.
+- A date at infinity under `.secondsSince1970`, with either float strategy:
+  `date_seconds_infinite`, `date_seconds_infinite_converted`.
+- `.formatted`: a formatter with an empty pattern, and a formatter changed after the
+  assignment: `date_formatted_empty_pattern`, `date_formatted_formatter_changed_later`.
+- `.custom`: the coding path of the encoder the function gets, whether the key strategy applies
+  to keys the function writes, and a function that writes through an unkeyed container the
+  number it took from the date: `date_custom_coding_path`, `date_custom_key_strategy_inside`,
+  `date_custom_nested_date`.
+
+Data
+- The form `.deferredToData` gives: `data_deferred_basic`.
+- Whether a long Base-64 string gets line breaks: `data_base64_long`.
+- `.custom`: a function that encodes nothing (the page speaks only of throwing), one that
+  throws after it wrote, the coding path of its encoder, and a function that encodes the data
+  it was given through the encoder it was given: `data_custom_does_nothing`,
+  `data_custom_throws_after_writing`, `data_custom_coding_path`, `data_custom_nested_data`.
+
+## Not probed
+
+A probe that ends the process gets no golden (PROMPT.md §7.2), and a probe must give the same
+values on every run (PROMPT.md §7.1), so these stay open; an implementation may do whatever
+the documentation permits (PROMPT.md §3):
+
+- Misuse of the encoder a value is handed: a second value written into a single-value
+  container, or a container of another kind asked for after one was written to. The pages of
+  this area name no outcome.
+- The order of the keys of a dictionary with several keys without `.sortedKeys`. Every probe
+  with more than one key sets `.sortedKeys`, except `encode_struct_key_order_unsorted`.
+- `.convertToSnakeCase` under another locale: [keySnake] says the system locale is used, which a
+  probe cannot change.
+- `.formatted` with a formatter that has no explicit locale, calendar, and time zone: the
+  result would depend on defaults (PROMPT.md §7.1). Every such probe sets `en_US_POSIX`, the
+  Gregorian calendar, and a fixed offset from GMT.
+- One encoder used from several threads at once, which `Sendable` permits.
+- Whether `JSONEncoder` can be subclassed: [E] shows `class` and says nothing about `open`.
+- The conformances to `TopLevelEncoder` and `NetworkEncoder` (see "Scope").
+
+## Probes
+
+413 probes: 330 public and 83 holdout (20.1%).
+
+| Group | Public | Holdout | What |
+|---|---|---|---|
+| `compile_*` | 36 | 0 | one per `api-docs` entry or shared, see below |
+| `init_*` | 5 | 1 | defaults, reference semantics |
+| `encode_*` | 80 | 27 | shapes, numbers, strings, errors, the encoder a value is handed, reuse |
+| `configuration_*` | 10 | 3 | both `encode(_:configuration:)` overloads |
+| `formatting_*` | 28 | 11 | the three options on the output, the property |
+| `options_*` | 14 | 4 | `OutputFormatting` as an option set |
+| `key_*` | 46 | 9 | the three key strategies, the property |
+| `userinfo_*` | 12 | 3 | `userInfo` |
+| `date_*` | 48 | 12 | the six date strategies, the property |
+| `data_*` | 27 | 8 | the three data strategies, the property |
+| `float_*` | 24 | 5 | the two float strategies, the property |
+
+- Every `api-docs` entry has a compile probe (PROMPT.md §7.5 item 2), named under
+  `compileProbe`; all 36 are public since `api-docs` names them. A compile probe binds the
+  member to a function type, a key path, or a local generic function of the documented type and
+  records one value, because a probe that records nothing stops the run. The class and its
+  `Sendable` conformance share `compile_type_JSONEncoder`; `OutputFormatting` and its six
+  conformances share `compile_type_OutputFormatting`; each enumeration and its `Sendable`
+  conformance share `compile_type_<Enum>`. `compile_OutputFormatting_rawValue` records that
+  the key path to `rawValue` is not writable, which is how a probe tells `let` from `var`.
+- What the compile probes cannot show: `@preconcurrency` on `userInfo` and on the three
+  `custom` cases, and that `init()` of `OutputFormatting` is the requirement of `SetAlgebra`
+  and not a declaration of the struct's own. Those rest on the cited pages alone.
+- Every member with behavior has at least three behavior probes: a normal case, a boundary
+  (an empty container, an empty string or key, a top-level value, a limit of the number type,
+  an exceptional number), and an interaction with another member (a strategy together with an
+  output option, a key strategy inside a custom date closure, the user info inside a closure,
+  a float strategy under `encode(_:configuration:)`). The cases without a payload are covered
+  through the property that takes them.
+- Most probes record three values through one helper: `json`, the output as text or null;
+  `error`, one of `none`, `invalidValue`, `own` (the error the probe's own type or closure
+  threw), `other`; and `path`, the string values of the coding path of an `invalidValue`.
+- Strategies are read back by matching the case in a `switch`, since the enumerations are not
+  `Equatable`.
+- Key names that a struct could not have (empty, with spaces, with underscores at the end) are
+  encoded by a type that writes the given names through a keyed container with the index of
+  each name as its value, so that the value tells which name became which key under
+  `.sortedKeys`.
+- Closures of the `custom` cases are `@Sendable`; a probe that counts their calls uses a class
+  with a lock.
+- The holdout holds about every fifth behavior probe of each group. Each holdout probe repeats
+  a behavior that a public probe of the same group records, with other inputs (RULEBOOK R60).
+- No probe depends on the clock, the default locale, the default time zone, the network, or
+  the file system. Dates are built from fixed intervals.
+
+## Linux, before the oracle
+
+`tools/conform --no-write --holdout --filter Foundation/JSONEncoder` built and ran the probes on
+Linux against the toolchain's Foundation on 2026-11-24, to see that the sources compile and
+end. That run is no judgment (there are no goldens yet). No probe was changed to make it build
+or pass there (PROMPT_AMENDMENTS item 24); what does not build or end on Linux is left as it is
+for the oracle to settle, and is listed here:
+
+- First run, all 413 probes: 407 built and ran to their end, five did not build, one ended the
+  process.
+- Two probes do not build on Linux because the toolchain's Foundation has no enumeration case
+  `formatted` to match in a pattern: `date_set_and_read_back` and `date_read_back_formatter`.
+  They are left as they are.
+- `data_custom_nested_data` ended the process on Linux (signal 11) while the closure encoded
+  the data it was given through the encoder it was given. If it ends the process on iOS too,
+  it is discarded in step 5 and the item moves to "Not probed".
+- Three build errors were mistakes of the probes themselves and were corrected: a holdout
+  probe of pretty-printed nested arrays had an array literal of mixed depth, and
+  `init_default_strategies` and `init_independent_instances` used the helper that matches all
+  six date cases, although they only ask whether the strategy is `.deferredToDate`; they now
+  match that one case, which also builds on Linux.
+- The second run, after those three corrections, was queued behind the runs of other areas and
+  had not ended when this memo was committed; that the three corrected probes build and end is
+  therefore not yet shown by a run.
+- `encode_struct_key_order_unsorted` gave the members in neither declaration nor alphabetical
+  order on Linux, which is why it may not be stable on the oracle either (see "Unspecified").
+
+## Declarations: none
+
+`Package.swift` has no `Foundation` target, so this baseline area has no declarations
+(PROMPT_AMENDMENTS item 24, RULEBOOK R61). The declarations with
+`nashiUnimplemented("JSONEncoder.<member>")` bodies are due when `Sources/Foundation` becomes a
+target, and the area is then judged by the gate of item 14.

@@ -13007,6 +13007,853 @@
       "url": "https://developer.apple.com/documentation/foundation/jsondecoder/nonconformingfloatdecodingstrategy-swift.enum/throw",
       "area": "Foundation/JSONDecoder",
       "compileProbe": "Foundation/JSONDecoder/compile_case_NonConformingFloatDecodingStrategy_throw"
+    },
+    {
+      "name": "JSONEncoder",
+      "kind": "class",
+      "declaration": "class JSONEncoder",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_type_JSONEncoder"
+    },
+    {
+      "name": "JSONEncoder:Sendable",
+      "kind": "conformance",
+      "declaration": "extension JSONEncoder : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_type_JSONEncoder"
+    },
+    {
+      "name": "JSONEncoder.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/init()",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_init"
+    },
+    {
+      "name": "JSONEncoder.encode(_:)",
+      "kind": "method",
+      "declaration": "func encode<T>(_ value: T) throws -> Data where T : Encodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/encode(_:)",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_encode"
+    },
+    {
+      "name": "JSONEncoder.encode(_:configuration:)",
+      "kind": "method",
+      "declaration": "func encode<T, C>(_ value: T, configuration: C.Type) throws -> Data where T : EncodableWithConfiguration, C : EncodingConfigurationProviding, T.EncodingConfiguration == C.EncodingConfiguration",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/encode(_:configuration:)-721tx",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_encode_configuration_type"
+    },
+    {
+      "name": "JSONEncoder.encode(_:configuration:)",
+      "kind": "method",
+      "declaration": "func encode<T>(_ value: T, configuration: T.EncodingConfiguration) throws -> Data where T : EncodableWithConfiguration",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/encode(_:configuration:)-8l39i",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_encode_configuration_instance"
+    },
+    {
+      "name": "JSONEncoder.outputFormatting",
+      "kind": "property",
+      "declaration": "var outputFormatting: JSONEncoder.OutputFormatting { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/outputformatting-swift.property",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_outputFormatting"
+    },
+    {
+      "name": "JSONEncoder.OutputFormatting",
+      "kind": "struct",
+      "declaration": "struct OutputFormatting",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/outputformatting-swift.struct",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_type_OutputFormatting"
+    },
+    {
+      "name": "JSONEncoder.OutputFormatting:Equatable",
+      "kind": "conformance",
+      "declaration": "extension JSONEncoder.OutputFormatting : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/outputformatting-swift.struct",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_type_OutputFormatting"
+    },
+    {
+      "name": "JSONEncoder.OutputFormatting:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension JSONEncoder.OutputFormatting : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/outputformatting-swift.struct",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_type_OutputFormatting"
+    },
+    {
+      "name": "JSONEncoder.OutputFormatting:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension JSONEncoder.OutputFormatting : OptionSet",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/outputformatting-swift.struct",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_type_OutputFormatting"
+    },
+    {
+      "name": "JSONEncoder.OutputFormatting:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension JSONEncoder.OutputFormatting : RawRepresentable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/outputformatting-swift.struct",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_type_OutputFormatting"
+    },
+    {
+      "name": "JSONEncoder.OutputFormatting:Sendable",
+      "kind": "conformance",
+      "declaration": "extension JSONEncoder.OutputFormatting : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/outputformatting-swift.struct",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_type_OutputFormatting"
+    },
+    {
+      "name": "JSONEncoder.OutputFormatting:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension JSONEncoder.OutputFormatting : SetAlgebra",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/outputformatting-swift.struct",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_type_OutputFormatting"
+    },
+    {
+      "name": "JSONEncoder.OutputFormatting.prettyPrinted",
+      "kind": "property",
+      "declaration": "static let prettyPrinted: JSONEncoder.OutputFormatting",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/outputformatting-swift.struct/prettyprinted",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_OutputFormatting_prettyPrinted"
+    },
+    {
+      "name": "JSONEncoder.OutputFormatting.sortedKeys",
+      "kind": "property",
+      "declaration": "static let sortedKeys: JSONEncoder.OutputFormatting",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "11.0",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/outputformatting-swift.struct/sortedkeys",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_OutputFormatting_sortedKeys"
+    },
+    {
+      "name": "JSONEncoder.OutputFormatting.withoutEscapingSlashes",
+      "kind": "property",
+      "declaration": "static let withoutEscapingSlashes: JSONEncoder.OutputFormatting",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/outputformatting-swift.struct/withoutescapingslashes",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_OutputFormatting_withoutEscapingSlashes"
+    },
+    {
+      "name": "JSONEncoder.OutputFormatting.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/outputformatting-swift.struct/init(rawvalue:)",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_OutputFormatting_init_rawValue"
+    },
+    {
+      "name": "JSONEncoder.OutputFormatting.rawValue",
+      "kind": "property",
+      "declaration": "let rawValue: UInt",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/outputformatting-swift.struct/rawvalue",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_OutputFormatting_rawValue"
+    },
+    {
+      "name": "JSONEncoder.OutputFormatting.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "requirementOf": "SetAlgebra",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/setalgebra/init()",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_OutputFormatting_init"
+    },
+    {
+      "name": "JSONEncoder.keyEncodingStrategy",
+      "kind": "property",
+      "declaration": "var keyEncodingStrategy: JSONEncoder.KeyEncodingStrategy { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/keyencodingstrategy-swift.property",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_keyEncodingStrategy"
+    },
+    {
+      "name": "JSONEncoder.KeyEncodingStrategy",
+      "kind": "enum",
+      "declaration": "enum KeyEncodingStrategy",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/keyencodingstrategy-swift.enum",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_type_KeyEncodingStrategy"
+    },
+    {
+      "name": "JSONEncoder.KeyEncodingStrategy:Sendable",
+      "kind": "conformance",
+      "declaration": "extension JSONEncoder.KeyEncodingStrategy : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/keyencodingstrategy-swift.enum",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_type_KeyEncodingStrategy"
+    },
+    {
+      "name": "JSONEncoder.KeyEncodingStrategy.useDefaultKeys",
+      "kind": "case",
+      "declaration": "case useDefaultKeys",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/keyencodingstrategy-swift.enum/usedefaultkeys",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_KeyEncodingStrategy_useDefaultKeys"
+    },
+    {
+      "name": "JSONEncoder.KeyEncodingStrategy.convertToSnakeCase",
+      "kind": "case",
+      "declaration": "case convertToSnakeCase",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/keyencodingstrategy-swift.enum/converttosnakecase",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_KeyEncodingStrategy_convertToSnakeCase"
+    },
+    {
+      "name": "JSONEncoder.KeyEncodingStrategy.custom(_:)",
+      "kind": "case",
+      "declaration": "@preconcurrency case custom(@Sendable ([any CodingKey]) -> any CodingKey)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/keyencodingstrategy-swift.enum/custom(_:)",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_KeyEncodingStrategy_custom"
+    },
+    {
+      "name": "JSONEncoder.userInfo",
+      "kind": "property",
+      "declaration": "@preconcurrency var userInfo: [CodingUserInfoKey : any Sendable] { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/userinfo",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_userInfo"
+    },
+    {
+      "name": "JSONEncoder.dateEncodingStrategy",
+      "kind": "property",
+      "declaration": "var dateEncodingStrategy: JSONEncoder.DateEncodingStrategy { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/dateencodingstrategy-swift.property",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_dateEncodingStrategy"
+    },
+    {
+      "name": "JSONEncoder.DateEncodingStrategy",
+      "kind": "enum",
+      "declaration": "enum DateEncodingStrategy",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/dateencodingstrategy-swift.enum",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_type_DateEncodingStrategy"
+    },
+    {
+      "name": "JSONEncoder.DateEncodingStrategy:Sendable",
+      "kind": "conformance",
+      "declaration": "extension JSONEncoder.DateEncodingStrategy : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/dateencodingstrategy-swift.enum",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_type_DateEncodingStrategy"
+    },
+    {
+      "name": "JSONEncoder.DateEncodingStrategy.deferredToDate",
+      "kind": "case",
+      "declaration": "case deferredToDate",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/dateencodingstrategy-swift.enum/deferredtodate",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_DateEncodingStrategy_deferredToDate"
+    },
+    {
+      "name": "JSONEncoder.DateEncodingStrategy.iso8601",
+      "kind": "case",
+      "declaration": "case iso8601",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/dateencodingstrategy-swift.enum/iso8601",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_DateEncodingStrategy_iso8601"
+    },
+    {
+      "name": "JSONEncoder.DateEncodingStrategy.formatted(_:)",
+      "kind": "case",
+      "declaration": "case formatted(DateFormatter)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/dateencodingstrategy-swift.enum/formatted(_:)",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_DateEncodingStrategy_formatted"
+    },
+    {
+      "name": "JSONEncoder.DateEncodingStrategy.custom(_:)",
+      "kind": "case",
+      "declaration": "@preconcurrency case custom(@Sendable (Date, any Encoder) throws -> Void)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/dateencodingstrategy-swift.enum/custom(_:)",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_DateEncodingStrategy_custom"
+    },
+    {
+      "name": "JSONEncoder.DateEncodingStrategy.millisecondsSince1970",
+      "kind": "case",
+      "declaration": "case millisecondsSince1970",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/dateencodingstrategy-swift.enum/millisecondssince1970",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_DateEncodingStrategy_millisecondsSince1970"
+    },
+    {
+      "name": "JSONEncoder.DateEncodingStrategy.secondsSince1970",
+      "kind": "case",
+      "declaration": "case secondsSince1970",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/dateencodingstrategy-swift.enum/secondssince1970",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_DateEncodingStrategy_secondsSince1970"
+    },
+    {
+      "name": "JSONEncoder.dataEncodingStrategy",
+      "kind": "property",
+      "declaration": "var dataEncodingStrategy: JSONEncoder.DataEncodingStrategy { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/dataencodingstrategy-swift.property",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_dataEncodingStrategy"
+    },
+    {
+      "name": "JSONEncoder.DataEncodingStrategy",
+      "kind": "enum",
+      "declaration": "enum DataEncodingStrategy",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/dataencodingstrategy-swift.enum",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_type_DataEncodingStrategy"
+    },
+    {
+      "name": "JSONEncoder.DataEncodingStrategy:Sendable",
+      "kind": "conformance",
+      "declaration": "extension JSONEncoder.DataEncodingStrategy : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/dataencodingstrategy-swift.enum",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_type_DataEncodingStrategy"
+    },
+    {
+      "name": "JSONEncoder.DataEncodingStrategy.base64",
+      "kind": "case",
+      "declaration": "case base64",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/dataencodingstrategy-swift.enum/base64",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_DataEncodingStrategy_base64"
+    },
+    {
+      "name": "JSONEncoder.DataEncodingStrategy.custom(_:)",
+      "kind": "case",
+      "declaration": "@preconcurrency case custom(@Sendable (Data, any Encoder) throws -> Void)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/dataencodingstrategy-swift.enum/custom(_:)",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_DataEncodingStrategy_custom"
+    },
+    {
+      "name": "JSONEncoder.DataEncodingStrategy.deferredToData",
+      "kind": "case",
+      "declaration": "case deferredToData",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/dataencodingstrategy-swift.enum/deferredtodata",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_DataEncodingStrategy_deferredToData"
+    },
+    {
+      "name": "JSONEncoder.nonConformingFloatEncodingStrategy",
+      "kind": "property",
+      "declaration": "var nonConformingFloatEncodingStrategy: JSONEncoder.NonConformingFloatEncodingStrategy { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/nonconformingfloatencodingstrategy-swift.property",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_nonConformingFloatEncodingStrategy"
+    },
+    {
+      "name": "JSONEncoder.NonConformingFloatEncodingStrategy",
+      "kind": "enum",
+      "declaration": "enum NonConformingFloatEncodingStrategy",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/nonconformingfloatencodingstrategy-swift.enum",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_type_NonConformingFloatEncodingStrategy"
+    },
+    {
+      "name": "JSONEncoder.NonConformingFloatEncodingStrategy:Sendable",
+      "kind": "conformance",
+      "declaration": "extension JSONEncoder.NonConformingFloatEncodingStrategy : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/nonconformingfloatencodingstrategy-swift.enum",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_type_NonConformingFloatEncodingStrategy"
+    },
+    {
+      "name": "JSONEncoder.NonConformingFloatEncodingStrategy.convertToString(positiveInfinity:negativeInfinity:nan:)",
+      "kind": "case",
+      "declaration": "case convertToString(positiveInfinity: String, negativeInfinity: String, nan: String)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/nonconformingfloatencodingstrategy-swift.enum/converttostring(positiveinfinity:negativeinfinity:nan:)",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_NonConformingFloatEncodingStrategy_convertToString"
+    },
+    {
+      "name": "JSONEncoder.NonConformingFloatEncodingStrategy.throw",
+      "kind": "case",
+      "declaration": "case `throw`",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonencoder/nonconformingfloatencodingstrategy-swift.enum/throw",
+      "area": "Foundation/JSONEncoder",
+      "compileProbe": "Foundation/JSONEncoder/compile_NonConformingFloatEncodingStrategy_throw"
     }
   ]
 }
