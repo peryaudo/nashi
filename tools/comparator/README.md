@@ -237,6 +237,21 @@ even then); `FAIL` (the run did not finish, or there is a difference); `PASS`.
   holdout counts of an area judged without its holdout stay as the last holdout run left them, unless
   the number of its holdout probes has changed since. `--no-write` suppresses both, and so does
   `--results`: results from another directory are not a record of this tree.
+
+  Where the record is written. The record of a tree is three files: `conformance/STATUS.json`,
+  `conformance/PASSING.txt`, and the list of passing holdout probes, `PASSING.txt` under the
+  directory of the holdout goldens. Where git tracks at least one of them they are the record of
+  main, which `harness/merge-request` commits after a merge that passed its gate (PROMPT.md §2.3
+  item 4), and a plain run writes none of the three: it judges and exits as otherwise, and says on
+  standard error that the record was left as it is. A tree in which git tracks none of them (a
+  record that only lies there untracked, a tree outside every git work tree, a machine without
+  git) is written as described above. When git cannot say what is tracked the run fails with
+  exit code 2.
+- **`--record`**: a plain run that writes the record even where git tracks it. Only the merge
+  queue passes it, as `tools/conform --record --holdout` in its worktree after the gate has
+  opened, and commits what it wrote. It takes `--filter`, `--holdout`, `--verbose`, and `--json`
+  as a plain run does and is refused with `--ratchet`, `--gate`, `--verify-judges`, `--selftest`,
+  `--no-write`, and `--results`. In a tree whose record is not tracked it changes nothing.
 - **`--ratchet`**: every listed probe, public and holdout, must exist and pass unless quarantined.
 - **`--gate --holdout --filter <Module>/<Area>`** (PROMPT_AMENDMENTS item 14): the area has at least
   one public and one holdout probe, every non-quarantined probe of it passes, its pass rates are
@@ -258,7 +273,8 @@ even then); `FAIL` (the run did not finish, or there is a difference); `PASS`.
   baseline gate is not made to pass by it: a plain run records it in `STATUS.json` as `fail` or
   `trap` and leaves it out of the lists of passing probes, and the ratchet holds the ones listed.
 
-`--ratchet` and `--gate` write nothing, so the merge queue's worktree stays clean. Holdout probes are
+`--ratchet` and `--gate` write nothing, whatever git tracks, so the merge queue's worktree stays clean
+until its `--record` run. Holdout probes are
 never named and their differences never printed, in reports and in diagnostics alike; only counts
 and area names are.
 
