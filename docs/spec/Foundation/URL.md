@@ -16,10 +16,12 @@ the pages are cited by URL and not quoted. The pinned oracle is iOS 26.2
 | D-ref | https://developer.apple.com/documentation/foundation/nsurl (overview only: structure of a URL, the table of components) and https://developer.apple.com/documentation/foundation/referenceconvertible |
 | D-swift | the requirement pages of the Swift protocols the type conforms to, under https://developer.apple.com/documentation/swift/ (`customstringconvertible/description`, `customdebugstringconvertible/debugdescription`, `hashable/hash(into:)`, `equatable/==(_:_:)`, `encodable/encode(to:)`, `decodable/init(from:)`) |
 | RFC | RFC 3986, which D-member `init(string:)` names as the grammar `URL` parses by since iOS 17: https://www.rfc-editor.org/rfc/rfc3986 (section 5.2 for reference resolution, section 5.4 for the inputs of the `resolve_*` probes) |
+| O | oracle observation: the goldens in `conformance/goldens/Foundation/URL/` of the probes named beside the statement |
 
-No oracle observation exists yet for this area; every line marked "Unspecified" is to be settled
-by the golden of the probes named beside it, and where a golden and a page disagree the golden
-decides (RULEBOOK R2). No Apple OSS was read for this memo.
+The goldens of the probes in `conformance/goldens/Foundation/URL/` are the oracle observations
+[O] of this area; every line marked "Unspecified" is settled by the golden of the probes named
+beside it, and where a golden and a page disagree the golden decides (RULEBOOK R2); the
+disagreements found so far are noted under the page's statement. No Apple OSS was read for this memo.
 
 ## Scope
 
@@ -118,12 +120,16 @@ Representations
   for an empty path. [D-member]
 - `standardized` gives a URL whose path has its `.` and `..` segments resolved.
   `standardizedFileURL` and `standardize()` do so for file URLs; for other URLs the first returns
-  the same URL and the second does nothing, by their pages. [D-member]
+  the same URL and the second does nothing, by their pages. [D-member] The simulator does resolve
+  the dot segments of an `http` URL in `standardize()`: `http://example.com/a/./b/../c` becomes
+  `http://example.com/a/c` (`standardize_dot_segments`). [O]
 - `resolvingSymlinksInPath()` / `resolveSymlinksInPath()` act on file URLs only. [D-member]
 - `dataRepresentation` is the bytes of `relativeString` in UTF-8, except for a URL made by
   `init(dataRepresentation:relativeTo:isAbsolute:)`, which gives back the bytes it was made from.
   That initializer gives `nil` when no URL can be formed, and warns that bytes that are not a
-  legal ASCII URL string may misbehave. [D-member]
+  legal ASCII URL string may misbehave. [D-member] For a URL parsed from text with a non-ASCII
+  character, the bytes are the text as given, not percent-encoded: `http://example.com/café`
+  (`dataRepresentation_non_ascii_was_encoded`). [O]
 - `isFileURL`: the scheme is `file`. `hasDirectoryPath`: the path denotes a directory. [D-member]
 - `withUnsafeFileSystemRepresentation(_:)` hands the closure the path as a NUL-terminated C string
   in canonical UTF-8, or `nil` when the URL has no such representation, and returns what the
@@ -139,7 +145,9 @@ Editing the path and the query
   without `isDirectory:` may look at the file system for file URLs. [D-member]
 - `appendPathExtension(_:)`/`appendingPathExtension(_:)`: nothing happens for a URL with an empty
   path, and nothing happens when the extension holds characters that cannot be in an extension
-  (the page names Unicode right-to-left marks). [D-member]
+  (the page names Unicode right-to-left marks). [D-member] The simulator appends an extension
+  holding U+200F, percent-encoded: `http://example.com/a/b.t%E2%80%8Fxt`
+  (`appendingPathExtension_right_to_left_mark`). [O]
 - `deleteLastPathComponent()`/`deletingLastPathComponent()` either remove a component or append
   `/..`; `deletePathExtension()`/`deletingPathExtension()` remove an extension; all four leave a
   URL with an empty path as it is. [D-member]
@@ -208,8 +216,14 @@ stands for every public probe with that prefix.
   `init_fileURLWithPath_isDirectory_question_mark`, `init_fileURLWithPath_relativeTo_empty_path`,
   `init_fileURLWithPath_isDirectory_relativeTo_file_base`,
   `init_fileSystemRepresentation_plain`, `init_fileSystemRepresentation_non_ascii`,
-  `init_fileSystemRepresentation_invalid_utf8_bytes`. The only paths these probes let the
-  library look up are `/` and paths under `/nashi-probe-absent`, which exist on neither side.
+  `init_fileSystemRepresentation_invalid_utf8_bytes`. The absolute paths these probes let the
+  library look up are `/`, a directory on both sides, and paths under `/nashi-probe-absent`,
+  which exist on neither side. `init_fileURLWithPath_empty`,
+  `init_fileURLWithPath_relativeTo_empty_path`, and `init_fileURLWithPath_relative_absent_path`
+  give an empty or relative path to forms without `isDirectory:`, so the lookup is made against
+  the process's working directory; the golden `./` for the empty path assumes that the working
+  directory is a directory, and a relative path under `nashi-probe-absent` assumes that no such
+  entry exists there.
 - U7. The parts of a URL: what the `percentEncoded:` default is in practice, what `false` returns
   when the escapes are not valid UTF-8, whether an empty component (`scheme://:@/?#`) is `nil` or
   empty, and whether the method forms read the base of a relative URL as the property forms are
@@ -360,8 +374,14 @@ stands for every public probe with that prefix.
   `appending_queryItems_nil_value`, `appending_queryItems_empty_name`,
   `appending_queryItems_special_characters`, `appending_queryItems_existing_query_text_kept`,
   `appending_queryItems_fragment_kept_after_query`,
-  `appending_queryItems_to_empty_reference_with_base_query`,
-  `appending_queryItems_then_URLComponents_reads_back`.
+  `appending_queryItems_then_URLComponents_reads_back`. Whether a relative URL takes over its
+  base's query is not settled yet: `appending_queryItems_to_empty_reference_with_base_query` and
+  `append_queryItems_to_empty_reference_with_base_query` record only that
+  `URL(string: "", relativeTo:)` is `nil` on the simulator [O], and
+  `appending_queryItems_to_relative_with_base_query` uses a reference with a query of its own
+  (`c?own=1`), which gives `http://example.com/a/c?own=1&k=v` under either answer. A probe whose
+  reference has no query of its own (such as `#f` against `http://example.com/a/b?base=1`) is
+  still to be written.
 - U23. Equality and hashing: by text or by meaning (scheme and host case, hex-digit case, an
   escaped unreserved character, a default port, a trailing slash, an empty query, dot segments),
   and how the base takes part (relative with a base against the absolute form, the same relative
@@ -406,9 +426,10 @@ stands for every public probe with that prefix.
   prefix on other input text (most carry the suffix `_other`). The one exception is the empty
   path given to `init(fileURLWithPath:isDirectory:)` with `true`: the empty string has no other
   spelling, so the holdout repeats the input of `init_fileURLWithPath_isDirectory_true_empty`.
-- No probe depends on time, locale, the network, or the contents of the file system. Paths are
-  made-up text (`/nashi/…`, `/probe/…`); the members that may look at the file system are given
-  only `/` or a path under `/nashi-probe-absent`.
+- No probe depends on time, locale, or the network. Paths are made-up text (`/nashi/…`,
+  `/probe/…`); the members that may look at the file system are given `/`, a path under
+  `/nashi-probe-absent`, or (the three U6 probes named there) an empty or relative path, which
+  depends only on the working directory being a directory without a `nashi-probe-absent` entry.
 - Process-stopping calls: none is documented for this area, and none is probed on purpose.
   `init_fileSystemRepresentation_invalid_utf8_bytes` passes bytes the page does not allow; if the
   simulator stops there, the probe gets no golden and is discarded in step 5.
