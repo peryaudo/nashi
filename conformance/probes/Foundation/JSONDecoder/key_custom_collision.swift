@@ -3,6 +3,9 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_JSONDecoder_key_custom_collision(_ r: Recorder) {
+    struct Holder: Decodable {
+        var same: Int
+    }
     struct AnyKey: CodingKey {
         var stringValue: String
         var intValue: Int?
@@ -37,7 +40,7 @@ func probe_Foundation_JSONDecoder_key_custom_collision(_ r: Recorder) {
     decoder.keyDecodingStrategy = .custom { _ in AnyKey(stringValue: "same")! }
     let json = #"{"a1": 1, "a2": 2, "a3": 3}"#
     r.record("outcome", attempt {
-        let value = try decoder.decode([String: Int].self, from: Data(json.utf8))
-        return value.keys.sorted().map { $0 + "=" + String(value[$0] ?? -1) }
+        let value = try decoder.decode(Holder.self, from: Data(json.utf8))
+        return value.same
     })
 }

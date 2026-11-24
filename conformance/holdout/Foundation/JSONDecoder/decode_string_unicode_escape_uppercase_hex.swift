@@ -22,7 +22,7 @@ func probe_Foundation_JSONDecoder_decode_string_unicode_escape_uppercase_hex(_ r
         }
     }
     let decoder = JSONDecoder()
-    let json = #"["éß"]"#
+    let json = #"["\u00E9\u00DF"]"#
     r.record("outcome", attempt {
         let value = try decoder.decode([String].self, from: Data(json.utf8))
         return value.map { Array($0.unicodeScalars).map { $0.value } }

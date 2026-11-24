@@ -3,6 +3,9 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_JSONDecoder_key_snake_collision_camel_first(_ r: Recorder) {
+    struct User: Decodable {
+        var userId: Int
+    }
     func attempt(_ body: () throws -> Any) -> Any {
         func path(_ context: DecodingError.Context) -> String {
             "[" + context.codingPath.map { $0.stringValue }.joined(separator: "/") + "]"
@@ -25,7 +28,7 @@ func probe_Foundation_JSONDecoder_key_snake_collision_camel_first(_ r: Recorder)
     decoder.keyDecodingStrategy = .convertFromSnakeCase
     let json = #"{"userId": 2, "user_id": 1}"#
     r.record("outcome", attempt {
-        let value = try decoder.decode([String: Int].self, from: Data(json.utf8))
-        return value.keys.sorted().map { $0 + "=" + String(value[$0] ?? -1) }
+        let value = try decoder.decode(User.self, from: Data(json.utf8))
+        return value.userId
     })
 }

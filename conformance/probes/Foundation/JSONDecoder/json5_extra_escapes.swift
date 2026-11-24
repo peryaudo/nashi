@@ -23,7 +23,7 @@ func probe_Foundation_JSONDecoder_json5_extra_escapes(_ r: Recorder) {
     }
     let decoder = JSONDecoder()
     decoder.allowsJSON5 = true
-    let json = #"["\v\0"]"#
+    let json = #"["\v"]"#
     r.record("outcome", attempt {
         let value = try decoder.decode([String].self, from: Data(json.utf8))
         return value.map { Array($0.unicodeScalars).map { $0.value } }

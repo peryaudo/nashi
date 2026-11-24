@@ -22,7 +22,7 @@ func probe_Foundation_JSONDecoder_decode_string_surrogate_pair(_ r: Recorder) {
         }
     }
     let decoder = JSONDecoder()
-    let json = #"["😀"]"#
+    let json = #"["\ud83d\ude00"]"#
     r.record("outcome", attempt {
         let value = try decoder.decode([String].self, from: Data(json.utf8))
         return value.map { Array($0.unicodeScalars).map { $0.value } }
