@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/debug_description_fraction_and_nan",
+  "records": [
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": "2001-01-01 00:00:59 +0000"
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09226e677fb887ba8d226332933e259489f789d0e16d99191c64df648ede5b8d"
+}

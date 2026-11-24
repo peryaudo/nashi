@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/compile_typealias_TimeInterval",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ae82acd4b2a727e55aa570f4e352b93e5133a3f734a3d04611ffa804ef44dfc"
+}

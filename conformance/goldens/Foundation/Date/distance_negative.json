@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/distance_negative",
+  "records": [
+    {
+      "key": "laterToEarlier",
+      "kind": "value",
+      "value": -150.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcea54cea88f4b4bc957b3c1f3dbb35a9f223402dd8be64219bc89904ddc7047"
+}

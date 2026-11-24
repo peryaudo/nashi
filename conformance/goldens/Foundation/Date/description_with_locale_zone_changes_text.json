@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/description_with_locale_zone_changes_text",
+  "records": [
+    {
+      "key": "sameText",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "inTokyo",
+      "kind": "value",
+      "value": "Monday, January 1, 2001 at 9:00:00 AM Japan Standard Time"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b35de48033b75fb21c2bd0fbbd7299bf336ad99c20101e354712aba44e9b873"
+}

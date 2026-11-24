@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/hash_set_dedup",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "containsRelative",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ce03bb9bef8174dfc78304a7fedd8e4d00b0f1f971ec91b0b546eec3c876a51"
+}

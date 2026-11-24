@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/stride_type",
+  "records": [
+    {
+      "key": "strideIsDouble",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "strideIsTimeInterval",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b7be8fff77956654fd0f59146300401ea995391a36708dec3cedfbdb0bb3d8f"
+}

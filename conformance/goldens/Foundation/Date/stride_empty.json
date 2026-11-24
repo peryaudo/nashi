@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/stride_empty",
+  "records": [
+    {
+      "key": "wrongDirectionCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "sameBoundsToCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "sameBoundsThroughCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42b150ba2e801c029469f016514f7b3127ba2c303c1b462463d25f31eabf1490"
+}

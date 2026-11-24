@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/less_negative_zero",
+  "records": [
+    {
+      "key": "negativeLessThanPositive",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "positiveLessThanNegative",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24caa66b7b894ecb74b5f70990624bfedc4ed9d5a4068639bf65de55c2d34c2f"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/init_since_now_ordering",
+  "records": [
+    {
+      "key": "earlierBeforeNow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nowBeforeLater",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "831a969a52e55a879994fbf4fdb9aaac0f656c4055c0c0ca7df4b0a66c06303a"
+}

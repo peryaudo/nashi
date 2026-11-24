@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/between_1970_round_trip",
+  "records": [
+    {
+      "key": "fromConstant",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "fromNegatedConstant",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "years",
+      "kind": "value",
+      "value": 31.000684
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1e0608445e45f84b3cee5f2fee53c350a8ebedfa0181d766861599a794cf541"
+}

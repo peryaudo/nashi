@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/less_or_equal_nan",
+  "records": [
+    {
+      "key": "nanLessOrEqualNumber",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "numberLessOrEqualNaN",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nanLessOrEqualNaN",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43793c0215ec2c72ce76442185a1d4d1c1339c87363dde732afe46b93dfbbfe9"
+}

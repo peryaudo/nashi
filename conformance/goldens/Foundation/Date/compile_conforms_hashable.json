@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/compile_conforms_hashable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d294c765a8024ed3f8168c0c7bd3533bc64aea8d59bc3559bae73d1e1648bb8b"
+}

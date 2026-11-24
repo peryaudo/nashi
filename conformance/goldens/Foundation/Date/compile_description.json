@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/compile_description",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d6a203e415682eb6fb1ea419d29b464633b4772277f134ff9bc8205f0315f00"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Date/stride_fractional_step",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "lastIsOne",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "seventhIsProduct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "seventhIsRepeatedSum",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65b989b229adbdab7876fc6f3bf38bfa3a54f26aadfe2a0ec869449eb3fb7340"
+}

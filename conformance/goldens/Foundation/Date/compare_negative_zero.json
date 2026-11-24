@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/compare_negative_zero",
+  "records": [
+    {
+      "key": "negativeToPositive",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "positiveToNegative",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06f2ee106cddbc8587eaf16db4ff64059d5fe84c01eeaa2f6e57cfccae3b2dbe"
+}

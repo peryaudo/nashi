@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/compare_same",
+  "records": [
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "isSame",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a77927bd2d60d019b2449adfda120dcd43b8950041d0514561034c64fd0483a9"
+}

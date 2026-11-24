@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/description_with_locale_daylight_time",
+  "records": [
+    {
+      "key": "summer",
+      "kind": "value",
+      "value": "Sunday, July 4, 2021 at 12:00:00 PM Eastern Daylight Time"
+    },
+    {
+      "key": "winter",
+      "kind": "value",
+      "value": "Friday, January 15, 2021 at 4:30:00 AM Eastern Standard Time"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff230493d0f6486539793f54997e6677ae92bfafc5dd5d3baf828ac4bc48d6cb"
+}

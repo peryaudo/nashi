@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/compile_advanced",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cab5be2354c2f741b7245879554d3542246b838c5d4a51746b397ff1574529ac"
+}

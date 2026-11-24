@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/interval_since_antisymmetric",
+  "records": [
+    {
+      "key": "negated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": 0.6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21549fe7fd487a7ba33754c142e2643aa53f6128a556cfd01f51d1aa29ab297c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/distant_past_description",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "0001-01-01 00:00:00 +0000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "835c5252405f15c51cec505b0ddbbfcb7c900b57271457e8d5e53631329daf3a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/distance_basic",
+  "records": [
+    {
+      "key": "earlierToLater",
+      "kind": "value",
+      "value": 150.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0175f50e4d2b4966b306578023b0b86c8ea0fbfee1617c8806b5727f2a59981"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/between_1970_matches_dates",
+  "records": [
+    {
+      "key": "epochIsNegatedConstant",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "referenceIsConstant",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "spanIsConstant",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "074f654262b13491c3e54ba0c52b4585ad0d16f7ae33b0ed9660e737673d678f"
+}

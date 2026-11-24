@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/since_reference_copy_independent",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": 50.0
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": 75.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9711851bddc6972c6283d3b3a998aedfdf9180e03407a7a9239b5a4552b776be"
+}

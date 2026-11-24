@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Date/less_infinities",
+  "records": [
+    {
+      "key": "lowLessThanHigh",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lowLessThanPast",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "futureLessThanHigh",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "highLessThanHigh",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c21e8461065223edd303b8ffc9e1152f49e8b4ed516e516ea98d0dbddce9e383"
+}

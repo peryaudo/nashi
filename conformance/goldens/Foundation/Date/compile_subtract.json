@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/compile_subtract",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3947b6ecb0a6ced7207fceb6803dcf09220e7188b8813b6bb919c13bc40f1813"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/decode_json_integer",
+  "records": [
+    {
+      "key": "sinceReference",
+      "kind": "value",
+      "value": 978307200.0
+    },
+    {
+      "key": "isReferenceDate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isTwiceTheOffset",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b7ccb23c2bdaf184ab46dea59ac59601ea235762c8117e7e73a666a2e58612b"
+}

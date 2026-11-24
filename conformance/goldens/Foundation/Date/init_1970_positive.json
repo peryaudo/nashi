@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/init_1970_positive",
+  "records": [
+    {
+      "key": "referenceDate",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "billion",
+      "kind": "value",
+      "value": 21692800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01a6fbbfde11870a2e60edbd1c7f2dc376e90e809df93b0f3ec4235fd0be481a"
+}

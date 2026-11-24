@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/description_with_nil_default_time_zone",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "2001-01-01 00:00:00 +0000"
+    },
+    {
+      "key": "sameAsDescription",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "568af231f1eb125c1dfa3243b7146d5dbc9c685e45e41caae03159012bcc5073"
+}

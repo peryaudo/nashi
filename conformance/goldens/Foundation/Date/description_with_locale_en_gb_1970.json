@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/description_with_locale_en_gb_1970",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Thursday, 1 January 1970 at 01:00:00 GMT+01:00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8491f22d9a741b7c9ddfe6a9066206a633dae2e0529ed59ee5225b9f2c21f5c6"
+}

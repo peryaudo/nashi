@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/adding_time_interval_chain",
+  "records": [
+    {
+      "key": "since1970",
+      "kind": "value",
+      "value": 82800.5
+    },
+    {
+      "key": "sinceStart",
+      "kind": "value",
+      "value": 82800.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc8297f06fd1432323f8ca6319ff22cfa31cf5bfe841c74eb71ad0ae47e6be9b"
+}

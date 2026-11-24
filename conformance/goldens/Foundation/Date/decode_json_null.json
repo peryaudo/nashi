@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/decode_json_null",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "valueNotFound"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a09bf3bb61275d1cb68e423f0e52147966eea417f08ffbad992329237e6f030"
+}

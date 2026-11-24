@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/compile_distantPast",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d63e3a813d5a92dbb876aa2d315881c90d241ab9d5367cb3654f4c79257cef8"
+}

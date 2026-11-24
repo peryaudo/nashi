@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/encode_json_epoch",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[-978307200]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb00ab9409fe4ea0b2cb06950b36ea12dd542016433380f28692af53f673ce8c"
+}

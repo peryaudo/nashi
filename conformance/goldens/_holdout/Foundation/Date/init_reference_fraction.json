@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/init_reference_fraction",
+  "records": [
+    {
+      "key": "tenthKept",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nanoKept",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "since1970",
+      "kind": "value",
+      "value": 978310800.75
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c66ab09cf9ef04a60ae78d0b31994a83e8d35f6dec2b59e90e838eef378df9ad"
+}

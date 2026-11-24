@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/init_1970_extremes",
+  "records": [
+    {
+      "key": "largest",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "smallestIsOffset",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aab281b47ab0c2035e1374772abf6c30103db6de86ee2a534571a0b1bb3711d4"
+}

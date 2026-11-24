@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/description_with_nil_fraction",
+  "records": [
+    {
+      "key": "halfSecond",
+      "kind": "value",
+      "value": "2001-01-01 00:00:59 +0000"
+    },
+    {
+      "key": "minusHalfSecond",
+      "kind": "value",
+      "value": "2000-12-31 23:59:59 +0000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c41b0e42bb4bc54563cda75a4d7b80992e7af8ecde8cd19e3bf8d500e1f085c0"
+}

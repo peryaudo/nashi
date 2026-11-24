@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/add_time_interval_copy_independent",
+  "records": [
+    {
+      "key": "mutated",
+      "kind": "value",
+      "value": 111.0
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": 100.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "884d2c084fd3755e2dcfa423c3c4526443115dd6b4d4a3bbdd39acd144367a64"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Date/mirror_1970_date",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["timeIntervalSinceReferenceDate"]
+    },
+    {
+      "key": "firstAsDouble",
+      "kind": "value",
+      "value": -978307199.5
+    },
+    {
+      "key": "firstAsString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "isStruct",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2013b98cd4b0651c4de5e43864278eb3136231d16a042ee02f71ffa8b70442c5"
+}

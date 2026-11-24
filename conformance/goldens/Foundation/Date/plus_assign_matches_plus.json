@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/plus_assign_matches_plus",
+  "records": [
+    {
+      "key": "sameAsPlus",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameAsAddTimeInterval",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "172a8514d10ad49032f8bfa7459dd3c4f43853d5b86dd7142bc5b9eb88368a81"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/equal_adjacent_doubles",
+  "records": [
+    {
+      "key": "nextUpEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nextDownEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "574b83cac7adf61688082c84c28ee145b0f4942131d22d2ed6f7c0ae8bfdfb1e"
+}

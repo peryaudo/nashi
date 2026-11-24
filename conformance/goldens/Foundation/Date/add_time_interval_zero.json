@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/add_time_interval_zero",
+  "records": [
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "346bc76add78205421d795b3205e7ea61eb19372c2ad34c71c2303c54539e3b6"
+}

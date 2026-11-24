@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/compare_ascending",
+  "records": [
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "isAscending",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4971963775c2a4ca692c0e111262b2358f6b7ba811f58911ffbce313a2832ab"
+}

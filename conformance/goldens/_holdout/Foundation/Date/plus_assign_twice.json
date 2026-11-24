@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/plus_assign_twice",
+  "records": [
+    {
+      "key": "since1970",
+      "kind": "value",
+      "value": 0.3
+    },
+    {
+      "key": "sameAsPlusTwice",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeInfinity",
+      "kind": "value",
+      "value": "-Infinity"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d4c2c598a3d69a303c835db904ad79fd7fc23076816463cb69c3a39463aa93f"
+}

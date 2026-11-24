@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/description_before_gregorian",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "1500-02-20 00:00:00 +0000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecf7adfb8d365af2d69448c344262d5df35fd7b2229d51a348dc745d7871bcb5"
+}

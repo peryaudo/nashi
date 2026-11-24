@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Date/distant_order",
+  "records": [
+    {
+      "key": "pastBeforeFuture",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "compare",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "pastBeforeReference",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "futureAfterReference",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f98176681c3b32f11b92af78bdaa7c27e5b504255187d24ea8d3f8233993d338"
+}

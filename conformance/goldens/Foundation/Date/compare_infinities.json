@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/compare_infinities",
+  "records": [
+    {
+      "key": "lowToHigh",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "highToLow",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "highToHigh",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a869a824cca1f7242bf9c5e8d07cfe6c3a9e000a0c15570958b8d410ac4ff93a"
+}

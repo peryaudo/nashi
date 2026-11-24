@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/init_interval_since_fraction",
+  "records": [
+    {
+      "key": "isSum",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameAsAdding",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sinceReference",
+      "kind": "value",
+      "value": 0.9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1ea50ff97d3ab0ed2f233b4f168b0e45eca5bfa05c404caea6e7d91214a33a1"
+}

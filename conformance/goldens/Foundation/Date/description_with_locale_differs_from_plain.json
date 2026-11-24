@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/description_with_locale_differs_from_plain",
+  "records": [
+    {
+      "key": "sameAsDescription",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameAsNilLocale",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f34071fbcec45cd3c1f8462dc37828ea797fe7525f2a9d1df3b37859ef2aafc"
+}

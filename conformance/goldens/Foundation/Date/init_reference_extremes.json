@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/init_reference_extremes",
+  "records": [
+    {
+      "key": "largestKept",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeLargestKept",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "smallestKept",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d2761272ce18a60871f7914fd6c6d192077e16d5b0b28d49aece83e53d691a6"
+}

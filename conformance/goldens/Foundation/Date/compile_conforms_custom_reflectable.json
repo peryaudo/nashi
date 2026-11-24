@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/compile_conforms_custom_reflectable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f77a39df52411507012c417a76bab9ec310769f4598fcc711a86b53c11aa565"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/compile_greater",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9576f3830bf7ea6c17387b738231b1b09fea5225746310ce9206f292531e7db"
+}

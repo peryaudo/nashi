@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/encode_json_whole_number",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[613917296]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d38bf88d1fbe3c99b3cb6cd98df6890959b39e92b113ee6f8ba3635268c8c720"
+}

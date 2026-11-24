@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Date/description_other_dates",
+  "records": [
+    {
+      "key": "year2020",
+      "kind": "value",
+      "value": "2020-06-15 12:34:56 +0000"
+    },
+    {
+      "key": "year2038",
+      "kind": "value",
+      "value": "2038-01-19 03:14:08 +0000"
+    },
+    {
+      "key": "year1900",
+      "kind": "value",
+      "value": "1900-01-01 00:00:00 +0000"
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": "2021-01-15 09:30:00 +0000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a8859686654222236b4bd5222510629b11f840aa3bd2c6f33eaed600b89ab7e"
+}

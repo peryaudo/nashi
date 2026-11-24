@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/compile_customPlaygroundQuickLook",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50e5f8a20b72adfe3f2bd58bb7a4df9d9d1162d909914efb6ed8a808b982bea0"
+}

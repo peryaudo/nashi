@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/compile_equal",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "caf7eddf365cad8cff0e0ea626b3bfbae59f5855a708c208f185b2c98592a316"
+}

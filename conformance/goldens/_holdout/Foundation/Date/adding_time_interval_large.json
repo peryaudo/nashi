@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/adding_time_interval_large",
+  "records": [
+    {
+      "key": "smallAdditionLost",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sinceReference",
+      "kind": "value",
+      "value": 2e+17
+    },
+    {
+      "key": "overflow",
+      "kind": "value",
+      "value": "-Infinity"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5f75921ea38d3aa6047885662db4735e60897dbd578766c84854cdff159ebdc"
+}

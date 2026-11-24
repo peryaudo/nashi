@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/description_nan",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27ff6dd1ef2f52ac76c955a26af7c4c91eb770500ba8b3bad8159b4abbd6aa11"
+}

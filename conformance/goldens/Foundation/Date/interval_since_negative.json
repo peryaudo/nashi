@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/interval_since_negative",
+  "records": [
+    {
+      "key": "earlierSinceLater",
+      "kind": "value",
+      "value": -150.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e52359ba52fc55a39f23350be45bd457c25763cb8f76c9655b86b71390f03728"
+}

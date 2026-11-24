@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/plus_assign_basic",
+  "records": [
+    {
+      "key": "sinceReference",
+      "kind": "value",
+      "value": 160.0
+    },
+    {
+      "key": "afterNegative",
+      "kind": "value",
+      "value": -40.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "659e42e20447e830987e10520ffe37bde147f9dffeaa2ab91db55430675c8c73"
+}

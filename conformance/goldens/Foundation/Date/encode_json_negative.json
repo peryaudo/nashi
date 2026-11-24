@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/encode_json_negative",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[-86400.25]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4bd84aaf8494e0147dbcd4426627fbf6ad17accefde10446bddcab8168a8e72f"
+}

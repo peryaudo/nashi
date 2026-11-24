@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/description_beyond_distant",
+  "records": [
+    {
+      "key": "afterDistantFuture",
+      "kind": "value",
+      "value": "4001-01-02 00:00:00 +0000"
+    },
+    {
+      "key": "beforeDistantPast",
+      "kind": "value",
+      "value": "0000-12-31 00:00:00 +0000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab172427e8472b760b8e9814cb3ace41633f66cbd7163ad57df8084317c4961b"
+}

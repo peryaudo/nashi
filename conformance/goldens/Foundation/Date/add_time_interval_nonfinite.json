@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/add_time_interval_nonfinite",
+  "records": [
+    {
+      "key": "infinity",
+      "kind": "value",
+      "value": "+Infinity"
+    },
+    {
+      "key": "infinityThenNegativeInfinity",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "487bddd16ffbbd003cca1236eec4e1278a037e3c0f854a9c2770901e66d7fb62"
+}

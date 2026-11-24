@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Date/mirror_child_values",
+  "records": [
+    {
+      "key": "firstIsDouble",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "firstAsDouble",
+      "kind": "value",
+      "value": 12.5
+    },
+    {
+      "key": "firstIsString",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "firstAsString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c13a9faa7be75b4e569e8a373056c6dc19b341965998d0a618a8a78016d631a8"
+}

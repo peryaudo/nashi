@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/mirror_display_style",
+  "records": [
+    {
+      "key": "isStruct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasStyle",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subjectIsDate",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a74a9eac66bc92e99ee2ed6ae55760264b2a047a5c78c84e357b054cc0f0ca7c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/description_with_locale_en_us_utc",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Monday, January 1, 2001 at 12:00:00 AM Greenwich Mean Time"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e7de18cdfcc0ff1a8f5de5f9527d755c5424207dec615c0c22e31e7871e8e0c"
+}

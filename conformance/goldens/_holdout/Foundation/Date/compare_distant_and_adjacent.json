@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Date/compare_distant_and_adjacent",
+  "records": [
+    {
+      "key": "pastToFuture",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "futureToPast",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "valueToNextUp",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "copyToCopy",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "infinityToNaN",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26c1953c218fe33b1ea284a242f4a397c441c0d2f189d8c77ea083e92ad84cb2"
+}

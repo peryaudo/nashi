@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/since_now_offset_sign",
+  "records": [
+    {
+      "key": "laterIsPositive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "earlierIsNegative",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4fb160558abdb16b822d6d4738870016e899e12c5dad339a30731e601a73a57"
+}

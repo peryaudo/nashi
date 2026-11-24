@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Date/advanced_fraction",
+  "records": [
+    {
+      "key": "sinceReference",
+      "kind": "value",
+      "value": 0.9
+    },
+    {
+      "key": "isSum",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameAsAdding",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeInfinity",
+      "kind": "value",
+      "value": "-Infinity"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d70f2dc53039cf298cd2de83d5d9e487ebcaab698ce6b90307b8fbf5ee9e282d"
+}

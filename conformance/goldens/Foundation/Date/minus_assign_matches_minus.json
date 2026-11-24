@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/minus_assign_matches_minus",
+  "records": [
+    {
+      "key": "sameAsMinus",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameAsPlusAssignNegated",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd71cc587568bb8fb35e684fc46ada67c2d1181685b9621500f12545ac55bbda"
+}

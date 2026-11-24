@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/interval_since_precision",
+  "records": [
+    {
+      "key": "isDifference",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isDecimalLiteral",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f802bb439574edd661bc425b0b2e94d86c516000d92801ecbec9403135541ea"
+}

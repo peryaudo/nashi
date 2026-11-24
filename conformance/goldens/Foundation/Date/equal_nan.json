@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/equal_nan",
+  "records": [
+    {
+      "key": "nanEqualsItself",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nanEqualsOtherNaN",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nanNotEqualItself",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ead84cd21d3d9eb2e9af7f8b184614acb40efff58e7cd4baa77fa69f9960aebb"
+}

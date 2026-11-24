@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/encode_json_top_level",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "42.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55f379a2c5c74a96188cd2a70ca9ed18fc8fa58dd5be8404a5b065f6daea5aa0"
+}

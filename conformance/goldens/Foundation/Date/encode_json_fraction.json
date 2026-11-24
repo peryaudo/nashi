@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/encode_json_fraction",
+  "records": [
+    {
+      "key": "half",
+      "kind": "value",
+      "value": "[0.5]"
+    },
+    {
+      "key": "fourPlaces",
+      "kind": "value",
+      "value": "[1234.5678]"
+    },
+    {
+      "key": "tenth",
+      "kind": "value",
+      "value": "[0.1]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8128499e9c5499d41ef979a5348755150559c6b799c6af14c5ff0dddc8dbe395"
+}

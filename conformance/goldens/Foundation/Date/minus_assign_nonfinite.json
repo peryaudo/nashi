@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/minus_assign_nonfinite",
+  "records": [
+    {
+      "key": "infinity",
+      "kind": "value",
+      "value": "-Infinity"
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1254fccc7150d5d57f2c9294c3478c83e428926fad68a36c5098a68d90bc3d53"
+}

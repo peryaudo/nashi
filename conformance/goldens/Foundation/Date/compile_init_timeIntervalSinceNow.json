@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/compile_init_timeIntervalSinceNow",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45e2b862c0fe9d9a842ac00810442b961289a0b1fb0d0840d45ab150c2be63aa"
+}

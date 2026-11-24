@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Date/interval_since_self_other",
+  "records": [
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "signIsMinus",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "distanceSignIsMinus",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "epochSinceReference",
+      "kind": "value",
+      "value": -978307300.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "587f7f07801ef216c8f4d7ae1a62739a9cc003a23a39bba1221b843923a09651"
+}

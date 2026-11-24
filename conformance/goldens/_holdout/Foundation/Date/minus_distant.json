@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Date/minus_distant",
+  "records": [
+    {
+      "key": "beforeFuture",
+      "kind": "value",
+      "value": 63113903999.0
+    },
+    {
+      "key": "beforePast",
+      "kind": "value",
+      "value": -63114163200.0
+    },
+    {
+      "key": "sameAsPlusNegated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeInfinity",
+      "kind": "value",
+      "value": "-Infinity"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d73b171f6514967d3304615ce0eb76aa2c3e8c87b5a1d932ec4c583a4c651e69"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/hash_dictionary_key",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "lookupByOtherInit",
+      "kind": "value",
+      "value": "reference"
+    },
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de3b99a54c2fbbcf71e3d16bf1eb69f99c06fe1706790c1e13e9867711134a7c"
+}

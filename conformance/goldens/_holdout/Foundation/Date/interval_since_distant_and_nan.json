@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Date/interval_since_distant_and_nan",
+  "records": [
+    {
+      "key": "futureSinceReference",
+      "kind": "value",
+      "value": 63113904000.0
+    },
+    {
+      "key": "referenceSincePast",
+      "kind": "value",
+      "value": 63114076800.0
+    },
+    {
+      "key": "zeroSinceNaN",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "negativeInfinitySinceInfinity",
+      "kind": "value",
+      "value": "-Infinity"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ae9e67bbb85c786b572c5574fa9e7db93f95695cfcbe459de6e2e2fb2fd94bc"
+}

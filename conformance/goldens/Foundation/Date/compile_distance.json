@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/compile_distance",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b2b03bb6cb435c65b18f2cb5e7e92ec94054dd5f28c04cb28f4fd478b54573c"
+}

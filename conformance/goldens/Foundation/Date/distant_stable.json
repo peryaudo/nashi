@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Date/distant_stable",
+  "records": [
+    {
+      "key": "futureEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pastEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "futureFinite",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pastFinite",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e525a6d2c0004bc68db84152ac4dbd7d1c494579ec656de9268c24889f0ab1d4"
+}

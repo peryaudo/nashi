@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/description_with_locale_de_berlin",
+  "records": [
+    {
+      "key": "summer",
+      "kind": "value",
+      "value": "Sonntag, 4. Juli 2021 um 18:00:00 Mitteleuropäische Sommerzeit"
+    },
+    {
+      "key": "winter",
+      "kind": "value",
+      "value": "Freitag, 15. Januar 2021 um 10:30:00 Mitteleuropäische Normalzeit"
+    },
+    {
+      "key": "sameAsDescription",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4cfb6a66c870e89c72e4aa1d8406d943e542653d0414a9509517e9796582aabd"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/description_with_locale_ja_tokyo",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "2020年6月15日 月曜日 21時34分56秒 日本標準時"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c163d79b535e50ee3a777c6e795056565c6543d34649f9d5693250bc6abe7d78"
+}

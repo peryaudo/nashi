@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/less_basic",
+  "records": [
+    {
+      "key": "earlierLessThanLater",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "laterLessThanEarlier",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "483c1d748b06c8f92c307df153079a4a773b9c6704e1672f5c8cb3e9474e3f26"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/stride_through_by",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [0.0, 25.0, 50.0, 75.0, 100.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90039919d56b1e42a9362f35d3a53d7b4437ecd116a8c790632fd03a1db89ce7"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/interval_since_basic",
+  "records": [
+    {
+      "key": "laterSinceEarlier",
+      "kind": "value",
+      "value": 150.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03d9d75b2cbb178198ee8511f179d51ba22ee24016c46f7ad97b4618a9c7189b"
+}

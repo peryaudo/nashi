@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/equal_across_inits",
+  "records": [
+    {
+      "key": "referenceEquals1970",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "referenceEqualsRelative",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebe97d2593b63e8c859c6a3513a116409a96482a969459da0ec1c640376a90df"
+}

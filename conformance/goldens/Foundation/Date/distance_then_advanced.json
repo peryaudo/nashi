@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/distance_then_advanced",
+  "records": [
+    {
+      "key": "reachesOther",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fractionReachesOther",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82ffb19c0b57b3a05c53b169a0d4dccf733fd4d4011e3cdf21e834a8dcfbdbb7"
+}

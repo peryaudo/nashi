@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/add_time_interval_twice",
+  "records": [
+    {
+      "key": "since1970",
+      "kind": "value",
+      "value": 0.3
+    },
+    {
+      "key": "sameAsAddingTwice",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeInfinity",
+      "kind": "value",
+      "value": "-Infinity"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "520bc74483d77fb23fad2494d931081345c9a2ed172f9bcb3f9e563dc2a29940"
+}

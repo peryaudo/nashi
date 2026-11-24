@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/static_reference_interval_ordered",
+  "records": [
+    {
+      "key": "secondNotSmaller",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finite",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb2ea30577c571c8f225e326c9786a34e653054b28ad7707c038818ab87cb167"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/distant_future_adding",
+  "records": [
+    {
+      "key": "nextSecond",
+      "kind": "value",
+      "value": 63113904001.0
+    },
+    {
+      "key": "stillAfterPast",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "days",
+      "kind": "value",
+      "value": 730485.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f86fd3c80dd852b645a50b04bc173e562672a93ca362dffa1e87c42a11c6a0ac"
+}

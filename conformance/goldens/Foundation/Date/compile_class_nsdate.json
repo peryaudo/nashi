@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/compile_class_nsdate",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfb83ad7b633463e4a2e61a8bc66fd9c5cebd0551703ad6ff4a04190b78173f6"
+}

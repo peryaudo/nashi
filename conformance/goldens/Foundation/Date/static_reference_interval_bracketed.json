@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/static_reference_interval_bracketed",
+  "records": [
+    {
+      "key": "notBefore",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "notAfter",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b26d052bfd8c97a4b07326c44df376dbfa667d1cd24786cdf095700c121bd336"
+}

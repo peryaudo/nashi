@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Date/greater_infinities",
+  "records": [
+    {
+      "key": "highGreaterThanLow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "highGreaterThanFuture",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lowGreaterThanLow",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nanGreaterThanHigh",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "positiveZeroGreaterThanNegativeZero",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc86b11e3d0c3325411f6879db0bfda0dd7070d2493d4276da7acd0f6d799f28"
+}

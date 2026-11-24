@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/equal_negative_zero",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc0331540a7ec98646da843807b101c79030172bfa8019bc607adb131364bc1c"
+}

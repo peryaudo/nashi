@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/plus_nonfinite",
+  "records": [
+    {
+      "key": "infinity",
+      "kind": "value",
+      "value": "+Infinity"
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "negativeInfinityPlusInfinity",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83ca90da6ce86509e2e4d3464ff2cb4be09f4903623c46924b03e6ecc81bf876"
+}

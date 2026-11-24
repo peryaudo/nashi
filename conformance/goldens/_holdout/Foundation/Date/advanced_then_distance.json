@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Date/advanced_then_distance",
+  "records": [
+    {
+      "key": "distanceBack",
+      "kind": "value",
+      "value": -0.2
+    },
+    {
+      "key": "distanceBackIsNegatedStep",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "distanceBackIsArithmetic",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "receiver",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "zeroStepEqualsReceiver",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ad71c80ef82a4be9f8ce55a0d8b6291f1852a1497af7090bcbf6666e951748c"
+}

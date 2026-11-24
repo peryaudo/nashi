@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/interval_since_fraction",
+  "records": [
+    {
+      "key": "isDifference",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "backward",
+      "kind": "value",
+      "value": -0.7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79bffba9eb5459d4416d7444e1082f050e8a96d145531e7da8f75ff31f8311ac"
+}

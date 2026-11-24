@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/plus_negative",
+  "records": [
+    {
+      "key": "sinceReference",
+      "kind": "value",
+      "value": -60.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f882f99da0f3cedea59ed31dc73c9f3a6eca4d55bd02dae9e1af262b438a9e59"
+}

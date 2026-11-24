@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Date/greater_or_equal_mixed",
+  "records": [
+    {
+      "key": "dateGreaterOrEqualLow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lowGreaterOrEqualLow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lowGreaterOrEqualDate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nanGreaterOrEqualLow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zeroGreaterOrEqualNegativeZero",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44c745798a6d181349ac6b898eff87d2342810105766dd361c60009a9662e66e"
+}

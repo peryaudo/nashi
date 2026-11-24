@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/description_with_nil_reference",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "2001-01-01 00:00:00 +0000"
+    },
+    {
+      "key": "sameAsDescription",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70163e8d21893b5a6fd8b31f4ed888190a530e243665b0d8dcfe83de5ec13707"
+}

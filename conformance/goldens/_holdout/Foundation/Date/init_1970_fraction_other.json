@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/init_1970_fraction_other",
+  "records": [
+    {
+      "key": "since1970IsExact",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sinceReferenceIsDifference",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsReferenceForm",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c9357acdc6f8beea746594b6fd4149419351621ea3ba1a04b0fef26131a6517"
+}

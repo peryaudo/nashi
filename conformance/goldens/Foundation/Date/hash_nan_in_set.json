@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/hash_nan_in_set",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f4b5ca7a37bb3e014365630d684bb8ab02675604b3f272f33cd9016a64f86f3"
+}

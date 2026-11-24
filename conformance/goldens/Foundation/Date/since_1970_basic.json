@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/since_1970_basic",
+  "records": [
+    {
+      "key": "referenceDate",
+      "kind": "value",
+      "value": 978307200.0
+    },
+    {
+      "key": "later",
+      "kind": "value",
+      "value": 978310800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d44b7bda2aac7f51c00684e8ae39a8438700bf8bf1ca16ea9c41f34b9464e7dd"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/since_1970_before_1970",
+  "records": [
+    {
+      "key": "since1970",
+      "kind": "value",
+      "value": -1.0
+    },
+    {
+      "key": "isNegative",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41762de27bc893dd5adbce1c87483b28027ca473ddbd832e6e730ab112a9124d"
+}

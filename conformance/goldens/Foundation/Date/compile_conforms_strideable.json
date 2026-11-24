@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/compile_conforms_strideable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13f8eb68e7a435c70ff24846420d357af47c4ab6311649824da0a90699606a7c"
+}
