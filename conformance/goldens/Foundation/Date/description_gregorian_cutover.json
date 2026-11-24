@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/description_gregorian_cutover",
+  "records": [
+    {
+      "key": "secondBefore15October1582",
+      "kind": "value",
+      "value": "1582-10-04 23:59:59 +0000"
+    },
+    {
+      "key": "midnight15October1582",
+      "kind": "value",
+      "value": "1582-10-15 00:00:00 +0000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7fc5db7770f3251af7341dd45cf6344deaba6a455d745c8729f247991dc5f10"
+}

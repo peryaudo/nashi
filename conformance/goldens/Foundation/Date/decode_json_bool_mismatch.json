@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/decode_json_bool_mismatch",
+  "records": [
+    {
+      "key": "false",
+      "kind": "value",
+      "value": "typeMismatch"
+    },
+    {
+      "key": "trueThenNumber",
+      "kind": "value",
+      "value": "typeMismatch"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f5b06f056b5e33662c8c5071cf1fecbc3037a6ad4a4c01ef81d5f70993b8fd0"
+}
