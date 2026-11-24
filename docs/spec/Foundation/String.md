@@ -1,0 +1,547 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Foundation/String
+
+Spec memo for the members Foundation adds to `String` and `StringProtocol` (PROMPT.md §7.6
+step 2). Every statement is an own-words summary of the cited page; nothing is quoted.
+"Unspecified" marks what the pages do not say; each such item names the public probes that ask
+the oracle. Probe names are relative to `conformance/probes/Foundation/String/`.
+
+## Sources
+
+Fetched 2026-11-24 from developer.apple.com, one page at a time. `SP/` stands for
+`https://developer.apple.com/documentation/swift/stringprotocol/`, `S/` for
+`https://developer.apple.com/documentation/swift/string/`, and `NS/` for
+`https://developer.apple.com/documentation/foundation/nsstring/`. The Swift pages give the
+declarations and availability and mostly one sentence; the behavior is described on the page of
+the `NSString` method each member forwards to, which is cited beside it.
+
+| Tag | Swift page | `NSString` page |
+|---|---|---|
+| [cap] | SP/capitalized | NS/capitalized |
+| [compSet] | SP/components(separatedby:)-4j26n | NS/components(separatedby:)-27x9g |
+| [compStr] | SP/components(separatedby:)-8gl9t | NS/components(separatedby:)-238fy |
+| [trim] | SP/trimmingcharacters(in:) | NS/trimmingcharacters(in:) |
+| [replOcc] | SP/replacingoccurrences(of:with:options:range:) | NS/replacingoccurrences(of:with:options:range:) |
+| [replChars] | SP/replacingcharacters(in:with:) | NS/replacingcharacters(in:with:) |
+| [range] | SP/range(of:options:range:locale:) | NS/range(of:options:range:locale:) |
+| [rangeChar] | SP/rangeofcharacter(from:options:range:) | NS/rangeofcharacter(from:options:range:) |
+| [pad] | SP/padding(tolength:withpad:startingat:) | NS/padding(tolength:withpad:startingat:) |
+| [addPct] | SP/addingpercentencoding(withallowedcharacters:) | NS/addingpercentencoding(withallowedcharacters:) |
+| [remPct] | SP/removingpercentencoding | NS/removingpercentencoding |
+| [data] | SP/data(using:allowlossyconversion:) | NS/data(using:allowlossyconversion:) |
+| [ciCmp] | SP/caseinsensitivecompare(_:) | NS/caseinsensitivecompare(_:) |
+| [cmp] | SP/compare(_:options:range:locale:) | NS/compare(_:options:range:locale:) |
+| [prefix] | SP/commonprefix(with:options:) | NS/commonprefix(with:options:) |
+| [fold] | SP/folding(options:locale:) | NS/folding(options:locale:) |
+| [len] | SP/lengthofbytes(using:) | NS/lengthofbytes(using:) |
+| [maxLen] | SP/maximumlengthofbytes(using:) | NS/maximumlengthofbytes(using:) |
+| [canConv] | SP/canbeconverted(to:) | NS/canbeconverted(to:) |
+| [append] | SP/appending(_:) | NS/appending(_:) |
+| [lines] | SP/enumeratelines(invoking:) | NS/enumeratelines(_:) |
+| [lineRange] | SP/linerange(for:) | NS/linerange(for:) |
+| [paraRange] | SP/paragraphrange(for:) | NS/paragraphrange(for:) |
+| [nfd] | SP/decomposedstringwithcanonicalmapping | NS/decomposedstringwithcanonicalmapping |
+| [nfc] | SP/precomposedstringwithcanonicalmapping | |
+| [nfkd] | SP/decomposedstringwithcompatibilitymapping | |
+| [nfkc] | SP/precomposedstringwithcompatibilitymapping | NS/precomposedstringwithcompatibilitymapping |
+| [enumSub] | SP/enumeratesubstrings(in:options:_:) | NS/enumeratesubstrings(in:options:using:) |
+| [transform] | SP/applyingtransform(_:reverse:) | NS/applyingtransform(_:reverse:) |
+| [initData] | S/init(data:encoding:) | NS/init(data:encoding:) |
+| [initBytes] | S/init(bytes:encoding:) | |
+| [fmt] | S/init(format:_:) | NS/init(format:_:) |
+| [fmtArgs] | S/init(format:arguments:) | |
+| [fmtLoc] | S/init(format:locale:_:) | |
+| [fmtLocArgs] | S/init(format:locale:arguments:) | |
+
+| Tag | Other pages |
+|---|---|
+| [SP] | https://developer.apple.com/documentation/swift/stringprotocol |
+| [S] | https://developer.apple.com/documentation/swift/string |
+| [NSString] | https://developer.apple.com/documentation/foundation/nsstring |
+| [CmpOpt] | S/compareoptions, NS/compareoptions and its constants `caseinsensitive`, `literal`, `backwards`, `anchored`, `numeric`, `diacriticinsensitive`, `widthinsensitive`, `forcedordering`, `regularexpression` (each at NS/compareoptions/<name>) |
+| [EnumOpt] | S/enumerationoptions, NS/enumerationoptions and its constants `bylines`, `byparagraphs`, `bycomposedcharactersequences`, `bywords`, `bysentences`, `reverse`, `substringnotrequired`, `localized` (each at NS/enumerationoptions/<name>) |
+| [Enc] | S/encoding |
+| [ST] | https://developer.apple.com/documentation/foundation/stringtransform and its constants `stripdiacritics`, `stripcombiningmarks`, `fullwidthtohalfwidth`, `toxmlhex`, `tounicodename`, `hiraganatokatakana`, `tolatin` (each at .../stringtransform/<name>) |
+| [lineStart] | NS/getlinestart(_:end:contentsend:for:) |
+| [fmtSpec] | https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Strings/Articles/formatSpecifiers.html |
+
+## Scope
+
+In this area: 29 members of `StringProtocol` and 6 initializers of `String`, all of which exist
+only with `import Foundation`, and six types the probes need as inputs. They are the 41 entries
+of `api-docs/Foundation.json` with `"area": "Foundation/String"`. The documentation files the
+members under the Swift module's `String` and `StringProtocol` pages [SP], [S]; they are listed
+in `api-docs/Foundation.json` because the module that declares them is Foundation.
+
+- Members: `capitalized`, the two `components(separatedBy:)`, `trimmingCharacters(in:)`,
+  `replacingOccurrences(of:with:options:range:)`, `replacingCharacters(in:with:)`,
+  `range(of:options:range:locale:)`, `rangeOfCharacter(from:options:range:)`,
+  `padding(toLength:withPad:startingAt:)`, `addingPercentEncoding(withAllowedCharacters:)`,
+  `removingPercentEncoding`, `data(using:allowLossyConversion:)`, `caseInsensitiveCompare(_:)`,
+  `compare(_:options:range:locale:)`, `commonPrefix(with:options:)`, `folding(options:locale:)`,
+  `lengthOfBytes(using:)`, `maximumLengthOfBytes(using:)`, `canBeConverted(to:)`,
+  `appending(_:)`, `enumerateLines(invoking:)`, `lineRange(for:)`, `paragraphRange(for:)`, the
+  four normalization properties, `enumerateSubstrings(in:options:_:)`, and
+  `applyingTransform(_:reverse:)`.
+- Initializers: `init(data:encoding:)`, `init(bytes:encoding:)`, `init(format:_:)`,
+  `init(format:arguments:)`, `init(format:locale:_:)`, `init(format:locale:arguments:)`.
+- Types, by type only (`membersTranscribed: false` for the structs): the typealiases
+  `String.CompareOptions` and `String.EnumerationOptions`, and the structs `String.Encoding`,
+  `NSString.CompareOptions`, `NSString.EnumerationOptions`, `StringTransform`. The probes use
+  their documented constants as inputs; their own members belong to their own areas.
+
+Not in this area, and absent from `api-docs` until their own areas add them:
+
+- The three `contains(_:)` of [SP]. Which module's overload a call picks cannot be told from a
+  probe, and two of the three have no description.
+- The localized members (`localizedCapitalized`, `localizedCompare(_:)`,
+  `localizedStandardContains(_:)`, `capitalized(with:)`, `lowercased(with:)`,
+  `localizedStringWithFormat(_:_:)`, and the like): they read the current locale, which a probe
+  may not depend on (PROMPT.md §7.1).
+- The file and URL members (`write(to:atomically:encoding:)`, `init(contentsOf:)`, ...), the
+  path members of `NSString`, the C-string members (`cString(using:)`, `getCString`,
+  `getBytes`, `init(cString:encoding:)`), `substring(from:)` and its siblings, the property-list
+  members, linguistic tagging, and `completePath`.
+- `CharacterSet`, `Data`, `Locale`, `ComparisonResult`, and `NSNumber` are inputs and outputs
+  here and areas of their own; a difference in them shows up in these probes too.
+
+## Documented behavior
+
+All members are available from iOS 8.0 except `applyingTransform(_:reverse:)` (iOS 9.0);
+`NSString.CompareOptions`, `NSString.EnumerationOptions`, and `StringTransform` are listed from
+iOS 2.0. Nothing in the area is deprecated. The members of `StringProtocol` apply to `String`
+and `Substring` alike; ranges are `Range<String.Index>` (or a range expression over
+`String.Index`) where `NSString` uses `NSRange`.
+
+Options [CmpOpt]
+- `caseInsensitive` ignores case; `literal` asks for exact, character-by-character equivalence;
+  `backwards` searches from the end; `anchored` confines a search to the start of the string,
+  or to its end together with `backwards`.
+- `numeric` compares runs of digits by value, so that 2 sorts before 7 and 7 before 25. It
+  covers digits only (no sign, separator, or decimal point) and applies to comparing, not to
+  searching.
+- `diacriticInsensitive` treats a letter with a diacritic as its base letter;
+  `widthInsensitive` treats full-width and half-width forms as the same.
+- `forcedOrdering` makes a comparison of strings that are equivalent but not identical come out
+  ascending or descending instead of equal; the page's example puts the lowercase string after
+  the uppercase one under `caseInsensitive`.
+- `regularExpression` reads the search string as an ICU regular expression; only
+  `caseInsensitive` and `anchored` combine with it, and it works only in the `range(of:...)`
+  family and `replacingOccurrences`.
+
+`capitalized` [cap]
+- The first character of every word becomes uppercase and the others lowercase. A word is a
+  run of characters between spaces, tabs, and line terminators (those of [lineStart]);
+  punctuation that usually separates words is not taken into account.
+- The mapping is the canonical one and does not depend on the locale. The result may differ in
+  length from the receiver.
+
+`components(separatedBy:)` with a string [compStr]
+- The pieces come in their order in the receiver. Two separators in a row give an empty piece
+  between them; a separator at the start or the end gives an empty first or last piece. A
+  receiver without the separator gives one piece, the receiver itself.
+
+`components(separatedBy:)` with a character set [compSet]
+- The same rules, with every character of the set a separator on its own.
+
+`trimmingCharacters(in:)` [trim]
+- Removes characters of the set from both ends. A receiver made only of such characters gives
+  the empty string.
+
+`replacingOccurrences(of:with:options:range:)` [replOcc]
+- Every occurrence of the target inside the search range, found with the given options, is
+  replaced. `options` defaults to none and the range to the whole string.
+
+`replacingCharacters(in:with:)` [replChars]
+- The characters of the range are replaced by the replacement.
+
+`range(of:options:range:locale:)` [range]
+- The first occurrence of the search string inside the search range, or `nil`. An empty search
+  string is never found.
+- Options that apply: `caseInsensitive`, `literal`, `backwards`, `anchored`.
+- Matching is by canonical equivalence, so the matched range can have another length than the
+  search string.
+- A `nil` locale means the system locale. The locale changes what counts as equal: in Turkish a
+  case-insensitive search pairs capital I with dotless small i.
+- The returned range is in the coordinates of the whole string, not of the search range.
+
+`rangeOfCharacter(from:options:range:)` [rangeChar]
+- The range of the first character of the receiver, inside the search range, that is in the
+  set; `nil` when there is none. Options that apply: `anchored`, `backwards`.
+- No normalization takes place: a set holding a precomposed letter does not match the same
+  letter written as base plus combining mark.
+
+`padding(toLength:withPad:startingAt:)` [pad]
+- A shorter length cuts characters off the end. A longer one appends the pad string as often as
+  needed, beginning inside the pad string at the given index and wrapping around.
+
+`addingPercentEncoding(withAllowedCharacters:)` [addPct]
+- Every character outside the allowed set is replaced by the percent escapes of its UTF-8
+  bytes. Members of the allowed set outside 7-bit ASCII are ignored, so such characters are
+  always escaped. A percent sign that is not allowed is escaped again. `nil` when the
+  conversion is impossible.
+
+`removingPercentEncoding` [remPct]
+- Each percent escape sequence becomes the character its bytes spell in UTF-8. `nil` when the
+  receiver holds an invalid escape sequence.
+
+`data(using:allowLossyConversion:)` [data]
+- The receiver in the given encoding, as an external representation: with a byte order mark
+  where the encoding needs one to state its byte order.
+- Without lossy conversion (the default) the result is `nil` when some character has no exact
+  representation. With it, characters may be dropped or changed; the page's example is an
+  accented capital turning into the plain letter in ASCII.
+
+`caseInsensitiveCompare(_:)` [ciCmp]
+- The same as comparing with `caseInsensitive` as the only option. The result says whether the
+  receiver sorts before, with, or after the argument.
+
+`compare(_:options:range:locale:)` [cmp]
+- Compares the part of the receiver in the range (default: all of it) with the argument.
+  Options that apply: `caseInsensitive`, `literal`, `numeric`.
+- A `nil` locale is the system locale; the locale changes both equality and order (where an
+  accented letter sorts, for one).
+
+`commonPrefix(with:options:)` [prefix]
+- The longest run from the start in which the two strings are equivalent, under
+  `caseInsensitive` and `literal` when given. The result is made of the receiver's characters,
+  also where the argument spells the same text with other code points.
+
+`folding(options:locale:)` [fold]
+- Removes the distinctions named by `caseInsensitive`, `widthInsensitive`, and
+  `diacriticInsensitive`, for comparing afterwards. `nil` is the system locale. The locale
+  matters: capital I folds to small i in English and to dotless small i in Turkish.
+
+`lengthOfBytes(using:)`, `maximumLengthOfBytes(using:)`, `canBeConverted(to:)` [len], [maxLen], [canConv]
+- `lengthOfBytes` is the exact number of bytes of the receiver in the encoding, as an internal
+  representation (no byte order mark) and without a terminator; 0 when the receiver cannot be
+  converted.
+- `maximumLengthOfBytes` is an upper estimate computed in constant time, which may be far
+  above the exact number.
+- `canBeConverted` is true when nothing would have to be changed or dropped; it agrees with
+  `data(using:)` being non-`nil`.
+
+`appending(_:)` [append]
+- A new string: the receiver followed by the argument.
+
+`enumerateLines(invoking:)` [lines], [lineStart]
+- Calls the closure with each line without its terminator; setting the `inout` flag stops the
+  enumeration.
+- Line terminators: LF, CR, CR LF, U+0085, U+2028, U+2029, the longest match taken first.
+
+`lineRange(for:)`, `paragraphRange(for:)` [lineRange], [paraRange], [lineStart]
+- The range of the whole lines (paragraphs) that the given range touches, terminators included.
+- Paragraphs end only at CR, LF, and U+2029.
+
+Normalization [nfd], [nfc], [nfkd], [nfkc]
+- The receiver in Unicode normalization form D, C, KD, and KC.
+
+`enumerateSubstrings(in:options:_:)` [enumSub], [EnumOpt]
+- Calls the closure for each piece of the kind chosen (`byLines`, `byParagraphs`,
+  `byComposedCharacterSequences`, `byWords`, `bySentences`) inside the range, with the piece,
+  its range, and its enclosing range, and an `inout` stop flag.
+- The enclosing range adds the separators that follow the piece; the first one also takes in
+  what precedes the first piece. Enclosing ranges do not overlap and together cover the
+  enumerated range.
+- `reverse` enumerates from the end. `substringNotRequired` passes `nil` instead of the piece.
+  `localized` uses the current locale and is not probed.
+- The Swift page says that without options the closure is called once with the given range;
+  [EnumOpt] says the by-lines kind is the one equivalent to `lineRange(for:)` and gives no
+  value for an empty option set. See "Unspecified".
+
+`applyingTransform(_:reverse:)` [transform], [ST]
+- Applies an ICU transform; `nil` when it cannot be applied. `StringTransform` constants are a
+  subset of ICU's transforms, and a value can be made from any identifier string.
+- `fullwidthToHalfwidth`, `toXMLHex`, and `hiraganaToKatakana` are reversible; `toUnicodeName`
+  writes each character as its Unicode name in braces after a backslash and N.
+
+`init(data:encoding:)`, `init(bytes:encoding:)` [initData], [initBytes]
+- The text the bytes spell in the encoding; `nil` when they are not valid for it.
+- `init(bytes:encoding:)` takes any sequence of bytes and does not stop at a zero byte.
+
+Format initializers [fmt], [fmtArgs], [fmtLoc], [fmtLocArgs], [fmtSpec]
+- The format string is a template whose specifiers are filled from the arguments, given as a
+  variadic list or as an array, with or without a locale.
+- Specifiers follow the IEEE printf specification, with `%@` for an object (its description,
+  localized when the object can do that) and `n$` positional arguments. `%d`, `%u`, `%x`, `%X`,
+  `%o` take 32-bit integers unless a length modifier (`h`, `hh`, `l`, `ll`, `q`, `z`, `t`, `j`)
+  says otherwise; `%f`, `%e`, `%E`, `%g`, `%G`, `%a`, `%A`, `%F` take a `double`; `%c` is an
+  8-bit character, `%C` a UTF-16 code unit, `%s` a zero-terminated C string read in the system
+  encoding, `%%` a percent sign.
+- The page of `init(format:arguments:)` says its values are substituted by the user's default
+  locale, while the page of `init(format:_:)` names no locale. See "Not probed".
+
+## Unspecified: confirm with a probe
+
+Each item is followed by the public probes that record it.
+
+`capitalized`
+- Which punctuation starts a new word after all (apostrophe, hyphen, period, underscore, slash,
+  brackets): `capitalized_punctuation`.
+- Letters after digits, and Unicode spaces other than space and tab: `capitalized_digits`,
+  `capitalized_unicode_spaces`.
+- Title case against upper case for digraphs, and the expansion of sharp s:
+  `capitalized_non_ascii`.
+- A `Substring` that begins inside a word: `capitalized_substring`.
+
+`components(separatedBy:)`
+- An empty receiver, an empty separator string, an empty set: `components_string_empty_receiver`,
+  `components_string_empty_separator`, `components_set_empty_string`, `components_set_empty_set`.
+- Overlapping occurrences of the separator: `components_string_overlapping`,
+  `components_string_odd_overlap`.
+- Whether the string separator matches by canonical equivalence, and whether it matches the
+  base letter of a combining sequence: `components_string_canonical`,
+  `components_string_partial_grapheme`.
+- Whether the set form splits a base letter from its combining mark, and how it treats a scalar
+  outside the BMP and CR LF: `components_set_combining`, `components_set_non_bmp`,
+  `components_set_non_bmp_only`, `components_set_crlf`.
+
+`trimmingCharacters(in:)`
+- Which characters `whitespacesAndNewlines` trims (no-break, ideographic, and zero-width
+  spaces, U+FEFF, U+180E): `trimming_unicode_spaces`.
+- Whether a base letter in the set is trimmed away from its combining mark, and whether a
+  precomposed letter matches its base: `trimming_combining`.
+- Scalars outside the BMP: `trimming_non_bmp`.
+
+`replacingOccurrences(of:with:options:range:)`
+- An empty target: `replacing_empty_target`.
+- Overlapping occurrences, and from which end they are paired under `backwards`:
+  `replacing_overlapping`, `replacing_backwards`, `replacing_backwards_odd`.
+- Whether inserted text is searched again: `replacing_no_rescan`.
+- What `anchored` means for "every occurrence": `replacing_anchored`,
+  `replacing_anchored_backwards`.
+- An occurrence cut by the search range, and an empty range: `replacing_range_boundary`.
+- With `regularExpression`: template references in the replacement, an expression that matches
+  the empty string, and a pattern that does not compile: `replacing_regex_template`,
+  `replacing_regex_empty_match`, `replacing_regex_invalid_pattern`.
+- Whether `$0` and backslashes in the replacement are literal without `regularExpression`:
+  `replacing_template_literal_without_regex`.
+- Canonical equivalence against `literal`, and a target equal to the base of a combining
+  sequence: `replacing_canonical`, `replacing_partial_grapheme`.
+
+`replacingCharacters(in:with:)`
+- A range whose bounds lie inside a grapheme cluster: `replacingCharacters_inside_grapheme`.
+- Range expressions other than `Range`: `replacingCharacters_closed_range`,
+  `replacingCharacters_partial_ranges`.
+- Indices of the base string used on a `Substring`: `replacingCharacters_substring_receiver`.
+
+`range(of:options:range:locale:)`
+- An empty search string in an empty receiver: `range_empty_search`.
+- Whether a search string matches part of a grapheme cluster (the base of a combining sequence,
+  a combining mark alone, one person of a ZWJ sequence), with and without `literal`:
+  `range_partial_grapheme`, `range_zwj_sequence`.
+- `regularExpression` with `backwards`, and an expression that matches the empty string:
+  `range_regex_backwards`, `range_regex_empty_match`.
+- Whether `numeric` changes a search (the page says it does not apply): `range_numeric_option`.
+- `diacriticInsensitive` and `widthInsensitive` in a search, which [range] does not list:
+  `range_diacritic_insensitive`, `range_width_insensitive`.
+- Whether `nil` and an English locale agree on the Turkish letters: `range_locale_turkish`.
+- A match cut by the search range: `range_search_range_excludes`.
+
+`rangeOfCharacter(from:options:range:)`
+- The length of the range for a scalar outside the BMP: `rangeOfCharacter_non_bmp`.
+- Whether the range of a matched base letter includes its combining mark, and whether a mark
+  alone can be found: `rangeOfCharacter_decomposed_base`.
+- An empty set and an empty receiver: `rangeOfCharacter_empty_set`,
+  `rangeOfCharacter_empty_string`.
+
+`padding(toLength:withPad:startingAt:)`
+- The unit of the length (UTF-16 code units or characters): `padding_counts_utf16`.
+- A cut inside a combining sequence or a surrogate pair: `padding_truncate_combining`,
+  `padding_truncate_surrogate`.
+- A start index at the last position of the pad string: `padding_multi_character_pad`.
+
+`addingPercentEncoding(withAllowedCharacters:)`
+- The case of the hexadecimal digits: `percent_add_utf8`.
+- Whether the receiver is normalized first: `percent_add_no_normalization`.
+- What each predefined URL set allows: `percent_add_query`, `percent_add_path`,
+  `percent_add_host`.
+- Control characters and U+0000: `percent_add_control_characters`.
+- When the result is `nil`: not reachable from a Swift string, see "Not probed".
+
+`removingPercentEncoding`
+- Which sequences are invalid: non-hexadecimal digits, a cut-off escape, a lone percent sign,
+  bytes that are not UTF-8: `percent_remove_invalid_hex`, `percent_remove_truncated`,
+  `percent_remove_invalid_utf8`.
+- Lowercase hexadecimal digits, a plus sign, `%00`, text that is already outside ASCII, and
+  whether decoding runs once: `percent_remove_lowercase_hex`, `percent_remove_plus`,
+  `percent_remove_nul`, `percent_remove_non_ascii_kept`, `percent_remove_single_pass`.
+
+`data(using:allowLossyConversion:)`
+- Which byte order `utf16` and `utf32` write and whether both carry a mark; whether the
+  explicit-endian encodings carry none: `data_utf16_byte_order_mark`,
+  `data_utf16_explicit_endianness`, `data_utf32`.
+- The empty string in an encoding with a mark: `data_empty`.
+- What lossy conversion writes for an accented letter, a character with no near equivalent, a
+  scalar outside the BMP (one substitute or two), and a combining sequence: `data_ascii_lossy`,
+  `data_ascii_lossy_non_bmp`, `data_ascii_lossy_decomposed`.
+- The bytes of `nonLossyASCII`: `data_non_lossy_ascii`.
+- Whether `unicode` is the same encoding as `utf16`: `data_unicode_same_as_utf16`.
+- Whether UTF-8 output is normalized: `data_utf8_no_normalization`.
+
+`init(data:encoding:)`, `init(bytes:encoding:)`
+- Empty data: `init_data_empty`, `init_bytes_empty`.
+- `utf16` without a byte order mark, and with either mark: `init_data_utf16_no_mark`,
+  `init_data_utf16_byte_order_mark`, `init_bytes_utf16_byte_order_mark`.
+- Whether an explicit-endian encoding keeps a leading mark as a character, and whether UTF-8
+  keeps its signature: `init_data_utf16_explicit_keeps_mark`, `init_data_utf8_byte_order_mark`.
+- An odd number of bytes and a lone surrogate in UTF-16: `init_data_utf16_odd_length`,
+  `init_data_utf16_lone_surrogate`.
+- Which UTF-8 sequences are refused (truncated, overlong, surrogate, above U+10FFFF):
+  `init_data_utf8_malformed`, `init_data_invalid_utf8`, `init_bytes_invalid`.
+- A byte above 0x7F as ASCII, every byte as Latin-1, and a byte Windows-1252 leaves undefined:
+  `init_data_ascii_high_bit`, `init_data_latin1`, `init_data_windows_1252`.
+- A zero byte in `init(data:encoding:)`: `init_data_embedded_nul`.
+
+`lengthOfBytes(using:)`, `maximumLengthOfBytes(using:)`, `canBeConverted(to:)`
+- The value of the estimate, whether it depends on the content, and what it is for a receiver
+  the encoding cannot hold: `maximumLengthOfBytes_utf8`, `maximumLengthOfBytes_utf16`,
+  `maximumLengthOfBytes_utf32`, `maximumLengthOfBytes_single_byte`,
+  `maximumLengthOfBytes_content_independent`, `maximumLengthOfBytes_unconvertible`.
+- Whether a combining sequence counts as convertible to an encoding that has the precomposed
+  letter: `canBeConverted_decomposed`, `lengthOfBytes_decomposed`.
+- `nonLossyASCII`: `canBeConverted_non_lossy_ascii`.
+
+`caseInsensitiveCompare(_:)`, `compare(_:options:range:locale:)`
+- The order without options and without a locale (by code unit, or a collation in which
+  lowercase and uppercase interleave), also for digits and punctuation: `compare_case_order`,
+  `compare_case_order_other`.
+- Whether sharp s equals "ss", and whether canonically equivalent strings are equal, without
+  case: `caseInsensitiveCompare_sharp_s`, `caseInsensitiveCompare_canonical`.
+- `numeric` with leading zeros, signs, decimal points, and numbers beyond 64 bits:
+  `compare_numeric_leading_zeros`, `compare_numeric_signs_and_points`, `compare_numeric_large`.
+- `diacriticInsensitive`, `widthInsensitive`, and `forcedOrdering`, which [cmp] does not list:
+  `compare_diacritic_insensitive`, `compare_width_insensitive`, `compare_forced_ordering`.
+- An empty range: `compare_range_empty`.
+- Whether `nil` orders like a German or like a Swedish locale: `compare_locale`.
+- A scalar outside the BMP against a BMP character above the surrogates: `compare_non_bmp`.
+
+`commonPrefix(with:options:)`
+- Whether a prefix can end inside a grapheme cluster or a surrogate pair:
+  `commonPrefix_partial_grapheme`, `commonPrefix_shared_high_surrogate`.
+- `literal` on canonically equivalent prefixes: `commonPrefix_literal`.
+
+`folding(options:locale:)`
+- No options (identity, or a normalization): `folding_no_options`.
+- The direction of width folding for half-width katakana and the ideographic space:
+  `folding_width`.
+- Sharp s and final sigma under case folding: `folding_sharp_s`, `folding_final_sigma`.
+- Diacritics outside Latin, and whether removing them keeps the case:
+  `folding_diacritic_non_latin`, `folding_diacritic_keeps_case`.
+- Options other than the three documented ones: `folding_other_options_ignored`.
+- Whether `nil` folds like English: `folding_locale_turkish`.
+
+`appending(_:)`
+- Whether a combining mark or a second regional indicator joins the receiver's last character:
+  `appending_combining_mark`, `appending_regional_indicators`.
+
+`enumerateLines(invoking:)`, `lineRange(for:)`, `paragraphRange(for:)`
+- Whether a final terminator yields a last empty line, and what the empty string and a lone
+  newline yield: `enumerateLines_trailing_newline`, `enumerateLines_empty_string`,
+  `enumerateLines_only_newline`.
+- LF followed by CR; vertical tab and form feed, which [lineStart] does not list:
+  `enumerateLines_lf_then_cr`, `enumerateLines_vertical_tab_form_feed`.
+- An empty range at a line start, before a terminator, at the end after a final terminator,
+  at the end of an unterminated last line, and in the empty string: `lineRange_empty_range`,
+  `lineRange_at_terminator`, `lineRange_end_index`, `lineRange_empty_string`,
+  `paragraphRange_end_index`, `paragraphRange_empty_string`.
+- An index between CR and LF: `lineRange_between_cr_and_lf`.
+- Whether U+0085 ends a paragraph ([paraRange] does not list it, [lineStart] lists it for
+  lines): `paragraphRange_next_line_character`.
+- A `Substring` whose first line starts before the slice: `lineRange_substring_receiver`.
+
+Normalization
+- Ordering of several combining marks, composition exclusions, singletons, Hangul, and
+  characters with only a compatibility mapping in the canonical forms: the pages name the form
+  and no more, so every probe of the four groups settles a detail of the Unicode data in use;
+  the ones that differ between Unicode versions or implementations are
+  `precomposedCanonical_composition_exclusion`, `decomposedCanonical_mark_order`,
+  `decomposedCompatibility_voiced_kana`, `precomposedCompatibility_roman_and_squared`.
+- Whether Swift's `==` sees the results as equal to the receiver: `normalization_swift_equality`.
+
+`enumerateSubstrings(in:options:_:)`
+- An empty option set (once with the range, as the Swift page says, or by lines):
+  `enumerateSubstrings_no_options`, `enumerateSubstrings_default_options`.
+- What counts as a word (apostrophe, hyphen, underscore, decimal point, at sign), and input
+  without any word: `enumerateSubstrings_words_apostrophe_hyphen`, `enumerateSubstrings_no_words`.
+- Where sentences end: `enumerateSubstrings_sentences`.
+- A range that cuts a word, an empty range, the empty string:
+  `enumerateSubstrings_range_cuts_word`, `enumerateSubstrings_empty_range`,
+  `enumerateSubstrings_empty_string`.
+- The enclosing ranges under `reverse`: `enumerateSubstrings_reverse_words`.
+- Whether CR LF is one composed character sequence:
+  `enumerateSubstrings_composed_characters`.
+
+`applyingTransform(_:reverse:)`
+- An identifier ICU does not know: `transform_unknown_identifier`,
+  `transform_unknown_identifier_reverse`.
+- The reverse of a transform that is not documented as reversible:
+  `transform_reverse_of_one_way`.
+- An ICU identifier without a constant: `transform_icu_identifier`.
+- The exact romanization of `toLatin` and `latinToKatakana`: `transform_to_latin`,
+  `transform_latin_to_katakana`.
+
+Format initializers
+- A width on `%@`: `format_object_width`.
+- `%d` given a 64-bit `Int` whose value needs more than 32 bits: `format_int_as_32_bit`.
+- A percent sign at the very end of the format: `format_trailing_percent`.
+- Whether a locale groups the digits of `%d` and changes the digits themselves:
+  `format_locale_integer_grouping`, `format_locale_digits`.
+- Whether a locale reaches the description of a `%@` number: `format_locale_object_number`.
+- Rounding of halves, and the text of NaN, the infinities, and negative zero:
+  `format_float_rounding`, `format_float_special_values`.
+- A `Float` argument: `format_float_single_precision`.
+- `%s` with a width and a precision: `format_c_string`.
+
+## Not probed
+
+A probe that ends the process gets no golden (PROMPT.md §7.2), and a probe may not depend on
+the current locale (PROMPT.md §7.1), so these stay open; the implementation may do whatever the
+documentation permits (PROMPT.md §3):
+
+- Ranges outside the receiver, for which the `NSString` pages name a range exception.
+- `padding` with an empty pad string when the result is longer, with a start index outside the
+  pad string, or with a negative length.
+- A format string with more specifiers than arguments, or with a specifier of the wrong kind
+  for its argument.
+- Floating-point specifiers in `init(format:_:)` and `init(format:arguments:)`: whether they
+  read the current locale is exactly what the two pages disagree about, and the current locale
+  is not an input a probe may use. All floating-point probes pass `locale:` explicitly.
+- `addingPercentEncoding` returning `nil`: the page allows it, but no valid Swift string is
+  known to cause it.
+- `enumerateSubstrings` with `localized`, and mutation of the string during enumeration.
+- `compare` and `range(of:)` with `Locale.current`.
+
+## Probes
+
+614 probes: 491 public and 123 holdout (20.0%). Every one of the 41 entries has one compile
+probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
+of `StringProtocol` is bound to a function type or key path on `String` and on `Substring`,
+with a `Substring` argument where the declaration is generic over the argument, which only a
+declaration on the protocol with that generic parameter accepts; a member with default
+arguments is also called without them. Each of the 35 members and initializers has at least
+three behavior probes (normal, boundary, interaction with another API such as `Substring`,
+`CharacterSet`, `Data`, or `Locale`). The six type entries have only their compile probe.
+
+The holdout repeats the groups of the public set with other inputs: every holdout probe has a
+public probe of the same member and the same kind of case. It also holds two compile probes
+that use several members together.
+
+Conventions of the probes:
+
+- A compile probe records one value because a probe that records nothing stops the run.
+- Text outside ASCII is written with `\u{...}` escapes, and results whose normalization form or
+  code points matter are recorded as the list of their scalar values in hexadecimal, so that
+  neither the source file nor the JSON document can change the form.
+- A `Range<String.Index>` is recorded as its two UTF-16 offsets in the whole string, `nil` as
+  JSON null; `Data` as a list of byte values; a `ComparisonResult` as its raw value.
+- Locales are always given by identifier (`en_US_POSIX`, `en_US`, `de_DE`, `fr_FR`, `sv_SE`,
+  `tr_TR`, `ar_EG`, and a few more in the holdout) or as `nil`; no probe reads the current
+  locale, the time zone, the clock, or the file system.
+
+## Declarations
+
+`Package.swift` has no `Foundation` target, so this is a baseline area (PROMPT_AMENDMENTS
+item 24, ADR-0018): nothing under `Sources/` declares this API, the probes judge the
+toolchain's Foundation on Linux, and the oracle's build decides whether the names and types in
+the compile probes are right.
