@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_dictionary_int_key_leading_zeros",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["7=x"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "065ed48db10f8f84a3a2fac2a7c939dfe2615cda8379b26d28af7f98ddfc07b3"
+}

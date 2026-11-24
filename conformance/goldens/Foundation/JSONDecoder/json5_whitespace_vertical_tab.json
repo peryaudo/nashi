@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_whitespace_vertical_tab",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f7a8627b2810a8daea3c05b6a21f21755ac00425720942ca3c5dc588ad2bc82"
+}

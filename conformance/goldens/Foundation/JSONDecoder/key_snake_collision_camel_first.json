@@ -4,10 +4,10 @@
     {
       "key": "outcome",
       "kind": "value",
-      "value": ["userId=2", "user_id=1"]
+      "value": 2
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7ad0ce91a58174b433a8f9318f747602cd1b0baa1c4f815a41b655186b699cb1"
+  "source_sha256": "a0b49b9b163ed9eac75d524a6aef1cdad41f7951a0061be0c2321497d977acf5"
 }
