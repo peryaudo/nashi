@@ -5,8 +5,17 @@
 build:
 	harness/build-request
 
+# The suites named here must be seen passing in the build log: a test target that dropped out of
+# Package.swift would otherwise go unnoticed, as ProbeKit's did.
+TEST_SUITES = UnimplementedTests JSONValueTests ProbeRunLoopTests RecorderTests RegistryTests SnapshotTests VirtualClockTests
+
 test:
-	harness/build-request --test
+	@out=$$(harness/build-request --test); status=$$?; printf '%s\n' "$$out"; [ $$status -eq 0 ] || exit $$status; \
+	log=$$(printf '%s\n' "$$out" | sed -n 's/^build-request: ok (.*; log \(.*\))$$/\1/p'); \
+	[ -f "$$log" ] || { echo "make test: build-request named no log to check"; exit 1; }; \
+	for suite in $(TEST_SUITES); do \
+		grep -q "^Test Suite '$$suite' passed" "$$log" || { echo "make test: $$log does not show the suite $$suite passing"; exit 1; }; \
+	done
 
 lint:
 	tools/claudemd-check
@@ -14,6 +23,7 @@ lint:
 	tools/license-check
 	tools/hook-test
 	tools/gen-registry --self-test
+	tools/gen-registry --check
 	tools/usage-log --verify
 	tools/readme-check
 	python3 harness/tests/test_merge_request.py

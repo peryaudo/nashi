@@ -7,6 +7,7 @@
     tools/gen-registry --format json        the same table as JSON, for tools
     tools/gen-registry --public-only        leave the holdout out of the table (it is still checked)
     tools/gen-registry --root <dir>         use <dir>/conformance instead of this repository's
+    tools/gen-registry --check              check the tree and write no table (what `make check` runs)
     tools/gen-registry --self-test          run the unit tests
 
 What a probe is
@@ -15,6 +16,7 @@ Two documents decide it, and the self-test holds this tool to their text:
 
 - PROMPT.md §7.1: the id is the path below the tree without `.swift`, the function is `probe_`
   plus the id with `/` replaced by `_`, and the function takes one `Recorder` and returns nothing.
+  "The table" below says which functions of that shape the table takes.
 - tools/comparator/README.md ("Where things are", "A tree that cannot be judged"): a public probe
   is conformance/probes/<Module>/<Area>/<name>.swift and a holdout probe the same path under
   conformance/holdout; an id belongs to one set; names that start with `.` are not probes; no
@@ -24,17 +26,38 @@ Id and function come from the path alone. The source is never searched for a dec
 the function exists, is visible, and has the right type is the compiler's to say when the table
 is built (RULEBOOK R50). A source is opened only to see that it is a readable UTF-8 file.
 
-The table (format 1)
+The table (format 2)
 --------------------
-This docstring is the one statement of the table's format; its number rises with every
-incompatible change.
+This docstring is the one statement of the table's format and of the probe function's type, for
+this tool and for ProbeKit (conformance/ProbeKit/Sources/Registry.swift); its number rises with
+every incompatible change of either, and `RegisteredProbe.tableFormat` in ProbeKit is that number.
 
-Swift: `struct RegisteredProbe { let id: String; let isHoldout: Bool; let run: (Recorder) -> Void }`
-and `func registeredProbes() -> [RegisteredProbe]`, sorted by id, in a file that imports ProbeKit
-and carries the line `// Table format: 1`.
+The types are ProbeKit's, and the table declares none:
+`public typealias ProbeFunction = @MainActor (Recorder) -> Void` and
+`public struct RegisteredProbe: Sendable` with `public let id: String`, `public let isHoldout: Bool`,
+`public let run: ProbeFunction`, and `public init(id: String, isHoldout: Bool, run: @escaping ProbeFunction)`.
 
-JSON: `{"schema": 1, "probes": [{"id", "function", "path", "holdout"}, ...]}`, sorted by id, with
+A probe function is synchronous and does not throw. It is declared without an isolation, as in
+PROMPT.md §7.1, or with `@MainActor`, which a probe that touches UIKit needs. An `async` or
+`throws` function does not convert to `ProbeFunction`, so the compiler refuses the table that
+names one. The host calls `run` on the main actor.
+
+Swift: `func registeredProbes() -> [RegisteredProbe]`, sorted by id, in a file that imports
+ProbeKit, carries the line `// Table format: 2`, and calls
+`RegisteredProbe.requireTableFormat(2)` before anything else, which stops the run when ProbeKit
+is of another format.
+
+JSON: `{"schema": 2, "probes": [{"id", "function", "path", "holdout"}, ...]}`, sorted by id, with
 `path` relative to the root.
+
+--check
+-------
+Checks the tree as for a table and writes none; it goes with no option but --root. On success it
+prints `gen-registry: OK <n> probes`. One state passes that is an error for a table: when
+`conformance` exists and neither `conformance/probes` nor `conformance/holdout` does, whatever
+kind of entry it would be, no probe has been written yet (git keeps no empty directory), and the
+line is `gen-registry: NO_PROBE_TREES`. With one of the two present the other is missing, which
+fails.
 
 What fails
 ----------
@@ -73,7 +96,7 @@ import tempfile
 import unittest
 import unittest.mock
 
-TABLE_FORMAT = 1
+TABLE_FORMAT = 2
 MAX_SOURCE_BYTES = 16 * 1024 * 1024
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TREES = (("conformance/probes", False), ("conformance/holdout", True))
@@ -220,6 +243,14 @@ def collect(root):
     return probes, sorted(errors)
 
 
+def no_probe_trees(root):
+    """True when conformance is a real directory that holds neither probe tree, in any form."""
+    conformance = os.path.join(root, "conformance")
+    if os.path.islink(conformance) or not os.path.isdir(conformance):
+        return False
+    return not any(os.path.lexists(os.path.join(root, tree)) for tree, _ in TREES)
+
+
 def swift_string(text):
     return json.dumps(text, ensure_ascii=True)
 
@@ -231,13 +262,8 @@ def render_swift(probes):
         "// Table format: %d" % TABLE_FORMAT,
         "import ProbeKit",
         "",
-        "struct RegisteredProbe {",
-        "    let id: String",
-        "    let isHoldout: Bool",
-        "    let run: (Recorder) -> Void",
-        "}",
-        "",
         "func registeredProbes() -> [RegisteredProbe] {",
+        "    RegisteredProbe.requireTableFormat(%d)" % TABLE_FORMAT,
         "    var table: [RegisteredProbe] = []",
         "    table.reserveCapacity(%d)" % len(probes),
     ]
@@ -338,6 +364,7 @@ def main(argv):
     parser.add_argument("--format", choices=("swift", "json"), default="swift")
     parser.add_argument("--public-only", action="store_true")
     parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--check", action="store_true")
     options = parser.parse_args(argv)
     if options.self_test:
         if argv != ["--self-test"]:
@@ -349,11 +376,18 @@ def main(argv):
         parser.error("--output needs the path of a file")
     if options.root == "":
         parser.error("--root needs the path of a directory")
+    if options.check:
+        if options.output is not None or options.public_only or options.format != "swift":
+            parser.error("--check takes no other option than --root")
+        if no_probe_trees(options.root):
+            return 0 if print_table("gen-registry: NO_PROBE_TREES\n") else 1
     probes, errors = collect(options.root)
     if errors:
         for error in errors:
             complain(error)
         return 1
+    if options.check:
+        return 0 if print_table("gen-registry: OK %d probes\n" % len(probes)) else 1
     if options.public_only:
         probes = [p for p in probes if not p.holdout]
     text = render_json(probes) if options.format == "json" else render_swift(probes)
@@ -441,7 +475,7 @@ class SelfTest(unittest.TestCase):
         self.assertEqual((probe.id, probe.function), ("Combine/Operators/map_basic", "probe_Combine_Operators_map_basic"))
         swift = self.run_tool()
         self.assertEqual(swift.returncode, 0)
-        self.assertIn("    let run: (Recorder) -> Void\n", swift.stdout)
+        self.assertNotIn("(Recorder) -> Void", swift.stdout)
         self.assertIn('RegisteredProbe(id: "Combine/Operators/map_basic", isHoldout: false, '
                       'run: probe_Combine_Operators_map_basic)', swift.stdout)
 
@@ -474,23 +508,138 @@ class SelfTest(unittest.TestCase):
         self.only_error("conformance/probes/M/A/n.swift, conformance/holdout/M/A/n.swift: these paths give the same")
 
     def test_table_format_is_the_one_stated_in_this_file(self):
-        self.assertEqual(TABLE_FORMAT, 1)
+        self.assertEqual(TABLE_FORMAT, 2)
         self.assertIn("The table (format %d)" % TABLE_FORMAT, __doc__)
         self.assertIn("`// Table format: %d`" % TABLE_FORMAT, __doc__)
         self.assertIn('`{"schema": %d, "probes": [{"id", "function", "path", "holdout"}, ...]}`' % TABLE_FORMAT, __doc__)
-        self.assertIn("`struct RegisteredProbe { let id: String; let isHoldout: Bool; let run: (Recorder) -> Void }`",
-                      __doc__)
         self.assertIn("`func registeredProbes() -> [RegisteredProbe]`", __doc__)
+        self.assertIn("`RegisteredProbe.requireTableFormat(%d)`" % TABLE_FORMAT, __doc__)
         self.put("conformance/probes/A/B/c.swift")
         swift = self.run_tool().stdout
         self.assertEqual(swift.splitlines().count("// Table format: %d" % TABLE_FORMAT), 1)
-        for line in ("struct RegisteredProbe {", "    let id: String", "    let isHoldout: Bool",
-                     "    let run: (Recorder) -> Void", "func registeredProbes() -> [RegisteredProbe] {"):
+        for line in ("import ProbeKit", "func registeredProbes() -> [RegisteredProbe] {",
+                     "    RegisteredProbe.requireTableFormat(%d)" % TABLE_FORMAT):
             self.assertEqual(swift.splitlines().count(line), 1, line)
+        # The types are ProbeKit's: a second declaration in the table would shadow them.
+        for word in ("struct", "typealias", "class", "enum", "extension"):
+            self.assertNotIn(word, swift.split())
         table = json.loads(self.run_tool("--format", "json").stdout)
         self.assertEqual(sorted(table), ["probes", "schema"])
         self.assertEqual(table["schema"], TABLE_FORMAT)
         self.assertEqual(sorted(table["probes"][0]), ["function", "holdout", "id", "path"])
+
+    # The table and ProbeKit (RULEBOOK R51).
+
+    PROBEKIT = os.path.join(ROOT, "conformance", "ProbeKit")
+    FIXTURE = os.path.join(PROBEKIT, "Tests", "RegistryFixture")
+
+    def test_this_file_states_the_types_probekit_declares(self):
+        """The statement; RegistryTests in ProbeKit holds the declarations to it."""
+        for declaration in ("public typealias ProbeFunction = @MainActor (Recorder) -> Void",
+                            "public struct RegisteredProbe: Sendable",
+                            "public let id: String",
+                            "public let isHoldout: Bool",
+                            "public let run: ProbeFunction",
+                            "public init(id: String, isHoldout: Bool, run: @escaping ProbeFunction)"):
+            self.assertEqual(__doc__.count("`%s`" % declaration), 1, declaration)
+        self.assertIn("`RegisteredProbe.tableFormat` in ProbeKit is that number", __doc__)
+        self.assertIn("An `async` or `throws` function does not convert to `ProbeFunction`", " ".join(__doc__.split()))
+
+    def test_the_table_compiled_with_probekit_is_this_tools_output(self):
+        """The build compiles Tests/RegistryFixture into ProbeKitTests: its probes and the table.
+
+        The table there must be what this tool writes for those probes today, so that the compiler
+        and RegistryTests judge the real output.
+        """
+        for source, (tree, _) in zip(("probes", "held"), TREES):
+            os.rmdir(os.path.join(self.root, tree))
+            shutil.copytree(os.path.join(self.FIXTURE, source), os.path.join(self.root, tree), symlinks=True)
+        probes = self.good()
+        self.assertEqual([(p.id, p.holdout) for p in probes],
+                         [("ProbeKitFixture/Table/held_back", True), ("ProbeKitFixture/Table/main_actor", False),
+                          ("ProbeKitFixture/Table/plain", False)])
+        result = self.run_tool()
+        self.assertEqual((result.returncode, result.stderr), (0, ""))
+        with open(os.path.join(self.FIXTURE, "RegisteredProbes.swift"), encoding="utf-8") as f:
+            self.assertEqual(f.read(), result.stdout,
+                             "generate it again: copy the fixture into a root and run tools/gen-registry --root")
+        self.assertEqual(sorted(os.listdir(self.FIXTURE)), ["RegisteredProbes.swift", "held", "probes"])
+
+    # --check, which `make check` runs over the real tree.
+
+    def test_check_reports_the_number_of_probes_and_writes_no_table(self):
+        result = self.run_tool("--check")
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (0, "gen-registry: OK 0 probes\n", ""))
+        self.put("conformance/probes/A/B/c.swift")
+        self.put("conformance/holdout/A/B/d.swift")
+        result = self.run_tool("--check")
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (0, "gen-registry: OK 2 probes\n", ""))
+        self.assertEqual(sorted(os.listdir(self.root)), ["conformance"])
+        self.put("conformance/probes/A/B/C.swift")
+        result = self.run_tool("--check")
+        self.assertEqual((result.returncode, result.stdout), (1, ""))
+        self.assertIn("differ only in case", result.stderr)
+        self.put("conformance/probes/A/stray.swift")
+        result = self.run_tool("--check")
+        self.assertEqual((result.returncode, result.stdout), (1, ""))
+        self.assertIn("conformance/probes/A/stray.swift: a probe must be at", result.stderr)
+
+    def test_check_names_a_tree_without_either_set_and_fails_with_one(self):
+        for tree, _ in TREES:
+            os.rmdir(os.path.join(self.root, tree))
+        result = self.run_tool("--check")
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (0, "gen-registry: NO_PROBE_TREES\n", ""))
+        # Only --check has that outcome.
+        self.assertEqual(self.run_tool().returncode, 1)
+        for tree, other in (TREES[0][0], TREES[1][0]), (TREES[1][0], TREES[0][0]):
+            with self.subTest(present=tree):
+                self.fresh()
+                os.rmdir(os.path.join(self.root, other))
+                result = self.run_tool("--check")
+                self.assertEqual((result.returncode, result.stdout), (1, ""))
+                self.assertEqual(result.stderr, "gen-registry: %s: missing; a tree without probes is an empty "
+                                 "directory\n" % other)
+
+    def test_check_takes_an_entry_of_any_kind_for_a_tree_that_is_there(self):
+        def link(path):
+            os.symlink("nowhere", path)
+
+        def regular(path):
+            with open(path, "w", encoding="utf-8"):
+                pass
+
+        for make in (link, regular, os.mkfifo):
+            for tree, _ in TREES:
+                with self.subTest(make=make.__name__, tree=tree):
+                    self.fresh()
+                    for each, _ in TREES:
+                        os.rmdir(os.path.join(self.root, each))
+                    make(os.path.join(self.root, tree))
+                    result = self.run_tool("--check")
+                    self.assertEqual((result.returncode, result.stdout), (1, ""))
+                    self.assertIn("%s: not a directory" % tree, result.stderr)
+
+    def test_check_fails_without_a_conformance_directory(self):
+        shutil.rmtree(os.path.join(self.root, "conformance"))
+        result = self.run_tool("--check")
+        self.assertEqual((result.returncode, result.stdout), (1, ""))
+        self.assertEqual(result.stderr, "gen-registry: conformance: not a directory under the root given\n")
+        os.symlink(self.root, os.path.join(self.root, "conformance"))
+        result = self.run_tool("--check")
+        self.assertEqual((result.returncode, result.stdout), (1, ""))
+        self.assertIn("conformance: a symbolic link", result.stderr)
+
+    def test_check_goes_with_no_option_but_root(self):
+        for arguments in (("--format", "json"), ("--public-only",), ("--output", os.path.join(self.root, "t.swift"))):
+            with self.subTest(arguments=arguments):
+                result = self.run_tool("--check", *arguments)
+                self.assertEqual((result.returncode, result.stdout), (2, ""))
+                self.assertEqual(result.stderr, "gen-registry: error: --check takes no other option than --root\n")
+        self.assertEqual(os.listdir(self.root), ["conformance"])
+
+    def test_make_check_runs_the_check_over_the_real_tree(self):
+        with open(os.path.join(ROOT, "Makefile"), encoding="utf-8") as f:
+            self.assertEqual(f.read().splitlines().count("\ttools/gen-registry --check"), 1)
 
     # Paths.
 
@@ -542,8 +691,8 @@ class SelfTest(unittest.TestCase):
         lines = swift.splitlines()
         self.assertEqual(lines[0], "// SPDX-License-Identifier: Apache-2.0")
         self.assertIn("import ProbeKit", lines)
-        self.assertIn("    let run: (Recorder) -> Void", lines)
-        self.assertIn("func registeredProbes() -> [RegisteredProbe] {", lines)
+        self.assertEqual(lines[lines.index("func registeredProbes() -> [RegisteredProbe] {") + 1],
+                         "    RegisteredProbe.requireTableFormat(%d)" % TABLE_FORMAT)
         self.assertEqual(sum(1 for l in lines if l.startswith("    table.append(")), 1)
         self.assertEqual(swift.count("{"), swift.count("}"))
         self.assertTrue(swift.endswith("}\n"))
@@ -932,7 +1081,7 @@ class SelfTest(unittest.TestCase):
     def test_json_table(self):
         self.put("conformance/probes/Combine/Operators/map_basic.swift")
         self.put("conformance/holdout/Foundation/Data/count.swift")
-        self.assertEqual(json.loads(render_json(self.good())), {"schema": 1, "probes": [
+        self.assertEqual(json.loads(render_json(self.good())), {"schema": 2, "probes": [
             {"id": "Combine/Operators/map_basic", "function": "probe_Combine_Operators_map_basic",
              "path": "conformance/probes/Combine/Operators/map_basic.swift", "holdout": False},
             {"id": "Foundation/Data/count", "function": "probe_Foundation_Data_count",

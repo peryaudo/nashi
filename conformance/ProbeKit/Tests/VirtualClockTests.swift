@@ -309,7 +309,7 @@ final class ProbeRunLoopTests: XCTestCase {
 
     func testRunUntilGivesUpAtTheTimeout() {
         let log = Log()
-        let timer = Timer(timeInterval: 30, repeats: false) { _ in log.add("fired") }
+        let timer = Timer(fire: Date(timeIntervalSinceNow: 30), interval: 0, repeats: false) { _ in log.add("fired") }
         RunLoop.current.add(timer, forMode: .default)
         defer { timer.invalidate() }
         XCTAssertFalse(ProbeRunLoop.run(until: { !log.all.isEmpty }, timeout: 0.05))
@@ -328,7 +328,7 @@ final class ProbeRunLoopTests: XCTestCase {
 
     func testTurnRunsWhatIsReadyWithoutWaiting() {
         let log = Log()
-        let timer = Timer(timeInterval: 30, repeats: false) { _ in log.add("timer") }
+        let timer = Timer(fire: Date(timeIntervalSinceNow: 30), interval: 0, repeats: false) { _ in log.add("timer") }
         RunLoop.current.add(timer, forMode: .default)
         defer { timer.invalidate() }
         RunLoop.current.perform { log.add("block") }
