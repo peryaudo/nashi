@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/string_authority_with_relative_path",
+  "records": [
+    {
+      "key": "stringIsNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d40fee4c2b288e60972b6d40a06e011c00b6a0a6b1a9c1574176012f24e8c40"
+}

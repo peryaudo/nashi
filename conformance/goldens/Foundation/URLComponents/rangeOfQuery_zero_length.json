@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/rangeOfQuery_zero_length",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "scheme://:@/?#"
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [13, 13]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "023d9fd4c56490ec9a05c6fecade6efcdef124646494661cc80a8c7401ad7e2d"
+}

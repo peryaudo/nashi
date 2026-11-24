@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/description_after_setters",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag/x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfea958580d35a1706ae24d54381e92e5986860d20c218bf0cc4cbd3eac8b4f0"
+}

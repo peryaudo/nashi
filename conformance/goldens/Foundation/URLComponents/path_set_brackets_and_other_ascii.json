@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/path_set_brackets_and_other_ascii",
+  "records": [
+    {
+      "key": "percentEncodedPath",
+      "kind": "value",
+      "value": "/%5B%5D%7B%7D%7C%5C%5E%60%3C%3E%22"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8273c116e28ab81453bda9f3bd5535310cadc7787d685c9f8a14b6da3d0c828"
+}

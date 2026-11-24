@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/queryItems_nil_without_query",
+  "records": [
+    {
+      "key": "queryItemsIsNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a624ffaacffc845d93739689a6d10f91df6e3e353914e8c909405803df2159e0"
+}

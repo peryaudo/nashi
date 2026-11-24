@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLComponents/URLQueryItem_equal",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differentName",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "differentValue",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56332fef0164936374f81f2eef41f1111528587b0d0266f095842a6c3bf5a571"
+}

@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/URLComponents/percentEncodedQueryItems_plus_sign",
+  "records": [
+    {
+      "key": "percentEncodedQuery",
+      "kind": "value",
+      "value": "k=a+b"
+    },
+    {
+      "key": "queryItems",
+      "kind": "value",
+      "value": [
+        ["k", "a+b"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "028ec487b82008663c6d3e9ca244de136cf18cbc9fa1e1684a237ab4d618bcb6"
+}

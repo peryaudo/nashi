@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/URLComponents/queryItems_value_with_equals_sign",
+  "records": [
+    {
+      "key": "queryItems",
+      "kind": "value",
+      "value": [
+        ["a", "b=c"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "366fd4bbb46440eb57f7c91de122996977028ecaafae12eeb034869b502a5662"
+}

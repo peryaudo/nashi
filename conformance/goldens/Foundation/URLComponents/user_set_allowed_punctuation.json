@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/user_set_allowed_punctuation",
+  "records": [
+    {
+      "key": "percentEncodedUser",
+      "kind": "value",
+      "value": "-._~!$&'()*+,;="
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02b2ad16c638f9cd85fc04c707a07400dc7dfd3b95443a14e34b702f6a9fe9b4"
+}

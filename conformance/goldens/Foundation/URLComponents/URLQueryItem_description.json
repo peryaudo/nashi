@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/URLQueryItem_description",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "n=v"
+    },
+    {
+      "key": "interpolated",
+      "kind": "value",
+      "value": "n=v"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96a771ebeb929986b03f5b5996b3924bf085539a036b253e4e757ebf98e65540"
+}

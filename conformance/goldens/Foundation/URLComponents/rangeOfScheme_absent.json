@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/rangeOfScheme_absent",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "//example.com/p"
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e700694c3ae6d0541b181598629b8c70abc5d37808f4a54fa375637d3525aa4"
+}

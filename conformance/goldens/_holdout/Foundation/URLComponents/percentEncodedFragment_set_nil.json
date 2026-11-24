@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/percentEncodedFragment_set_nil",
+  "records": [
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "http://example.com/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10920682e4a8684dc495e3d49237c58f2f29cc01977f2cd8edb556267fcdd397"
+}

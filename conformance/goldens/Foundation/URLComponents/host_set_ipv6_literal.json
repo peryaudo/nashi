@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/host_set_ipv6_literal",
+  "records": [
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "[::1]"
+    },
+    {
+      "key": "encodedHost",
+      "kind": "value",
+      "value": "[::1]"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "http://[::1]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de1917b979d5378e4d3861dd3d1ad88c9ab8622ff6d84344c3ab64506681e17c"
+}

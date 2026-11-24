@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/init_string_non_numeric_port",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "760615fb815ed67a80f9e9c48337509683ec80f6a25405eea989ac6bacdcceb2"
+}

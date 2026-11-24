@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/description_full",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2Fx"
+    },
+    {
+      "key": "interpolated",
+      "kind": "value",
+      "value": "https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2Fx"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76e7374c17d941e707796d91175d85bec6ee32860dbbc0891c1b4fe9a99e8cb6"
+}

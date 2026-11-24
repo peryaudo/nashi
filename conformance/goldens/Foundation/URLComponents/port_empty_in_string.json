@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/port_empty_in_string",
+  "records": [
+    {
+      "key": "port",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "http://example.com:/p"
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "example.com"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69f1407f4ea88dcfcb7c1affa975ed78fe0623f0c574fc85160643b1db2aafc3"
+}

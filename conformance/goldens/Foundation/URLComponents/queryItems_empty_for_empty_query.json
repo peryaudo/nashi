@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/queryItems_empty_for_empty_query",
+  "records": [
+    {
+      "key": "queryItemsIsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3aee49c7ffbc9b294400965c8bbb5f06b4b70bc941a1ef81b60759c45d3d21e"
+}

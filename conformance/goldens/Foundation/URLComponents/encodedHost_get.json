@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/encodedHost_get",
+  "records": [
+    {
+      "key": "encodedHost",
+      "kind": "value",
+      "value": "example.com"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0282e192620f9ebcd1de4ceb3ec92381d9c5b150a327ca7182f2ceb1dff8f7dd"
+}

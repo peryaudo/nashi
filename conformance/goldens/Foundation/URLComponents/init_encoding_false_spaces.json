@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/init_encoding_false_spaces",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6748c8298b9e875a4b76acc6a3db92acc8e8e084509417c403d9d6e82e774066"
+}

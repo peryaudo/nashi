@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/percentEncodedQuery_set_nil",
+  "records": [
+    {
+      "key": "query",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "http://example.com/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "407f80c5f31d781eea1d281e59bca4f20a3f0a27f00600ad8942763b69d71fe4"
+}

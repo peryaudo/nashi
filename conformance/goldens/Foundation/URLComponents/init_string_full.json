@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/URLComponents/init_string_full",
+  "records": [
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "https"
+    },
+    {
+      "key": "user",
+      "kind": "value",
+      "value": "user"
+    },
+    {
+      "key": "password",
+      "kind": "value",
+      "value": "pass"
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "example.com"
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": 8443
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/a/b c"
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": "q=1&r=two words"
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": "frag/x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fdf5b64bb707fb173de43676d3be840bbe41d208a221d8fc1688838551ae395"
+}

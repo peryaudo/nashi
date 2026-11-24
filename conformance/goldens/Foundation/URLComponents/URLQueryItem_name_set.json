@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/URLQueryItem_name_set",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "b"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b29606fe508565fdb594a20898e55dfda67d84d72ed2d9bb80d28b16dd56336"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/string_port_without_host",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "//:80"
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43fcb9d84d8630fa7ffd0318c4a27e10c32edaf59d5a3b0995713a4a5d7d02df"
+}

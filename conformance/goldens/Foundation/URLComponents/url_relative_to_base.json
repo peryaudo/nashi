@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLComponents/url_relative_to_base",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "c/d?x=1"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": "http://example.com/a/b"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/c/d?x=1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42a47ee8f019f1265687b058f9722dfaae80869e1473c2db747ae6a40c9b6a5a"
+}

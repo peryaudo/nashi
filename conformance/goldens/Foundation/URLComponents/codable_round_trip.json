@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/codable_round_trip",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag/x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3eb864302f968fd14a6ca6a60a66b5b556f832a035564a3cb53bd9d1e515a5a"
+}

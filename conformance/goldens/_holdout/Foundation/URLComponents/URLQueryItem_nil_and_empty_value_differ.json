@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/URLQueryItem_nil_and_empty_value_differ",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31c5641c26bb8ab27c4f2b17d8e38abb933032300f5625438e2fe9b909b86164"
+}

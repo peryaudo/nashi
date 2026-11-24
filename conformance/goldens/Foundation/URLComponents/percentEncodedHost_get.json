@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/percentEncodedHost_get",
+  "records": [
+    {
+      "key": "percentEncodedHost",
+      "kind": "value",
+      "value": "ex%61mple.com"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9facfe49a3bf2c6010b0708a1e10a328006ab36390b246b369d1b7166b74138e"
+}

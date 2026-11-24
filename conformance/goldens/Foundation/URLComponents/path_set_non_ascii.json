@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/path_set_non_ascii",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/é/日本"
+    },
+    {
+      "key": "percentEncodedPath",
+      "kind": "value",
+      "value": "/%C3%A9/%E6%97%A5%E6%9C%AC"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "161a4d7c57bb95377b9e5ead29ba0af5011e574a03f6e7b8607c3eac2bac74c3"
+}

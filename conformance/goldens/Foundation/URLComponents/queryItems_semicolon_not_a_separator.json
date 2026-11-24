@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/URLComponents/queryItems_semicolon_not_a_separator",
+  "records": [
+    {
+      "key": "queryItems",
+      "kind": "value",
+      "value": [
+        ["a", "1;b=2"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0151c5b8580fb4ef907fe7155c3b5b063460f108df59cf194649dad7f1edc31a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/mirror_empty",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["path"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9c79cd5ae40d7b1d6d9f9866fdf436dabce740814d6347227f3232e6fc25037"
+}

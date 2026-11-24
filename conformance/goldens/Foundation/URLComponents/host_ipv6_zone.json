@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/host_ipv6_zone",
+  "records": [
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "[fe80::1%en0]"
+    },
+    {
+      "key": "encodedHost",
+      "kind": "value",
+      "value": "[fe80::1%25en0]"
+    },
+    {
+      "key": "percentEncodedHost",
+      "kind": "value",
+      "value": "[fe80::1%25en0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91d1f710764bf4540be4f689d010d40267cf4570f4acd5ca226db6cf09c9dcd7"
+}

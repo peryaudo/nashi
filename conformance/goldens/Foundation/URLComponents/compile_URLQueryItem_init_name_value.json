@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/compile_URLQueryItem_init_name_value",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a36e81b02ad6ddcc30d0f6a31ed7b7c762294a61713f47079fe17a8a6bc8989"
+}

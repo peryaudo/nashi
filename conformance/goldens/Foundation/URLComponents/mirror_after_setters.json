@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/mirror_after_setters",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["scheme", "user", "password", "host", "port", "path", "queryItems", "fragment"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["https", "user", "pass", "example.com", "8443", "/a/b c", "[q=1, r=two words]", "frag/x"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "struct"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "428b29e3acb410e29ea6376129a4f75a8197614d28e9da95fff7319bba1858e7"
+}

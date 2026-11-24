@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/port_get",
+  "records": [
+    {
+      "key": "port",
+      "kind": "value",
+      "value": 8080
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad904c445966527c57ebc30f8cf3aba72e0e35eb704bdb97b5a082f8710a7d22"
+}

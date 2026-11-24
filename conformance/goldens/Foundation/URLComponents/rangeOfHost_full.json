@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/rangeOfHost_full",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2Fx"
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [18, 29]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42f54a3700fd676bae0f012b53bce18a13ae36ce276235a4e1a8761cb1d35841"
+}

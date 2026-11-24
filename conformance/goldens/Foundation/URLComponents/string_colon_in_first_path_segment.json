@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/string_colon_in_first_path_segment",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "a%3Ab/c"
+    },
+    {
+      "key": "percentEncodedPath",
+      "kind": "value",
+      "value": "a%3Ab/c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "092f533a9b67dd7a11b7adfd481969503114fe6749016214b3ce67a0db57c7bf"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/queryItems_set_nil",
+  "records": [
+    {
+      "key": "query",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "http://example.com/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7810e5d71e48c122891ddfb2c91a75a765aa341cbb423b86bfaeb592702f37c3"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLComponents/init_string_no_authority",
+  "records": [
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "mailto"
+    },
+    {
+      "key": "user",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "user@example.com"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf8a04ed8be0a55f3af60264f43a834dfdc175d6c0ea53c08240bc64ee668dfd"
+}

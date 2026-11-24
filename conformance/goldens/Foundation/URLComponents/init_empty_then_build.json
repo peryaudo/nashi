@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/init_empty_then_build",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "https://example.com/index.html"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce2ac7366477d39334e9f22fc987c2a6829c0adebf0b4e64747798c96959a0e6"
+}
