@@ -5,7 +5,12 @@
   subject   "[M<n>][<module>] <summary>", at most 72 characters, no trailing period
   line 2    blank
   body      at least one line of description, each line at most 100 characters
-  trailer   "Item: <id>" in a shard worktree (the unit the merge queue selects by)
+  trailer   "Item: <id>" in a shard worktree (the unit the merge queue selects by), exactly once
+
+git reads trailers only from the last paragraph of a message. harness/item and harness/merge-request
+select a unit's commits by what git reads, so every "Item:" line must be one that
+`git interpret-trailers --parse` returns: "Item: <id>", a blank line, then "Co-Authored-By: ..." names
+no unit, and is rejected (ADR-0015).
 
 Merges, reverts, and replays (cherry-pick) made by git or the harness are not checked.
 """
@@ -22,9 +27,22 @@ def git(*args):
     return subprocess.run(["git"] + list(args), capture_output=True, text=True).stdout.strip()
 
 
+ITEM_LINE = re.compile(r"^\s*item\s*:", re.I)
+ITEM_TRAILER = re.compile(r"Item: [A-Za-z0-9_./+-]+")
+
+
+def item_trailers(text):
+    """The Item trailers git reads from a message, as "Item: <value>" lines; None when git cannot say."""
+    proc = subprocess.run(["git", "interpret-trailers", "--parse", "--no-divider"], input=text, capture_output=True, text=True)
+    if proc.returncode != 0:
+        return None
+    return [l for l in proc.stdout.splitlines() if ITEM_LINE.match(l)]
+
+
 def main():
     with open(sys.argv[1], encoding="utf-8", errors="replace") as f:
-        lines = [l.rstrip("\n") for l in f if not l.startswith("#")]
+        raw = f.read()
+    lines = [l for l in raw.split("\n") if not l.startswith("#")]
     while lines and not lines[-1].strip():
         lines.pop()
     if not lines:
@@ -54,7 +72,20 @@ def main():
         if len(l) > BODY_LINE_MAX and " " in l.strip():
             errors.append("a description line has %d characters; wrap at 72 (limit %d)" % (len(l), BODY_LINE_MAX))
             break
-    items = [l for l in lines[2:] if l.startswith("Item: ")]
+    items = [l for l in lines[2:] if ITEM_LINE.match(l)]
+    # git keeps or drops comment lines depending on how the message was given, so both forms are asked.
+    for text in (raw, "\n".join(lines) + "\n"):
+        read = item_trailers(text)
+        if read is None:
+            errors.append("git interpret-trailers could not read the message, so its trailers are not known")
+        elif len(read) != len(items):
+            errors.append('an "Item:" line is outside the last paragraph: git reads trailers only there, so the merge queue '
+                          "would not see the unit; put every trailer (Item, Co-Authored-By) in one block with no blank line inside")
+        elif not all(ITEM_TRAILER.fullmatch(l) for l in read) or not all(ITEM_TRAILER.fullmatch(l) for l in items):
+            errors.append('the trailer must be written "Item: <id>" on one line; an id has only letters, digits, and _ . / + -')
+        else:
+            continue
+        break
     in_shard = "/.worktrees/shard-" in (git("rev-parse", "--show-toplevel") + "/")
     if in_shard and len(items) != 1:
         errors.append('exactly one trailer "Item: <unit id>" is required in a shard')

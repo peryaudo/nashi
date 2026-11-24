@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Tests of harness/merge-request, run by `make check`.
+"""Tests of harness/merge-request, run by `make check`, which also runs test_commit_msg.py through this file.
 
 Each test builds a throwaway repository with a root worktree on main and a shard worktree on
 shard-0, and runs the real script in the shard. The repository's `make check` fails when a file
@@ -15,7 +15,12 @@ import tempfile
 import unittest
 
 SCRIPT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "merge-request")
+ITEM = os.path.join(os.path.dirname(SCRIPT), "item")
 LOST_PREFIX = "not judged (lost): "
+
+
+CO = "Co-Authored-By: Someone <s@example.invalid>"
+UNIT_A = "[M1][x] Unit a\n\nBody.\n\nItem: U/a\n"
 
 
 class MergeRequestTest(unittest.TestCase):
@@ -74,6 +79,36 @@ class MergeRequestTest(unittest.TestCase):
              "--"] + list(files) + list(removed),
             env=dict(self.env, GIT_AUTHOR_DATE=date, GIT_COMMITTER_DATE=date), capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
+    def commit_as(self, message, files, top=None):
+        """Commits files ({name: text}) with the whole message given, and returns the commit's name."""
+        top = top or self.shard
+        self.clock = getattr(self, "clock", 1700000000) + 60
+        for name, text in files.items():
+            self.write(top, name, text)
+            self.git(top, "add", "--", name)
+        date = "%d +0000" % self.clock
+        proc = subprocess.run(["git", "-C", top, "commit", "-q", "-F", "-", "--"] + list(files), input=message,
+                              env=dict(self.env, GIT_AUTHOR_DATE=date, GIT_COMMITTER_DATE=date), capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        return self.git(top, "rev-parse", "HEAD").strip()
+
+    def listed(self, item):
+        """What the real harness/item lists as the unit's commits in the shard."""
+        proc = subprocess.run([ITEM, "commits", item], cwd=self.shard, env=self.env, capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        return [line for line in proc.stdout.splitlines() if line]
+
+    def assertRefusedForCommits(self, result, before, expected):
+        """expected: [(commit, paths)] in the order of the commits."""
+        self.assertLost(result, before)
+        self.assertIn('unmerged commits without a readable trailer "Item: <id>" on paths this unit\'s commits touch', result["reason"])
+        lines = result["detail"].split("\n")
+        self.assertEqual(len(lines), len(expected), result)
+        for line, (sha, paths) in zip(lines, expected):
+            self.assertTrue(line.startswith(sha[:12] + " "), line)
+            self.assertTrue(line.endswith(": " + ", ".join(sorted(paths))), line)
+        self.assertEqual(self.checks_run(), 0, "a refused request must not run the judges")
 
     def request(self, item, reviewers=1, json_output=True, extra=()):
         argv = [sys.executable, SCRIPT, "--item", item, "--reviewers", str(reviewers)] + list(extra)
@@ -279,6 +314,150 @@ class MergeRequestTest(unittest.TestCase):
                 self.git(self.shard, "checkout", "-q", "--", name)
                 self.assertMerged(self.request("U/n"))
 
+    # Commits of the shard that name no unit (ADR-0015)
+
+    def test_item_line_outside_the_last_paragraph_the_cycle_6_case(self):
+        self.commit_as(UNIT_A, {"a.txt": "unit\n"})
+        fix = self.commit_as("[M1][x] Fix\n\nBody.\n\nItem: U/a\n\n" + CO + "\n", {"a.txt": "unit, fixed\n", "b.txt": "fixed too\n"})
+        self.assertEqual(len(self.listed("U/a")), 1, "git reads no trailer from the fixer's message")
+        before = self.main_sha()
+        self.assertRefusedForCommits(self.request("U/a"), before, [(fix, ["a.txt"])])
+        self.assertEqual(self.on_main("a.txt"), "base\n")
+        # The way out the refusal names: revert the commit, and commit the change again under the trailer.
+        self.git(self.shard, "revert", "--no-edit", fix)
+        self.commit_as("[M1][x] Fix\n\nBody.\n\nItem: U/a\n" + CO + "\n", {"a.txt": "unit, fixed\n", "b.txt": "fixed too\n"})
+        result = self.request("U/a")
+        self.assertMerged(result)
+        self.assertEqual(result["commits"], 2)
+        self.assertEqual(self.on_main("a.txt"), "unit, fixed\n")
+        self.assertEqual(self.on_main("b.txt"), "fixed too\n")
+
+    def test_commit_without_any_trailer_on_a_touched_path_is_refused(self):
+        self.commit_as(UNIT_A, {"a.txt": "unit\n", "dir/inner.txt": "unit\n"})
+        first = self.commit_as("[M1][x] Stray\n\nBody.\n", {"dir/inner.txt": "stray\n", "other.txt": "stray\n"})
+        second = self.commit_as("no form at all", {"a.txt": "stray\n", "dir/inner.txt": "stray again\n"})
+        self.assertRefusedForCommits(self.request("U/a"), self.main_sha(), [(first, ["dir/inner.txt"]), (second, ["a.txt", "dir/inner.txt"])])
+
+    def test_commit_without_a_trailer_made_before_the_unit_is_refused(self):
+        stray = self.commit_as("[M1][x] Stray\n\nBody.\n", {"a.txt": "stray\n"})
+        self.commit_as(UNIT_A, {"a.txt": "stray\nunit\n"})
+        self.assertRefusedForCommits(self.request("U/a"), self.main_sha(), [(stray, ["a.txt"])])
+
+    def test_commit_without_a_trailer_inside_a_removed_directory_is_refused(self):
+        self.clock = 1700000000
+        self.git(self.shard, "rm", "-q", "-r", "--", "dir")
+        self.write(self.shard, "dir", "now a file\n")
+        self.git(self.shard, "add", "--", "dir")
+        self.git(self.shard, "commit", "-q", "-m", "[M1][x] Replace\n\nBody.\n\nItem: U/a", "--", "dir")
+        self.git(self.shard, "rm", "-q", "--", "dir")
+        self.git(self.shard, "commit", "-q", "-m", "[M1][x] Remove\n\nBody.\n\nItem: U/b", "--", "dir")
+        stray = self.commit_as("[M1][x] Stray\n\nBody.\n", {"dir/inner.txt": "stray\n"})
+        self.assertRefusedForCommits(self.request("U/a"), self.main_sha(), [(stray, ["dir/inner.txt"])])
+
+    def test_commit_without_a_trailer_elsewhere_is_judged_and_does_not_leak(self):
+        self.commit_as(UNIT_A, {"a.txt": "unit\n"})
+        self.commit_as("[M1][x] Fix\n\nBody.\n\nItem: U/b\n\n" + CO + "\n", {"other.txt": "stray\n", "a.txt.bak": "stray\n"})
+        self.assertMerged(self.request("U/a"))
+        self.assertEqual(self.on_main("a.txt"), "unit\n")
+        self.assertEqual(self.on_main("other.txt"), "base\n")
+        self.assertIsNone(self.on_main("a.txt.bak"))
+
+    def test_unit_whose_only_commit_has_the_line_outside_the_last_paragraph_is_lost_and_named(self):
+        fix = self.commit_as("[M1][x] Fix\n\nBody.\n\nItem: U/a\n\n" + CO + "\n", {"a.txt": "fixed\n"})
+        self.commit_as("[M1][x] Other\n\nBody.\n\nItem: U/ab\n\n" + CO + "\n", {"b.txt": "x\n"})
+        result = self.request("U/a")
+        self.assertLost(result, self.main_sha())
+        self.assertIn('no commits with the trailer "Item: U/a"', result["reason"])
+        self.assertEqual(result["detail"].split("\n"), [fix[:12] + " holds the line outside the last paragraph of its message, where git reads no trailer"])
+        self.assertEqual(self.checks_run(), 0)
+
+    def test_messages_that_name_no_single_unit_are_never_replayed(self):
+        # Each of these is on a path of U/a, is listed by harness/item under no unit, and refuses U/a.
+        messages = {
+            "two Item trailers": "[M1][x] Two\n\nBody.\n\nItem: U/a\nItem: U/b\n",
+            "the same trailer twice": "[M1][x] Twice\n\nBody.\n\nItem: U/a\nItem: U/a\n",
+            "a folded value": "[M1][x] Folded\n\nBody.\n\nItem: U/a\n  U/b\n",
+            "a value that is no id": "[M1][x] Words\n\nBody.\n\nItem: U/a and more\n",
+            "an empty value": "[M1][x] Empty\n\nBody.\n\nItem:\n" + CO + "\n",
+            "a trailer and a different tag": "[M1][x] Both (item: U/b)\n\nBody.\n\nItem: U/a\n",
+            "the trailer in a paragraph with prose": "[M1][x] Prose\n\nBody.\n\nprose\nmore prose\nItem: U/a\n",
+        }
+        self.commit_as(UNIT_A, {"a.txt": "unit\n"})
+        strays = []
+        for count, (what, message) in enumerate(messages.items()):
+            with self.subTest(what=what):
+                strays.append((self.commit_as(message, {"a.txt": "stray %d\n" % count}), ["a.txt"]))
+                self.assertEqual(len(self.listed("U/a")), 1)
+                self.assertEqual(self.listed("U/b"), [])
+                self.assertRefusedForCommits(self.request("U/a"), self.main_sha(), strays)
+        result = self.request("U/b")
+        self.assertLost(result, self.main_sha())
+        self.assertIn("no commits", result["reason"])
+
+    def test_readable_forms_are_replayed_and_agree_with_harness_item(self):
+        self.commit_as(UNIT_A, {"a.txt": "one\n"})
+        self.commit_as("[M1][x] Two\n\nBody.\n\n" + CO + "\nItem: U/a\n", {"a.txt": "two\n"})
+        self.commit_as("[M1][x] Three (item: U/a)\n\nBody.\n\nItem: U/a\n", {"a.txt": "three\n"})
+        self.commit("U/a", {"a.txt": "four\n"})
+        self.commit_as("[M1][x] Five\n\nBody.\n\nItem: U/a\n# kept by git commit -F\n" + CO + "\n", {"a.txt": "five\n"})
+        self.commit_as("[M1][x] Other\n\nBody.\n\nItem: U/ab\n", {"b.txt": "other\n"})
+        self.assertEqual(len(self.listed("U/a")), 5)
+        result = self.request("U/a")
+        self.assertMerged(result)
+        self.assertEqual(result["commits"], 5)
+        self.assertEqual(self.on_main("a.txt"), "five\n")
+        self.assertEqual(self.on_main("b.txt"), "base\n")
+
+    def test_reverted_commit_without_a_trailer_does_not_refuse(self):
+        stray = self.commit_as("[M1][x] Stray\n\nBody.\n\nItem: U/a\n\n" + CO + "\n", {"a.txt": "stray\n", "b.txt": "stray\n"})
+        self.commit_as("[M1][x] Between\n\nBody.\n\nItem: U/b\n", {"b.txt": "stray\n", "other.txt": "between\n"})
+        self.git(self.shard, "revert", "--no-edit", stray)
+        self.commit_as(UNIT_A, {"a.txt": "unit\n"})
+        self.assertMerged(self.request("U/a"))
+        self.assertEqual(self.on_main("a.txt"), "unit\n")
+
+    def test_revert_that_is_not_exact_still_refuses(self):
+        stray = self.commit_as("[M1][x] Stray\n\nBody.\n", {"a.txt": "stray\n"})
+        inexact = self.commit_as('Revert "Stray"\n\nThis reverts commit %s.\n' % stray, {"a.txt": "base\nand more\n"})
+        self.commit_as(UNIT_A, {"a.txt": "base\nand more\nunit\n"})
+        self.assertRefusedForCommits(self.request("U/a"), self.main_sha(), [(stray, ["a.txt"]), (inexact, ["a.txt"])])
+
+    def test_revert_of_a_revert_still_refuses(self):
+        stray = self.commit_as("[M1][x] Stray\n\nBody.\n", {"a.txt": "stray\n"})
+        self.git(self.shard, "revert", "--no-edit", stray)
+        self.git(self.shard, "revert", "--no-edit", "HEAD")
+        again = self.git(self.shard, "rev-parse", "HEAD").strip()
+        self.commit_as(UNIT_A, {"a.txt": "stray\nunit\n"})
+        self.assertRefusedForCommits(self.request("U/a"), self.main_sha(), [(again, ["a.txt"])])
+
+    def test_revert_without_a_trailer_of_another_unit_s_commit_refuses(self):
+        other = self.commit_as("[M1][x] Other\n\nBody.\n\nItem: U/b\n", {"a.txt": "other\n"})
+        self.git(self.shard, "revert", "--no-edit", other)
+        revert = self.git(self.shard, "rev-parse", "HEAD").strip()
+        self.commit_as(UNIT_A, {"a.txt": "unit\n"})
+        self.assertRefusedForCommits(self.request("U/a"), self.main_sha(), [(revert, ["a.txt"])])
+
+    def test_revert_that_names_a_commit_outside_the_shard_refuses(self):
+        base = self.main_sha()
+        stray = self.commit_as("Revert\n\nThis reverts commit %s.\n" % base, {"a.txt": "stray\n"})
+        missing = self.commit_as("Revert\n\nThis reverts commit %s.\n" % ("0" * 40), {"a.txt": "stray 2\n"})
+        self.commit_as(UNIT_A, {"a.txt": "unit\n"})
+        self.assertRefusedForCommits(self.request("U/a"), self.main_sha(), [(stray, ["a.txt"]), (missing, ["a.txt"])])
+
+    def test_commit_of_main_without_a_trailer_does_not_refuse(self):
+        self.commit_as("[M1][docs] Record\n\nBody.\n", {"a.txt": "supervisor\n"}, top=self.root)
+        self.git(self.shard, "merge", "-q", "--no-edit", "main")
+        self.commit_as(UNIT_A, {"a.txt": "supervisor\nunit\n"})
+        self.assertMerged(self.request("U/a"))
+        self.assertEqual(self.on_main("a.txt"), "supervisor\nunit\n")
+
+    def test_merged_unit_s_commits_left_in_the_shard_do_not_refuse(self):
+        self.commit("U/a", {"a.txt": "unit a\n"})
+        self.assertMerged(self.request("U/a"))
+        self.commit_as("[M1][x] Next\n\nBody.\n\nItem: U/b\n", {"a.txt": "unit b\n"})
+        self.assertMerged(self.request("U/b"))
+        self.assertEqual(self.on_main("a.txt"), "unit b\n")
+
     # Other refusals before judging are lost
 
     def test_no_commits_is_lost(self):
@@ -417,6 +596,15 @@ class MergeRequestTest(unittest.TestCase):
         proc = subprocess.run([sys.executable, SCRIPT, "--item", "U/a", "--reviewers", "1"], cwd=self.root,
                               env=self.env, capture_output=True, text=True)
         self.assertEqual(proc.returncode, 2)
+
+
+def load_tests(loader, tests, pattern):
+    # The Makefile names this file; the tests of the commit-msg hook, which keeps the messages this
+    # queue cannot read from being committed, run with it.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import test_commit_msg
+    tests.addTests(loader.loadTestsFromModule(test_commit_msg))
+    return tests
 
 
 if __name__ == "__main__":

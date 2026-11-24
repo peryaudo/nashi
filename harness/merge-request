@@ -16,6 +16,13 @@ Uncommitted files in the shard (modified, staged, or untracked and not ignored) 
 still at work. They never reach main, because only commits are replayed, so the unit is judged
 whenever none of them lies on a path its commits touch; when one does, the request is refused.
 
+A commit of the shard that is not on main and names no unit (no trailer "Item: <id>" that git reads,
+which takes trailers from the last paragraph of the message only; or more than one) is work the
+queue cannot attribute: it is never replayed, so a unit whose paths it touches would reach main
+without it. Such a unit is refused. Two such commits cancel when the later one is exactly
+`git revert` of the earlier; so the way out is to revert the commit and commit the change again
+with the trailer in the last paragraph (ADR-0015).
+
 The result carries "status" (PROMPT_AMENDMENTS.md item 17):
   merged    main was fast-forwarded;
   sendback  a judge failed the unit (the replay, the reviewer count, make check, the gate);
@@ -88,6 +95,68 @@ def overlapping(touched, uncommitted):
                   if any(u == t or u.startswith(t + "/") or t.startswith(u + "/") for t in touched))
 
 
+ITEM_ID = re.compile(r"[A-Za-z0-9_./+-]+")
+LEGACY_TAG = re.compile(r"\(item: ([^)]*)\)$")
+REVERTS = re.compile(r"^This reverts commit ([0-9a-f]{40})\b", re.M)
+
+
+def unit_of(trailers, subject):
+    """The one unit a commit names (the same rule as harness/item), or None when it names none or several."""
+    values = trailers.split(",") if trailers else []
+    legacy = LEGACY_TAG.search(subject)
+    legacy = legacy.group(1) if legacy else ""
+    if not values:
+        unit = legacy
+    elif len(values) == 1 and legacy in ("", values[0]):
+        unit = values[0]
+    else:
+        return None
+    return unit if ITEM_ID.fullmatch(unit) else None
+
+
+def unmerged_commits(wt):
+    """(sha, unit or None) of every non-merge commit of the shard that was not replayed onto main, oldest first."""
+    # A replayed commit keeps its author date and subject; commits already replayed onto main are skipped.
+    on_main = set(git(wt, "log", "--no-merges", "-n", "5000", "--format=%at %s", "main").stdout.splitlines())
+    out = git(wt, "log", "--reverse", "--no-merges",
+              "--format=%H%x1f%at%x1f%(trailers:key=Item,valueonly,unfold,separator=%x2C)%x1f%s%x00", "main..HEAD").stdout
+    records = out.split("\0")
+    if records.pop().strip():
+        raise RuntimeError("git log printed a record that does not end with NUL")
+    commits = []
+    for record in records:
+        fields = record.lstrip("\n").split("\x1f")
+        if len(fields) != 4 or not re.fullmatch(r"[0-9a-f]{40,64}", fields[0]):
+            raise RuntimeError("git log printed a record that cannot be read: %r" % record)
+        sha, at, trailers, subject = fields
+        if "%s %s" % (at, subject) not in on_main:
+            commits.append((sha, unit_of(trailers, subject)))
+    return commits
+
+
+def is_revert_of(wt, later, earlier):
+    """Whether the tree of `later` is exactly what `git revert <earlier>` makes on top of the parent of `later`."""
+    trees = git(wt, "rev-parse", later + "^{tree}", later + "^^{tree}", earlier + "^^{tree}", check=False)
+    if trees.returncode != 0:
+        return False
+    merged = git(wt, "merge-tree", "--write-tree", "--merge-base=" + earlier, later + "^", earlier + "^", check=False)
+    return merged.returncode == 0 and merged.stdout.strip() == trees.stdout.split()[0]
+
+
+def unattributed_commits(wt, unmerged):
+    """The unmerged commits that name no unit, less every pair of them in which the later exactly reverts the earlier."""
+    open_commits = [sha for sha, unit in unmerged if unit is None]
+    for sha in list(open_commits):
+        named = REVERTS.search(git(wt, "log", "-1", "--format=%b", sha).stdout)
+        if not named or sha not in open_commits:
+            continue
+        earlier = named.group(1)
+        if earlier in open_commits[:open_commits.index(sha)] and is_revert_of(wt, sha, earlier):
+            open_commits.remove(sha)
+            open_commits.remove(earlier)
+    return open_commits
+
+
 def lost(reason, detail=None):
     result = {"merged": False, "status": "lost", "judged": False, "reason": "not judged (lost): " + reason}
     if detail:
@@ -104,19 +173,29 @@ def sendback(reason, detail=None):
 
 def attempt(root, wt, item, reviewers, area):
     mq = os.path.join(root, ".worktrees", "merge-queue")
-    tag = "(item: %s)" % item
-    # A replayed commit keeps its author date and subject; commits already replayed onto main are skipped.
-    on_main = set(git(wt, "log", "--no-merges", "-n", "5000", "--format=%at %s", "main").stdout.splitlines())
-    # A unit's commits have the trailer "Item: <id>"; commits older than the template have the tag in the subject.
-    log = git(wt, "log", "--reverse", "--no-merges", "--format=%H%x1f%at%x1f%(trailers:key=Item,valueonly,separator=%x2C)%x1f%s", "main..HEAD").stdout.splitlines()
-    commits = []
-    for line in log:
-        sha, at, trailers, subject = line.split("\x1f", 3)
-        if (subject.endswith(tag) or item in trailers.split(",")) and "%s %s" % (at, subject) not in on_main:
-            commits.append(sha)
+    unmerged = unmerged_commits(wt)
+    commits = [sha for sha, unit in unmerged if unit == item]
+    unattributed = unattributed_commits(wt, unmerged)
     if not commits:
-        return lost('no commits with the trailer "Item: %s" between main and the shard HEAD' % item)
-    overlap = overlapping(touched_paths(wt, commits), uncommitted_paths(wt))
+        # A message that holds the line outside its last paragraph is the likeliest cause; name those commits.
+        line = re.compile(r"^Item: %s$" % re.escape(item), re.M)
+        near = [sha[:12] for sha in unattributed if line.search(git(wt, "log", "-1", "--format=%B", sha).stdout)]
+        return lost('no commits with the trailer "Item: %s" between main and the shard HEAD' % item,
+                    "\n".join("%s holds the line outside the last paragraph of its message, where git reads no trailer" % sha
+                              for sha in near))
+    touched = touched_paths(wt, commits)
+    stray = []
+    for sha in unattributed:
+        paths = overlapping(touched, touched_paths(wt, [sha]))
+        if paths:
+            subject = git(wt, "log", "-1", "--format=%s", sha).stdout.strip()
+            stray.append("%s %s: %s" % (sha[:12], printable(subject), ", ".join(printable(p) for p in paths)))
+    if stray:
+        return lost("the shard has unmerged commits without a readable trailer \"Item: <id>\" on paths this unit's commits touch, "
+                    "and the unit would reach main without them; revert each with git revert and commit the change again "
+                    "with the trailer in the last paragraph of the message",
+                    "\n".join(stray))
+    overlap = overlapping(touched, uncommitted_paths(wt))
     if overlap:
         return lost("the shard has uncommitted files on paths this unit's commits touch; commit them by explicit path first",
                     "\n".join(printable(p) for p in overlap))
@@ -168,7 +247,7 @@ def main():
     parser.add_argument("--area")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
-    if not re.match(r"^[A-Za-z0-9_./+-]+$", args.item) or (args.area and not re.match(r"^[A-Za-z0-9_./+-]+$", args.area)):
+    if not ITEM_ID.fullmatch(args.item) or (args.area and not re.match(r"^[A-Za-z0-9_./+-]+$", args.area)):
         print("merge-request: item and area ids may contain only letters, digits, and _ . / + -", file=sys.stderr)
         return 2
     wt = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip()
