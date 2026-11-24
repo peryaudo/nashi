@@ -27,7 +27,8 @@ command they give the helper is taken from the prompt and run against the real h
 
 WorkflowBaselineTest covers what area-loop does with a baseline area (PROMPT_AMENDMENTS.md item 24):
 no implementer, a reviewer that reads the spec and probe commits, probe findings that go to the spec
-author and back to the oracle and never to the fixer, a merge through the baseline gate, the failing
+author and back to the oracle and never to the fixer, a golden with a must-fix finding that the
+oracle writes again, a merge through the baseline gate, the failing
 public probes in the result, and a retry that continues from the commits an earlier run left.
 """
 import importlib.machinery
@@ -1516,6 +1517,97 @@ class WorkflowBaselineTest(unittest.TestCase):
         result, calls = self.launch([["review1 ", {"findings": [PUBLIC_PROBE]}], ["probe-review ", dict(PROBE_FIXED, changedProbes=[], fixed=0)]])
         self.assertEqual(result["status"], "merged")
         self.assertEqual([c for c in calls if c["label"].startswith("oracle-again ")], [])
+
+    # A must-fix finding in a golden: only the oracle can answer it
+
+    HELD_GOLDEN = finding("conformance/goldens/_holdout/Foundation/IndexSet/held.json", "PROBLEM-IN-A-HOLDOUT-GOLDEN")
+    NOTHING_DONE = {"fixed": 0, "declined": [], "changedProbes": [], "committed": False}
+
+    def test_a_golden_with_a_must_fix_finding_is_written_again_by_the_oracle_whatever_the_spec_author_answers(self):
+        declined = dict(self.NOTHING_DONE, declined=[{"problem": "PROBLEM-IN-A-GOLDEN", "why": "w"}])
+        for answer in (self.NOTHING_DONE, declined):
+            for found, ids in (([GOLDEN], ["Foundation/IndexSet/shift_basic"]),
+                               ([dict(GOLDEN, file="/shards/shard-9/" + GOLDEN["file"])], ["Foundation/IndexSet/shift_basic"]),
+                               ([self.HELD_GOLDEN, GOLDEN], ["Foundation/IndexSet/held", "Foundation/IndexSet/shift_basic"]),
+                               ([GOLDEN, dict(GOLDEN, problem="ANOTHER")], ["Foundation/IndexSet/shift_basic"] * 2)):
+                with self.subTest(answer=answer, found=found):
+                    result, calls = self.launch([["review1 ", {"findings": found}], ["probe-review ", answer], ["oracle-again ", ORACLE_DONE]])
+                    labels = self.labels(calls)
+                    self.assertEqual(labels[-4:], ["probe-review " + AREA, "oracle-again " + AREA, "failing " + AREA, "merge " + AREA])
+                    again = self.one(calls, "oracle-again ")
+                    self.assertEqual((again["agentType"], again["phase"]), ("nashi-helper", "Oracle"))
+                    self.assertIn("has a golden that the review found not to be the oracle's", again["prompt"])
+                    self.assertIn("harness/oracle-request", again["prompt"])
+                    self.assertIn("Commit the goldens the oracle daemon wrote, without changing them", again["prompt"])
+                    listed_ids = json.loads(again["prompt"].split("writes every one of these goldens again: ")[1].split(" with harness/oracle-request")[0])
+                    self.assertEqual(sorted(listed_ids), sorted(set(ids)))
+                    self.assertEqual(result["status"], "merged")
+                    self.assertEqual([c["label"] for c in calls if c["agentType"] in FIXERS], [])
+
+    def test_the_golden_s_probe_joins_the_changed_probes_once(self):
+        answer = dict(PROBE_FIXED, changedProbes=["Foundation/IndexSet/held", "Foundation/IndexSet/shift_basic"])
+        _, calls = self.launch([["review1 ", {"findings": [PUBLIC_PROBE, HELD_PROBE, GOLDEN]}], ["probe-review ", answer], ["oracle-again ", ORACLE_DONE]])
+        self.assertIn(json.dumps(answer["changedProbes"], separators=(",", ":")), self.one(calls, "oracle-again ")["prompt"])
+        other = dict(PROBE_FIXED, changedProbes=["Foundation/IndexSet/held"])
+        _, calls = self.launch([["review1 ", {"findings": [HELD_PROBE, GOLDEN]}], ["probe-review ", other], ["oracle-again ", ORACLE_DONE]])
+        self.assertIn(json.dumps(["Foundation/IndexSet/held", "Foundation/IndexSet/shift_basic"], separators=(",", ":")),
+                      self.one(calls, "oracle-again ")["prompt"])
+
+    def test_an_oracle_that_does_not_write_the_golden_again_stops_the_unit(self):
+        review = [["review1 ", {"findings": [GOLDEN]}], ["probe-review ", self.NOTHING_DONE]]
+        result, calls = self.launch(review + [["oracle-again ", dict(ORACLE_DONE, oracleReachable=False)]])
+        self.assert_not_merged(result, calls, "waiting-for-oracle")
+        result, calls = self.launch(review + [["oracle-again ", None]])
+        self.assert_not_merged(result, calls, "lost")
+        self.assertEqual(result["stage"], "oracle-again")
+
+    def test_a_golden_finding_that_need_not_be_fixed_asks_no_oracle(self):
+        found = [dict(GOLDEN, mustFix=False)]
+        result, calls = self.launch([["review1 ", {"findings": found}], ["probe-review ", self.NOTHING_DONE]])
+        self.assertEqual(result["status"], "merged")
+        self.assertEqual([c for c in calls if c["label"].startswith("oracle-again ")], [])
+
+    def test_a_must_fix_finding_in_a_golden_the_oracle_cannot_be_asked_for_is_sendback_and_reverted(self):
+        for file in ("conformance/goldens/Foundation/IndexSet/", "conformance/goldens/Foundation/IndexSet/shift_basic.txt",
+                     "conformance/goldens/Foundation/IndexSet/sub/shift_basic.json", "conformance/goldens/Foundation/IndexSet/.json",
+                     "conformance/goldens/Foundation/Data/count.json", "conformance/goldens/_holdout/Foundation/Data/count.json",
+                     "conformance/goldens/Foundation/IndexSetX/a.json", "conformance/goldens/Foundation/IndexSet/a b.json"):
+            with self.subTest(file=file):
+                found = [GOLDEN, dict(GOLDEN, file=file), MEMO]
+                result, calls = self.launch([["review1 ", {"findings": found}]])
+                self.assert_not_merged(result, calls, "sendback")
+                self.assertIn("must-fix finding in a golden that is not the golden of one probe of " + AREA, result["reason"])
+                self.assertIn(json.dumps(file), result["reason"])
+                self.assertNotIn("shift_basic.json\"]", result["reason"].replace(json.dumps(file), ""))
+                self.assertIs(result["reverted"], True)
+                self.assertEqual(result["findings"], found)
+                self.assertEqual(self.labels(calls)[-2:], ["review1 " + AREA, "revert " + AREA])
+                self.assertEqual([c["label"] for c in calls if c["phase"] in ("Fix", "Oracle") and c["label"].startswith(("probe-review ", "fix ", "oracle-again "))], [])
+
+    # A must-fix finding in a probe is fixed or declined, never left out
+
+    def test_a_spec_author_that_leaves_a_must_fix_probe_finding_unanswered_loses_the_unit(self):
+        unanswered = [([PUBLIC_PROBE], self.NOTHING_DONE),
+                      ([PUBLIC_PROBE, HELD_PROBE, MISSING_PROBE], dict(self.NOTHING_DONE, fixed=1, declined=[{"problem": "p", "why": "w"}])),
+                      ([PUBLIC_PROBE, GOLDEN], self.NOTHING_DONE),
+                      ([PUBLIC_PROBE], dict(self.NOTHING_DONE, fixed=-1, declined=[{"problem": "p", "why": "w"}] * 2)),
+                      ([PUBLIC_PROBE], dict(self.NOTHING_DONE, fixed="1")), ([PUBLIC_PROBE], dict(self.NOTHING_DONE, fixed=1, declined="none"))]
+        for found, answer in unanswered:
+            with self.subTest(found=found, answer=answer):
+                result, calls = self.launch([["review1 ", {"findings": found}], ["probe-review ", answer]])
+                self.assert_not_merged(result, calls, "lost", "probe-review")
+                self.assertIn("accounts for fewer than the 1 must-fix findings" if len(found) < 3 else "accounts for fewer than the 3 must-fix findings",
+                              result["reason"])
+                self.assertEqual(self.labels(calls)[-1], "probe-review " + AREA)
+
+    def test_every_must_fix_probe_finding_fixed_or_declined_goes_on_to_the_merge(self):
+        answered = [([PUBLIC_PROBE], dict(self.NOTHING_DONE, declined=[{"problem": "p", "why": "w"}])),
+                    ([PUBLIC_PROBE, HELD_PROBE], dict(self.NOTHING_DONE, fixed=1, declined=[{"problem": "p", "why": "w"}])),
+                    ([dict(PUBLIC_PROBE, mustFix=False)], self.NOTHING_DONE)]
+        for found, answer in answered:
+            with self.subTest(found=found, answer=answer):
+                result, _ = self.launch([["review1 ", {"findings": found}], ["probe-review ", answer]])
+                self.assertEqual(result["status"], "merged")
 
     def test_the_second_oracle_pass_can_stop_the_unit_like_the_first(self):
         review = [["review1 ", {"findings": [PUBLIC_PROBE]}], ["probe-review ", PROBE_FIXED]]

@@ -621,7 +621,7 @@ class BaselineGateTest(unittest.TestCase):
     # The repository and the helpers of MergeRequestTest, without running its tests a second time.
     git, write, commit, request = MergeRequestTest.git, MergeRequestTest.write, MergeRequestTest.commit, MergeRequestTest.request
     main_sha, on_main, checks_run = MergeRequestTest.main_sha, MergeRequestTest.on_main, MergeRequestTest.checks_run
-    assertMerged, assertSendback = MergeRequestTest.assertMerged, MergeRequestTest.assertSendback
+    assertMerged, assertSendback, assertLost = MergeRequestTest.assertMerged, MergeRequestTest.assertSendback, MergeRequestTest.assertLost
 
     def setUp(self):
         MergeRequestTest.setUp(self)
@@ -676,12 +676,41 @@ class BaselineGateTest(unittest.TestCase):
     def test_a_closed_baseline_gate_is_sendback(self):
         self.sent_back_by_gate_status(1)
 
-    def test_a_baseline_gate_that_conform_refuses_is_sendback(self):
-        # Exit code 2 of tools/conform: among others, the module has a target in Package.swift.
-        self.sent_back_by_gate_status(2)
+    def not_judged_by_gate_status(self, status, baseline=True):
+        """A gate that ends with anything but 0 or 1 judged no probe (the exit codes of tools/conform):
+        the unit is lost, not failed, so it is neither reverted nor counted (PROMPT_AMENDMENTS.md item 17)."""
+        flags = "--gate --holdout %s--filter Foundation/IndexSet" % ("--baseline " if baseline else "")
+        self.commit("U/a", {"GATE_STATUS": "%d\n" % status})
+        before = self.main_sha()
+        result = self.request("U/a", extra=["--area", "Foundation/IndexSet"] + (["--baseline"] if baseline else []))
+        self.assertLost(result, before)
+        self.assertIs(result["judged"], False)
+        self.assertEqual(result["status"], "lost")
+        self.assertIn("the %sconformance gate gave no verdict for Foundation/IndexSet" % ("baseline " if baseline else ""), result["reason"])
+        self.assertIn("exited with status %d " % status, result["reason"])
+        self.assertIn("conform stand-in: " + flags, result["detail"])
+        self.assertIsNone(self.on_main("GATE_STATUS"))
+        self.assertEqual(self.gates_run(), [flags])
+        self.assertEqual(self.checks_run(), 1)
+        self.assertFalse(os.path.exists(self.push_log))
 
-    def test_a_baseline_gate_whose_probes_could_not_run_is_sendback(self):
-        self.sent_back_by_gate_status(3)
+    def test_a_baseline_gate_that_conform_refuses_is_lost_not_sendback(self):
+        # Exit code 2 of tools/conform: among others, the module has a target in Package.swift.
+        self.not_judged_by_gate_status(2)
+
+    def test_a_baseline_gate_whose_probes_could_not_run_is_lost_not_sendback(self):
+        self.not_judged_by_gate_status(3)
+
+    def test_a_gate_that_ends_with_any_other_status_is_lost(self):
+        for status in (4, 127, 137):
+            with self.subTest(status=status):
+                self.setUp()
+                self.not_judged_by_gate_status(status)
+
+    def test_a_gate_without_baseline_that_judged_nothing_is_lost_too(self):
+        self.not_judged_by_gate_status(2, baseline=False)
+        self.setUp()
+        self.not_judged_by_gate_status(3, baseline=False)
 
     def test_a_closed_gate_without_baseline_keeps_its_reason(self):
         self.commit("U/a", {"GATE_STATUS": "1\n"})
