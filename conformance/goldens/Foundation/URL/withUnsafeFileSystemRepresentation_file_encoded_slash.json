@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/withUnsafeFileSystemRepresentation_file_encoded_slash",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "/nashi/a%2Fb"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f32f92d0da45e0a2d0f815ab5c1a87de99dd09b3c02174e884a060f7a3b30c2"
+}

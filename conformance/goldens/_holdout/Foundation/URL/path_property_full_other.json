@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/path_property_full_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "/pub/docs/re ad.me"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6d779a70453acbbfe5b2bfece9247d02d435dbd396669e97a829650fa876902"
+}

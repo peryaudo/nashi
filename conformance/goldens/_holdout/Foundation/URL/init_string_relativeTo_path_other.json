@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/init_string_relativeTo_path_other",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "e/f.txt"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": "https://example.org/base/dir/"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/base/dir/e/f.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5fc8f1b5d948b735f9366ad2171a2afaffd86e83abf220017d344ca2c241e40"
+}

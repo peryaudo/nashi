@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/scheme_plus_dot_minus",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "a+b.c-d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9138cfad1bc5511839754bec173845d38b39c72c48ad7eafde0429853250a59a"
+}

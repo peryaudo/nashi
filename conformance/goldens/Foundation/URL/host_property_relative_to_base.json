@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/host_property_relative_to_base",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "h.example"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9431497ade8e80e7d127946c0d65bcf2c53b9ef0d8f1e24621de066e462d6205"
+}

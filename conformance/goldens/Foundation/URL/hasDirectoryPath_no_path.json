@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/hasDirectoryPath_no_path",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1613345d54f0d5a1671fc6957c3d1e4c2e6e6cf2696313c5a6d85f4296a73534"
+}

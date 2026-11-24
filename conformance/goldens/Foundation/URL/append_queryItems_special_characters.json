@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/append_queryItems_special_characters",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b?a%26b%3Dc=d%20e+f;g?h/i%23j"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1bc89c10225cd7964daa27db364d9d8e4f06ff090136d95613a3b3927f1be34"
+}

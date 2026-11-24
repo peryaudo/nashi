@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendingPathComponent_inner_slash_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x/y/z/w"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1c3582f9be75a2ae95b75d3fa705b8055e7a3adcf9f81090c486fc6bd18e470"
+}

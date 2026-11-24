@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_trailing_dot_name",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://a/b/c/g."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "351be915c450258d879ee1de21485a75004ee66837451254abaa5966f6be8a1a"
+}

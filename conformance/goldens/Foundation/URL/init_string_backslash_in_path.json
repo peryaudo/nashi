@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_backslash_in_path",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a%5Cb"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47234337e0569a0b1a7ed98b2a56c1e5d5ea8adc2d4c26d6a3b6a11c238446e0"
+}

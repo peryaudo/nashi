@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/DirectoryHint_dictionary_key",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "isDirectory",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "checkFileSystem",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79970999485bf7a815bf379024c181abc31f648508c7f75c3465c34687f2d9a3"
+}

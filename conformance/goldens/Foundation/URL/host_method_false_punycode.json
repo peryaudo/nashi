@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/host_method_false_punycode",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "xn--bcher-kva.example"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2ebad6c55cd95a0b953997898ccb1575ed6644325e3af6e9fa64b477d166aa8"
+}

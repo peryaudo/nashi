@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/withUnsafeFileSystemRepresentation_file_invalid_utf8",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d153e2e6bff8c47f11f58f46941294d30c0d24da3fcf0661818452fa9c829ab6"
+}

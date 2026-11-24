@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/appendingPathExtension_then_pathExtension",
+  "records": [
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "lastPathComponent",
+      "kind": "value",
+      "value": "dir.d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "343169d19fb37413ac1d18087916327cf76dbef7fc38c92aad43ae48c7287d63"
+}

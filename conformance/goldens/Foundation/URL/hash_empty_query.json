@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/hash_empty_query",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameHashValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f2bca2e5bf731c2ba539c4056617ed5b971a40ef29a516235339b0186415c87"
+}

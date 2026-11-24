@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_percent_lowercase_hex_kept",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/%e9%c3"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "337ee4fd49731e5044955d20fb22bfec903e185056938f738d4e601bc6b551ca"
+}

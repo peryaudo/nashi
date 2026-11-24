@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/fragment_property_absent",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "175a59698fd15a68ce4019ce20a17c85ee3c5a4722b8d20c4f4a5c6e07e6094f"
+}

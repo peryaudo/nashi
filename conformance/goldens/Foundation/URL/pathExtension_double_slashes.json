@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/pathExtension_double_slashes",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc1938478f3cdd329903dc8bcfdae4f619e29feda80a7555f3fffb593afa63ee"
+}

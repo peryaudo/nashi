@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolveSymlinksInPath_not_a_file_url",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/../b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2da2501d01eac2a684bfce603480d81f3ada2d90925bab8ddeb64c0b43e3a70c"
+}

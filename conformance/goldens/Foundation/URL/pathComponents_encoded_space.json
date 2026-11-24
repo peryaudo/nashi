@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/pathComponents_encoded_space",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["/", "a", "my file.txt"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20bf68a3457d377d7e9d8e6b871479be63b1d98df651a21cf4b434f65d5ce78e"
+}

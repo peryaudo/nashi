@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/init_fileURLWithPath_isDirectory_relative_path",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "a/b.txt"
+    },
+    {
+      "key": "hasBase",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": "a/b.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54fcb1d04a78ccc08ed72523fde9bd03a9b45963e1fa87a2e03155e4f24d23fc"
+}

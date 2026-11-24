@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/absoluteString_relative_to_base_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "https://example.org/x/e"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e5b0e770c2909948f50d113142a9d6a1a4a4c4cd2b3896d2454c722dfddcb7c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/dataRepresentation_absolute_other",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "https://example.org/x/y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b91f24580b055a7fc7b6627d65eb72e05228cd993e2209f8cee4556f12a49344"
+}

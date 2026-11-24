@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/equal_relative_with_base_and_absolute",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3eb4e8365fd865fc2808d8b93722dd8caf5acb7a073efa57ac00e34979092b8"
+}

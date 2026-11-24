@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/relativePath_trailing_slash",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "/a/b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30080579afc1d338431cbf0b9afa69dd583d651aab0525c399d885ea11504d53"
+}

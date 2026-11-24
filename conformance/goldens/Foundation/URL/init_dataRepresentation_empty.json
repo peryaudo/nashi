@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URL/init_dataRepresentation_empty",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "957a12e4d573f4190fd315cfad50da8b933be3ce26fdffbab045811f364b3746"
+}

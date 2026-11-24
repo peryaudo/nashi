@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/description_absolute_string_with_base",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "https://other.example/p"
+    },
+    {
+      "key": "describing",
+      "kind": "value",
+      "value": "https://other.example/p"
+    },
+    {
+      "key": "interpolated",
+      "kind": "value",
+      "value": "https://other.example/p"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee3a62412ab1c38530c52dbdb6186a8d7c4669b8c92e9ac538477b4531522b27"
+}

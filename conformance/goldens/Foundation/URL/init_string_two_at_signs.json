@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_two_at_signs",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://a%40b@example.com/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1080ca1957d645edb4a79956386eab67a84d7cde35ef2c0563c26500fe1fd46"
+}

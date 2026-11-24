@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_angle_brackets_backtick",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/%3Ca%3E%60b%60"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "413d49417e003ba9ea00a5ac36f082a78ff64ca9eec5923f2db3beb179a9e776"
+}

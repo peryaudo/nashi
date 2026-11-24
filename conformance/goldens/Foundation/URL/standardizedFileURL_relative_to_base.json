@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/standardizedFileURL_relative_to_base",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "file:///nashi/a/d"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a/d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5266cfe70244692a5d3c473a642a0e6029f71b3f49473ab876d359b46c585d6"
+}

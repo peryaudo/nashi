@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/equal_escaped_unreserved_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f96b73d8c1091e9e7256bbe5927e28bb9636b42e16ac79ef31e61c1eff972567"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/withUnsafeFileSystemRepresentation_returns_closure_value",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 10
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5412549c20a971a9708f1d1b3d371cac687474437119a07c40938036a3a20ab0"
+}

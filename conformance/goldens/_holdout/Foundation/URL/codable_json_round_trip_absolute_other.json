@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/codable_json_round_trip_absolute_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "https://example.org/x%20y"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec1b70dfbf7e20676ddc6f30241ccc41d75b486d3471e9d6bf3ce8144f97309f"
+}

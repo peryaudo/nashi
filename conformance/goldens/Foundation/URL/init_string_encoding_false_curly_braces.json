@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_encoding_false_curly_braces",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0ad017ac9c5036cdf52d63fb77e1f07bd76397d4448768fa54f58a03fba173e"
+}

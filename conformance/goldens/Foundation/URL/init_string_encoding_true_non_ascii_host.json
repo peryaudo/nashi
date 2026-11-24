@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_encoding_true_non_ascii_host",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://xn--bcher-kva.example/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa5c4c6679d50ef44d8431762ad102fb6188368eb11a085d4a507fdcdb502248"
+}

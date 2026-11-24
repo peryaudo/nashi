@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URL/init_dataRepresentation_relative_with_base_other",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "../e"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": "https://example.org/x/y/z"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x/e"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bccf37be278b50ee9a1c98bef5863a20e6a4d3f03a9cb4a1a8bd169a0361a746"
+}

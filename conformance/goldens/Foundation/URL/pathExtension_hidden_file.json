@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/pathExtension_hidden_file",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e1cde0b04edef99313c488f26c0a0fd03b808ffd04460798fb343992bcef838"
+}

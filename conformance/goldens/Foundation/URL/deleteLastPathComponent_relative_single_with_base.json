@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/deleteLastPathComponent_relative_single_with_base",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "./"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": "http://example.com/a/b"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "906ac69eda3b02367289e6959e58c1632a168198b04f79dfd3c77d0e82c2ad10"
+}

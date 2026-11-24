@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URL/codable_plist_shape_no_scheme",
+  "records": [
+    {
+      "key": "elementIsString",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["relative"]
+    },
+    {
+      "key": "relative",
+      "kind": "value",
+      "value": "a/b"
+    },
+    {
+      "key": "baseKeys",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "baseRelative",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6dd2434a25196a9641535f37b007b0c498f1aa4fb25b2b460b332324ae123d78"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/hasDirectoryPath_trailing_single_dot",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8036e76d1ac62319194f15e4f773fa31d8ea20dc3841cf2080b2b0ff4cf29bb0"
+}

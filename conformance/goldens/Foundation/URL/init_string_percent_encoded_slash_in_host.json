@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_percent_encoded_slash_in_host",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://a%2Fb.example/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2b2165bdc7cb74276621499259d59f46c320348edccd4b784c0e8046eb6b6ee"
+}

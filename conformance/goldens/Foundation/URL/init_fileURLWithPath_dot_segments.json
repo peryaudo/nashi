@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_fileURLWithPath_dot_segments",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi-probe-absent/a/../b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d57f7cbc1158958b1acf47c482d8df446e21ee197fde5380747bec64dcc6a38"
+}

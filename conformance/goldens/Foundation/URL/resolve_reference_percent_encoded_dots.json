@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_reference_percent_encoded_dots",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://a/b/c/%2E%2E/g"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca540950eb6a0ef39037a43dfaf4c4339ec7752625dcbfc1bc35086c303429de"
+}

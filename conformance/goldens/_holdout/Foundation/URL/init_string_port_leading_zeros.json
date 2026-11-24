@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_port_leading_zeros",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com:0080/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e32c121ff8ce5f676ca1b902d4e6ab4789d791be11163fe55dcea7c7aa5dfcab"
+}

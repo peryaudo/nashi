@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/lastPathComponent_extension_with_space",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "b.t xt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02a612b5e97dde5f65e8455233c1df167e9fd27867f0286031530463452a157a"
+}

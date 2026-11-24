@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/description_base_is_itself_relative",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "leaf -- dir/base"
+    },
+    {
+      "key": "describing",
+      "kind": "value",
+      "value": "leaf -- dir/base"
+    },
+    {
+      "key": "interpolated",
+      "kind": "value",
+      "value": "leaf -- dir/base"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c4bd0223f05d062f8742ec529b8852cd8bd82e8c0436e36dd770f3e8d173416"
+}

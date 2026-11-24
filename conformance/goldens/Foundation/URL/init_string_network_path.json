@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_network_path",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "//example.com/a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "260489a560e40b2ef32669ba8d5a49d71c5f965cc8d997c25f55f679f9595c88"
+}

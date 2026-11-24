@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/equal_different_split_same_absolute",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d6fa4a0f8bd1e2efae7f26dc0087632ecae28b608772d7f3d1e18fae2a3ed81"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/deletingLastPathComponent_trailing_slash_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff174138bf0eea418c4cdebe1eb44f466f6a3f226f520b1d3b8dda2b313269bf"
+}

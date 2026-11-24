@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_user_only",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://user@example.com/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4af769920ee84ad74de897a00e4fe0a66e51c7abf894f19447dd5dd0884b1f8"
+}

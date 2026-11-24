@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/standardize_relative_leading_double_dot",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "a/b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "543fb60910bdb42635c173aa8bbf3e3cd5737a3480c5391a587447a06d10ed08"
+}

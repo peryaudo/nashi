@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/append_path_to_empty_reference_with_base",
+  "records": [
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97e710996299704ccd2f4dfaa5307fd6e0045275aaac35bd4ea6951e0408ca3c"
+}

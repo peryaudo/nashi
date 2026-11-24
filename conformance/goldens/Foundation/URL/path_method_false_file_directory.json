@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/path_method_false_file_directory",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "/nashi/dir/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df020a4fc5b3747b0c96daf918311a16829f15c2fd88517ef7b8e2667e820fd2"
+}

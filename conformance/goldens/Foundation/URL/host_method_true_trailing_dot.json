@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/host_method_true_trailing_dot",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "example.com."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21cb2f6748105d1f04927c83c4cc5b4469b9b2fc9e6fc7aa3105d6ae58cfd006"
+}

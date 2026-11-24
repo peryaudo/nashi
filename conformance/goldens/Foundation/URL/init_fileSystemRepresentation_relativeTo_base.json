@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/init_fileSystemRepresentation_relativeTo_base",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "sub/leaf"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": "file:///nashi/dir/"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/dir/sub/leaf"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b98ae3981941817c99620656432e16ac597bbc27f2e67eaa4ee02a5ce4eb749"
+}

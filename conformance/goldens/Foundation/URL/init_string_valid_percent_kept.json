@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_valid_percent_kept",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a%20b%2Fc"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13ff41e406df770dad5df0821cc7da3d961139791c578224858bfcbb799f6a52"
+}

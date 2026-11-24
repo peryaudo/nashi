@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/init_string_relativeTo_absolute_string_other",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "ftp://third.example/"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "ftp://third.example/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2f4ddb29d7d91d7fabc6f3be2e55bc4ccf6bcc209e8d5f97a9dcaf3a52caaf4"
+}

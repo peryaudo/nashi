@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/path_method_true_encoded_non_ascii",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "/caf%C3%A9"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab4ef5c86247037fc773e6d8de2f75469ceac9d5aa3b94696c0b104b2efc1bae"
+}

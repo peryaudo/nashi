@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appending_queryItems_to_query_ending_with_ampersand",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a?x=1&&k=v"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1663021414a85a4809cc89810227f19e350ba53b148de2b2b4f169ea832b38e"
+}

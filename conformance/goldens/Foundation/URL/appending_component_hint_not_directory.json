@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appending_component_hint_not_directory",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b/c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01f8c9f3cd61bd6a9f82840e8f56936c8b30e921259b5e59a3fee30e0982ec65"
+}

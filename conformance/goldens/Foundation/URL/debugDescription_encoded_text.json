@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/debugDescription_encoded_text",
+  "records": [
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "http://example.com/a%20b"
+    },
+    {
+      "key": "reflecting",
+      "kind": "value",
+      "value": "http://example.com/a%20b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7591da36a741631acedc86e1f50a79b6be3a77b50f3e05ee5f845c8ef87d47f4"
+}

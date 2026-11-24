@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/lastPathComponent_double_slashes",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdc4462f0cf0efc535c50481a76310bfe694614694b951d2c3c4a268727d3813"
+}

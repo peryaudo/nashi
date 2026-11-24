@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/description_in_array",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "[http://example.com/a]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e191c48b05f6ba1afc865c3a8d6e6416312d882ac0e5c368c41a0568d08a66c"
+}

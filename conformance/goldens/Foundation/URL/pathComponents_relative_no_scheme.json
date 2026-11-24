@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/pathComponents_relative_no_scheme",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["a", "b.c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c0a1922ed481f650247ba2efe3d065f8dbc66649bfce06fdf5db00eedeb8366"
+}

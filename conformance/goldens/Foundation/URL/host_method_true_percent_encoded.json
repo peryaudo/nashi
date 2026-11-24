@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/host_method_true_percent_encoded",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "ex%61mple.com"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "109257901011efef30f6720304ed767741d644f676eaab0cbe881935ad0c7a69"
+}

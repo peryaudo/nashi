@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_ipv6_zone",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://[fe80::1%25en0]/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da0c92406a5942d4792945d0936196231f7f460ac9af209dbc11dbc3b52be14b"
+}

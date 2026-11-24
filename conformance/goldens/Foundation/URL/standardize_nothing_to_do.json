@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/standardize_nothing_to_do",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0d2a4ce640865fd7e2d9fc75325f3d58624c542306fd6768199e748cbb65366"
+}

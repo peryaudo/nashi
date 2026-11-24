@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/query_method_true_lowercase_hex_kept",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "a=%c3%a9"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b42a6f17db567d53781dab1983383c73496896c1f896f524d8acb8d6c66ae1e7"
+}

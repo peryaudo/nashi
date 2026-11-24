@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/isFileURL_uppercase_scheme",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "926a0e6eee210d9a27cca36a943c30d306f11b4e5fde8a1e3d0b55b2434f2ae8"
+}

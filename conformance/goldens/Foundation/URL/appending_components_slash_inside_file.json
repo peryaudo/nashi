@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appending_components_slash_inside_file",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/dir/c/d/e"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ac6cd50eb7e3b2ca8c6b87adf194aa7baa64c427ffe58a5ec93fe39920ebcb9"
+}

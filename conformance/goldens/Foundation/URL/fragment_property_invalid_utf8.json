@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/fragment_property_invalid_utf8",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "%FF"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48b4569b4a9ceddf41329a6ae8eba576d43f371053cc3bb2ea03d470222ad8d0"
+}

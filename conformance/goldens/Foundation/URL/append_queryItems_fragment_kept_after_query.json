@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/append_queryItems_fragment_kept_after_query",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a?k=v#frag"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6562cac0c777bd545ad6a3fa0d6822218ce24d35cbf35a0456c5bcca32263081"
+}

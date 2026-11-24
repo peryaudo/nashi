@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appending_component_number_sign",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b/c%23d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c1f8180792176ced8489d76e71ac8055e73bca0457f347043217322af39ca9a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/standardize_relative_no_scheme",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "/b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8ce49f866d763a919887dc52599bd8e338684d535643c81acdb6c639e89a191"
+}

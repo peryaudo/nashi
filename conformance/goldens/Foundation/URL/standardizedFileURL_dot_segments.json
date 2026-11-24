@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/standardizedFileURL_dot_segments",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/./b/../c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b11975ea8add2ce25d0c8f8beb6017ae0d711d6e8e5783612cefcd129b093ab"
+}

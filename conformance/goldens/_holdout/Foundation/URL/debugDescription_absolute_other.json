@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/debugDescription_absolute_other",
+  "records": [
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "https://example.org/x"
+    },
+    {
+      "key": "reflecting",
+      "kind": "value",
+      "value": "https://example.org/x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7161886c39381950e1dd4a9a62c3aea3eb253245d7da5c6799b41dfbf3839ee3"
+}

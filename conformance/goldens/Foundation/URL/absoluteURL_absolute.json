@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URL/absoluteURL_absolute",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b?q#f"
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "http://example.com/a/b?q#f"
+    },
+    {
+      "key": "hasBase",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSelf",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7496924790f3a9cb54c06c38b8eba8559d8697a43f211e0035a610265c54e937"
+}

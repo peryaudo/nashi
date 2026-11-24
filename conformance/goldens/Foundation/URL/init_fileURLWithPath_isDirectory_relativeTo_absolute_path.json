@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/init_fileURLWithPath_isDirectory_relativeTo_absolute_path",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "file:///elsewhere/"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///elsewhere/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "edb1c554f6d5e525aa136365fde1cbf3ba4e574ec523669d2ad9c4c8846c4b53"
+}

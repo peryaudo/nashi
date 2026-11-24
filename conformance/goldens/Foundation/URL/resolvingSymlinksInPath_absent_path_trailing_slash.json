@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolvingSymlinksInPath_absent_path_trailing_slash",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi-probe-absent/dir/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79aa9e37bbf5564315cc684deba573f3707c8fdfae6deac4a0fd04ec1e718843"
+}

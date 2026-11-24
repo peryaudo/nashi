@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/query_property_absent",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d403371da62a17dfd85a49ed900a61719dedb1b71bf040f7619fc0ffd6122e9"
+}

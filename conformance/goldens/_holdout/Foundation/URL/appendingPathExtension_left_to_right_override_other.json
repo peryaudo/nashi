@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendingPathExtension_left_to_right_override_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x/y.%E2%80%ADmd"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d9f94d8991e993a7e5d7b45b56bae0088b122fc2925864662e79720b4c24f58"
+}

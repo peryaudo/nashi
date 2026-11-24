@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/append_component_question_mark_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x/y/z%3Fw=1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56d4b36012b240e0e7f938db761c1a8d1438e0d5513bcec1968f10dc0a1498c6"
+}

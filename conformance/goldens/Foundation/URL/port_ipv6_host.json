@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/port_ipv6_host",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 9000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcf09849d2e6b598cfe6e270f4b9fbef44f050f3f7c019bf5138bc30354e9c7d"
+}

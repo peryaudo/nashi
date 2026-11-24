@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URL/absoluteURL_dot_segments_to_base",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/d"
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "http://example.com/a/d"
+    },
+    {
+      "key": "hasBase",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSelf",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b0b14a5bfaa0c1ac2533d31d44bb3abec3feb4af0b4256a6c1741f7a2d14a9d"
+}

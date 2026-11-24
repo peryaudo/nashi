@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/append_path_twice",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b/c/d/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a47c67a01c05319d939b4a745c594a98ca3bfc2ac501fc6d175b0f9e81916872"
+}

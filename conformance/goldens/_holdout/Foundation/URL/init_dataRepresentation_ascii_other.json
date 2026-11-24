@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URL/init_dataRepresentation_ascii_other",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "https://example.org/x?y#z"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x?y#z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4b5fd5bd8e028fc422f01893bcf0d7df57c8a4c21238339a1d946be4ae2abe6"
+}

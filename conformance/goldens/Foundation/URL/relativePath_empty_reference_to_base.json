@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/relativePath_empty_reference_to_base",
+  "records": [
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2d8d27097bf05f3ba966506f6bfdf6c6ce64a6d09b99fa11716f8f13c32dd7d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/fragment_property_full_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "se%20c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "181aeb40fe6ebbd34e195993f34fdcc1cbe8cc0305fde559654495532f103991"
+}

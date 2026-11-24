@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/path_property_empty",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a682912f8579214e12d692d4dd57c81751e4f5c9922573d5974a614098c5f44"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_filePath_dot_segments_kept",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a/../b/./c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04830d7495042eb0c7aa671666767375f6515946fcdaaf105a618bce595a9bd2"
+}

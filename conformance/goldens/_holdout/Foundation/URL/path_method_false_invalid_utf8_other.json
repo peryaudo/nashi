@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/path_method_false_invalid_utf8_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef9013468cf97976b9e5d6581c25e14ea1afcd6b0a4b01ff007d93ab968e2078"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URL/init_dataRepresentation_percent_escapes",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "http://example.com/a%20b"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a%20b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83f00bb8d5fcbe8b7da4374e6dca0a1dc288934fd6c920784fdd8c3091ba403f"
+}

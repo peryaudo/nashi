@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/init_string_relativeTo_path",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "c/d"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": "http://example.com/a/b"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/c/d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9609bc87853bde18b9aeedda511c61f221f068d938159c81e49d28b754240baa"
+}

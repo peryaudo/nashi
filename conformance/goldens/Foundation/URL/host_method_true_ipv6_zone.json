@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/host_method_true_ipv6_zone",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "fe80::1%25en0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9468685df90ed7319f149578d1134ad99a9b0ba8731bf770d47ef5a58844dc4"
+}

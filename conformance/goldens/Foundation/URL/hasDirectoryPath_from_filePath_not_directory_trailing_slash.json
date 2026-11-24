@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/hasDirectoryPath_from_filePath_not_directory_trailing_slash",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0dccb5149467a85ba2ebc18f3ff094687bca08475442e7008c01384983e22da7"
+}

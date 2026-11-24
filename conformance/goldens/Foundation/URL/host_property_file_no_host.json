@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/host_property_file_no_host",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "695aa14c81d8368619744e5d2e1031a1fb5774600254a9e15aeb4eb24db344b8"
+}

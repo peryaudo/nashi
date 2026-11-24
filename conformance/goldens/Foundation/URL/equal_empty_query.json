@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/equal_empty_query",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebbd822ef479a8b5667ba6d81f0ecaf8a2febab55e160f37e980f2f35b1dc26a"
+}

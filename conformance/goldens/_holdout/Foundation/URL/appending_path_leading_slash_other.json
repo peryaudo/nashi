@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appending_path_leading_slash_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x/y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd34aa33d9d92189dae7af56e241a3241b23977d62a13ce74f7b888c5e553dab"
+}

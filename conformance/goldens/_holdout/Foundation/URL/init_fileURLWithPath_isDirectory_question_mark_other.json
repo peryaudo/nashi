@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_fileURLWithPath_isDirectory_question_mark_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///probe/q%3Fr=1/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b86cfc7e0fd7a460771e03d4d5471f3756365e009fe67b855ef0ba36bcc1a7da"
+}

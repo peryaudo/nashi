@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_base_without_path",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15f015fa2a5bccdd8dbedbfd4e6572e51e37ecf737cf992f3351dd4b9f549224"
+}

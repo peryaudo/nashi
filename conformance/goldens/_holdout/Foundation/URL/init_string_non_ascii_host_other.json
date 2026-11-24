@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_non_ascii_host_other",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://xn--caf-dma.example/x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e563814712a9ca0d7bb0ce7c39a5e500b6d007b39273f7d0be934a47c81338d"
+}

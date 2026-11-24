@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/query_method_false_lone_delimiter",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51288ca40e3734741eb11e9ea0cf3c30511c6a4f78034113fc7463fd313e5d19"
+}

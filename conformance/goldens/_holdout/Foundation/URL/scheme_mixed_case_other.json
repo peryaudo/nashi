@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/scheme_mixed_case_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "FiLe"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fef0a10ade0723f39c0c589fb614adaebc9ce958583f83b34cadc8771571086"
+}

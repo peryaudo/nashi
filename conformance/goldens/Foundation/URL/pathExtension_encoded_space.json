@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/pathExtension_encoded_space",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbe12f309c62f3aad7b5474578773e61d7860352937dc385e59f9a28bda948cf"
+}

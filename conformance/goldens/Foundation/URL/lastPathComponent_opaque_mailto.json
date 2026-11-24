@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/lastPathComponent_opaque_mailto",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "someone@example.com"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a30d620ba6eb01b809edafbfea0b49741694c7d21ead621efb19b05ef135591"
+}

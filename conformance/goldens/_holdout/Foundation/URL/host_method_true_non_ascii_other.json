@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/host_method_true_non_ascii_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "caf%C3%A9.example"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "574a7203c4d36d13fc05fe8b3d2f3940a0ace7b139592af5c2fbd6b9e805d218"
+}

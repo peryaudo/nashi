@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/append_queryItems_repeated_name",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b?a=1&a=2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0759e86dfb2e7f0130a010d99713bfec52ef35fa32ca8baf2ab22bc7bae9fbc1"
+}

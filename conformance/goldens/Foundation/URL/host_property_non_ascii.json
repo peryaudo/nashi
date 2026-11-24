@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/host_property_non_ascii",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "xn--bcher-kva.example"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75d4d2ab99f2fcf327a011787fcc28f29711d8f0040087b247b4f089bbfe0947"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/relativeString_file",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "file:///nashi/dir/file.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86774a1f7e806f3c699c193f5048e721a1ee73a562a937f0cb7c6067b5e98eb2"
+}

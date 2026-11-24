@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/deleteLastPathComponent_mailto",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "mailto:"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9916d1f83dc2591b7e288829b85161a2ee045ce32a275d249fb1252ec0ea773e"
+}

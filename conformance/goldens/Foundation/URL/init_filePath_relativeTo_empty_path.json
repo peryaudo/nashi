@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/init_filePath_relativeTo_empty_path",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "./"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": "file:///nashi/dir/"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/dir/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b9b89da46dfbfd5a661dd702215ced9c2c8477b1adc858192e0c4bee5319481"
+}

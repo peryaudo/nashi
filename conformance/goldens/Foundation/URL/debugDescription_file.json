@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/debugDescription_file",
+  "records": [
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "file:///nashi/dir/"
+    },
+    {
+      "key": "reflecting",
+      "kind": "value",
+      "value": "file:///nashi/dir/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15a452915293f4180c182b16317b1b2bb56fc1358a4ef40f871634e698972418"
+}

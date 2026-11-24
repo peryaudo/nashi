@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URL/codable_plist_shape_relative_with_base",
+  "records": [
+    {
+      "key": "elementIsString",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["base", "relative"]
+    },
+    {
+      "key": "relative",
+      "kind": "value",
+      "value": "c/d"
+    },
+    {
+      "key": "baseKeys",
+      "kind": "value",
+      "value": ["relative"]
+    },
+    {
+      "key": "baseRelative",
+      "kind": "value",
+      "value": "http://example.com/a/b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ebe082990afac85e119e79f982a7c94e59dc2e2297ffd680053329c397298b4"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/pathExtension_opaque_mailto",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "com"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6919f09be4657b218a2f4274ae4ced1de8bf88d3344ea5835775ed07bd4649ed"
+}

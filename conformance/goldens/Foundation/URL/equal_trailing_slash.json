@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/equal_trailing_slash",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ec1bdb9abd09891f832aba84997af452f1ae715a4ecd593d7a65e92cab97dda"
+}

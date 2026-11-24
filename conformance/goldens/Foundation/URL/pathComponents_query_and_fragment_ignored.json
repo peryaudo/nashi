@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/pathComponents_query_and_fragment_ignored",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["/", "a", "b.txt"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cffa12fd2eb5e176272c9faf9ca7f6eb429d162d72d1de2ec019d6cbcf7dce78"
+}

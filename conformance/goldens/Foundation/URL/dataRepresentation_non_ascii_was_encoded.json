@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/dataRepresentation_non_ascii_was_encoded",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "http://example.com/café"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d21481966e4954aedd2e5b6c3f21ef30ad164ef9fdff479b1c0e1558223cc483"
+}

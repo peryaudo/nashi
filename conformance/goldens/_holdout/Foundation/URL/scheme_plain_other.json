@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/scheme_plain_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "ftp"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e84a61a6dc6784672b9fa14ca705b48718373453ebe1dc7bdefba0973f7ca2a"
+}

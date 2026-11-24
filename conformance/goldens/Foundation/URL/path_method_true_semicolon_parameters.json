@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/path_method_true_semicolon_parameters",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "/a;p=1/b;q"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f10bbc8132e9dadcab6af82d7de478360796c49dc9b684902a55239d2c750b25"
+}

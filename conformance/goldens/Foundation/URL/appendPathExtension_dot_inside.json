@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendPathExtension_dot_inside",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b.tar.gz"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fee8225e11bed5e7a4a5405b51597a8a48f3351aab3b2a771e42d88e4c7cd89b"
+}

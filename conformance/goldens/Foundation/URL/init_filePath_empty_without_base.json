@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/init_filePath_empty_without_base",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "./"
+    },
+    {
+      "key": "hasBase",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": "."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0eb1ca31e507bebd258e654cce8d8233820acadb025b1896630f45018e148531"
+}

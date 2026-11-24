@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/query_method_false_full_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "k==v v"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "973d13bb1e36a19eebd7dd0049536b8c6d3a1aec56ac151f73f5b0ebeed439bf"
+}

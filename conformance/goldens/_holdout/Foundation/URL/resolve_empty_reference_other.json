@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_empty_reference_other",
+  "records": [
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1916832fca33f5d258618a2747865290d5d4730717b73bffcbd502cb63070be7"
+}

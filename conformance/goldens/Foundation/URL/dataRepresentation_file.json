@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/dataRepresentation_file",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "file:///nashi/dir/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d83544ccfe98337c1ab1b422cb433e7789f4259809e22853df30381332f4e7a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendPathComponent_isDirectory_false_space_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x/y/one%20two"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b24747722e0a5b1073e34cd28d1c6992c54fa34fc4e3ab4ce76894d7b7d160a4"
+}

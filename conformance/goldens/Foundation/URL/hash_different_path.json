@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/hash_different_path",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameHashValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e1387ad32c8bd2e51f3ac4e5e77d51bc3185fdcbee3d58032db30653191f6dd"
+}

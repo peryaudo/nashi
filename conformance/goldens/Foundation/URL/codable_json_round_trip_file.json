@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/codable_json_round_trip_file",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "file:///nashi/dir/"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a26c9cefe17bb1d7aa0ecd20244b5df1e6ab3096129920aed94cf2e8ebbb1ec"
+}

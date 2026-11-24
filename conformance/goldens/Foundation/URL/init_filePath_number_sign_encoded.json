@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_filePath_number_sign_encoded",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/%231.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "064637a701cb68bcffedb54098da2e3011fb7896da6cf30ce1c17ffdee6e6392"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/equal_parsed_and_filePath",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "821b4b40f32c20cd0fd47c0583dafedc984146538bcd18715381cd99e602c6a9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/compile_DirectoryHint_inferFromPath",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90e8159847d522d9cb4143a0f6278a39b0889fb71d673b6aaf74d86a66baae07"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/standardizedFileURL_encoded_dots",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/%2E%2E/b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "211ed0b1f2376cef51a2675fd030be58cd14c428fdc1a154f93a9b692ee1463d"
+}

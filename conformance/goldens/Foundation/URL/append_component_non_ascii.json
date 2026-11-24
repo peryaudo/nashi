@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/append_component_non_ascii",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b/caf%C3%A9"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "135121dfc7e0ac9afb5cb89e68cb81be5070d5166dc94bf3cde4bfe78f9c10f1"
+}

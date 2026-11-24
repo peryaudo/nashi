@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/lastPathComponent_hidden_file",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ".hidden"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4369466a77f781a39c2134d5c049eff2177935624622b9229d38d43a78e7e44a"
+}

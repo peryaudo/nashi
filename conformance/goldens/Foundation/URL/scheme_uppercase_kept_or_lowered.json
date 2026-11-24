@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/scheme_uppercase_kept_or_lowered",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "HTTPS"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ae40d0a38edca697e8e86e8533f8d826820c649c8709bb81eb452797b7a1431"
+}

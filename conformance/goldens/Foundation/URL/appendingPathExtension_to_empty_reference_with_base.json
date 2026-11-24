@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendingPathExtension_to_empty_reference_with_base",
+  "records": [
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e33e2e9c3cf4d25510948ae751e71cb8a84ab108144b20fd2b2bcf038287d5ad"
+}

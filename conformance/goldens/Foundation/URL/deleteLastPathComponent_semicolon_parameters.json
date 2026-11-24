@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/deleteLastPathComponent_semicolon_parameters",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14ca352a9dc89c1a4657e4a9b71840f6bb1be29a35c6d7e7700fb32e0726d6bb"
+}

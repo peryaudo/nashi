@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/query_method_false_plus_sign_kept",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "a+b=c+d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66e1df44cffb301b2fe65be26102a0ced72dbe3bbded677eadd1b653023a632b"
+}

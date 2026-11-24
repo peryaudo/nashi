@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_filePath_double_slashes",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi//a///b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "faf8c9c2574f5cc915fe4cdd65a0cc628a9d977faf49665970ef04776e12bf46"
+}

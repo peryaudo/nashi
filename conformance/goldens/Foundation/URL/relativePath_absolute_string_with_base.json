@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/relativePath_absolute_string_with_base",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "/p"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fc9a460021051499fd3cda3cfbaf99ccfb43dc4cbc54d0aa311a2fcd9ac709b"
+}

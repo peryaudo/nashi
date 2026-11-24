@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/lastPathComponent_encoded_slash",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "b/c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9380f43831a6965fadfdfcd30e442bf9545451a3f8af13faa1aa6ba01d85cc9"
+}

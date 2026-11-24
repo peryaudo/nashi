@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/DirectoryHint_checkFileSystem_equals_itself",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameHashValue",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "323f9fe4a1011a0d7f5ac29919a455022b4b177cf5bddab8e12de546f02e19f6"
+}

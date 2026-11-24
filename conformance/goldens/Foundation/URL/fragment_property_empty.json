@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/fragment_property_empty",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "550192651962ce80446f447d8b0ddea6e5a9fb43a71a4052a449b8a51c9a89e7"
+}

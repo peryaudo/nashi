@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/hash_dot_segments",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameHashValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a587e95c8b40532da1f69d5dfc9a0ad3b1b69ca7d1f1dbdff7e27333314dc75"
+}

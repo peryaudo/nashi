@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_grandparent_slash",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://a/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9c7730a0771a763eeadfac3972a5a1b51667aa81ea9984d0641e205c45f81af"
+}

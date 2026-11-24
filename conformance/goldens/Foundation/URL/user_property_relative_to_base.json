@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/user_property_relative_to_base",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "u"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d11b501c9d18d48ba5a8e7db785893f6e933f18c92068d518742976e190f1f94"
+}

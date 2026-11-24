@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/append_queryItems_to_no_query_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x?page=2&sort=asc"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60f4d14fd01a3ebb7cb9ce3e56720fed5f36d9c9dfc319f37a6ab57e9c122a61"
+}

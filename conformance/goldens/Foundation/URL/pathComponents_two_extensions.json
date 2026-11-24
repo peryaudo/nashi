@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/pathComponents_two_extensions",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["/", "a", "b.tar.gz"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b2c90a46d4c619cf65029ec4e2aafeb4fc5cbe8593475645be3b8344a34a6f0"
+}

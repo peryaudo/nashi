@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/copy_is_independent_other",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "https://example.org/x.txt"
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": "https://example.org/x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48fe364640b65b71d4bd01151eafd5b6bc84625dbf5f3cf8ce9e314c5274e0a8"
+}

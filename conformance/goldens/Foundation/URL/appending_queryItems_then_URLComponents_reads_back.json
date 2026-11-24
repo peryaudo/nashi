@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/appending_queryItems_then_URLComponents_reads_back",
+  "records": [
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["a b"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["c&d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e11602e3fbfc42f2519dd548304e552dfb8530cbf4a13c267778bff97c0a084"
+}

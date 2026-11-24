@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_same_scheme_relative_path",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http:g"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34890667561ef0802ce77a79c4460bd542efaf55aae7b7d57e9551f486409791"
+}

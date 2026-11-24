@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/path_method_false_file_plain_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "/probe/a.b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45b058631ba01ee76e6bd3ffba4de8d4b90876aa1dc2549e2ecf074887d94930"
+}

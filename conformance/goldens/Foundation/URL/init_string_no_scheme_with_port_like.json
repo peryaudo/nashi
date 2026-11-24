@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_no_scheme_with_port_like",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "example.com:8080/path"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66f9e4e02eebd6e4cf3b738722bf5dbcf15638f8c74f4ff2b67f046c60a5a844"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/relativePath_dot_segments_to_base",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "./c/../d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "736271f5bfd92a9c95f6559c977c0d014b53e8160dd9f63c01a713d497fd2e96"
+}

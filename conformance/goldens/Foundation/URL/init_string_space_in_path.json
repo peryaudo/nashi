@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_space_in_path",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a%20b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da34277b0c98d5a54c8a72c1258e43096844b56ce11f492695ea4eb712a0ccd8"
+}

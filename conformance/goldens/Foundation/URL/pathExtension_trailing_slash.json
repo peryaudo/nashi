@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/pathExtension_trailing_slash",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa45e36865f40287c08edb877dae8e5c656d0d61a454c5b1e47482a50700f054"
+}

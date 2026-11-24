@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/scheme_absent",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7983732582aea8d3426b9ac7e1c372e79f68f74e13699f913400665188302a55"
+}

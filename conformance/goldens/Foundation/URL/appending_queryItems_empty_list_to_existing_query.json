@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appending_queryItems_empty_list_to_existing_query",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a?x=1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28bfa73e614a0fb72a3502b712d4d9cdf158dd0ec9c78cfd8992bf9d96b9bb1e"
+}

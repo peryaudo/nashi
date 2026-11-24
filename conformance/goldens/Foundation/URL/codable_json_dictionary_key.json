@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/codable_json_dictionary_key",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"http://example.com/a\",1]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24215dee98fe26a3b375563ebd08a017ca95829f81ce211373543118eca0c141"
+}

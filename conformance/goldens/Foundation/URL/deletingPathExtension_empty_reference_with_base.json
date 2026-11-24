@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/deletingPathExtension_empty_reference_with_base",
+  "records": [
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9edcfd86da4be0ed9097a2bd6c2eb6934cc0995ca708989dd7319e0f95f8e72"
+}

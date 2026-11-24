@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/lastPathComponent_file_root",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa7993c36d1d6a996b8db7229daada25e42b28cf7d8c3b38bd780fec5c7a927b"
+}

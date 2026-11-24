@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URL/codable_plist_shape_absolute",
+  "records": [
+    {
+      "key": "elementIsString",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["relative"]
+    },
+    {
+      "key": "relative",
+      "kind": "value",
+      "value": "http://example.com/a/b?q=1#f"
+    },
+    {
+      "key": "baseKeys",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "baseRelative",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6dc85be184533af6e8ad20e035952c15ac182b307f7517fcf863e10db327c0f6"
+}

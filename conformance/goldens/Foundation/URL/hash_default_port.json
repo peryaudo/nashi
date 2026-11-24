@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/hash_default_port",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameHashValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08923bd9b455e61912dba70528da9fbab3c181a3f92e963a0ef69752cbbd3aef"
+}

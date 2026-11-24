@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/init_fileURLWithPath_relative_absent_path",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "nashi-probe-absent/b.txt"
+    },
+    {
+      "key": "hasBase",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": "nashi-probe-absent/b.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f40dd8e9fad4ab45676b7d297e197f615b1fa8c5829b99bc1dcb7f0b53d5208b"
+}

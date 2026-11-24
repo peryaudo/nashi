@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_absolute_path_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/top"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f2b1bbf8ec9279f5dc2773e8a7200d38e4c62bf867cc0564dbcfc70fbafcbb4"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_sibling",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://a/b/c/g"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24042773eb31c975daf6887f8811f832aba343edbac2679a3965addabc898394"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_filePath_brackets_and_other_ascii",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/%5Ba%5D%7Bb%7D%7Cc%5Ed%60e%22f%3Cg%3Eh%5Ci"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd0942a472f16c57be3e05b4b975ae586fce0de0c37066948037b34aa3ec33e1"
+}

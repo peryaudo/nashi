@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/init_fileURLWithPath_relativeTo_absolute_path",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "file:///nashi-probe-absent/x"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi-probe-absent/x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eddd0978e62e833321e56e5f947c54234c990884dcfa51af8068eda703499014"
+}

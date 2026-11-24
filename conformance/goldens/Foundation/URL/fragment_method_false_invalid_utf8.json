@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/fragment_method_false_invalid_utf8",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25b00ef04a1816dffc02bce4edbaaf5c99e7210ca9ab371822dc381bb8d46e30"
+}

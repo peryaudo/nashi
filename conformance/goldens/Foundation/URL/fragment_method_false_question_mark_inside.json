@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/fragment_method_false_question_mark_inside",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "a?b=c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68b31b3b8acb2c23758e661f6a3aa678fee7aa373ecb26233dec3cc2e5f8b0d9"
+}

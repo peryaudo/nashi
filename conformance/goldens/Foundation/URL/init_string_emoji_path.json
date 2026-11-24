@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_emoji_path",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/%F0%9F%98%80"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "782ee59fee39950572ca21ba6f8c6dc40afd1b532d5e4438731fba5b42a2c7fa"
+}

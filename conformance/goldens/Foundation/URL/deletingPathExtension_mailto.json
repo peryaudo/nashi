@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/deletingPathExtension_mailto",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "mailto:someone@example"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10c5eebd4bf9479430caea19fd7242374ff3bc7467da4649f3c357ffd03718c7"
+}

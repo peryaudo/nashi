@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/scheme_one_letter",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a40ee40844cc46bc67edc02ca48781914cc02631b48a27ad646ff2421e0d0a19"
+}

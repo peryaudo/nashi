@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appending_path_to_no_path_with_query",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/c?q"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f5eb4b15164d6c83d64600b7b7c622a4b6dacc76b0b2c290783163f21a245b3"
+}

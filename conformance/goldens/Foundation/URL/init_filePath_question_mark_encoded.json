@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_filePath_question_mark_encoded",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/what%3F.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b13c4c37f3e71fb329092f17882cd864b53a4af84aa3afb8dda4312d6a6827d"
+}

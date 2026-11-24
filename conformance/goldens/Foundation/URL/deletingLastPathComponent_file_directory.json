@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/deletingLastPathComponent_file_directory",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad740f2e434ae6c4e3c2351fe7678592e35967e6ce701f20ebc2ff9eb90fe8fa"
+}

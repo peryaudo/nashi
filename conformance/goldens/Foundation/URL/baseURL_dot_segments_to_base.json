@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/baseURL_dot_segments_to_base",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "http://example.com/a/b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "695f982dc841a009d3730dc5e361187630c510bf4c125643ae20fc7522ac903c"
+}

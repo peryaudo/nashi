@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/pathExtension_single_relative_component",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "ext"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61ad3faf91308bee34c7bbd02a16cb124e7912b436b86ef387aa6e5428b5e9de"
+}

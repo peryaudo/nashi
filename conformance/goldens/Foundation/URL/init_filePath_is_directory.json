@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_filePath_is_directory",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/dir/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcca50aaec38eec49fc623ab6c6193b2b3bc8e2e115a867bdf9edacff4241883"
+}

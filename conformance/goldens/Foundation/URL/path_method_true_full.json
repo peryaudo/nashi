@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/path_method_true_full",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "/p%20a/t%2Fh;v=1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebcf4833f15b4cfadb36e4c0bfd6d9c478ad806097341abf8fbb5fea368e44b4"
+}

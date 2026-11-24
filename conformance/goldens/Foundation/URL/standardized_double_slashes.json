@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/standardized_double_slashes",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a//c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9329eab8c55f8114c7478d343e91108b6ead4dc6cc2c1a327ad511fc37a0558"
+}

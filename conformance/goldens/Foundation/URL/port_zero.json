@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/port_zero",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4693a14607136684c295647cf3802e7e72dc501ab7b9fbac81ce3e437357b65"
+}

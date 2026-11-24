@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/path_method_false_trailing_slash",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "/a/b/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82783b758060150af6428767deab3398700b42858130055768951d634bde4f52"
+}

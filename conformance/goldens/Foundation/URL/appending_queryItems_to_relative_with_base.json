@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/appending_queryItems_to_relative_with_base",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "http://example.com/a/c/d?k=v"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/c/d?k=v"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1dbfe2b2c9a28849049a35e911b2f90e28559e4be221ecc2f4490a34933e3968"
+}

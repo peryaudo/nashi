@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/hasDirectoryPath_trailing_slash_before_query",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e90b19b806845d3d9d9107b5666998500fc46d435906cc019f3ecdc2852c16ee"
+}

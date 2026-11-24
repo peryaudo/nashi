@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/codable_json_decode_null",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "valueNotFound"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebefee8e8a1818d00eeb6924671bb0bde8f53cfa19c68b496d136f26b2d9ac0a"
+}

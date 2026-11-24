@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendingPathComponent_space",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b/c%20d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba3198599a1732e639521b81aa45dfa7b37253ab32b2cfea348a88362b020547"
+}

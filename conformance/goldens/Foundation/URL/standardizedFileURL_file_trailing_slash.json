@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/standardizedFileURL_file_trailing_slash",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff52c9bce39c93326c35639846b1940cca05c22a66172ee26465446101ada97b"
+}

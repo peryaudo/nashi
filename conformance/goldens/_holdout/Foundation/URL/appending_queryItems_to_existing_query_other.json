@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appending_queryItems_to_existing_query_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x?a=b&c=d&e=f"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c7c2ad2623305ad65c96e6c73bad021892f71dd62a2746d030568601e01fa31"
+}

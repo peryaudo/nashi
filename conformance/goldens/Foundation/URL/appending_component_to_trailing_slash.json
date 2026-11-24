@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appending_component_to_trailing_slash",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b/c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34c832dcb9917ac36e4fde4c626b79d58b6cc96ad80f9d93d88664d7e2bd1175"
+}

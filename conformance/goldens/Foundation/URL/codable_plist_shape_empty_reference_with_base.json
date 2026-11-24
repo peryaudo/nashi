@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/codable_plist_shape_empty_reference_with_base",
+  "records": [
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a882572da8a0189da453216f48b9e1ddb95f4596d10c47605ff17d4b3230c193"
+}

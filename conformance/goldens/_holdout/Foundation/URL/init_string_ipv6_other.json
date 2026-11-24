@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_ipv6_other",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://[fe80::a]/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a97d91da92924c7f4d9f983e9cfa7802dc4b1c35dfae6e582e6a4e2dc146a1f4"
+}

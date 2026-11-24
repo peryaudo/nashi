@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/host_property_ipv6",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "fe80::1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fa3c873e5f05cafe92f5e91caecd59c763f8c989361c18648d063c27725aa58"
+}

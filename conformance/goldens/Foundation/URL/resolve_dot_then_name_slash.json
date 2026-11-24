@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_dot_then_name_slash",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://a/b/c/g/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc2fa255728f747dc6f0e2316a6b2a4b8142ffda23933a74c682e182a1296786"
+}

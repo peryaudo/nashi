@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/fragment_method_false_relative_to_base",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7547f12d98e6fe3021a0bb2e48d397f109cb2a9fdfc985ad5d61d6aae9b0c6c1"
+}

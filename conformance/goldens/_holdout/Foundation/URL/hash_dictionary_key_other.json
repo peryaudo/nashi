@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/hash_dictionary_key_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc8bf5aba36651818c548599b907b91528d60bf474b444c2c40307df9fe23c05"
+}

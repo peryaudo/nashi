@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/isFileURL_mixed_case_scheme_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "165e88bdd3e04ff9ac56812af6f9704be2303bafbe6eaf4d3fed7d4999f5ef33"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/appending_component_then_lastPathComponent",
+  "records": [
+    {
+      "key": "lastPathComponent",
+      "kind": "value",
+      "value": "c/d"
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["/", "a", "b", "c/d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df5b39cf2eb776b29e5a257c46d778f495220391d9d0c00cda1b19211de0a15e"
+}

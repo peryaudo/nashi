@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/baseURL_relative_to_base_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "https://example.org/x/y/z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f8a4e44f0d4b24d5dfcecdeb3ef42118ae597f199c662e34fe6e3d53559ed07"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_lone_percent",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/100%25"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fceb33ead45ecc6608d6240cf6081d8cc96ac94f82f5c75d017140c199582f16"
+}

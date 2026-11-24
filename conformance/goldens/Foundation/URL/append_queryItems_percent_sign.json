@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/append_queryItems_percent_sign",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b?p=100%25"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34729ec8b579e2041062f0cdd59afeba420c1a08ca2aa57bb80935274e3c0205"
+}

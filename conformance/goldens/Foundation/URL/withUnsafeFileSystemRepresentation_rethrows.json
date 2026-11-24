@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/withUnsafeFileSystemRepresentation_rethrows",
+  "records": [
+    {
+      "key": "caught",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6b6eaeaef594a0d92de253138d8a510c3edfa207984574924c37895bf15138f"
+}

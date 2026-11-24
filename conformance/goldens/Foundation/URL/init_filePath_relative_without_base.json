@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/init_filePath_relative_without_base",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "sub/file.txt"
+    },
+    {
+      "key": "hasBase",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": "sub/file.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "baabd5c3383ae97fdecb4223e03e23e1978bb1fe0058c3e62ddcc1d1989dc6f5"
+}

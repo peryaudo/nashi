@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/baseURL_empty_reference_to_base",
+  "records": [
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7668459c16102c4ae64c73d3f53573370d140b0073a93ad25b3e98dd5154a8b2"
+}

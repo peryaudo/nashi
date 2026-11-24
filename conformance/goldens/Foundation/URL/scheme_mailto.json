@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/scheme_mailto",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "mailto"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1d8e6dab751b5309206469627b2dca05b7b95e4c78e6bb11fbcdc22ddc1a526"
+}

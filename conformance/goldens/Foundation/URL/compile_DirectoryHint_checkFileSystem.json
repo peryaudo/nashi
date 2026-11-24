@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/compile_DirectoryHint_checkFileSystem",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86ca2207da49c22e1f5a017ee0ae43ddd14a464628968ff9a951309b994df5b8"
+}

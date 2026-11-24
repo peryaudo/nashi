@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_string_relativeTo_invalid_string",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbe23524045aa6d59bd8c0096490b787020084cc6c85bd6e99cd8b30c7559e1b"
+}

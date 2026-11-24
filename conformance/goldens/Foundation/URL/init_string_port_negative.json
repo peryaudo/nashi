@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_port_negative",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ac1a47ed21b2bd25c58766f3beea06ac44ad4dfabde7b62bb0c441d86712e76"
+}

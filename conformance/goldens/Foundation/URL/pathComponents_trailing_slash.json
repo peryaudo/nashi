@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/pathComponents_trailing_slash",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["/", "a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "557d2d1046690c0de58e9672e43622fa8b417a87187e03f0ead96ff5f34a23fd"
+}

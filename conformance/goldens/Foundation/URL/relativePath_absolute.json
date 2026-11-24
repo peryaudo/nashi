@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/relativePath_absolute",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "/a/b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "411b1817d170a5c1c902e615a02eb44ad371c5c842891eccef76662adb01046b"
+}

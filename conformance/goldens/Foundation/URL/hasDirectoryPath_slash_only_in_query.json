@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/hasDirectoryPath_slash_only_in_query",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd349a0a17e57b3e0403f90c8cacaf59ba70b3fa61d76a5e24c3661c1ed46600"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/deletePathExtension_trailing_slash",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72e96bd6445d22a1219df33b6798f3ba272063f9d0a6e1b9cd4325a6aa7a909b"
+}

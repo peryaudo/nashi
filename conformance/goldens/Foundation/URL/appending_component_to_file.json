@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appending_component_to_file",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/dir/c%20d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2234ebb612af1129bff89a20de11a3875eae65100532e69e5a5dc3a2451d128b"
+}

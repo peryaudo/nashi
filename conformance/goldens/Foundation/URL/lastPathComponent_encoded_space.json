@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/lastPathComponent_encoded_space",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "my file.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b96d0079e6e59b5d249b191d7b97fe8e1ae7fca82781080acef4097a1d1a1546"
+}

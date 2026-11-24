@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/user_method_false_mailto_has_no_user",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f09a76ffeba9074083c1833a097e584e062e234e536938c5e4483d9e9cd6ff44"
+}

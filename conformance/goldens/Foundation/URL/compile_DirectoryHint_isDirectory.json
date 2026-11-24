@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/compile_DirectoryHint_isDirectory",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c756e187b5ece56169927d79cc88d957bebe0d505e5e129b7d48364e9859f7d2"
+}

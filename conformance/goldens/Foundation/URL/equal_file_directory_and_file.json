@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/equal_file_directory_and_file",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86117826bbb155c5938a5cd102ca47299679fa6c3dafbcbd0f2c5185e0204c45"
+}

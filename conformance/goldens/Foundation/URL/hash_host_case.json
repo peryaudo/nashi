@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/hash_host_case",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameHashValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68a6a4cea570a1c2ba0a5248cb0e8726f60df88c241d6e9c355851f2fbf6d9ec"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_reference_with_spaces",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://a/b/c/a%20b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "707f0090dfb8e5708121b1e1759eb09df7174f710446e2fbaa55810c789f2b7e"
+}

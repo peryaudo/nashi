@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/codable_json_decode_invalid_string",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3cc728fc2c020363ce5bfcaf9db13d0b785b3afa280722d141e39c225c2aca6"
+}

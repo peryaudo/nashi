@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/host_method_false_file_localhost",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "localhost"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ad021e78f9f7475f1f19553eceb8578fc7a76617302c32c440460442068762a"
+}

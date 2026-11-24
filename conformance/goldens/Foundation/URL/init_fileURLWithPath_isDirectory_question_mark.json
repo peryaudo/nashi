@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_fileURLWithPath_isDirectory_question_mark",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a%3Fb%23c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "434b9c885047802e6525aa2caa2e2edba28bf6e1169130572b0ed4606a78c897"
+}

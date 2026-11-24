@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/deletingPathExtension_query_and_fragment_kept",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b?q=1.5#f.g"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "291c787f3ad18ee5d13f3662a1e46ae913adc3e55049bf062cbc67092b931a8c"
+}

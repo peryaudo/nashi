@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/fragment_method_false_slash_inside_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "!/x/y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08a59f1f78c63d7445fbfe4a18e64196e0b6ad1d3bf2c02679d18aa2f251355e"
+}

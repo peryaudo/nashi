@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URL/init_dataRepresentation_byte_0xE9_alone",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "http://a/%C3%A9b"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://a/%C3%A9b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa82f2e67ffe74222fe9cb01833da5599a84691c88a01c61a3de8f88c4129022"
+}

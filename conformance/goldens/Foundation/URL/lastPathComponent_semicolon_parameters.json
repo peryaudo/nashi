@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/lastPathComponent_semicolon_parameters",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "b.txt;v=1.2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45d37b227c1a556945b9105175c1454aed34a8e272a1e1677ade088dc72cafcc"
+}

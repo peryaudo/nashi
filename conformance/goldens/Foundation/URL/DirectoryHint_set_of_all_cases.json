@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/DirectoryHint_set_of_all_cases",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "containsInfer",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c743dc17c7e1200fc5c21f153c2ba072e706178ff020b600626f183170bfeef5"
+}

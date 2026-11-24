@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_relative_path",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "a/b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b95764176001594b49701a333998c1c3beb1f980b13fd61bafe8d2df97836de9"
+}

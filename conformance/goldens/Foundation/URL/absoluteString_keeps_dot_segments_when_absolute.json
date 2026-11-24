@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/absoluteString_keeps_dot_segments_when_absolute",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "http://example.com/a/../b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adb28790abcda1196f4bdc5931da62a7cc136876d1c6c17c8d8afebbd4085a08"
+}

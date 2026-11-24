@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendPathExtension_name_ending_with_dot",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b..txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a502844c1e90bae3206bdc877eea93f22b054df578903c49e8552a9f5c394e10"
+}

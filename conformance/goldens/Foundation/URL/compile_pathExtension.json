@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/compile_pathExtension",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "760a139ff031f89a48e5b60c9af7344c9b6b8f21417e95f8f10f14eedcb5f775"
+}

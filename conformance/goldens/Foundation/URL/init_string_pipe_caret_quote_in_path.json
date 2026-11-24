@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_pipe_caret_quote_in_path",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a%7Cb%5Ec%22d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e3108a3fe3b3477fd41636587b1d9ab10a6692a407e710ea3d598509e6aceae"
+}

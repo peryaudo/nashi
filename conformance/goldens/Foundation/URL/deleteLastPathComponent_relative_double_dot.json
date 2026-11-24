@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/deleteLastPathComponent_relative_double_dot",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "../../"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed9273064d45eec1e9f888e9c06ba5d4422ce19ec9afe0adf27cbd1546af169a"
+}

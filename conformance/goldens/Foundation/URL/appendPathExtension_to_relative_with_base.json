@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/appendPathExtension_to_relative_with_base",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "c/d.txt"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": "http://example.com/a/b"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/c/d.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08bb97727c68227b5a4cb74d1481846ce2fb9cc2484338bc7903f4a83302511c"
+}

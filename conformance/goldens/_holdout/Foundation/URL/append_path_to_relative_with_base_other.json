@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/append_path_to_relative_with_base_other",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "m/n/o"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": "https://example.org/x/y/"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x/y/m/n/o"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e882e6562dc97b85255705b9e9591e46cce1759fef0bf8e498fafa9f5cd8b573"
+}

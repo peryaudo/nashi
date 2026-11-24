@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URL/components_from_url_match_parts_other",
+  "records": [
+    {
+      "key": "sameHost",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samePath",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameQuery",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameString",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0988358f5efa7b6aa1758c8b5e80522cfb2393579b9e9fdc916262a52f20afbb"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/baseURL_base_is_itself_relative",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "dir/base"
+    },
+    {
+      "key": "baseOfBase",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79d13db81c78204f8f393712dfc5327d4415d686a7c63a140c18fe7a01345d6f"
+}

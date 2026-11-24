@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/scheme_absent_network_path",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99b107a3e506740c09ab648f871662b862c580a945a20a389cf13e4355445ad4"
+}

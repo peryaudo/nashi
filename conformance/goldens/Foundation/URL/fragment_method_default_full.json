@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/fragment_method_default_full",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "fr%20ag%2F"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90c0c842f6dfeda8b1db1b543e2b2c04a0774a7e965b104cb671ef00ab985d99"
+}

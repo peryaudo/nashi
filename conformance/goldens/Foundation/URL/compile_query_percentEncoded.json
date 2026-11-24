@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/compile_query_percentEncoded",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f30c68b3dca2e5192aa76a4a618693e7f6362d1cdc0d0bcfb026cd419618be3"
+}

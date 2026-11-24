@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/append_components_slash_inside",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b/c%2Fd/e"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d22efad929aad1851d98146ee407003c5b239d95c2968d6dee5e7430d3fa238"
+}

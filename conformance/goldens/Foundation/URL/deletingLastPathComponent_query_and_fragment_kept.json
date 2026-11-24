@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/deletingLastPathComponent_query_and_fragment_kept",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/?q=1.5#f.g"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89d9708fe27c90293de262dc73e7e61d4f283a8efd70fe212f4e5e6da1728631"
+}

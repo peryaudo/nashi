@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_scheme_starting_with_digit",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1df2c9ae64ac1dea455970b71147f901872cf8aafc8db61c188dfdec55e0ff8"
+}

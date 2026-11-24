@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URL/init_filePath_scheme_and_host",
+  "records": [
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "file"
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "isFileURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasBase",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c4df738c898de0396d86265cab0013d2daebcde0c6ad82710f8eb5ed0b61bc8"
+}

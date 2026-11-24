@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_other_scheme",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "g:h"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d49a3f41f5e4d3df0e8e7729786abc9d48dedf41d9a577a300ce990730c2da7"
+}

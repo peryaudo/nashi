@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/absoluteString_dot_segments_to_base",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "http://example.com/a/d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b77fc1e36d1e6fbd9c1bd713629a988d167999824ab7170aab2789a8196c4b7"
+}

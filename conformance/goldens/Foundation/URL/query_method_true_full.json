@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/query_method_true_full",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "q=a%20b&r=%26"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1fb11537c37e2b5610cbf5db3cfeb4f6c0755e6019879369988bb6d7499e6f3"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/append_component_space_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x/one%20two%20three"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b4360ddb3a84f318e39935a1e73c9c279f5150045dbc4c2e1162ca262ed7c74"
+}

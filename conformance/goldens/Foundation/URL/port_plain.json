@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/port_plain",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 8080
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13b10c72d4b6e6b8381300a4341640d3d2075361dc822b61f9ac25e1a3cd47b0"
+}

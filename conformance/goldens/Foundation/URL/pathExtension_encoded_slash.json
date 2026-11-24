@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/pathExtension_encoded_slash",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e37985bac5004a15ebb944fc2a2dc6b656ecb2469952feb533339ae0868befe"
+}

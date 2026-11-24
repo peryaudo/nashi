@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_scheme_with_underscore",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec744c5b7f671d6bba4104dff3af623d17db05a3ed800462f06e4b8ddf5a277e"
+}

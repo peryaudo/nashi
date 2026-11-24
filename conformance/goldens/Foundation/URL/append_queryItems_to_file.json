@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/append_queryItems_to_file",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/dir/file.txt?k=v"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5027eca9ab8e4e30ae9e5af415daa126a8c9f89d960ac478b5285f88799664ec"
+}

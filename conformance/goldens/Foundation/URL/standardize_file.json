@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/standardize_file",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/b/c.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ea896927ce71533ebb3bf7eae174fb21a46dd846fc390dc69b174524afdca4c"
+}

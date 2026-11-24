@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/baseURL_absolute",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54801775301199e1dcc6171629d28017eda806738132bd29b4c640feae23c60b"
+}
