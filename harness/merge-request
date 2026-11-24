@@ -11,7 +11,18 @@ main inside the dedicated worktree .worktrees/merge-queue. There, in order:
   2. `make check` must pass (it includes the pass-count ratchet);
   3. with --area, the conformance gate `tools/conform --gate --holdout --filter <area>` must pass.
 Only then is main fast-forwarded. Requests are serialized by a lock; a rejection leaves main untouched.
-Exit codes: 0 merged, 1 rejected, 2 usage.
+
+Uncommitted files in the shard (modified, staged, or untracked and not ignored) belong to other units
+still at work. They never reach main, because only commits are replayed, so the unit is judged
+whenever none of them lies on a path its commits touch; when one does, the request is refused.
+
+The result carries "status" (PROMPT_AMENDMENTS.md item 17):
+  merged    main was fast-forwarded;
+  sendback  a judge failed the unit (the replay, the reviewer count, make check, the gate);
+  lost      the unit was not failed by any judge: the request was refused before judging, git
+            failed, or main could not be fast-forwarded. It does not count as a failure.
+"judged" tells whether the judges ran to a verdict. A lost reason starts with "not judged (lost): ".
+Exit codes: 0 merged, 1 not merged (sendback or lost), 2 usage.
 """
 import argparse
 import fcntl
@@ -24,7 +35,7 @@ import sys
 
 
 def git(cwd, *args, check=True):
-    proc = subprocess.run(["git", "-C", cwd] + list(args), text=True, capture_output=True)
+    proc = subprocess.run(["git", "-C", cwd] + list(args), text=True, capture_output=True, errors="surrogateescape")
     if check and proc.returncode != 0:
         raise RuntimeError("git %s failed: %s" % (" ".join(args), proc.stderr.strip() or proc.stdout.strip()))
     return proc
@@ -36,6 +47,61 @@ def critical_files(root, files):
     return sorted(f for f in files if any(fnmatch.fnmatch(f, g) for g in globs))
 
 
+def printable(path):
+    return path.encode("utf-8", "backslashreplace").decode("utf-8")
+
+
+def touched_paths(wt, commits):
+    """Every path a commit of the unit adds, changes, or removes; a rename counts as both of its paths."""
+    paths = set()
+    for commit in commits:
+        out = git(wt, "diff-tree", "--root", "--no-commit-id", "--name-only", "--no-renames", "-r", "-z", commit).stdout
+        paths.update(p for p in out.split("\0") if p)
+    return paths
+
+
+def uncommitted_paths(wt):
+    """Every path with staged or unstaged changes, and every untracked path that is not ignored."""
+    out = git(wt, "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all").stdout
+    fields = out.split("\0")
+    if fields.pop() != "":
+        raise RuntimeError("git status printed an entry that does not end with NUL")
+    paths = set()
+    index = 0
+    while index < len(fields):
+        entry = fields[index]
+        index += 1
+        if len(entry) < 4 or entry[2] != " ":
+            raise RuntimeError("git status printed an entry that cannot be read: %r" % entry)
+        paths.add(entry[3:].rstrip("/"))
+        if entry[0] in "RC" or entry[1] in "RC":
+            if index >= len(fields):
+                raise RuntimeError("git status printed a rename without its source: %r" % entry)
+            paths.add(fields[index].rstrip("/"))
+            index += 1
+    return paths
+
+
+def overlapping(touched, uncommitted):
+    """The uncommitted paths that are, contain, or lie inside a path the unit's commits touch."""
+    return sorted(u for u in uncommitted
+                  if any(u == t or u.startswith(t + "/") or t.startswith(u + "/") for t in touched))
+
+
+def lost(reason, detail=None):
+    result = {"merged": False, "status": "lost", "judged": False, "reason": "not judged (lost): " + reason}
+    if detail:
+        result["detail"] = detail
+    return result
+
+
+def sendback(reason, detail=None):
+    result = {"merged": False, "status": "sendback", "judged": True, "reason": reason}
+    if detail:
+        result["detail"] = detail
+    return result
+
+
 def attempt(root, wt, item, reviewers, area):
     mq = os.path.join(root, ".worktrees", "merge-queue")
     tag = "(item: %s)" % item
@@ -44,48 +110,50 @@ def attempt(root, wt, item, reviewers, area):
     log = git(wt, "log", "--reverse", "--no-merges", "--format=%H %at %s", "main..HEAD").stdout.splitlines()
     commits = [line.split(" ", 1)[0] for line in log if line.endswith(tag) and line.split(" ", 1)[1] not in on_main]
     if not commits:
-        return {"merged": False, "reason": "no commits tagged %s between main and the shard HEAD" % tag}
-    if git(wt, "status", "--porcelain", "--untracked-files=no").stdout.strip():
-        return {"merged": False, "reason": "the shard has uncommitted changes to tracked files; commit them by explicit path first"}
+        return lost("no commits tagged %s between main and the shard HEAD" % tag)
+    overlap = overlapping(touched_paths(wt, commits), uncommitted_paths(wt))
+    if overlap:
+        return lost("the shard has uncommitted files on paths this unit's commits touch; commit them by explicit path first",
+                    "\n".join(printable(p) for p in overlap))
     if git(root, "rev-parse", "--abbrev-ref", "HEAD").stdout.strip() != "main":
-        return {"merged": False, "reason": "the root worktree is not on main"}
+        return lost("the root worktree is not on main")
     if not os.path.isdir(mq):
         git(root, "worktree", "add", "-q", "--detach", mq, "main")
     if git(mq, "status", "--porcelain", "--untracked-files=no").stdout.strip():
         git(mq, "cherry-pick", "--abort", check=False)
         if git(mq, "status", "--porcelain", "--untracked-files=no").stdout.strip():
-            return {"merged": False, "reason": "the merge-queue worktree has uncommitted changes; the supervisor must inspect .worktrees/merge-queue"}
+            return lost("the merge-queue worktree has uncommitted changes; the supervisor must inspect .worktrees/merge-queue")
     git(mq, "checkout", "-q", "--detach", "main")
     pick = git(mq, "cherry-pick", "--allow-empty", "--keep-redundant-commits", *commits, check=False)
     if pick.returncode != 0:
         git(mq, "cherry-pick", "--abort", check=False)
-        return {"merged": False, "reason": "the unit's commits do not apply to main on their own (conflict, or they depend on another unit's unmerged work)",
-                "detail": (pick.stdout + pick.stderr)[-2000:]}
-    files = git(mq, "diff", "--name-only", "main", "HEAD").stdout.split()
+        return sendback("the unit's commits do not apply to main on their own (conflict, or they depend on another unit's unmerged work)",
+                        (pick.stdout + pick.stderr)[-2000:])
+    files = [f for f in git(mq, "diff", "--name-only", "--no-renames", "-z", "main", "HEAD").stdout.split("\0") if f]
     critical = critical_files(root, files)
     if critical and reviewers < 2:
-        return {"merged": False, "reason": "critical-path files were changed with fewer than two reviewers; mark the BACKLOG line critical and redo",
-                "detail": "\n".join(critical)}
+        return sendback("critical-path files were changed with fewer than two reviewers; mark the BACKLOG line critical and redo",
+                        "\n".join(printable(p) for p in critical))
     if not files:
-        return {"merged": False, "reason": "the unit's commits cancel out; there is nothing to merge"}
+        return sendback("the unit's commits cancel out; there is nothing to merge")
     check = subprocess.run(["make", "-C", mq, "check"], text=True, capture_output=True)
     if check.returncode != 0:
-        return {"merged": False, "reason": "make check failed on main plus this unit", "detail": (check.stdout + check.stderr)[-4000:]}
+        return sendback("make check failed on main plus this unit", (check.stdout + check.stderr)[-4000:])
     if area:
         conform = os.path.join(mq, "tools", "conform")
         if not os.access(conform, os.X_OK):
-            return {"merged": False, "reason": "tools/conform does not exist yet, so an API area cannot be judged"}
+            return lost("tools/conform does not exist yet, so an API area cannot be judged")
         gate = subprocess.run([conform, "--gate", "--holdout", "--filter", area], cwd=mq, text=True, capture_output=True)
         if gate.returncode != 0:
-            return {"merged": False, "reason": "the conformance gate failed for %s" % area, "detail": (gate.stdout + gate.stderr)[-4000:]}
+            return sendback("the conformance gate failed for %s" % area, (gate.stdout + gate.stderr)[-4000:])
     merged_sha = git(mq, "rev-parse", "HEAD").stdout.strip()
     ff = git(root, "merge", "-q", "--ff-only", merged_sha, check=False)
     if ff.returncode != 0:
-        return {"merged": False, "reason": "main could not be fast-forwarded (uncommitted changes in the root worktree overlap)", "detail": ff.stderr[-2000:]}
+        return lost("the unit passed the judges, but main could not be fast-forwarded (uncommitted changes in the root worktree overlap)", ff.stderr[-2000:])
     sync = git(wt, "merge", "-q", "--no-edit", "main", check=False)
     if sync.returncode != 0:
         git(wt, "merge", "--abort", check=False)
-    return {"merged": True, "reason": "merged", "main": merged_sha, "commits": len(commits), "shard_synced": sync.returncode == 0}
+    return {"merged": True, "status": "merged", "judged": True, "reason": "merged", "main": merged_sha, "commits": len(commits), "shard_synced": sync.returncode == 0}
 
 
 def main():
@@ -112,7 +180,7 @@ def main():
         try:
             result = attempt(root, wt, args.item, args.reviewers, args.area)
         except RuntimeError as error:
-            result = {"merged": False, "reason": str(error)}
+            result = lost(str(error))
     result.update({"item": args.item, "branch": branch, "reviewers": args.reviewers, "area": args.area})
     if result["merged"]:
         # Publish main (PROMPT_AMENDMENTS.md item 18); a failed push never fails the merge.
@@ -123,7 +191,8 @@ def main():
     if args.json:
         print(json.dumps(result, indent=1))
     else:
-        print("merge-request: %s %s: %s" % (args.item, "MERGED" if result["merged"] else "REJECTED", result["reason"]))
+        verdict = {"merged": "MERGED", "sendback": "REJECTED", "lost": "LOST"}[result["status"]]
+        print("merge-request: %s %s: %s" % (args.item, verdict, result["reason"]))
         if result.get("detail"):
             print(result["detail"])
     return 0 if result["merged"] else 1

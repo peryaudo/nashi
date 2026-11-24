@@ -1,0 +1,423 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Tests of harness/merge-request, run by `make check`.
+
+Each test builds a throwaway repository with a root worktree on main and a shard worktree on
+shard-0, and runs the real script in the shard. The repository's `make check` fails when a file
+named FAIL_CHECK exists and appends a line to $CHECK_LOG every time it runs, so a test can tell
+whether the judges ran. Its harness/push-main is a stub that pushes nowhere.
+"""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+
+SCRIPT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "merge-request")
+LOST_PREFIX = "not judged (lost): "
+
+
+class MergeRequestTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        base = os.path.realpath(self.tmp.name)
+        self.root = os.path.join(base, "repo")
+        self.shard = os.path.join(self.root, ".worktrees", "shard-0")
+        self.check_log = os.path.join(base, "check.log")
+        self.push_log = os.path.join(base, "push.log")
+        self.env = {
+            "PATH": os.environ["PATH"], "HOME": base, "LC_ALL": "C.UTF-8",
+            "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.invalid",
+            "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.invalid",
+            "CHECK_LOG": self.check_log, "PUSH_LOG": self.push_log,
+        }
+        os.makedirs(os.path.join(self.root, "harness"))
+        self.git(self.root, "init", "-q", "-b", "main")
+        self.write(self.root, "Makefile", "check:\n\t@echo ran >> \"$$CHECK_LOG\"\n\t@test ! -e FAIL_CHECK\n")
+        self.write(self.root, ".gitignore", ".worktrees/\nharness/state/\nignored.txt\n")
+        self.write(self.root, "harness/critical-paths.txt", "# globs\ncrit/**\n")
+        self.write(self.root, "harness/push-main", "#!/bin/sh\necho pushed >> \"$PUSH_LOG\"\n")
+        os.chmod(os.path.join(self.root, "harness/push-main"), 0o755)
+        for name in ("a.txt", "b.txt", "other.txt", "dir/inner.txt", "crit/core.txt"):
+            self.write(self.root, name, "base\n")
+        self.git(self.root, "add", "--", "Makefile", ".gitignore", "harness", "a.txt", "b.txt", "other.txt", "dir", "crit")
+        self.git(self.root, "commit", "-q", "-m", "base")
+        self.git(self.root, "worktree", "add", "-q", "-b", "shard-0", self.shard, "main")
+
+    # Helpers
+
+    def git(self, cwd, *args):
+        proc = subprocess.run(["git", "-C", cwd] + list(args), env=self.env, capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, "git %s: %s%s" % (" ".join(args), proc.stdout, proc.stderr))
+        return proc.stdout
+
+    def write(self, top, name, text):
+        path = os.path.join(top, name)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w") as f:
+            f.write(text)
+
+    def commit(self, item, files, removed=()):
+        """Commits files ({name: text}) and removals in the shard as one commit of the unit."""
+        self.clock = getattr(self, "clock", 1700000000) + 60
+        for name, text in files.items():
+            self.write(self.shard, name, text)
+            self.git(self.shard, "add", "--", name)
+        for name in removed:
+            self.git(self.shard, "rm", "-q", "--", name)
+        date = "%d +0000" % self.clock
+        proc = subprocess.run(
+            ["git", "-C", self.shard, "commit", "-q", "-m", "[M1][x] change %d (item: %s)" % (self.clock, item),
+             "--"] + list(files) + list(removed),
+            env=dict(self.env, GIT_AUTHOR_DATE=date, GIT_COMMITTER_DATE=date), capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
+    def request(self, item, reviewers=1, json_output=True, extra=()):
+        argv = [sys.executable, SCRIPT, "--item", item, "--reviewers", str(reviewers)] + list(extra)
+        if json_output:
+            argv.append("--json")
+        proc = subprocess.run(argv, cwd=self.shard, env=self.env, capture_output=True, text=True, timeout=120)
+        if not json_output:
+            return proc
+        self.assertIn(proc.returncode, (0, 1), proc.stdout + proc.stderr)
+        result = json.loads(proc.stdout)
+        result["exit"] = proc.returncode
+        return result
+
+    def main_sha(self):
+        return self.git(self.root, "rev-parse", "main").strip()
+
+    def on_main(self, name):
+        proc = subprocess.run(["git", "-C", self.root, "show", "main:" + name], env=self.env, capture_output=True, text=True)
+        return proc.stdout if proc.returncode == 0 else None
+
+    def checks_run(self):
+        if not os.path.exists(self.check_log):
+            return 0
+        with open(self.check_log) as f:
+            return len(f.readlines())
+
+    def assertMerged(self, result):
+        self.assertEqual((result["merged"], result["status"], result["judged"], result["exit"]),
+                         (True, "merged", True, 0), result)
+        self.assertEqual(result["main"], self.main_sha())
+
+    def assertLost(self, result, before):
+        self.assertEqual((result["merged"], result["status"], result["judged"], result["exit"]),
+                         (False, "lost", False, 1), result)
+        self.assertTrue(result["reason"].startswith(LOST_PREFIX), result)
+        self.assertEqual(self.main_sha(), before)
+
+    def assertSendback(self, result, before):
+        self.assertEqual((result["merged"], result["status"], result["judged"], result["exit"]),
+                         (False, "sendback", True, 1), result)
+        self.assertFalse(result["reason"].startswith(LOST_PREFIX), result)
+        self.assertEqual(self.main_sha(), before)
+
+    def assertRefusedForOverlap(self, result, before, paths):
+        self.assertLost(result, before)
+        self.assertIn("uncommitted files on paths this unit's commits touch", result["reason"])
+        self.assertEqual(result["detail"].split("\n"), sorted(paths))
+        self.assertEqual(self.checks_run(), 0, "a refused request must not run the judges")
+
+    # A clean shard
+
+    def test_clean_shard_merges(self):
+        self.commit("U/a", {"a.txt": "unit\n", "new.txt": "new\n"})
+        result = self.request("U/a")
+        self.assertMerged(result)
+        self.assertEqual(self.on_main("a.txt"), "unit\n")
+        self.assertEqual(self.on_main("new.txt"), "new\n")
+        self.assertEqual(self.checks_run(), 1)
+        self.assertTrue(result["pushed"])
+        self.assertTrue(result["shard_synced"])
+        with open(self.push_log) as f:
+            self.assertEqual(f.read(), "pushed\n")
+
+    # Uncommitted files outside the unit's paths: judged, and they do not reach main
+
+    def test_unstaged_change_elsewhere_is_judged_and_does_not_leak(self):
+        self.commit("U/a", {"a.txt": "unit\n"})
+        self.write(self.shard, "other.txt", "another unit, not committed\n")
+        self.assertMerged(self.request("U/a"))
+        self.assertEqual(self.on_main("a.txt"), "unit\n")
+        self.assertEqual(self.on_main("other.txt"), "base\n")
+        with open(os.path.join(self.shard, "other.txt")) as f:
+            self.assertEqual(f.read(), "another unit, not committed\n")
+        self.assertEqual(self.checks_run(), 1)
+
+    def test_staged_change_elsewhere_is_judged_and_does_not_leak(self):
+        self.commit("U/a", {"a.txt": "unit\n"})
+        self.write(self.shard, "other.txt", "staged\n")
+        self.write(self.shard, "staged-new.txt", "staged\n")
+        self.git(self.shard, "add", "--", "other.txt", "staged-new.txt")
+        self.assertMerged(self.request("U/a"))
+        self.assertEqual(self.on_main("other.txt"), "base\n")
+        self.assertIsNone(self.on_main("staged-new.txt"))
+        self.assertEqual(self.git(self.shard, "diff", "--cached", "--name-only").split(), ["other.txt", "staged-new.txt"])
+
+    def test_untracked_and_deleted_files_elsewhere_are_judged_and_do_not_leak(self):
+        self.commit("U/a", {"a.txt": "unit\n"})
+        self.write(self.shard, "untracked.txt", "new work of another unit\n")
+        os.remove(os.path.join(self.shard, "b.txt"))
+        self.assertMerged(self.request("U/a"))
+        self.assertIsNone(self.on_main("untracked.txt"))
+        self.assertEqual(self.on_main("b.txt"), "base\n")
+
+    def test_names_that_only_share_a_prefix_do_not_overlap(self):
+        self.commit("U/a", {"a.txt": "unit\n", "dir/inner.txt": "unit\n"})
+        self.write(self.shard, "a.txt.bak", "x\n")
+        self.write(self.shard, "a", "x\n")
+        self.write(self.shard, "dir2/inner.txt", "x\n")
+        self.write(self.shard, "dir/inner.txt2", "x\n")
+        self.write(self.shard, "dir/other.txt", "x\n")
+        self.assertMerged(self.request("U/a"))
+
+    def test_ignored_file_on_a_touched_path_does_not_refuse(self):
+        self.commit("U/a", {"a.txt": "unit\n"})
+        self.write(self.shard, "ignored.txt", "x\n")
+        self.assertMerged(self.request("U/a"))
+
+    def test_two_units_in_one_shard_the_cycle_4_case(self):
+        self.commit("U/a", {"a.txt": "unit a\n"})
+        self.commit("U/b", {"b.txt": "unit b\n"})
+        self.write(self.shard, "b.txt", "unit b, fix not committed yet\n")
+        self.assertMerged(self.request("U/a"))
+        self.assertEqual(self.on_main("a.txt"), "unit a\n")
+        self.assertEqual(self.on_main("b.txt"), "base\n")
+        before = self.main_sha()
+        result = self.request("U/b")
+        self.assertLost(result, before)
+        self.assertEqual(result["detail"], "b.txt")
+        self.assertEqual(self.checks_run(), 1)
+        self.git(self.shard, "add", "--", "b.txt")
+        self.commit("U/b", {"b.txt": "unit b, fixed\n"})
+        self.assertMerged(self.request("U/b"))
+        self.assertEqual(self.on_main("b.txt"), "unit b, fixed\n")
+
+    # Uncommitted files on the unit's paths: refused before judging, reported as lost
+
+    def test_unstaged_change_on_a_touched_path_is_refused(self):
+        self.commit("U/a", {"a.txt": "unit\n", "b.txt": "unit\n"})
+        self.write(self.shard, "a.txt", "later, not committed\n")
+        self.write(self.shard, "other.txt", "elsewhere\n")
+        before = self.main_sha()
+        self.assertRefusedForOverlap(self.request("U/a"), before, ["a.txt"])
+        self.assertEqual(self.on_main("a.txt"), "base\n")
+        self.assertFalse(os.path.exists(self.push_log))
+
+    def test_staged_change_on_a_touched_path_is_refused(self):
+        self.commit("U/a", {"a.txt": "unit\n"})
+        self.write(self.shard, "a.txt", "staged\n")
+        self.git(self.shard, "add", "--", "a.txt")
+        self.assertRefusedForOverlap(self.request("U/a"), self.main_sha(), ["a.txt"])
+
+    def test_deletion_of_a_touched_path_is_refused(self):
+        self.commit("U/a", {"a.txt": "unit\n"})
+        os.remove(os.path.join(self.shard, "a.txt"))
+        self.assertRefusedForOverlap(self.request("U/a"), self.main_sha(), ["a.txt"])
+
+    def test_untracked_file_where_the_unit_removed_one_is_refused(self):
+        self.commit("U/a", {}, removed=["a.txt"])
+        self.write(self.shard, "a.txt", "back again, not committed\n")
+        self.assertRefusedForOverlap(self.request("U/a"), self.main_sha(), ["a.txt"])
+
+    def test_untracked_file_below_a_removed_file_is_refused(self):
+        self.commit("U/a", {}, removed=["a.txt"])
+        self.write(self.shard, "a.txt/child.txt", "x\n")
+        self.assertRefusedForOverlap(self.request("U/a"), self.main_sha(), ["a.txt/child.txt"])
+
+    def test_untracked_file_where_the_unit_removed_a_directory_is_refused(self):
+        self.commit("U/a", {}, removed=["dir/inner.txt"])
+        self.write(self.shard, "dir", "now a file\n")
+        self.assertRefusedForOverlap(self.request("U/a"), self.main_sha(), ["dir"])
+
+    def test_path_touched_and_restored_within_the_unit_still_counts(self):
+        self.commit("U/a", {"a.txt": "unit\n", "b.txt": "unit\n"})
+        self.commit("U/a", {"a.txt": "base\n"})
+        self.write(self.shard, "a.txt", "not committed\n")
+        self.assertRefusedForOverlap(self.request("U/a"), self.main_sha(), ["a.txt"])
+
+    def test_rename_source_recreated_is_refused(self):
+        os.rename(os.path.join(self.shard, "a.txt"), os.path.join(self.shard, "moved.txt"))
+        self.git(self.shard, "add", "--", "moved.txt")
+        self.git(self.shard, "rm", "-q", "--cached", "--", "a.txt")
+        self.git(self.shard, "commit", "-q", "-m", "[M1][x] rename (item: U/a)", "--", "a.txt", "moved.txt")
+        self.write(self.shard, "a.txt", "recreated, not committed\n")
+        self.assertRefusedForOverlap(self.request("U/a"), self.main_sha(), ["a.txt"])
+
+    def test_staged_rename_onto_a_touched_path_is_refused(self):
+        self.commit("U/a", {"a.txt": "unit\n"})
+        self.git(self.shard, "mv", "other.txt", "elsewhere.txt")
+        self.assertMerged(self.request("U/a"))
+        self.commit("U/b", {"b.txt": "unit\n"})
+        self.git(self.shard, "mv", "-f", "elsewhere.txt", "b.txt")
+        before = self.main_sha()
+        result = self.request("U/b")
+        self.assertLost(result, before)
+        self.assertEqual(result["detail"], "b.txt")
+
+    def test_unusual_file_names_are_compared_exactly(self):
+        names = ["with space.txt", "tab\there.txt", "line\nbreak.txt", "quote\".txt", "café.txt"]
+        self.commit("U/a", {name: "unit\n" for name in names})
+        self.write(self.shard, "with", "x\n")
+        self.write(self.shard, "space.txt", "x\n")
+        self.assertMerged(self.request("U/a"))
+        for name in names:
+            self.assertEqual(self.on_main(name), "unit\n")
+        for name in names:
+            with self.subTest(name=name):
+                self.commit("U/n", {name: "again %r\n" % name})
+                self.write(self.shard, name, "not committed\n")
+                before = self.main_sha()
+                result = self.request("U/n")
+                self.assertLost(result, before)
+                self.assertEqual(result["detail"], name)
+                self.git(self.shard, "checkout", "-q", "--", name)
+                self.assertMerged(self.request("U/n"))
+
+    # Other refusals before judging are lost
+
+    def test_no_commits_is_lost(self):
+        before = self.main_sha()
+        self.assertLost(self.request("U/none"), before)
+        self.assertEqual(self.checks_run(), 0)
+
+    def test_already_merged_unit_is_lost_not_failed(self):
+        self.commit("U/a", {"a.txt": "unit\n"})
+        self.assertMerged(self.request("U/a"))
+        self.assertLost(self.request("U/a"), self.main_sha())
+
+    def test_root_not_on_main_is_lost(self):
+        self.commit("U/a", {"a.txt": "unit\n"})
+        before = self.main_sha()
+        self.git(self.root, "checkout", "-q", "--detach", "main")
+        result = self.request("U/a")
+        self.assertLost(result, before)
+        self.assertIn("root worktree is not on main", result["reason"])
+        self.assertEqual(self.checks_run(), 0)
+
+    def test_dirty_merge_queue_worktree_is_lost(self):
+        self.commit("U/a", {"a.txt": "unit\n"})
+        self.assertMerged(self.request("U/a"))
+        self.write(os.path.join(self.root, ".worktrees", "merge-queue"), "other.txt", "left behind\n")
+        self.commit("U/b", {"b.txt": "unit\n"})
+        before = self.main_sha()
+        result = self.request("U/b")
+        self.assertLost(result, before)
+        self.assertIn("merge-queue worktree", result["reason"])
+        self.assertEqual(self.checks_run(), 1)
+
+    def test_main_that_cannot_be_fast_forwarded_is_lost(self):
+        self.commit("U/a", {"a.txt": "unit\n"})
+        self.write(self.root, "a.txt", "uncommitted in the root\n")
+        before = self.main_sha()
+        result = self.request("U/a")
+        self.assertLost(result, before)
+        self.assertIn("could not be fast-forwarded", result["reason"])
+        self.assertEqual(self.checks_run(), 1)
+
+    def test_area_without_a_comparator_is_lost(self):
+        self.commit("U/a", {"a.txt": "unit\n"})
+        before = self.main_sha()
+        result = self.request("U/a", extra=["--area", "Foundation/Data"])
+        self.assertLost(result, before)
+        self.assertIn("tools/conform", result["reason"])
+
+    # Failures decided by a judge are sendback
+
+    def test_failing_make_check_is_sendback(self):
+        self.commit("U/a", {"FAIL_CHECK": "x\n"})
+        before = self.main_sha()
+        result = self.request("U/a")
+        self.assertSendback(result, before)
+        self.assertIn("make check failed", result["reason"])
+        self.assertEqual(self.checks_run(), 1)
+        self.assertFalse(os.path.exists(self.push_log))
+
+    def test_failing_make_check_is_sendback_with_a_dirty_shard(self):
+        self.commit("U/a", {"FAIL_CHECK": "x\n"})
+        self.write(self.shard, "other.txt", "not committed\n")
+        self.assertSendback(self.request("U/a"), self.main_sha())
+
+    def test_uncommitted_file_cannot_change_the_verdict(self):
+        # The judges see only the replayed commits: an uncommitted FAIL_CHECK in the shard neither
+        # fails a good unit nor is carried to main.
+        self.commit("U/a", {"a.txt": "unit\n"})
+        self.write(self.shard, "FAIL_CHECK", "x\n")
+        self.assertMerged(self.request("U/a"))
+        self.assertIsNone(self.on_main("FAIL_CHECK"))
+
+    def test_unit_that_depends_on_another_unit_is_sendback(self):
+        self.commit("U/a", {"a.txt": "one\n"})
+        self.commit("U/b", {"a.txt": "two\n"})
+        before = self.main_sha()
+        result = self.request("U/b")
+        self.assertSendback(result, before)
+        self.assertIn("do not apply to main on their own", result["reason"])
+        self.assertEqual(self.checks_run(), 0)
+
+    def test_critical_path_with_one_reviewer_is_sendback_and_with_two_merges(self):
+        self.commit("U/a", {"crit/core.txt": "unit\n"})
+        before = self.main_sha()
+        result = self.request("U/a", reviewers=1)
+        self.assertSendback(result, before)
+        self.assertEqual(result["detail"], "crit/core.txt")
+        self.assertEqual(self.checks_run(), 0)
+        self.assertMerged(self.request("U/a", reviewers=2))
+
+    def test_critical_path_with_a_space_in_its_name_needs_two_reviewers(self):
+        self.commit("U/a", {"crit/two words.txt": "unit\n"})
+        result = self.request("U/a", reviewers=1)
+        self.assertSendback(result, self.main_sha())
+        self.assertEqual(result["detail"], "crit/two words.txt")
+
+    def test_commits_that_cancel_out_are_sendback(self):
+        self.commit("U/a", {"a.txt": "unit\n"})
+        self.commit("U/a", {"a.txt": "base\n"})
+        self.assertSendback(self.request("U/a"), self.main_sha())
+
+    # Reporting
+
+    def test_merge_log_records_the_status(self):
+        self.commit("U/a", {"a.txt": "unit\n"})
+        self.write(self.shard, "a.txt", "not committed\n")
+        self.request("U/a")
+        self.git(self.shard, "checkout", "-q", "--", "a.txt")
+        self.request("U/a")
+        self.commit("U/b", {"FAIL_CHECK": "x\n"})
+        self.request("U/b")
+        with open(os.path.join(self.root, "harness", "state", "merge-log.jsonl")) as f:
+            entries = [json.loads(line) for line in f]
+        self.assertEqual([(e["item"], e["status"], e["judged"], e["merged"]) for e in entries],
+                         [("U/a", "lost", False, False), ("U/a", "merged", True, True), ("U/b", "sendback", True, False)])
+
+    def test_plain_output_names_the_three_outcomes(self):
+        self.commit("U/a", {"a.txt": "unit\n"})
+        self.write(self.shard, "a.txt", "not committed\n")
+        proc = self.request("U/a", json_output=False)
+        self.assertEqual(proc.returncode, 1)
+        self.assertTrue(proc.stdout.startswith("merge-request: U/a LOST: " + LOST_PREFIX), proc.stdout)
+        self.assertIn("\na.txt\n", proc.stdout)
+        self.git(self.shard, "checkout", "-q", "--", "a.txt")
+        proc = self.request("U/a", json_output=False)
+        self.assertEqual(proc.returncode, 0)
+        self.assertTrue(proc.stdout.startswith("merge-request: U/a MERGED: "), proc.stdout)
+        self.commit("U/b", {"FAIL_CHECK": "x\n"})
+        proc = self.request("U/b", json_output=False)
+        self.assertEqual(proc.returncode, 1)
+        self.assertTrue(proc.stdout.startswith("merge-request: U/b REJECTED: make check failed"), proc.stdout)
+
+    def test_usage_errors_exit_2(self):
+        proc = self.request("bad id", json_output=False)
+        self.assertEqual(proc.returncode, 2)
+        proc = subprocess.run([sys.executable, SCRIPT, "--item", "U/a", "--reviewers", "1"], cwd=self.root,
+                              env=self.env, capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
