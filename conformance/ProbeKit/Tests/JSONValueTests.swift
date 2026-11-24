@@ -351,6 +351,30 @@ final class JSONValueTests: XCTestCase {
         XCTAssertThrowsError(try JSONValue.converting(NSObject()))
     }
 
+    /// A Foundation object inside an optional keeps the kind it has outside one: a number object
+    /// holding 1 stays an integer and one holding 2.0 stays a number, on every platform.
+    func testConversionOfOptionalFoundationObjects() throws {
+        let one: NSNumber? = NSNumber(value: 1)
+        let zero: NSNumber?? = NSNumber(value: 0)
+        let two: NSNumber? = NSNumber(value: 2.0)
+        let yes: NSNumber? = NSNumber(value: true)
+        let absent: NSNumber? = nil
+        XCTAssertEqual(try JSONValue.converting(one as Any), .integer(1))
+        XCTAssertEqual(try JSONValue.converting(zero as Any), .integer(0))
+        XCTAssertEqual(try JSONValue.converting(two as Any), .number(2))
+        XCTAssertEqual(try JSONValue.converting(yes as Any), .bool(true))
+        XCTAssertEqual(try JSONValue.converting(absent as Any), .null)
+        let numbers: [NSNumber?] = [NSNumber(value: 1), NSNumber(value: 2.0), nil, NSNumber(value: false)]
+        XCTAssertEqual(try JSONValue.converting(numbers), .array([.integer(1), .number(2), .null, .bool(false)]))
+        XCTAssertEqual(try JSONValue.converting(numbers).serialized(), "[1,2.0,null,false]")
+        let anys: [Any?] = [NSNumber(value: 1), NSNumber(value: 2.0), NSString(string: "s"), NSNull(), nil]
+        XCTAssertEqual(try JSONValue.converting(anys), .array([.integer(1), .number(2), .string("s"), .null, .null]))
+        let members: [String: NSNumber?] = ["i": NSNumber(value: 1), "d": NSNumber(value: 2.0), "n": nil]
+        XCTAssertEqual(try JSONValue.converting(members), .object(["i": .integer(1), "d": .number(2), "n": .null]))
+        let array: NSArray? = NSArray(array: [NSNumber(value: 1)])
+        XCTAssertEqual(try JSONValue.converting(array as Any), .array([.integer(1)]))
+    }
+
     func testConversionRejectsWhatIsNotJSON() {
         struct Custom {}
         enum Choice { case a }

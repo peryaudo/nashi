@@ -231,6 +231,12 @@ extension JSONValue {
     /// another, empty ones included.
     static func converting(_ value: Any?, path: String = "$", depth: Int = 0) throws -> JSONValue {
         guard let value = value else { return .null }
+        // An optional is unwrapped before any cast: where Foundation objects bridge, a cast would
+        // look through it and take an NSNumber for a Bool or an Int.
+        let mirror = Mirror(reflecting: value)
+        if mirror.displayStyle == .optional {
+            return try converting(mirror.children.first?.value, path: path, depth: depth)
+        }
         if type(of: value) is AnyClass {
             return try convertingObject(value, path: path, depth: depth)
         }
@@ -269,10 +275,7 @@ extension JSONValue {
             ])
         default: break
         }
-        let mirror = Mirror(reflecting: value)
         switch mirror.displayStyle {
-        case .optional:
-            return try converting(mirror.children.first?.value, path: path, depth: depth)
         case .collection:
             try checkNesting(of: value, path: path, depth: depth)
             var elements: [JSONValue] = []
