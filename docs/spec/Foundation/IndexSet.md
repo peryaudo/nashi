@@ -19,7 +19,7 @@ the exact URL of each symbol is in `api-docs/Foundation.json` under `url`.
 | [IS] | https://developer.apple.com/documentation/foundation/indexset |
 | [Index] | https://developer.apple.com/documentation/foundation/indexset/index |
 | [RV] | https://developer.apple.com/documentation/foundation/indexset/rangeview-swift.struct |
-| [RV.*] | the seven member pages and the `Index` alias page below [RV] (`startindex`, `endindex`, `subscript(_:)-8gh0x`, `subscript(_:)-5r66q`, `index(after:)`, `index(before:)`, `makeiterator()`, `index`) |
+| [RV.*] | the six member pages and the `Index` alias page below [RV] (`startindex`, `endindex`, `subscript(_:)-8gh0x`, `subscript(_:)-5r66q`, `index(after:)`, `index(before:)`, `makeiterator()`, `index`) |
 | [init] | `init()`, `init(integer:)`, `init(integersin:)-40cz3` (Range), `init(integersin:)-2zs95` (generic), `init(integersin:)-54nqd` (RangeSet) |
 | [props] | `count`, `first`, `last`, `isempty`, `startindex`, `endindex`, `rangeview-swift.property`, `element` |
 | [count-in] | `count(in:)-v622` (Range), `count(in:)-7irji` (generic) |
@@ -36,27 +36,15 @@ the exact URL of each symbol is in `api-docs/Foundation.json` under `url`.
 | [iter] | `makeiterator()` |
 | [shift] | `shift(startingat:by:)` |
 | [rv-of] | `rangeview(of:)-5xqe8` (Range), `rangeview(of:)-4jdy1` (generic) |
-| [req] | the requirement pages of the protocols the three types conform to (fetched 2026-11-24): under https://developer.apple.com/documentation/swift/ `customstringconvertible/description`, `customdebugstringconvertible/debugdescription`, `customreflectable/custommirror`, `hashable/hash(into:)`, `equatable/==(_:_:)`, `encodable/encode(to:)`, `decodable/init(from:)`, `expressiblebyarrayliteral/init(arrayliteral:)`, `expressiblebyarrayliteral/arrayliteralelement`, the four operators of `comparable`; and https://developer.apple.com/documentation/foundation/referenceconvertible/referencetype |
 
 No fact in this memo comes from an oracle observation yet; the goldens will be the first.
 
 ## Scope
 
-- In: the struct `IndexSet`, its alias `Element`, the 52 members [IS] lists, the struct
-  `IndexSet.Index`, the struct `IndexSet.RangeView` with its alias `Index` and seven members,
-  the documented conformances of the three types, and the members those conformances require.
-  `api-docs/Foundation.json` lists them under the area `Foundation/IndexSet`: 64 symbols with
-  pages under [IS], 23 conformances, and 17 requirement members, 104 entries in all.
-- The requirement members have no page under [IS], [Index], or [RV]; they are recorded with
-  `requirementOf` and the protocol's page [req]. For
-  `IndexSet`: `description`, `debugDescription`, `customMirror`, `hash(into:)`, `==`,
-  `encode(to:)`, `init(from:)`, `init(arrayLiteral:)`, `ArrayLiteralElement`, and
-  `ReferenceType` (`NSIndexSet`, the reference type [IS] links to). For `IndexSet.Index`:
-  `description`, `==`, `<`, `<=`, `>`, `>=`. For `RangeView`: `==`. Their compile probe is the
-  conformance compile probe of their type, which builds only if the requirement is met;
-  `hashValue` is not recorded, since `Hashable` derives it from `hash(into:)`.
-- Overloads share a `name` in `api-docs` (`init(integersIn:)`, `count(in:)`, ...); an entry is
-  identified by `name` together with `declaration` and `url`, which differ per overload.
+- In: the struct `IndexSet`, its alias `Element`, its 55 documented members, the struct
+  `IndexSet.Index`, the struct `IndexSet.RangeView` with its alias `Index` and six members, and
+  the documented conformances of the three types. `api-docs/Foundation.json` lists them under
+  the area `Foundation/IndexSet`: 64 symbols and 23 conformances.
 - Out: `NSIndexSet` and `NSMutableIndexSet`, which [IS] only links to as the reference types;
   they are Objective-C classes and their own area. `ReferenceConvertible` is recorded as a
   conformance and checked by a compile probe, but no probe casts to `NSIndexSet`.
@@ -265,9 +253,8 @@ implementation may do whatever the documentation permits (PROMPT.md §3):
   function of the documented type and records one value, because a probe that records nothing
   stops the run. The generic members are called from a function that is itself generic over
   `RangeExpression` with `Bound == Int`, which only a declaration with the documented
-  constraint accepts. The conformances of each type and the requirement members share one
-  compile probe, except `RangeView: Equatable`, which has its own. No compile probe binds
-  `ReferenceType` to `NSIndexSet` yet. All 66 compile probes are public, since `api-docs`
+  constraint accepts. The conformances of each type share one compile probe, except
+  `RangeView: Equatable`, which has its own. All 66 compile probes are public, since `api-docs`
   names them.
 - What the compile probes cannot show, since both are invisible to a source that must build
   on the Mac and on Linux alike: a call with a `Range<Int>` also type-checks against the
