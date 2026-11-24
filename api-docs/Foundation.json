@@ -480,6 +480,168 @@
       "url": "https://developer.apple.com/documentation/foundation/measurement",
       "area": "Foundation/Measurement",
       "compileProbe": "Foundation/Measurement/compile_conforms_reference_convertible"
+    },
+    {
+      "name": "Unit",
+      "kind": "class",
+      "declaration": "class Unit",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unit",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_class_unit"
+    },
+    {
+      "name": "Dimension",
+      "kind": "class",
+      "declaration": "class Dimension",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/dimension",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_class_dimension"
+    },
+    {
+      "name": "UnitLength",
+      "kind": "class",
+      "declaration": "class UnitLength",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitlength",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_class_unitlength"
+    },
+    {
+      "name": "UnitMass",
+      "kind": "class",
+      "declaration": "class UnitMass",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitmass",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_class_unitmass"
+    },
+    {
+      "name": "UnitDuration",
+      "kind": "class",
+      "declaration": "class UnitDuration",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitduration",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_class_unitduration"
+    },
+    {
+      "name": "UnitTemperature",
+      "kind": "class",
+      "declaration": "class UnitTemperature",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unittemperature",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_class_unittemperature"
+    },
+    {
+      "name": "UnitConverter",
+      "kind": "class",
+      "declaration": "class UnitConverter",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitconverter",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_class_unitconverter"
+    },
+    {
+      "name": "UnitConverterLinear",
+      "kind": "class",
+      "declaration": "class UnitConverterLinear",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitconverterlinear",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_class_unitconverterlinear"
+    },
+    {
+      "name": "NSMeasurement",
+      "kind": "class",
+      "declaration": "class NSMeasurement",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmeasurement",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_class_nsmeasurement"
     }
   ]
 }

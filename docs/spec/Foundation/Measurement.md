@@ -31,6 +31,14 @@ Fetched 2026-11-23 from developer.apple.com, one page at a time.
 | [Cmp] | https://developer.apple.com/documentation/foundation/measurement/comparable-implementations |
 | [Eq] | https://developer.apple.com/documentation/foundation/measurement/equatable-implementations |
 | [Dim] | https://developer.apple.com/documentation/foundation/dimension |
+| [Unit] | https://developer.apple.com/documentation/foundation/unit |
+| [UL] | https://developer.apple.com/documentation/foundation/unitlength |
+| [UM] | https://developer.apple.com/documentation/foundation/unitmass |
+| [UD] | https://developer.apple.com/documentation/foundation/unitduration |
+| [UT] | https://developer.apple.com/documentation/foundation/unittemperature |
+| [UC] | https://developer.apple.com/documentation/foundation/unitconverter |
+| [UCL] | https://developer.apple.com/documentation/foundation/unitconverterlinear |
+| [NSM] | https://developer.apple.com/documentation/foundation/nsmeasurement |
 
 ## Scope
 
@@ -38,8 +46,19 @@ In this area: the struct, its initializer, `value`, `unit`, `converted(to:)`, `c
 eight arithmetic operators, `<`, `==`, and the conformances [M] lists that need nothing outside
 the Swift standard library and Foundation's coders: `Comparable`, `Equatable`, `Hashable`,
 `Encodable`, `Decodable`, `CustomStringConvertible`, `CustomDebugStringConvertible`,
-`CustomReflectable`, `Sendable`, `ReferenceConvertible`. They are the 26 entries of
+`CustomReflectable`, `Sendable`, `ReferenceConvertible`. They are the first 26 entries of
 `api-docs/Foundation.json` with `"area": "Foundation/Measurement"`.
+
+The same area also lists, as kind `class` and by type only, the nine classes the probes take as
+inputs: `Unit` [Unit], `Dimension` [Dim], `UnitLength` [UL], `UnitMass` [UM], `UnitDuration`
+[UD], `UnitTemperature` [UT], `UnitConverter` [UC], `UnitConverterLinear` [UCL], and
+`NSMeasurement` [NSM]. Each page gives the class declaration, the superclass (`NSObject` for
+`Unit`, `UnitConverter`, and `NSMeasurement`; `Unit` for `Dimension`; `Dimension` for the four
+`Unit*` classes; `UnitConverter` for `UnitConverterLinear`), and availability from iOS 10.0.
+Each has a `compile_class_*` probe that names the type and its superclass. The oracle host
+refuses a request while `api-docs` lists no class at all, because it takes the classes that have
+a documentation page from there; that is why these entries are here before the classes' own
+areas exist.
 
 Not in this area, and absent from `api-docs` until their own areas add them:
 
@@ -48,8 +67,9 @@ Not in this area, and absent from `api-docs` until their own areas add them:
 - `Specification`, `UnwrappedType`, `ValueType`, `defaultResolverSpecification` and the
   conformances `IntentValueConvertible`, `IntentValueExpressing`, `ElectricityInsightMeasure`
   [M]: they belong to AppIntents and EnergyKit.
-- `Unit`, `Dimension`, `UnitConverter`, `UnitConverterLinear`, the `Unit*` dimension classes, and
-  `NSMeasurement`: areas of their own. The probes here use them only as inputs (a few units of
+- The members of `Unit`, `Dimension`, `UnitConverter`, `UnitConverterLinear`, the `Unit*`
+  dimension classes, and `NSMeasurement`, and the `Unit*` classes no probe here uses: areas of
+  their own. The probes here use them only as inputs (a few units of
   `UnitLength`, `UnitMass`, `UnitDuration`, `UnitTemperature`, `Unit(symbol:)`, and
   `UnitConverterLinear(coefficient:)`), so a difference in those classes shows up here too.
 - `ReferenceConvertible` is only checked for the conformance and for `ReferenceType` being
