@@ -51,9 +51,8 @@ for `https://developer.apple.com/documentation/foundation/jsonencoder/`.
 | [TLE] | https://developer.apple.com/documentation/combine/toplevelencoder with `encode(_:)` and `output` |
 | [NE] | https://developer.apple.com/documentation/network/networkencoder |
 
-Facts that come from the oracle and not from a page are to be marked "Oracle observation" where
-they stand, once the goldens exist. Where a golden and a page disagree, the golden decides
-(RULEBOOK R2).
+Facts that come from the oracle and not from a page are marked "Oracle observation" where they
+stand. Where a golden and a page disagree, the golden decides (RULEBOOK R2).
 
 ## Scope
 
@@ -103,6 +102,8 @@ Encoding [enc] [EE]
   `EncodingError.invalidValue` when the value cannot be written as a JSON array or object; and
   `EncodingError.invalidValue` when the value holds an infinite or NaN floating-point number
   under the default float strategy.
+- Oracle observation (goldens of `encode_top_level_*`, iOS 26.2): a top-level number, string,
+  boolean, or nil does not throw; it is written as a JSON fragment (`42`, `true`, `null`).
 - `invalidValue` carries the value that was tried and a context for debugging [EE].
 
 Encoding with a configuration [encP] [encV] [EWC] [ECP]
@@ -140,8 +141,10 @@ Keys [keyP] [keyE] [keyDef] [keySnake] [keyCus]
   examples: `feeFiFoFum` and `fee_fi_fo_fum` both give `fee_fi_fo_fum`; `xmlContents` gives
   `xml_contents`; a struct with `goldWinner`, `silverWinner`, `bronzeWinner` gets
   `gold_winner`, `silver_winner`, `bronze_winner`.
-- `.custom` takes a function from the coding path to a coding key. It runs once for each key of
-  the value. Its argument is the sequence of keys that leads to the value being encoded, the
+- `.custom` takes a function from the coding path to a coding key. Its page says it runs once
+  for each key of the value. Oracle observation (goldens of `key_custom_dictionary_keys`,
+  `key_custom_int_dictionary_keys`, `key_custom_no_keys_no_calls`, iOS 26.2): it is not applied
+  to the keys of a dictionary with `String` keys, but it is applied to those with `Int` keys. Its argument is the sequence of keys that leads to the value being encoded, the
   current key last; its result is the key to write. The page's example gives every key named
   `value` the name `a.` plus the path joined by dots, so that three nested structs get
   `a.value`, `a.b.value`, `a.b.c.value`, while the keys `b` and `c` stay.
@@ -167,9 +170,10 @@ Data [dataP] [dataE] [dataCus]
 - `dataEncodingStrategy` defaults to `.base64`, which writes the bytes in Base-64.
 - `.deferredToData` uses the encoding `Data` itself provides.
 - `.custom` calls the given function with the data and an encoder. Its page says that when the
-  function throws, the encoder uses an empty container in place of the data. That differs from
-  the date page; `data_custom_throws`, `data_custom_throws_in_struct`, and
-  `data_custom_throws_after_writing` record what happens, and the golden decides (R2).
+  function throws, the encoder uses an empty container in place of the data. Oracle observation
+  (goldens of `data_custom_throws`, `data_custom_throws_in_struct`,
+  `data_custom_throws_after_writing`, iOS 26.2): the function's own error propagates out of
+  `encode(_:)` and there is no output, as on the date page; the golden decides (R2).
 
 Exceptional numbers [floatP] [floatE]
 - `nonConformingFloatEncodingStrategy` defaults to `.throw`, which throws when it meets an
@@ -210,11 +214,10 @@ Numbers
   dictionary, as members of a struct, and as the top-level value:
   `float_convert_escaped_strings`, `float_convert_escaped_strings_in_dictionary`,
   `float_convert_escaped_strings_in_struct`, `float_convert_escaped_strings_top_level`.
-  Oracle observation (golden of `float_convert_escaped_strings`, iOS 26.2): in an array of
-  doubles the strings stand between quotation marks with neither the quotation marks nor the
-  slash inside them escaped, so the output is not valid JSON. That golden decides for the
-  array (R2); the other three have no golden yet, so whether the same holds in the other
-  places is open until the oracle has run them.
+  Oracle observation (goldens of these four, iOS 26.2): in an array of doubles the strings stand
+  between quotation marks with neither the quotation marks nor the slash inside them escaped,
+  so the output is not valid JSON; as a dictionary value, as a struct member, and as the
+  top-level value they are escaped as a string value is (`\"`, `\/`).
 
 Strings
 - The escapes of the named control characters, of the other control characters and DEL, and the
@@ -253,8 +256,6 @@ Errors
   `encode_error_value_payload`.
 
 Output formatting
-- The order of keys without `.sortedKeys`: `encode_struct_key_order_unsorted`. If the oracle's
-  three runs disagree the probe is quarantined in step 5 and the order stays open.
 - The exact white space of `.prettyPrinted` for objects, arrays, and empty containers:
   `formatting_pretty_object`, `formatting_pretty_array`, `formatting_pretty_empty_array`,
   `formatting_pretty_empty_object`, `formatting_pretty_empty_nested`.
@@ -339,9 +340,11 @@ the documentation permits (PROMPT.md §3):
 
 - Misuse of the encoder a value is handed: a second value written into a single-value
   container, or a container of another kind asked for after one was written to. The pages of
-  this area name no outcome.
-- The order of the keys of a dictionary with several keys without `.sortedKeys`. Every probe
-  with more than one key sets `.sortedKeys`, except `encode_struct_key_order_unsorted`.
+  this area name no outcome, and no oracle run has shown one; it stays open until a probe asks.
+- The order of keys without `.sortedKeys`, of a struct or of a dictionary with several keys.
+  Oracle observation: the three oracle runs of `encode_struct_key_order_unsorted` did not agree
+  and it is quarantined (`conformance/quarantine.txt`), so the order varies per run. Every other
+  probe with more than one key sets `.sortedKeys`.
 - `.convertToSnakeCase` under another locale: [keySnake] says the system locale is used, which a
   probe cannot change.
 - `.formatted` with a formatter that has no explicit locale, calendar, and time zone: the
@@ -406,9 +409,9 @@ the documentation permits (PROMPT.md §3):
 
 `tools/conform --no-write --holdout --filter Foundation/JSONEncoder` built and ran the probes on
 Linux against the toolchain's Foundation on 2026-11-24, to see that the sources compile and
-end. That run is no judgment (there are no goldens yet). No probe was changed to make it build
-or pass there (PROMPT_AMENDMENTS item 24); what does not build or end on Linux is left as it is
-for the oracle to settle, and is listed here:
+end. That run was no judgment (it came before the goldens). What does not build or end on Linux
+is left as it is for the oracle to settle (PROMPT_AMENDMENTS item 24), with the exception noted
+below, and is listed here:
 
 - First run, all 413 probes: 407 built and ran to their end, five did not build, one ended the
   process.
@@ -424,10 +427,9 @@ for the oracle to settle, and is listed here:
   probe of pretty-printed nested arrays had an array literal of mixed depth, and
   `init_default_strategies` and `init_independent_instances` used the helper that matches all
   six date cases, although they only ask whether the strategy is `.deferredToDate`; they now
-  match that one case, which also builds on Linux.
-- The second run, after those three corrections, was queued behind the runs of other areas and
-  had not ended when this memo was committed; that the three corrected probes build and end is
-  therefore not yet shown by a run.
+  match that one case. The Linux build error is what showed this, so these two probes were
+  changed after a Linux build; what they observe on iOS is unchanged, and their goldens come
+  from the oracle run of the changed sources.
 - After the review, four probes were corrected (`key_custom_coding_path`,
   `key_custom_path_after_renamed_parent`, `date_custom_nested_date`, and the header of
   `float_convert_escaped_strings`) and three `float_convert_escaped_strings_*` probes were
@@ -436,7 +438,7 @@ for the oracle to settle, and is listed here:
   result of the seven exists. The builds it did make reported no error in the four corrected
   sources; the three new ones were not yet among the sources those builds compiled.
 - `encode_struct_key_order_unsorted` gave the members in neither declaration nor alphabetical
-  order on Linux, which is why it may not be stable on the oracle either (see "Unspecified").
+  order on Linux; on the oracle it was not stable either (see "Not probed").
 
 ## Declarations: none
 
