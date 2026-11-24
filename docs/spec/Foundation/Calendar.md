@@ -483,8 +483,7 @@ Sequences
   `dates_byAdding_components_start_just_before_range`, `dates_byAdding_value_start_after_range`,
   `dates_byAdding_value_negative_value_leaves_range`, `dates_byMatching_range_ends_sequence`,
   `dates_byMatching_first_result_outside_range`.
-- Nothing to add: `dates_byAdding_components_empty_components`, `dates_byAdding_value_zero_value`,
-  `dates_byAdding_value_calendar_unit`.
+- Nothing to add: `dates_byAdding_components_empty_components`, `dates_byAdding_value_zero_value`.
 - Iterating one sequence twice: `dates_byAdding_value_can_be_iterated_twice`.
 
 Conformances of `Calendar` (no member pages)
@@ -521,12 +520,17 @@ Conformances of `Calendar` (no member pages)
 - `component(_:from:)` for `.calendar` and `.timeZone`, whose result type `Int` has no value for
   them, and `enumerateDates` with empty components: no outcome is documented and a probe that
   ends the process gets no golden (PROMPT.md §7.2).
+- `dates(byAdding:value:startingAt:in:wrappingComponents:)` with `.calendar` as the component:
+  no outcome is documented, and the oracle run ended the process in a probe that took the first
+  three elements of that sequence (oracle observation, job 001795520620882-b82ffcb8), so the
+  probe was withdrawn. The single addition `date(byAdding:value:to:wrappingComponents:)` with
+  the same component answers nil (`date_byAdding_value_calendar_unit`).
 - How far a `.strict` search goes before it gives up, beyond the two cases above.
 - Bridging to and from `NSCalendar`.
 
 ## Probes
 
-1145 probes: 937 public and 208 holdout (18.2%).
+1144 probes: 936 public and 208 holdout (18.2%).
 
 - 129 compile probes (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names each under
   `compileProbe`): one per type, case, and member, and one per type for its conformances. A
