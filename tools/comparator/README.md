@@ -23,7 +23,8 @@ probe runner.
 | Counts | `conformance/STATUS.json` |
 
 An id has exactly three components of letters, digits, and `_` (as `tools/gen-registry` requires)
-and belongs to one set only. The holdout list of passing probes
+and belongs to one set only. Files and directories whose names start with `.` are not probes and are
+skipped, as `tools/gen-registry` skips them. The holdout list of passing probes
 is kept beside the holdout goldens so that the names of holdout probes stay out of the files
 implementers read; `STATUS.json` holds counts only.
 
@@ -57,7 +58,8 @@ The host that runs a probe may add:
 
 Numbers are read as exact decimals. ProbeKit writes an integer without a fractional part and a
 floating-point number always with one, so the two are different types: `2` never matches `2.0`.
-Non-finite numbers arrive as the strings ProbeKit writes and match as strings.
+Non-finite numbers arrive as the strings ProbeKit writes and match as strings. A number too large or
+too small to compare (an exponent beyond about ±999999) makes its document malformed.
 
 ### Record kinds
 
@@ -79,9 +81,9 @@ A `geometry` or `snapshot` record may carry `"scale"`, a positive number that mu
 both sides. Without it one pixel is 1/3 pt, the smallest pixel of any iOS device, so the default can
 only be too strict.
 
-Recorded floating-point values are rounded to 6 decimal places (§7.1), so a limit that is not a
-multiple of 1e-6 is rounded up to the next one (1/3 → 0.333334, 1/255 → 0.003922, 2/255 → 0.007844):
-that is the largest difference two rounded values can show when the true values are within the limit.
+The limits are those of the §7.3 table exactly (1/3, 1/255, 2/255 as fractions, not rounded). Recorded
+values are rounded to 6 decimal places (§7.1), and the limits are not widened for that: two recorded
+values pass only if their own difference is within the limit.
 
 ### Text measurement
 

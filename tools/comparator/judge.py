@@ -50,13 +50,14 @@ def area_in_scope(area, prefix):
 
 
 def discover(root, kind):
-    """Sorted probe ids of one set: the paths of its .swift files without the extension."""
+    """Sorted probe ids of one set: the paths of its .swift files without the extension. Names
+    starting with "." (editor locks, caches) are skipped, as tools/gen-registry skips them."""
     top = os.path.join(root, *PROBE_DIRS[kind])
     ids = []
     for directory, subdirectories, files in os.walk(top):
-        subdirectories.sort()
+        subdirectories[:] = sorted(d for d in subdirectories if not d.startswith("."))
         for name in sorted(files):
-            if not name.endswith(".swift"):
+            if name.startswith(".") or not name.endswith(".swift"):
                 continue
             probe_id = os.path.relpath(os.path.join(directory, name), top)[:-len(".swift")].replace(os.sep, "/")
             if not PROBE_ID.match(probe_id) or probe_id.startswith("_holdout/"):
