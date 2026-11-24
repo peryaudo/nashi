@@ -3,33 +3,39 @@
 Current milestone: M1 (judges and oracle infrastructure)
 Completed milestones: M0
 Last preflight: 2026-11-24
-Last updated: 2026-11-24 (cycle 11)
+Last updated: 2026-11-24 (cycle 13)
 
 ## In progress
 
-- No workflow is running. `shard-0` holds no unmerged unit; untracked there are only the comparator's
-  `conformance/STATUS.json` and the two `PASSING.txt` files. The 20 target-app clones (1.9 GB,
-  gitignored) exist only under `shard-0/apps/`.
+- No workflow is running. `shard-0` is synced with main and holds no unmerged unit. The 20
+  target-app clones (1.9 GB, gitignored) exist only under `shard-0/apps/`.
 
 ## Next three things
 
-1. M1 completion check (CYCLE.md step 9). Holding on main: judge verification (a), (b) with 11 kinds
-   of broken implementation, (c) (`make check` prints the `VERIFY` lines); `area-loop` trialled on 3
-   areas; 638 public and 157 holdout value-type Foundation probes (623 public pass on Linux);
-   target-app clones; `tools/api-usage` and `docs/api-usage.md`. Not yet: the probes cover only
-   `IndexSet`, `URLComponents`, `Measurement`, while §9.1 names `String`, `Data`, `Date`, `Calendar`,
-   the Formatters, `JSONEncoder`, `URL`; and the ratchet on main lists 0 probes. So run first
-   `task-loop` on `M1/ratchet-on-main` and `area-loop` on the next baseline areas (`Foundation/String`,
-   `Data`, `Date`; a replay conflict on `api-docs/Foundation.json` now comes back `refused`, not
-   reverted: make the merge request again once the sibling has merged, ADR-0020). When those merge,
-   decide completion, write the record, and decompose M2.
-2. Trial findings to act on before the wider rollout (§4.6): in all three areas the public probes did
-   not cover what the holdout tests (`holdout-coverage`, 4), probes did not observe what the memo
-   assigns them (`probe-does-not-check-memo`, 4, plus `probe-does-not-observe`, 2), unspecified items
-   had no probe (4), and one baseline unit wrote a file under `Sources/`. None is at 5 under one
-   kind name yet; `rule-amend` is allowed (last ran in cycle 8) once one is.
+0. First: `make check` is intermittent on main. After the last merge it failed once in
+   `test_conform...test_the_ratchet_of_the_real_tree_trusts_no_verdict_while_the_tests_fail`
+   (exit 3 for 0), and that test alone and `tools/conform --ratchet` alone then passed on the same
+   tree; the merge queue's three runs before it passed. It also takes over 20 minutes now. Run
+   `task-loop` on `M1/check-probe-runs` (top of the M1 backlog) before more areas; if step 4 fails
+   on that test, run `make check` once more before calling it broken.
+1. M1 completion path: `area-loop` on the baseline areas still open, which §9.1 names
+   (`Foundation/DateFormatter`, `NumberFormatter`, `JSONEncoder`, `JSONDecoder`, `URL`, then
+   `ISO8601DateFormatter`, `PropertyListEncoder`); four areas ran in one run in cycle 13 (about 95
+   minutes). Sibling areas now replay: `api-docs/*.json` merges by entries (ADR-0021). When they
+   have merged, do the completion check of CYCLE.md step 9: everything else holds on main (judge
+   verification (a), (b), (c) in `make check`; `area-loop` trialled; 2,790 public and 662 holdout
+   probes, 2,690 public passing and listed by the ratchet; target-app clones; `docs/api-usage.md`),
+   then write the record and decompose M2.
+2. Watch in the next run: findings that a behavior is observed only in the holdout came up in all
+   four areas again (12, 8 of them must-fix and fixed) although R60 now says so; if it recurs,
+   put R59-R61 into the spec author's prompt in `area-loop` rather than adding a rule. A fixer
+   reported that `make check` in the shard stopped at `tools/api-usage/run --check` on an IndexSet
+   compile probe; it passes on main and in the merge queue, so only check it if it shows again.
 3. Rework, one slot in three: `M1/implementer-commit-mark`, `M1/r2-exists-status`,
-   `M1/judge-hardening`.
+   `M1/judge-hardening`. Open non-must-fix findings of `M1/api-docs-merge` and
+   `M1/ratchet-on-main` are in `harness/review-findings.jsonl` (a top-level key changed on one
+   side is a conflict; `harness/shards sync` does not register the driver; the record is written
+   only by area merges).
 
 ## How to resume
 
@@ -39,6 +45,18 @@ To stop cleanly, set `STOP_AFTER_MILESTONE` or `STOP_AFTER_DAYS` in `~/.nashi.en
 kill the `nashi-supervisor` window.
 
 ## Recently completed
+- 2026-11-24 (cycle 13): four workflow runs, eight units merged; `make check` passed in the merge queue for each, and
+  failed once of two runs on main afterwards on a test that passes alone (`M1/check-probe-runs`).
+  `task-loop`: `M1/ratchet-on-main` (8 findings, 2 must-fix; the merge queue commits the
+  comparator's record after a gate). `area-loop` on four baseline areas (46 findings, 10 must-fix,
+  all fixed): `Foundation/Date` merged; the record commit it caused broke a runner test on main,
+  so `Foundation/String` and `Foundation/Data` came back `sendback` and `Foundation/Calendar`
+  `refused` (api-docs conflict). `burndown` `M1/runner-test-tracked-record` repaired main (7, 1);
+  `task-loop` `M1/api-docs-merge` added the entry-wise merge driver (10, 1); the supervisor put
+  String and Data back in the shard and merged the three areas through the baseline gate
+  (ADR-0021; no failure recorded). 85 more public probes fail on Linux (String 26, Data 14,
+  Date 22, Calendar 23): in `docs/known-gaps.md`, queued under `## M4`. R59-R61 added to
+  `RULEBOOK.md` from the cycle 11 trial. Cycle 12 ended after 7 minutes with nothing done.
 
 - 2026-11-24 (cycle 11): two workflow runs, six units merged, `make check` passes on main.
   `area-loop` trial on the three baseline areas (34 findings, 2 must-fix, both fixed):
