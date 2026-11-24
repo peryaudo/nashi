@@ -3,8 +3,9 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_Calendar_autoupdatingCurrent_mutated_copy(_ r: Recorder) {
-    var copy = Calendar.autoupdatingCurrent
-    copy.timeZone = TimeZone(identifier: "UTC")!
+    let original = Calendar.autoupdatingCurrent
+    var copy = original
+    copy.firstWeekday = original.firstWeekday % 7 + 1
+    r.record("assignmentKept", copy.firstWeekday != original.firstWeekday)
     r.record("equalToAutoupdating", copy == Calendar.autoupdatingCurrent)
-    r.record("zone", copy.timeZone.identifier)
 }
