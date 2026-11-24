@@ -25,8 +25,8 @@ const fixerFor = critical => (critical ? ROLES.fixerCritical : ROLES.fixer)
 const helperFor = critical => (critical ? ROLES.helperCritical : ROLES.helper)
 
 const read = sections => `First read \`CLAUDE.md\`, then read the designated sections: ${sections}. Also read \`PROMPT_AMENDMENTS.md\` and \`RULEBOOK.md\`.\n`
-// All commits of one unit carry its tag; review, merge, and revert select commits by it.
-const where = unit => `Work only inside the shard worktree ${args.shardDir} (cd there first). Commit your files by explicit path; every commit subject must start with "[${args.milestone}][<module>] " and end with " (item: ${unit})".\n`
+// All commits of one unit carry its Item trailer; review, merge, and revert select commits by it.
+const where = unit => `Work only inside the shard worktree ${args.shardDir} (cd there first). Commit your files by explicit path. Write every commit message in the form of harness/commit-template.txt: a subject "[${args.milestone}][<module>] <summary>" of at most 72 characters, a blank line, a description of what changed and why wrapped at 72 columns, a blank line, and the trailer "Item: ${unit}"; pass it with \`git commit -F - -- <paths> <<'EOF'\`. The commit-msg hook rejects anything else.\n`
 
 const WORK = {
   type: 'object',

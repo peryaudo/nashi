@@ -5,7 +5,7 @@
 Usage (inside a shard worktree):
   harness/merge-request --item <id> --reviewers <1|2> [--area <Module/Area>] [--json]
 
-Only the commits of the unit (subjects ending "(item: <id>)", see harness/item) are replayed onto
+Only the commits of the unit (trailer "Item: <id>", see harness/item) are replayed onto
 main inside the dedicated worktree .worktrees/merge-queue. There, in order:
   1. a unit that touches a critical path must have had two reviewers (PROMPT.md §4.4.2);
   2. `make check` must pass (it includes the pass-count ratchet);
@@ -107,10 +107,15 @@ def attempt(root, wt, item, reviewers, area):
     tag = "(item: %s)" % item
     # A replayed commit keeps its author date and subject; commits already replayed onto main are skipped.
     on_main = set(git(wt, "log", "--no-merges", "-n", "5000", "--format=%at %s", "main").stdout.splitlines())
-    log = git(wt, "log", "--reverse", "--no-merges", "--format=%H %at %s", "main..HEAD").stdout.splitlines()
-    commits = [line.split(" ", 1)[0] for line in log if line.endswith(tag) and line.split(" ", 1)[1] not in on_main]
+    # A unit's commits have the trailer "Item: <id>"; commits older than the template have the tag in the subject.
+    log = git(wt, "log", "--reverse", "--no-merges", "--format=%H%x1f%at%x1f%(trailers:key=Item,valueonly,separator=%x2C)%x1f%s", "main..HEAD").stdout.splitlines()
+    commits = []
+    for line in log:
+        sha, at, trailers, subject = line.split("\x1f", 3)
+        if (subject.endswith(tag) or item in trailers.split(",")) and "%s %s" % (at, subject) not in on_main:
+            commits.append(sha)
     if not commits:
-        return lost("no commits tagged %s between main and the shard HEAD" % tag)
+        return lost('no commits with the trailer "Item: %s" between main and the shard HEAD' % item)
     overlap = overlapping(touched_paths(wt, commits), uncommitted_paths(wt))
     if overlap:
         return lost("the shard has uncommitted files on paths this unit's commits touch; commit them by explicit path first",

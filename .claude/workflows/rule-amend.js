@@ -66,7 +66,7 @@ function unmerged(merge) {
 const DONE = { type: 'object', properties: { ok: { type: 'boolean' } }, required: ['ok'] }
 const unit = args.id
 const preface = `First read \`CLAUDE.md\`, then read the designated sections: PROMPT.md §2, §4.4 and §8.3. Also read \`PROMPT_AMENDMENTS.md\` and \`RULEBOOK.md\`.\n`
-const where = `Work only inside the shard worktree ${args.shardDir} (cd there first). Commit RULEBOOK.md (and CLAUDE.md if changed) by explicit path; the commit subject must start with "[${args.milestone}][process] " and end with " (item: ${unit})".\n`
+const where = `Work only inside the shard worktree ${args.shardDir} (cd there first). Commit RULEBOOK.md (and CLAUDE.md if changed) by explicit path. Write every commit message in the form of harness/commit-template.txt: a subject "[${args.milestone}][process] <summary>" of at most 72 characters, a blank line, a description of what changed and why wrapped at 72 columns, a blank line, and the trailer "Item: ${unit}"; pass it with \`git commit -F - -- <paths> <<'EOF'\`. The commit-msg hook rejects anything else.\n`
 const revert = () => agent(
   `${preface}cd ${args.shardDir} and run: harness/item revert ${unit}. Report whether it succeeded. Do not use any other git command.`,
   { label: 'revert rules', phase: 'Judge', schema: DONE, ...ROLES.helperCritical })
