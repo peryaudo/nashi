@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/init_bytes_no_copy_small_same_address",
+  "records": [
+    {
+      "key": "sameAddress",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37e57a4f20c881950c74289150591d61fd47d51b386a848f1e9e597d673dd3ed"
+}
