@@ -310,24 +310,79 @@ final class JSONValueTests: XCTestCase {
         }
     }
 
-    func testNestingIsLimited() throws {
-        func nested(_ levels: Int) -> Any {
-            var value: Any = 1
-            for _ in 0..<levels {
-                value = [value]
-            }
-            return value
+    /// `levels` arrays inside one another around `innermost`, which is itself an array or stands
+    /// for one, so the value has `levels + 1` levels.
+    private func arrays(_ levels: Int, around innermost: Any) -> Any {
+        var value = innermost
+        for _ in 0..<levels {
+            value = [value]
         }
-        XCTAssertNoThrow(try JSONValue.converting(nested(JSONValue.maximumDepth)))
+        return value
+    }
+
+    func testNestingIsLimited() throws {
+        let limit = JSONValue.maximumDepth
+        XCTAssertNoThrow(try JSONValue.converting(arrays(limit - 1, around: [1])))
         assertFails("nested more than 64 levels deep") {
-            _ = try JSONValue.converting(nested(JSONValue.maximumDepth + 1))
+            _ = try JSONValue.converting(self.arrays(limit, around: [1]))
         }
         var dictionary: Any = 1
-        for _ in 0..<(JSONValue.maximumDepth + 1) {
+        for _ in 0..<(limit + 1) {
             dictionary = ["k": dictionary]
         }
         assertFails("nested more than 64 levels deep") {
             _ = try JSONValue.converting(dictionary)
         }
+    }
+
+    /// The limit counts the containers, so what the innermost one holds makes no difference:
+    /// nothing, only nil, or a number.
+    func testNestingIsLimitedWhateverTheInnermostContainerHolds() throws {
+        let limit = JSONValue.maximumDepth
+        let nothing: Int? = nil
+        var objects: Any = NSArray()
+        var objectsAtTheLimit: Any = NSArray()
+        var dictionaries: Any = [String: Int]()
+        var dictionariesAtTheLimit: Any = [String: Int]()
+        for level in 0..<limit {
+            objects = NSArray(array: [objects])
+            dictionaries = ["k": dictionaries]
+            if level < limit - 1 {
+                objectsAtTheLimit = NSArray(array: [objectsAtTheLimit])
+                dictionariesAtTheLimit = ["k": dictionariesAtTheLimit]
+            }
+        }
+        let innermost: [Any] = [
+            [Any](), [nothing], [String: Int](), ["k": nothing], NSArray(), NSDictionary(),
+            CGPoint(x: 1, y: 2), CGSize(width: 1, height: 2), CGRect(x: 1, y: 2, width: 3, height: 4),
+        ]
+        for value in innermost {
+            XCTAssertNoThrow(try JSONValue.converting(arrays(limit - 1, around: value)), "\(type(of: value))")
+            assertFails("nested more than 64 levels deep") {
+                _ = try JSONValue.converting(self.arrays(limit, around: value))
+            }
+        }
+        XCTAssertNoThrow(try JSONValue.converting(objectsAtTheLimit))
+        XCTAssertNoThrow(try JSONValue.converting(dictionariesAtTheLimit))
+        assertFails("nested more than 64 levels deep") { _ = try JSONValue.converting(objects) }
+        assertFails("nested more than 64 levels deep") { _ = try JSONValue.converting(dictionaries) }
+        // An optional around a container is not a level.
+        let wrapped: [Int]?? = [1]
+        XCTAssertNoThrow(try JSONValue.converting(arrays(limit - 1, around: wrapped as Any)))
+        assertFails("nested more than 64 levels deep") {
+            _ = try JSONValue.converting(self.arrays(limit, around: wrapped as Any))
+        }
+    }
+
+    /// The same limit on the path a probe takes.
+    func testARecordNestedTooDeeplyIsRejected() throws {
+        let r = Recorder(probeID: "M/A/p")
+        assertFails("record(\"deep\"): the value at $") {
+            try r.checkedRecord("deep", self.arrays(JSONValue.maximumDepth, around: [Any]()))
+        }
+        assertFails("nested more than 64 levels deep") {
+            try r.checkedRecord("deep", self.arrays(JSONValue.maximumDepth, around: [Any]()))
+        }
+        try r.checkedRecord("deep", arrays(JSONValue.maximumDepth - 1, around: [Any]()))
     }
 }

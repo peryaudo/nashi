@@ -314,4 +314,86 @@ final class RecorderTests: XCTestCase {
             ProbeRunLoop.turn(-1)
         }
     }
+
+    func testTooManyRunLoopPassesStopTheProbe() throws {
+        try assertStops("the number of passes must be 0...10000, not 10001", in: self) {
+            ProbeRunLoop.turn(ProbeRunLoop.passLimit + 1)
+        }
+    }
+
+    func testANonFiniteRunLoopTimeoutStopsTheProbe() throws {
+        try assertStops("a timeout must be 0...1.0 seconds, not nan", in: self) {
+            ProbeRunLoop.run(until: { false }, timeout: .nan)
+        }
+    }
+
+    func testAnInfiniteRunLoopTimeoutStopsTheProbe() throws {
+        try assertStops("a timeout must be 0...1.0 seconds, not inf", in: self) {
+            ProbeRunLoop.run(until: { false }, timeout: .infinity)
+        }
+    }
+
+    func testARunLoopTimeoutAboveTheLongestRunStopsTheProbe() throws {
+        try assertStops("a timeout must be 0...1.0 seconds, not 1.5", in: self) {
+            ProbeRunLoop.run(until: { false }, timeout: 1.5)
+        }
+    }
+
+    func testAVirtualClockGoingBackStopsTheProbe() throws {
+        try assertStops("the clock cannot go back (advance by -1.0 seconds)", in: self) {
+            Recorder(probeID: "M/A/p").clock.advance(by: -1)
+        }
+    }
+
+    func testANonFiniteDelayStopsTheProbe() throws {
+        try assertStops("a delay of nan seconds is not a representable time", in: self) {
+            Recorder(probeID: "M/A/p").clock.schedule(after: .nan) {}
+        }
+    }
+
+    func testAnInfiniteRepeatingIntervalStopsTheProbe() throws {
+        try assertStops("an interval of inf seconds is not a representable time", in: self) {
+            Recorder(probeID: "M/A/p").clock.schedule(every: .infinity) {}
+        }
+    }
+
+    func testARepeatingIntervalOfZeroStopsTheProbe() throws {
+        try assertStops("a repeating interval must be at least one nanosecond, not 0.0 seconds", in: self) {
+            Recorder(probeID: "M/A/p").clock.schedule(every: 0) {}
+        }
+    }
+
+    func testAnEmptyKeyStopsTheProbe() throws {
+        try assertStops("a key must not be empty", in: self) {
+            Recorder(probeID: "M/A/p").record("", 1)
+        }
+    }
+
+    func testAValueThatDoesNotFitItsKindStopsTheProbe() throws {
+        try assertStops("record(\"s\"): the components of a sample record must lie in 0...1, not 255.0", in: self) {
+            Recorder(probeID: "M/A/p").record("s", [255, 0, 0, 255], as: .sample)
+        }
+    }
+
+    func testANonFiniteSampleStopsTheProbe() throws {
+        try assertStops("must lie in 0...1, not nan", in: self) {
+            Recorder(probeID: "M/A/p").record("s", [0.5, Double.nan], as: .sample)
+        }
+    }
+
+    func testATextMeasurementWithAnImpossibleMemberStopsTheProbe() throws {
+        try assertStops("record(\"t\"): the width of a text measurement must be a finite number of at least zero, not nan", in: self) {
+            Recorder(probeID: "M/A/p").record("t", text: TextMeasurement(lines: [], width: .nan, height: 0))
+        }
+    }
+
+    func testARecordNestedTooDeeplyStopsTheProbe() throws {
+        try assertStops("nested more than 64 levels deep", in: self) {
+            var value: Any = [Any]()
+            for _ in 0..<JSONValue.maximumDepth {
+                value = [value]
+            }
+            Recorder(probeID: "M/A/p").record("deep", value)
+        }
+    }
 }
