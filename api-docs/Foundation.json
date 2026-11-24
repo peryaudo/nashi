@@ -1,0 +1,485 @@
+{
+  "module": "Foundation",
+  "symbols": [
+    {
+      "name": "Measurement",
+      "kind": "struct",
+      "declaration": "struct Measurement<UnitType> where UnitType : Unit",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/measurement",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_type"
+    },
+    {
+      "name": "Measurement.init(value:unit:)",
+      "kind": "init",
+      "declaration": "init(value: Double, unit: UnitType)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/measurement/init(value:unit:)",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_init"
+    },
+    {
+      "name": "Measurement.value",
+      "kind": "property",
+      "declaration": "var value: Double",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/measurement/value",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_value"
+    },
+    {
+      "name": "Measurement.unit",
+      "kind": "property",
+      "declaration": "let unit: UnitType",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/measurement/unit",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_unit"
+    },
+    {
+      "name": "Measurement.converted(to:)",
+      "kind": "method",
+      "declaration": "func converted(to otherUnit: UnitType) -> Measurement<UnitType>",
+      "where": "UnitType : Dimension",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/measurement/converted(to:)",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_converted"
+    },
+    {
+      "name": "Measurement.convert(to:)",
+      "kind": "method",
+      "declaration": "mutating func convert(to otherUnit: UnitType)",
+      "where": "UnitType : Dimension",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/measurement/convert(to:)",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_convert"
+    },
+    {
+      "name": "Measurement.+(_:_:)",
+      "kind": "operator",
+      "declaration": "static func + (lhs: Measurement<UnitType>, rhs: Measurement<UnitType>) -> Measurement<UnitType>",
+      "where": "UnitType : Unit",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/measurement/+(_:_:)-9lejn",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_add_unit"
+    },
+    {
+      "name": "Measurement.+(_:_:)",
+      "kind": "operator",
+      "declaration": "static func + (lhs: Measurement<UnitType>, rhs: Measurement<UnitType>) -> Measurement<UnitType>",
+      "where": "UnitType : Dimension",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/measurement/+(_:_:)-4fsbl",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_add_dimension"
+    },
+    {
+      "name": "Measurement.-(_:_:)",
+      "kind": "operator",
+      "declaration": "static func - (lhs: Measurement<UnitType>, rhs: Measurement<UnitType>) -> Measurement<UnitType>",
+      "where": "UnitType : Unit",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/measurement/-(_:_:)-2nnoy",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_subtract_unit"
+    },
+    {
+      "name": "Measurement.-(_:_:)",
+      "kind": "operator",
+      "declaration": "static func - (lhs: Measurement<UnitType>, rhs: Measurement<UnitType>) -> Measurement<UnitType>",
+      "where": "UnitType : Dimension",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/measurement/-(_:_:)-1a47h",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_subtract_dimension"
+    },
+    {
+      "name": "Measurement.*(_:_:)",
+      "kind": "operator",
+      "declaration": "static func * (lhs: Double, rhs: Measurement<UnitType>) -> Measurement<UnitType>",
+      "where": "UnitType : Unit",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/measurement/*(_:_:)-1d26c",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_multiply_scalar_left"
+    },
+    {
+      "name": "Measurement.*(_:_:)",
+      "kind": "operator",
+      "declaration": "static func * (lhs: Measurement<UnitType>, rhs: Double) -> Measurement<UnitType>",
+      "where": "UnitType : Unit",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/measurement/*(_:_:)-5tv8a",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_multiply_scalar_right"
+    },
+    {
+      "name": "Measurement./(_:_:)",
+      "kind": "operator",
+      "declaration": "static func / (lhs: Measurement<UnitType>, rhs: Double) -> Measurement<UnitType>",
+      "where": "UnitType : Unit",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/measurement/_(_:_:)-71kwk",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_divide_by_scalar"
+    },
+    {
+      "name": "Measurement./(_:_:)",
+      "kind": "operator",
+      "declaration": "static func / (lhs: Double, rhs: Measurement<UnitType>) -> Measurement<UnitType>",
+      "where": "UnitType : Unit",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/measurement/_(_:_:)-98s40",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_divide_scalar"
+    },
+    {
+      "name": "Measurement.<(_:_:)",
+      "kind": "operator",
+      "declaration": "static func < <LeftHandSideType, RightHandSideType>(lhs: Measurement<LeftHandSideType>, rhs: Measurement<RightHandSideType>) -> Bool where LeftHandSideType : Unit, RightHandSideType : Unit",
+      "where": "UnitType : Unit",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/measurement/_(_:_:)-7pou4",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_less"
+    },
+    {
+      "name": "Measurement.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == <LeftHandSideType, RightHandSideType>(lhs: Measurement<LeftHandSideType>, rhs: Measurement<RightHandSideType>) -> Bool where LeftHandSideType : Unit, RightHandSideType : Unit",
+      "where": "UnitType : Unit",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/measurement/==(_:_:)",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_equal"
+    },
+    {
+      "name": "Measurement:Comparable",
+      "kind": "conformance",
+      "declaration": "extension Measurement : Comparable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/measurement",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_conforms_comparable"
+    },
+    {
+      "name": "Measurement:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Measurement : Equatable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/measurement",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_conforms_equatable"
+    },
+    {
+      "name": "Measurement:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Measurement : Hashable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/measurement",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_conforms_hashable"
+    },
+    {
+      "name": "Measurement:Encodable",
+      "kind": "conformance",
+      "declaration": "extension Measurement : Encodable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/measurement",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_conforms_encodable"
+    },
+    {
+      "name": "Measurement:Decodable",
+      "kind": "conformance",
+      "declaration": "extension Measurement : Decodable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/measurement",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_conforms_decodable"
+    },
+    {
+      "name": "Measurement:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension Measurement : CustomStringConvertible",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/measurement",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_conforms_custom_string_convertible"
+    },
+    {
+      "name": "Measurement:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension Measurement : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/measurement",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_conforms_custom_debug_string_convertible"
+    },
+    {
+      "name": "Measurement:CustomReflectable",
+      "kind": "conformance",
+      "declaration": "extension Measurement : CustomReflectable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/measurement",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_conforms_custom_reflectable"
+    },
+    {
+      "name": "Measurement:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Measurement : Sendable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/measurement",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_conforms_sendable"
+    },
+    {
+      "name": "Measurement:ReferenceConvertible",
+      "kind": "conformance",
+      "declaration": "extension Measurement : ReferenceConvertible",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/measurement",
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_conforms_reference_convertible"
+    }
+  ]
+}
