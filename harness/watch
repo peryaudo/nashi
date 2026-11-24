@@ -11,10 +11,17 @@ log="$NASHI_STATE/supervisor.log"
 base=$(wc -l < "$log")
 deadline=$(( $(date +%s) + limit ))
 reason="time limit"
+prompts=0
 while [ "$(date +%s)" -lt "$deadline" ]; do
   sleep 60
   window=$(tmux list-windows -F '#{window_name}' | grep '^nashi-cycle-' | tail -1)
+  # Claude Code blocks some prompts by itself after two minutes; only one that stays is a stall.
   if [ -n "$window" ] && tmux capture-pane -p -t "$window" | grep -qE '❯ 1\. Yes|Do you want to|Esc to cancel'; then
+    prompts=$((prompts + 1))
+  else
+    prompts=0
+  fi
+  if [ "$prompts" -ge 5 ]; then
     reason="prompt in $window"
     tmux capture-pane -p -t "$window" | tail -25
     break
