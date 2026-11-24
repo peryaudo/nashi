@@ -43,6 +43,24 @@ workflows (their roles fix the models); never use built-in agent types.
      were touched, add the flag `critical` instead. The implementer is told only the area name.
    - `lost` or `waiting-for-oracle`: record nothing; the item stays queued. If the cause was a usage
      limit, see step 11.
+   - `refused` (`harness/merge-request` refused the unit without judging it; the result has
+     `stage: merge`, and `harness/state/merge-log.jsonl` holds the refusal as a line with `status: lost`):
+     record nothing with `tools/next-work`. It is not a failure (PROMPT_AMENDMENTS item 17) and it is
+     never recorded as merged: an id is reused when a unit is queued again or regenerated, so commits
+     on main that carry the id say nothing about this run. Running the workflow again does not clear
+     a refusal, so act on the reason in the item's last merge-log line (ADR-0014):
+     - "no commits tagged": the run left nothing to judge (nothing was committed, the tag was wrong,
+       or every commit of the unit was already on main). The BACKLOG line stays open and the
+       workflow runs again in a later cycle.
+     - any other reason: the cause lies outside the unit (another unit's uncommitted files on its
+       paths, the root or merge-queue worktree, git, a judge that does not exist yet) and the
+       reviewed commits are still in the shard. Do not launch the workflow again. When the cause is
+       gone, run `harness/merge-request --json` in the shard with the `item`, `reviewers`, and
+       `area` of that merge-log line, and record what it prints: `merged` as above; `sendback` as
+       above after `harness/item revert <id>` in the shard.
+     - bound: when the item's last three merge-log lines all have `status: lost`, stop retrying it:
+       write the three reasons in `docs/stuck/<id>.md` and a note in `NOTES_FOR_HUMAN.md`, and take
+       other work until the cause named there is gone.
    - Every non-critical item that had 2 reviewers (sampled, trial, sendback, or a two-reviewer
      module): `tools/next-work --yield <module> <id> <1 if secondReviewerNewDefects > 0 else 0>`.
    - Append every finding as one JSON line `{"unit", "module", "kind", "mustFix", "problem"}` to
