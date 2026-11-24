@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/converted_nonfinite",
+  "records": [
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": "+Infinity"
+    },
+    {
+      "key": "isNaN",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfd86959df0a08b0f12231ac0b924c55d58d05c1db83cce360e85ec8d72f5f22"
+}

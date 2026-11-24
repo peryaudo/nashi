@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_divide_by_scalar",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ab7674e7773f048dc105552c97d02a917a15db0cdf9a5c0fdd0f65de6ae3d28"
+}

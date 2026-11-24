@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/less_min_max",
+  "records": [
+    {
+      "key": "minSymbol",
+      "kind": "value",
+      "value": "km"
+    },
+    {
+      "key": "maxSymbol",
+      "kind": "value",
+      "value": "m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89e6d0d1af1e06ce18379f1042c31e7f240a18b7324a452ceb6a1a9b05a52591"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/decode_missing_converter",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "keyNotFound converter"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5028af5feecf4dace6f7a0cb10e4048dd3aa147fd4f2f4b111d7e2c99e3cb1e0"
+}

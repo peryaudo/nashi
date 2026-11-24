@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/convert_same_unit",
+  "records": [
+    {
+      "key": "valueUnchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "g"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24295d908fce810eaf95c5df60908cb6b30851ec3c127ef4d3298f594a87c102"
+}

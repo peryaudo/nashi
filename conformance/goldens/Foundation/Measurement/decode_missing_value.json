@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/decode_missing_value",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "keyNotFound value"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16eec741a924ac6fb304ee10539944a3d7e3d3daf3aa371a8ad2468f0f36bf79"
+}

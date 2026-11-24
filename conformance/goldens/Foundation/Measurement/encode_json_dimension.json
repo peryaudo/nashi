@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/encode_json_dimension",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"unit\":{\"converter\":{\"coefficient\":1000,\"constant\":0},\"symbol\":\"km\"},\"value\":2.5}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a540e1ed3d0c25d9a0cbb3344dfe608765ab1d2625994a18d32960ad132cb3ec"
+}

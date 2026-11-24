@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/decode_missing_unit",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "keyNotFound unit"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b10dcda0d2ec29244e58ef72313543be0524329126f641a969a901ca331a80c0"
+}

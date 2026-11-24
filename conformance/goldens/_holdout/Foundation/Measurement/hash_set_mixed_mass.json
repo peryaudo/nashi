@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/hash_set_mixed_mass",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd54be2a53ac3345d03c2361327bc8a085eb60c21bd1fa5d25315fc4488df1c1"
+}

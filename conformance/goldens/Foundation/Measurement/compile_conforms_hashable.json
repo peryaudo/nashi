@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_conforms_hashable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "212a6c37c7d1ccc9c96cfa8138af4c2da4747948c5fa7b3e1290cdb15b72728b"
+}

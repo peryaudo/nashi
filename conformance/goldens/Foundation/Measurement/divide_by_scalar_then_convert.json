@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/divide_by_scalar_then_convert",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1500.0
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25d9eab57f4df0cefe428afa87f8521e4af86b3e46a2a9620a0fd7242fb7d435"
+}

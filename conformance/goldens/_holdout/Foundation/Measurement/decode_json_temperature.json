@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/decode_json_temperature",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 5.0
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "deg"
+    },
+    {
+      "key": "kelvin",
+      "kind": "value",
+      "value": 20.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dae25dac18309b9c68556e4fd3bf2447e4b8ef35548429c4110e08695d84f3bf"
+}

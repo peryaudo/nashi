@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_class_unitmass",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4166db61c51997b906a2be7334a0f94f9961cc53fb0e05618a62bc7f4ebaa740"
+}

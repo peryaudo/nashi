@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/converted_other_dimension",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 2000000.0
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "g"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28f179b5cd4cc14451e28b51d8a6aa09ec4a8203e1bfbff37d9499a1b2bdc5a7"
+}

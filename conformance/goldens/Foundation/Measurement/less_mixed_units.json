@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/less_mixed_units",
+  "records": [
+    {
+      "key": "metersLess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kilometersLess",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "592c4eb0c7f7a289a600aa3bddf5da86863ad80f15668a9eb2916aa9ec946604"
+}

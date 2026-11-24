@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/converted_temperature_fahrenheit",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 80.33
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "°F"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4df1dd75f8fea24d9d8d0495c422f7ddfdcbb63f92a4b675848139d6273704fe"
+}

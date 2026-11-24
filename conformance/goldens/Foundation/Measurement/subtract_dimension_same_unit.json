@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/subtract_dimension_same_unit",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 3.5
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "km"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59bf1a45cea194ec0ebffde911c88478103b90ad30224dc411f72a20dda19752"
+}

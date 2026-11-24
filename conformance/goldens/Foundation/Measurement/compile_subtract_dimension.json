@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_subtract_dimension",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7ad6119eae8399e31facd5531168656553905b4667bd87917c7220a1abe1f65"
+}

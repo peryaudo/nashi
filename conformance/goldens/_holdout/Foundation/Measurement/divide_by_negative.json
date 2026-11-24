@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/divide_by_negative",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": -2.25
+    },
+    {
+      "key": "unitIdentical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c57f123f16b31658c6ad1ffe6c6aec67cffed86aa0d2fad2f85df0ff5519d9b"
+}

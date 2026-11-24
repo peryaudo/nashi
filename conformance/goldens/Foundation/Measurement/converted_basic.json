@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/converted_basic",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1500.0
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab8ebbd0ea31f8ec51b0aabdeae52309284b4aba8454557c62463a002ee05ede"
+}

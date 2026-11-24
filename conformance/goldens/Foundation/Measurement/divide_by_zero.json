@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/divide_by_zero",
+  "records": [
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": "+Infinity"
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": "-Infinity"
+    },
+    {
+      "key": "isNaN",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0affb94d07d0360429100751f41dc63e07a4ab59431409b51999547437e00a12"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_less",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aae625152f1f33cc28a0f99d19f55716cc625259d664b2189c37c3edd43d8af4"
+}

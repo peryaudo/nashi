@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/divide_scalar_basic",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 2.5
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38d6e3f676a980b8ee63d087d8c9943c4523272f64220a689603200e50165f01"
+}

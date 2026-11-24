@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/multiply_right_nan",
+  "records": [
+    {
+      "key": "isNaN",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "kg"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4acb9e4e881315f7bef7faa12df73d2ca196f669f7989182fb658001535c85f0"
+}

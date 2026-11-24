@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_members_unit_mass",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f5013f3bf657802d2f7b8fcae305909b67431daff08babd49e34b526ce9f0e4"
+}

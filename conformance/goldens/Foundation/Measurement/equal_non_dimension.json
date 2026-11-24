@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/equal_non_dimension",
+  "records": [
+    {
+      "key": "sameUnit",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherUnit",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "otherValue",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdb0163cbd6295b2202b1fb519791a0159076dade22e9663cdb91366b5ad6be7"
+}

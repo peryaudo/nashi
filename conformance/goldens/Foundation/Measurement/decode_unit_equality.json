@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/decode_unit_equality",
+  "records": [
+    {
+      "key": "unitEqualsKilometers",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsKilometer",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57980adb43c094b2c70daf52003b21c8e5de043e8e5b34e012adfd28147d0a69"
+}

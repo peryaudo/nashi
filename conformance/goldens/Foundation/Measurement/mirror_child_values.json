@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/mirror_child_values",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 7.5
+    },
+    {
+      "key": "unitIdentical",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9577e4549d7ebba9ed49fa9047d6afe70f10f35edfacb301527e346e8fe32fb4"
+}

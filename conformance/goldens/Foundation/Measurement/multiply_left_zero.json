@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/multiply_left_zero",
+  "records": [
+    {
+      "key": "isZero",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "signIsMinus",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "g"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccf90a775386aee9a2572bf0fb4faf02ed4c105f143d9e527b780dfb8cce8e0e"
+}

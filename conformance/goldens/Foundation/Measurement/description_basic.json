@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/description_basic",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "5.0 km"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e4250d46770e9c189d31c15b67fcd2b8dd4674466cc86315daa56333f74fb23"
+}

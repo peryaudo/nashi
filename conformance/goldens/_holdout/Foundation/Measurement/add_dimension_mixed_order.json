@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/add_dimension_mixed_order",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 2.25
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "kg"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "777ddbbc4e9eaa04cd237c26d3e8c55658ced5dabbb0adf680c3973790fb9de5"
+}

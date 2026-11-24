@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/less_non_dimension",
+  "records": [
+    {
+      "key": "smallLessThanLarge",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "largeLessThanSmall",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54b52b8470525c45ab1dd30f8c166d803d27a086d6c264567d5a9e02a643718e"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/converted_temperature",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 373.15
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "K"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1082311703cd4d4fa56f24d64b5cbe37ad542a8880ee2a4a78c6e2974016174d"
+}

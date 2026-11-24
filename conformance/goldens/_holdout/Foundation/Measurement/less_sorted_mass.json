@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/less_sorted_mass",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["lb", "g", "kg"]
+    },
+    {
+      "key": "largest",
+      "kind": "value",
+      "value": "kg"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3933133d3970431438adea84ffea8493f92403150324c2c1ede7736c6b36d792"
+}

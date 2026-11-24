@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/hash_equal_same_unit",
+  "records": [
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36772604229d5d5b738cd7b65eec0faab39a8c2ce909ef53014022c291c35eda"
+}

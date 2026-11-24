@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/divide_by_scalar_basic",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 2.5
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "km"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4280c96ed810e25ac459f6fb0ad22b28db6fb125aa4e155cf356369ac1b49410"
+}

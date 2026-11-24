@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/divide_scalar_keeps_unit",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "km"
+    },
+    {
+      "key": "meters",
+      "kind": "value",
+      "value": 2000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "994c15e2d3d075194173d118d48e34aeee2b5708f248c4742246b2a912c311dd"
+}

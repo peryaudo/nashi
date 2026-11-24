@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_class_unittemperature",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "910f2f6bf10346eaaa4dfe59835527de8677c01ce290a2efa3a4cf2c76146048"
+}

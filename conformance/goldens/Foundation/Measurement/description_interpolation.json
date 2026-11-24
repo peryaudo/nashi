@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/description_interpolation",
+  "records": [
+    {
+      "key": "interpolated",
+      "kind": "value",
+      "value": "[2.5 kg]"
+    },
+    {
+      "key": "describing",
+      "kind": "value",
+      "value": "2.5 kg"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28a4fa6c6d97069bdf7697b828b2d7f25cac232f6210fcaa7b7f3f71b3e36a26"
+}

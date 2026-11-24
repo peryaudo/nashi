@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_conforms_equatable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd125c810fc0c6d36e4fe2bdb3f2e74721f5c8c364de8ded2f309fb525545a63"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_class_nsmeasurement",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abf87613e81747e1c96a144caa654b45581daa279e81f4ed59f6787746189587"
+}

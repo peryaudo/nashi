@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_class_unitlength",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62ad5e4196c1d373b2a9d827229e4ace0fda9cdbc811dca3b5cc74bd2f80551a"
+}

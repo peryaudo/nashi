@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/encode_json_mass",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"unit\":{\"converter\":{\"coefficient\":0.001,\"constant\":0},\"symbol\":\"g\"},\"value\":-0.5}"
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": "{\"unit\":{\"symbol\":\"\"},\"value\":1000}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be4cfcac3b080ad7a144ddf1f742c5c8bc2d283b3583af4fd9dc3a4b2095486b"
+}

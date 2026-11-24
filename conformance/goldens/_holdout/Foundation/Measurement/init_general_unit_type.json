@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/init_general_unit_type",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 90.0
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "s"
+    },
+    {
+      "key": "isDuration",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd60355061b8408c73eda797352c0e80700a45ddf6e332be2decbaffd7ee9196"
+}

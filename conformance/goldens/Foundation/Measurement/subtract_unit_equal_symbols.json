@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/subtract_unit_equal_symbols",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": -4.0
+    },
+    {
+      "key": "unitIsLeft",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92a573343ea13786bd190c7ba1a48c1b92e061f9f7ea4fd387fc049324bc4ede"
+}

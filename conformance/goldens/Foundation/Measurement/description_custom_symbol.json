@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/description_custom_symbol",
+  "records": [
+    {
+      "key": "custom",
+      "kind": "value",
+      "value": "3.0 widget"
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": "3.0 "
+    },
+    {
+      "key": "spaced",
+      "kind": "value",
+      "value": "3.0 per day"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2b5455c297f643402feaef7f40d90e2693667c594c95e918d20c41e8073b5d1"
+}

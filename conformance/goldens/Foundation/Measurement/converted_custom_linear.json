@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/converted_custom_linear",
+  "records": [
+    {
+      "key": "meters",
+      "kind": "value",
+      "value": 17.018
+    },
+    {
+      "key": "smoots",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "smootSymbol",
+      "kind": "value",
+      "value": "smoot"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "051040f60bf2903c72ccbf0995ccf7b49610bcea9b7b4a2f7905f522ac99c129"
+}

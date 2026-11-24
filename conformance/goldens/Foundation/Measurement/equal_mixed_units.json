@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/equal_mixed_units",
+  "records": [
+    {
+      "key": "kilometersFirst",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "metersFirst",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a955298a15d55eb06600bef406587e55a075f8774605db274c1785f9f6c760c9"
+}

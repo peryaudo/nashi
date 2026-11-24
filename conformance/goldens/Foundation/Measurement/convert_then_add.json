@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/convert_then_add",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 100050.0
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "cm"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5db03321ef33c987798d251c177a824cf8b4a71a309435757e075f96f69aaa4b"
+}

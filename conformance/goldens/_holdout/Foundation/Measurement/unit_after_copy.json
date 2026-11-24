@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/unit_after_copy",
+  "records": [
+    {
+      "key": "firstIdentical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondIdentical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b810b464495e75e61ffe2886a3d4ada53cfb021e21020bb0a871b025638f355b"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/equal_non_dimension_symbols",
+  "records": [
+    {
+      "key": "sameSymbol",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherCase",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e56750cdca0f0665d14fb8a70c31c083fb97849c4ae14e3f396c632a5f30af31"
+}

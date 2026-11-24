@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/equal_mixed_duration",
+  "records": [
+    {
+      "key": "hoursMinutes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "minutesHours",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hoursSeconds",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec886ccea223dd8be769c10cf518923f2da3fc88660baec5e67946da2d965eab"
+}

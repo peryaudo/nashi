@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/subtract_dimension_mixed_order",
+  "records": [
+    {
+      "key": "mixedValue",
+      "kind": "value",
+      "value": -30.0
+    },
+    {
+      "key": "mixedSymbol",
+      "kind": "value",
+      "value": "s"
+    },
+    {
+      "key": "sameValue",
+      "kind": "value",
+      "value": 1.5
+    },
+    {
+      "key": "sameSymbol",
+      "kind": "value",
+      "value": "min"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5eb688f6d93abdaeec45504d9ff1a8a7d4506f517b1b76438848da34387228d"
+}

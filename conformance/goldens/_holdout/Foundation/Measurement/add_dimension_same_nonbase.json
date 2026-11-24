@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/add_dimension_same_nonbase",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 75.0
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "min"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b1936105cf89568a86ccea495daafb629677ece19e205dde67f71363543110d"
+}

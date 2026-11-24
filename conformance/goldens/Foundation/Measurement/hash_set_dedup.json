@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/hash_set_dedup",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "containsCentimeters",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b82b0f4c9eb948373dae3071e65d63762d52d27ec2d8d675dcbcfc5ab7b540a5"
+}
