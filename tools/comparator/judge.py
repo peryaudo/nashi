@@ -5,6 +5,7 @@ Finds the probes, classifies each as PASS / FAIL / NO_GOLDEN / QUARANTINED / TRA
 conformance/STATUS.json and the lists of passing probes, and evaluates the ratchet and the
 merge gate. The layout and the document formats are described in tools/comparator/README.md.
 """
+import errno
 import fcntl
 import hashlib
 import json
@@ -139,7 +140,7 @@ def discover(root, kind, required=True):
                 raise ConformError("%s cannot be examined: %s" % (where(kind, here, False), error.strerror))
             if link:
                 raise ConformError("%s is a symbolic link; probes are files of the tree itself" % where(kind, here, False))
-            named_swift = entry.name.lower().endswith(SUFFIX)
+            named_swift = entry.name.casefold().endswith(SUFFIX)
             if not is_directory and not named_swift:
                 continue
             if len(spellings[entry.name.casefold()]) > 1:
@@ -237,11 +238,43 @@ def read_text(base, parts):
 ABSENT = object()
 
 
-def load_document(base, parts, side):
+def other_spelling(base, parts):
+    """None, or (the name looked up, the names found) for the first directory on the way from
+    `base` to `parts` that holds an entry whose name differs from the one looked up only in
+    letter case. Which of the two is meant cannot be told, whether or not the name looked up is
+    there too. Only names are read: below `base` no symbolic link is followed, and a directory
+    that is missing or is not one is left for `read_bytes` to report."""
+    path = base
+    for index, part in enumerate(parts):
+        try:
+            handle = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC | (os.O_NOFOLLOW if index else 0))
+        except (FileNotFoundError, NotADirectoryError):
+            return None
+        except OSError as error:
+            if error.errno == errno.ELOOP:
+                return None
+            raise
+        try:
+            others = sorted(name for name in os.listdir(handle) if name != part and name.casefold() == part.casefold())
+        finally:
+            os.close(handle)
+        if others:
+            return part, others
+        path = os.path.join(path, part)
+    return None
+
+
+def load_document(base, fixed, parts, side, secret=False):
     """A golden or a Linux result as (document, None), (ABSENT, None) if there is none, or
-    (None, why it cannot be read). A document may itself be null."""
+    (None, why it cannot be used). A document may itself be null. `parts` is the path of the
+    document below the directory `fixed` of `base`; an entry on that path under another spelling
+    of its name makes the document unusable, and a `secret` path (the holdout's) is not named."""
     try:
-        text = read_text(base, parts)
+        twin = other_spelling(os.path.join(base, *fixed), parts)
+        if twin:
+            named = "" if secret else " (%s for %s)" % (", ".join(twin[1]), twin[0])
+            return None, "the %s cannot be read: another entry differs from a name on its path only in letter case%s" % (side, named)
+        text = read_text(base, fixed + parts)
         return (ABSENT, None) if text is None else (compare.loads(text), None)
     except (OSError, ValueError, RecursionError) as error:
         return None, "the %s cannot be read: %s" % (side, getattr(error, "strerror", None) or error)
@@ -275,7 +308,8 @@ def judge_probe(root, kind, probe_id, quarantine, results_dir):
     if probe_id in quarantine:
         return QUARANTINED, []
     name = tuple(probe_id.split("/"))
-    golden, unreadable = load_document(root, GOLDEN_DIRS[kind] + name[:2] + (name[2] + ".json",), "golden")
+    document = name[:2] + (name[2] + ".json",)
+    golden, unreadable = load_document(root, GOLDEN_DIRS[kind], document, "golden", secret=kind == HOLDOUT)
     if golden is ABSENT:
         return NO_GOLDEN, []
     try:
@@ -296,7 +330,7 @@ def judge_probe(root, kind, probe_id, quarantine, results_dir):
         compare.golden_records(golden)
     except compare.Malformed as error:
         return FAIL, ["malformed %s" % error]
-    actual, unreadable = load_document(results_dir, RESULT_DIRS[kind] + name[:2] + (name[2] + ".json",), "Linux result")
+    actual, unreadable = load_document(results_dir, (), RESULT_DIRS[kind] + document, "Linux result", secret=kind == HOLDOUT)
     if unreadable:
         return FAIL, [unreadable]
     if actual is ABSENT:
