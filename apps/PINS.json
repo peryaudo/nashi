@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "apps": [
+    {
+      "index": 1,
+      "name": "syncups",
+      "repository": "pointfreeco/syncups",
+      "status": "pinned",
+      "commit": "170bc1ad7b0ec1e64606d7c45c54456a0f26b04c"
+    },
+    {
+      "index": 2,
+      "name": "clean-architecture-swiftui",
+      "repository": "nalexn/clean-architecture-swiftui",
+      "status": "pinned",
+      "commit": "9eca97b8cfff96a14084b564b1fefd949c93d232"
+    },
+    {
+      "index": 3,
+      "name": "sample-food-truck",
+      "repository": "apple/sample-food-truck",
+      "status": "pinned",
+      "commit": "3954a769e99f3cc53297d94f2b960ceb2665b3d6"
+    },
+    {
+      "index": 4,
+      "name": "dimeApp",
+      "repository": "rarfell/dimeApp",
+      "status": "pinned",
+      "commit": "300b6286b9a74e7d9d7ca5aa63902f540a9b20fe"
+    },
+    {
+      "index": 5,
+      "name": "sample-backyard-birds",
+      "repository": "apple/sample-backyard-birds",
+      "status": "pinned",
+      "commit": "1843d5655bf884b501e2889ad9862ec58978fdbe"
+    },
+    {
+      "index": 6,
+      "name": "Hackers",
+      "repository": "weiran/Hackers",
+      "status": "pinned",
+      "commit": "bac24ea7bd86307c3fef26626dd348d71f38aae6"
+    },
+    {
+      "index": 7,
+      "name": "nos",
+      "repository": "planetary-social/nos",
+      "status": "pinned",
+      "commit": "0ea8218450de1000e75bf12e21dccbfbbbdb4913"
+    },
+    {
+      "index": 8,
+      "name": "IceCubesApp",
+      "repository": "Dimillian/IceCubesApp",
+      "status": "pinned",
+      "commit": "98098b9c4b5928f89f338203193c2bf40ab7f38c"
+    },
+    {
+      "index": 9,
+      "name": "damus",
+      "repository": "damus-io/damus",
+      "status": "pinned",
+      "commit": "4a94f666d7e159e380e10b4dbbb2967d1688709e"
+    },
+    {
+      "index": 10,
+      "name": "mlem",
+      "repository": "mlemgroup/mlem",
+      "status": "pinned",
+      "commit": "69e3081344c59805c167db92522cacd206c9ff6a"
+    },
+    {
+      "index": 11,
+      "name": "Tofu",
+      "repository": "calleluks/Tofu",
+      "status": "pinned",
+      "commit": "efacfc52a01db20d299cfa67e2c5e98a4f7d0896"
+    },
+    {
+      "index": 12,
+      "name": "raivo-otp-ios-application",
+      "repository": "raivo-otp/ios-application",
+      "status": "pinned",
+      "commit": "8ea4901b49996b9237d8e937aa2fa14890f2d43d"
+    },
+    {
+      "index": 13,
+      "name": "Bark",
+      "repository": "Finb/Bark",
+      "status": "pinned",
+      "commit": "a5c1cf5e0ff273c04d252d71c78b58f149e7c274"
+    },
+    {
+      "index": 14,
+      "name": "nextcloud-ios",
+      "repository": "nextcloud/ios",
+      "status": "pinned",
+      "commit": "21dd058f29c4caf83847cc7486e8b3168e2b9294"
+    },
+    {
+      "index": 15,
+      "name": "mastodon-ios",
+      "repository": "mastodon/mastodon-ios",
+      "status": "pinned",
+      "commit": "2c165fcf91318b2b95643fcdd3c6f2dc3ca8dfd0"
+    },
+    {
+      "index": 16,
+      "name": "BookPlayer",
+      "repository": "TortugaPower/BookPlayer",
+      "status": "pinned",
+      "commit": "ef291a71670cd6cb8b68e4715acb6b4f36659538"
+    },
+    {
+      "index": 17,
+      "name": "NetNewsWire",
+      "repository": "Ranchero-Software/NetNewsWire",
+      "status": "pinned",
+      "commit": "cea2aeccf088020179e8455382a9b7728c7ff4f5"
+    },
+    {
+      "index": 18,
+      "name": "pocket-casts-ios",
+      "repository": "Automattic/pocket-casts-ios",
+      "status": "pinned",
+      "commit": "5090c4447bca907efe4d72101293f0ba4c1214a2"
+    },
+    {
+      "index": 19,
+      "name": "kickstarter-ios-oss",
+      "repository": "kickstarter/ios-oss",
+      "status": "pinned",
+      "commit": "2c710dec9ec2e96f3739a42078c77c7306d1f066"
+    },
+    {
+      "index": 20,
+      "name": "firefox-ios",
+      "repository": "mozilla-mobile/firefox-ios",
+      "status": "pinned",
+      "commit": "d1d60f1066993896af9778130ce3fb56ee87cfdd"
+    }
+  ]
+}

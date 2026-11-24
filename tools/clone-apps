@@ -1,0 +1,1235 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Clone the 20 TARGET_APPS at pinned commits (PROMPT.md §9.2, §9.1 M1).
+
+    tools/clone-apps [<name>...]            clone the apps (all, or those named) and pin new ones
+    tools/clone-apps --check                check apps/PINS.json and the clones that are there
+    tools/clone-apps --verify               --check, and every pinned app is cloned and unmodified
+    tools/clone-apps --remove <name> --reason <text>   take an app out of the targets
+    tools/clone-apps --root <dir>           use <dir> instead of this repository
+    tools/clone-apps --self-test            run the unit tests
+
+The list of apps is TARGET_APPS below, in the order of PROMPT.md §9.2; the self-test compares it
+with that section. An app's source goes to apps/<name>/src, which git ignores, and nowhere else:
+no app source enters this repository.
+
+apps/PINS.json (schema 1)
+-------------------------
+This docstring is the one statement of the file's format, for this tool and for every reader
+(tools/api-usage, the app workflows); its number rises with every incompatible change.
+
+    {"schema": 1, "apps": [<entry>, ... 20 entries, in the order of §9.2]}
+
+Every entry has `index` (1 to 20), `name` (the directory below apps/), `repository` (owner/name
+on github.com), and `status`, and by status:
+
+- `pinned`: `commit`, the 40 lower-case hexadecimal digits of the commit the app was at when it
+  was first cloned. The tool never changes it afterwards.
+- `removed`: `reason`, one line; and `commit` if the app had been pinned. The app counts in the
+  denominator of 20 and is cloned no more. docs/known-gaps.md must name its repository.
+- `unpinned`: not cloned yet. Only a run that was interrupted or failed leaves this; --check
+  fails on it.
+
+Cloning
+-------
+A new app is pinned to the commit its default branch has at that moment. A pinned app is fetched
+at exactly its pin. The clone is shallow (that one commit), has no remote, and takes neither
+submodules nor Git LFS objects. The pin is written once the checkout is at that commit.
+
+What a run finds at apps/<name>/src decides what it does, and it never deletes or moves anything:
+
+- nothing, or an empty directory: clone;
+- a repository without a checked-out commit (an earlier run stopped midway): continue it;
+- a repository at the pin with no tracked file changed: `present`, with no network access;
+- a repository at another commit, one with tracked files changed, or one where no commit is
+  pinned: the app fails; move the directory away and run again;
+- anything else (a symbolic link, a file, a directory that is no repository): the app fails.
+
+One app failing does not stop the others; the exit status is 1 when any failed.
+
+--check
+-------
+What `make check` runs, without network access. It fails when apps/PINS.json is missing, is not
+a regular file, is over 1 MiB, is not the JSON described above (a repeated key, a missing or
+extra key, a wrong order, a commit that is not 40 lower-case hexadecimal digits), holds an
+unpinned app, or holds a removed app that docs/known-gaps.md does not name; when git tracks a
+path at or below an apps/<name>/src, or does not ignore one; and when a clone that is there is
+not at its pin. Clones that are absent pass (a fresh checkout has none); --verify fails on them
+too, and on tracked files changed in a clone.
+
+Exit status: 0; 1 for an app or a check that failed; 2 for a wrong command line; 3 when the tool
+itself could not do its work (git missing, an unreadable directory), reported as
+`clone-apps: cannot ...` or `clone-apps: internal error (...)`, never as a verdict.
+"""
+import argparse
+import json
+import os
+import re
+import stat
+import subprocess
+import sys
+import tempfile
+import unittest
+import unittest.mock
+
+SCHEMA = 1
+MAX_PINS_BYTES = 1024 * 1024
+MAX_REASON = 500
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PINS = "apps/PINS.json"
+KNOWN_GAPS = "docs/known-gaps.md"
+COMMIT = re.compile(r"[0-9a-f]{40}\Z")
+NETWORK_TIMEOUT = 3600
+LOCAL_TIMEOUT = 600
+
+# (name, repository), in the order of PROMPT.md §9.2. A name is the repository's own name, with
+# the owner in front where the repository's name alone does not say which app it is.
+TARGET_APPS = (
+    ("syncups", "pointfreeco/syncups"),
+    ("clean-architecture-swiftui", "nalexn/clean-architecture-swiftui"),
+    ("sample-food-truck", "apple/sample-food-truck"),
+    ("dimeApp", "rarfell/dimeApp"),
+    ("sample-backyard-birds", "apple/sample-backyard-birds"),
+    ("Hackers", "weiran/Hackers"),
+    ("nos", "planetary-social/nos"),
+    ("IceCubesApp", "Dimillian/IceCubesApp"),
+    ("damus", "damus-io/damus"),
+    ("mlem", "mlemgroup/mlem"),
+    ("Tofu", "calleluks/Tofu"),
+    ("raivo-otp-ios-application", "raivo-otp/ios-application"),
+    ("Bark", "Finb/Bark"),
+    ("nextcloud-ios", "nextcloud/ios"),
+    ("mastodon-ios", "mastodon/mastodon-ios"),
+    ("BookPlayer", "TortugaPower/BookPlayer"),
+    ("NetNewsWire", "Ranchero-Software/NetNewsWire"),
+    ("pocket-casts-ios", "Automattic/pocket-casts-ios"),
+    ("kickstarter-ios-oss", "kickstarter/ios-oss"),
+    ("firefox-ios", "mozilla-mobile/firefox-ios"),
+)
+
+
+def github_url(repository):
+    return "https://github.com/%s.git" % repository
+
+
+class Failed(Exception):
+    """One app, or one check, failed: a verdict."""
+
+
+class ToolError(Exception):
+    """The tool could not do its work: no verdict."""
+
+
+def one_line(message):
+    return "".join(c if c.isprintable() else "\\u{%x}" % ord(c) for c in message)
+
+
+def say(stream, message):
+    if stream is None:
+        return
+    stream.write("clone-apps: %s\n" % one_line(message))
+    stream.flush()
+
+
+def last_line(text):
+    lines = [line for line in text.strip().splitlines() if line.strip()]
+    return one_line(lines[-1].strip())[:300] if lines else "no message"
+
+
+def clean_environment():
+    """The environment without the variables that would point git at another repository."""
+    environment = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    environment["GIT_TERMINAL_PROMPT"] = "0"
+    environment["LC_ALL"] = "C"
+    return environment
+
+
+def run_git(arguments, cwd, timeout):
+    """git's (exit status, standard output, standard error); a ToolError when it cannot be run."""
+    command = ["git", "-c", "core.hooksPath=/dev/null", "-c", "credential.helper=", "-c", "core.fsmonitor=false",
+               "-c", "advice.detachedHead=false", "-c", "init.defaultBranch=main"] + list(arguments)
+    try:
+        done = subprocess.run(command, cwd=cwd, env=clean_environment(), stdin=subprocess.DEVNULL,
+                              capture_output=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return 124, "", "timed out after %d seconds" % timeout
+    except OSError as error:
+        raise ToolError("cannot run git (%s)" % type(error).__name__)
+    return done.returncode, done.stdout.decode("utf-8", "replace"), done.stderr.decode("utf-8", "replace")
+
+
+def kind_of(path):
+    """'absent', 'directory', 'file', 'link', or 'other', without following a link."""
+    try:
+        mode = os.lstat(path).st_mode
+    except FileNotFoundError:
+        return "absent"
+    except OSError as error:
+        raise ToolError("cannot examine %s (%s)" % (path, type(error).__name__))
+    if stat.S_ISLNK(mode):
+        return "link"
+    if stat.S_ISDIR(mode):
+        return "directory"
+    if stat.S_ISREG(mode):
+        return "file"
+    return "other"
+
+
+class Apps:
+    """The apps of one tree: `root` holds apps/, `table` is ((name, repository), ...)."""
+
+    def __init__(self, root, table=None, url_of=None):
+        self.root = os.path.abspath(root)
+        self.table = TARGET_APPS if table is None else table
+        self.url_of = github_url if url_of is None else url_of
+
+    # --- apps/PINS.json
+
+    def blank(self):
+        return [{"index": i + 1, "name": name, "repository": repository, "status": "unpinned"}
+                for i, (name, repository) in enumerate(self.table)]
+
+    def read_pins(self, missing_is_blank):
+        """The entries of apps/PINS.json; Failed when the file is not what the docstring describes."""
+        path = os.path.join(self.root, PINS)
+        for directory in ("apps",):
+            kind = kind_of(os.path.join(self.root, directory))
+            if kind not in ("absent", "directory"):
+                raise Failed("%s is not a directory (%s)" % (directory, kind))
+        kind = kind_of(path)
+        if kind == "absent":
+            if missing_is_blank:
+                return self.blank()
+            raise Failed("%s is missing; run tools/clone-apps" % PINS)
+        if kind != "file":
+            raise Failed("%s is not a regular file (%s)" % (PINS, kind))
+        try:
+            handle = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+            with os.fdopen(handle, "rb") as f:
+                data = f.read(MAX_PINS_BYTES + 1)
+        except OSError as error:
+            raise Failed("%s cannot be read (%s)" % (PINS, type(error).__name__))
+        if len(data) > MAX_PINS_BYTES:
+            raise Failed("%s is over %d bytes" % (PINS, MAX_PINS_BYTES))
+
+        def no_repeats(pairs):
+            keys = [k for k, _ in pairs]
+            for key in keys:
+                if keys.count(key) > 1:
+                    raise ValueError("the key %r is repeated" % key)
+            return dict(pairs)
+
+        def no_constant(name):
+            raise ValueError("%s is not JSON" % name)
+
+        try:
+            document = json.loads(data.decode("utf-8"), object_pairs_hook=no_repeats, parse_constant=no_constant)
+        except (ValueError, RecursionError) as error:
+            raise Failed("%s is not valid JSON (%s)" % (PINS, str(error)[:200]))
+        return self.validated(document)
+
+    def validated(self, document):
+        def bad(message):
+            return Failed("%s: %s" % (PINS, message))
+
+        if not isinstance(document, dict) or sorted(document) != ["apps", "schema"]:
+            raise bad("the document must be an object with exactly the keys schema and apps")
+        if type(document["schema"]) is not int or document["schema"] != SCHEMA:
+            raise bad("schema must be %d" % SCHEMA)
+        entries = document["apps"]
+        if not isinstance(entries, list) or len(entries) != len(self.table):
+            raise bad("apps must be a list of the %d target apps" % len(self.table))
+        for i, ((name, repository), entry) in enumerate(zip(self.table, entries)):
+            where = "entry %d" % (i + 1)
+            if not isinstance(entry, dict):
+                raise bad("%s is not an object" % where)
+            if type(entry.get("index")) is not int or entry["index"] != i + 1:
+                raise bad("%s must have index %d" % (where, i + 1))
+            if entry.get("name") != name or entry.get("repository") != repository:
+                raise bad("%s must be %s (%s), in the order of PROMPT.md §9.2" % (where, name, repository))
+            status = entry.get("status")
+            if not isinstance(status, str) or status not in ("pinned", "removed", "unpinned"):
+                raise bad("%s (%s) has no status of pinned, removed, or unpinned" % (where, name))
+            required = {"index", "name", "repository", "status"}
+            optional = set()
+            if status == "pinned":
+                required.add("commit")
+            if status == "removed":
+                required.add("reason")
+                optional.add("commit")
+            keys = set(entry)
+            if not required <= keys or not keys <= required | optional:
+                raise bad("%s (%s) must have the keys %s%s" % (
+                    where, name, ", ".join(sorted(required)),
+                    " and may have " + ", ".join(sorted(optional)) if optional else ""))
+            if "commit" in entry and not (isinstance(entry["commit"], str) and COMMIT.match(entry["commit"])):
+                raise bad("%s (%s) has a commit that is not 40 lower-case hexadecimal digits" % (where, name))
+            if status == "removed" and not valid_reason(entry["reason"]):
+                raise bad("%s (%s) needs a reason of one line, at most %d characters" % (where, name, MAX_REASON))
+        return entries
+
+    def write_pins(self, entries):
+        self.validated({"schema": SCHEMA, "apps": entries})
+        ordered = []
+        for entry in entries:
+            ordered.append({k: entry[k] for k in ("index", "name", "repository", "status", "commit", "reason")
+                            if k in entry})
+        data = (json.dumps({"schema": SCHEMA, "apps": ordered}, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+        directory = os.path.join(self.root, "apps")
+        try:
+            os.makedirs(directory, exist_ok=True)
+            mask = os.umask(0)
+            os.umask(mask)
+            handle, temporary = tempfile.mkstemp(dir=directory, prefix=".PINS-")
+            try:
+                with os.fdopen(handle, "wb") as f:
+                    f.write(data)
+                    f.flush()
+                    os.fsync(f.fileno())
+                os.chmod(temporary, 0o666 & ~mask)
+                os.replace(temporary, os.path.join(self.root, PINS))
+            except BaseException:
+                try:
+                    os.unlink(temporary)
+                except OSError:
+                    pass
+                raise
+        except OSError as error:
+            raise ToolError("cannot write %s (%s)" % (PINS, type(error).__name__))
+
+    # --- one clone
+
+    def source(self, name):
+        return os.path.join(self.root, "apps", name, "src")
+
+    def in_clone(self, name, *arguments, timeout=LOCAL_TIMEOUT):
+        """git in the clone and in no other repository, whatever directory encloses it."""
+        source = self.source(name)
+        return run_git(["--git-dir=" + os.path.join(source, ".git"), "--work-tree=" + source] + list(arguments),
+                       source, timeout)
+
+    def place(self, name):
+        """'absent' or 'directory' for apps/<name>/src; Failed when it, or a directory above it, is neither."""
+        for path, label in ((os.path.join(self.root, "apps"), "apps"),
+                            (os.path.join(self.root, "apps", name), "apps/%s" % name)):
+            kind = kind_of(path)
+            if kind == "absent":
+                return "absent"
+            if kind != "directory":
+                raise Failed("%s is not a directory (%s)" % (label, kind))
+        kind = kind_of(self.source(name))
+        if kind not in ("absent", "directory"):
+            raise Failed("apps/%s/src is not a directory (%s); nothing was changed" % (name, kind))
+        return kind
+
+    def state(self, name):
+        """('absent', None), ('partial', None), or ('at', <commit>); Failed for anything else."""
+        shown = "apps/%s/src" % name
+        source = self.source(name)
+        if self.place(name) == "absent":
+            return "absent", None
+        try:
+            empty = not os.listdir(source)
+        except OSError as error:
+            raise ToolError("cannot list %s (%s)" % (shown, type(error).__name__))
+        if empty:
+            return "absent", None
+        if kind_of(os.path.join(source, ".git")) != "directory":
+            raise Failed("%s is not empty and is not a clone made by this tool; move it away and run again" % shown)
+        status, out, err = self.in_clone(name, "rev-parse", "--verify", "--quiet", "HEAD^{commit}")
+        if status == 1 and not out.strip():
+            return "partial", None
+        if status != 0 or not COMMIT.match(out.strip()):
+            raise Failed("%s cannot be read as a repository (%s); move it away and run again" % (shown, last_line(err)))
+        return "at", out.strip()
+
+    def unmodified(self, name):
+        status, out, err = self.in_clone(name, "status", "--porcelain", "--untracked-files=no")
+        if status != 0:
+            raise Failed("apps/%s/src: git status failed (%s)" % (name, last_line(err)))
+        if out.strip():
+            raise Failed("apps/%s/src has %d tracked files changed; the source must stay unmodified, "
+                         "so move the directory away and run again" % (name, len(out.strip().splitlines())))
+
+    def remote_head(self, repository):
+        url = self.url_of(repository)
+        status, out, err = run_git(["ls-remote", "--exit-code", url, "HEAD"], self.root, 300)
+        lines = out.splitlines()
+        if status != 0 or len(lines) != 1:
+            raise Failed("%s cannot be obtained: git ls-remote failed (%s)" % (repository, last_line(err)))
+        commit, _, ref = lines[0].partition("\t")
+        if ref != "HEAD" or not COMMIT.match(commit):
+            raise Failed("%s cannot be obtained: git ls-remote gave no commit for HEAD" % repository)
+        return commit
+
+    def fetch(self, name, repository, commit):
+        """Bring apps/<name>/src, absent or partial, to `commit`."""
+        source = self.source(name)
+        try:
+            os.makedirs(source, exist_ok=True)
+        except OSError as error:
+            raise ToolError("cannot create apps/%s/src (%s)" % (name, type(error).__name__))
+        status, _, err = run_git(["init", "--quiet", "--template=", source], self.root, LOCAL_TIMEOUT)
+        if status != 0:
+            raise Failed("apps/%s/src: git init failed (%s)" % (name, last_line(err)))
+        status, _, err = self.in_clone(name, "fetch", "--quiet", "--depth", "1", "--no-tags", "--no-recurse-submodules",
+                                       self.url_of(repository), commit, timeout=NETWORK_TIMEOUT)
+        if status != 0:
+            raise Failed("%s cannot be obtained at %s: git fetch failed (%s)" % (repository, commit, last_line(err)))
+        status, _, err = self.in_clone(name, "checkout", "--quiet", "--detach", "--force", commit,
+                                       timeout=NETWORK_TIMEOUT)
+        if status != 0:
+            raise Failed("apps/%s/src: git checkout of %s failed (%s)" % (name, commit, last_line(err)))
+        state, head = self.state(name)
+        if (state, head) != ("at", commit):
+            raise Failed("apps/%s/src is not at %s after the checkout" % (name, commit))
+
+    def obtain(self, entry, entries):
+        """Clone or confirm one app; the word that says what was done."""
+        name, repository = entry["name"], entry["repository"]
+        if entry["status"] == "removed":
+            return "removed"
+        state, head = self.state(name)
+        away = "move apps/%s/src away and run again" % name
+        if entry["status"] == "pinned":
+            pin = entry["commit"]
+            if state == "at":
+                if head != pin:
+                    raise Failed("apps/%s/src is at %s, not at the pinned %s; %s" % (name, head, pin, away))
+                self.unmodified(name)
+                return "present"
+            self.fetch(name, repository, pin)
+            return "restored"
+        if state == "at":
+            raise Failed("apps/%s/src is a clone at %s but no commit is pinned for it; %s" % (name, head, away))
+        commit = self.remote_head(repository)
+        self.fetch(name, repository, commit)
+        entry["status"] = "pinned"
+        entry["commit"] = commit
+        self.write_pins(entries)
+        return "cloned"
+
+    # --- commands
+
+    def clone(self, names, out, err):
+        entries = self.read_pins(missing_is_blank=True)
+        known = [name for name, _ in self.table]
+        for name in names:
+            if name not in known:
+                raise Failed("%s is not a target app; the names are: %s" % (name, " ".join(known)))
+        failures = 0
+        for entry in entries:
+            if names and entry["name"] not in names:
+                continue
+            try:
+                word = self.obtain(entry, entries)
+            except Failed as failure:
+                failures += 1
+                say(err, "FAILED %s: %s" % (entry["name"], failure))
+                continue
+            say(out, "%s %s %s" % (word, entry["name"], entry.get("commit", "-")))
+        if failures:
+            say(err, "%d of %d apps failed" % (failures, len(names) if names else len(entries)))
+            return 1
+        say(out, "OK " + self.counts(entries))
+        return 0
+
+    @staticmethod
+    def counts(entries):
+        tally = [sum(1 for e in entries if e["status"] == s) for s in ("pinned", "removed", "unpinned")]
+        return "%d apps: %d pinned, %d removed, %d unpinned" % (len(entries), tally[0], tally[1], tally[2])
+
+    def tracked(self):
+        """Errors for app source that git tracks."""
+        errors = []
+        status, out, err = run_git(["-C", self.root, "ls-files", "-z", "--", "apps"], self.root, LOCAL_TIMEOUT)
+        if status != 0:
+            raise ToolError("cannot list the tracked files of %s (%s)" % (self.root, last_line(err)))
+        for path in out.split("\0"):
+            parts = path.split("/")
+            if len(parts) >= 3 and parts[0] == "apps" and parts[2] == "src":
+                errors.append("git tracks %s; app source must not be in this repository" % path)
+        return errors
+
+    def ignored(self, name):
+        """Failed when git would take up a file below apps/<name>/src."""
+        self.place(name)
+        path = "apps/%s/src/file" % name
+        status, _, err = run_git(["-C", self.root, "check-ignore", "--quiet", "--no-index", path], self.root,
+                                 LOCAL_TIMEOUT)
+        if status == 1:
+            raise Failed("git does not ignore apps/%s/src" % name)
+        if status != 0:
+            raise ToolError("cannot ask git whether %s is ignored (%s)" % (path, last_line(err)))
+
+    def named_in_known_gaps(self, repository):
+        path = os.path.join(self.root, KNOWN_GAPS)
+        if kind_of(path) != "file":
+            raise Failed("%s is missing or not a regular file" % KNOWN_GAPS)
+        try:
+            with open(path, encoding="utf-8") as f:
+                text = f.read()
+        except (OSError, UnicodeDecodeError) as error:
+            raise Failed("%s cannot be read (%s)" % (KNOWN_GAPS, type(error).__name__))
+        return re.search(r"(?<![\w./-])%s(?![\w/-])(?!\.\w)" % re.escape(repository), text) is not None
+
+    def check(self, need_clones, out, err):
+        errors = []
+        entries = self.read_pins(missing_is_blank=False)
+        errors.extend(self.tracked())
+        present = 0
+        for entry in entries:
+            name = entry["name"]
+            try:
+                self.ignored(name)
+                if entry["status"] == "unpinned":
+                    raise Failed("%s is not pinned; run tools/clone-apps" % name)
+                if entry["status"] == "removed":
+                    if not self.named_in_known_gaps(entry["repository"]):
+                        raise Failed("%s is removed but %s does not name %s" % (name, KNOWN_GAPS, entry["repository"]))
+                    continue
+                state, head = self.state(name)
+                if state == "absent":
+                    if need_clones:
+                        raise Failed("apps/%s/src is not there; run tools/clone-apps" % name)
+                    continue
+                if state == "partial":
+                    raise Failed("apps/%s/src is an unfinished clone; run tools/clone-apps" % name)
+                if head != entry["commit"]:
+                    raise Failed("apps/%s/src is at %s, not at the pinned %s" % (name, head, entry["commit"]))
+                if need_clones:
+                    self.unmodified(name)
+                present += 1
+            except Failed as failure:
+                errors.append(str(failure))
+        if errors:
+            for error in errors:
+                say(err, error)
+            return 1
+        say(out, "OK %s; %d clones present" % (self.counts(entries), present))
+        return 0
+
+    def remove(self, name, reason, out, err):
+        if not valid_reason(reason):
+            raise Failed("--reason must be one line of at most %d characters" % MAX_REASON)
+        entries = self.read_pins(missing_is_blank=True)
+        found = [entry for entry in entries if entry["name"] == name]
+        if not found:
+            raise Failed("%s is not a target app" % name)
+        entry = found[0]
+        if not self.named_in_known_gaps(entry["repository"]):
+            raise Failed("write the reason in %s first, naming %s (PROMPT.md §9.2)" % (KNOWN_GAPS, entry["repository"]))
+        entry["status"] = "removed"
+        entry["reason"] = reason
+        self.write_pins(entries)
+        say(out, "removed %s; apps/%s/src, if there, was left as it is" % (name, name))
+        return 0
+
+
+def valid_reason(reason):
+    return (isinstance(reason, str) and 0 < len(reason) <= MAX_REASON and reason == reason.strip()
+            and all(c.isprintable() for c in reason))
+
+
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        say(sys.stderr, "error: " + message)
+        sys.exit(2)
+
+
+def main(argv, out=None, err=None):
+    out = sys.stdout if out is None else out
+    err = sys.stderr if err is None else err
+    parser = Parser(prog="clone-apps", description="Clone the TARGET_APPS at pinned commits (PROMPT.md §9.2).",
+                    allow_abbrev=False)
+    parser.add_argument("names", nargs="*")
+    parser.add_argument("--root", default=ROOT)
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--remove")
+    parser.add_argument("--reason")
+    parser.add_argument("--self-test", action="store_true")
+    options = parser.parse_args(argv)
+    if options.self_test:
+        if argv != ["--self-test"]:
+            parser.error("--self-test takes no other argument")
+        suite = unittest.defaultTestLoader.loadTestsFromTestCase(SelfTest)
+        result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)
+        return 0 if result.testsRun and not result.skipped and result.wasSuccessful() else 1
+    if options.root == "":
+        parser.error("--root needs the path of a directory")
+    modes = [options.check, options.verify, options.remove is not None]
+    if sum(modes) > 1:
+        parser.error("--check, --verify, and --remove do not go together")
+    if (options.check or options.verify or options.remove is not None) and options.names:
+        parser.error("--check, --verify, and --remove take no app names")
+    if (options.remove is None) != (options.reason is None):
+        parser.error("--remove and --reason go together")
+    if kind_of(options.root) != "directory":
+        parser.error("--root is not a directory")
+    apps = Apps(options.root)
+    try:
+        if options.remove is not None:
+            return apps.remove(options.remove, options.reason, out, err)
+        if options.check or options.verify:
+            return apps.check(options.verify, out, err)
+        return apps.clone(options.names, out, err)
+    except Failed as failure:
+        say(err, str(failure))
+        return 1
+
+
+def run(argv):
+    """main, with a failure of the tool itself reported under a status of its own."""
+    try:
+        return main(argv)
+    except ToolError as error:
+        say(sys.stderr, str(error))
+        return 3
+    except Exception as error:  # the top level: a failure of this tool is no verdict on the apps
+        say(sys.stderr, "internal error (%s)" % type(error).__name__)
+        return 3
+
+
+class SelfTest(unittest.TestCase):
+    TABLE = (("alpha", "one/alpha"), ("ios", "two/ios"), ("gamma", "three/gamma"))
+
+    def setUp(self):
+        holder = tempfile.TemporaryDirectory(prefix="nashi-clone-apps-")
+        self.addCleanup(holder.cleanup)
+        self.top = os.path.realpath(holder.name)
+        self.root = os.path.join(self.top, "root")
+        os.makedirs(os.path.join(self.root, "docs"))
+        self.write(".gitignore", "apps/*/src/\n")
+        self.write(KNOWN_GAPS, "# Known gaps\n")
+        self.outer("init", "--quiet")
+        self.outer("add", ".gitignore", KNOWN_GAPS)
+        self.outer("commit", "--quiet", "-m", "start")
+        self.remotes = {}
+        for _, repository in self.TABLE:
+            self.remote_commit(repository, "App.swift", "// %s 1\n" % repository)
+        self.apps = Apps(self.root, self.TABLE, self.url_of)
+
+    # --- fixtures
+
+    def url_of(self, repository):
+        return "file://" + os.path.join(self.top, "remotes", repository)
+
+    def raw_git(self, cwd, *arguments):
+        done = subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                               "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false",
+                               "-c", "init.defaultBranch=main"] + list(arguments),
+                              cwd=cwd, env=clean_environment(), capture_output=True, text=True, timeout=120)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        return done.stdout.strip()
+
+    def outer(self, *arguments):
+        return self.raw_git(self.root, *arguments)
+
+    def write(self, relative, text):
+        path = os.path.join(self.root, relative)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text)
+
+    def remote_commit(self, repository, file, text):
+        """Add a commit to the fake remote of `repository`; its id."""
+        directory = os.path.join(self.top, "remotes", repository)
+        if not os.path.isdir(directory):
+            os.makedirs(directory)
+            self.raw_git(directory, "init", "--quiet")
+            self.raw_git(directory, "config", "uploadpack.allowAnySHA1InWant", "true")
+        with open(os.path.join(directory, file), "w", encoding="utf-8") as f:
+            f.write(text)
+        self.raw_git(directory, "add", file)
+        self.raw_git(directory, "commit", "--quiet", "-m", "change")
+        commit = self.raw_git(directory, "rev-parse", "HEAD")
+        self.remotes[repository] = commit
+        return commit
+
+    def call(self, method, *arguments):
+        """(exit status, standard output lines, standard error lines) of one command of self.apps."""
+        import io
+        out, err = io.StringIO(), io.StringIO()
+        try:
+            status = getattr(self.apps, method)(*arguments, out, err)
+        except Failed as failure:
+            say(err, str(failure))
+            status = 1
+        return status, out.getvalue().splitlines(), err.getvalue().splitlines()
+
+    def clone_all(self):
+        status, out, err = self.call("clone", [])
+        self.assertEqual((status, err), (0, []), out)
+        return out
+
+    def pins(self):
+        with open(os.path.join(self.root, PINS), encoding="utf-8") as f:
+            return json.load(f)
+
+    def pins_bytes(self):
+        with open(os.path.join(self.root, PINS), "rb") as f:
+            return f.read()
+
+    def put_pins(self, document):
+        self.write(PINS, document if isinstance(document, str) else json.dumps(document))
+
+    def head(self, name):
+        source = os.path.join(self.root, "apps", name, "src")
+        return self.raw_git(source, "--git-dir=" + os.path.join(source, ".git"), "rev-parse", "HEAD")
+
+    def read_source(self, name, file="App.swift"):
+        with open(os.path.join(self.root, "apps", name, "src", file), encoding="utf-8") as f:
+            return f.read()
+
+    def good_document(self):
+        return {"schema": 1, "apps": [
+            {"index": i + 1, "name": name, "repository": repository, "status": "pinned",
+             "commit": self.remotes[repository]} for i, (name, repository) in enumerate(self.TABLE)]}
+
+    def check_fails_with(self, expected, method="check", argument=False):
+        status, out, err = self.call(method, argument)
+        self.assertEqual((status, out), (1, []))
+        self.assertEqual(err, ["clone-apps: " + line for line in expected])
+
+    # --- the list
+
+    def test_the_list_is_section_9_2_of_the_prompt_in_order(self):
+        with open(os.path.join(ROOT, "PROMPT.md"), encoding="utf-8") as f:
+            text = f.read()
+        section = text.split("\n### 9.2 TARGET_APPS (fixed)\n", 1)[1].split("\nEach app is pinned", 1)[0]
+        numbered = re.findall(r"^(\d+)\. (\S+)$", section, re.M)
+        self.assertEqual([int(n) for n, _ in numbered], list(range(1, 21)))
+        self.assertEqual([repository for _, repository in TARGET_APPS], [r for _, r in numbered])
+
+    def test_names_are_distinct_directories_on_any_file_system(self):
+        names = [name for name, _ in TARGET_APPS]
+        self.assertEqual(len({name.lower() for name in names}), 20)
+        for name, repository in TARGET_APPS:
+            self.assertRegex(name, r"\A[A-Za-z0-9][A-Za-z0-9-]*\Z")
+            self.assertTrue(name.lower().endswith(repository.split("/")[1].lower()), name)
+        self.assertEqual(github_url("nextcloud/ios"), "https://github.com/nextcloud/ios.git")
+        self.assertIs(Apps(self.root).table, TARGET_APPS)
+        self.assertIs(Apps(self.root).url_of, github_url)
+
+    # --- cloning and pinning
+
+    def test_a_first_run_clones_every_app_and_pins_the_commit_it_got(self):
+        out = self.clone_all()
+        self.assertEqual(out, ["clone-apps: cloned %s %s" % (name, self.remotes[repository])
+                               for name, repository in self.TABLE]
+                         + ["clone-apps: OK 3 apps: 3 pinned, 0 removed, 0 unpinned"])
+        self.assertEqual(self.pins(), self.good_document())
+        for name, repository in self.TABLE:
+            self.assertEqual(self.head(name), self.remotes[repository])
+            self.assertEqual(self.read_source(name), "// %s 1\n" % repository)
+        self.assertTrue(self.pins_bytes().endswith(b"}\n"))
+        self.assertEqual(sorted(os.listdir(os.path.join(self.root, "apps"))), ["PINS.json", "alpha", "gamma", "ios"])
+
+    def test_the_clone_has_no_remote_and_the_outer_repository_is_untouched(self):
+        before = self.outer("rev-parse", "HEAD")
+        with unittest.mock.patch.dict(os.environ, {"GIT_DIR": os.path.join(self.root, ".git"),
+                                                   "GIT_WORK_TREE": self.root}):
+            self.clone_all()
+        self.assertEqual(self.outer("rev-parse", "HEAD"), before)
+        self.assertEqual(self.outer("remote"), "")
+        self.assertEqual(self.outer("status", "--porcelain", "--untracked-files=all"), "?? apps/PINS.json")
+        source = os.path.join(self.root, "apps", "alpha", "src")
+        self.assertEqual(self.raw_git(source, "--git-dir=" + os.path.join(source, ".git"), "remote"), "")
+        self.assertEqual(self.head("alpha"), self.remotes["one/alpha"])
+
+    def test_a_second_run_keeps_the_pin_when_the_remote_has_moved(self):
+        self.clone_all()
+        pinned = self.remotes["one/alpha"]
+        recorded = self.pins_bytes()
+        self.assertNotEqual(self.remote_commit("one/alpha", "App.swift", "// later\n"), pinned)
+        out = self.clone_all()
+        self.assertEqual(out[0], "clone-apps: present alpha " + pinned)
+        self.assertEqual(self.pins_bytes(), recorded)
+        self.assertEqual(self.head("alpha"), pinned)
+
+    def test_a_present_clone_needs_no_network(self):
+        self.clone_all()
+        self.apps.url_of = lambda repository: "file://" + os.path.join(self.top, "nowhere", repository)
+        out = self.clone_all()
+        self.assertEqual([line.split()[1] for line in out], ["present", "present", "present", "OK"])
+
+    def test_a_tree_with_pins_and_no_clones_gets_the_pinned_commits_not_the_newest(self):
+        self.clone_all()
+        pinned = self.remotes["two/ios"]
+        document = self.pins()
+        self.remote_commit("two/ios", "App.swift", "// later\n")
+        other = os.path.join(self.top, "other")
+        os.makedirs(os.path.join(other, "apps"))
+        with open(os.path.join(other, PINS), "w", encoding="utf-8") as f:
+            json.dump(document, f)
+        self.root = other
+        self.apps = Apps(other, self.TABLE, self.url_of)
+        out = self.clone_all()
+        self.assertEqual(out[1], "clone-apps: restored ios " + pinned)
+        self.assertEqual(self.head("ios"), pinned)
+        self.assertEqual(self.read_source("ios"), "// two/ios 1\n")
+        self.assertEqual(self.pins(), document)
+
+    def test_only_the_named_apps_are_cloned(self):
+        status, out, err = self.call("clone", ["ios"])
+        self.assertEqual((status, err), (0, []))
+        self.assertEqual(out, ["clone-apps: cloned ios " + self.remotes["two/ios"],
+                               "clone-apps: OK 3 apps: 1 pinned, 0 removed, 2 unpinned"])
+        self.assertEqual([e["status"] for e in self.pins()["apps"]], ["unpinned", "pinned", "unpinned"])
+        self.assertFalse(os.path.exists(os.path.join(self.root, "apps", "alpha")))
+        status, out, err = self.call("clone", ["beta"])
+        self.assertEqual((status, out), (1, []))
+        self.assertEqual(err, ["clone-apps: beta is not a target app; the names are: alpha ios gamma"])
+
+    def test_an_app_that_cannot_be_obtained_fails_alone_and_gets_no_pin(self):
+        good = self.url_of
+        self.apps.url_of = lambda r: good(r) if r != "two/ios" else "file://" + os.path.join(self.top, "nowhere")
+        status, out, err = self.call("clone", [])
+        self.assertEqual(status, 1)
+        self.assertEqual([line.split()[1:3] for line in out], [["cloned", "alpha"], ["cloned", "gamma"]])
+        self.assertEqual(len(err), 2)
+        self.assertTrue(err[0].startswith("clone-apps: FAILED ios: two/ios cannot be obtained: git ls-remote failed ("))
+        self.assertEqual(err[1], "clone-apps: 1 of 3 apps failed")
+        self.assertEqual([e["status"] for e in self.pins()["apps"]], ["pinned", "unpinned", "pinned"])
+        self.assertFalse(os.path.exists(os.path.join(self.root, "apps", "ios")))
+        self.check_fails_with(["ios is not pinned; run tools/clone-apps"])
+        # The next run, with the app reachable again, finishes the work and repeats none of it.
+        self.apps.url_of = good
+        self.assertEqual([line.split()[1] for line in self.clone_all()], ["present", "cloned", "present", "OK"])
+
+    def test_a_pinned_commit_that_cannot_be_fetched_fails_the_app_and_keeps_the_pin(self):
+        document = self.good_document()
+        document["apps"][0]["commit"] = "1" * 40
+        self.put_pins(document)
+        recorded = self.pins_bytes()
+        status, out, err = self.call("clone", ["alpha"])
+        self.assertEqual((status, out), (1, []))
+        self.assertTrue(err[0].startswith(
+            "clone-apps: FAILED alpha: one/alpha cannot be obtained at %s: git fetch failed (" % ("1" * 40)), err)
+        self.assertEqual(self.pins_bytes(), recorded)
+        # What that run left is an unfinished clone: a check says so, and a run continues it.
+        self.check_fails_with(["apps/alpha/src is an unfinished clone; run tools/clone-apps"])
+        self.put_pins(self.good_document())
+        status, out, err = self.call("clone", ["alpha"])
+        self.assertEqual((status, err, out[0]), (0, [], "clone-apps: restored alpha " + self.remotes["one/alpha"]))
+        self.assertEqual(self.head("alpha"), self.remotes["one/alpha"])
+
+    # --- what an earlier run or anybody else left at apps/<name>/src
+
+    def test_a_clone_at_another_commit_fails_and_is_left_alone(self):
+        self.clone_all()
+        pinned = self.remotes["one/alpha"]
+        source = os.path.join(self.root, "apps", "alpha", "src")
+        with open(os.path.join(source, "App.swift"), "w", encoding="utf-8") as f:
+            f.write("// local\n")
+        self.raw_git(source, "--git-dir=" + os.path.join(source, ".git"), "--work-tree=" + source,
+                     "commit", "--quiet", "-m", "local", "App.swift")
+        moved = self.head("alpha")
+        recorded = self.pins_bytes()
+        message = "apps/alpha/src is at %s, not at the pinned %s" % (moved, pinned)
+        status, out, err = self.call("clone", [])
+        self.assertEqual(status, 1)
+        self.assertEqual(err, ["clone-apps: FAILED alpha: %s; move apps/alpha/src away and run again" % message,
+                               "clone-apps: 1 of 3 apps failed"])
+        self.assertEqual((self.head("alpha"), self.read_source("alpha"), self.pins_bytes()),
+                         (moved, "// local\n", recorded))
+        self.check_fails_with([message])
+        self.check_fails_with([message], argument=True)
+
+    def test_a_changed_tracked_file_fails_a_run_and_a_verify(self):
+        self.clone_all()
+        self.assertEqual(self.call("check", True)[0], 0)
+        with open(os.path.join(self.root, "apps", "gamma", "src", "App.swift"), "w", encoding="utf-8") as f:
+            f.write("// patched to build\n")
+        message = ("apps/gamma/src has 1 tracked files changed; the source must stay unmodified, "
+                   "so move the directory away and run again")
+        status, out, err = self.call("clone", [])
+        self.assertEqual((status, err), (1, ["clone-apps: FAILED gamma: " + message, "clone-apps: 1 of 3 apps failed"]))
+        self.assertEqual(self.read_source("gamma"), "// patched to build\n")
+        self.check_fails_with([message], argument=True)
+        # A file the app's repository does not track (a build product) is no change to its source.
+        self.raw_git(os.path.join(self.root, "apps", "gamma", "src"), "--git-dir=.git", "--work-tree=.",
+                     "checkout", "--quiet", "--", "App.swift")
+        with open(os.path.join(self.root, "apps", "gamma", "src", "built.o"), "w", encoding="utf-8") as f:
+            f.write("x")
+        self.assertEqual(self.call("check", True)[0], 0)
+
+    def test_an_unfinished_clone_is_continued(self):
+        for leftover in ("empty directory", "repository without a commit", "repository with files and no commit"):
+            with self.subTest(leftover=leftover):
+                source = os.path.join(self.root, "apps", "alpha", "src")
+                os.makedirs(source)
+                if leftover != "empty directory":
+                    self.raw_git(source, "init", "--quiet")
+                    self.assertEqual(self.apps.state("alpha"), ("partial", None))
+                if leftover == "repository with files and no commit":
+                    with open(os.path.join(source, "App.swift"), "w", encoding="utf-8") as f:
+                        f.write("half written")
+                status, out, err = self.call("clone", ["alpha"])
+                self.assertEqual((status, err), (0, []))
+                self.assertEqual(out[0], "clone-apps: cloned alpha " + self.remotes["one/alpha"])
+                self.assertEqual(self.read_source("alpha"), "// one/alpha 1\n")
+                self.assertEqual(self.head("alpha"), self.remotes["one/alpha"])
+                import shutil
+                shutil.rmtree(os.path.join(self.root, "apps"))
+
+    def test_a_clone_nobody_pinned_fails(self):
+        self.clone_all()
+        os.unlink(os.path.join(self.root, PINS))
+        status, out, err = self.call("clone", ["alpha"])
+        self.assertEqual((status, out), (1, []))
+        self.assertEqual(err[0], "clone-apps: FAILED alpha: apps/alpha/src is a clone at %s but no commit is pinned "
+                                 "for it; move apps/alpha/src away and run again" % self.remotes["one/alpha"])
+        self.assertFalse(os.path.exists(os.path.join(self.root, PINS)))
+
+    def test_what_is_no_clone_fails_the_app_and_is_never_followed_or_deleted(self):
+        elsewhere = os.path.join(self.top, "elsewhere")
+        os.makedirs(elsewhere)
+        cases = {
+            "link": ("apps/alpha/src is not a directory (link); nothing was changed",
+                     lambda p: os.symlink(elsewhere, p)),
+            "dangling link": ("apps/alpha/src is not a directory (link); nothing was changed",
+                              lambda p: os.symlink(os.path.join(self.top, "none"), p)),
+            "file": ("apps/alpha/src is not a directory (file); nothing was changed",
+                     lambda p: open(p, "w").close()),
+            "fifo": ("apps/alpha/src is not a directory (other); nothing was changed", os.mkfifo),
+            "other directory": ("apps/alpha/src is not empty and is not a clone made by this tool; "
+                                "move it away and run again",
+                                lambda p: os.makedirs(os.path.join(p, "Sources"))),
+            "git file": ("apps/alpha/src is not empty and is not a clone made by this tool; "
+                         "move it away and run again",
+                         lambda p: (os.makedirs(p), open(os.path.join(p, ".git"), "w").close())),
+        }
+        source = os.path.join(self.root, "apps", "alpha", "src")
+        for label, (message, make) in cases.items():
+            for pinned in (False, True):
+                with self.subTest(label=label, pinned=pinned):
+                    os.makedirs(os.path.dirname(source), exist_ok=True)
+                    make(source)
+                    before = os.lstat(source)
+                    if pinned:
+                        self.put_pins(self.good_document())
+                    status, out, err = self.call("clone", ["alpha"])
+                    self.assertEqual((status, out), (1, []))
+                    self.assertEqual(err, ["clone-apps: FAILED alpha: " + message, "clone-apps: 1 of 1 apps failed"])
+                    self.assertEqual(os.lstat(source).st_ino, before.st_ino)
+                    self.assertEqual(os.listdir(elsewhere), [])
+                    if pinned:
+                        self.check_fails_with([message])
+                        os.unlink(os.path.join(self.root, PINS))
+                    if os.path.isdir(source) and not os.path.islink(source):
+                        import shutil
+                        shutil.rmtree(source)
+                    else:
+                        os.unlink(source)
+
+    def test_an_app_directory_that_is_a_link_fails(self):
+        os.makedirs(os.path.join(self.root, "apps"))
+        os.makedirs(os.path.join(self.top, "elsewhere"))
+        os.symlink(os.path.join(self.top, "elsewhere"), os.path.join(self.root, "apps", "alpha"))
+        status, out, err = self.call("clone", ["alpha"])
+        self.assertEqual((status, err[0]), (1, "clone-apps: FAILED alpha: apps/alpha is not a directory (link)"))
+        self.assertEqual(os.listdir(os.path.join(self.top, "elsewhere")), [])
+
+    # --- --check
+
+    def test_check_passes_with_pins_and_no_clones_and_verify_does_not(self):
+        self.put_pins(self.good_document())
+        status, out, err = self.call("check", False)
+        self.assertEqual((status, err), (0, []))
+        self.assertEqual(out, ["clone-apps: OK 3 apps: 3 pinned, 0 removed, 0 unpinned; 0 clones present"])
+        self.check_fails_with(["apps/%s/src is not there; run tools/clone-apps" % name for name, _ in self.TABLE],
+                              argument=True)
+        self.clone_all()
+        for need_clones in (False, True):
+            status, out, err = self.call("check", need_clones)
+            self.assertEqual((status, err), (0, []))
+            self.assertEqual(out, ["clone-apps: OK 3 apps: 3 pinned, 0 removed, 0 unpinned; 3 clones present"])
+
+    def test_check_fails_without_the_pins_file_or_with_one_that_is_no_file(self):
+        self.check_fails_with(["apps/PINS.json is missing; run tools/clone-apps"])
+        path = os.path.join(self.root, PINS)
+        os.makedirs(path)
+        self.check_fails_with(["apps/PINS.json is not a regular file (directory)"])
+        os.rmdir(path)
+        os.mkfifo(path)
+        self.check_fails_with(["apps/PINS.json is not a regular file (other)"])
+        os.unlink(path)
+        good = os.path.join(self.top, "good.json")
+        with open(good, "w", encoding="utf-8") as f:
+            json.dump(self.good_document(), f)
+        os.symlink(good, path)
+        self.check_fails_with(["apps/PINS.json is not a regular file (link)"])
+        status, out, err = self.call("clone", [])
+        self.assertEqual((status, out, err), (1, [], ["clone-apps: apps/PINS.json is not a regular file (link)"]))
+        os.unlink(path)
+        self.put_pins("x" * (MAX_PINS_BYTES + 1))
+        self.check_fails_with(["apps/PINS.json is over 1048576 bytes"])
+
+    def test_check_fails_on_every_malformed_pins_document(self):
+        def changed(change):
+            document = self.good_document()
+            change(document)
+            return document
+
+        def entry(change):
+            return changed(lambda d: change(d["apps"][1]))
+
+        top = "apps/PINS.json: the document must be an object with exactly the keys schema and apps"
+        keys = "apps/PINS.json: entry 2 (ios) must have the keys commit, index, name, repository, status"
+        commit = "apps/PINS.json: entry 2 (ios) has a commit that is not 40 lower-case hexadecimal digits"
+        order = "apps/PINS.json: entry 2 must be ios (two/ios), in the order of PROMPT.md §9.2"
+        status = "apps/PINS.json: entry 2 (ios) has no status of pinned, removed, or unpinned"
+        reason = "apps/PINS.json: entry 2 (ios) needs a reason of one line, at most 500 characters"
+        removed = {"status": "removed", "reason": "gone"}
+        cases = [
+            ("[]", top),
+            (changed(lambda d: d.update(extra=1)), top),
+            (changed(lambda d: d.pop("schema")), top),
+            (changed(lambda d: d.update(schema=2)), "apps/PINS.json: schema must be 1"),
+            (changed(lambda d: d.update(schema=True)), "apps/PINS.json: schema must be 1"),
+            (changed(lambda d: d.update(schema=1.0)), "apps/PINS.json: schema must be 1"),
+            (changed(lambda d: d["apps"].pop()), "apps/PINS.json: apps must be a list of the 3 target apps"),
+            (changed(lambda d: d["apps"].append(d["apps"][0])), "apps/PINS.json: apps must be a list of the 3 target apps"),
+            (changed(lambda d: d.update(apps={})), "apps/PINS.json: apps must be a list of the 3 target apps"),
+            (changed(lambda d: d["apps"].__setitem__(1, "ios")), "apps/PINS.json: entry 2 is not an object"),
+            (changed(lambda d: d["apps"].reverse()), "apps/PINS.json: entry 1 must have index 1"),
+            (entry(lambda e: e.update(index=True)), "apps/PINS.json: entry 2 must have index 2"),
+            (entry(lambda e: e.update(index="2")), "apps/PINS.json: entry 2 must have index 2"),
+            (entry(lambda e: e.update(name="alpha")), order),
+            (entry(lambda e: e.update(name="IOS")), order),
+            (entry(lambda e: e.update(repository="two/ios-oss")), order),
+            (entry(lambda e: e.pop("name")), order),
+            (entry(lambda e: e.update(status="cloned")), status),
+            (entry(lambda e: e.update(status=["pinned"])), status),
+            (entry(lambda e: e.pop("status")), status),
+            (entry(lambda e: e.pop("commit")), keys),
+            (entry(lambda e: e.update(url="x")), keys),
+            (entry(lambda e: e.update(reason="x")), keys),
+            (entry(lambda e: e.update(status="unpinned")),
+             "apps/PINS.json: entry 2 (ios) must have the keys index, name, repository, status"),
+            (entry(lambda e: e.update(commit=e["commit"].upper().replace("0", "A"))), commit),
+            (entry(lambda e: e.update(commit=e["commit"][:39])), commit),
+            (entry(lambda e: e.update(commit=e["commit"] + "\n")), commit),
+            (entry(lambda e: e.update(commit=e["commit"] + "0")), commit),
+            (entry(lambda e: e.update(commit=None)), commit),
+            (entry(lambda e: e.update(commit=7)), commit),
+            (entry(lambda e: e.update(status="removed")),
+             "apps/PINS.json: entry 2 (ios) must have the keys index, name, reason, repository, status "
+             "and may have commit"),
+            (entry(lambda e: e.update(removed, reason="")), reason),
+            (entry(lambda e: e.update(removed, reason="two\nlines")), reason),
+            (entry(lambda e: e.update(removed, reason=" padded")), reason),
+            (entry(lambda e: e.update(removed, reason="x" * 501)), reason),
+            (entry(lambda e: e.update(removed, reason=5)), reason),
+            (entry(lambda e: e.update(removed, commit="zz")), commit),
+        ]
+        for document, message in cases:
+            with self.subTest(message=message, document=document):
+                self.put_pins(document)
+                self.check_fails_with([message])
+                status_code, out, err = self.call("clone", [])
+                self.assertEqual((status_code, out, err), (1, [], ["clone-apps: " + message]))
+        self.assertFalse(os.path.exists(os.path.join(self.root, "apps", "alpha")))
+
+    def test_check_fails_on_text_that_is_not_json(self):
+        text = json.dumps(self.good_document())
+        repeated = text.replace('"schema": 1', '"schema": 1, "schema": 1')
+        self.assertNotEqual(repeated, text)
+        twice = text.replace('"status": "pinned"', '"status": "unpinned", "status": "pinned"', 1)
+        self.assertNotEqual(twice, text)
+        for document, inside in ((text[:-1], ""), ("", ""), (repeated, "the key 'schema' is repeated"),
+                                 (twice, "the key 'status' is repeated"), ("NaN", "NaN is not JSON"),
+                                 ("[" * 100000, "")):
+            with self.subTest(document=document[:40]):
+                self.put_pins(document)
+                status, out, err = self.call("check", False)
+                self.assertEqual((status, out, len(err)), (1, [], 1))
+                self.assertTrue(err[0].startswith("clone-apps: apps/PINS.json is not valid JSON ("), err)
+                self.assertIn(inside, err[0])
+        with open(os.path.join(self.root, PINS), "wb") as f:
+            f.write(b"\xff\xfe")
+        status, out, err = self.call("check", False)
+        self.assertEqual((status, out, len(err)), (1, [], 1))
+        self.assertTrue(err[0].startswith("clone-apps: apps/PINS.json is not valid JSON ("), err)
+
+    def test_check_fails_on_an_unpinned_app(self):
+        document = self.good_document()
+        del document["apps"][2]["commit"]
+        document["apps"][2]["status"] = "unpinned"
+        self.put_pins(document)
+        self.check_fails_with(["gamma is not pinned; run tools/clone-apps"])
+
+    def test_check_fails_when_git_tracks_app_source(self):
+        self.put_pins(self.good_document())
+        self.write("apps/alpha/scenario.json", "{}\n")
+        self.outer("add", PINS, "apps/alpha/scenario.json")
+        self.assertEqual(self.call("check", False)[0], 0)
+        self.write("apps/alpha/src/App.swift", "// copied in\n")
+        self.outer("add", "--force", "apps/alpha/src/App.swift")
+        self.check_fails_with(["git tracks apps/alpha/src/App.swift; app source must not be in this repository",
+                               "apps/alpha/src is not empty and is not a clone made by this tool; "
+                               "move it away and run again"])
+
+    def test_check_fails_when_git_tracks_a_clone_as_a_submodule(self):
+        self.clone_all()
+        self.outer("update-index", "--add", "--cacheinfo", "160000,%s,apps/ios/src" % self.remotes["two/ios"])
+        self.check_fails_with(["git tracks apps/ios/src; app source must not be in this repository"])
+
+    def test_check_fails_when_app_source_is_not_ignored(self):
+        self.put_pins(self.good_document())
+        self.write(".gitignore", "apps/alpha/src/\napps/gamma/\n")
+        self.check_fails_with(["git does not ignore apps/ios/src"])
+
+    def test_check_outside_a_repository_is_a_failure_of_the_tool(self):
+        other = os.path.join(self.top, "plain")
+        os.makedirs(os.path.join(other, "apps"))
+        with open(os.path.join(other, PINS), "w", encoding="utf-8") as f:
+            json.dump(self.good_document(), f)
+        self.apps = Apps(other, self.TABLE, self.url_of)
+        with unittest.mock.patch.dict(os.environ, {"GIT_CEILING_DIRECTORIES": self.top}):
+            with unittest.mock.patch(__name__ + ".clean_environment",
+                                     lambda: dict(os.environ, GIT_CEILING_DIRECTORIES=self.top)):
+                with self.assertRaises(ToolError) as stopped:
+                    self.call("check", False)
+        self.assertTrue(str(stopped.exception).startswith("cannot list the tracked files of " + other), stopped.exception)
+
+    def test_git_that_cannot_be_run_is_a_failure_of_the_tool(self):
+        self.put_pins(self.good_document())
+        with unittest.mock.patch("subprocess.run", side_effect=FileNotFoundError("git")):
+            with self.assertRaises(ToolError) as stopped:
+                self.call("check", False)
+        self.assertEqual(str(stopped.exception), "cannot run git (FileNotFoundError)")
+        with unittest.mock.patch("subprocess.run", side_effect=FileNotFoundError("git")), \
+                unittest.mock.patch(__name__ + ".TARGET_APPS", self.TABLE), \
+                unittest.mock.patch("sys.stderr") as shown:
+            self.assertEqual(run(["--check", "--root", self.root]), 3)
+        self.assertEqual(shown.write.call_args[0][0], "clone-apps: cannot run git (FileNotFoundError)\n")
+
+    def test_a_failure_nobody_foresaw_has_its_own_status(self):
+        with unittest.mock.patch(__name__ + ".Apps.check", side_effect=KeyError("x")), \
+                unittest.mock.patch("sys.stderr") as shown:
+            self.assertEqual(run(["--check", "--root", self.root]), 3)
+        self.assertEqual(shown.write.call_args[0][0], "clone-apps: internal error (KeyError)\n")
+
+    def test_a_git_command_that_hangs_fails_the_app(self):
+        with unittest.mock.patch("subprocess.run", side_effect=subprocess.TimeoutExpired("git", 300)):
+            status, out, err = self.call("clone", ["alpha"])
+        self.assertEqual((status, out), (1, []))
+        self.assertEqual(err[0], "clone-apps: FAILED alpha: one/alpha cannot be obtained: git ls-remote failed "
+                                 "(timed out after 300 seconds)")
+
+    # --- removed apps
+
+    def test_removing_an_app_needs_the_reason_in_known_gaps_first(self):
+        self.clone_all()
+        recorded = self.pins_bytes()
+        for text in ("# Known gaps\n", "two/ios-oss is gone\n", "see github.com/two/ios.git\n", "not-two/ios\n",
+                     "two/ios/tree\n", "xtwo/ios\n"):
+            with self.subTest(text=text):
+                self.write(KNOWN_GAPS, text)
+                status, out, err = self.call("remove", "ios", "needs a prebuilt iOS binary")
+                self.assertEqual((status, out), (1, []))
+                self.assertEqual(err, ["clone-apps: write the reason in docs/known-gaps.md first, naming two/ios "
+                                       "(PROMPT.md §9.2)"])
+                self.assertEqual(self.pins_bytes(), recorded)
+        self.write(KNOWN_GAPS, "| `two/ios` removed from the targets | prebuilt binary |\n")
+        status, out, err = self.call("remove", "ios", "needs a prebuilt iOS binary")
+        self.assertEqual((status, err), (0, []))
+        self.assertEqual(out, ["clone-apps: removed ios; apps/ios/src, if there, was left as it is"])
+        entry = self.pins()["apps"][1]
+        self.assertEqual(entry, {"index": 2, "name": "ios", "repository": "two/ios", "status": "removed",
+                                 "commit": self.remotes["two/ios"], "reason": "needs a prebuilt iOS binary"})
+        self.assertEqual(self.read_source("ios"), "// two/ios 1\n")
+        # The denominator stays: three entries, and a run or a check passes over the removed one.
+        status, out, err = self.call("check", True)
+        self.assertEqual((status, err), (0, []))
+        self.assertEqual(out, ["clone-apps: OK 3 apps: 2 pinned, 1 removed, 0 unpinned; 2 clones present"])
+        self.assertEqual(self.clone_all()[1], "clone-apps: removed ios " + self.remotes["two/ios"])
+        # known-gaps.md losing the entry afterwards fails the check.
+        self.write(KNOWN_GAPS, "The app two/ios. is named at the end of a sentence.\n")
+        self.assertEqual(self.call("check", False)[0], 0)
+        self.write(KNOWN_GAPS, "# Known gaps\n")
+        self.check_fails_with(["ios is removed but docs/known-gaps.md does not name two/ios"])
+        os.unlink(os.path.join(self.root, KNOWN_GAPS))
+        self.check_fails_with(["docs/known-gaps.md is missing or not a regular file"])
+
+    def test_removing_an_app_never_cloned_keeps_it_from_being_cloned(self):
+        self.write(KNOWN_GAPS, "two/ios: the repository is gone\n")
+        status, out, err = self.call("remove", "ios", "the repository is gone")
+        self.assertEqual((status, err), (0, []))
+        self.assertNotIn("commit", self.pins()["apps"][1])
+        out = self.clone_all()
+        self.assertEqual([line.split()[1] for line in out], ["cloned", "removed", "cloned", "OK"])
+        self.assertFalse(os.path.exists(os.path.join(self.root, "apps", "ios")))
+        self.assertEqual(self.call("check", True)[0], 0)
+
+    def test_remove_refuses_an_unknown_app_and_a_bad_reason(self):
+        self.write(KNOWN_GAPS, "two/ios\n")
+        for name, reason, message in (("beta", "x", "beta is not a target app"),
+                                      ("ios", "", "--reason must be one line of at most 500 characters"),
+                                      ("ios", "a\nb", "--reason must be one line of at most 500 characters")):
+            with self.subTest(name=name, reason=reason):
+                status, out, err = self.call("remove", name, reason)
+                self.assertEqual((status, out, err), (1, [], ["clone-apps: " + message]))
+        self.assertFalse(os.path.exists(os.path.join(self.root, PINS)))
+
+    # --- the command line and make
+
+    def run_main(self, *arguments):
+        import io
+        out, err = io.StringIO(), io.StringIO()
+        with unittest.mock.patch(__name__ + ".TARGET_APPS", self.TABLE), \
+                unittest.mock.patch(__name__ + ".github_url", self.url_of), \
+                unittest.mock.patch("sys.stderr", err):
+            try:
+                status = main(list(arguments) + ["--root", self.root], out, err)
+            except SystemExit as stopped:
+                status = stopped.code
+        return status, out.getvalue().splitlines(), err.getvalue().splitlines()
+
+    def test_the_command_line_reaches_each_command(self):
+        self.assertEqual(self.run_main("--check"), (1, [], ["clone-apps: apps/PINS.json is missing; run tools/clone-apps"]))
+        status, out, err = self.run_main("alpha", "gamma")
+        self.assertEqual((status, err, [line.split()[1] for line in out]), (0, [], ["cloned", "cloned", "OK"]))
+        self.assertEqual(self.run_main("--check"), (1, [], ["clone-apps: ios is not pinned; run tools/clone-apps"]))
+        status, out, err = self.run_main()
+        self.assertEqual((status, err, [line.split()[1] for line in out]), (0, [], ["present", "cloned", "present", "OK"]))
+        self.assertEqual(self.run_main("--check")[:1], (0,))
+        self.assertEqual(self.run_main("--verify")[:1], (0,))
+        os.rename(os.path.join(self.root, "apps", "ios"), os.path.join(self.top, "ios-away"))
+        self.assertEqual(self.run_main("--check")[:1], (0,))
+        self.assertEqual(self.run_main("--verify"),
+                         (1, [], ["clone-apps: apps/ios/src is not there; run tools/clone-apps"]))
+        self.write(KNOWN_GAPS, "two/ios\n")
+        self.assertEqual(self.run_main("--remove", "ios", "--reason", "gone")[0], 0)
+        self.assertEqual(self.run_main("--verify")[0], 0)
+
+    def test_a_wrong_command_line_exits_with_2(self):
+        for arguments, message in (
+                (("--check", "--verify"), "--check, --verify, and --remove do not go together"),
+                (("--check", "alpha"), "--check, --verify, and --remove take no app names"),
+                (("--remove", "alpha"), "--remove and --reason go together"),
+                (("--reason", "x"), "--remove and --reason go together"),
+                (("--self-test",), "--self-test takes no other argument"),
+                (("--bogus",), "unrecognized arguments: --bogus")):
+            with self.subTest(arguments=arguments):
+                self.assertEqual(self.run_main(*arguments), (2, [], ["clone-apps: error: " + message]))
+        import io
+        err = io.StringIO()
+        with unittest.mock.patch("sys.stderr", err), self.assertRaises(SystemExit) as stopped:
+            main(["--root", os.path.join(self.top, "none")])
+        self.assertEqual((stopped.exception.code, err.getvalue()), (2, "clone-apps: error: --root is not a directory\n"))
+
+    def test_make_check_runs_the_self_test_and_the_check_of_the_real_tree(self):
+        environment = {k: v for k, v in os.environ.items() if k not in ("MAKEFLAGS", "MFLAGS", "MAKELEVEL")}
+        planned = subprocess.run(["make", "--no-print-directory", "-n", "-C", ROOT, "check"], text=True,
+                                 capture_output=True, stdin=subprocess.DEVNULL, timeout=120, env=environment)
+        self.assertEqual((planned.returncode, planned.stderr), (0, ""))
+        commands = [line.split() for line in planned.stdout.splitlines() if "clone-apps" in line]
+        self.assertEqual(commands, [["tools/clone-apps", "--self-test"], ["tools/clone-apps", "--check"]])
+
+
+if __name__ == "__main__":
+    sys.exit(run(sys.argv[1:]))

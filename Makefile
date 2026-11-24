@@ -19,6 +19,8 @@ lint:
 	tools/hook-test
 	tools/gen-registry --self-test
 	tools/gen-registry --check
+	tools/clone-apps --self-test
+	tools/clone-apps --check
 	conformance/ProbeKit/check-suites --self-test
 	tools/usage-log --verify
 	tools/readme-check
