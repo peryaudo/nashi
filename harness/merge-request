@@ -25,6 +25,13 @@ That commit names no unit, so harness/item never takes it for a unit's work. The
 "recorded": whether such a commit was made. What an attempt that did not merge left of these files
 in the queue's worktree is put back to the committed state before the next attempt.
 
+A worktree may still hold these files untracked, written there by a plain tools/conform before main
+tracked them. git refuses to check main's record out over them, so when the fast-forward of the root
+worktree or the merge of main back into the shard is refused, the queue removes the record files
+that the worktree holds untracked and that main now tracks, and tries once more: main's record takes
+their place. The result names them in "stale_record_removed". Nothing else is removed, and a file
+git tracks there is never touched.
+
 Uncommitted files in the shard (modified, staged, or untracked and not ignored) belong to other units
 still at work. They never reach main, because only commits are replayed, so the unit is judged
 whenever none of them lies on a path its commits touch; when one does, the request is refused.
@@ -56,6 +63,7 @@ import os
 import re
 import subprocess
 import sys
+import textwrap
 
 
 def git(cwd, *args, check=True):
@@ -206,6 +214,52 @@ def discard_record(mq):
                 os.unlink(os.path.join(mq, path))
 
 
+def remove_untracked_record(wt, sha):
+    """Removes from the worktree the record files it holds untracked that the commit tracks: output
+    of a plain tools/conform from before main had a record, which that record replaces. Returns
+    the paths removed."""
+    in_commit = [p for p in git(wt, "ls-tree", "-r", "-z", "--name-only", sha, "--", *RECORD_FILES).stdout.split("\0") if p]
+    tracked = set(p for p in git(wt, "ls-files", "-z", "--", *RECORD_FILES).stdout.split("\0") if p)
+    removed = []
+    for path in in_commit:
+        full = os.path.join(wt, path)
+        if path in tracked or not (os.path.islink(full) or os.path.isfile(full)):
+            continue
+        try:
+            os.unlink(full)
+        except OSError as error:
+            raise RuntimeError("the untracked %s, which main now tracks, could not be removed from %s: %s" % (path, wt, error.strerror))
+        removed.append(path)
+    return removed
+
+
+def merge_over_record(wt, sha, *merge):
+    """Runs the git merge in the worktree; when it is refused and the worktree holds record files
+    untracked that the commit tracks, removes them and runs it once more. Returns (the last run
+    of git merge, the paths removed)."""
+    run = git(wt, *merge, check=False)
+    if run.returncode == 0:
+        return run, []
+    git(wt, "merge", "--abort", check=False)
+    removed = remove_untracked_record(wt, sha)
+    if not removed:
+        return run, []
+    run = git(wt, *merge, check=False)
+    if run.returncode != 0:
+        git(wt, "merge", "--abort", check=False)
+    return run, removed
+
+
+def record_message(milestone, item, area):
+    """The message of the record commit in the form of harness/commit-template.txt, wrapped so
+    that no line with a space in it passes 72 columns however long the ids are."""
+    body = ("The lists of passing probes and STATUS.json as tools/conform --record --holdout wrote them after the unit %s "
+            "passed the gate of %s, and the status block of README.md that tools/readme-status made from them. Committed by "
+            "harness/merge-request so that the ratchet of PROMPT.md 2.3 item 4 is checked on main." % (item, area))
+    return "[%s][conformance] Record what the comparator judged on main\n\n%s\n" % (
+        milestone, textwrap.fill(body, width=72, break_long_words=False, break_on_hyphens=False))
+
+
 def record(mq, item, area):
     """Has the comparator write the record of the tree that passed the gate and commits it in the
     queue's worktree. Returns (whether a commit was made, None), or (False, the lost result)."""
@@ -232,11 +286,7 @@ def record(mq, item, area):
         milestone = MILESTONE.search(f.read())
     if not milestone:
         raise RuntimeError("PROGRESS.md names no current milestone, so the commit of the record has no subject")
-    message = ("[%s][conformance] Record what the comparator judged on main\n\n"
-               "The lists of passing probes and STATUS.json as tools/conform --record\n"
-               "--holdout wrote them after the unit %s passed the gate of\n%s, and the status block of README.md that\n"
-               "tools/readme-status made from them. Committed by harness/merge-request\n"
-               "so that the ratchet of PROMPT.md 2.3 item 4 is checked on main.\n" % (milestone.group(1), item, area))
+    message = record_message(milestone.group(1), item, area)
     git(mq, "add", "--", *changed)
     done = subprocess.run(["git", "-C", mq, "commit", "-q", "-F", "-", "--"] + changed, input=message, text=True, capture_output=True)
     if done.returncode != 0:
@@ -316,16 +366,19 @@ def attempt(root, wt, item, reviewers, area, baseline=False):
         if failure:
             return failure
     merged_sha = git(mq, "rev-parse", "HEAD").stdout.strip()
-    ff = git(root, "merge", "-q", "--ff-only", merged_sha, check=False)
+    ff, stale = merge_over_record(root, merged_sha, "merge", "-q", "--ff-only", merged_sha)
     if ff.returncode != 0:
         return lost("the unit passed the judges, but main could not be fast-forwarded (uncommitted changes in the root worktree overlap)", ff.stderr[-2000:])
-    sync = git(wt, "merge", "-q", "--no-edit", "main", check=False)
-    if sync.returncode != 0:
-        git(wt, "merge", "--abort", check=False)
-        unsynced = (sync.stdout + sync.stderr)[-2000:]
+    # From here on the unit is merged, whatever becomes of the shard.
+    try:
+        sync, removed = merge_over_record(wt, merged_sha, "merge", "-q", "--no-edit", "main")
+        synced, unsynced = sync.returncode == 0, (sync.stdout + sync.stderr)[-2000:]
+        stale += [os.path.join(os.path.relpath(wt, root), path) for path in removed]
+    except RuntimeError as error:
+        synced, unsynced = False, str(error)
     result = {"merged": True, "status": "merged", "judged": True, "reason": "merged", "main": merged_sha, "commits": len(commits),
-              "recorded": recorded, "shard_synced": sync.returncode == 0}
-    if sync.returncode != 0:
+              "recorded": recorded, "shard_synced": synced, "stale_record_removed": stale}
+    if not synced:
         # Merged all the same; the usual cause is a file in the shard that main now tracks.
         result["detail"] = "main could not be merged back into the shard:\n" + unsynced
     return result
