@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/number_from_ascii_space_grouping",
+  "records": [
+    {
+      "key": "separatorIsAsciiSpace",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "localeSeparator",
+      "kind": "value",
+      "value": 98765.25
+    },
+    {
+      "key": "asciiSpace",
+      "kind": "value",
+      "value": 98765.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51388fe2055222193c140955d4ba0fbe43f7ca70ecac1a6a9f071acf827e16b2"
+}

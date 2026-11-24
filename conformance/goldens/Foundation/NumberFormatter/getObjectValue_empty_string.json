@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/getObjectValue_empty_string",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "returned"
+    },
+    {
+      "key": "objectIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81d48c5389cf0b8514de728e101dfa12e855032ae42cc758a747f0c105a9df37"
+}

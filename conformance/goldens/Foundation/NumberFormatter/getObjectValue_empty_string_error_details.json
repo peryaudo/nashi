@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/getObjectValue_empty_string_error_details",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "returned"
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "objectIsNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a801cc8ba81ca012715f09f3fd3192315439afd7ace1fe46215f0730d74ee833"
+}
