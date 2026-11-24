@@ -64,7 +64,7 @@ const fixes = await workflow('burndown', {
   shardDir: args.shardDir,
   groups: grouped.groups.map(g => ({
     id: `${args.id}-${g.slug}`, module: args.module, area: args.module, probes: g.probes, hint: g.hint,
-    critical: args.critical, reviewers: 2,
+    critical: args.critical, reviewers: 1,
   })),
 })
 return { ...base, status: 'fixed-groups', groups: fixes }

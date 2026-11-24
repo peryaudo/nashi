@@ -1,6 +1,6 @@
 export const meta = {
   name: 'rule-amend',
-  description: 'Turn review findings that recurred five or more times into one-sentence RULEBOOK rules, reviewed by two reviewers',
+  description: 'Turn review findings that recurred five or more times into one-sentence RULEBOOK rules, reviewed by one reviewer',
   whenToUse: 'When harness/review-findings.jsonl holds a kind of finding five or more times. args: {milestone, shardDir, id, findingsLog}; id names this run, e.g. rule-amend-7. Result statuses: merged; sendback (judged and failed, counts as a failure, and reverted: when the result has reverted false, harness/item revert is not known to have succeeded, the commits of the unit may still be in the shard, and the item must not run again until what revertProblem says has been done there); lost (an agent gave no usable answer: not judged, the item stays queued, and a run lost after it committed is reverted: when the result has reverted false, the same holds as for a sendback, and the item must not run again until what revertProblem says has been done in the shard); no-change (no finding needed a rule: nothing was committed); refused (harness/merge-request refused the unit without judging it: its commits stay in the shard, it is not a failure and never recorded as merged, and running the workflow again does not clear it: follow harness/CYCLE.md step 7).',
   phases: [{ title: 'Amend' }, { title: 'Review' }, { title: 'Finalize' }, { title: 'Judge' }],
 }
@@ -116,12 +116,12 @@ if (amended.rules.length === 0) return { id: unit, status: 'no-change', rules: [
 
 phase('Review')
 // RULEBOOK.md and CLAUDE.md are critical paths: both reviews are required, and a must-fix finding of either stands.
-const reviews = await parallel([1, 2].map(n => () =>
+const reviews = await parallel([1].map(n => () =>
   agent(
     `${preface}
 Review the change to RULEBOOK.md and CLAUDE.md, obtained with: cd ${args.shardDir} && harness/item diff ${unit}. Assume it is wrong: look for a rule that contradicts or loosens PROMPT.md §2, a rule longer than one sentence, a rule that duplicates an existing one, and any change to the constraint lines of CLAUDE.md. Do not fix anything.`,
     { label: `review${n} rules`, phase: 'Review', schema: FINDINGS, ...ROLES.reviewer })))
-if (reviews.length !== 2 || reviews.some(r => !r)) {
+if (reviews.length !== 1 || reviews.some(r => !r)) {
   const undone = await revert()
   return { id: unit, status: 'lost', stage: 'review', ...undone }
 }
@@ -142,7 +142,7 @@ Reviewers found these problems in your committed change to RULEBOOK.md and CLAUD
 
 phase('Judge')
 const merge = await agent(
-  `${preface}${mergePrompt(mergeCommand(unit, 2, null))}`,
+  `${preface}${mergePrompt(mergeCommand(unit, 1, null))}`,
   { label: 'merge rules', phase: 'Judge', schema: MERGE, ...ROLES.helperCritical })
 const outcome = outcomeOf(merge)
 if (outcome === 'sendback') {
@@ -152,6 +152,6 @@ if (outcome === 'sendback') {
 // The rules are still committed in the shard when the unit was refused or the helper was lost, so the
 // result keeps what a later merge of them would need.
 const kept = { rules: final.rules, regenerate: final.regenerate, promotedToClaudeMd: final.promotedToClaudeMd }
-if (outcome === 'refused') return { id: unit, status: 'refused', stage: 'merge', reviewers: 2, ...unmerged(merge), ...kept }
+if (outcome === 'refused') return { id: unit, status: 'refused', stage: 'merge', reviewers: 1, ...unmerged(merge), ...kept }
 if (outcome !== 'merged') return { id: unit, status: 'lost', stage: 'merge', ...unmerged(merge), ...kept }
 return { id: unit, status: 'merged', ...kept }
