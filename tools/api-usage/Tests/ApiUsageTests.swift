@@ -192,6 +192,68 @@ final class ApiUsageCollectorTests: XCTestCase {
         XCTAssertEqual(app.types, ["State": 1])
     }
 
+    func testATypeLocalToAFunctionHidesItsNameOnlyInsideThatBody() throws {
+        let app = try tally(
+            """
+            func helper() { struct Data {} ; _ = Data() ; _ = Data.empty }
+            func g() -> Data { return Data() }
+            """)
+        XCTAssertEqual(app.types, ["Data": 2])
+        XCTAssertEqual(app.members, ["Data.init()": 1])
+    }
+
+    func testATypeInAnExtensionOfAnUnnamedTypeHidesItsNameOnlyInsideThatExtension() throws {
+        let app = try tally(
+            """
+            extension [Int] { struct Color {} ; func f() -> Color { Color() } }
+            let c = Color.red
+            """)
+        XCTAssertEqual(app.types, ["Int": 1, "Color": 1])
+        XCTAssertEqual(app.members, ["Color.red": 1])
+    }
+
+    func testLocalTypesInEveryKindOfBodyStayLocal() throws {
+        let app = try tally(
+            """
+            class C {
+                func m() { struct Date {} ; _ = Date() }
+                var p: Int { enum URL { case a } ; _ = URL.a ; return 0 }
+                let q = { () -> Int in typealias Locale = Int ; return Locale(1) }()
+                init() { if true { class Timer {} ; _ = Timer() } ; _ = Timer() }
+                func s(x: Int) {
+                    switch x {
+                    case 0: struct UUID {} ; _ = UUID()
+                    default: _ = UUID()
+                    }
+                    #if DEBUG
+                    struct Bundle {}
+                    #endif
+                    _ = Bundle.main
+                }
+                func t() -> (Date, URL, Locale, Bundle) { fatalError() }
+            }
+            extension C { func u() -> Date { Date() } }
+            """)
+        XCTAssertEqual(app.types, ["Int": 4, "Timer": 1, "UUID": 1, "Date": 3, "URL": 1, "Locale": 1, "Bundle": 1])
+        XCTAssertEqual(app.members, ["Timer.init()": 1, "UUID.init()": 1, "Date.init()": 1])
+    }
+
+    func testATypeNestedInALocalTypeStaysLocal() throws {
+        let app = try tally(
+            """
+            func f() {
+                struct Data<T> { struct Iterator {} ; var i: Iterator ; var t: T }
+                _ = Data<Int>.Iterator()
+                _ = Iterator()
+            }
+            struct Data2 {}
+            extension Data { func n() -> Iterator { Iterator() } }
+            func h(t: T) {}
+            """)
+        XCTAssertEqual(app.types, ["Int": 1, "Iterator": 3, "Data": 1, "T": 1])
+        XCTAssertEqual(app.members, ["Iterator.init()": 2])
+    }
+
     func testDeclaredMembersLeaveOutOverridesAndLocals() throws {
         let app = try tally(
             """
