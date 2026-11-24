@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/locale_resets_default_symbols",
+  "records": [
+    {
+      "key": "en_US",
+      "kind": "value",
+      "value": "January"
+    },
+    {
+      "key": "de_DE",
+      "kind": "value",
+      "value": "Januar"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ee7a2a37052851743aa52fd0a6510e42542d78f310a59bd1cbb11dce057c270"
+}

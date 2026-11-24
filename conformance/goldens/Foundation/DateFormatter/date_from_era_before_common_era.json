@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_era_before_common_era",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": -64496304000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d71aa20781f11c2d8e435bfc6c9487f9932f2e7dd86f594fafdc29d535d5d9f"
+}

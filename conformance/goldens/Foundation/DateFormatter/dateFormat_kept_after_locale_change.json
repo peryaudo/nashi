@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/dateFormat_kept_after_locale_change",
+  "records": [
+    {
+      "key": "dateFormat",
+      "kind": "value",
+      "value": "EEEE d MMMM"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "dimanche 4 juillet"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c66b80ab0b71b4a547a1e7b75e4f27801a77d977d5442a02dd0993ca188efe02"
+}

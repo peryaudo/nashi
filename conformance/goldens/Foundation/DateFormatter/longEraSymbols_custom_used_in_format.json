@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/longEraSymbols_custom_used_in_format",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["EraA", "EraB"]
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "EraB"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "532151b38422e2bffc153701a36a889a66bc6dfc1c11f61693a13d8b84abbafa"
+}

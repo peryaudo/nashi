@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/compile_case_Behavior_behavior10_4",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bae737a9cc9a1d9880327e4d3d709ef7c960615c65607bc7d00ee3c0ca7830ee"
+}

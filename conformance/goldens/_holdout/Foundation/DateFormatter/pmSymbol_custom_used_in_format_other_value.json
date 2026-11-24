@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/pmSymbol_custom_used_in_format_other_value",
+  "records": [
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "nachm."
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "09:15 nachm."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e29718a4a4ee5bc3e6346be92b7cf7a5c4b5662aae623c37c0c620fa26d014aa"
+}

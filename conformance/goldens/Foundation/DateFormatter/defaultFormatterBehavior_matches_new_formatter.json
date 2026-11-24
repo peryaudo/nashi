@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/defaultFormatterBehavior_matches_new_formatter",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "838b8bdd5495a369e5f8c0f87969a7a3b1d7da2b815ba1284274d2936c5ddce0"
+}

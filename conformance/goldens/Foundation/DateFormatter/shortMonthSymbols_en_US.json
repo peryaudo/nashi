@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/shortMonthSymbols_en_US",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f632840a985c8a6b116641d35d9e7a40333d7c826f69729cd93fd3402f66b7f"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/equal_distinct_with_other_format",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e0d184e93ff083171b5ae15f4cd08c100f918979f83a384c2f7eb663b206bc3"
+}

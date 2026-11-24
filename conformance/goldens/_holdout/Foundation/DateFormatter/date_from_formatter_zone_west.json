@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_formatter_zone_west",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 126240.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "220d84cadb4badababe05006d9a3eabadf10216a88970872691468efc9b40e4a"
+}

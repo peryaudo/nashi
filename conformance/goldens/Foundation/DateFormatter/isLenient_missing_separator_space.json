@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/isLenient_missing_separator_space",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d203b98d23268f19cc2680638427fb75e88b1d132d1cb0ae23b41a5ea7b43186"
+}

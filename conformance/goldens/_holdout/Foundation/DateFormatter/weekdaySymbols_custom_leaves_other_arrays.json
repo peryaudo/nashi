@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/weekdaySymbols_custom_leaves_other_arrays",
+  "records": [
+    {
+      "key": "shortUnchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standaloneUnchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a21d0541bcd6dc2fe019680358ade6a6bc0c8b56b818b947e0a04e469d57f21"
+}

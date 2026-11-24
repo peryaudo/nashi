@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_buddhist_calendar",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "2544-01-02 BE"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "262cd8135e00648e309b9b5eeb2967e576d265012acd6fa578604c1a2825f603"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/timeZone_shifts_wall_clock",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "2001-01-03 08:04:05"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abca5a3379b1e1600964dbf7885e53153b343315005817b99efe6c6737832ecd"
+}

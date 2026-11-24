@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/gregorianStartDate_default",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "gregorianStartDate",
+      "kind": "value",
+      "value": -13197600000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0462fb1c30b2283ddb554520a28da0c07f0b4f033ebadbd657c572c5e369d6c9"
+}

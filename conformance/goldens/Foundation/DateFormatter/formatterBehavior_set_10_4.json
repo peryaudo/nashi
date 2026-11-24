@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/formatterBehavior_set_10_4",
+  "records": [
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 1040
+    },
+    {
+      "key": "is10_4",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c62969d309f57e90b972e2caa4c50cd2e2afc85eeb55831977cd5e4d570c8e6"
+}

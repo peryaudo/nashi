@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_negative_year",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": -64527840000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d77d702a12dd308127adf64aa50b28c76fdf6a22a1b6fc7ff17b6ca3e5a7ed4"
+}

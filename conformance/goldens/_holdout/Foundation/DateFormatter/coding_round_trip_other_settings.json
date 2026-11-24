@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateFormatter/coding_round_trip_other_settings",
+  "records": [
+    {
+      "key": "dateFormat",
+      "kind": "value",
+      "value": "Gy年M月d日 HH:mm"
+    },
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "ja_JP"
+    },
+    {
+      "key": "timeZone",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "sameOutput",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8372055ef886503bc70d6eaaa6ca9f84fb130c58711b03550de7dd0567df4d5"
+}

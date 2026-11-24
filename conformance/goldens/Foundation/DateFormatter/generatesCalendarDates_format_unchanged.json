@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/generatesCalendarDates_format_unchanged",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f879833b0a122ec712f459865026184a3f05480fc3db3cc7dc57dd72610b88d"
+}

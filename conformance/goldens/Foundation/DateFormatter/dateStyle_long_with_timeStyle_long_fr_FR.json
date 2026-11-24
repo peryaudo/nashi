@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/dateStyle_long_with_timeStyle_long_fr_FR",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "4 juillet 2010 à 17:30:45 UTC+2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fdbf49af8d18125faefde8bb6f5720b694475b2835ecc89044092f8c3905d48"
+}

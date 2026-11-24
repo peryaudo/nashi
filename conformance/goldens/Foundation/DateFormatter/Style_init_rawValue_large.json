@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/Style_init_rawValue_large",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 1000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07568b17dc6ce084d590a4b47fb6dd368039586c624f2bd55229598bd6be06c3"
+}

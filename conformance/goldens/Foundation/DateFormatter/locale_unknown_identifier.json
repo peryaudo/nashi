@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/locale_unknown_identifier",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "xx_YY"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "Sunday 4 July 2010"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ec208af144dbc3cf1e20038162f1ce0db287cc569d0c3725ef94e6f40870414"
+}

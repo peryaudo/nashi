@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/timeStyle_short_en_US",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "8:30 AM"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "587ad29e407293260543525aa855006bb882025cbb14dd9a41440716df13816a"
+}

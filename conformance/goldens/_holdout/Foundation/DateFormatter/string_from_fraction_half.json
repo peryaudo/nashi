@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_fraction_half",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "07.5|07.50|07.500"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da5b56892a07e42a71cffb4bd69325fb4ba1e167be182a64143c52c98f7fc0d2"
+}

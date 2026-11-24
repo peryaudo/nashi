@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/defaultDate_not_used_for_formatting",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "2001-01-02 03:04"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d399ffa0954d6852db6f0a5196b506e001adfcbdda6434e0d911ebee214b629"
+}

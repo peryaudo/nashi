@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateFormatter/copy_is_independent",
+  "records": [
+    {
+      "key": "originalFormat",
+      "kind": "value",
+      "value": "EEEE d MMMM yyyy HH:mm"
+    },
+    {
+      "key": "originalLocale",
+      "kind": "value",
+      "value": "fr_FR"
+    },
+    {
+      "key": "copyFormat",
+      "kind": "value",
+      "value": "yyyy"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "854541528dcee43b2de223f7a1f5058b5391d029c16a2ab6ccaca3525c187655"
+}

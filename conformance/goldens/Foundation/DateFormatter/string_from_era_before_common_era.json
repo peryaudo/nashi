@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_era_before_common_era",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "BC|Before Christ|B|44|0044|-43"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51403393198e65f394bd13bc532b1bcbb6ea1a06cf9907ca169fce2e9b6c2639"
+}

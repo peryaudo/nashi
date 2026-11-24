@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/formattingContext_leaves_symbols",
+  "records": [
+    {
+      "key": "firstMonth",
+      "kind": "value",
+      "value": "Janvier"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecef62072ccb646110723ebe99eb7519dcf680de2ff0f34ecec6e0a647f7eca2"
+}

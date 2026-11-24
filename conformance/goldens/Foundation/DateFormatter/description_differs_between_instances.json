@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/description_differs_between_instances",
+  "records": [
+    {
+      "key": "differs",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12bdf006bf2a50867b5756ca8dbf9c3bf37d7f539ab134f3e0f92eb632c2d8f7"
+}

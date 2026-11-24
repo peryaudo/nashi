@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_hour_cycles_at_midnight",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "12|12|0|00|0|00|24|24|AM"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4dac8871fb76ae66f0753726ca6eff68955db81ff7a7ff6f99a7d00b7a0f5df"
+}

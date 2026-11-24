@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_week_year_at_year_end",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "2008|2009|01|2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ec0fc424166de41b25627a5f64c8d5a2aa204d2377a3bb0107d2596fa44548b"
+}

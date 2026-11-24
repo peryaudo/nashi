@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/quarterSymbols_ja_JP",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["第1四半期", "第2四半期", "第3四半期", "第4四半期"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "267e2c712b6e6602767a1493cb185f10fa14382c40fd85ed1c3c24dec77b5d29"
+}

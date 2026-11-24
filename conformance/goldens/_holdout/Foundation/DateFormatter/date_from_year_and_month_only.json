@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_year_and_month_only",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 299602800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "188153932c0fa8122353d62863e92b5e3d2a67cc9e9b04fd45b71502d7af71a5"
+}

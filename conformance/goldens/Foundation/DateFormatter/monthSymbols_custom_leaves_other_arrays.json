@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/monthSymbols_custom_leaves_other_arrays",
+  "records": [
+    {
+      "key": "shortUnchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standaloneUnchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15cb8268ba6c184e2776cf524491e64b10c88b4cede5b6d11c1b461aae0f3089"
+}

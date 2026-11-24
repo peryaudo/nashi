@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/isLenient_set_get",
+  "records": [
+    {
+      "key": "afterTrue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterFalse",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22ef2c8b62e6e16d62b1ed1ec921eb7a4c3a075f6e38d93b671ec8540af43ce2"
+}

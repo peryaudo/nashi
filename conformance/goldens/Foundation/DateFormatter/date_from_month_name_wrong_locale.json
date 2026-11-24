@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_month_name_wrong_locale",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2ab812d08e86a7aa727823fb68fe6c9fb3336c4edae0143ab5d77ba1f968c35"
+}

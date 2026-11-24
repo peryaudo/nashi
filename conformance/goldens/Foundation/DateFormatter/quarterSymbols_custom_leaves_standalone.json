@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/quarterSymbols_custom_leaves_standalone",
+  "records": [
+    {
+      "key": "standaloneUnchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "Qr3|3rd quarter"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44cbf3509a23b44cc45223a2f1077ab94c59578be2291ca2d453a4a4e271ec3e"
+}

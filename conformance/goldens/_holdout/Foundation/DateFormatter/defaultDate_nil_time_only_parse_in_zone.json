@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/defaultDate_nil_time_only_parse_in_zone",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": -31643755.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "500f6399e64bec77d7c8f8d3598176bd2692a0193414ddea1fa3f32dce3802b2"
+}

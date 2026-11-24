@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/calendar_set_get_buddhist",
+  "records": [
+    {
+      "key": "isBuddhist",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsAssigned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffd17eba301f9826b3e32fd68b5e4184da7c2cae6bc6ec3c5a1161cf72e16112"
+}

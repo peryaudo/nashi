@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_milliseconds_in_day",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1500"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3976deb53868a8647257f8670b15076b9eb9618d4a7b9d1cb2cc87cd7f34a611"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/dateFormat_from_styles_changes_with_locale",
+  "records": [
+    {
+      "key": "en_US",
+      "kind": "value",
+      "value": "MMM d, y"
+    },
+    {
+      "key": "ja_JP",
+      "kind": "value",
+      "value": "y/MM/dd"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13fbde7b9d214d19bf86186cf087d5ef48cf7730ea37725eac2c7b8897975d15"
+}

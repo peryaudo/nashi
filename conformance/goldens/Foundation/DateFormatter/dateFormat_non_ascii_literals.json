@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/dateFormat_non_ascii_literals",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "2010年07月04日 – ✓"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0901986a2787fa9b8b386f68437e8b22f0a4c47ce138b111ece11f5bd1b756a"
+}

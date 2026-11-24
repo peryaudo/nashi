@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/compile_doesRelativeDateFormatting",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d39d03ab00b771637dd7fe044a2eef9ee752fa3336b7c59710247c787636cf2"
+}

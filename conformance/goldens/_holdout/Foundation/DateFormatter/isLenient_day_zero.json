@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/isLenient_day_zero",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 299548800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84b79a6e69a080e86781995ff0457cb948e22368655f5c6e3cc5d03cbf85efaa"
+}

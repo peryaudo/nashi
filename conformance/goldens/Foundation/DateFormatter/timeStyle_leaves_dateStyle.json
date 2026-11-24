@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/timeStyle_leaves_dateStyle",
+  "records": [
+    {
+      "key": "dateStyleIsFull",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "timeStyleIsMedium",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "720219303ca5c39b2329f6c4f82cd7e72c5a21369dde38bbac9bb6eaa841572a"
+}

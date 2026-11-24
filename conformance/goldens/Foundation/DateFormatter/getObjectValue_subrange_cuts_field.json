@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateFormatter/getObjectValue_subrange_cuts_field",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "threw"
+    },
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18a9d4ed578572b0d4b14b0351864df565b2b208a0cad2868d84a61c016f0fa6"
+}

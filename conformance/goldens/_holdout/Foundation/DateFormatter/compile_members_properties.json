@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/compile_members_properties",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 11
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2841232f4d201a0ddcd82bb9b863930dcc26cdda7cf2cc08b8a581bf1c107f38"
+}

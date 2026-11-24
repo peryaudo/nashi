@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/doesRelativeDateFormatting_distant_date_with_dateFormat",
+  "records": [
+    {
+      "key": "dateFormat",
+      "kind": "value",
+      "value": "yyyy-MM-dd"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50cba8cdc0c4fd9ba668d31e3661ca6666f2bce892b723ef385d2d9c8687d424"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/DateFormatter/copy_keeps_settings",
+  "records": [
+    {
+      "key": "isDateFormatter",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dateFormat",
+      "kind": "value",
+      "value": "EEEE d MMMM yyyy HH:mm"
+    },
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "fr_FR"
+    },
+    {
+      "key": "timeZone",
+      "kind": "value",
+      "value": "Europe/Paris"
+    },
+    {
+      "key": "isLenient",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameOutput",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3281f1cd08dd4ee491390973f41ada39643ba2b23d5ce7ad9e355f674f6d8e8"
+}

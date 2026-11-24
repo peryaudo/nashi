@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/weekdaySymbols_order_in_monday_first_locale",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "Sunday"
+    },
+    {
+      "key": "firstWeekday",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "021c47cbd9f204d423a42dab0e080de8550458c583aebaffac18eaeb0ac6e974"
+}

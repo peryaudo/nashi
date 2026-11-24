@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/defaultDate_default",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e81d3d42bddff79a54371f626c474ab9e7d82f1dfa66bbb0dbf5bfc545de64e"
+}

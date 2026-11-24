@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/standaloneMonthSymbols_ru_RU",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b234a6bf6f02108b5c2119e3db2b077d2f5b157f9c0bc699d00dfdb253818a0"
+}

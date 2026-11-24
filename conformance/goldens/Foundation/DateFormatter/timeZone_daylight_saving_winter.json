@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/timeZone_daylight_saving_winter",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "2010-01-04 10:30 -0500"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53000fbc7d51b655974daf6ecbbc4eca99f352fde2915317b9f38d29b91258e9"
+}

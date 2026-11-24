@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/longEraSymbols_buddhist_calendar",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["BE"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16ebc4bc45b909148e35332da9da7a98a28b3dcb4a0f10d535d423ca8175f680"
+}

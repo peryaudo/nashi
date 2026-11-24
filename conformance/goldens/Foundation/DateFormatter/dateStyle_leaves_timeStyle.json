@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/dateStyle_leaves_timeStyle",
+  "records": [
+    {
+      "key": "timeStyleIsLong",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dateStyleIsShort",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e39bea8bc96ef19b1f4e73dbbb49477e8c1e7e1cb7a65a6d9441863b25f948cf"
+}

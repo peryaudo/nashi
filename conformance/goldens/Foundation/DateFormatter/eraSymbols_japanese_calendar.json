@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/eraSymbols_japanese_calendar",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 237
+    },
+    {
+      "key": "lastFive",
+      "kind": "value",
+      "value": ["Meiji", "Taishō", "Shōwa", "Heisei", "Reiwa"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d90c46e7e5cd65688fcb7b60483f662308e7010b4aa76f4c7b1eebe1b62c8d0f"
+}

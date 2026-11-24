@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/compile_timeZone",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "172fecfa4c3af032c3328b18a7299ec9fd171d40674daec31b4aa34f64c07745"
+}

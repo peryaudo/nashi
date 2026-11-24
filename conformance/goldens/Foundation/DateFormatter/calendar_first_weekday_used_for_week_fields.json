@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/calendar_first_weekday_used_for_week_fields",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": "2005|01|7"
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": "2005|01|7"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1184f48d538c68238dfb642087d67424581b7a5703b7648013d132d52410119"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateFormatter/description_shape_fresh_formatter",
+  "records": [
+    {
+      "key": "startsWithAngleBracket",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "endsWithAngleBracket",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "namesDateFormatter",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "debugEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe7aaf0ab799b503fb1435b08ef095a20fc3f8eb3cd5467e1a35793de26daf68"
+}

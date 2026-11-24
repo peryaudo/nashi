@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/equal_same_instance",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "206b39572df353ca3b4f78de8d5fbf09031d141be41676a9430bbd8881b1d95b"
+}

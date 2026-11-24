@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/dateFormat_set_get",
+  "records": [
+    {
+      "key": "dateFormat",
+      "kind": "value",
+      "value": "yyyy-MM-dd'T'HH:mm:ss"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d69faa87a24beb65996859d299eb3c385c55242df759b81745b6ca29010029d"
+}

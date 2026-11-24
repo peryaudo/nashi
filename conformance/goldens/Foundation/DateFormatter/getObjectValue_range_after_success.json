@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/getObjectValue_range_after_success",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "returned"
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 10]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f0a275af2b811b8e3341336d494beec5a99039a171fff1b59b971a97c085bc9"
+}

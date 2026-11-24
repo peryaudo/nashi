@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/monthSymbols_pl_PL",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2cc599999cc170a503b2c68dea7f620be6b983816073f40fa7fee3c6fd260503"
+}

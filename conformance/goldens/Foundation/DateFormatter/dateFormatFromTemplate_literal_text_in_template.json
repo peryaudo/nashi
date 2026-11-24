@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/dateFormatFromTemplate_literal_text_in_template",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "MMMM d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d41e71d9d64ca336403d46bdbaae794404d3ba082de744eedc30c6c1531e9169"
+}

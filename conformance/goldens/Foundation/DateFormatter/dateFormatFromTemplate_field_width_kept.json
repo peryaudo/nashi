@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/dateFormatFromTemplate_field_width_kept",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "MM/dd/yyyy"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6eafbc8885898f72d24023d44a15c89096622eb24b8babe540492b8fcfab147f"
+}

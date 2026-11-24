@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/Behavior_init_rawValue_unlisted",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "keepsRawValue",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c76b3afb0235fa37799218420ea45cbb16aba29a0950b51e7eb387464463c25"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_native_digits",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 86400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a19c34969303b82509bda350d10a861a2bb119d13e060e85ac507bda5983b771"
+}

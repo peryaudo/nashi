@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/setLocalizedDateFormatFromTemplate_matches_class_method",
+  "records": [
+    {
+      "key": "viaInstance",
+      "kind": "value",
+      "value": "d MMM y 'à' HH:mm"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7d6b64b8dda0c3a1d5035e68304fe4b4766cd00f85e2e9be18e694f9a2b2841"
+}

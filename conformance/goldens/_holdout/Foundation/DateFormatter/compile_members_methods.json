@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/compile_members_methods",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c774fbcd003d5760d2ec0cca6e20e8f423e7578096e38a2e127c14803b6dfba"
+}

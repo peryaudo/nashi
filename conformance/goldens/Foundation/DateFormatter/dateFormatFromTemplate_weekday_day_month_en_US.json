@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/dateFormatFromTemplate_weekday_day_month_en_US",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "EEE, MMM d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61d99dd84b55c6c827cdc04000eb7d5ab89ea99d30d185cd5a0caf71bc6e3b08"
+}

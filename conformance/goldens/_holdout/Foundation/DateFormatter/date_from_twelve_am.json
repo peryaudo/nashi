@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_twelve_am",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 86640.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cc621e099f02c6d823b75ae7286203751744ec7aa1b6427c886ae7bd27d7aa8"
+}

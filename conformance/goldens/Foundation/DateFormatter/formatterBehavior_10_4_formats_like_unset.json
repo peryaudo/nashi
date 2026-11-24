@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/formatterBehavior_10_4_formats_like_unset",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "July 4, 2010 at 3:30 PM"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49db98a48366b351b014d7996e51ec82a4ee4ba00cae40a3ddaa15aae99423cb"
+}

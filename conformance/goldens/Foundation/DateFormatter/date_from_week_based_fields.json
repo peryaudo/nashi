@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_week_based_fields",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 126489600.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1dd3340d923a3c4f244dcd20fd6faf1be3147cb859d51694e188aa8b1d277953"
+}

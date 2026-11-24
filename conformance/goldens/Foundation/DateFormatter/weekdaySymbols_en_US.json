@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/weekdaySymbols_en_US",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a9641e5ddd0f966628169c294c67bd423360b8cfecd0d111c65821c3e567aac"
+}

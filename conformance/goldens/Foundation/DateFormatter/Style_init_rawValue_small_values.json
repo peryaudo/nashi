@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/Style_init_rawValue_small_values",
+  "records": [
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["none", "short", "medium", "long", "full"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "165e91d3bb860f63ac825eba1ed15e215ea3eb2222801c4c6b1fe52a64965843"
+}

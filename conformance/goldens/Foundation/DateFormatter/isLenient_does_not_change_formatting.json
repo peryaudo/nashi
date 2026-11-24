@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/isLenient_does_not_change_formatting",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4ae047bb74d4328912f30b2383915775840f12a0c128b9eeade308c2d94ae9d"
+}

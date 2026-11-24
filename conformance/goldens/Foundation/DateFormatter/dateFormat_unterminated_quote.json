@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/dateFormat_unterminated_quote",
+  "records": [
+    {
+      "key": "dateFormat",
+      "kind": "value",
+      "value": "yyyy 'open"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "2010 open"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3590580033c5fd46658ad77b38b37b173a27bb954bb4d52c4287c8adb14ed92"
+}

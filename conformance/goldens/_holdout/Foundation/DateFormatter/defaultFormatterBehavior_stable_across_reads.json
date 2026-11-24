@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/defaultFormatterBehavior_stable_across_reads",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is10_4",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b05458ed15cfbc122c9fb283289be2defc2ddcaa319bfe925b4341b3d764f196"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_native_digits_other_locale",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "۲۰۰۱-۰۱-۰۲ ۰۳:۰۴"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "795a1e13000f807d446d21655eaeacf95cff4da79a1efd6d3c201889962341ea"
+}

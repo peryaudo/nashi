@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/compile_conforms_NSCopying",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a108145057be489e886838b194463db79a9ab0afce18d384f896fbb9689ecc0"
+}

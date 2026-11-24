@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/formattingContext_set_get",
+  "records": [
+    {
+      "key": "kept",
+      "kind": "value",
+      "value": [true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "133f394a0ece87164c8b75907d89a5d22365bc1ef7647d2c46a783073fd5ec14"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/getObjectValue_parses_whole_string",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "returned"
+    },
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 97445.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19a6a9d8b09d4b9d392b10fec99ec452bee4034c35e64a7f9c3671af4399ffee"
+}

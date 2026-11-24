@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/timeZone_set_get",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb02948a5c3cec2fcbd25762c3753870bab9fd0663505e5cccd7d69e4c34b672"
+}

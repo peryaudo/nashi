@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateFormatter/getObjectValue_subrange_in",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "returned"
+    },
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 86400.0
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [3, 10]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "add0cb435aa3980856e3086e19b3ed92300aad13f6d547c6082924dfe4c5b528"
+}

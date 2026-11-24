@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/dateStyle_set_get",
+  "records": [
+    {
+      "key": "rawValues",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee36e38c7d7205df23426c25b7eb0816c68e1dee2e07398fd0663f21befdc30b"
+}

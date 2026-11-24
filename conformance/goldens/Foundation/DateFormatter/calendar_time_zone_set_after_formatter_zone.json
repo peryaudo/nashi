@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateFormatter/calendar_time_zone_set_after_formatter_zone",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "2010-07-04 11:30"
+    },
+    {
+      "key": "formatterZone",
+      "kind": "value",
+      "value": "America/New_York"
+    },
+    {
+      "key": "calendarZone",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f00ab9233bc92adb72eb8dc3de3cc8880c305e07e20e3048b53212c07e69546"
+}

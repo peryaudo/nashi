@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/compile_getObjectValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdbf416211cec99bc95479f688e6c6ea83433063193f10119dd18b4af5c4212b"
+}

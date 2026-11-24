@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/setLocalizedDateFormatFromTemplate_template_order_ignored",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "MMM d, y"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "775432c4bbd3427a5a4e85419c4d43060dd7367bc7dff707bf965f088c40100b"
+}

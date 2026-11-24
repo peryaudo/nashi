@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/dateFormatFromTemplate_template_order_ignored",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "M/d/y"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b537c03edb0aec794623b775e98d5908e52beceabe9b0d60e219c111f193eb3"
+}

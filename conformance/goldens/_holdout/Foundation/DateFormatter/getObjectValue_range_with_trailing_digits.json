@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateFormatter/getObjectValue_range_with_trailing_digits",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "returned"
+    },
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 299894400.0
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 10]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c92c745dccef6d20f94d2c9acc0930411ee96b92fd3e1088c2397e074f27d2d9"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/hash_set_copy",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "hashesEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77afb871ba8fd41205407139d3d2bcfd3c3b596e34e0ca6030d3656d51fee33b"
+}

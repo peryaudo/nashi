@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/getObjectValue_nil_range_pointer",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "returned"
+    },
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 86400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76b8689e3fecec14725a723efb8ac4448030efca3ef9caa293bb82c265e53ae6"
+}

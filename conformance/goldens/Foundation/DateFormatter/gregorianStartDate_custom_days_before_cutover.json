@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/gregorianStartDate_custom_days_before_cutover",
+  "records": [
+    {
+      "key": "atStart",
+      "kind": "value",
+      "value": "1752-09-14"
+    },
+    {
+      "key": "oneSecondBefore",
+      "kind": "value",
+      "value": "1752-09-13"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03aabdcbb4c971a387bdfd6c30d798dcd12ea5e5067c45618611335e1fb54436"
+}

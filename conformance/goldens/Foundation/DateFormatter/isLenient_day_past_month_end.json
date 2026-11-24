@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/isLenient_day_past_month_end",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 5184000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc62279ac5423d0305805a50cc18ee013f261c8cf400ff4bb496804768e09960"
+}

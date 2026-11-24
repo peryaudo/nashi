@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/standaloneQuarterSymbols_en_US",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["1st quarter", "2nd quarter", "3rd quarter", "4th quarter"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63d84190c5a3ee57768494fcb96d68d3cc59206cefc917c535d2fa9b6d51639e"
+}

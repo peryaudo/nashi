@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/dateFormat_set_nil_returns_to_styles",
+  "records": [
+    {
+      "key": "dateFormat",
+      "kind": "value",
+      "value": "MMM d, y"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "Jul 4, 2010"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39e2c10a8eff390eab426e578077f9b1fbec128f9e341e5d3ab0f70f5e425684"
+}

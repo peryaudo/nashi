@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateFormatter/calendar_set_nil",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isHebrew",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isBuddhist",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f949b0d803fb132afff5c35b3a89635aae431174db0f733fcd77d41d6beff52"
+}

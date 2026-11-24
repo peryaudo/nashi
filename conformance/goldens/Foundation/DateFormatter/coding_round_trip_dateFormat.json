@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/coding_round_trip_dateFormat",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dateFormat",
+      "kind": "value",
+      "value": "EEEE d MMMM yyyy HH:mm"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86e095b0758b7ceb42d76704050f2318c29238bee4fd77d47d6c2b901a4a9a10"
+}

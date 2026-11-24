@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/monthSymbols_set_nil",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "backToOriginal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81db9cc105392f5df315b635e359f058a8045eff339a2bbebdf567e14b350149"
+}

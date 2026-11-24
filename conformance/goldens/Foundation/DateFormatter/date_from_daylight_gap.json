@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_daylight_gap",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 637399800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0023d2cec7176b3d12662442bd6a680dd15506dd6b6c622dd44052d69a48e8e4"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/timeStyle_long_en_US",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "8:30:45 AM PDT"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ceb0c2e3685555b7c573568707e70227a203fac629cf8be5ec6e9f26ae3e73c1"
+}

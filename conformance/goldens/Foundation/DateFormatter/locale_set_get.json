@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/locale_set_get",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "fr_CA"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e02020b4cf025d3d0e4928bfbaf60b7d0989f539b706de7dcca4135fa3cc587"
+}

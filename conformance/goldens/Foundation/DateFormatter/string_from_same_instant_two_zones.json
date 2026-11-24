@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_same_instant_two_zones",
+  "records": [
+    {
+      "key": "tokyo",
+      "kind": "value",
+      "value": "2001-01-02 12:04"
+    },
+    {
+      "key": "newYork",
+      "kind": "value",
+      "value": "2001-01-01 22:04"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6868f21eb4df44a4e26fabf6f210acbcf68bd1ebe581bda8f32136356951834"
+}

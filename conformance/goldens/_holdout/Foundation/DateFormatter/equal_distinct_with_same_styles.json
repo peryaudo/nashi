@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/equal_distinct_with_same_styles",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8545f4d86085fc534d3562a69046fb361440a6beec717b752a060df0ab3f8099"
+}

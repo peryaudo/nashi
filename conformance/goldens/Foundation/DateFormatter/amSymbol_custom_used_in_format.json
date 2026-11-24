@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/amSymbol_custom_used_in_format",
+  "records": [
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "ante"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "3 ante"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "065cfed608d7f72f322fe2261403e30ff59124ff1612c3415e001a82789ff721"
+}

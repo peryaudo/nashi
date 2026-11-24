@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/calendar_explicit_beats_locale_keyword",
+  "records": [
+    {
+      "key": "year",
+      "kind": "value",
+      "value": "2010"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6da740d297a83055c3a413c583900f7221feddf9e1ccd4be295e2496aaa1db4"
+}

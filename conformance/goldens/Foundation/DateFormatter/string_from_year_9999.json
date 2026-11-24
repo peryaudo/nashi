@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_year_9999",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "9999|99|9999|09999"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3afcbf0cf5305821e3e961745b5534a80f278ddae076384a3d11f0b314bd29a"
+}

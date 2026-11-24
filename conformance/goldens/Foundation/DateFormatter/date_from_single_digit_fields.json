@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_single_digit_fields",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 86400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c49157ee28e662f8be78e0b23f94829725e32e34eb5561a01b1a56988e23b82"
+}

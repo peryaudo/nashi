@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/dateStyle_after_dateFormat_replaces_it",
+  "records": [
+    {
+      "key": "dateFormat",
+      "kind": "value",
+      "value": "M/d/yy"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "7/4/10"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40634dfb5bc4b943007c1b7d2effa81da1b2144a9c08fb3201e1715d82844355"
+}

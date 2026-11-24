@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/timeStyle_kept_after_dateFormat",
+  "records": [
+    {
+      "key": "timeStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "timeStyleIsShort",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da072220f64c1d605612af35ef2888494e3eae8a1b75bcc918a5a979a50ecd4d"
+}

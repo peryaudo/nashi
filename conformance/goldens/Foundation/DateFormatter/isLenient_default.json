@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/isLenient_default",
+  "records": [
+    {
+      "key": "isLenient",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d4d1b6023885d2d8d60357f3d0e03e9d5d1c53b8297d44cc05b451596cfede9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_day_widths",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "9|09|68|068|2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e7e26028e5d28fb87b58564b7ca3f3e3f6405eb2b90a98aad9dd372c427603c"
+}

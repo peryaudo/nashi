@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateFormatter/debugDescription_shape",
+  "records": [
+    {
+      "key": "startsWithAngleBracket",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "namesDateFormatter",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEmpty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a2d6fb20129a8724e87c3e570466c2012dd9e9e908966946f11d9eae19a5b67"
+}

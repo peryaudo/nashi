@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/hash_dictionary_key",
+  "records": [
+    {
+      "key": "sameInstance",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "otherInstance",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fd120c0cc253f1fc2b6d2715abc014737b7fbe0f47f878a6c7bd1f58da67f5c"
+}

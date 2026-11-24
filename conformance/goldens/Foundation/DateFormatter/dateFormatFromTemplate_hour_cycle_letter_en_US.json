@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/dateFormatFromTemplate_hour_cycle_letter_en_US",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "h:mm a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d78c534b384256675661525fd4307886f5ae77ab52a585467fbe0c55be73b9f9"
+}

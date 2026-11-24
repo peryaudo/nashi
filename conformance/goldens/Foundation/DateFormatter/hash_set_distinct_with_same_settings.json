@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/hash_set_distinct_with_same_settings",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "hashesEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5024cccce100093d1497185d6f00a3bf229894a5f09cade067c12b76532ee5b0"
+}

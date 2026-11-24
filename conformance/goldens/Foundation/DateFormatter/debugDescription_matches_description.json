@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/debugDescription_matches_description",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "162e2947d522061b4bebdf54701fb9e5c52d998e1669cf15676570f10d25c49c"
+}

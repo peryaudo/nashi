@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_weekday_widths",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "Wed|Wednesday|W|We"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31d52b68d302d2515711bc5b0ce5470e25147be7b3568e9d9e7fe1a004679405"
+}

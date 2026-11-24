@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/shortQuarterSymbols_custom_used_in_format_other_values",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["PartA", "PartB", "PartC", "PartD"]
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "PartD"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c24d6cd5e669509731e48f35a40890b301b44026620846790fb053606348fe56"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/dateFormat_set_nil",
+  "records": [
+    {
+      "key": "dateFormat",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f841b3864855cc25a36c58741d7805d18027c0d320ca9d7a738297c1f0e6568f"
+}

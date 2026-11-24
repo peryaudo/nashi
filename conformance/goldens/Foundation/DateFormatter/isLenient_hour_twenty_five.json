@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/isLenient_hour_twenty_five",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d91f2e0ebeb0c6a4f9acb50966ae90d0f9ee924ee83c00b07b1c205e6483329"
+}

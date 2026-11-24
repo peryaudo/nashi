@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/timeZone_set_get_fixed_offset",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "GMT+0530"
+    },
+    {
+      "key": "seconds",
+      "kind": "value",
+      "value": 19800
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd85232cf906636bf3713a1d7fd09d64579bc6d18ca98a33d8a59f8e37f18261"
+}

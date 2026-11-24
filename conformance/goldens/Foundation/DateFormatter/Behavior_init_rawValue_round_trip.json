@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/Behavior_init_rawValue_round_trip",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "behavior10_4",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39c6ad740e4477c2b12e020328970747e3d135903444237159f6d2fa1420034b"
+}

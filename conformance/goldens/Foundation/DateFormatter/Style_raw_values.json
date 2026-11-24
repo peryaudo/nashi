@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/DateFormatter/Style_raw_values",
+  "records": [
+    {
+      "key": "none",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "short",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "medium",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "long",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "full",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d47666f8d4595b16abef2428d118b1922a91082ca80982f4d31d8fb4b28af0b"
+}

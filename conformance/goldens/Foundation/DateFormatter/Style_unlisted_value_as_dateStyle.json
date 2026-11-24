@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/Style_unlisted_value_as_dateStyle",
+  "records": [
+    {
+      "key": "made",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4733d6d100a433c358d87a2ccdef53c1021cf6073163b682b8fee81eed96a279"
+}

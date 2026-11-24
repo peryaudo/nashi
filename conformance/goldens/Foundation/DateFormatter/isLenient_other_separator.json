@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/isLenient_other_separator",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 86400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0d288635de9d1f74d81feaf0d9e735d327a3868ff2f303dbb8730102232d40c"
+}

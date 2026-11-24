@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/compile_amSymbol",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ace008d07e8a3f589f102576b1d1dcf0b7894b22fe529e20d4c195293f1be401"
+}

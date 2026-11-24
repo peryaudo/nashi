@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_zone_abbreviation_in_text",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 126240.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a66c9f204012de63fbe1cf742ddfe1bc30e4fe810b3f2c85eba2c62bca04fe12"
+}

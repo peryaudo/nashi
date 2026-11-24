@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/getObjectValue_failure_range",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "threw"
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 10]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e61d36aa4766593762c358e9ed91a2d3ee611add9af541698609bbf7dcb37797"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/shortQuarterSymbols_custom_used_in_format",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["Qr1", "Qr2", "Qr3", "Qr4"]
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "Qr3"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f96b6a0ccefa2c0f660fe3afd3ad38f4ee2798d90d3df4d29d73b5b015911d0"
+}

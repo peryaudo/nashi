@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_weekday_numbers_monday_first_locale",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "3|03|3|3"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0bbf5e97c599511149cd721669fc2d146d5708842d77eeb2e204e02d9176e78"
+}

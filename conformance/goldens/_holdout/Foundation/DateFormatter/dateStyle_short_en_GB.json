@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/dateStyle_short_en_GB",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "31/12/1999"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a601a45dee98364a58971e37e5d542953dd0366c0bf77fbdd4d9fa826df7e900"
+}

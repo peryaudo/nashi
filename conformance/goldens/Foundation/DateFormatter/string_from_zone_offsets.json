@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_zone_offsets",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "-0800|GMT-08:00|-08:00|-08|-0800|-08:00|-08|-0800|-08:00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "675d275ad5a0bce0438cb5d7175138b7772fefde6e6b77b230c5954543e4d09b"
+}

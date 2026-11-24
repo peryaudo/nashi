@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/Behavior_hash_set_dedup",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "hashEqualForSameCase",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f2f26ac0c21a631f0288da75e96af6cedf0ce599206818a4e695e351d6a7a7d"
+}

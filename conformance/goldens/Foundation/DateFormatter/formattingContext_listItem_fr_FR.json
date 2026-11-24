@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/formattingContext_listItem_fr_FR",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "juillet 2010"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5bb5b96038d2d7fec80f2cfeda8944358a7e1a8010edb6cdf7c17fae1cb15c1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_native_digits",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "٢٠٠١-٠١-٠٢ ٠٣:٠٤"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc6beaba0aa4456369c469e0681dc54b5718010cfd3c552583eacc83b5aac3ca"
+}

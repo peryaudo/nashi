@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_fraction_more_digits_than_pattern",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 97445.123
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9155df03eaa1eaf2f1030679d330e2a3091defffdb35a1ebf6e861486643af3"
+}

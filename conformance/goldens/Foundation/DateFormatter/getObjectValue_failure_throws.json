@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateFormatter/getObjectValue_failure_throws",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "threw"
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 2048
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1dc20fe08a0a7e583a3b2f844ddca0086d58a7fa7375d333ca4a2db78ec55795"
+}

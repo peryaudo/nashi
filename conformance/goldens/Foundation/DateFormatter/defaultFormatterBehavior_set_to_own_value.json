@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/defaultFormatterBehavior_set_to_own_value",
+  "records": [
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "986b4c00e1fb757a5b305d3344b9cd1af03bc5433eed4a10d4f3a9ddf4d63280"
+}

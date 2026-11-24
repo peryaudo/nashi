@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/setLocalizedDateFormatFromTemplate_month_day_en_GB",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "31 December"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c41bea7f81a3d4ca0d4f78e7c14636b389bdc38b34f2f8f8364856fd915ddcf"
+}

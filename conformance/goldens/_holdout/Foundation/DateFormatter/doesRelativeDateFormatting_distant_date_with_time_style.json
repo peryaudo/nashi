@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/doesRelativeDateFormatting_distant_date_with_time_style",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": "31 décembre 1999 à 13:00"
+    },
+    {
+      "key": "relative",
+      "kind": "value",
+      "value": "31 décembre 1999 à 13:00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c07dce93fabc57d442a4c53ca556d5813f581914ea605db9c6de10e6fa1d11ae"
+}

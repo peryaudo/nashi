@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/gregorianStartDate_parse_skipped_day",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": -13197168000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c010604ed1f2e3ca2067e794cd0b489654115439a088d35b7d3961b76c35524"
+}

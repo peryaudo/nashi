@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_iso_z_designator",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 97445.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae8f57b0fec7f5e1918bee91012d9d0436c9ba90213d4e36d0d3bf19a6a1d548"
+}

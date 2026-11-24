@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/timeZone_updates_calendar_zone",
+  "records": [
+    {
+      "key": "calendarZone",
+      "kind": "value",
+      "value": "GMT"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e6fd68052545b0dc393ca5fa84b27850ce2dbfbacf8d0efdf00c66eac6c5270"
+}

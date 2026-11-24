@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/locale_set_get_with_keywords",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "de_DE@calendar=gregorian;numbers=latn"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23504ee60a6c8c3ec46ead38e510f1578a5b4fbbe5180e2effb7d81099df54a0"
+}

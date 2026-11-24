@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_full_name_for_short_pattern",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 86400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a4636c162a14a346d2fa6b9f969aefee7b1de1f1c464d773e1815f63be6fe73"
+}

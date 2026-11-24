@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/longEraSymbols_de_DE",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["v. Chr.", "n. Chr."]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35dd64763f4ecb8cc97fdc524638229a828b9f192446ad069be02d0b6767a5c3"
+}

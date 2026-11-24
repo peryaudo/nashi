@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_daylight_overlap",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 657959400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d216d8415c7d1c0800601b0c0d2374679a5c68124ebdd130736cef16e8bab4ea"
+}

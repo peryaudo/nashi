@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateFormatter/calendar_time_zone_set_after_formatter_zone_other_zones",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "2000-01-01 05:29"
+    },
+    {
+      "key": "formatterZone",
+      "kind": "value",
+      "value": "Asia/Kolkata"
+    },
+    {
+      "key": "calendarZone",
+      "kind": "value",
+      "value": "Europe/Berlin"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eaa0400daa0c0b6ad1054c74eba9f5d7452d8f16b2b30901c024ccd6172e3663"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/dateFormatFromTemplate_single_field",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "LL"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e00d00f63989a8a174000fb8a497ddfcc2351e6f6c40fa30499bcc2e54dee60"
+}

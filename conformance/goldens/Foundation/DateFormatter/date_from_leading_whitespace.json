@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_leading_whitespace",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 86400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce0b5dbaceb0423904889b4abd0ea5135898174fc79a31372661b4fc236dad88"
+}

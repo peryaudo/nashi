@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/standaloneWeekdaySymbols_ru_RU",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fefde54a78a9d42973871bb44b956351bad41448faabcb163ad9cebcf5faf4a"
+}

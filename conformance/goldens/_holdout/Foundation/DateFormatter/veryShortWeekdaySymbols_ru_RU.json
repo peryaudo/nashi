@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/veryShortWeekdaySymbols_ru_RU",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb99911afca4120a71aa54377050d4d5e0651099fa4f0e74475b1c25f881ab9a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/copy_is_distinct_object",
+  "records": [
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e11f4af92e9200bffedd3b41fbb5c810c0221089a823c1a267836920b9c24f0"
+}

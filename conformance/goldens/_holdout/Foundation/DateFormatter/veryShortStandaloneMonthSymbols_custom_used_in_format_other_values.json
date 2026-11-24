@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/veryShortStandaloneMonthSymbols_custom_used_in_format_other_values",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["MonthA", "MonthB", "MonthC", "MonthD", "MonthE", "MonthF", "MonthG", "MonthH", "MonthI", "MonthJ", "MonthK", "MonthL"]
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "MonthL"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9c5be5df6186f26ec49e1ec00ba4569bc9269dad23b0dd6c3af87fb41380ccc"
+}

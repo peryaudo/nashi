@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_islamic_civil_calendar",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "6 Shawwal 1421 AH"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f65f6ae2a7dbd6628e9472de9caddc91a1c68c841130718b97c17d4364d7fe6d"
+}

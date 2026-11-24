@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/setLocalizedDateFormatFromTemplate_sets_dateFormat_de_DE",
+  "records": [
+    {
+      "key": "dateFormat",
+      "kind": "value",
+      "value": "EEE d. MMM y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38e592442cdf96772cd340fe547e31e6626134bcab3e56e5856e611cf7b80e7f"
+}

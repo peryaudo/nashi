@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/Style_init_rawValue_round_trip",
+  "records": [
+    {
+      "key": "kept",
+      "kind": "value",
+      "value": [true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e84c5f5b82bc72af60cae487d4161811cc08f3d88f7e33c7ca52c4f87e7da53"
+}
