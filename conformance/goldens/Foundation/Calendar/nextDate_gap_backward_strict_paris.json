@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/nextDate_gap_backward_strict_paris",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 764904600.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f4c938f68a4cdbcc553890e812e880176ff9ed29aee8e73fc490e4c10e49a6a"
+}

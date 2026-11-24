@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateInterval_isLeapMonth_unit_chinese_leap_month",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d329fb0b5f2563aa34a7f2d4cc790de246a0c8409a62e1ed1ce7ccb23ac63d6"
+}

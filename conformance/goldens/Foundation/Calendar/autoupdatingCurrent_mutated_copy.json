@@ -2,17 +2,17 @@
   "probe": "Foundation/Calendar/autoupdatingCurrent_mutated_copy",
   "records": [
     {
-      "key": "equalToAutoupdating",
+      "key": "assignmentKept",
       "kind": "value",
       "value": true
     },
     {
-      "key": "zone",
+      "key": "equalToAutoupdating",
       "kind": "value",
-      "value": "GMT"
+      "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "5eb65cc2d94631075d0afb00c74b862464ada0b4477a0d265d9559df307009e3"
+  "source_sha256": "2eb11eae9aa733142db08da62c07b012b5a6d87eb620546046ed63fa6003c926"
 }
