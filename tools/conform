@@ -5,7 +5,8 @@
 Usage:
   tools/conform [--filter <Module>[/<Area>[/<name>]]] [--holdout] [--verbose] [--json] [--no-write]
       Judge the probes, print every public probe that does not pass with its differences, and
-      update conformance/STATUS.json and the lists of passing probes.
+      update conformance/STATUS.json and the lists of passing probes. With --no-write, or with
+      --results (results from somewhere else are not a record of this tree), nothing is written.
   tools/conform --ratchet
       The check of `make check` (§2.3.4): the comparator's own tests, then every probe listed as
       passing must still pass. Writes nothing.
@@ -21,6 +22,7 @@ the conformance tree is unusable. Formats and rules: tools/comparator/README.md.
 import argparse
 import json
 import os
+import resource
 import subprocess
 import sys
 
@@ -30,10 +32,19 @@ sys.path.insert(0, os.path.join(HERE, "comparator"))
 import judge  # noqa: E402
 
 
+SELFTEST_MEMORY = 2 * 1024 ** 3
+
+
+def limit_memory():
+    resource.setrlimit(resource.RLIMIT_AS, (SELFTEST_MEMORY, SELFTEST_MEMORY))
+
+
 def selftest():
+    """The tests run with their address space capped, so that a test that allocates without
+    limit fails by itself instead of taking the session with it (RULEBOOK R47)."""
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
     return subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", os.path.join(HERE, "comparator"), "-p", "test_*.py"],
-                          env=env, stdout=subprocess.DEVNULL if "--json" in sys.argv else None).returncode
+                          env=env, stdout=subprocess.DEVNULL if "--json" in sys.argv else None, preexec_fn=limit_memory).returncode
 
 
 def summary(counts):
@@ -114,9 +125,13 @@ def main():
     root = os.path.abspath(args.root) if args.root else os.path.dirname(HERE)
     try:
         report = judge.run(root, prefix=args.filter, holdout=args.holdout, results_dir=args.results and os.path.abspath(args.results),
-                           mode=mode, write=not args.no_write)
+                           mode=mode, write=not args.no_write and args.results is None)
     except judge.ConformError as error:
         print("conform: %s" % error, file=sys.stderr)
+        return 2
+    except OSError as error:
+        # The path is left out: it may be one of the holdout's.
+        print("conform: the conformance tree cannot be read or written: %s" % error.strerror, file=sys.stderr)
         return 2
     if args.json:
         print(json.dumps(as_json(report, mode), indent=1, sort_keys=True))

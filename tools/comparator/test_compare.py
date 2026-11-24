@@ -12,7 +12,7 @@ import compare  # noqa: E402
 
 
 def doc(*records):
-    return compare.loads(json.dumps({"records": list(records)}))
+    return compare.loads(json.dumps({"schema": 1, "records": list(records)}))
 
 
 def rec(key, value, kind=None, **extra):
@@ -106,7 +106,7 @@ class ExactValues(Base):
 class FloatingPoint(Base):
     def pair(self, golden, actual, same):
         check = self.same if same else self.differ
-        template = '{"records": [{"key": "k", "value": %s}]}'
+        template = '{"schema": 1, "records": [{"key": "k", "value": %s}]}'
         check(raw(template % golden), raw(template % actual))
 
     def test_absolute_tolerance(self):
@@ -155,16 +155,26 @@ class FloatingPoint(Base):
         self.pair("1000000000", "1000000001", False)
         self.pair("1000000000.0", "1000000001.0", True)
 
-    def test_non_finite_values(self):
-        self.pair("NaN", "NaN", True)
-        self.pair("Infinity", "Infinity", True)
-        self.pair("-Infinity", "-Infinity", True)
-        self.pair("Infinity", "-Infinity", False)
-        self.pair("NaN", "0.0", False)
-        self.pair("0.0", "NaN", False)
-        self.pair("Infinity", "1e308", False)
-        self.pair("1e308", "Infinity", False)
-        self.pair("NaN", "Infinity", False)
+    def test_non_finite_literals_are_not_json_and_never_parse(self):
+        for literal in ("NaN", "Infinity", "-Infinity"):
+            for template in ('{"schema": 1, "records": [{"key": "k", "value": %s}]}', '[%s]', '%s',
+                             '{"schema": 1, "records": [{"key": "k", "kind": "geometry", "scale": %s, "value": 1.0}]}'):
+                with self.assertRaises(ValueError, msg=template % literal):
+                    raw(template % literal)
+
+    def test_a_non_finite_number_built_in_memory_never_matches(self):
+        from decimal import Decimal
+        for kind in (None, "color", "sample", "geometry"):
+            for odd in (Decimal("NaN"), Decimal("Infinity"), Decimal("-Infinity"), float("nan"), float("inf")):
+                document = {"schema": 1, "records": [rec("k", [odd], kind)]}
+                self.differ(document, document)
+                self.differ(doc(rec("k", [0.5], kind)), document)
+                self.differ(document, doc(rec("k", [0.5], kind)))
+
+    def test_negative_zero_is_zero(self):
+        self.pair("0.0", "-0.0", True)
+        self.pair("-0.0", "0.000001", True)
+        self.pair("-0.0", "0.0000011", False)
 
     def test_tolerances_do_not_apply_inside_strings(self):
         self.value("0.5", "0.500001", same=False)
@@ -174,8 +184,8 @@ class Geometry(Base):
     def test_one_pixel_at_each_scale(self):
         for scale, inside, outside in ((1, 1.0, 1.000001), (2, 0.5, 0.500001), (3, 0.333333, 0.333334)):
             for sign in (1, -1):
-                self.value([10, 20, 100, 50], [10, 20 + sign * inside, 100, 50], "geometry", scale=scale)
-                self.value([10, 20, 100, 50], [10, 20 + sign * outside, 100, 50], "geometry", same=False, scale=scale)
+                self.value([10.0, 20.0, 100.0, 50.0], [10.0, 20 + sign * inside, 100.0, 50.0], "geometry", scale=scale)
+                self.value([10.0, 20.0, 100.0, 50.0], [10.0, 20 + sign * outside, 100.0, 50.0], "geometry", same=False, scale=scale)
 
     def test_every_component_is_checked(self):
         golden = [10.0, 20.0, 100.0, 50.0]
@@ -184,25 +194,34 @@ class Geometry(Base):
             actual[index] += 1.5
             self.value(golden, actual, "geometry", same=False, scale=1)
 
-    def test_objects_and_integers_are_geometry_too(self):
-        self.value([100, 50.0], [100.0, 50], "geometry", scale=1)
-        self.value({"x": 0, "y": 0, "width": 100, "height": 50}, {"x": 0, "y": 1, "width": 101, "height": 50}, "geometry", scale=1)
-        self.value({"x": 0, "y": 0, "width": 100, "height": 50}, {"x": 0, "y": 2, "width": 100, "height": 50}, "geometry", same=False, scale=1)
+    def test_objects_are_geometry_too(self):
+        self.value({"x": 0.0, "y": 0.0, "width": 100.0, "height": 50.0}, {"x": 0.0, "y": 1.0, "width": 101.0, "height": 50.0}, "geometry", scale=1)
+        self.value({"x": 0.0, "y": 0.0, "width": 100.0, "height": 50.0}, {"x": 0.0, "y": 2.0, "width": 100.0, "height": 50.0}, "geometry", same=False, scale=1)
 
     def test_without_a_scale_the_pixel_is_the_smallest_one(self):
-        self.value([0, 0], [0, 0.333333], "geometry")
-        self.value([0, 0], [0, 0.333334], "geometry", same=False)
-        self.value([0, 0], [-0.333334, 0], "geometry", same=False)
+        self.value([0.0, 0.0], [0.0, 0.333333], "geometry")
+        self.value([0.0, 0.0], [0.0, 0.333334], "geometry", same=False)
+        self.value([0.0, 0.0], [-0.333334, 0.0], "geometry", same=False)
 
-    def test_scale_must_be_usable_and_agree(self):
-        self.differ(doc(rec("k", [0, 0], "geometry", scale=0)), doc(rec("k", [0, 0], "geometry", scale=0)), "scale")
-        self.differ(doc(rec("k", [0, 0], "geometry", scale=-2)), doc(rec("k", [0, 0], "geometry", scale=-2)), "scale")
-        self.differ(doc(rec("k", [0, 0], "geometry", scale=True)), doc(rec("k", [0, 0], "geometry", scale=True)), "scale")
-        self.differ(doc(rec("k", [0, 0], "geometry", scale=3)), doc(rec("k", [0, 0], "geometry", scale=1)), "scale")
-        self.differ(doc(rec("k", [0, 0], "geometry", scale=3)), doc(rec("k", [0, 0], "geometry")), "scale")
+    def test_scale_must_be_a_device_scale_and_agree(self):
+        for kind in ("geometry", "snapshot"):
+            value = [0.0, 0.0] if kind == "geometry" else {"class": "UIView"}
+            for scale in (0, -2, True, 4, 0.5, 2.5, 1e-9, 1e9, "2", None, [2]):
+                self.differ(doc(rec("k", value, kind, scale=scale)), doc(rec("k", value, kind, scale=scale)), "scale")
+            for scale in (1, 2, 3, 2.0):
+                self.same(doc(rec("k", value, kind, scale=scale)), doc(rec("k", value, kind, scale=scale)))
+            self.differ(doc(rec("k", value, kind, scale=3)), doc(rec("k", value, kind, scale=1)), "scale")
+            self.differ(doc(rec("k", value, kind, scale=3)), doc(rec("k", value, kind)), "scale")
+            self.differ(doc(rec("k", value, kind)), doc(rec("k", value, kind, scale=3)), "scale")
+            self.differ(doc(rec("k", value, kind, scale=2)), doc(rec("k", value, kind, scale=7)), "scale")
+            self.differ(doc(rec("k", value, kind, scale=7)), doc(rec("k", value, kind, scale=2)), "scale")
+
+    def test_a_scale_below_one_cannot_widen_the_pixel(self):
+        golden, actual = rec("k", [0.0], "geometry", scale=0.001), rec("k", [900.0], "geometry", scale=0.001)
+        self.differ(doc(golden), doc(actual), "scale")
 
     def test_the_result_cannot_choose_a_looser_scale(self):
-        self.differ(doc(rec("k", [0, 0], "geometry", scale=3)), doc(rec("k", [0, 0.9], "geometry", scale=1)))
+        self.differ(doc(rec("k", [0.0, 0.0], "geometry", scale=3)), doc(rec("k", [0.0, 0.9], "geometry", scale=1)))
 
     def test_a_plain_value_named_frame_gets_no_pixel_tolerance(self):
         self.value({"frame": [0, 0, 100, 50]}, {"frame": [0, 0, 101, 50]}, same=False)
@@ -228,8 +247,8 @@ class Colors(Base):
         self.value([0.5], [0.502], same=False)
 
     def test_several_samples_in_one_record(self):
-        self.value({"inside": [1, 0, 0, 1], "outside": [0, 0, 0, 0]}, {"inside": [0.995, 0, 0, 1], "outside": [0, 0.007, 0, 0]}, "sample")
-        self.value({"inside": [1, 0, 0, 1], "outside": [0, 0, 0, 0]}, {"inside": [1, 0, 0, 1], "outside": [0, 0.01, 0, 0]}, "sample", same=False)
+        self.value({"inside": [1.0, 0.0, 0.0, 1.0], "outside": [0.0, 0.0, 0.0, 0.0]}, {"inside": [0.995, 0.0, 0.0, 1.0], "outside": [0.0, 0.007, 0.0, 0.0]}, "sample")
+        self.value({"inside": [1.0, 0.0, 0.0, 1.0], "outside": [0.0, 0.0, 0.0, 0.0]}, {"inside": [1.0, 0.0, 0.0, 1.0], "outside": [0.0, 0.01, 0.0, 0.0]}, "sample", same=False)
 
     def test_null_color_is_exact(self):
         self.value(None, [0, 0, 0, 0], "color", same=False)
@@ -252,24 +271,34 @@ class Kinds(Base):
         self.differ(doc(a, b), doc(b, a), "keys")
         self.differ(doc(a, b), doc(a), "keys")
         self.differ(doc(a), doc(a, b), "keys")
-        self.differ(doc(a, a), doc(a), "keys")
-        self.differ(doc(), doc(a), "keys")
+        self.differ(doc(a), doc(), "keys")
 
-    def test_two_empty_documents_agree(self):
-        self.same(doc(), doc())
+    def test_a_key_recorded_twice_or_empty_is_malformed(self):
+        a, b, empty = rec("a", 1), rec("b", 2), rec("", 1)
+        self.differ(doc(a, a), doc(a, a), "twice")
+        self.differ(doc(a, b), doc(a, b, a), "twice")
+        self.differ(doc(a, b, a), doc(a, b), "twice")
+        self.differ(doc(empty), doc(empty), "malformed")
 
-    def test_the_schema_must_agree_and_other_top_level_fields_are_ignored(self):
+    def test_a_golden_without_records_compares_nothing_and_never_passes(self):
+        self.differ(doc(), doc(), "no records")
+        self.differ(doc(), doc(rec("a", 1)), "no records")
+
+    def test_the_schema_is_required_and_other_top_level_fields_are_ignored(self):
         def document(**fields):
-            return dict(doc(rec("k", 1)), **fields)
+            return {k: v for k, v in dict(doc(rec("k", 1)), **fields).items() if v is not None}
         self.same(document(schema=1, screenshots=["a"], probe="x"), document(schema=1, screenshots=[], probe="y"))
-        self.differ(document(schema=1), document(schema=2), "schema")
-        self.differ(document(schema=1), document(), "schema")
-        self.differ(document(), document(schema=1), "schema")
+        for bad in (2, 0, None, "1", True, 1.0, [1]):
+            self.differ(document(schema=1), document(schema=bad), "schema")
+            self.differ(document(schema=bad), document(schema=1), "schema")
+            self.differ(document(schema=bad), document(schema=bad), "schema")
 
     def test_malformed_documents_never_pass(self):
         good = doc(rec("k", 1))
-        for bad in ({}, {"records": {}}, {"records": [1]}, {"records": [{"key": "k"}]}, {"records": [{"value": 1}]},
-                    {"records": [{"key": 1, "value": 1}]}, [], None, "records"):
+        shaped = lambda records: {"schema": 1, "records": records}
+        for bad in ({}, {"schema": 1}, shaped({}), shaped([1]), shaped([{"key": "k"}]), shaped([{"value": 1}]),
+                    shaped([{"key": 1, "value": 1}]), shaped([{"key": "k", "value": 1, "kind": ["value"]}]),
+                    shaped([{"key": "k", "value": 1, "kind": None}]), [], None, "records"):
             self.differ(good, bad, "malformed")
             self.differ(bad, good, "malformed")
             self.differ(bad, bad, "malformed")
@@ -282,7 +311,8 @@ class Kinds(Base):
         deep_a, deep_b = 1, 2
         for _ in range(5000):
             deep_a, deep_b = [deep_a], [deep_b]
-        self.differ({"records": [{"key": "k", "value": deep_a}]}, {"records": [{"key": "k", "value": deep_b}]})
+        self.differ({"schema": 1, "records": [{"key": "k", "value": deep_a}]}, {"schema": 1, "records": [{"key": "k", "value": deep_b}]})
+        self.differ({"schema": 1, "records": [{"key": "k", "value": deep_a}]}, {"schema": 1, "records": [{"key": "k", "value": deep_a}]}, "deep")
 
     def test_the_number_of_reported_differences_is_bounded(self):
         differences = self.differ(doc(rec("k", list(range(1000)))), doc(rec("k", list(range(1, 1001)))))
@@ -393,9 +423,20 @@ def private(children, **fields):
     return node(compare.PRIVATE, children=children, **fields)
 
 
+def measured(value):
+    """The tree with every integer written as ProbeKit writes a CGFloat, with a fractional part."""
+    if type(value) is int:
+        return float(value)
+    if type(value) is list:
+        return [measured(v) for v in value]
+    if type(value) is dict:
+        return {k: measured(v) for k, v in value.items()}
+    return value
+
+
 class Snapshots(Base):
     def snap(self, golden, actual, same=True, scale=2, expect=None):
-        g, a = doc(rec("k", golden, "snapshot", scale=scale)), doc(rec("k", actual, "snapshot", scale=scale))
+        g, a = doc(rec("k", measured(golden), "snapshot", scale=scale)), doc(rec("k", measured(actual), "snapshot", scale=scale))
         if same:
             self.same(g, a)
         else:
@@ -668,6 +709,32 @@ class PrivateNodes(Base):
         self.snap(golden, private([node("UIView", rootFrame=[0, 0, 10, 10], children=[private([])])]), same=False)
 
 
+class IntegersUnderATolerance(Base):
+    """§7.3: integers match exactly, whichever rule governs the numbers around them."""
+
+    def test_no_rule_gives_an_integer_a_tolerance_or_a_float_for_a_partner(self):
+        for kind in ("geometry", "color", "sample"):
+            self.value([3], [3], kind)
+            self.value([3], [4], kind, same=False)
+            self.value([3], [3.0], kind, same=False)
+            self.value([3.0], [3], kind, same=False)
+            self.value([3.0], [3.001], kind)
+
+    def test_in_a_snapshot(self):
+        for key in ("frame", "bounds", "backgroundColor"):
+            golden = doc(rec("k", {"class": "UIView", key: [1, 2.0]}, "snapshot", scale=1))
+            self.same(golden, doc(rec("k", {"class": "UIView", key: [1, 2.001]}, "snapshot", scale=1)))
+            self.differ(golden, doc(rec("k", {"class": "UIView", key: [2, 2.0]}, "snapshot", scale=1)), key)
+            self.differ(golden, doc(rec("k", {"class": "UIView", key: [1.0, 2.0]}, "snapshot", scale=1)), key)
+
+    def test_in_a_text_measurement(self):
+        value = lambda width, count: {"lines": [], "width": width, "height": 10.0, "size": {"glyphs": count}}
+        for system_font in (False, True):
+            self.same(doc(rec("k", value(50.0, 7), "text")), doc(rec("k", value(50.4, 7), "text")), system_font=system_font)
+            self.differ(doc(rec("k", value(50.0, 7), "text")), doc(rec("k", value(50.0, 8), "text")), "glyphs", system_font=system_font)
+            self.differ(doc(rec("k", value(50, 7), "text")), doc(rec("k", value(50.0, 7), "text")), "width", system_font=system_font)
+
+
 class Limits(unittest.TestCase):
     def test_tolerances_are_those_of_the_table_and_no_larger(self):
         from decimal import Decimal
@@ -679,44 +746,119 @@ class Limits(unittest.TestCase):
         self.assertEqual(compare.absolute(Decimal(1))[1], Decimal(1))
         self.assertEqual(compare.FLOAT_TOLERANCE, Decimal("0.000001"))
 
+    def test_bounds_of_a_number(self):
+        self.assertEqual((compare.MAX_NUMBER_LENGTH, compare.MAX_EXPONENT), (64, 400))
+        self.assertLess(compare.MAX_NUMBER_LENGTH + compare.MAX_EXPONENT, compare.CONTEXT.Emax)
+        self.assertTrue(compare.CONTEXT.traps[compare.decimal.Overflow])
+
 
 class NumbersOutOfRange(Base):
+    """R45, R47: a number beyond the bounds is refused by its spelling, before any arithmetic,
+    so every input here is a short string and nothing large is ever computed."""
+
     def pair(self, golden, actual, kind="value"):
-        return [raw('{"records": [{"key": "k", "kind": "%s", "value": [%s]}]}' % (kind, v)) for v in (golden, actual)]
+        return [raw('{"schema": 1, "records": [{"key": "k", "kind": "%s", "value": [%s]}]}' % (kind, v)) for v in (golden, actual)]
 
-    def test_a_difference_that_overflows_is_a_difference_not_a_crash(self):
-        for kind in ("value", "color", "sample", "geometry", "snapshot"):
-            for golden, actual in (("1e1000000", "3e1000000"), ("1.0", "1e1000000"), ("1e1000000", "1.0"), ("-9e999999", "9e999999")):
-                if kind == "snapshot":
-                    documents = [raw('{"records": [{"key": "k", "kind": "snapshot", "value": {"class": "V", "frame": [%s]}}]}' % v) for v in (golden, actual)]
-                else:
-                    documents = self.pair(golden, actual, kind)
-                self.differ(*documents)
+    def test_a_number_beyond_the_bounds_is_unreadable_and_never_converted(self):
+        too_long = "1" * (compare.MAX_NUMBER_LENGTH + 1)
+        literals = ["1e401", "1E401", "1e+401", "1.5e-401", "-9e999999", "9e-999999", "1e99999999999999999999", "1.5e-99999999999999999999",
+                    "0e99999999999999999999", too_long, "-" + too_long, "0." + too_long, too_long + "e1", "1e" + "0" * 70 + "1"]
+        converted = []
 
-    def test_equal_huge_numbers_still_agree(self):
-        self.same(*self.pair("1e999999", "1e999999"))
-        self.same(*self.pair("1e-999999", "1e-999999"))
+        class Spy(compare.Decimal):
+            def __new__(cls, value):
+                converted.append(value)
+                return super().__new__(cls, value)
 
-    def test_a_huge_difference_is_reported_briefly(self):
-        differences = self.differ(*self.pair("1.0", "1e999999"))
-        self.assertLess(max(len(d) for d in differences), 500)
+        original = compare.Decimal
+        compare.Decimal = Spy
+        try:
+            for literal in literals:
+                for text in ("[%s]" % literal, '{"schema": 1, "records": [{"key": "k", "value": %s}]}' % literal):
+                    with self.assertRaises(ValueError, msg=literal):
+                        compare.loads(text)
+            self.assertEqual(converted, [])
+            compare.loads("[1.5]")
+            self.assertEqual(converted, ["1.5"])
+        finally:
+            compare.Decimal = original
 
-    def test_a_tiny_scale_cannot_crash(self):
-        documents = [raw('{"records": [{"key": "k", "kind": "geometry", "scale": 1e-999999, "value": [0.0]}]}') for _ in range(2)]
-        compare.compare_documents(*documents)
-        documents = [raw('{"records": [{"key": "k", "kind": "geometry", "scale": 1e-1000000, "value": [%s]}]}' % v) for v in ("0.0", "9e999999")]
-        compare.compare_documents(*documents)
+    def test_the_bounds_themselves_are_readable(self):
+        longest = "1" * compare.MAX_NUMBER_LENGTH
+        self.assertEqual(compare.loads("[%s]" % longest), [int(longest)])
+        self.assertEqual(compare.loads("[-%s]" % longest[1:]), [-int(longest[1:])])
+        for literal in ("1e400", "1E+400", "-1.5e-400", "1.7976931348623157e+308", "18446744073709551615", "-9223372036854775808"):
+            value = compare.loads("[%s]" % literal)[0]
+            self.assertEqual(str(value).lower().replace("+", ""), literal.lower().replace("+", ""))
 
-    def test_a_number_decimal_cannot_hold_is_a_value_error(self):
-        for text in ('{"records": [{"key": "k", "value": 1e99999999999999999999}]}', '[1.5e-99999999999999999999]'):
-            with self.assertRaises(ValueError):
+    def test_the_largest_numbers_compare_by_the_rules(self):
+        self.same(*self.pair("1e400", "1e400"))
+        self.same(*self.pair("1e-400", "1e-400"))
+        self.same(*self.pair("1.0000000e400", "1.0000005e400"))
+        self.differ(*self.pair("1.000000e400", "1.000002e400"))
+        self.differ(*self.pair("1e-400", "1.0"))
+        for kind in ("value", "color", "sample", "geometry"):
+            for golden, actual in (("1e400", "3e400"), ("1.0", "1e400"), ("1e400", "1.0"), ("-9e400", "9e400")):
+                differences = self.differ(*self.pair(golden, actual, kind))
+                self.assertLess(max(len(d) for d in differences), 200)
+        frames = [raw('{"schema": 1, "records": [{"key": "k", "kind": "snapshot", "value": {"class": "V", "frame": [%s]}}]}' % v) for v in ("1e400", "3e400")]
+        self.differ(*frames, expect="frame")
+        self.same(frames[0], frames[0])
+
+    def test_system_font_sizes_at_the_bounds(self):
+        document = '{"schema": 1, "records": [{"key": "k", "kind": "text", "value": {"lines": [], "width": %s, "height": 1.0}}]}'
+        golden, actual = raw(document % "9e400"), raw(document % "-9e400")
+        self.differ(golden, actual, "width", system_font=True)
+        self.differ(golden, actual, "width")
+        self.same(golden, raw(document % "9.4e400"), system_font=True)
+        self.differ(golden, raw(document % "9.5e400"), system_font=True)
+
+    def test_a_scale_that_is_not_a_device_scale_is_malformed(self):
+        for scale in ("1e-400", "9e400", "-1.0", "0", "0.0", "3.000001", "4", "0.5", '"2"', "null", "true", "[1]"):
+            for kind in ("geometry", "snapshot"):
+                value = '{"class": "V"}' if kind == "snapshot" else "[0.0]"
+                documents = [raw('{"schema": 1, "records": [{"key": "k", "kind": "%s", "scale": %s, "value": %s}]}' % (kind, scale, value)) for _ in range(2)]
+                self.differ(*documents, expect="scale")
+        for scale in ("1", "2", "3", "2.0"):
+            documents = [raw('{"schema": 1, "records": [{"key": "k", "kind": "geometry", "scale": %s, "value": [0.0]}]}' % scale) for _ in range(2)]
+            self.same(*documents)
+        scaled = lambda scale: raw('{"schema": 1, "records": [{"key": "k", "kind": "geometry", %s"value": [0.0]}]}' % scale)
+        for golden, actual in (('"scale": 3, ', '"scale": 4, '), ('"scale": 3, ', '"scale": 2, '), ("", '"scale": 3, '), ('"scale": 3, ', ""), ("", '"scale": 0, ')):
+            self.differ(scaled(golden), scaled(actual), "scale")
+
+    def test_a_large_integer_is_exact(self):
+        big = "1" + "0" * (compare.MAX_NUMBER_LENGTH - 1)
+        self.same(*self.pair(big, big))
+        self.differ(*self.pair(big, big[:-1] + "1"))
+        self.differ(*self.pair(big, big[:-3] + "0.0"))
+        for kind in ("color", "geometry"):
+            self.differ(*self.pair(big, big[:-1] + "1", kind))
+
+    def test_numbers_that_did_not_come_from_loads_fail_the_comparison(self):
+        from decimal import Decimal
+        number = lambda value: {"schema": 1, "records": [{"key": "k", "value": [value]}]}
+        for golden, actual in ((Decimal("1e2000"), Decimal("3e2000")), (Decimal("1.0"), Decimal("1e2000")), (Decimal("-1e2000"), Decimal("1e2000"))):
+            self.differ(number(golden), number(actual), "range")
+        for value in (Decimal("NaN"), Decimal("Infinity"), Decimal("-Infinity"), Decimal("sNaN")):
+            self.differ(number(value), number(value))
+            self.differ(number(Decimal("1.0")), number(value))
+        for value in (float("nan"), float("inf"), 1.5):
+            self.differ(number(value), number(value), "binary float")
+            self.differ(number(Decimal("1.5")), number(value), "binary float")
+
+    def test_literals_that_are_not_json_numbers_are_unreadable(self):
+        for literal in ("NaN", "Infinity", "-Infinity", "+1", "1.", ".5", "0x10", "1e", "--1"):
+            with self.assertRaises(ValueError, msg=literal):
+                compare.loads("[%s]" % literal)
+
+
+class Duplicates(unittest.TestCase):
+    def test_an_object_that_states_a_key_twice_is_unreadable(self):
+        for text in ('{"a": 1, "a": 1}', '{"schema": 1, "records": [{"key": "k", "value": {"x": 2, "x": 1}}]}',
+                     '{"schema": 1, "records": [], "records": [{"key": "k", "value": 1}]}'):
+            with self.assertRaises(ValueError, msg=text):
                 compare.loads(text)
-
-    def test_system_font_sizes_out_of_range(self):
-        golden = raw('{"records": [{"key": "k", "kind": "text", "value": {"lines": [], "width": 9e999999, "height": 1.0}}]}')
-        actual = raw('{"records": [{"key": "k", "kind": "text", "value": {"lines": [], "width": -9e999999, "height": 1.0}}]}')
-        self.differ(golden, actual, system_font=True)
-        self.differ(golden, actual)
+        self.assertEqual(compare.loads('{"a": {"b": 1}, "c": {"b": 1}}'), {"a": {"b": 1}, "c": {"b": 1}})
 
 
 if __name__ == "__main__":

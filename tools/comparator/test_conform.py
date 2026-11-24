@@ -5,6 +5,7 @@ directory and judges it, mostly through the tools/conform command line."""
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -17,6 +18,9 @@ import judge  # noqa: E402
 CONFORM = os.path.join(os.path.dirname(HERE), "conform")
 PUBLIC, HOLDOUT = judge.PUBLIC, judge.HOLDOUT
 SECRET = "holdout_only_name"
+GATE = ("--gate", "--holdout", "--filter", "M/A")
+ALL_MODES = ((), ("--holdout",), ("--no-write",), ("--filter", "M/A"), ("--ratchet",), GATE)
+ZERO = {"total": 0, "pass": 0, "fail": 0, "no_golden": 0, "quarantined": 0, "trap": 0}
 
 
 def records(value=1):
@@ -27,6 +31,8 @@ class Tree:
     def __init__(self, root):
         self.root = root
         self.results = os.path.join(root, *judge.DEFAULT_RESULTS)
+        for kind in (PUBLIC, HOLDOUT):
+            os.makedirs(self.path(*judge.PROBE_DIRS[kind]))
 
     def path(self, *parts):
         return os.path.join(self.root, *parts)
@@ -53,18 +59,31 @@ class Tree:
         """A probe whose golden records `golden` and whose Linux run recorded `actual`.
         golden=None leaves out the golden; actual=None leaves out the Linux result."""
         self.write(self.source(probe_id, kind), "// probe %s\n" % probe_id)
+        if status == "trap":
+            result_fields.setdefault("trap", "UIView.layoutSubviews()")
         for path in (self.golden_path(probe_id, kind), self.result_path(probe_id, kind)):
             if os.path.exists(path):
                 os.remove(path)
         if golden is not None:
-            self.write(self.golden_path(probe_id, kind), json.dumps({"probe": probe_id, "records": records(golden)}))
+            self.document(self.golden_path(probe_id, kind), probe_id, kind, records=records(golden))
         if actual is not None:
-            document = {"probe": probe_id, "status": status, "records": records(actual)}
-            document.update(result_fields)
-            self.write(self.result_path(probe_id, kind), json.dumps(document))
+            self.document(self.result_path(probe_id, kind), probe_id, kind, status=status, records=records(actual), **result_fields)
 
-    def digest(self, probe_id):
-        with open(self.source(probe_id), "rb") as f:
+    def document(self, path, probe_id, kind=PUBLIC, **fields):
+        """Write a golden or a result as its writers do; a field given as None is left out."""
+        document = {"probe": probe_id, "schema": 1, "source_sha256": self.digest(probe_id, kind)}
+        document.update(fields)
+        self.write(path, json.dumps({k: v for k, v in document.items() if v is not None}))
+
+    def edit(self, path, remove=(), **fields):
+        """Change fields of a document that exists, and remove those named in `remove`."""
+        with open(path) as f:
+            document = json.load(f)
+        document.update(fields)
+        self.write(path, json.dumps({k: v for k, v in document.items() if k not in remove}))
+
+    def digest(self, probe_id, kind=PUBLIC):
+        with open(self.source(probe_id, kind), "rb") as f:
             return hashlib.sha256(f.read()).hexdigest()
 
     def listing(self, kind, ids):
@@ -91,6 +110,8 @@ class Tree:
 
     def conform(self, *args):
         proc = subprocess.run([sys.executable, "-B", CONFORM, "--root", self.root] + list(args), text=True, capture_output=True)
+        if "Traceback" in proc.stderr:
+            raise AssertionError("tools/conform crashed:\n" + proc.stderr)
         return proc.returncode, proc.stdout + proc.stderr
 
     def json(self, *args):
@@ -114,6 +135,14 @@ class Case(unittest.TestCase):
         self.assertEqual(len(entry), 1)
         return entry[0]["result"], entry[0]["details"]
 
+    def unusable(self, expect, *modes, tree=None):
+        """Every mode given (all of them by default) stops with exit code 2 and says why."""
+        for args in modes or ALL_MODES:
+            code, out = (tree or self.tree).conform(*args)
+            self.assertEqual(code, 2, (args, out))
+            self.assertIn(expect, out, args)
+            self.assertNotIn(SECRET, out, args)
+
 
 class FiveResults(Case):
     def test_pass(self):
@@ -127,37 +156,55 @@ class FiveResults(Case):
         self.assertIn("expected 1, got 2", details[0])
 
     def test_a_number_out_of_range_fails_that_probe_only(self):
-        document = '{"probe": "M/A/bad", "records": [{"key": "v", "kind": "value", "value": %s}]}'
-        cases = (("1e1000000", "3e1000000"), ("1.0", "1e99999999999999999999"), ("1e99999999999999999999", "1.0"), ("1.0", "1e1000000"))
-        for golden, actual in cases:
+        # Short strings only: the comparator must refuse them before computing anything (R47).
+        cases = (("1e401", "1e401", "cannot be read"), ("1.0", "1e99999999999999999999", "cannot be read"),
+                 ("1e99999999999999999999", "1.0", "cannot be read"), ("1.0", "9" * 65, "cannot be read"), ("1e400", "3e400", "expected"))
+        for golden, actual, expected in cases:
             self.tree.probe("M/A/bad")
             self.tree.probe("M/A/good")
+            document = '{"probe": "M/A/bad", "schema": 1, "source_sha256": "%s", "records": [{"key": "v", "kind": "value", "value": %%s}]}' % self.tree.digest("M/A/bad")
             self.tree.write(self.tree.golden_path("M/A/bad"), document % golden)
             self.tree.write(self.tree.result_path("M/A/bad"), document % actual)
-            self.assertEqual(self.result("M/A/bad")[0], "FAIL")
+            result, details = self.result("M/A/bad")
+            self.assertEqual(result, "FAIL")
+            self.assertIn(expected, details[0])
             self.assertEqual(self.result("M/A/good")[0], "PASS")
             code, out = self.tree.conform()
             self.assertEqual(code, 1, out)
-            self.assertNotIn("Traceback", out)
-            self.assertIn("FAIL", out)
-            self.assertIn("M/A/bad", out)
+            self.assertIn("FAIL M/A/bad", out)
             self.assertEqual(self.tree.listed(), ["M/A/good"])
-            self.assertEqual(self.tree.status()["total"]["pass"], 1)
+            self.assertEqual(self.tree.status()["total"], dict(ZERO, total=2, **{"pass": 1}, fail=1))
             self.tree.listing(PUBLIC, ["M/A/bad", "M/A/good"])
             code, out = self.tree.conform("--ratchet")
             self.assertEqual(code, 1, out)
-            self.assertNotIn("Traceback", out)
-            self.assertIn("M/A/bad", out)
+            self.assertIn("RATCHET M/A/bad", out)
+            self.assertNotIn("RATCHET M/A/good", out)
             os.remove(self.tree.path(*judge.PASSING_FILES[PUBLIC]))
-            os.remove(self.tree.path("conformance", "STATUS.json"))
+            os.remove(self.tree.path(*judge.STATUS_FILE))
+
+    def test_a_document_too_large_to_read_fails_that_probe_only(self):
+        self.tree.probe("M/A/big", golden="x" * 600, actual="x" * 600)
+        self.tree.probe("M/A/small")
+        self.assertEqual(self.tree.results_by_id(), {"M/A/big": "PASS", "M/A/small": "PASS"})
+        original = judge.MAX_FILE_BYTES
+        judge.MAX_FILE_BYTES = 500
+        try:
+            self.assertEqual(self.tree.results_by_id(), {"M/A/big": "FAIL", "M/A/small": "PASS"})
+            self.assertIn("larger than 500 bytes", self.result("M/A/big")[1][0])
+            self.tree.write(self.tree.path(*judge.QUARANTINE_FILE), "# %s\n" % ("x" * 600))
+            with self.assertRaises(judge.ConformError):
+                self.tree.results_by_id()
+        finally:
+            judge.MAX_FILE_BYTES = original
 
     def test_no_golden(self):
         self.tree.probe("M/A/p", golden=None)
-        self.assertEqual(self.result("M/A/p")[0], "NO_GOLDEN")
+        self.assertEqual(self.result("M/A/p"), ("NO_GOLDEN", []))
 
-    def test_no_golden_even_if_the_probe_traps(self):
-        self.tree.probe("M/A/p", golden=None, status="trap", trap="X.y()")
-        self.assertEqual(self.result("M/A/p")[0], "NO_GOLDEN")
+    def test_no_golden_even_if_the_probe_traps_or_has_no_result(self):
+        self.tree.probe("M/A/p", golden=None, status="trap")
+        self.tree.probe("M/A/q", golden=None, actual=None)
+        self.assertEqual(self.tree.results_by_id(), {"M/A/p": "NO_GOLDEN", "M/A/q": "NO_GOLDEN"})
 
     def test_trap(self):
         self.tree.probe("M/A/p", status="trap", trap="UIView.layoutSubviews()")
@@ -165,19 +212,41 @@ class FiveResults(Case):
         self.assertEqual(result, "TRAP")
         self.assertIn("UIView.layoutSubviews()", details[0])
 
+    def test_a_trap_needs_no_records(self):
+        self.tree.probe("M/A/p", status="trap")
+        self.tree.edit(self.tree.result_path("M/A/p"), remove=("records",))
+        self.assertEqual(self.result("M/A/p")[0], "TRAP")
+
+    def test_a_trap_that_does_not_name_its_api_fails(self):
+        for trap in (None, "", 3, ["UIView.x()"], True):
+            self.tree.probe("M/A/p", status="trap", trap=trap)
+            if trap is None:
+                self.tree.edit(self.tree.result_path("M/A/p"), remove=("trap",))
+            result, details = self.result("M/A/p")
+            self.assertEqual(result, "FAIL", trap)
+            self.assertIn("trap", details[0])
+
     def test_quarantined_wins_over_everything(self):
         self.tree.probe("M/A/pass")
         self.tree.probe("M/A/fail", actual=2)
         self.tree.probe("M/A/nogolden", golden=None)
         self.tree.probe("M/A/trap", status="trap")
-        self.tree.quarantine("M/A/pass", "M/A/fail", "M/A/nogolden", "M/A/trap")
+        self.tree.probe("M/A/broken")
+        self.tree.write(self.tree.golden_path("M/A/broken"), "{")
+        self.tree.quarantine("M/A/pass", "M/A/fail", "M/A/nogolden", "M/A/trap", "M/A/broken")
         self.assertEqual(set(self.tree.results_by_id().values()), {"QUARANTINED"})
+        self.assertEqual(len(self.tree.results_by_id()), 5)
 
     def test_quarantine_lists_exact_ids(self):
         self.tree.probe("M/A/p", actual=2)
         self.tree.probe("M/A/p2", actual=2)
-        self.tree.write(self.tree.path("conformance", "quarantine.txt"), "# unstable on the simulator\n\nM/A/p2 3 runs disagreed\n")
+        self.tree.write(self.tree.path(*judge.QUARANTINE_FILE), "# unstable on the simulator\n\nM/A/p2 3 runs disagreed\n")
         self.assertEqual(self.tree.results_by_id(), {"M/A/p": "FAIL", "M/A/p2": "QUARANTINED"})
+
+    def test_without_a_quarantine_list_nothing_is_excused(self):
+        self.tree.probe("M/A/p", actual=2)
+        self.assertFalse(os.path.exists(self.tree.path(*judge.QUARANTINE_FILE)))
+        self.assertEqual(self.tree.results_by_id(), {"M/A/p": "FAIL"})
 
     def test_a_missing_linux_result_fails(self):
         self.tree.probe("M/A/p", actual=None)
@@ -186,67 +255,131 @@ class FiveResults(Case):
         self.assertIn("no Linux result", details[0])
 
     def test_a_run_that_did_not_finish_fails(self):
-        for status in ("crash", "timeout", None, "", "OK", "pass", True, 0):
-            self.tree.probe("M/A/p", status=status)
-            self.assertEqual(self.result("M/A/p")[0], "FAIL", status)
+        for status in ("crash", "timeout", None, "", "OK", "pass", True, 0, 1, ["ok"]):
+            self.tree.probe("M/A/p")
+            self.tree.edit(self.tree.result_path("M/A/p"), status=status)
+            result, details = self.result("M/A/p")
+            self.assertEqual(result, "FAIL", status)
+            self.assertIn("did not finish", details[0])
+
+    def test_a_golden_is_of_a_finished_run(self):
+        for status in ("trap", "crash", None, "", True):
+            self.tree.probe("M/A/p")
+            self.tree.edit(self.tree.golden_path("M/A/p"), status=status)
+            result, details = self.result("M/A/p")
+            self.assertEqual(result, "FAIL", status)
+            self.assertIn("malformed golden", details[0])
+        self.tree.edit(self.tree.golden_path("M/A/p"), status="ok")
+        self.assertEqual(self.result("M/A/p")[0], "PASS")
 
     def test_a_document_without_a_status_is_a_finished_run(self):
         self.tree.probe("M/A/p")
         self.tree.probe("M/A/q", actual=2)
-        for probe_id, value in (("M/A/p", 1), ("M/A/q", 2)):
-            document = {"schema": 1, "probe": probe_id, "records": records(1), "screenshots": []}
-            self.tree.write(self.tree.golden_path(probe_id), json.dumps(document))
-            self.tree.write(self.tree.result_path(probe_id), json.dumps(dict(document, records=records(value))))
+        for probe_id in ("M/A/p", "M/A/q"):
+            self.tree.edit(self.tree.result_path(probe_id), remove=("status",), screenshots=["shot"])
+            self.tree.edit(self.tree.golden_path(probe_id), screenshots=[])
         self.assertEqual(self.tree.results_by_id(), {"M/A/p": "PASS", "M/A/q": "FAIL"})
 
-    def test_an_unreadable_result_fails(self):
+    def test_an_unreadable_or_malformed_document_fails_on_either_side(self):
         self.tree.probe("M/A/p")
-        for text in ("", "{", "[]", "null", '{"probe": "M/A/p", "status": "ok"}', '{"probe": "M/A/p"}', '{"probe": "M/A/p", "status": "ok", "records": {}}'):
-            self.tree.write(self.tree.result_path("M/A/p"), text)
-            self.assertEqual(self.result("M/A/p")[0], "FAIL", text)
+        with open(self.tree.golden_path("M/A/p")) as f:
+            good = f.read()
+        whole = json.loads(good)
+        without = lambda key: json.dumps({k: v for k, v in whole.items() if k != key})
+        texts = ["", "{", "[]", "null", "3", '"text"', good[:-1], good + good, good.replace('{"probe"', '{"probe": "M/A/p", "probe"'),
+                 without("probe"), without("schema"), without("records"), without("source_sha256"),
+                 json.dumps(dict(whole, probe="M/A/q")), json.dumps(dict(whole, probe=None)), json.dumps(dict(whole, probe=["M/A/p"])),
+                 json.dumps(dict(whole, schema=2)), json.dumps(dict(whole, schema="1")), json.dumps(dict(whole, schema=None)),
+                 good.replace('"schema": 1', '"schema": 1.0'), good.replace('"schema": 1', '"schema": true'),
+                 json.dumps(dict(whole, records={})), json.dumps(dict(whole, records=None)), json.dumps(dict(whole, records=[3])),
+                 json.dumps(dict(whole, records=[{"key": "v"}])), json.dumps(dict(whole, records=[{"value": 1}])),
+                 json.dumps(dict(whole, records=[{"key": "", "value": 1}])), json.dumps(dict(whole, records=records() + records())),
+                 json.dumps(dict(whole, records=[{"key": "v", "kind": "exact", "value": 1}])),
+                 json.dumps(dict(whole, records=[{"key": "v", "kind": None, "value": 1}])),
+                 json.dumps(dict(whole, source_sha256=None)), json.dumps(dict(whole, source_sha256=1)),
+                 good.replace(' 1}]', ' NaN}]'), good.replace(' 1}]', ' Infinity}]')]
+        for side in (self.tree.golden_path, self.tree.result_path):
+            for text in texts:
+                self.tree.write(side("M/A/p"), text)
+                result, details = self.result("M/A/p")
+                self.assertEqual(result, "FAIL", text)
+                self.assertTrue(details and details[0], text)
+            with open(side("M/A/p"), "wb") as f:
+                f.write(b'\xff\xfe{"probe"')
+            self.assertEqual(self.result("M/A/p")[0], "FAIL")
+            os.remove(side("M/A/p"))
+            os.mkdir(side("M/A/p"))
+            self.assertEqual(self.result("M/A/p")[0], "FAIL")
+            os.rmdir(side("M/A/p"))
+            self.tree.write(side("M/A/p"), good)
+            self.assertEqual(self.result("M/A/p")[0], "PASS")
+
+    def test_a_golden_without_records_compares_nothing_and_fails(self):
+        self.tree.probe("M/A/p")
+        for path in (self.tree.golden_path("M/A/p"), self.tree.result_path("M/A/p")):
+            self.tree.edit(path, records=[])
+        result, details = self.result("M/A/p")
+        self.assertEqual(result, "FAIL")
+        self.assertIn("no records", details[0])
 
     def test_a_result_of_another_probe_fails(self):
         self.tree.probe("M/A/p")
         self.tree.probe("M/A/q")
         os.replace(self.tree.result_path("M/A/q"), self.tree.result_path("M/A/p"))
-        self.assertEqual(self.result("M/A/p")[0], "FAIL")
-        self.tree.write(self.tree.result_path("M/A/p"), json.dumps({"status": "ok", "records": records()}))
-        self.assertEqual(self.result("M/A/p")[0], "FAIL")
+        result, details = self.result("M/A/p")
+        self.assertEqual(result, "FAIL")
+        self.assertIn("must name its probe", details[0])
 
-    def test_an_unreadable_golden_fails(self):
+    def test_a_golden_of_another_probe_source_is_no_golden(self):
         self.tree.probe("M/A/p")
-        for text in ("", "{", "[]", '{"records": 3}', '{"probe": "M/A/q", "records": []}', '{"status": "trap", "records": []}'):
-            self.tree.write(self.tree.golden_path("M/A/p"), text)
-            self.assertEqual(self.result("M/A/p")[0], "FAIL", text)
-
-    def test_a_golden_of_an_older_probe_source_is_no_golden(self):
-        self.tree.probe("M/A/p")
-        digest = self.tree.digest("M/A/p")
-        golden = {"probe": "M/A/p", "records": records(), "source_sha256": digest}
-        self.tree.write(self.tree.golden_path("M/A/p"), json.dumps(golden))
         self.assertEqual(self.result("M/A/p")[0], "PASS")
         self.tree.write(self.tree.source("M/A/p"), "// edited\n")
-        self.assertEqual(self.result("M/A/p")[0], "NO_GOLDEN")
+        self.tree.edit(self.tree.result_path("M/A/p"), source_sha256=self.tree.digest("M/A/p"))
+        result, details = self.result("M/A/p")
+        self.assertEqual(result, "NO_GOLDEN")
+        self.assertIn("oracle run", details[0])
+        code, out = self.tree.conform()
+        self.assertEqual(code, 1)
+        self.assertIn("NO_GOLDEN M/A/p", out)
 
-    def test_a_result_of_an_older_probe_source_fails(self):
+    def test_a_result_of_another_probe_source_fails(self):
         self.tree.probe("M/A/p", source_sha256="0" * 64)
+        result, details = self.result("M/A/p")
+        self.assertEqual(result, "FAIL")
+        self.assertIn("different version", details[0])
+        self.tree.probe("M/A/p")
+        self.tree.write(self.tree.source("M/A/p"), "// edited\n")
+        self.tree.edit(self.tree.golden_path("M/A/p"), source_sha256=self.tree.digest("M/A/p"))
         self.assertEqual(self.result("M/A/p")[0], "FAIL")
-        digest = self.tree.digest("M/A/p")
-        self.tree.probe("M/A/p", source_sha256=digest)
+        self.tree.edit(self.tree.result_path("M/A/p"), source_sha256=self.tree.digest("M/A/p"))
         self.assertEqual(self.result("M/A/p")[0], "PASS")
+
+    def test_a_golden_copied_into_the_results_of_an_edited_probe_does_not_pass(self):
+        self.tree.probe("M/A/p")
+        self.tree.listing(PUBLIC, ["M/A/p"])
+        self.assertEqual(self.tree.conform("--ratchet")[0], 0)
+        self.tree.write(self.tree.source("M/A/p"), "// edited\n")
+        shutil.copy(self.tree.golden_path("M/A/p"), self.tree.result_path("M/A/p"))
+        self.assertEqual(self.result("M/A/p")[0], "NO_GOLDEN")
+        self.assertEqual(self.tree.conform("--ratchet")[0], 1)
 
     def test_the_float_rule_reaches_the_judge(self):
         self.tree.probe("M/A/near", golden=0.5, actual=0.500001)
         self.tree.probe("M/A/far", golden=0.5, actual=0.50001)
-        self.assertEqual(self.tree.results_by_id(), {"M/A/near": "PASS", "M/A/far": "FAIL"})
+        self.tree.probe("M/A/typed", golden=2, actual=2.0)
+        self.assertEqual(self.tree.results_by_id(), {"M/A/near": "PASS", "M/A/far": "FAIL", "M/A/typed": "FAIL"})
 
     def test_the_system_font_rule_applies_only_under_systemfont(self):
         text = lambda width: [{"key": "t", "kind": "text", "value": {"lines": [{"range": [0, 2]}], "width": width, "height": 20.0}}]
-        for probe_id in ("M/SystemFont/p", "M/Other/p", "M/Other/SystemFont", "SystemFont/A/p"):
+        ids = ("M/SystemFont/p", "M/Other/p", "M/Other/SystemFont", "SystemFont/A/p")
+        for probe_id in ids:
             self.tree.probe(probe_id)
-            self.tree.write(self.tree.golden_path(probe_id), json.dumps({"probe": probe_id, "records": text(100.0)}))
-            self.tree.write(self.tree.result_path(probe_id), json.dumps({"probe": probe_id, "status": "ok", "records": text(104.0)}))
+            self.tree.edit(self.tree.golden_path(probe_id), records=text(100.0))
+            self.tree.edit(self.tree.result_path(probe_id), records=text(104.0))
         self.assertEqual(self.tree.results_by_id(), {"M/SystemFont/p": "PASS", "M/Other/p": "FAIL", "M/Other/SystemFont": "FAIL", "SystemFont/A/p": "FAIL"})
+        for probe_id in ids:
+            self.tree.edit(self.tree.result_path(probe_id), records=text(106.0))
+        self.assertEqual(set(self.tree.results_by_id().values()), {"FAIL"})
 
 
 class Discovery(Case):
@@ -257,13 +390,22 @@ class Discovery(Case):
         self.assertEqual(sorted(self.tree.results_by_id()), ["M/A/p", "M/B/q"])
 
     def test_a_probe_outside_an_area_is_an_error(self):
-        for parts in (("M", "p.swift"), ("M", "A", "deeper", "p.swift"), ("M", "A", "bad-name.swift")):
+        for parts in (("M", "p.swift"), ("p.swift",), ("M", "A", "deeper", "p.swift"), ("M", "A", "bad-name.swift"), ("_holdout", "A", "p.swift")):
             with tempfile.TemporaryDirectory() as directory:
                 tree = Tree(directory)
                 tree.probe("M/A/ok")
+                tree.probe("M/A/h", HOLDOUT)
                 tree.write(tree.path("conformance", "probes", *parts), "x")
-                code, out = tree.conform()
-                self.assertEqual(code, 2, out)
+                self.unusable("/".join(("conformance", "probes") + parts), tree=tree)
+
+    def test_a_misplaced_holdout_probe_is_an_error_that_does_not_name_it(self):
+        for parts in (("M", SECRET + ".swift"), ("M", "A", "deeper", SECRET + ".swift"), ("M", "A", SECRET + "-x.swift")):
+            with tempfile.TemporaryDirectory() as directory:
+                tree = Tree(directory)
+                tree.probe("M/A/ok")
+                tree.probe("M/A/h", HOLDOUT)
+                tree.write(tree.path("conformance", "holdout", *parts), "x")
+                self.unusable("a path of the holdout", tree=tree)
 
     def test_hidden_files_and_directories_are_not_probes(self):
         self.tree.probe("M/A/p")
@@ -276,7 +418,7 @@ class Discovery(Case):
             self.tree.write(os.path.join(top, "M", "A", ".#p.swift"), "x")
             self.tree.write(os.path.join(top, ".top.swift"), "x")
         self.assertEqual(sorted(self.tree.results_by_id(holdout=True)), ["M/A/h", "M/A/p"])
-        for args in ((), ("--holdout",), ("--ratchet",), ("--gate", "--holdout", "--filter", "M/A")):
+        for args in ALL_MODES:
             code, out = self.tree.conform(*args)
             self.assertEqual(code, 0, out)
 
@@ -287,23 +429,266 @@ class Discovery(Case):
         self.tree.write(self.tree.path("conformance", "probes", "M", "A", "deeper", "p.swift"), "x")
         self.assertEqual(self.tree.conform()[0], 2)
 
-    def test_an_id_in_both_sets_is_an_error(self):
+    def test_an_id_in_both_sets_is_an_error_in_every_mode(self):
         self.tree.probe("M/A/p")
-        self.tree.probe("M/A/p", HOLDOUT)
-        self.assertEqual(self.tree.conform("--holdout")[0], 2)
-        self.assertEqual(self.tree.conform("--ratchet")[0], 2)
+        self.tree.probe("M/A/" + SECRET)
+        self.tree.probe("M/A/" + SECRET, HOLDOUT)
+        self.unusable("in both the public set and the holdout, in: M/A")
 
-    def test_a_malformed_list_is_an_error(self):
+    def test_a_linked_file_or_directory_is_an_error(self):
         self.tree.probe("M/A/p")
-        self.tree.write(self.tree.path("conformance", "PASSING.txt"), "not-an-id\n")
-        self.assertEqual(self.tree.conform()[0], 2)
-        self.assertEqual(self.tree.conform("--ratchet")[0], 2)
-
-    def test_an_empty_tree(self):
+        self.tree.probe("M/A/h", HOLDOUT)
+        elsewhere = self.tree.path("elsewhere")
+        self.tree.write(os.path.join(elsewhere, "B", "q.swift"), "x")
+        for link, target in ((("probes", "L"), elsewhere), (("probes", "M", "B"), os.path.join(elsewhere, "B")),
+                             (("probes", "M", "A", "q.swift"), os.path.join(elsewhere, "B", "q.swift")),
+                             (("probes", "M", "A", "dangling.swift"), os.path.join(elsewhere, "none")),
+                             (("holdout", "M", "A", SECRET + ".swift"), os.path.join(elsewhere, "B", "q.swift"))):
+            path = self.tree.path("conformance", *link)
+            os.symlink(target, path)
+            self.unusable("symbolic link")
+            os.remove(path)
         self.assertEqual(self.tree.conform()[0], 0)
+
+    def test_a_linked_probe_tree_is_an_error(self):
+        self.tree.probe("M/A/p")
+        self.tree.probe("M/A/h", HOLDOUT)
+        for kind in (PUBLIC, HOLDOUT):
+            top = self.tree.path(*judge.PROBE_DIRS[kind])
+            os.rename(top, top + "-real")
+            os.symlink(top + "-real", top)
+            self.unusable("%s is not a directory" % "/".join(judge.PROBE_DIRS[kind]))
+            os.remove(top)
+            self.tree.write(top, "a file")
+            self.unusable("%s is not a directory" % "/".join(judge.PROBE_DIRS[kind]))
+            os.remove(top)
+            os.rename(top + "-real", top)
+
+    @unittest.skipIf(os.geteuid() == 0, "the superuser reads every directory")
+    def test_a_directory_that_cannot_be_read_is_an_error(self):
+        self.tree.probe("M/A/p")
+        self.tree.probe("M/B/p")
+        self.tree.probe("M/A/" + SECRET, HOLDOUT)
+        for kind, parts, expect in ((PUBLIC, ("M", "B"), "conformance/probes/M/B cannot be read"), (PUBLIC, (), "conformance/probes cannot be read"),
+                                    (HOLDOUT, ("M", "A"), "a path of the holdout under M/A cannot be read")):
+            path = self.tree.path(*judge.PROBE_DIRS[kind], *parts)
+            os.chmod(path, 0)
+            try:
+                self.unusable(expect)
+            finally:
+                os.chmod(path, 0o755)
+
+    def test_a_missing_conformance_directory_is_an_error(self):
+        with tempfile.TemporaryDirectory() as directory:
+            for args in ALL_MODES:
+                proc = subprocess.run([sys.executable, "-B", CONFORM, "--root", directory] + list(args), text=True, capture_output=True)
+                self.assertEqual(proc.returncode, 2, args)
+                self.assertIn("has no conformance directory", proc.stderr)
+            self.assertEqual(os.listdir(directory), [])
+            missing = os.path.join(directory, "none")
+            proc = subprocess.run([sys.executable, "-B", CONFORM, "--root", missing], text=True, capture_output=True)
+            self.assertEqual(proc.returncode, 2)
+
+    def test_a_missing_probe_tree_is_an_error_except_to_the_ratchet(self):
+        self.tree.probe("M/A/p")
+        self.tree.probe("M/A/h", HOLDOUT)
+        for kind in (PUBLIC, HOLDOUT):
+            top = self.tree.path(*judge.PROBE_DIRS[kind])
+            os.rename(top, top + "-away")
+            self.unusable("%s is missing" % "/".join(judge.PROBE_DIRS[kind]), *[m for m in ALL_MODES if m != ("--ratchet",)])
+            code, out = self.tree.conform("--ratchet")
+            self.assertEqual(code, 0, out)
+            self.assertIn("ratchet ok (0 probes listed)", out)
+            self.tree.listing(kind, ["M/A/p" if kind == PUBLIC else "M/A/h"])
+            code, out = self.tree.conform("--ratchet")
+            self.assertEqual(code, 1, out)
+            self.assertIn("RATCHET", out)
+            os.remove(self.tree.path(*judge.PASSING_FILES[kind]))
+            os.rename(top + "-away", top)
+
+    def test_a_tree_without_probes(self):
+        self.assertEqual(self.tree.conform("--no-write")[0], 0)
         self.assertEqual(self.tree.files(), {})
-        self.assertEqual(self.tree.conform("--ratchet")[0], 0)
+        code, out = self.tree.conform("--ratchet")
+        self.assertEqual(code, 0)
+        self.assertIn("ratchet ok (0 probes listed)", out)
         self.assertEqual(self.tree.conform("--filter", "M/A")[0], 1)
+        self.assertEqual(self.tree.conform(*GATE)[0], 1)
+        code, out = self.tree.conform()
+        self.assertEqual(code, 0)
+        self.assertIn("0/0 PASS", out)
+        self.assertEqual(self.tree.listed(), [])
+        self.assertEqual(self.tree.status(), {"total": ZERO, "holdout_total": ZERO, "modules": {}})
+
+
+class Lists(Case):
+    """PASSING.txt and quarantine.txt (R44): a list that cannot be trusted stops every mode."""
+
+    def setUp(self):
+        super().setUp()
+        self.tree.probe("M/A/p")
+        self.tree.probe("M/A/" + SECRET, HOLDOUT)
+
+    def paths(self):
+        return (judge.PASSING_FILES[PUBLIC], judge.PASSING_FILES[HOLDOUT], judge.QUARANTINE_FILE)
+
+    def test_a_word_that_is_not_a_probe_id_is_an_error(self):
+        for parts in self.paths():
+            for line in ("not-an-id", "M/A", "M/A/p/q", "M/A/p: unstable", "../A/p", "M/A/p.swift", "/M/A/p", "M//p"):
+                self.tree.write(self.tree.path(*parts), "M/A/p\n%s\n" % line)
+                self.unusable("%s:2:" % "/".join(parts))
+            os.remove(self.tree.path(*parts))
+
+    def test_an_id_listed_twice_is_an_error(self):
+        for parts in self.paths():
+            self.tree.write(self.tree.path(*parts), "M/A/p\n# comment\nM/A/p again\n")
+            self.unusable("%s:3:" % "/".join(parts))
+            os.remove(self.tree.path(*parts))
+
+    def test_errors_of_the_holdout_list_do_not_quote_it(self):
+        for text in ("M/A/%s.swift\n" % SECRET, "M/A/%s\nM/A/%s\n" % (SECRET, SECRET)):
+            self.tree.write(self.tree.path(*judge.PASSING_FILES[HOLDOUT]), text)
+            self.unusable("PASSING.txt:")
+        self.tree.write(self.tree.path(*judge.PASSING_FILES[PUBLIC]), "M/A/visible.swift\n")
+        os.remove(self.tree.path(*judge.PASSING_FILES[HOLDOUT]))
+        self.unusable("'M/A/visible.swift' is not a probe id")
+
+    def test_a_list_that_cannot_be_read_is_an_error(self):
+        for parts in self.paths():
+            path = self.tree.path(*parts)
+            os.makedirs(path)
+            self.unusable("%s cannot be read" % "/".join(parts))
+            os.rmdir(path)
+            with open(path, "wb") as f:
+                f.write(b"M/A/p\n\xff\xfe\n")
+            self.unusable("%s cannot be read: it is not UTF-8 text" % "/".join(parts))
+            os.remove(path)
+            os.symlink(os.path.join(self.tree.root, "nowhere"), path)
+            self.unusable("%s cannot be read" % "/".join(parts))
+            os.remove(path)
+
+    def test_comments_blank_lines_and_notes_are_allowed(self):
+        self.tree.write(self.tree.path(*judge.PASSING_FILES[PUBLIC]), "# passing\n\n  M/A/p   since cycle 3 # note\n\n")
+        self.tree.write(self.tree.path(*judge.QUARANTINE_FILE), "\n#M/A/p\n")
+        code, out = self.tree.conform("--ratchet")
+        self.assertEqual(code, 0, out)
+        self.assertIn("1 probes listed", out)
+
+    def test_a_list_that_vanished_after_a_recorded_run_is_an_error(self):
+        self.assertEqual(self.tree.conform("--holdout")[0], 0)
+        for kind in (PUBLIC, HOLDOUT):
+            path = self.tree.path(*judge.PASSING_FILES[kind])
+            os.rename(path, path + ".away")
+            self.unusable("%s is missing though STATUS.json records a run that wrote it" % "/".join(judge.PASSING_FILES[kind]))
+            os.rename(path + ".away", path)
+        for args in ALL_MODES:
+            self.assertEqual(self.tree.conform(*args)[0], 0, args)
+
+    def test_the_holdout_list_is_not_expected_before_a_holdout_run(self):
+        self.assertEqual(self.tree.conform()[0], 0)
+        self.assertIsNone(self.tree.listed(HOLDOUT))
+        for args in ALL_MODES:
+            self.assertEqual(self.tree.conform(*args)[0], 0, args)
+
+    def test_a_run_that_lists_nothing_still_writes_its_list(self):
+        self.tree.probe("M/A/p", actual=2)
+        self.assertEqual(self.tree.conform()[0], 1)
+        self.assertEqual(self.tree.listed(), [])
+        self.assertEqual(self.tree.conform("--ratchet")[0], 0)
+
+
+class Status(Case):
+    """STATUS.json is read back by every run (R44): only what the comparator writes is accepted."""
+
+    def setUp(self):
+        super().setUp()
+        self.tree.probe("M/A/p")
+        self.tree.probe("M/A/q", actual=2)
+        self.tree.probe("M/A/h", HOLDOUT)
+        self.assertEqual(self.tree.conform("--holdout")[0], 1)
+        self.path = self.tree.path(*judge.STATUS_FILE)
+        self.good = self.tree.read(*judge.STATUS_FILE)
+
+    def test_what_a_run_writes_is_accepted_by_the_next(self):
+        for args in (("--ratchet",), GATE, ("--holdout",)):
+            self.assertIn(self.tree.conform(*args)[0], (0, 1), args)
+        self.assertEqual(self.tree.read(*judge.STATUS_FILE), self.good)
+
+    def test_a_damaged_status_is_an_error(self):
+        status = json.loads(self.good)
+        counts = status["modules"]["M"]["areas"]["A"]["public"]
+
+        def changed(change):
+            document = json.loads(self.good)
+            change(document)
+            return json.dumps(document)
+
+        def area(document):
+            return document["modules"]["M"]["areas"]["A"]
+
+        texts = ["", "{", "[]", "null", "{}", '{"modules": []}', '{"modules": {}}', self.good[:-3], self.good.replace('"modules"', '"total": {}, "modules"'),
+                 changed(lambda d: d.pop("total")), changed(lambda d: d.pop("holdout_total")), changed(lambda d: d.update(extra=1)),
+                 changed(lambda d: d["total"].update(total=3)), changed(lambda d: d["modules"]["M"].update({"pass": 2})),
+                 changed(lambda d: d["modules"]["M"].pop("holdout")), changed(lambda d: d["modules"]["M"].update(areas={})),
+                 changed(lambda d: d["modules"]["M"].update(areas=[])), changed(lambda d: d["modules"].update(M=None)),
+                 changed(lambda d: d["modules"].update({"M-x": d["modules"]["M"]})),
+                 changed(lambda d: area(d).update(public="2")), changed(lambda d: area(d).update(public=None)),
+                 changed(lambda d: area(d).update(other=counts)), changed(lambda d: area(d).clear()),
+                 changed(lambda d: area(d)["public"].update({"pass": "1"})), changed(lambda d: area(d)["public"].update({"pass": True, "fail": 1})),
+                 changed(lambda d: area(d)["public"].update({"pass": -1, "fail": 3})), changed(lambda d: area(d)["public"].update(total=3)),
+                 changed(lambda d: area(d)["public"].pop("trap")), changed(lambda d: area(d)["public"].update(skipped=0)),
+                 changed(lambda d: area(d).update(holdout=dict(ZERO))),
+                 self.good.replace('"trap": 0', '"trap": 0.0'), self.good.replace('"trap": 0', '"trap": 0e99999999999999999999'),
+                 self.good.replace('"trap": 0', '"trap": 1e99999999999999999999'), self.good.replace('"trap": 0', '"trap": NaN'),
+                 self.good.replace('"trap": 0', '"trap": %s' % ("9" * 65))]
+        for text in texts:
+            self.assertNotEqual(text, self.good)
+            self.tree.write(self.path, text)
+            self.unusable("conformance/STATUS.json")
+        with open(self.path, "wb") as f:
+            f.write(b"\xff\xfe")
+        self.unusable("conformance/STATUS.json cannot be read")
+        os.remove(self.path)
+        os.mkdir(self.path)
+        self.unusable("conformance/STATUS.json cannot be read")
+
+    def test_a_consistent_edit_of_the_counts_is_all_the_judge_cannot_see(self):
+        self.tree.write(self.path, json.dumps(json.loads(self.good), indent=4))
+        self.assertEqual(self.tree.conform("--ratchet")[0], 0)
+
+    def test_counts(self):
+        with tempfile.TemporaryDirectory() as directory:
+            tree = Tree(directory)
+            tree.probe("M/A/pass")
+            tree.probe("M/A/pass2")
+            tree.probe("M/A/fail", actual=2)
+            tree.probe("M/B/nogolden", golden=None)
+            tree.probe("M/B/trap", status="trap")
+            tree.probe("N/C/quarantined")
+            tree.probe("M/A/h1", HOLDOUT)
+            tree.probe("M/A/h2", HOLDOUT, actual=2)
+            tree.probe("N/D/h", HOLDOUT, status="trap")
+            tree.quarantine("N/C/quarantined")
+            tree.conform("--holdout")
+            status = tree.status()
+            self.assertEqual(sorted(status), ["holdout_total", "modules", "total"])
+            self.assertEqual(status["modules"]["M"]["areas"]["A"], {"public": dict(ZERO, total=3, **{"pass": 2}, fail=1), "holdout": dict(ZERO, total=2, **{"pass": 1}, fail=1)})
+            self.assertEqual(status["modules"]["M"]["areas"]["B"], {"public": dict(ZERO, total=2, no_golden=1, trap=1)})
+            self.assertEqual(status["modules"]["N"]["areas"], {"C": {"public": dict(ZERO, total=1, quarantined=1)}, "D": {"holdout": dict(ZERO, total=1, trap=1)}})
+            module = {k: v for k, v in status["modules"]["M"].items() if k != "areas"}
+            self.assertEqual(module, dict(ZERO, total=5, **{"pass": 2}, fail=1, no_golden=1, trap=1, holdout=dict(ZERO, total=2, **{"pass": 1}, fail=1)))
+            self.assertEqual(status["total"], dict(ZERO, total=6, **{"pass": 2}, fail=1, no_golden=1, trap=1, quarantined=1))
+            self.assertEqual(status["holdout_total"], dict(ZERO, total=3, **{"pass": 1}, fail=1, trap=1))
+
+    def test_the_real_readme_status_tool_shows_the_public_counts(self):
+        tools = os.path.dirname(HERE)
+        os.makedirs(self.tree.path("tools"))
+        shutil.copy(os.path.join(tools, "readme-status"), self.tree.path("tools", "readme-status"))
+        self.tree.write(self.tree.path("PROGRESS.md"), "Current milestone: M1\nCompleted milestones: M0\n")
+        self.tree.write(self.tree.path("README.md"), "<!-- status:begin (generated by tools/readme-status) -->\n<!-- status:end -->\n")
+        proc = subprocess.run([sys.executable, "-B", self.tree.path("tools", "readme-status")], text=True, capture_output=True)
+        self.assertEqual((proc.returncode, proc.stderr), (0, ""))
+        self.assertIn("| M | 2 | 1 | 50.0% |", self.tree.read("README.md"))
 
 
 class Filter(Case):
@@ -324,13 +709,15 @@ class Filter(Case):
 
     def test_a_filter_that_matches_nothing_fails(self):
         for prefix in ("Found", "Foundation/Index", "UIKit", "Foundation/IndexSet/zzz"):
-            code, out = self.tree.conform("--filter", prefix)
-            self.assertEqual(code, 1, prefix)
-            self.assertIn("no probes match", out)
+            for extra in ((), ("--no-write",), ("--holdout",)):
+                code, out = self.tree.conform("--filter", prefix, *extra)
+                self.assertEqual(code, 1, prefix)
+                self.assertIn("no probes match", out)
 
     def test_an_unusable_filter_is_an_error(self):
-        for prefix in ("../x", "..", "/abs", "a//b", "a b", "*", "", "a/b/c/d", "a.b"):
+        for prefix in ("../x", "..", "/abs", "a//b", "a b", "*", "", "a/b/c/d", "a.b", "/", "a/b//"):
             self.assertEqual(self.tree.conform("--filter", prefix)[0], 2, prefix)
+        self.assertEqual(self.tree.files().get("conformance/STATUS.json"), None)
 
     def test_failures_outside_the_filter_do_not_count(self):
         self.tree.probe("Foundation/Data/a", actual=2)
@@ -343,12 +730,15 @@ class ExitCodeAndOutput(Case):
     def test_exit_code_follows_the_results(self):
         self.tree.probe("M/A/p")
         self.assertEqual(self.tree.conform()[0], 0)
-        for change in (dict(actual=2), dict(golden=None), dict(status="trap"), dict(actual=None)):
+        for change, word in ((dict(actual=2), "FAIL"), (dict(golden=None), "NO_GOLDEN"), (dict(status="trap"), "TRAP"), (dict(actual=None), "FAIL")):
             with tempfile.TemporaryDirectory() as directory:
                 tree = Tree(directory)
                 tree.probe("M/A/p")
                 tree.probe("M/A/q", **change)
-                self.assertEqual(tree.conform()[0], 1, change)
+                for extra in ((), ("--no-write",), ("--json",)):
+                    code, out = tree.conform(*extra)
+                    self.assertEqual(code, 1, change)
+                    self.assertIn(word, out)
 
     def test_quarantined_probes_do_not_fail_a_run(self):
         self.tree.probe("M/A/p")
@@ -357,6 +747,7 @@ class ExitCodeAndOutput(Case):
         code, out = self.tree.conform()
         self.assertEqual(code, 0, out)
         self.assertIn("1 QUARANTINED", out)
+        self.assertIn("QUARANTINED M/A/q", out)
 
     def test_failures_are_printed_with_their_differences(self):
         self.tree.probe("M/A/p")
@@ -374,11 +765,90 @@ class ExitCodeAndOutput(Case):
         self.assertEqual(code, 1)
         self.assertFalse(data["ok"])
         self.assertEqual({p["id"]: p["result"] for p in data["probes"]}, {"M/A/p": "PASS", "M/A/q": "FAIL"})
-        self.assertEqual(data["areas"]["M/A"]["public"], {"total": 2, "pass": 1, "fail": 1, "no_golden": 0, "quarantined": 0, "trap": 0})
+        self.assertEqual(data["areas"]["M/A"]["public"], dict(ZERO, total=2, **{"pass": 1}, fail=1))
+        self.tree.probe("M/A/q")
+        code, data = self.tree.json()
+        self.assertEqual((code, data["ok"]), (0, True))
 
     def test_modes_exclude_each_other(self):
         self.assertEqual(self.tree.conform("--ratchet", "--gate")[0], 2)
+        self.assertEqual(self.tree.conform("--ratchet", "--selftest")[0], 2)
         self.assertEqual(self.tree.conform("--no-such-option")[0], 2)
+        self.assertEqual(self.tree.conform("stray")[0], 2)
+
+    def test_results_from_elsewhere_are_judged_but_never_recorded(self):
+        self.tree.probe("M/A/p")
+        elsewhere = self.tree.path("elsewhere")
+        os.rename(self.tree.results, elsewhere)
+        before = self.tree.files()
+        self.assertEqual(self.tree.conform()[0], 1)
+        self.assertEqual(self.tree.listed(), [])
+        os.remove(self.tree.path(*judge.PASSING_FILES[PUBLIC]))
+        os.remove(self.tree.path(*judge.STATUS_FILE))
+        code, out = self.tree.conform("--results", elsewhere)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.tree.files(), before)
+        for missing in (self.tree.path("none"), self.tree.source("M/A/p")):
+            code, out = self.tree.conform("--results", missing)
+            self.assertEqual(code, 2, out)
+            self.assertIn("results directory", out)
+
+    @unittest.skipIf(os.geteuid() == 0, "the superuser writes everywhere")
+    def test_a_tree_that_cannot_be_written_is_an_error_not_a_crash(self):
+        self.tree.probe("M/A/p")
+        conformance = self.tree.path("conformance")
+        os.chmod(conformance, 0o555)
+        try:
+            code, out = self.tree.conform()
+            self.assertEqual(code, 2, out)
+            self.assertIn("cannot be read or written", out)
+            self.assertEqual(self.tree.conform("--no-write")[0], 0)
+        finally:
+            os.chmod(conformance, 0o755)
+
+    def command(self):
+        """tools/conform loaded as a module."""
+        import importlib.machinery
+        import importlib.util
+        loader = importlib.machinery.SourceFileLoader("conform_command", CONFORM)
+        command = importlib.util.module_from_spec(importlib.util.spec_from_loader("conform_command", loader))
+        loader.exec_module(command)
+        return command
+
+    def test_the_tests_run_with_bounded_memory(self):
+        command = self.command()
+        self.assertLessEqual(command.SELFTEST_MEMORY, 4 * 1024 ** 3)
+        show = "import resource; print(resource.getrlimit(resource.RLIMIT_AS)[0])"
+        proc = subprocess.run([sys.executable, "-c", show], text=True, capture_output=True, preexec_fn=command.limit_memory)
+        self.assertEqual(proc.stdout.strip(), str(command.SELFTEST_MEMORY))
+        proc = subprocess.run([sys.executable, "-c", "bytearray(%d)" % (command.SELFTEST_MEMORY + 1)], text=True, capture_output=True, preexec_fn=command.limit_memory)
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertIn("MemoryError", proc.stderr)
+        calls = []
+        real = command.subprocess.run
+        command.subprocess.run = lambda *args, **options: calls.append(options) or subprocess.CompletedProcess(args, 0)
+        try:
+            self.assertEqual(command.selftest(), 0)
+        finally:
+            command.subprocess.run = real
+        self.assertIs(calls[0]["preexec_fn"], command.limit_memory)
+
+    def test_the_ratchet_of_the_real_tree_trusts_no_verdict_while_the_tests_fail(self):
+        command = self.command()
+        judged = []
+        saved = judge.run, sys.argv, sys.stdout, sys.stderr
+        judge.run = lambda *args, **options: judged.append(options["mode"]) or judge.Report()
+        sys.argv = ["conform", "--ratchet", "--json"]
+        sys.stdout = sys.stderr = open(os.devnull, "w")
+        try:
+            for outcome, expected, runs in ((1, 1, []), (5, 1, []), (0, 0, ["ratchet"])):
+                command.selftest = lambda: outcome
+                del judged[:]
+                self.assertEqual(command.main(), expected)
+                self.assertEqual(judged, runs)
+        finally:
+            sys.stdout.close()
+            judge.run, sys.argv, sys.stdout, sys.stderr = saved
 
 
 class Holdout(Case):
@@ -398,20 +868,36 @@ class Holdout(Case):
     def test_holdout_names_and_values_are_never_printed(self):
         self.tree.listing(HOLDOUT, ["M/A/" + SECRET])
         for args in (["--holdout"], ["--holdout", "--verbose"], ["--holdout", "--json"], ["--ratchet"], ["--ratchet", "--json"],
-                     ["--gate", "--holdout", "--filter", "M/A"], ["--gate", "--holdout", "--filter", "M/A", "--json"]):
+                     list(GATE), list(GATE) + ["--json"], list(GATE) + ["--verbose"]):
             code, out = self.tree.conform(*args)
             self.assertEqual(code, 1, args)
             self.assertNotIn(SECRET, out, args)
             self.assertNotIn("secret-", out, args)
             self.assertIn("M/A", out, args)
+        self.assertEqual(self.tree.conform("--holdout")[0], 1)
+        self.assertNotIn(SECRET, self.tree.read(*judge.STATUS_FILE))
+        self.assertNotIn(SECRET, self.tree.read(*judge.PASSING_FILES[PUBLIC]))
+
+    def test_a_deleted_listed_holdout_probe_is_reported_by_area_only(self):
+        self.tree.listing(HOLDOUT, ["M/A/" + SECRET])
+        os.remove(self.tree.source("M/A/" + SECRET, HOLDOUT))
+        code, out = self.tree.conform("--ratchet")
+        self.assertEqual(code, 1)
+        self.assertIn("RATCHET a holdout probe of M/A", out)
+        self.assertNotIn(SECRET, out)
 
     def test_holdout_goldens_and_results_are_kept_apart(self):
         self.assertIn(os.path.join("goldens", "_holdout"), self.tree.golden_path("M/A/x", HOLDOUT))
+        self.assertIn("_holdout", self.tree.result_path("M/A/x", HOLDOUT))
         self.tree.probe("M/A/h2", HOLDOUT)
         os.makedirs(os.path.dirname(self.tree.golden_path("M/A/h2")), exist_ok=True)
         os.replace(self.tree.golden_path("M/A/h2", HOLDOUT), self.tree.golden_path("M/A/h2"))
         report = judge.run(self.tree.root, holdout=True, write=False)
         self.assertEqual([e["result"] for e in report.entries if e["id"] == "M/A/h2"], ["NO_GOLDEN"])
+        self.tree.probe("M/A/h3", HOLDOUT)
+        os.replace(self.tree.result_path("M/A/h3", HOLDOUT), self.tree.result_path("M/A/h3"))
+        report = judge.run(self.tree.root, holdout=True, write=False)
+        self.assertEqual([e["result"] for e in report.entries if e["id"] == "M/A/h3"], ["FAIL"])
 
     def test_overfitting_is_reported(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -427,6 +913,18 @@ class Holdout(Case):
             self.assertIn("OVERFIT M/A", tree.conform("--holdout")[1])
             self.assertNotIn("OVERFIT", tree.conform()[1])
 
+    def test_overfitting_alone_fails_a_run(self):
+        with tempfile.TemporaryDirectory() as directory:
+            tree = Tree(directory)
+            tree.probe("M/A/p")
+            tree.probe("M/A/q", actual=2)
+            tree.probe("M/A/h", HOLDOUT)
+            tree.quarantine("M/A/q")
+            self.assertEqual(tree.conform("--holdout")[0], 0)
+            report = judge.run(tree.root, holdout=True, write=False)
+            report.overfit.append("M/A")
+            self.assertFalse(report.ok())
+
     def test_the_limit_is_ten_points_over_the_judged_probes(self):
         counts = lambda passed, total, quarantined=0: dict(judge.empty_counts(), total=total + quarantined, quarantined=quarantined, **{"pass": passed})
         self.assertFalse(judge.rates_diverge(counts(10, 10), counts(9, 10)))
@@ -437,6 +935,8 @@ class Holdout(Case):
         self.assertTrue(judge.rates_diverge(counts(1, 3), counts(13, 29)))
         self.assertFalse(judge.rates_diverge(counts(9, 10, quarantined=5), counts(10, 10)))
         self.assertTrue(judge.rates_diverge(counts(8, 10, quarantined=5), counts(10, 10)))
+        self.assertFalse(judge.rates_diverge(counts(0, 0, quarantined=5), counts(0, 10)))
+        self.assertFalse(judge.rates_diverge(counts(0, 10), counts(0, 0)))
 
 
 class Recording(Case):
@@ -483,25 +983,6 @@ class Recording(Case):
         self.assertEqual(self.tree.listed(HOLDOUT), ["M/A/" + SECRET])
         self.assertNotIn(SECRET, self.tree.read("conformance", "STATUS.json"))
 
-    def test_status_counts(self):
-        self.tree.probe("M/A/pass")
-        self.tree.probe("M/A/pass2")
-        self.tree.probe("M/A/fail", actual=2)
-        self.tree.probe("M/B/nogolden", golden=None)
-        self.tree.probe("M/B/trap", status="trap")
-        self.tree.probe("N/C/quarantined")
-        self.tree.probe("M/A/h1", HOLDOUT)
-        self.tree.probe("M/A/h2", HOLDOUT, actual=2)
-        self.tree.quarantine("N/C/quarantined")
-        self.tree.conform("--holdout")
-        status = self.tree.status()
-        zero = {"total": 0, "pass": 0, "fail": 0, "no_golden": 0, "quarantined": 0, "trap": 0}
-        self.assertEqual(status["modules"]["M"]["areas"]["A"], {"public": dict(zero, total=3, **{"pass": 2}, fail=1), "holdout": dict(zero, total=2, **{"pass": 1}, fail=1)})
-        self.assertEqual(status["modules"]["M"]["areas"]["B"], {"public": dict(zero, total=2, no_golden=1, trap=1)})
-        self.assertEqual({k: v for k, v in status["modules"]["M"].items() if k != "areas"}, dict(zero, total=7, **{"pass": 3}, fail=2, no_golden=1, trap=1))
-        self.assertEqual({k: v for k, v in status["modules"]["N"].items() if k != "areas"}, dict(zero, total=1, quarantined=1))
-        self.assertEqual(status["total"], dict(zero, total=8, **{"pass": 3}, fail=2, no_golden=1, trap=1, quarantined=1))
-
     def test_a_partial_run_replaces_only_what_it_judged(self):
         self.tree.probe("M/A/p")
         self.tree.probe("M/A/p2")
@@ -517,14 +998,33 @@ class Recording(Case):
         self.assertEqual(after["modules"]["M"]["areas"]["A"]["public"]["fail"], 1)
         self.assertEqual(after["modules"]["M"]["areas"]["A"]["holdout"], before["modules"]["M"]["areas"]["A"]["holdout"])
         self.assertEqual(after["modules"]["M"]["areas"]["B"], before["modules"]["M"]["areas"]["B"])
-        self.assertEqual(after["modules"]["M"]["pass"], 3)
+        self.assertEqual(after["modules"]["M"]["pass"], 2)
+        self.assertEqual(after["modules"]["M"]["holdout"]["pass"], 1)
         self.tree.conform("--filter", "M/A/p")
         self.assertEqual(self.tree.status(), after)
+        self.tree.conform("--filter", "M", "--holdout")
+        self.assertEqual(self.tree.status()["modules"]["M"]["areas"]["B"]["public"]["fail"], 1)
+        self.assertEqual(self.tree.status()["holdout_total"]["fail"], 1)
+
+    def test_holdout_counts_do_not_outlive_a_change_of_the_holdout(self):
+        self.tree.probe("M/A/p")
+        self.tree.probe("M/A/h", HOLDOUT)
+        self.tree.probe("M/B/p")
+        self.tree.probe("M/B/h", HOLDOUT)
+        self.tree.conform("--holdout")
+        self.tree.quarantine("M/A/h", "M/B/h")
+        os.remove(self.tree.source("M/A/h", HOLDOUT))
+        self.tree.conform()
+        areas = self.tree.status()["modules"]["M"]["areas"]
+        self.assertEqual(sorted(areas["A"]), ["public"])
+        self.assertEqual(sorted(areas["B"]), ["holdout", "public"])
+        self.assertEqual(self.tree.status()["holdout_total"]["total"], 1)
 
     def test_an_area_without_probes_leaves_the_status(self):
         self.tree.probe("M/A/p")
         self.tree.probe("M/B/p")
         self.tree.conform()
+        self.tree.quarantine("M/B/p")
         os.remove(self.tree.source("M/B/p"))
         self.tree.conform()
         self.assertEqual(sorted(self.tree.status()["modules"]["M"]["areas"]), ["A"])
@@ -536,16 +1036,23 @@ class Recording(Case):
         first = self.tree.files()
         self.tree.conform()
         self.assertEqual(self.tree.files(), first)
+        self.assertEqual([name for name in os.listdir(self.tree.path("conformance")) if name.startswith(".")], [])
 
     def test_no_write_ratchet_and_gate_change_nothing(self):
         self.tree.probe("M/A/p")
         self.tree.probe("M/A/h", HOLDOUT)
         before = self.tree.files()
-        for args in (["--no-write"], ["--no-write", "--holdout"], ["--ratchet"], ["--gate", "--holdout", "--filter", "M/A"]):
+        for args in (["--no-write"], ["--no-write", "--holdout"], ["--ratchet"], list(GATE)):
             self.assertEqual(self.tree.conform(*args)[0], 0, args)
             self.assertEqual(self.tree.files(), before, args)
         self.tree.conform("--holdout")
-        self.assertNotEqual(self.tree.files(), before)
+        after = self.tree.files()
+        self.assertNotEqual(after, before)
+        self.tree.probe("M/A/new")
+        changed = self.tree.files()
+        for args in (["--no-write"], ["--no-write", "--holdout"], ["--ratchet"], list(GATE)):
+            self.assertEqual(self.tree.conform(*args)[0], 0, args)
+            self.assertEqual(self.tree.files(), changed, args)
 
 
 class Ratchet(Case):
@@ -563,18 +1070,24 @@ class Ratchet(Case):
         self.assertIn("ratchet ok (3 probes listed)", out)
 
     def test_every_way_of_not_passing_violates_it(self):
-        for change in (dict(actual=2), dict(golden=None), dict(status="trap"), dict(actual=None), dict(status="crash")):
+        for change in (dict(actual=2), dict(golden=None), dict(status="trap"), dict(actual=None), dict(status="crash"), dict(source_sha256="0" * 64)):
             self.tree.probe("M/A/q", **change)
             code, out = self.tree.conform("--ratchet")
             self.assertEqual(code, 1, change)
             self.assertIn("RATCHET M/A/q", out)
             self.assertNotIn("RATCHET M/A/p", out)
+            self.assertIn("ratchet violated", out)
+        self.tree.probe("M/A/q")
+        self.tree.write(self.tree.source("M/A/q"), "// a broken probe\n")
+        code, out = self.tree.conform("--ratchet")
+        self.assertEqual(code, 1)
+        self.assertIn("RATCHET M/A/q is listed in PASSING.txt and is now NO_GOLDEN", out)
 
     def test_deleting_a_listed_probe_violates_it(self):
         os.remove(self.tree.source("M/A/q"))
         code, out = self.tree.conform("--ratchet")
         self.assertEqual(code, 1)
-        self.assertIn("RATCHET M/A/q", out)
+        self.assertIn("RATCHET M/A/q is listed in PASSING.txt and is now MISSING", out)
         self.assertEqual(self.tree.conform()[0], 1)
         self.assertEqual(self.tree.listed(), ["M/A/p", "M/A/q"])
 
@@ -607,9 +1120,14 @@ class Ratchet(Case):
     def test_the_ratchet_takes_no_filter(self):
         self.assertEqual(self.tree.conform("--ratchet", "--filter", "M/A")[0], 2)
 
+    def test_the_ratchet_writes_nothing_and_ignores_unlisted_results(self):
+        before = self.tree.files()
+        self.tree.conform("--ratchet")
+        self.assertEqual(self.tree.files(), before)
+
 
 class Gate(Case):
-    ARGS = ("--gate", "--holdout", "--filter", "M/A")
+    """PROMPT_AMENDMENTS item 14."""
 
     def setUp(self):
         super().setUp()
@@ -618,23 +1136,32 @@ class Gate(Case):
         self.tree.probe("M/A/h0", HOLDOUT)
 
     def closed(self, expect):
-        code, out = self.tree.conform(*self.ARGS)
+        code, out = self.tree.conform(*GATE)
         self.assertEqual(code, 1, out)
         self.assertIn(expect, out)
         self.assertIn("gate closed", out)
 
-    def test_open(self):
-        code, out = self.tree.conform(*self.ARGS)
+    def opened(self):
+        code, out = self.tree.conform(*GATE)
         self.assertEqual(code, 0, out)
         self.assertIn("gate open", out)
 
-    def test_needs_the_holdout_and_a_filter(self):
-        self.assertEqual(self.tree.conform("--gate", "--filter", "M/A")[0], 2)
-        self.assertEqual(self.tree.conform("--gate", "--holdout")[0], 2)
-        self.assertEqual(self.tree.conform("--gate")[0], 2)
+    def test_open(self):
+        self.opened()
+
+    def test_needs_the_holdout_and_one_area(self):
+        for args in (("--gate", "--filter", "M/A"), ("--gate", "--holdout"), ("--gate",), ("--gate", "--holdout", "--filter", "M"),
+                     ("--gate", "--holdout", "--filter", "M/A/p0")):
+            code, out = self.tree.conform(*args)
+            self.assertEqual(code, 2, args)
+            self.assertNotIn("gate open", out)
 
     def test_closed_for_an_area_without_probes(self):
-        self.assertEqual(self.tree.conform("--gate", "--holdout", "--filter", "M/Z")[0], 1)
+        code, out = self.tree.conform("--gate", "--holdout", "--filter", "M/Z")
+        self.assertEqual(code, 1)
+        self.assertIn("M/Z: there is no public probe", out)
+        self.assertIn("M/Z: there is no holdout probe", out)
+        self.assertIn("gate closed", out)
 
     def test_closed_without_a_holdout_probe(self):
         os.remove(self.tree.source("M/A/h0", HOLDOUT))
@@ -645,67 +1172,71 @@ class Gate(Case):
             os.remove(self.tree.source("M/A/p%d" % index))
         self.closed("no public probe")
 
-    def test_closed_when_one_side_is_entirely_quarantined(self):
-        self.tree.quarantine("M/A/h0")
+    def test_probes_of_other_areas_do_not_stand_in(self):
+        os.remove(self.tree.source("M/A/h0", HOLDOUT))
+        self.tree.probe("M/AB/h", HOLDOUT)
+        self.tree.probe("M/B/h", HOLDOUT)
         self.closed("no holdout probe")
-        self.tree.quarantine("M/A/p0", "M/A/p1", "M/A/p2")
-        self.closed("no public probe")
 
-    def test_open_with_some_probes_quarantined(self):
+    def test_quarantined_probes_exist_and_need_not_pass(self):
         self.tree.probe("M/A/p1", actual=2)
         self.tree.probe("M/A/h1", HOLDOUT, actual=2)
         self.tree.quarantine("M/A/p1", "M/A/h1")
-        self.assertEqual(self.tree.conform(*self.ARGS)[0], 0)
+        self.opened()
+        self.tree.quarantine("M/A/p1", "M/A/h1", "M/A/h0")
+        self.opened()
+        self.tree.quarantine("M/A/p0", "M/A/p1", "M/A/p2", "M/A/h1", "M/A/h0")
+        self.opened()
+        self.tree.quarantine("M/A/p0", "M/A/p2", "M/A/h1", "M/A/h0")
+        self.closed("1 public and 0 holdout probes do not pass")
 
     def test_closed_by_every_result_but_pass(self):
         for kind, name in ((PUBLIC, "M/A/p1"), (HOLDOUT, "M/A/h0")):
-            for change in (dict(actual=2), dict(golden=None), dict(status="trap"), dict(actual=None)):
+            for change in (dict(actual=2), dict(golden=None), dict(status="trap"), dict(actual=None), dict(status="crash")):
                 with tempfile.TemporaryDirectory() as directory:
                     tree = Tree(directory)
                     for index in range(3):
                         tree.probe("M/A/p%d" % index)
                     tree.probe("M/A/h0", HOLDOUT)
                     tree.probe(name, kind, **change)
-                    code, out = tree.conform(*self.ARGS)
+                    code, out = tree.conform(*GATE)
                     self.assertEqual(code, 1, (kind, change))
-                    self.assertIn("do not pass", out)
-
-    def test_every_area_under_the_filter_must_qualify(self):
-        self.tree.probe("M/B/p")
-        self.assertEqual(self.tree.conform(*self.ARGS)[0], 0)
-        code, out = self.tree.conform("--gate", "--holdout", "--filter", "M")
-        self.assertEqual(code, 1)
-        self.assertIn("M/B: no holdout probe", out)
+                    self.assertIn("%d public and %d holdout probes do not pass" % ((1, 0) if kind == PUBLIC else (0, 1)), out)
+                    self.assertIn("gate closed", out)
 
     def test_failures_in_other_areas_do_not_close_it(self):
         self.tree.probe("M/B/p", actual=2)
         self.tree.probe("M/B/h", HOLDOUT, actual=2)
-        self.assertEqual(self.tree.conform(*self.ARGS)[0], 0)
+        self.tree.probe("M/AB/p", actual=2)
+        self.opened()
 
     def test_closed_by_a_ratchet_violation_anywhere(self):
         self.tree.probe("N/Z/p", actual=2)
         self.tree.listing(PUBLIC, ["N/Z/p"])
         self.closed("the ratchet is violated in: N/Z")
         self.tree.listing(PUBLIC, [])
+        self.opened()
         self.tree.probe("N/Y/h", HOLDOUT, actual=2)
         self.tree.listing(HOLDOUT, ["N/Y/h"])
+        self.closed("the ratchet is violated in: N/Y")
+        self.tree.listing(HOLDOUT, ["N/Y/gone"])
         self.closed("the ratchet is violated in: N/Y")
 
     def test_divergent_rates_close_it(self):
         report = judge.run(self.tree.root, prefix="M/A", holdout=True, mode="gate")
         self.assertEqual(report.gate, [])
+        self.assertTrue(report.ok())
         self.tree.probe("M/A/h0", HOLDOUT, actual=2)
         report = judge.run(self.tree.root, prefix="M/A", holdout=True, mode="gate")
         self.assertTrue(any("differ by more than 10 points" in reason for reason in report.gate), report.gate)
+        self.assertFalse(report.ok())
 
-
-class StatusReaders(Case):
-    def test_the_readme_status_tool_can_read_the_status(self):
-        self.tree.probe("M/A/p")
-        self.tree.probe("M/A/q", actual=2)
-        self.tree.conform()
-        modules = self.tree.status()["modules"]
-        self.assertEqual((modules["M"]["total"], modules["M"]["pass"]), (2, 1))
+    def test_the_gate_judges_the_default_results_and_writes_nothing(self):
+        before = self.tree.files()
+        self.opened()
+        self.assertEqual(self.tree.files(), before)
+        shutil.rmtree(self.tree.results)
+        self.closed("3 public and 1 holdout probes do not pass")
 
 
 if __name__ == "__main__":
