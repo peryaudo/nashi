@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/formatting_sorted_keys_digit_runs",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"100\":0,\"20\":1,\"3\":2}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ed2e9bd7e3309ee1cd96f28927a951c845574fe7b1a4fcd2faa0a38ed0bbefa"
+}

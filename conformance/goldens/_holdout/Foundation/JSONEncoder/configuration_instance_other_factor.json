@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/configuration_instance_other_factor",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"factor\":10,\"scaled\":5}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2e61eea9b594c8ebbb15056feab78b9ce9f0aa2be65a4ad8314cd511e7a0772"
+}

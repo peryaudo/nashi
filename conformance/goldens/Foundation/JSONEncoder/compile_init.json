@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONEncoder/compile_init",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4e23d986329e301209c69a0e213386f7d23be27831f036b1b483d1d9fbeee94"
+}

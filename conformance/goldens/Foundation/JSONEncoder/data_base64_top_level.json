@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/data_base64_top_level",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "\"AQID\""
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8f8a4712c06d280f39c3d7db5ae114bb311c81437b65dd2e571403264496299"
+}

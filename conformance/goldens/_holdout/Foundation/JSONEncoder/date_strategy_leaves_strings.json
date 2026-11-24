@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_strategy_leaves_strings",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"1970-01-01T00:00:00Z\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cc61307dfc0c804602d563023eb5388ed6020134d585caaa5e00cfbf1bc6d8b"
+}

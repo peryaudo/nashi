@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_snake_all_lowercase",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"plain\":0,\"x\":1}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c1713dbbb9a2d7650427077f78280e7aa9ec077ed8c9066c4e93708fe90c408"
+}

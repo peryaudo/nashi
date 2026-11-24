@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_custom_path_nested",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"a.value\":1,\"b\":{\"a.b.value\":2,\"c\":{\"a.b.c.value\":3}}}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "475de448f4005a23a7e5b5b3c94b0f1bff5a783ca4cb8df027941f4a7e24faf8"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/data_base64_slice_tail",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"AQI=\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14dd50b88fc3bdacaf14f3ebcd0457d30c01325b982f47bf59f8978816da133e"
+}

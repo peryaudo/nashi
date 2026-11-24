@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONEncoder/compile_OutputFormatting_sortedKeys",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "025f4ecde62db6377959becdb132cee59472ad742ac3faca583453b32b2a4eba"
+}

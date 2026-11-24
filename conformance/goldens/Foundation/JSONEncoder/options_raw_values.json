@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/options_raw_values",
+  "records": [
+    {
+      "key": "prettyPrinted",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sortedKeys",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "withoutEscapingSlashes",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ca5c9d0d3235960fdc875f69efb54577ed3c77ce0ad5369bf49be2bdc167a72"
+}

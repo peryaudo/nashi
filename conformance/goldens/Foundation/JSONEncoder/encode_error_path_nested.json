@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_error_path_nested",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": ["k"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e839743ecdcc940bec864827b204a92ad4df8947302ccb4ac7b61280b01d1e39"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/formatting_pretty_top_level_scalar",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "\"s\""
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f80cbcb4b6879236d006c32c9c5a5419c4840f9f2cd2a7e56beb361b610e8444"
+}

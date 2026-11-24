@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_custom_throws_in_struct",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "own"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31a38711b1b1376c833239c0df41762ededdfa32c930e285df21404a49892755"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/float_convert_numeric_looking_strings",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"1e999\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8b133b9952019268bf225cece0b0a083f126b35d63aad425a8a83f12d7d2bf3"
+}

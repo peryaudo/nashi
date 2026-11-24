@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_formatted_formatter_changed_later",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"01\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b25831bb7162a8bd3f559d7ef3dcc5e2e80edf53cd5e5d7afc14511b493c230a"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_snake_collision",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"some_key\":1}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "529ae2dd6db0f60a5596dfe50c61f5be883ce9e5d5fc566fccd7b98835e82f18"
+}

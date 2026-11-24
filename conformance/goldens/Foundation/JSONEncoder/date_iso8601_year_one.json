@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_iso8601_year_one",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"0001-01-03T00:00:00Z\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66e177d35698cc3c5ce3405e55bfbf45263815438a359b10758c7b14b2abc03e"
+}

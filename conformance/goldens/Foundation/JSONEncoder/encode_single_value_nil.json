@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_single_value_nil",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[null]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f42d1ed805b4572de79690f3a799f003771cf338c084cc995070b1d0b3ce37a"
+}

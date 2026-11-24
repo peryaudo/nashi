@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/formatting_sorted_keys_after_key_strategy",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"b_a\":1,\"b_c\":0}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02d105e0aa2f6185f9fa1336963b080e335aa8572e56cb6fd4a48b0d01a852cb"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_custom_returns_int_key",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"seven\":0}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46286e5a4e24309e92718261c70ff9f11cd749042557c25ca83b7de59e4175e5"
+}

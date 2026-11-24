@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/configuration_type_error",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "own"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e30db12473180c010507e9b1757be2d4403ca24012d69950b3be9115673c8677"
+}

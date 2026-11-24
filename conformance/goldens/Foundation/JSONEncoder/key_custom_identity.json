@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_custom_identity",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"keepMe\":0}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7968626ec601a1bc14baa2662c32445f0ca0c361a07074e71b32e7b766b04853"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_custom_returns_escapable",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"q\\\"\\/\\n\":0}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0fa864f4c3554c730453acb5499cdce76c5b4d790edcf28ac1f5bf8cc82bfec"
+}

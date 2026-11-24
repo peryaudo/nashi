@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONEncoder/userinfo_remove",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65f1be824d9e2d6f304b16d6889803cc63227b707f3f04348c41cefbea79f347"
+}

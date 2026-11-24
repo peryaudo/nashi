@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_snake_digits",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"a1_b\":1,\"i_os17_beta\":4,\"item2\":2,\"utf8_string\":3,\"value1_name\":0}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2df6af17dc1abec7d4554fef16a3a326716333269218ebc8e6afe375c837afa2"
+}

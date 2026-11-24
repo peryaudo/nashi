@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_top_level_negative_int",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "-7"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad7b2e92dd91c434f7f969b3dd59c9120b51c6fa541f47cd482988f371331f31"
+}

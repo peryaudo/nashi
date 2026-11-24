@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_custom_nested_container_key",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"BRANCH\":{\"LEAF\":1},\"LIST\":[2]}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83e2b3ab6489081d9a75a602dd9df6defed75fbe8872c05f4ad5ee771ce82230"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_integer_limits",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[-9223372036854775808,9223372036854775807]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9f5ce2c051fda26fe147f5ff12d9baa6e6a22c35c8371ffef54730fecc7c62a"
+}

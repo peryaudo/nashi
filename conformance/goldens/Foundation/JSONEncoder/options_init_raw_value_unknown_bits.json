@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/options_init_raw_value_unknown_bits",
+  "records": [
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 1048576
+    },
+    {
+      "key": "isEmpty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1c0ef4ac515f1fd8ce3b3bad82712c79f19dc65eeb7250c8083f118ffababbc"
+}

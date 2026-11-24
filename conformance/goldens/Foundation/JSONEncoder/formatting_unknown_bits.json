@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/formatting_unknown_bits",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"a\":[1]}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fad6d0f3f40dbcc3b8928ffe7ad2b19258551bc0dc1251d56b105105f34c82de"
+}

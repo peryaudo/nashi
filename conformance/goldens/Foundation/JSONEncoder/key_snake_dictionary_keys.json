@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_snake_dictionary_keys",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"someKey\":1}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab623f2ab33575f723432b2d5b76065fd6fd30f3cb076bd8dd76d50c266b6215"
+}

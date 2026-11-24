@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_large_array",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3891
+    },
+    {
+      "key": "prefix",
+      "kind": "value",
+      "value": "[0,1,2,3,4,5"
+    },
+    {
+      "key": "suffix",
+      "kind": "value",
+      "value": ",998,999]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5eefb8ac49e7ed54e7204610503886c00a0f55316f2fe3e3589acc6a15bd798"
+}

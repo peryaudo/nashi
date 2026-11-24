@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_keyed_encode_if_present",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"present\":4}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "336c8ca31f2bd86bc4a308b315b2a95de67569d49bb73c9dc71b0dbadd80dfe2"
+}

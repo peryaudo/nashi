@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_default_coding_keys",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"LAST-name\":\"b\",\"first\":\"a\"}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f8cfa9fe867c3102ebec115c64f9fb551a83f295b1b17df2e678c03296b7443"
+}

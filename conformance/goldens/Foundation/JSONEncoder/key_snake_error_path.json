@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_snake_error_path",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": ["someKey"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9da7979fe32a390f1ae0856e151eabad3b2f826db47cddb223d4d17e0e3c4b9a"
+}

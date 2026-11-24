@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_snake_documented_snake",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"fee_fi_fo_fum\":0}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c41c898ee2ccffbd1a1d60303fa8da36c0c930a13aea27e3b7eb69bb83d042f4"
+}

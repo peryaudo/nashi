@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_milliseconds_precision",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[1700000000123]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b83a847c16245683e243dcd2c3846cd3f8d71e7482e558b15a327da1a0815ee"
+}

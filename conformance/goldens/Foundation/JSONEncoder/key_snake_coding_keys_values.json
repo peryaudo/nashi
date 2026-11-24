@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_snake_coding_keys_values",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"already_snake\":2,\"custom_name\":1}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54255d86fdc35eea89a53019f3813abd266dbca566f499e65252bc422aad5a36"
+}

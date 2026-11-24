@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_snake_super_key",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"own_key\":1,\"super\":[2]}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e451fdaf3f680d34c9af864d308344722458019fafbcffcddb18976dc7b73b2"
+}

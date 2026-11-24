@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_snake_single_letters",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"a\":0,\"a_b\":2,\"a_bc\":3}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2660bd90da7dc44fa45c40dab5ac99420c9ec1b9338c135d346800517a640345"
+}

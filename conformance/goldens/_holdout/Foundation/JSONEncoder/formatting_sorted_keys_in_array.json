@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/formatting_sorted_keys_in_array",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[{\"m\":2,\"n\":1},{\"c\":4,\"d\":3}]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1aec329153cd7bdb4db6b199c50acdcdfe9e56a289a6bb933a540eda80731614"
+}

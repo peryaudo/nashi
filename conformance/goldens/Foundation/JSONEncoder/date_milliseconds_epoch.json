@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_milliseconds_epoch",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[0]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7146268ca8fa984d67dd23c4d6feffa396a5f06e02846e4f577fcd2b7313961e"
+}

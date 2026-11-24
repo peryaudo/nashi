@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_optional_elements",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[0,null]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f043a73b65d75a92b9d9df42eda937b7ea01ab42d977cd9720c55dc600d58080"
+}

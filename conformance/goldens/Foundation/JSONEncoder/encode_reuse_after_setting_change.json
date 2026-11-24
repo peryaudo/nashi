@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_reuse_after_setting_change",
+  "records": [
+    {
+      "key": "before.json",
+      "kind": "value",
+      "value": "[1,2]"
+    },
+    {
+      "key": "before.error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "before.path",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "after.json",
+      "kind": "value",
+      "value": "[\n  1,\n  2\n]"
+    },
+    {
+      "key": "after.error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "after.path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46b75f726b64ed9563a1799393f9f168c040628d27b0e50429fc0a11adb2d8e1"
+}

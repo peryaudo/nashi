@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/float_throw_float_type",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b21b444de7f2c4dff9bb121e12dba8d0244eb0fbdf3d5bceac6c1fa63419e81d"
+}

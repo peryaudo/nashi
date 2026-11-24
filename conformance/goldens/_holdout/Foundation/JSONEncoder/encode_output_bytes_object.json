@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_output_bytes_object",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [123, 34, 107, 34, 58, 34, 195, 188, 34, 125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "faab5e23c2d798c50f803724ebffb437a8c73b176f96c3517f5ad243aa122e64"
+}

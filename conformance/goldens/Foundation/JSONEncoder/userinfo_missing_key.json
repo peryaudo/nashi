@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONEncoder/userinfo_missing_key",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "740b44e8c445c7c09d8c63316902c97417a6bcb20ef4ce559b7cd30d31c170da"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONEncoder/data_set_and_read_back",
+  "records": [
+    {
+      "key": "strategies",
+      "kind": "value",
+      "value": ["deferredToData", "custom", "base64"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47a2007ff46eba77d6b6b21d0dd5612ed39d173e4cbb8a6439597f5d4848dd30"
+}

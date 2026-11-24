@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONEncoder/key_read_back_custom_closure",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "fromClosure"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59f4ebe0c5f8dedd0c0c03de58c9e735a70b4574bc4c8bc902230e4da7d09112"
+}

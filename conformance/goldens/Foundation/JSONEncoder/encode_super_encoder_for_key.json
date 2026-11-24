@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_super_encoder_for_key",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"own\":1,\"parent\":\"base\"}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51d93172b3dd8135305fb26d1323f5001a20bcd92a96c6fa8f3af2030675cad0"
+}

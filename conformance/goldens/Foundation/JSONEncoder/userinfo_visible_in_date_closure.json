@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/userinfo_visible_in_date_closure",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"from-info\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5291b4d4a55f1b80edc31be5968654da615f7b0ed3d75a9a30d58784dea0916b"
+}

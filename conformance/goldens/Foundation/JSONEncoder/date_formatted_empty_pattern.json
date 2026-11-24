@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_formatted_empty_pattern",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "663670c81cb2c3789ba57f99ce89e24b77f23588f6a2230ff4cf793bda2b941f"
+}

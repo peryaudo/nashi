@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_custom_coding_path",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"when\":[[\"when\",\"Index 0\"],[\"when\",\"Index 1\"]]}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f95a6560201fbc6ec9e012119722e836fe21585177f263e99c6dd192686cc92"
+}

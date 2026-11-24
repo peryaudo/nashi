@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_snake_upper_runs",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"my_url_property\":0,\"parse_http_response\":3,\"u_rl\":2,\"u_rl_session\":1}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24dfe6077cb149df88c4df943616bb3bb0296ecc6252712c7277b909f77482bb"
+}

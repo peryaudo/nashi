@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/userinfo_visible_in_nested_object",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"a\":{\"b\":\"deeper\"}}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11ef390c8302f9a25701c9f3ac34140403be6056263f4845b04c0cd28c38167a"
+}

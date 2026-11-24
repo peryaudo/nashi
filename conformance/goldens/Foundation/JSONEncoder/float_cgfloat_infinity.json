@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/float_cgfloat_infinity",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"+inf\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c08e02b815721a04e1e217d06be7d159dfbd8005b1fe2479037a27962b81a845"
+}

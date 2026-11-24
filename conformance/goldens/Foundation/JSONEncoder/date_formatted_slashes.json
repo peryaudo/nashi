@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_formatted_slashes",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"1970\\/01\\/01\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a9e39f020b01f626d01e14ae483ad2d330b1e47728e65ef7581a8447d4c35ee"
+}

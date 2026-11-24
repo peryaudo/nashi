@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONEncoder/date_read_back_formatter",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2bcbcdc2827fa2698fb4689175db47ace42116018b440385b424eab9b1888ff1"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_custom_path_two_levels",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"top\":{\"mid\":{\"top#nil|mid#nil|leaf#nil\":0}}}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "338b5300a81d87623278532af057dc2e0b84923929fd66c29be0fa4e15c02926"
+}

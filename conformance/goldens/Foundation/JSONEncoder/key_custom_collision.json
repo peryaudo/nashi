@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_custom_collision",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"same\":1}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a8d181eed1e65ce1b7f46f1cf424f84dbfb523b60fcb5770e8f7aa6ebc5feba"
+}

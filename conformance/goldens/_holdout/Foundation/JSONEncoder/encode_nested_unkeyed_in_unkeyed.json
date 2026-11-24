@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_nested_unkeyed_in_unkeyed",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[[\"in\",[false]],\"out\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec59a536eddab6f40fd5416dfd33bd883f55cbbc7a2d3ce14b012a8a6e98c2ad"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONEncoder/compile_DataEncodingStrategy_deferredToData",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fed209232d1ca264c7d5559fc685972e82669e856a47fe557551f38f4a3a7090"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/data_deferred_in_struct",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"bytes\":[9,8]}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a93cacee4b086a6454da89076a4454b67c1a7dc9f3e7a31dcde804daecd408a"
+}

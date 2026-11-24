@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/formatting_empty_set_assigned",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"a\":[1]}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52616de4cdda62d60861c247612135b75c72c3db39638421bba7f5829348ee03"
+}

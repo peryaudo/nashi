@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/init_reference_semantics",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalSetting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasSorted",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5947018eba2f8ef1d62a0686b8a831073f76b566188a595893e94d4d6eaa85fd"
+}

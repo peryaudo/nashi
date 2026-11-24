@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/JSONEncoder/options_insert_remove",
+  "records": [
+    {
+      "key": "firstInserted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondInserted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "removedAgainIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "left",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7f01b94eccf5240112e003bbc899131f91a47dffa45343992c5af28742e23cb"
+}

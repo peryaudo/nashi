@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/options_equality",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differs",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e3d85d9db710bf683037a87b9f5d63c8c82ef886b97f2a488183558e6a671a9"
+}

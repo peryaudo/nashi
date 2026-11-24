@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/float_throw_in_dictionary",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": ["ratio"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e92ae8b97779358546aaf5c010612401c28c4e562fd03a63c8038a48646d3ed8"
+}

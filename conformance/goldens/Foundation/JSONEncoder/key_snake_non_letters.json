@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_snake_non_letters",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"a.b_c\":2,\"some _key\":3,\"some key\":0,\"some-key_name\":1}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dccbb77fc29d41e9edc006415d70bfd13f4ae121dbf9095e5ba04cbcc03bf797"
+}

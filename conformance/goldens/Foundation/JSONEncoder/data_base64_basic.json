@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/data_base64_basic",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"aGkh\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b539c34ea7d56a84b548286633cd56b15ee329a5a3cfbddd13dc57e7c5df675"
+}

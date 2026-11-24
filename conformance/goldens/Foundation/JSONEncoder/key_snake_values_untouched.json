@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_snake_values_untouched",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"camelCaseValue\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55c960225f660ad4af148d17dc7d9ded3af10b82636805aefd25151683cb524e"
+}

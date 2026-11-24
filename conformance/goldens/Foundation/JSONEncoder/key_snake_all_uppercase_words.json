@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_snake_all_uppercase_words",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"h_ttp__code\":1,\"m_ax_value\":0}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2116d7c876b0d063b044f4adfd96039772419ea18c1b9841083945a7860d1bb1"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_url",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"https:\\/\\/example.com\\/a?b=c\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e492e94583976afc481c6d7de136daee08fca490ac11dd48b771710ff8e53ee"
+}

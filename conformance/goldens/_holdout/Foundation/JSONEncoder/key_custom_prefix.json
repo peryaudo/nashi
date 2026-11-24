@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_custom_prefix",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"x-a\":0,\"x-b\":1}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22b85ec722395c5bdf12bdce03b02e81037e35c27ee2c8449cb5c664418d772b"
+}

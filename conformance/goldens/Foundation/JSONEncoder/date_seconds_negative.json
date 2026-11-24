@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_seconds_negative",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[-1.5]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30a115fcd4c4189ce31425ad096d18ab32b1546e47fd50b704914460349dbe81"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/formatting_default_compact",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"a\":[1,2],\"b\":[3]}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b755db344967632ad3430f4a0a403d2525e0cad8a23e0d6634f8181b57ba261"
+}

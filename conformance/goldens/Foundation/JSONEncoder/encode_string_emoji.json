@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_string_emoji",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"😀\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9dd733321457f0ca146c7db40c27ddc907489e73822e4153a5006a39fc600e47"
+}

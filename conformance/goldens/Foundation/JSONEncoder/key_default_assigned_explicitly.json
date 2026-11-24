@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_default_assigned_explicitly",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"someKey\":0}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04dedca71a18c448882780acdb6aebdd524e47788a04ddf627efc1142498d140"
+}

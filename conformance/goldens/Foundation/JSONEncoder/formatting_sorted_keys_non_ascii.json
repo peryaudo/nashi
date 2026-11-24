@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/formatting_sorted_keys_non_ascii",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"e\":2,\"f\":3,\"z\":0,\"é\":1}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5ffe0361e14559f9e73c451f40ce72b40c4ade126645d5d86f96940a0b406e5"
+}

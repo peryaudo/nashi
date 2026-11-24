@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/options_empty_literal",
+  "records": [
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "isEmpty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ec092d60fe818f66d7e1a7a48ee3632b834300d209c59977940da9763ebf867"
+}

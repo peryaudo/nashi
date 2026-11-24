@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONEncoder/float_set_and_read_back",
+  "records": [
+    {
+      "key": "strategies",
+      "kind": "value",
+      "value": ["convertToString(p,n,x)", "throw"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4b3e19284fccd1d709ac4a751aa354021aaafd3456502ee6f88a8a1e25422a2"
+}

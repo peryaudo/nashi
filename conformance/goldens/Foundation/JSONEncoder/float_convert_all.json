@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/float_convert_all",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"+inf\",\"-inf\",\"nan\",1.5]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28a85ff46609c000ba92e7347404193c4771ab5dc57fdda54c501f6510aa5d2d"
+}

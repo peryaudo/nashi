@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONEncoder/compile_DateEncodingStrategy_formatted",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9e859ae91e6a260f80e3c7960d26feb9095879e66dffa054154bc6d5fdb46bf"
+}

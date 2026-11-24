@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONEncoder/date_set_and_read_back",
+  "records": [
+    {
+      "key": "strategies",
+      "kind": "value",
+      "value": ["secondsSince1970", "millisecondsSince1970", "iso8601", "formatted", "custom", "deferredToDate"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4dada1614f1268663f58718962fb46676cffa4558f7a8f4ca4c564d530fb12b"
+}

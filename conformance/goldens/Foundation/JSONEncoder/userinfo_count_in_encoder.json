@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/userinfo_count_in_encoder",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db597afe0d77dfdee39554baa0a3e6762e012199624ae8b78f3653473f5aba0c"
+}

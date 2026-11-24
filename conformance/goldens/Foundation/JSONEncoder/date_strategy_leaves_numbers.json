@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_strategy_leaves_numbers",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[1.5,2]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b0081da0dc2f28f56d5262863810eca8b4213c66ad9966d5daaf6f4905160e4"
+}

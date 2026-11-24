@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/data_deferred_other_bytes",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[[0,127,128],[255]]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b772cda87dbb888f398c252f46285ad65c2446db6fbd600ef83eb196f6b92fd9"
+}

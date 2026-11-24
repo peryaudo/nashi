@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONEncoder/key_set_and_read_back",
+  "records": [
+    {
+      "key": "strategies",
+      "kind": "value",
+      "value": ["useDefaultKeys", "convertToSnakeCase", "custom", "useDefaultKeys"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1194283ea4a7d3309c780a4c480a5a5c38b0e2780c3ba5dd3860d6be0fea579a"
+}

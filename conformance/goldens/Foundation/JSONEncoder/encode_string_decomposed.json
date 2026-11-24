@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_string_decomposed",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"é\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bdaa40aa88c573d823f1233924a4f34294ad09081cd577c7a50104de015e37f"
+}

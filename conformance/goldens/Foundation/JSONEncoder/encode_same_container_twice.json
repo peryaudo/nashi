@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_same_container_twice",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"a\":1,\"b\":2}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2730978ae36b42e55457e1f0eb75d57b743c5ff5acd3c758c7b767cadcd05245"
+}

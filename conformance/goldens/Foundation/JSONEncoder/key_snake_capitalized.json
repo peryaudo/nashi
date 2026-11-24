@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_snake_capitalized",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"a\":2,\"fee\":1,\"fee_fi\":0}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "add7445a59af080b6d82782f18fa78fe2ee42f772ab890556fd9c775f178ac52"
+}

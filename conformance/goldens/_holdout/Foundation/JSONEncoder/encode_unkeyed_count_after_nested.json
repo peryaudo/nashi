@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_unkeyed_count_after_nested",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[[],null,2]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7728825965c5e0b0d8bdbe875751fede0db5e9871f979da8ab97bb5b5c3426b9"
+}

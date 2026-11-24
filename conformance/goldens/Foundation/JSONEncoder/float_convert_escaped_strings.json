@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/float_convert_escaped_strings",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"n\"a\"n\",\"in/f\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "018ac834c22abf17afdd229c13a06971e3bd02236db57cfdbd374742943993da"
+}

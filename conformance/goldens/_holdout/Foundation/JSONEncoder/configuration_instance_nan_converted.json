@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/configuration_instance_nan_converted",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"factor\":1,\"scaled\":\"nan\"}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "329039708debe1a6a443a532ba819f4c97db5d21c089335dec376f8daab42c1f"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_string_quote_backslash",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"a\\\"b\\\\c\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acaeb3c161e8a3114a19ed323efad4f9adf37c075e5a7da0e6520361c6d72515"
+}

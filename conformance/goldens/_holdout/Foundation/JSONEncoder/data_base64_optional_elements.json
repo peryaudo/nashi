@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/data_base64_optional_elements",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"AQ==\",null]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73785225efb9e9b05124dead8771ceee59c2fc2957fafc804267e45c6b4205c7"
+}

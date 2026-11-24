@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/data_base64_without_escaping_slashes",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"////\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e519ac8a63ce3009af057320a514600a11018856b6526a5e29efd55f43ef332"
+}

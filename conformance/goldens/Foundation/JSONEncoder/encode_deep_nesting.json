@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_deep_nesting",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 400
+    },
+    {
+      "key": "asExpected",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0a7ae8301bd16b7ae5f3c32cd0ba6f3d4470bbb977cc03cb97e31ad841a3404"
+}

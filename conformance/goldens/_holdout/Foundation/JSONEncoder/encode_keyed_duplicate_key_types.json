@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_keyed_duplicate_key_types",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"dup\":[true]}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec5a45c2a9f11d8656f6d91f89464df638dc1da2b6f30eab98284fba1f7106dc"
+}

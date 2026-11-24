@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/data_custom_unkeyed_container",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[[10,12]]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d457f423584d3a63ddb85341d17967c71a2055b2cb2331b1d51bc9ceb30aba6"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_seconds_infinite",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": ["Index 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acdec2724f5ed5924033944653934066c78c5a7bf617ee40c408c256390ea7df"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_raw_representable_enum",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[1,9]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1e5a49ebbcba73325b9ba6315b5c52419715d1c3e87544833757cb6f11c8a81"
+}

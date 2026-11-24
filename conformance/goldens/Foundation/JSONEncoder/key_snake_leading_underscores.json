@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_snake_leading_underscores",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"__double_leading\":1,\"_private\":0}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8641d5a8e6628e827a284e44c94fd7b4fd81c3e6987b525c0c64952942a0900e"
+}

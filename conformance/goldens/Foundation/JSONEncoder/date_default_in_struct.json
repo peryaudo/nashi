@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_default_in_struct",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"at\":60}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6516acb2d8b7e0e1b23fad139c5f035a9b263d326f18d27fb876f3d28211115e"
+}

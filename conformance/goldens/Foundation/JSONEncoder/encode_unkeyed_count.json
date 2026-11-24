@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_unkeyed_count",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[0,\"x\",2]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ce142a9e810343c88cae72a55dad3fa42913fb80a1f3dadaeed8c89db192857"
+}

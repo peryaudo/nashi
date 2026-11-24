@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_nested_struct",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"inner\":{\"value\":3},\"label\":\"x\"}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d9ac1aab62e6546e09678c0528ce3ac982b3f4098c59ba16d2edc469b02598a"
+}

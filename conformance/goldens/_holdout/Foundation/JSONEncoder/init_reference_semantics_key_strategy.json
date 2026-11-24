@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONEncoder/init_reference_semantics_key_strategy",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "convertToSnakeCase"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65f132b1833bdfdeef17982be79126eba0c353a1c864c9aa511449f5f6ad03da"
+}

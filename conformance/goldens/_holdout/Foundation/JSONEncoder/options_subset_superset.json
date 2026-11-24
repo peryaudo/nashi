@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/JSONEncoder/options_subset_superset",
+  "records": [
+    {
+      "key": "isSuperset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isStrictSubset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "emptyIsSubset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "intersectionWithEmpty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce2c35a12c00ccefe7ee02772f0805644a84d7ade1cac070f9b13eb0a1bb4e5d"
+}

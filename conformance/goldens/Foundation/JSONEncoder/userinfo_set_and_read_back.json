@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/userinfo_set_and_read_back",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "abc"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7ef9a24fc571013c09f92a0fbb8a5bb339162d821d4feac1c3c500368d58a57"
+}

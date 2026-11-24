@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/formatting_sorted_keys_punctuation",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"a b\":2,\"a-b\":1,\"aB\":3,\"a_b\":0,\"ab\":4}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e638f65d5e50f8849a6fad2e9444f67b78c8d4c5d97a54be1179c251448f183"
+}

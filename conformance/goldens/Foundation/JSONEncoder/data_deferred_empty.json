@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/data_deferred_empty",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[[]]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "123acf3e2d42f558e8fb9d5986657e1fb4ec21b1dc6a42333eca56d477b0121b"
+}

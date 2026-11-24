@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/JSONEncoder/init_default_strategies",
+  "records": [
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "useDefaultKeys"
+    },
+    {
+      "key": "dateIsDeferredToDate",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "data",
+      "kind": "value",
+      "value": "base64"
+    },
+    {
+      "key": "float",
+      "kind": "value",
+      "value": "throw"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d960f9b9a30f99e397368009de6d59664eddf38380a9e41deb9745f584624126"
+}

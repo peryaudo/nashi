@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_snake_inner_underscores",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"a_b__c_d\":1,\"double__inner\":2,\"some_key_name\":0}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "503f9f76b1edf9013a62498814b748a0b74feecc0d51c569777e3bf1bfea0e5e"
+}

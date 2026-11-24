@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_snake_documented_camel",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"fee_fi_fo_fum\":0}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9f08cc2dea6de60e6a3907d5c597c7e194e2abdbd7213ddbc17cf099c07e7bf"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/formatting_set_and_read_back",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasPretty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d93682613801f558b52d9029251c09eefba7cfd3a4706739f276a60cfed1dc3"
+}

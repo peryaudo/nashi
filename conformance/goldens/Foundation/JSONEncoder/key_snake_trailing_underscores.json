@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_snake_trailing_underscores",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"trailing_\":0,\"two_trailing__\":1}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15d773b02e632226646791d77e83ea70bb17c933b51175a7b00120a8fe1046ac"
+}

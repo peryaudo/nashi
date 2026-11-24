@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/configuration_type_basic",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"factor\":3,\"scaled\":4.5}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c071fe9bb8098c1a54603a4308b4a51db005387d5125507b92ed41b34f4931c"
+}

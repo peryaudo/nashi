@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/data_strategy_leaves_byte_arrays",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[[1,2,255]]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58dc1f7663bb303348bbeaad0c25103bd1446cde2134682b4ed4660c5dd7b161"
+}

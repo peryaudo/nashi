@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_string_enum",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"on\",\"OFF\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f729dd700176107eb6377e711c275bba864058c1e6ff2ad9f1f19b7c46f895e3"
+}

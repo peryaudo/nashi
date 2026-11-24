@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_after_error",
+  "records": [
+    {
+      "key": "failed.json",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "failed.error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "failed.path",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "next.json",
+      "kind": "value",
+      "value": "[1.5]"
+    },
+    {
+      "key": "next.error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "next.path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57c5f9e98a8068d4aef21e066dd7f450b12b3743025667c26cc759a74e494d34"
+}

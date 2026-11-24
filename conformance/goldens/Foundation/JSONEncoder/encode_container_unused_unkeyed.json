@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_container_unused_unkeyed",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[[]]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbe2a460329daa25537ce1cbfedee89a8cc6713d4e4d23c4afe5d1fd22d9107a"
+}

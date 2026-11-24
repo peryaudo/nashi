@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_struct_three_fields",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"id\":7,\"ok\":false,\"tag\":\"t\"}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed8952aae54925f164d6ec0d40b20ef6747eb610f5abcf8ab8b9feb67e73645c"
+}

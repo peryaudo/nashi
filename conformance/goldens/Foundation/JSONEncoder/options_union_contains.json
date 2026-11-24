@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/JSONEncoder/options_union_contains",
+  "records": [
+    {
+      "key": "hasPretty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasSorted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasSlashes",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sumOfRawValues",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6961144d080f49f1c8f7a9eca87b2b57c5428ec33910f0fedf90488b3b4bb9ab"
+}

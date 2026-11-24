@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_dictionary_double_keys",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[1.5,\"x\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f43e3ca573397f9c52b8844225816c3a48fcfbda8c31cc21692d158806d3fa26"
+}
