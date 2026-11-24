@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/maximum_equal_to_bound",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "equalWithFraction",
+      "kind": "value",
+      "value": 10.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "376a67045eb426c5cd98e836d2261604381fe91f27fd8296f8b60d3089902135"
+}

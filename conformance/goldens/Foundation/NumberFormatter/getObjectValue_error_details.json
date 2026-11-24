@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/getObjectValue_error_details",
+  "records": [
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "objectIsNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fffd0c063543ae60035010064b2e94e87447a07c9fc73cdc0bc988e39d954144"
+}

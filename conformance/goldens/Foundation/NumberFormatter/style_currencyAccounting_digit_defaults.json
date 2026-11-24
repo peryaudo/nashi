@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NumberFormatter/style_currencyAccounting_digit_defaults",
+  "records": [
+    {
+      "key": "minimumIntegerDigits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "maximumIntegerDigits",
+      "kind": "value",
+      "value": 2000000000
+    },
+    {
+      "key": "minimumFractionDigits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "maximumFractionDigits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "usesGroupingSeparator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "groupingSize",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3356378c22abc1e25aaae3780d8da21f3c18c0be5a70cfc378f34a7d526f6825"
+}

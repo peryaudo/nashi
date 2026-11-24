@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/zeroSymbol_rounded_to_zero",
+  "records": [
+    {
+      "key": "small",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "negativeZero",
+      "kind": "value",
+      "value": "zero"
+    },
+    {
+      "key": "integerZero",
+      "kind": "value",
+      "value": "zero"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92c1f91bab1e0357ca91cc32f0dc122118251b464ea7489ec68e43f893e463c6"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/number_from_result_kind",
+  "records": [
+    {
+      "key": "integerText",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "fractionText",
+      "kind": "value",
+      "value": "42.5"
+    },
+    {
+      "key": "zeroFractionText",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "isDecimalNumber",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd75ab0d7ff9df490066a49a44267c6fe5f6d3cb97c4b5017a496590ccca1958"
+}

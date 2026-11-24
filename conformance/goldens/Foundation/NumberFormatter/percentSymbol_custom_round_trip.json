@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/percentSymbol_custom_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "25pct"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 0.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ae20055bd1c995fb20e7bc3042eac6a406ed7f29274009a992325b736432035"
+}

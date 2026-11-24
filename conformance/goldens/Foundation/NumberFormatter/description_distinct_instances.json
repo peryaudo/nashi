@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/description_distinct_instances",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4cfabe7afe64a9da0f6186286434b2833f54c5e433db13341e5ab1e7ccff00fc"
+}

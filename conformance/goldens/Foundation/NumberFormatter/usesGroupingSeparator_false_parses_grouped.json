@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/usesGroupingSeparator_false_parses_grouped",
+  "records": [
+    {
+      "key": "grouped",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": 1234.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "862293edaba62929dcfa2eaf9e88287e04393fb46722723bffa0079766b7f622"
+}

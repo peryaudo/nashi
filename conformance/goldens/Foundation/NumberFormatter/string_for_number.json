@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/string_for_number",
+  "records": [
+    {
+      "key": "number",
+      "kind": "value",
+      "value": "1,234.5"
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": "1,234.5"
+    },
+    {
+      "key": "int",
+      "kind": "value",
+      "value": "42"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0b42cc65c628323d02ca5983f516a30cfa5e3de6c9c9e7adb9798671cd35d91"
+}

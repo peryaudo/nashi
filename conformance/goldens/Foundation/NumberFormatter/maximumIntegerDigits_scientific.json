@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/maximumIntegerDigits_scientific",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["12.345E3", "120E-6", "1E0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2cad40b6e039e5838976325da810f8e4fecf0da74159d3e4bad60b5eaed65d38"
+}

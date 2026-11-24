@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/minimum_equal_to_bound",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "equalWithFraction",
+      "kind": "value",
+      "value": 10.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acae63dc0354acab90b640534519e7f8cdccfc842904a58c190e56f04ed05f95"
+}

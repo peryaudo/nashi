@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/internationalCurrencySymbol_empty",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "99.50"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cfe3db01ae548dbdec34c7176e924f19b46f1c9c37432db8031df45b31b7bda"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/nilSymbol_string_for_nil",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52ba8d0ee34f91d026e9ba89974cee4b6f30e0cd18bfe2b6b2778db9e14ee285"
+}

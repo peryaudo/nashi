@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/negativeFormat_minus_sign_placeholder",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "2.5~"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b86dd8c639bb840c0cb0e0ef7371263c00e95ab9cfd12f9dc8d69e12ef32866"
+}

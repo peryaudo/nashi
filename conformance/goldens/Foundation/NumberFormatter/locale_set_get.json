@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/locale_set_get",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "fr_FR"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2edc89e842c560bab01e7e08df0e896e170da48c473d7521a9b12ddbe3bae7d9"
+}

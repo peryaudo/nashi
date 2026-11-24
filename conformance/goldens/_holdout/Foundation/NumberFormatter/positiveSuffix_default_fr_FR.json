@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/positiveSuffix_default_fr_FR",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "638b4fb2bd09b9f5b689bb1f8c340389121a596d952b7b5ddcc3423c731cc00e"
+}

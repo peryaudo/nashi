@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/positiveFormat_custom_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1,234.50 units"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 1234.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b89acecc6e43fafccaaa92951c10534aeebffdd9f1014de746472492123cda50"
+}

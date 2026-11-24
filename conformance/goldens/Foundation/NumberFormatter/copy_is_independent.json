@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/copy_is_independent",
+  "records": [
+    {
+      "key": "distinctObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "1,234.5"
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": "1_234"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7387d9662035d2f184d569812cec0d32d1a7efbfb330044abb453391f689ecd8"
+}

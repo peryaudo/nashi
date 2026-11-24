@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_positiveInfinitySymbol",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0a2ddad0f8184b2d3fd2984a6a8f7311b9b34a962ecb82976f9dcb1bac0e3da"
+}

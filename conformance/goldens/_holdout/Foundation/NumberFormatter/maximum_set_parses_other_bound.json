@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/maximum_set_parses_other_bound",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": 100.0
+    },
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": 99.5
+    },
+    {
+      "key": "outside",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43342f286f0f95fa8979d45c573edd19fb77b47632659d3924278c18a7a18207"
+}

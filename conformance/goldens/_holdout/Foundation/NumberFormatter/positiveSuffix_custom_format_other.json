@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/positiveSuffix_custom_format_other",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": " units"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "7 units"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89a5a94adc8bc912cfec0e8ec7147dd345c9105fe8e67124acf180ae2539b1bb"
+}

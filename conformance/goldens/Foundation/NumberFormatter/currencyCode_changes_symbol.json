@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/currencyCode_changes_symbol",
+  "records": [
+    {
+      "key": "currencySymbol",
+      "kind": "value",
+      "value": "€"
+    },
+    {
+      "key": "internationalCurrencySymbol",
+      "kind": "value",
+      "value": "EUR"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "€1,234.50"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a9d5cca165fd1e780af2334a4f36df22ce06e355ca9f1b70e77bc87c7e45d4d"
+}

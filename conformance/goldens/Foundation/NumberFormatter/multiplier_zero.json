@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/multiplier_zero",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f190ce6c3ceffb5721829d12a9d5b7003278f1dfa4c8c9ee0df4939229d2fccd"
+}

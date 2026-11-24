@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_class_nsnumber",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd2425dd2f8ae08195a1179e131c4df0c4ca83b00eee4495337a4b04a5d13e30"
+}

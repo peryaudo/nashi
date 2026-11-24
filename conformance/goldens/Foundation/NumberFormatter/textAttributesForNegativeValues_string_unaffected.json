@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/textAttributesForNegativeValues_string_unaffected",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "-5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "563d571daabed927d50f40a2c5d458bdb9c0cc75e77e012f0f4b260f8b5f1e70"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_case_Style_currencyAccounting",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f875590b933b7fe0016a23b610659fe2ed920048a422c4f06da1da444c969f33"
+}

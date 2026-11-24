@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/getObjectValue_error_details_empty",
+  "records": [
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4eae2b5e1eb17a007d004ec64752bdceb58089ad9c2097716575b39fb4e741c"
+}

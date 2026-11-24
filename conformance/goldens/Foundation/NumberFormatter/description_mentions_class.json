@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/description_mentions_class",
+  "records": [
+    {
+      "key": "containsClassName",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reflectingMatchesDebug",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0caaed608129ff0c4344d110df9999d664bcf83940118700aaf48c0790ce846"
+}

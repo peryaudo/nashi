@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_case_Style_scientific",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1bff38c2cc7e2d54d3327ad6ef6025eb472e8a91ef3926e560e8c6c47079efbf"
+}

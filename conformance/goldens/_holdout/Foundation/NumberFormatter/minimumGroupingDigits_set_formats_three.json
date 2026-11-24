@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/minimumGroupingDigits_set_formats_three",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["12345", "123,456", "1,234,567"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90c4f3adc2e1b22e8cee164ce5ded45261fb27ddd8160c027746891131786642"
+}

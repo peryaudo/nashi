@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/paddingPosition_default",
+  "records": [
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "isBeforePrefix",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c86206c86d5cfc425f74f1c917f96e353b27133591cff56c957566a249e3e190"
+}

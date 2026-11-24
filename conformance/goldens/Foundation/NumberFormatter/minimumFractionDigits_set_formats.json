@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/minimumFractionDigits_set_formats",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "maximum",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["123.45600", "7.00000", "-0.50000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec02201823ddf1deb05b051b1bdc22a126320d9e59013967e04565bc4232b33f"
+}

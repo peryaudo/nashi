@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/zeroSymbol_default_fr_FR",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6dafb2f85b4cd69d271a0454152fc6c14c5f2957dde61e010b7a1bde89a1e642"
+}

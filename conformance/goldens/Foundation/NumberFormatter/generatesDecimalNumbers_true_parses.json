@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/generatesDecimalNumbers_true_parses",
+  "records": [
+    {
+      "key": "isDecimalNumber",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "0.1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2180d6809474dcf00095f054eeaadcf9855a9600f949259ae7361b6b2fe9dea"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/style_currencyPlural_singular",
+  "records": [
+    {
+      "key": "one",
+      "kind": "value",
+      "value": "1.00 US dollars"
+    },
+    {
+      "key": "two",
+      "kind": "value",
+      "value": "2.00 US dollars"
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": "1.50 US dollars"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c9d9215acfae43a6f3163869438e918f4532c0d475c08acd8d148a427d6a1a4"
+}

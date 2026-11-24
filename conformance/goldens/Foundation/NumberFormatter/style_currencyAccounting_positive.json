@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/style_currencyAccounting_positive",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "$1,234.57"
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": "$0.00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d91348839097d694fcfb4aee865b01c3190ae49ee65873e6d4eaeb6e88accee"
+}

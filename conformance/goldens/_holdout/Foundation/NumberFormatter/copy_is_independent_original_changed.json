@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/copy_is_independent_original_changed",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "50%"
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": "0.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81bb22fa6d59a553f248b58893f5e5c0154d1ea66650919cd99f3708372f88ed"
+}

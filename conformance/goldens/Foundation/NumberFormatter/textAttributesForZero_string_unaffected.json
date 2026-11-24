@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/textAttributesForZero_string_unaffected",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4a9871d7714266aebbd64ff0d628f5fa6e56f98ea9519fb9d7eee8158764464"
+}

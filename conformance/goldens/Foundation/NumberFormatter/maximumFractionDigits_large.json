@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/maximumFractionDigits_large",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": 340
+    },
+    {
+      "key": "quarter",
+      "kind": "value",
+      "value": "0.25"
+    },
+    {
+      "key": "tenthCount",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63778cf7259c4bbf47e15c82dba7d5f33d0de7557fc7bd3e9dfcf18b0e4bb55b"
+}

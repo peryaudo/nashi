@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/minimumGroupingDigits_parse",
+  "records": [
+    {
+      "key": "grouped",
+      "kind": "value",
+      "value": 1234.0
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": 1234.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cd239ffbbb987f923b82547bf966abda2922b396bbe1d1d3743c1882ef0071f"
+}

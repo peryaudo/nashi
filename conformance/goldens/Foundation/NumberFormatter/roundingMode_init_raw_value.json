@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/roundingMode_init_raw_value",
+  "records": [
+    {
+      "key": "ceilingRoundTrip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "halfUpRoundTrip",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd3a9a17c2698a5667f414c821de386856117a52e793716ab5bc837d8562552e"
+}

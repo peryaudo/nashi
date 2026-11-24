@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_enum_raw_values_typed",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "521ae81665c25d8fec9a941e02d5eeed62c0a7cdb91e98428a0664d8d72954d5"
+}

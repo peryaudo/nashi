@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/negativeSuffix_custom_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "-42.5)"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": -42.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7bfd8889253b7204584c16db2712cfa3c16a33f8e777e12efc8bdd46c99878b6"
+}

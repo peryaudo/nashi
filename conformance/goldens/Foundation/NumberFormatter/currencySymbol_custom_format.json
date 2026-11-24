@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/currencySymbol_custom_format",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "Fr."
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "Fr. 1,234.50"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcebbc028ebc7098786ab6b091647bacea24b8fa0513278ece8714c57d7f6cac"
+}

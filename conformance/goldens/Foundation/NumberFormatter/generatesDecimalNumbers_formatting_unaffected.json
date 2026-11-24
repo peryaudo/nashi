@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/generatesDecimalNumbers_formatting_unaffected",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "0.1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14ed86c96e2a4521fb993808ef67258c6413a7d577c230b30477e77dd79de977"
+}

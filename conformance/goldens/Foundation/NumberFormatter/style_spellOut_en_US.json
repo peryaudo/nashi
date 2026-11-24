@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/style_spellOut_en_US",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "one hundred twenty-three"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2213124768654885d58b57f3e604f61838ea0732185fb3956de99efd68a8b92c"
+}

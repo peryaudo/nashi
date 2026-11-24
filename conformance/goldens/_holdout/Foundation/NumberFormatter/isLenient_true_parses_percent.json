@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/isLenient_true_parses_percent",
+  "records": [
+    {
+      "key": "withoutSymbol",
+      "kind": "value",
+      "value": 0.25
+    },
+    {
+      "key": "spaced",
+      "kind": "value",
+      "value": 0.25
+    },
+    {
+      "key": "leadingSymbol",
+      "kind": "value",
+      "value": 0.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1eda6479a98ea5be556e84ccd30e6241201d8faef3d0c275f3bb6c24b9b5285c"
+}

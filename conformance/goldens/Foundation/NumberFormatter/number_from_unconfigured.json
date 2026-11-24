@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/number_from_unconfigured",
+  "records": [
+    {
+      "key": "integer",
+      "kind": "value",
+      "value": 42.0
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 42.75
+    },
+    {
+      "key": "grouped",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": -7.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b383395e2b563058dcd890f214744a6dca313a2cc06e688f835a21729949a5a0"
+}

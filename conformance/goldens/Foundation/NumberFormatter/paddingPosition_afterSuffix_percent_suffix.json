@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/paddingPosition_afterSuffix_percent_suffix",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "25%*****"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eaba76f7f3ba03d387d7bb055009d4279c16675b4224ca9020546a66f7152630"
+}

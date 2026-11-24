@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalSeparator_same_as_grouping",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1,234,5"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "758a8b51ba85ad234da250637b171458b2bb795eb8ee19e86831646ebf8ce1ac"
+}

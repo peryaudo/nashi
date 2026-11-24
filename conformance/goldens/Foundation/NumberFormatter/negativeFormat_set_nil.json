@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/negativeFormat_set_nil",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "#,##0.###"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "-1,234.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba5044763e0182eaf9fd72018552ae3c71bb0a66a9573e59b27f854e57fb167e"
+}

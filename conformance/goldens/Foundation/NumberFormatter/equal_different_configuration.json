@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/equal_different_configuration",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "696f4553b77411d396f7dbef435049228867760ec96cd0865b83008f21005f95"
+}

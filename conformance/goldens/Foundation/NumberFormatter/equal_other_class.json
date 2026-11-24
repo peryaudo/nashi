@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/equal_other_class",
+  "records": [
+    {
+      "key": "number",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25ef83d3404ed91f165e65abf799fafc0f259fa498ea0cdd98ca35b9aa941cab"
+}

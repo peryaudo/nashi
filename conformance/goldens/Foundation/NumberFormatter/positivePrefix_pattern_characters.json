@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/positivePrefix_pattern_characters",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "#0%"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "#0%5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c79fc7cb764ca0ca565f85bce890d26450a204f384a66a39fdcf09617e5abbc"
+}

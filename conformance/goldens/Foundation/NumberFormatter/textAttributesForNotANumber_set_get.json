@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/textAttributesForNotANumber_set_get",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["color", "weight"]
+    },
+    {
+      "key": "color",
+      "kind": "value",
+      "value": "red"
+    },
+    {
+      "key": "weight",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6bdc9a3fc6d358a1a12746c2ae9974c4cb8b4d3833b4ae66f1dd2d0d90fce2e1"
+}

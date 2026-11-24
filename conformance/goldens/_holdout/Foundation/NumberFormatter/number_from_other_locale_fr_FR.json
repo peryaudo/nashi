@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/number_from_other_locale_fr_FR",
+  "records": [
+    {
+      "key": "comma",
+      "kind": "value",
+      "value": 1234.5
+    },
+    {
+      "key": "asciiSpaceGroup",
+      "kind": "value",
+      "value": 1234.5
+    },
+    {
+      "key": "point",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e1008e4d539d2c720cf113e48e3b527a9c74a2580572fb9b3611b49ac8e707b"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/number_from_other_whitespace",
+  "records": [
+    {
+      "key": "tab",
+      "kind": "value",
+      "value": 5.0
+    },
+    {
+      "key": "newline",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emSpace",
+      "kind": "value",
+      "value": 5.0
+    },
+    {
+      "key": "noBreakSpace",
+      "kind": "value",
+      "value": 5.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2cb15b7cd965a791ab9925696c7333f6adde2a1f6df1656e034f2ce178373394"
+}

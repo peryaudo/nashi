@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/number_from_spellOut",
+  "records": [
+    {
+      "key": "words",
+      "kind": "value",
+      "value": 123.0
+    },
+    {
+      "key": "digits",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "capitalized",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "843d5dc6e3ea180c30a2884adb698e56b432c16d4d8d689faec9752c0ea803bf"
+}

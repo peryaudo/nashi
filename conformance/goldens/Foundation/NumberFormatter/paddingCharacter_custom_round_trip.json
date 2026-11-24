@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/paddingCharacter_custom_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "******42"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 42.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dacd320530af931c9cdf6762b800ad85519949cbf991f0c7922d9983b5b47d09"
+}

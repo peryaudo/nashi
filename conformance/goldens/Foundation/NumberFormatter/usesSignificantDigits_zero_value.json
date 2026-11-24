@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/usesSignificantDigits_zero_value",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": "0.00"
+    },
+    {
+      "key": "negativeZero",
+      "kind": "value",
+      "value": "-0.00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b83fcd92c70557cd4036f0149ce56511bbbe5fbaaa08b65a7281a4992d86192"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/isPartialStringValidationEnabled_conversion_unaffected",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1,234.5"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 1234.5
+    },
+    {
+      "key": "partial",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6bfcd9715e110c896c337a8726004a973df662a375901214d76ac9400e46bbc"
+}

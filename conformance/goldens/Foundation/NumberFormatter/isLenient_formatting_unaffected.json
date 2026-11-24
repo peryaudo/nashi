@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/isLenient_formatting_unaffected",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac5357064bcce48d9f6ef4f1596fd3a0a87d08b2979c5f67509057e211488500"
+}

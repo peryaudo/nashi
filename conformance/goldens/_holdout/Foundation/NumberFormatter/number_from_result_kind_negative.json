@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/number_from_result_kind_negative",
+  "records": [
+    {
+      "key": "integerText",
+      "kind": "value",
+      "value": "-1000"
+    },
+    {
+      "key": "fractionText",
+      "kind": "value",
+      "value": "-0.25"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b590b717fa5b3202fbb9e1b4ad323e75ddfacb2d8016109c2e8ab9b193d7780c"
+}

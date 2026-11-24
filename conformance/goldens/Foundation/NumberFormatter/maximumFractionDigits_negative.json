@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/maximumFractionDigits_negative",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "15.75"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a25aede5af4d0ec72d756dd724082afebd5fe32cec56fe3e24614bc00e7b1783"
+}

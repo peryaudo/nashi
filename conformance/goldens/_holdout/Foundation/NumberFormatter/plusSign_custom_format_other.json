@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/plusSign_custom_format_other",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "(+)"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "(+)7.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce9fb7738ccacb54f5372b649183559723e43504a4f27d1b1daacca244ee7d60"
+}

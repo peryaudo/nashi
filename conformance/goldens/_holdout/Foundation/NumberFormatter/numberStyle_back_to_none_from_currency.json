@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/numberStyle_back_to_none_from_currency",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "98765"
+    },
+    {
+      "key": "usesGroupingSeparator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "maximumFractionDigits",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d6e6ee21331a9e4891a69b1831678b38ca7a084134058ca4b457c63c92746da"
+}

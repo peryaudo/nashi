@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/currencySymbol_empty",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1,234.50"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f6ee39f9c552673450f978c8e47ea9c7f3d0e12dd7abc263c78789cfbc1bb72"
+}

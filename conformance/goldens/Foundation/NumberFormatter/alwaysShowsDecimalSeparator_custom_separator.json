@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/alwaysShowsDecimalSeparator_custom_separator",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1,234;"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98831dc860966f2c6689f4503d322384c16e6623ecc49a9d5b83e11ae9aaa6a1"
+}

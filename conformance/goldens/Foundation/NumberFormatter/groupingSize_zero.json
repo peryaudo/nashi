@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/groupingSize_zero",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "usesGroupingSeparator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1234567.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06b6867b2fa18112ff3f633f688249aa3a36a8688aef3b212194cf9298366d9e"
+}

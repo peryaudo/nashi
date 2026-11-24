@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/positivePrefix_default_fr_FR",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "626b49f72722048cc69b49a04c6da55179da4b3b6d49dfaa9d14f47eb378a5f8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_conforms_nscopying",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e93d15772601185fcf225b75bd392bc150449a4823b907a7b3b5f5d4168f7dd0"
+}

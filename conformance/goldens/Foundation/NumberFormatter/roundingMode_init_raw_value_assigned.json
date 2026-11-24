@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/roundingMode_init_raw_value_assigned",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2948c13c3b7669a9ccd7ba0c3ec84057e18f153d1b6de86a4c46792a9bed7561"
+}

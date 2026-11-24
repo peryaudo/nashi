@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/nilSymbol_parse",
+  "records": [
+    {
+      "key": "number",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91678b9bad43c127598348b9aec9dfb2f0c93bded6f5af1162bb54f4545f53e3"
+}

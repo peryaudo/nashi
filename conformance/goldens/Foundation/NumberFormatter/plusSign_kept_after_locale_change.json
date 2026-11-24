@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/plusSign_kept_after_locale_change",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "plus"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9d45a91f96b2417da5bdfbda10a727692dbcf7a59e9198e167bfa65b111aab1"
+}

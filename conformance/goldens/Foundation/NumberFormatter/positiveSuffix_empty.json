@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/positiveSuffix_empty",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "42.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d94f9e7db7354b81fb42dcda053af7e5568b46f5bf1a04a40325a2532917d49"
+}

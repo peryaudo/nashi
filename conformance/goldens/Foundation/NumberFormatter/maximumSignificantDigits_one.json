@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/maximumSignificantDigits_one",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["20", "20", "1", "-400"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed8c39f669dbdb771a2d5287d7bdf41e7576fc5ff7cb8bc1b7e6800c1075ae8e"
+}

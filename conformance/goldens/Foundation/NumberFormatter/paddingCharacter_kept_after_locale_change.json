@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/paddingCharacter_kept_after_locale_change",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "*"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a6b7f2b55adbbdeba89b5c52b38ae4ad3c53fa40051c7aec6365b1e2a5662ff"
+}

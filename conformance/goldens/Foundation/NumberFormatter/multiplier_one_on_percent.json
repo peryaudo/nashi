@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/multiplier_one_on_percent",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "25%"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 25.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81d0f786fd11326c95f6c510a2862c8e97bead9ed1d414b775476acffbd28b60"
+}

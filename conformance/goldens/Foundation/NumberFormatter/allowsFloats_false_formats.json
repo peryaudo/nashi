@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/allowsFloats_false_formats",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1.5"
+    },
+    {
+      "key": "maximumFractionDigits",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57a708074946e8904892e252506d388fddf68abe963aef21be746d44de599165"
+}

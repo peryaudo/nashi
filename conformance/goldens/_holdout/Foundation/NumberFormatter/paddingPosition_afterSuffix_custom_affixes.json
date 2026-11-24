@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/paddingPosition_afterSuffix_custom_affixes",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "<7.5>...."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1582e12271f165720371f0df113d6f9b71b09527f04472bc6fd4d2f5a55447de"
+}

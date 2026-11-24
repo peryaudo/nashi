@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/numberStyle_before_locale",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "¥1,234"
+    },
+    {
+      "key": "maximumFractionDigits",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3d3ae3724966772f649081100f60b090b7fa8873e64406cf46ec41e81ff38de"
+}

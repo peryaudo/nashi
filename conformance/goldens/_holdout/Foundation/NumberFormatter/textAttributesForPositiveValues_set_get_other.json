@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/textAttributesForPositiveValues_set_get_other",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["style"]
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "bold"
+    },
+    {
+      "key": "countAfterStyleChange",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f31182626f66010a1c3d6ba2506d34ae937bf0ab9ac8a2d5ac578fa4961f0777"
+}

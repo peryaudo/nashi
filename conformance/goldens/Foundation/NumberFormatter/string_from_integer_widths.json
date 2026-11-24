@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/string_from_integer_widths",
+  "records": [
+    {
+      "key": "int8",
+      "kind": "value",
+      "value": "-128"
+    },
+    {
+      "key": "int64Max",
+      "kind": "value",
+      "value": "9,223,372,036,854,775,807"
+    },
+    {
+      "key": "int64Min",
+      "kind": "value",
+      "value": "-9,223,372,036,854,775,808"
+    },
+    {
+      "key": "uint64Max",
+      "kind": "value",
+      "value": "18,446,744,073,709,551,615"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "267d9cc4bde139d95dbe05a5b0c47b7faf25a52bc7a4c6c0c98958b90300cb19"
+}

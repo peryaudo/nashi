@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/currencyCode_default",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "USD"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef7cc944d896a18a9054a8c476976fceec11ae5038f7d2fcbd31723bd1bb1f0f"
+}

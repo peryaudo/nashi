@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/paddingPosition_without_width",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "$5.00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5bb95f32ee12473c21238003743ddf3c6da99690cf248eb6c0db89d8c342ecc4"
+}

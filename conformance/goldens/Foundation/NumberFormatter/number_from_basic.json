@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/number_from_basic",
+  "records": [
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 1234.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d60143621cd2353159133a57cf486d377689bbb8011ea0d590d4634083668e3"
+}

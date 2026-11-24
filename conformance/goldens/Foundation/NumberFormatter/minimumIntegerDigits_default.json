@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/minimumIntegerDigits_default",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a46c46b4c8c1094f0dc03d727b63f393026751637495fede9362f4ef27b216b1"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/minimumIntegerDigits_set_formats",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["00123", "-00007", "1234567"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cb87c56b4859f64b04989fa40b476fcff4e6860dc29f2721b3a8f97ded0e38e"
+}

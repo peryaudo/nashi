@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/locale_currency_keyword",
+  "records": [
+    {
+      "key": "currencyCode",
+      "kind": "value",
+      "value": "EUR"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "€12.50"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db748beaba16804cb8db704968a5076c66fb2e935c875eb5e4aefe60376ce165"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/getObjectValue_failure_symbols",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "threw"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0b320f9c7bd3c55dcc85fcd79af6c082e083d11a1e20ae9f8d518cad8491bd1"
+}

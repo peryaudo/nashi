@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/string_from_negative_zero",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "-0"
+    },
+    {
+      "key": "roundsToZero",
+      "kind": "value",
+      "value": "-0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d627bacf5d1b448d18e174389bf3e05621e5c4fdd96ef5391f7f9f427e9385a"
+}

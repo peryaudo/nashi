@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/nilSymbol_empty",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7de0f495f25a0f4b56045fcd4b45c6729b1e05b2fa413e1c030631cbb344581a"
+}

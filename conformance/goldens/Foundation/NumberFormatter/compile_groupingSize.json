@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_groupingSize",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74eda7b9610f4b4f0dfd73992b450029c7124b99f7edfdfb27af030ac50e2ccb"
+}

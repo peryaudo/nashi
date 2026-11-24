@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/setDefaultFormatterBehavior_new_instance",
+  "records": [
+    {
+      "key": "instanceIs10_4",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1,234.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03a41ed89124e9657a1dcf129abd6f3f6c184d8770c5aec3b132eeeb2b42eef2"
+}

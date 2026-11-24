@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/currencyDecimalSeparator_kept_after_locale_change",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ";"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f29f59eae7253f53dee858a31a716d52266e05a831a5db3c4dcd1c3c78c17a40"
+}

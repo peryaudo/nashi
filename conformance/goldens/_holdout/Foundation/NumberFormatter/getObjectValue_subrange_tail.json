@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/getObjectValue_subrange_tail",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "returned"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 7250.0
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [2, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6aeb7c8e13fd83b75bc9910e07ccb493ee5529d2e1a5798ce5cf57ca2096368d"
+}

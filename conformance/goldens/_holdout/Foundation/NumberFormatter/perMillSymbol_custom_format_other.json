@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/perMillSymbol_custom_format_other",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "/1000"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "500/1000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29fb5827f5b84fcc18ba9eae6ff6d742fc799fbe55079f8b76e2e2067cf6d176"
+}

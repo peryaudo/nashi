@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/init_default_configuration",
+  "records": [
+    {
+      "key": "positiveFormat",
+      "kind": "value",
+      "value": "#########################################0"
+    },
+    {
+      "key": "negativeFormat",
+      "kind": "value",
+      "value": "#########################################0"
+    },
+    {
+      "key": "usesGroupingSeparator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "allowsFloats",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0acc718893fce5bd6a3d8cd2a3b5af56c520d14f0ed81b4721c43916ce45dbd"
+}

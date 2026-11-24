@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/positiveFormat_grouping_pattern_four",
+  "records": [
+    {
+      "key": "groupingSize",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "secondaryGroupingSize",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1234,56789"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a833aa0b427c8a65a33db716db352ace8413ed2caad1b94158756c6dee9781a"
+}

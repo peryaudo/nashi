@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NumberFormatter/number_from_invalid",
+  "records": [
+    {
+      "key": "letters",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "onlySpace",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "trailingLetters",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "leadingLetters",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eea90cd7a3cd5f70c44e534140d760b3d658c64ec78e9fd8354177659b2176e9"
+}

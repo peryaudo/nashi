@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/plusSign_exponent",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1.2Ep4"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac75461d9dc2d4a46907f5364f218a1e78c6a26f810a0c5b0ebed979cbea0601"
+}

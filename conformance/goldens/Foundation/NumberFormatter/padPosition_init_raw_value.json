@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/padPosition_init_raw_value",
+  "records": [
+    {
+      "key": "beforePrefixRoundTrip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSuffixRoundTrip",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca28e4d407f0144d6cb1d2cd5903475b52927821bfe5d445f3e0c9423fadd83d"
+}

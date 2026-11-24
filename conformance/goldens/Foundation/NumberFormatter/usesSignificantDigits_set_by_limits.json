@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/usesSignificantDigits_set_by_limits",
+  "records": [
+    {
+      "key": "afterMaximum",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterMinimum",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc6ad8791fe7c64beb7085babf818ed6a25245e3ace85ba0da481a8fb6724c2d"
+}

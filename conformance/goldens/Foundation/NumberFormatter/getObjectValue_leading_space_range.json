@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/getObjectValue_leading_space_range",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "returned"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 42.0
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1109b50ff424f3ccc0a1dc170f98078f9436baf53b9ef80d7379b85a313480f1"
+}

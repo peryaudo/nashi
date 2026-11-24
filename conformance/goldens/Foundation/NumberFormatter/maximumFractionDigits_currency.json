@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/maximumFractionDigits_currency",
+  "records": [
+    {
+      "key": "minimum",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["$12", "$14", "$0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d689fb5f9031c90ed51e8f9caf594bcf69762dc5d2dec3473433dd43869819b"
+}

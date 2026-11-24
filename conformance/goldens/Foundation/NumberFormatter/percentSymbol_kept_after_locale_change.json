@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/percentSymbol_kept_after_locale_change",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "pct"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "300dac7f44b54661f2367cc6b86817876d4d3b28acdc71f0fbca84cf0d53f28e"
+}

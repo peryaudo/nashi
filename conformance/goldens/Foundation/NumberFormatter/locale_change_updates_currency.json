@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/locale_change_updates_currency",
+  "records": [
+    {
+      "key": "codes",
+      "kind": "value",
+      "value": ["USD", "JPY"]
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "¥1,234"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de935fed98bffaaa1af073434dde5cdeff35c31f33eea9676434178a02e56c2a"
+}

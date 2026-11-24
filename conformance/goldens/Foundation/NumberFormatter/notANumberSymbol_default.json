@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/notANumberSymbol_default",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f762de470425ef23ee6130f05c4db661b93ca8220189922e32e6021fe38b00ae"
+}

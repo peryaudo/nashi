@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/negativeFormat_leaves_positive_format",
+  "records": [
+    {
+      "key": "positiveUnchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "positive",
+      "kind": "value",
+      "value": "1,234.5"
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": "(1,234.5)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d58f5120406693aba6d41cf00e77250ce53b92ee85f2d56a573789fe433fa82"
+}

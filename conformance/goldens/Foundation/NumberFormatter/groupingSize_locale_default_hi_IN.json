@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/groupingSize_locale_default_hi_IN",
+  "records": [
+    {
+      "key": "groupingSize",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "secondaryGroupingSize",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a69b153cdd0a1bb33e75e6bdbd77675c6cc8973604237a829245093b5d612870"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/coding_round_trip",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "maximumFractionDigits",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "$1,234.568"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1beaec2be35a7378fa9481feca5d99439d6e9ab67c31a8c8d44b68d9bf407dac"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/string_from_small_double_third",
+  "records": [
+    {
+      "key": "third",
+      "kind": "value",
+      "value": "0.333333333333333"
+    },
+    {
+      "key": "tiny",
+      "kind": "value",
+      "value": "0.0000000000025"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41af5dbfa8a5a135d8e038c80056258d7a803415f28efc881d110de8abb5c0ef"
+}

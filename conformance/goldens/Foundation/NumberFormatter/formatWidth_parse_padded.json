@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/formatWidth_parse_padded",
+  "records": [
+    {
+      "key": "padded",
+      "kind": "value",
+      "value": 42.0
+    },
+    {
+      "key": "unpadded",
+      "kind": "value",
+      "value": 42.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3396befc2a5386a431e1c96e75ec1245660b211b032176ad1948e4131adbf2c4"
+}

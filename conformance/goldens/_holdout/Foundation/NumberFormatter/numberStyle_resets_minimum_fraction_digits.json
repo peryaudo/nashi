@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/numberStyle_resets_minimum_fraction_digits",
+  "records": [
+    {
+      "key": "minimumFractionDigits",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "50.000%"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b9c46a92175e37dc14dd971a917db0dc207ab31749096ac4acac1608c89e4f3"
+}

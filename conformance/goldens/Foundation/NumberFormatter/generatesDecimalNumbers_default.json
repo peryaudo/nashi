@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/generatesDecimalNumbers_default",
+  "records": [
+    {
+      "key": "unconfigured",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f936fb139b611ecc2a2d85f330149c5f035502b3b7a1d77c3185034d45b6452"
+}

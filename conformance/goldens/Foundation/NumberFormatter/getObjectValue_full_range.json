@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/getObjectValue_full_range",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "returned"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 1234.5
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32192364fdbe3714419f4be3c6bc95c8ef107133aa42c153b4dbe1d568e29ec1"
+}

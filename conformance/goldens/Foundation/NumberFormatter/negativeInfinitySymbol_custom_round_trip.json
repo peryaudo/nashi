@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/negativeInfinitySymbol_custom_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "-inf"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": "-Infinity"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2eb11aa99c6cd551445bf679645016d70cf4c0f2556a7597153755ccb742224d"
+}

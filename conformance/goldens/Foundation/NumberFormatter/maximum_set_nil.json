@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/maximum_set_nil",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outside",
+      "kind": "value",
+      "value": 15.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee1ba4a4b8315b882d67b456e6c0791bce21c0973883611f66e74f9efc21c054"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/isPartialStringValidationEnabled_default",
+  "records": [
+    {
+      "key": "unconfigured",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48060a2d5a179a3658f7614417c8345d102c590d28575d5747c3441a93f33c77"
+}

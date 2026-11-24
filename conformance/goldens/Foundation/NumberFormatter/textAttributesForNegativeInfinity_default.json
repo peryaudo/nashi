@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/textAttributesForNegativeInfinity_default",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1970342988a32459f5b96b841508c83c4c7cb9bbdaa9a95d2c46a4a609b65aa7"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/string_from_large_double",
+  "records": [
+    {
+      "key": "e20",
+      "kind": "value",
+      "value": "100,000,000,000,000,000,000"
+    },
+    {
+      "key": "e45",
+      "kind": "value",
+      "value": "1,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000"
+    },
+    {
+      "key": "greatest",
+      "kind": "value",
+      "value": 411
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5894a62f85137743966a981a34f8f72668bcdb38e9dde365f0437100c2178162"
+}

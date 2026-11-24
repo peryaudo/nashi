@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/textAttributes_survive_style_change",
+  "records": [
+    {
+      "key": "negativeCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "zeroColor",
+      "kind": "value",
+      "value": "gray"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4708206a4ab435542fa0403b2f9d4871854e296cbf245103839ab8a67da9acf"
+}

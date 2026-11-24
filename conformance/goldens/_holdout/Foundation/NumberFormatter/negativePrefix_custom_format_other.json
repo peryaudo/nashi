@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/negativePrefix_custom_format_other",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "minus "
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "minus 7"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "031bd9154947c4596d2117c4053d5552bb2be87db0e8aab4dffaeda7d47dccd8"
+}

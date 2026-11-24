@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/infinitySymbols_independent_negative",
+  "records": [
+    {
+      "key": "positiveSymbol",
+      "kind": "value",
+      "value": "+∞"
+    },
+    {
+      "key": "positive",
+      "kind": "value",
+      "value": "+∞"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68ce482061095422a89a590d44e17687e2c87c5d4ec71ced57abf2ab0c2c1349"
+}

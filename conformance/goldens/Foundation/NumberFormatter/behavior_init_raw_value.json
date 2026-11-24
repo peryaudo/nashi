@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/behavior_init_raw_value",
+  "records": [
+    {
+      "key": "defaultRoundTrip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "10_4RoundTrip",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "207e7dd1fe9bf86366a1ce108e30d6efe9c31e39c2a060f640e14c6bb029825f"
+}

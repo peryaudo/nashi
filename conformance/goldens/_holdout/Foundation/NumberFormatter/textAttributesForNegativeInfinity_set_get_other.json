@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/textAttributesForNegativeInfinity_set_get_other",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["style"]
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "bold"
+    },
+    {
+      "key": "countAfterStyleChange",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "441a9b95840364407fa732b9e8fa1b0fb61d7338d78e6d5060b1cd7ec11bf077"
+}

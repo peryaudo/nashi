@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/paddingCharacter_default_fr_FR",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": " "
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96fda2b81a524cbf60d70260f1460c9dfd8086f0c22488e8db91d4e7c5d160d6"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/negativeFormat_accounting_default",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "(¤#,##0.00)"
+    },
+    {
+      "key": "positive",
+      "kind": "value",
+      "value": "¤#,##0.00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e7b83559058910d5a0b19ef568db2ec3cf18ba6395c332326cc1293ab821975"
+}

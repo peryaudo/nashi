@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/numberStyle_reassign_same_style",
+  "records": [
+    {
+      "key": "maximumFractionDigits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1.2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a303f255b4d8c60cca0545a0a3be099bdb3ae761f3d2abea5fea79546c3960dd"
+}

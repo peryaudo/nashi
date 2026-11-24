@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/copy_keeps_locale",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "de_DE"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1.234,5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d511b077bb2fefff55d87bca26c4a2b7c781e144a455b4514a79fdd67d39d2d8"
+}

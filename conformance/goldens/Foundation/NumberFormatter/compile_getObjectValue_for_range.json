@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_getObjectValue_for_range",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c8fccbd9152d63669432443901de11290ed3769fd28130d799371fd9d9aade0"
+}

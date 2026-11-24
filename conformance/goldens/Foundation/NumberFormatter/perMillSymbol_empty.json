@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/perMillSymbol_empty",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "25"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b05826744e626dbbf49031a6a2a60bac5b4828d20d60c48f0b5b69cbc8ca43b"
+}

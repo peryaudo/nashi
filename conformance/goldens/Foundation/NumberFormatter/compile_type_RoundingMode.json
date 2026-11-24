@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_type_RoundingMode",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad25191c1f7f3c0add78a9500342ae7b9a101ea3ca508ede6c055aa9a10fbc34"
+}

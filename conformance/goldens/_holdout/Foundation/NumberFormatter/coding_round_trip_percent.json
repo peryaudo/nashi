@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/coding_round_trip_percent",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isUp",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "12,35 %"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5a0e35b614d29079677b212a16d6a8a237bc048a1891295b9ef203d0dfe5700"
+}

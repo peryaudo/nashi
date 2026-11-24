@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/usesSignificantDigits_false_again",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["1235", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01e1982989239c5478a78abcc1cdd08a0a1fb6bc4540cc4cc871ed0c847371aa"
+}

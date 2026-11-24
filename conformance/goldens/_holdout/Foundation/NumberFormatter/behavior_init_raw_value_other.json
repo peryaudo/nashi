@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/behavior_init_raw_value_other",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "1040",
+      "kind": "value",
+      "value": 1040
+    },
+    {
+      "key": "three",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "947458e3fd03d3a0f2416ab1075a361745d993c98f09b7fd0ebb60e0889fb753"
+}

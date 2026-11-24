@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_paddingPosition",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f0f797060148f25f61a6039ee48312b943fdef75304a2aa039055e9f35c6ee6"
+}

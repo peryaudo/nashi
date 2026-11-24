@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/generatesDecimalNumbers_nonfinite",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isDecimalNumber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "678dc81a838c59750eb2d6b9ea4e02bcb7bcb3d95600e8828fba4d7365a8931c"
+}

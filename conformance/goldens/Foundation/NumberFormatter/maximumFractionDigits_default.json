@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/maximumFractionDigits_default",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5316fb13044fed47fe364ade7d3da9dd0a1a152328e0f607e089fcc5c6b8909c"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/positiveSuffix_custom_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "42.5>"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 42.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ba76a3af3e2684a6ac88ec6b6a8ea5f14d9f3167ca466f782723b220f6d9388"
+}

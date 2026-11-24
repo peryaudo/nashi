@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/alwaysShowsDecimalSeparator_true_formats",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["42.", "42.5", "0.", "-7."]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5302420f65e20aadc522846c8b08f2047fb8e8d609e2feb89c09b730db9ebc72"
+}

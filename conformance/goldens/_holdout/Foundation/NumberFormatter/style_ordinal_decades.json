@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/style_ordinal_decades",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["0th", "10th", "23rd", "42nd", "112th", "1,003rd"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a669d9de56f63f6d11e500ad4f222b079c23809ca447b8cbcbab27b1eb9a49d5"
+}

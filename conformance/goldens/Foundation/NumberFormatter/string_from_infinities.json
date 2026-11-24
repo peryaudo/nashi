@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/string_from_infinities",
+  "records": [
+    {
+      "key": "positive",
+      "kind": "value",
+      "value": "+∞"
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": "-∞"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1dfef1aeadc546851954e899b353a2d2b394e297cc7157cf2688242cf781ec5"
+}

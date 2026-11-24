@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/groupingSeparator_kept_after_locale_change",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "_"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "849ff5cb401f7b81f6b330a56966a882c3195d85654105e2e24aaf46a116b855"
+}

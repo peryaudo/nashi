@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/getObjectValue_nil_pointers",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "returned"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "343e369816736865c3999ff8b5bc142cdb8a68176bee719ee243b6fb881c67d0"
+}

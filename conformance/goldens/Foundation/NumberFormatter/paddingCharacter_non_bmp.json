@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/paddingCharacter_non_bmp",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "😀"
+    },
+    {
+      "key": "utf16Count",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15ac1c943c441ff2cf2f2955f02090d4f7abbf907a7112e2bbb1c11be5696a90"
+}

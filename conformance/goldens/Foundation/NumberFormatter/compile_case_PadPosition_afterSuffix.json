@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_case_PadPosition_afterSuffix",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8226b3a73b6f487e272d24d7f161cbcd2f5b93089021aabe1d4343ee05a41b1d"
+}

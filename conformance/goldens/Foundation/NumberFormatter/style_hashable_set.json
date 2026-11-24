@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/style_hashable_set",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "containsPercent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "containsNone",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "271ce93f9fe2e86ab6c22d02e27a055eda9c6e981dae2aa1c17e1a438d32bf54"
+}

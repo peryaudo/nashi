@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_conforms_customstringconvertible",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "495d4738abae0e2fdc31dc39227b1fe2914074cecd34d15c713bcb42a97668fa"
+}

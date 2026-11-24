@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/isPartialStringValidationEnabled_set_get",
+  "records": [
+    {
+      "key": "afterTrue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterFalse",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4eec4dd6949ca629276e020f5b446b67eb152f515091df9a4655efe9fc902b0"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/maximumFractionDigits_below_minimum_three",
+  "records": [
+    {
+      "key": "minimum",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "maximum",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "8.1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b8954ee48060fb19f0ac2d996d37dd7ac531390a51da4a9a8696e9b74a21f55"
+}

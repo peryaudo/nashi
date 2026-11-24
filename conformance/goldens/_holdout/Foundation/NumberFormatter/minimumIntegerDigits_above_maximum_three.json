@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/minimumIntegerDigits_above_maximum_three",
+  "records": [
+    {
+      "key": "minimum",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "maximum",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "067"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe0eed35cc31fb819f43e7a74ee9e45ad8ccfdf5c4cb36e8452d7cfd219187e0"
+}

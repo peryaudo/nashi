@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/groupingSeparator_default",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ","
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e174c6df52f428f2f434fa9fb526694937198297bc0d11e8c8aa88f8defbcb4"
+}

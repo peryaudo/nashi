@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/formattingContext_decimal_unaffected",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1,234.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6906a21b7743c6ed33a94f7eaf21f3ef637f9d0a3a1dd5b58fb3ede2ce97428d"
+}

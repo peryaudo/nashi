@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/minusSign_exponent",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "m1.2Em4"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c094ab91ebf353a143060aca2f51a7ab5c7e515663fa52603cfeca98003cd2de"
+}

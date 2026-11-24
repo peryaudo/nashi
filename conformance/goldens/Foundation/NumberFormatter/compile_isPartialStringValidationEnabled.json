@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_isPartialStringValidationEnabled",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c52473b1973cd98a6e0935f2e423d1fd7f22ba51101d118655f9c96dfab5f05"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/currencyCode_plural_style",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["1.00 US dollars", "2.50 US dollars"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c77a7c5fc5e9ffe702e002e4b093e219608a2f47cca0024e5a6bb3d798f264f"
+}

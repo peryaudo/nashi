@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/formatterBehavior_default",
+  "records": [
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 1040
+    },
+    {
+      "key": "is10_4",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isDefault",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0867f7457277e9d7b5bf394681b8a33766a0ea914790227801cfd05e15f2ead4"
+}

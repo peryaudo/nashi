@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_conformances_RoundingMode",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": [true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6fcb6c855adc9f23d01ff46689d2657f0657abfd0a0bd6c947dc0cdae15eb8cf"
+}

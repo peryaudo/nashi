@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/style_ordinal_fraction",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "2nd"
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": "−3rd"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76ec13c92d1409637503c089dd5f40a90cc30c2d00c0c0611e36b3b3834a5afc"
+}

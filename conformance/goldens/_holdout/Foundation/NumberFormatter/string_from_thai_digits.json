@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/string_from_thai_digits",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "๒,๔๖๘.๒๕"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c5fc9f7119dfefe7b206947ffb483dab9a59471d24612ee850754ca842f1cb7"
+}

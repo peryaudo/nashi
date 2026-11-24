@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/negativeFormat_custom_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "(1,234.5)"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": -1234.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b9be62b93ec21d3ca50d55d6b60dac2e7b2dca64335951d1e41afe6df074b41"
+}

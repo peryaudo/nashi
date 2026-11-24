@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/positiveFormat_currency_placeholder",
+  "records": [
+    {
+      "key": "single",
+      "kind": "value",
+      "value": "$1,234.50"
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": "USD 1,234.50"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21b1e20f30ea3f31b413005e89afe7055fb1607352d8a95e04fa95b18c589a20"
+}

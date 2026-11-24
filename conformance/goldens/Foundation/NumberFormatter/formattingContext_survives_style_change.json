@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/formattingContext_survives_style_change",
+  "records": [
+    {
+      "key": "isStandalone",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "Forty-two"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17bd9df0a02b63cef586ee855fee93127e094030c6f0eb6bbf22722e5ed27c1f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_usesGroupingSeparator",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6edeff4daaa29dea800ae7b45d40a97ba8542a70450f92e3e6773c2cd061cd7"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/secondaryGroupingSize_zero_after_set",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "61,242,378.46"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a08ea0ef63b8f6c2ee8e0cfc0e85ec463b655310a0ad5901248db317f34bc8f"
+}

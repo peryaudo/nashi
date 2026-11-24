@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/style_ordinal_en_US",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "3rd"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d2118995bdc77450348586afacfd1ca0feade96db7d2aed7d21b8e9d5134766"
+}

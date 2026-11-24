@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/minimum_get_object_value_error",
+  "records": [
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2dd90e780357e08cd2127a471c1168c9920c487d5489f8a79b8f7b4df778b0f3"
+}

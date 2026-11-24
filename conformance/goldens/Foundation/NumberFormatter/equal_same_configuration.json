@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/equal_same_configuration",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hashesEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36fb4164719cb1526b67a20b18518ea59874670a513adb8abca2dcbd83fc48ed"
+}

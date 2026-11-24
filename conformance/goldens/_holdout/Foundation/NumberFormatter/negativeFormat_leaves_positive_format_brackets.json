@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/negativeFormat_leaves_positive_format_brackets",
+  "records": [
+    {
+      "key": "positiveUnchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "positive",
+      "kind": "value",
+      "value": "77.25"
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": "[77.25]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08df3c5fc0f21e29f0c7cad5cab0f81a53b3dd195b4f6543052ca18e4a45caae"
+}

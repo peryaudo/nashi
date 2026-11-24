@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_textAttributesForPositiveInfinity",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf56ba51e6867b08f49950f846e5312efabbc0e0cb0a99271ad1b5f302be3a76"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/style_init_raw_value",
+  "records": [
+    {
+      "key": "zeroIsNone",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decimalRoundTrip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "accountingRoundTrip",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8b46497a34b49475c5dbd6eed1d11217a81fd29715d5a412c6792219d81f94c"
+}

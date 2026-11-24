@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/currencyCode_before_style",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "GBP"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "£12.50"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa43cf1c6ff34a969fe640c0c3b8afa65ed62d33af4ad82057039b8fb913a1a9"
+}

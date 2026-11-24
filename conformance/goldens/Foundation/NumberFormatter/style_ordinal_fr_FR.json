@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/style_ordinal_fr_FR",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "2e"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "318d765dbb47ef7109970dc923c5c3d3e230b0b158900e9098a70bcb96860c48"
+}

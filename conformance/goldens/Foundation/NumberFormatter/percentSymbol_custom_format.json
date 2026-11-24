@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/percentSymbol_custom_format",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "pct"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "25pct"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "534083995d7ce102c3a519dd4d48640c7398d0f9b3544e0277385805064c7bf2"
+}

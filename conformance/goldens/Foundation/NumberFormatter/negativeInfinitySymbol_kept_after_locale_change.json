@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/negativeInfinitySymbol_kept_after_locale_change",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "-inf"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38d60f53894048f3c0657991625a735b6caa291b36a4bd9d1ce3b8681fda7008"
+}

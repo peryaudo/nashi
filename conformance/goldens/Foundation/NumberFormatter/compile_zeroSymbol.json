@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_zeroSymbol",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72244b573ee4fd1ac24df2a3a7d2219986c97a973c55ef23490eca9ae3b69fe4"
+}

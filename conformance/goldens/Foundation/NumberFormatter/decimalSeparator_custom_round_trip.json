@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalSeparator_custom_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "3,75"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 3.75
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c916ff40afab91ec28eb87bc7ae5057127fc7ac217a63a46aadb4dec530fb16b"
+}

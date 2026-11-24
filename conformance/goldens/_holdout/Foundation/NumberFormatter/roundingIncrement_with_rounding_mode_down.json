@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/roundingIncrement_with_rounding_mode_down",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["0.1", "-0.1", "2.9"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "761ff45c2cc1165c90a8518c01bff76b01d7bfc8747beb3c2191f6db5d049790"
+}

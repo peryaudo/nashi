@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/hash_set_membership",
+  "records": [
+    {
+      "key": "containsFirst",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "countAtMostTwo",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "countAtLeastOne",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b98d1a7ea339445ad82ffa0cef507deb16d202dca183d8f8460ebc9a9f4d586e"
+}

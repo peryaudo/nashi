@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/style_init_raw_value_scientific",
+  "records": [
+    {
+      "key": "scientificRoundTrip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "eleven",
+      "kind": "value",
+      "value": 11
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0ddc600828ec0b0cbace9c4ff4f9acf8dee91c02be7b0cf4134b65f684387e5"
+}

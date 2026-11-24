@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/roundingMode_floor_positive",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["0", "1", "2", "2", "2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47b544cd2555cd033309e61c2512f454b3b1aa31370956afeaebac955389d5a0"
+}

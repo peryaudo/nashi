@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/exponentSymbol_custom_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1.2345x10^4"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 12345.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "223e46909388b1b44c1f0b41db31b071a7a6d697de5a2e4bcab7693dacf50df8"
+}

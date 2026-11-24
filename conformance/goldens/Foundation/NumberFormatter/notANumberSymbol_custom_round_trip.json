@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/notANumberSymbol_custom_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "not-a-number"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d6e04afdc7cadf0fbe74e6d3b87526f757c00d922642439d37f17f5011a8a37"
+}

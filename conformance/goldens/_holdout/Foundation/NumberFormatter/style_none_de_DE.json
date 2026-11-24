@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/style_none_de_DE",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "9877"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2833b720f94b8c889a697e7d3fffbaf077a43c726b8e8905e0425c149cb75ca0"
+}

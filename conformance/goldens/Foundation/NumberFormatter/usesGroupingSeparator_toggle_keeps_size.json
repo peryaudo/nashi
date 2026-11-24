@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/usesGroupingSeparator_toggle_keeps_size",
+  "records": [
+    {
+      "key": "groupingSize",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1,23,45,67"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d51afc6b8836f78ddbc5eb536b8f2737ba8c7ccaa7107675e8c553ff80a7c19"
+}

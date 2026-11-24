@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/minusSign_custom_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "~42.5"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": -42.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac81c4678a6140e9598129c4c5b5e0f84414d667cb312a47fc78a9870180ca5f"
+}

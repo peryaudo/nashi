@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/minimum_with_multiplier",
+  "records": [
+    {
+      "key": "half",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "tenth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sixty",
+      "kind": "value",
+      "value": 0.6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c26526aff45d4e2052ed72bca86f6cedbd0356c1fa7001df45e4fba1eb3a0b3"
+}

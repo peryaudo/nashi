@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/currencyCode_custom_format",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "EUR"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "EUR 1,234.50"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5aead11acb595f2ccdfe597b9988c9b2d0f5ac5311c6cc29238bc7819927b28"
+}

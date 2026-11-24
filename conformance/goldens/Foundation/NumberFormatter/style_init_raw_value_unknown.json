@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/style_init_raw_value_unknown",
+  "records": [
+    {
+      "key": "seven",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "large",
+      "kind": "value",
+      "value": 4096
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f90ee2ffd3479f08354b4eee2cb58ecef65dcbc5a51f41b9b855ed7576567e55"
+}

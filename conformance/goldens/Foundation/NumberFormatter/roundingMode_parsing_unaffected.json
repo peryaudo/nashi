@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/roundingMode_parsing_unaffected",
+  "records": [
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 2.75
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39ccd6025bab5be46e7cfb7050a829fe8136c3cd9d91ddbc12ecda7e2e84659a"
+}

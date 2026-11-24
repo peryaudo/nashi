@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/string_from_unconfigured",
+  "records": [
+    {
+      "key": "double",
+      "kind": "value",
+      "value": "1235"
+    },
+    {
+      "key": "integer",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": "-0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4cc600bcb644168ba0ad3c8ce85992f40a61680111fa02a13ee626887c0eafc"
+}

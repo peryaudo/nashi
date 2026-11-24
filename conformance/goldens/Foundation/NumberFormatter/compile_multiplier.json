@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_multiplier",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6bb7906add592ce8220bd8f36d49968fce9b02c2dea6a0a72e448d3fd09c532"
+}

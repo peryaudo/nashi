@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/negativeSuffix_default_fr_FR",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "161591ce5f388e511e6bcc5f4ea2915fbab87a2e59164a0e672e7f2e97433149"
+}

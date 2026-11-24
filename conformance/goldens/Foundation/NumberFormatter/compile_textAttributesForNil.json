@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_textAttributesForNil",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4bb9c57cab8719d4ff4934439ae16bfd8149fdddfe4f88494a6b74b274eaefb9"
+}

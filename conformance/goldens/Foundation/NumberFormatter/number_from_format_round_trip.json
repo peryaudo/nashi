@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/number_from_format_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "98,765.4321"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 98765.4321
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8835224fe6093d1768c60d5ac20f2a9564a78c4350a125b244de4113eeecccf2"
+}

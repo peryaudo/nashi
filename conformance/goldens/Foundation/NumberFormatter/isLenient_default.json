@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/isLenient_default",
+  "records": [
+    {
+      "key": "unconfigured",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b29445df4c933130da59f34276044d9b37cca45a1aab7c7639ccb2d256ce0037"
+}

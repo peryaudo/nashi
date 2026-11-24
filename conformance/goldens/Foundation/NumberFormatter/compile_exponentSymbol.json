@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_exponentSymbol",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "138dff9b11d985fd0d5109d7f11906b62c90e3815f26b8cfc541379ab61b4290"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/roundingMode_init_raw_value_floor",
+  "records": [
+    {
+      "key": "floorRoundTrip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nine",
+      "kind": "value",
+      "value": 9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f63a5cfeda3ced4ba98fd3a68a0b02f0822cc944fd40bd17eb884a028a51c595"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/formatterBehavior_set_default_then_format",
+  "records": [
+    {
+      "key": "isDefault",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "75%"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2e38e0f6d4b9af9a6d7368c6163129112aa0db6534921e860f25f1e8d1604c4"
+}

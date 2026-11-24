@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/hash_after_mutation_locale",
+  "records": [
+    {
+      "key": "stillContained",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a3f13355fa63fc8b242fee4e7dcb8402cfe733aaa2d866840446c9b3cb0c265"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/usesSignificantDigits_ignores_fraction_digits",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "000,012.5"
+    },
+    {
+      "key": "minimumFractionDigits",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b57225a8f1e7b099447d3b75eecef536076f7aed43e97cdb2b95418963f6beb9"
+}

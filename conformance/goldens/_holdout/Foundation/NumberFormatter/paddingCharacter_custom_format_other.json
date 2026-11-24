@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/paddingCharacter_custom_format_other",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "0000-7.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32033a54060864b4cb1c85251f52d36f73c86443562f23cff75f604e308ff67d"
+}

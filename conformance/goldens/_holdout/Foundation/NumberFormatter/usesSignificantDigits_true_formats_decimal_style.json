@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/usesSignificantDigits_true_formats_decimal_style",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["98,765,400", "0.000456789", "-12", "5"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25f42e8e788b4245b07beb2d9a9bfffe2360100906c0ac8911ab9067640c4939"
+}

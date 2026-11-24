@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/internationalCurrencySymbol_custom_format",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "XTS"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "XTS 99.50"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9982f895e0b52f16c1ef5331bcf77d6a52317035ae4ebe53cebfd295c80e501f"
+}

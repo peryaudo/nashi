@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/groupingSize_default",
+  "records": [
+    {
+      "key": "sizes",
+      "kind": "value",
+      "value": [0, 3, 3, 3, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f75e416e105bc3fcf5d5430d4d4536774e3f01e03f8e29a54b02dfb20d9743f"
+}

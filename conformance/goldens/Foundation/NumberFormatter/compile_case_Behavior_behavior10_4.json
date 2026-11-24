@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_case_Behavior_behavior10_4",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d2ba99f611dbaf47a24d6b6fc3924fd57780116c8d86e67fc31385d702c469a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/currencyGroupingSeparator_custom_format",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "'"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "$1'234'567.50"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08f585e27abdd5f4cef60f48b77b472fbb7a13f5d5926f16ed4ebaed678b97f8"
+}

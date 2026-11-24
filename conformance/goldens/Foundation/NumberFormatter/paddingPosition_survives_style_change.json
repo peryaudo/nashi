@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/paddingPosition_survives_style_change",
+  "records": [
+    {
+      "key": "isAfterSuffix",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa2c8bbf396cfb3be2eef259803d85113e7766e147f05d1f388131dd0d72a3f8"
+}

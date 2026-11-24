@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/style_currencyISOCode_ja_JP",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "JPY 9,877"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eeffbdc027238f712e5c4c65c0796942aecee6b803a56ab1ff9b54ba58f7cc02"
+}

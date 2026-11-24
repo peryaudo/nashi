@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/minimum_formatting_unaffected",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": "15"
+    },
+    {
+      "key": "outside",
+      "kind": "value",
+      "value": "5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc9ff64bf524c9c5cb636d2534e325f19f60222e2b859236f29603777452fab3"
+}

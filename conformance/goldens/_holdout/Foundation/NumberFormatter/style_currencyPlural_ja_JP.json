@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/style_currencyPlural_ja_JP",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "9,877 円"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bed37a1b03281b185084927e1258350e44aefdba9be79238fdf38cb2c1836fa9"
+}

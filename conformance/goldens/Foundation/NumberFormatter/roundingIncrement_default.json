@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/roundingIncrement_default",
+  "records": [
+    {
+      "key": "unconfigured",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "currency",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb24294df18d1d3bcc828548dc514e45b34ac725420a3404dc077fc2cfe5bba9"
+}

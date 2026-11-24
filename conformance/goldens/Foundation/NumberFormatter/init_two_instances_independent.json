@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/init_two_instances_independent",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "50%"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcbe942ea110002fb85a13c124efec687b419ebc05d63b0b8b09bd57fa903607"
+}

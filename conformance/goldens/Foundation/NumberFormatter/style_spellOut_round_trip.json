@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/style_spellOut_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "one hundred twenty-three"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 123.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b7e1e64297fb6a5e9521ca55ef718bb337d7919834f50fa63d4310516a1b296"
+}

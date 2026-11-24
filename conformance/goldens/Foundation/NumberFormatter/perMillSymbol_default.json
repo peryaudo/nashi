@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/perMillSymbol_default",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "‰"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73ab38dc2f2137f373b47c2522e128d7e0f3deb99236b2ab7a76117a5cbd8090"
+}

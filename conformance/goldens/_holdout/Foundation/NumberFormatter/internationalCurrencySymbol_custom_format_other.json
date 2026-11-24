@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/internationalCurrencySymbol_custom_format_other",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "CAD"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "CAD 0.50"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3d4cb4a90552679ce8c8915436e03f50031eb41e3f462e146eede9666465e5a"
+}

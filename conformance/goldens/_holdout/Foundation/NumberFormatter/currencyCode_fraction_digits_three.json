@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/currencyCode_fraction_digits_three",
+  "records": [
+    {
+      "key": "maximumFractionDigits",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "KWD 1,234.500"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7af9cf5dc2d10e7aea37b64830443f614b100b281dabede1c3d39279e8397998"
+}

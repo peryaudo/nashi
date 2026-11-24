@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_formatWidth",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7f4ac06f1d15a692addedbf440947cd803aedd04cc14834737e5924f37bedcc"
+}

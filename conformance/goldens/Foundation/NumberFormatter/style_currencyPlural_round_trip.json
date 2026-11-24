@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/style_currencyPlural_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1,234.57 US dollars"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 1234.57
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a962fbded37424a1e5a6c3043669ad67bb64dcf355ef6bf31316d363fed61a6"
+}

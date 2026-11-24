@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/localizedString_matches_current_locale_decimal",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b7f21aa6df1d086deb353269cb43c3f98e83ef7c5330242376383cfb0dab008"
+}

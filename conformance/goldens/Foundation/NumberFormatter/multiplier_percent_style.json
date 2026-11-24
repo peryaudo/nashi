@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/multiplier_percent_style",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 100.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "851f4493f314ff0b7d9e99a1494a69a82464043d2cf0cbfb72c8b42ebce798fb"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/roundingMode_init_raw_value_unknown",
+  "records": [
+    {
+      "key": "seven",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "large",
+      "kind": "value",
+      "value": 500
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afd08a6a534e8d1329126bcb505838654c9afe47868b42fa97c7b7563ffc0fb3"
+}

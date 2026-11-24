@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NumberFormatter/style_spellOut_digit_defaults",
+  "records": [
+    {
+      "key": "minimumIntegerDigits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "maximumIntegerDigits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "minimumFractionDigits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "maximumFractionDigits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "usesGroupingSeparator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "groupingSize",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7d4cbd0b7e7fb1988549385d134261e6cb23a7688476567e35ca06a8eaebdda"
+}

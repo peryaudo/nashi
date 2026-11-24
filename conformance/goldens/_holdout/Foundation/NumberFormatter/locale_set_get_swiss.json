@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/locale_set_get_swiss",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "de_CH"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1’234’567.891"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09a9b00bb451ebdd4a0edf0a56fca6a9d1df991967dd39a8ad0f1922187a7761"
+}

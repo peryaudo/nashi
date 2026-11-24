@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/textAttributesForNegativeInfinity_string_unaffected",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "-∞"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4b94b2a785567b8b8f413f8245d97ab04d7ddaca767996c8c7c28f957933086"
+}

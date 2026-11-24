@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_minimumSignificantDigits",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9cc4fccf928d582e4bc38352faa0c829b2c9e6e2e93af18c59baec88b8043323"
+}

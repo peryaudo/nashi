@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_localizedString_from_number",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbde737771227d8e8f0df4980fb88c34dcc04f83bdc02460356cfb85ad5f014f"
+}

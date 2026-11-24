@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/groupingSize_parse",
+  "records": [
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": 12345.0
+    },
+    {
+      "key": "triples",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "358ee88e5abf45bf6cdec109e6734ec3678e7fe3121d31b1e7a84d14338d3aa5"
+}

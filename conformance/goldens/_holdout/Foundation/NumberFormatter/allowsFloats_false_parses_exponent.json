@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/allowsFloats_false_parses_exponent",
+  "records": [
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "exponent",
+      "kind": "value",
+      "value": 100.0
+    },
+    {
+      "key": "grouped",
+      "kind": "value",
+      "value": 1000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ac3cd3e9deffe7385d116cddbb87bb2e13a937dffd2c44650f696aea48e2328"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/style_scientific_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1.2345678E3"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 1234.5678
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1523fc967fbf7f1648090918a61bba2f739b9486ad88964a8a7f15f82c250e5e"
+}

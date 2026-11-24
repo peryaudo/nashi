@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/padPosition_hashable_set",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "containsAfterSuffix",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88004ee3cd5f20506fdc4479e398621eee7ef045e94f351b3d44416db1f92d0f"
+}

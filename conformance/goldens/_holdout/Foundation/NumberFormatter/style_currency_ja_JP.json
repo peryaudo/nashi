@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/style_currency_ja_JP",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "¥9,877"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1ecb755cb220aadbb7e33a9f78caadaf3076432c82e185556d0fe65f91ca276"
+}

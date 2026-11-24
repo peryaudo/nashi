@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalSeparator_currency_style",
+  "records": [
+    {
+      "key": "currencyDecimalSeparator",
+      "kind": "value",
+      "value": "."
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "$1,234.50"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20f03d56638dfbee236d3fdbba08df106bd68d80899f49ff6b7a12370ce341b8"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/currencyGroupingSeparator_empty",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "$1234567.50"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14f409f864c47ddec3a118211e1e119457dad09e0d00eb99f18f7a5dcba829f4"
+}

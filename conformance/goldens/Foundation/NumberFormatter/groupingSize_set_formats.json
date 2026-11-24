@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/groupingSize_set_formats",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1,23,45,67.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5d98c4a805ea78c1b742af5bcc3e7ccfaeb29bc417f5344a5ee3aba6ac2781a"
+}

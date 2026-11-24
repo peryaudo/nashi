@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/description_forms",
+  "records": [
+    {
+      "key": "isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "describingMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "debugIsEmpty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23c4ae27da6c03404855eeae144ea9d46d039fedc00ba425cccbb9700df0b16e"
+}

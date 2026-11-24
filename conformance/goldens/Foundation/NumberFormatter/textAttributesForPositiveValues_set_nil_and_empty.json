@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/textAttributesForPositiveValues_set_nil_and_empty",
+  "records": [
+    {
+      "key": "emptyIsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "emptyCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nilIsNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "954b3a79ad3bca1e2de7f74661fa8754022dff1d28492d7cd07331114d6558d4"
+}

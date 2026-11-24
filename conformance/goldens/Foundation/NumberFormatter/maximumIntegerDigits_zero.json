@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/maximumIntegerDigits_zero",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "minimum",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": [".5", ".0", ".25"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c98b9603f48c2a2558b0733c6a39f7108e8efa33806a7042793575765f83fda"
+}

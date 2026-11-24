@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/groupingSeparator_set_nil",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": ","
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1,234,567.25"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a36214a34a2565428adea77f4f2ccaae929721541f70047535fdd1e9940d924"
+}

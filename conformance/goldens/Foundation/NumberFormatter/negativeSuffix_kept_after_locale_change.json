@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/negativeSuffix_kept_after_locale_change",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ")"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a88760f1704a39703a7feb7510d048840298ec6a97bce8f80e0424de9336b8c0"
+}

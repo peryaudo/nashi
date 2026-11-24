@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/string_from_decimal_number",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "12,345,678,901,234,600,000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce24abb34c6cb5b9d10ae56428f6c099bfb13fb1b2b5ee0c92d575917b6c6bbb"
+}

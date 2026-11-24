@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/groupingSize_without_grouping_enabled",
+  "records": [
+    {
+      "key": "usesGroupingSeparator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1234567"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d7409b9bcb5aaca029d11a2c6abab7d26578a429188890e629db055fb0890bf"
+}

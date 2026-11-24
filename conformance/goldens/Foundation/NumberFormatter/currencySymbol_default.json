@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/currencySymbol_default",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "$"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8be8f45f06148b78e603bac12c06e96f7ab0a0c40b33ad1a0654cfa73135c936"
+}

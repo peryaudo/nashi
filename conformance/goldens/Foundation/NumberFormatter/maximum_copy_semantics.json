@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/maximum_copy_semantics",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": 10.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7dc726c9d8cf7ff9a14f2f58b6d69c43af968de3527435ae8b2d65ef779ef26"
+}

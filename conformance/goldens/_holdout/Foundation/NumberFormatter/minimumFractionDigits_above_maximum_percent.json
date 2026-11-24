@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/minimumFractionDigits_above_maximum_percent",
+  "records": [
+    {
+      "key": "minimum",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "maximum",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "12.34%"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "516375f26e19f7aa5d6ac024c5d25c882566cf4872a3a94157fe961e7c1726ec"
+}

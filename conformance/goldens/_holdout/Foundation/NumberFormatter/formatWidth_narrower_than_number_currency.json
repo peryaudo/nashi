@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/formatWidth_narrower_than_number_currency",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "$98,765.50"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d2605d2e1f8f910f1d73404c7f58106e408dacdeb5caf5939f274c87cb8383d"
+}

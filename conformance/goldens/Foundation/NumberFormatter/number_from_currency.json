@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/number_from_currency",
+  "records": [
+    {
+      "key": "withSymbol",
+      "kind": "value",
+      "value": 1234.5
+    },
+    {
+      "key": "withoutSymbol",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "isoCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "otherSymbol",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b407f60f50f96c0c512f6181181e0387ecd22a827627cde57c0b23c312e8412a"
+}

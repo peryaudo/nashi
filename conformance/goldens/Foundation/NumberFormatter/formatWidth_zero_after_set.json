@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/formatWidth_zero_after_set",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "42"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b529c3383ab687d3c6cdee621063ed37e3cb3a339a81b8d1ad50970655a57afe"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_class_nsdecimalnumber",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf68df36c5010e8f8d9f8388ffbdcaaad15a443d91e08d7c46b2b258dc6276ea"
+}

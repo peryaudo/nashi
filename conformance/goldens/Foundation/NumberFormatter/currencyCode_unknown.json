@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/currencyCode_unknown",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "QQQ"
+    },
+    {
+      "key": "currencySymbol",
+      "kind": "value",
+      "value": "QQQ"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "QQQ 12.50"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e48c22f30ff700e98fb3f86e5ee5680c7fa4b1b158be43dd3c4086662b14b94f"
+}

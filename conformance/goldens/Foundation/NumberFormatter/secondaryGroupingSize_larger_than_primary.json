@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/secondaryGroupingSize_larger_than_primary",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1234,5678,90"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ea3587cc880df0b207945b08b0981666ee2f35d7ca0fa301d7e03bd7a67e586"
+}

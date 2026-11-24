@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/negativeFormat_parse",
+  "records": [
+    {
+      "key": "parenthesized",
+      "kind": "value",
+      "value": -1234.5
+    },
+    {
+      "key": "minus",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35ef544faf745076be9eb10556df4c238f98b7008384795345faf02df44162fd"
+}

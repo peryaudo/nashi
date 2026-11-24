@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/groupingSeparator_currency_style",
+  "records": [
+    {
+      "key": "currencyGroupingSeparator",
+      "kind": "value",
+      "value": ","
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "$1,234,567.50"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50d8485d507ca8756d1a34c8d1d7d6a2db4b686341cbe6508dd24f1e34a921d4"
+}

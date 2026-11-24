@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_isLenient",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0476843d73136b962c5a6206f2288193645efb5b292097750f7622f55cc3c70b"
+}

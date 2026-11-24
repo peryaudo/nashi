@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/formatterBehavior_keeps_configuration",
+  "records": [
+    {
+      "key": "maximumFractionDigits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1,234.6"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "736c5997722c7a6a11c42ca427c02139778f15585a4c7923e97906615c408fbc"
+}

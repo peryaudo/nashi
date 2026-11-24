@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/roundingMode_kept_after_locale_change",
+  "records": [
+    {
+      "key": "isUp",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1,001"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1399eb1ddd55ed56876b82724147c423e178917c35fe752dca97edd7154b3f78"
+}

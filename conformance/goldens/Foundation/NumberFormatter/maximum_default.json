@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/maximum_default",
+  "records": [
+    {
+      "key": "unconfiguredIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decimalIsNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62bd5eaf9f5c7aeb9ee372bf8f3de105db3c3f87ba7eb201cff3036313499771"
+}

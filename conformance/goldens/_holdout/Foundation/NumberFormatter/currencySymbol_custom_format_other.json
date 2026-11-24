@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/currencySymbol_custom_format_other",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "€"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "€99.95"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc761aa589a3d1724fd5817576d160c79b17d7e87c710cf0b772290b83608624"
+}

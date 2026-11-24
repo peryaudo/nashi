@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/formattingContext_spellOut_list_item",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["Fifty-seven", "Fifty-seven"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9846af195ea4591cf848e96811de9ab65a8d3dade4147a9e862ef05e8fd911f1"
+}

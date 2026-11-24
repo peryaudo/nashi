@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/exponentSymbol_decimal_style_unaffected",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "100,000,000,000,000,000,000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0d99ff2e9c4284148d1d498a5e6ba39a38ad075bb0a0c159faa33eaf6438102"
+}

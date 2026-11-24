@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/string_from_decimal_number_fraction",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "0.1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6db2b88704c617b231efe9658fdcbedb9bf48efadf87101231394a3c62287b85"
+}

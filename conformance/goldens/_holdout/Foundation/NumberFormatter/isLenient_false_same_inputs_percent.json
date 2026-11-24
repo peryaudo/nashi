@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/isLenient_false_same_inputs_percent",
+  "records": [
+    {
+      "key": "withoutSymbol",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "spaced",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "leadingSymbol",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43759be601695868883f271ad153cba3bd442ee5a1576039270d0eba0c2cdd82"
+}

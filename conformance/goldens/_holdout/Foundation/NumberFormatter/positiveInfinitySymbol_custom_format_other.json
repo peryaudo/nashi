@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/positiveInfinitySymbol_custom_format_other",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "pos infinity"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "pos infinity"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d98e19d5472242c065789c82e301efb611d579574996b5ec9f4914939c29ff62"
+}

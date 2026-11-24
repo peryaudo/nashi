@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/padPosition_init_raw_value_assigned",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "42****"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3c246e754200d6cc8b3219b67ad23026c58825ae3d01b6b3b72b4060ee83c56"
+}

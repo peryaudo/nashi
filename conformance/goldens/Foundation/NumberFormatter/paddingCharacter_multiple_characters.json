@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/paddingCharacter_multiple_characters",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "ab"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "aaaaaa42"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47436b7de0a0f720a78b29d1837bfff4864fa15dad04955d295f8ba2ec4f423a"
+}

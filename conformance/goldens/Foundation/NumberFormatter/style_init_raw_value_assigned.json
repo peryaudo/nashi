@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/style_init_raw_value_assigned",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "50%"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e712e0d7fc5972ff9592fe760825be3c528b0834509c4d2c0b2d8953ce5203d8"
+}

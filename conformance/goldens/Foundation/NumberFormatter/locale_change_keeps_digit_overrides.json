@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/locale_change_keeps_digit_overrides",
+  "records": [
+    {
+      "key": "maximumFractionDigits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "2,3"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5865cf1c2fcd8ba5a58134f5cd947c6350891daf59b337cb7aeecf426b158845"
+}

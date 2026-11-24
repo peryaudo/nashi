@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/style_currency_en_US",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "$1,234.57"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd62dc656bf2ad4dbd899a483ebb3279c7e762c8683842ea109f6924e28af583"
+}

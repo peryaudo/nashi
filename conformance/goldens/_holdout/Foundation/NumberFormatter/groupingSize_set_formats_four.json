@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/groupingSize_set_formats_four",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "9,8765,4321"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54ccdbc0f7541a96c837a6b588af7e046fb26efeb5ab87a7f3076ea3e3161b27"
+}

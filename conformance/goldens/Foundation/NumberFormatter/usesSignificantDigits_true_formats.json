@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/usesSignificantDigits_true_formats",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["12345700", "1234.57", "100.235", "1.23", "0.00000123"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "923a891e81d323e7680881ac7cd17bbb0bd9cb8d99d3e928731dec3214f94b58"
+}

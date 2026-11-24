@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/style_currency_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "$1,234.57"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 1234.57
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29a937c5c2d164b162999b61654c925761ce14a082305ee3617a59cc6bff513b"
+}

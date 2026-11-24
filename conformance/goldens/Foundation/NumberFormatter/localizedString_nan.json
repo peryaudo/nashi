@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/localizedString_nan",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEmpty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb040117fa154db18cf7cd3778ac3281c434e809d79a6d9f1b11ccf44d7cb3ce"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NumberFormatter/minimum_above_maximum",
+  "records": [
+    {
+      "key": "minimum",
+      "kind": "value",
+      "value": 20.0
+    },
+    {
+      "key": "maximum",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "between",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "below",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "above",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "becc337651d64697fc9c37b9fb470bbc7148dad08ef907c02d21155289dfca37"
+}

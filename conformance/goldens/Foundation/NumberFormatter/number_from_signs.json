@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NumberFormatter/number_from_signs",
+  "records": [
+    {
+      "key": "minus",
+      "kind": "value",
+      "value": -5.0
+    },
+    {
+      "key": "plus",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "doubleMinus",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "trailingMinus",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "unicodeMinus",
+      "kind": "value",
+      "value": -5.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cde1b21640053a33041510348de7f9c81cc50588c8653cb8a64f729392c18a7"
+}

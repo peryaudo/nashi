@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/allowsFloats_default",
+  "records": [
+    {
+      "key": "unconfigured",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "608110f7e2c49719b31a9862e77a25480a9c08441be56995f55510c2664bbd00"
+}

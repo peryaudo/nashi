@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/isLenient_false_same_inputs",
+  "records": [
+    {
+      "key": "withoutSymbol",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "spaced",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "trailingLetters",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0822e75b3b54e3ea6806e6cb857f1f178a77cc119cab1dcdab282d61427c2443"
+}

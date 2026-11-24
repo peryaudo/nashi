@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/style_percent_fr_FR",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "-12 %"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae4835a1efe17dcb1cadfa62a481f06f46342d3b4d9d94cf5f41d937ebcc2fdd"
+}

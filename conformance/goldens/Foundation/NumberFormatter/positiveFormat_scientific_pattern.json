@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/positiveFormat_scientific_pattern",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["1.234E4", "1.2E-4", "1E0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d82698da30be3be0ac5b3412bf11b48ee7456c6956c7ad6c6474625e4cf9df1"
+}

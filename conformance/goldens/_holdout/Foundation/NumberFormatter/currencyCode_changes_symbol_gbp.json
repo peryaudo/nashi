@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/currencyCode_changes_symbol_gbp",
+  "records": [
+    {
+      "key": "currencySymbol",
+      "kind": "value",
+      "value": "£"
+    },
+    {
+      "key": "internationalCurrencySymbol",
+      "kind": "value",
+      "value": "GBP"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "£99.95"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28bf4657ce187e270caea22d1d5b858bfd1e00ebe0b98828618d0adf0e288289"
+}

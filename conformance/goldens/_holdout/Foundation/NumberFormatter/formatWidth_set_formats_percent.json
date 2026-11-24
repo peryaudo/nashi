@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/formatWidth_set_formats_percent",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["####50%", "###-25%", "#1,200%"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3df2edff965d2fc8c21c513c18a6f4df82acbf9fd8a73159203a9b5718ca89a9"
+}

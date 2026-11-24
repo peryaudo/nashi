@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/numberStyle_back_to_none",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1235"
+    },
+    {
+      "key": "usesGroupingSeparator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "maximumFractionDigits",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7e613a015f4aff665b329b262a621dd7a88ac97bbe28083e98ee0df0f473506"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/style_percent_en_US",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "12%"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2139dca0a7c0ea06c72eb4db12fb1ac5ec713cf19510ac84b778a8c81e193675"
+}
