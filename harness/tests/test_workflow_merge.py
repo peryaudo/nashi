@@ -13,6 +13,12 @@ and sendback(), so a renamed field or a reworded prefix there fails these tests.
 PROMPT_AMENDMENTS.md item 17 says that only a judged failure (sendback) counts as a failure;
 ADR-0014 and harness/CYCLE.md step 7 say what the status refused means.
 
+The helper relays the exit status of harness/merge-request and of harness/item revert beside what
+they printed (RULEBOOK R54). WorkflowExitStatusTest covers what the workflows do with it: a result
+that disagrees with the exit status its docstring gives is lost, and a unit whose revert is not known
+to have succeeded says so in its result. The commands are taken from the prompts and run against the
+real harness/merge-request and harness/item.
+
 WorkflowCommitCheckTest covers what task-loop, area-loop, and burndown do before review: a unit whose
 implementer committed nothing, or whose `harness/item diff` is empty or holds no commit of this
 implementer, is lost before any reviewer is launched, and the fixer is told to report a must-fix
@@ -69,9 +75,9 @@ async function agent(prompt, options) {
   for (const [prefix, answer, phase] of answers) {
     if (!options.label.startsWith(prefix)) continue
     if (phase !== undefined && options.phase !== phase) continue
-    if (answer !== null && prefix === 'merge ') {
+    if (answer !== null && (prefix === 'merge ' || prefix === 'revert ')) {
       const problem = conforms(options.schema, answer)
-      if (problem) throw new Error('the merge schema rejects the answer: ' + problem)
+      if (problem) throw new Error('the schema of ' + options.label + ' rejects the answer: ' + problem)
     }
     return answer
   }
@@ -135,13 +141,26 @@ def load_merge_request():
 MERGE_REQUEST = load_merge_request()
 # The prefix the docstring of harness/merge-request gives for the reason of a result no judge decided.
 LOST_PREFIX = "not judged (lost): "
-# What the helper relays: the fields merge-request printed, and that it printed them.
-MERGED = {"printedJson": True, "merged": True, "status": "merged", "judged": True, "reason": "merged"}
-SENDBACK = dict(MERGE_REQUEST.sendback("make check failed on main plus this unit", "the output of make"), printedJson=True)
+# What the helper relays: the fields merge-request printed, that it printed them, and the exit status
+# its docstring gives for the result (0 merged, 1 not merged, 2 usage).
+MERGED = {"exitStatus": 0, "printedJson": True, "merged": True, "status": "merged", "judged": True, "reason": "merged"}
+SENDBACK = dict(MERGE_REQUEST.sendback("make check failed on main plus this unit", "the output of make"), printedJson=True, exitStatus=1)
 REFUSED = dict(MERGE_REQUEST.lost("the shard has uncommitted files on paths this unit's commits touch; commit them by explicit path first", "a.txt"),
-               printedJson=True)
-NO_COMMITS = dict(MERGE_REQUEST.lost("no commits tagged (item: M1/unit) between main and the shard HEAD"), printedJson=True)
-NO_JSON = {"printedJson": False, "merged": False, "status": "lost", "judged": False, "reason": "Traceback (most recent call last):"}
+               printedJson=True, exitStatus=1)
+NO_COMMITS = dict(MERGE_REQUEST.lost('no commits with the trailer "Item: M1/unit" between main and the shard HEAD'), printedJson=True, exitStatus=1)
+NO_JSON = {"exitStatus": 1, "printedJson": False, "merged": False, "status": "lost", "judged": False, "reason": "Traceback (most recent call last):"}
+# What the helper relays of a `harness/item revert` that succeeded.
+REVERTED = {"exitStatus": 0, "detail": "item: reverted 1 commits of M1/unit"}
+# The merge-request command each case's arguments give, and the revert command.
+MERGE_COMMANDS = {
+    "task-loop": 'harness/merge-request --item M1/unit --reviewers 2 --json; echo "exit=$?"',
+    "area-loop": 'harness/merge-request --item M1/unit --reviewers 1 --area M1/unit --json; echo "exit=$?"',
+    "burndown": 'harness/merge-request --item M1/unit --reviewers 1 --area UIKit/Area --json; echo "exit=$?"',
+    "compile-fix": 'harness/merge-request --item M1/unit --reviewers 2 --json; echo "exit=$?"',
+    "rule-amend": 'harness/merge-request --item M1/unit --reviewers 2 --json; echo "exit=$?"',
+}
+REVERT_COMMAND = 'harness/item revert M1/unit; echo "exit=$?"'
+MERGE_LOG_HINT = "the last line of harness/state/merge-log.jsonl for this item"
 # Every status a workflow can return besides those of the merge stage.
 OTHER_STATUSES = {"task-loop": set(), "burndown": set(), "compile-fix": set(), "area-loop": {"waiting-for-oracle"}, "rule-amend": {"no-change"}}
 MERGE_STATUSES = {"merged", "sendback", "lost", "refused"}
@@ -183,7 +202,7 @@ class WorkflowMergeTest(unittest.TestCase):
     def run_workflow(self, name, merge):
         """Returns (the unit's result, the labels and prompts of the agents launched, the merge schema)."""
         args, answers, is_list = CASES[name]
-        answers = answers + [["merge ", merge], ["revert ", {"ok": True}]] + HAS_DIFF
+        answers = answers + [["merge ", merge], ["revert ", REVERTED]] + HAS_DIFF
         proc = subprocess.run([self.node, self.runner, os.path.join(WORKFLOWS, name + ".js"), json.dumps(args), json.dumps(answers)],
                               text=True, capture_output=True, timeout=60)
         self.assertEqual(proc.returncode, 0, "%s: %s" % (name, proc.stderr))
@@ -217,16 +236,18 @@ class WorkflowMergeTest(unittest.TestCase):
         self.assertEqual(schema["properties"]["merged"]["type"], "boolean")
         self.assertEqual(schema["properties"]["judged"]["type"], "boolean")
         self.assertEqual(schema["properties"]["printedJson"]["type"], "boolean")
-        for key in ("printedJson", "merged", "status", "judged", "reason"):
-            self.assertIn(key, schema["required"])
+        self.assertEqual(schema["properties"]["exitStatus"]["type"], "integer")
+        self.assertEqual(sorted(schema["required"]), sorted(["exitStatus", "printedJson", "merged", "status", "judged", "reason"]))
         self.assertIn("detail", schema["properties"])
-        # Apart from printedJson the helper reports only fields that merge-request itself prints.
+        # Apart from printedJson and exitStatus the helper reports only fields that merge-request itself prints.
         printed = set(MERGE_REQUEST.lost("r", "d")) | set(MERGE_REQUEST.sendback("r", "d"))
-        self.assertEqual(set(schema["properties"]) - {"printedJson"}, printed)
+        self.assertEqual(set(schema["properties"]) - {"printedJson", "exitStatus"}, printed)
         self.assertNotIn("nothingToMerge", schema["properties"])
         self.assertIn("cd %s and run: harness/merge-request --item M1/unit --reviewers %d" % (SHARD, REVIEWERS[name]), merge["prompt"])
-        self.assertIn("--json", merge["prompt"])
-        for field in ("status", "judged", "printedJson"):
+        # The whole command, with the area of the workflows that have one and the exit status after it.
+        self.assertIn("cd %s and run: %s. Set exitStatus to the number after" % (SHARD, MERGE_COMMANDS[name]), merge["prompt"])
+        self.assertEqual(merge["prompt"].count("harness/merge-request"), 1)
+        for field in ("status,", "judged,", "printedJson to true", "printedJson to false", "exitStatus to the number"):
             self.assertIn(field, merge["prompt"])
         self.assertNotIn("nothingToMerge", merge["prompt"])
         self.assertIn("do not retry", merge["prompt"])
@@ -245,8 +266,13 @@ class WorkflowMergeTest(unittest.TestCase):
         self.assertEqual(result["detail"], SENDBACK["detail"])
         reverts = self.reverts(calls)
         self.assertEqual(len(reverts), 1)
-        self.assertIn("cd %s and run: harness/item revert M1/unit." % SHARD, reverts[0]["prompt"])
+        self.assertIn("cd %s and run: %s. Set exitStatus to the number after" % (SHARD, REVERT_COMMAND), reverts[0]["prompt"])
+        self.assertIn("do not retry", reverts[0]["prompt"])
+        self.assertEqual(reverts[0]["schema"]["required"], ["exitStatus"])
+        self.assertEqual(reverts[0]["schema"]["properties"]["exitStatus"]["type"], "integer")
         self.assertEqual(calls[-1], reverts[0], "the revert follows the merge request")
+        self.assertIs(result["reverted"], True)
+        self.assertNotIn("revertProblem", result)
 
     def test_fixtures_have_the_form_merge_request_documents(self):
         doc = MERGE_REQUEST.__doc__
@@ -281,7 +307,8 @@ class WorkflowMergeTest(unittest.TestCase):
         result, calls, _ = self.run_workflow(name, None)
         self.assertEqual(result["status"], "lost")
         self.assertEqual(result["stage"], "merge")
-        self.assertTrue(result["reason"])
+        self.assertIn("the merge helper gave no answer", result["reason"])
+        self.assertIn(MERGE_LOG_HINT, result["reason"])
         self.assertEqual(self.reverts(calls), [])
 
     @per_workflow
@@ -291,8 +318,8 @@ class WorkflowMergeTest(unittest.TestCase):
                 result, calls, _ = self.run_workflow(name, answer)
                 self.assertEqual(result["status"], "lost")
                 self.assertEqual(result["stage"], "merge")
-                self.assertIn("printed no result", result["reason"])
-                self.assertIn(answer["reason"], result["reason"])
+                self.assertIn("printed no result (exit status %d): %s" % (answer["exitStatus"], answer["reason"]), result["reason"])
+                self.assertIn(MERGE_LOG_HINT, result["reason"])
                 self.assertEqual(self.reverts(calls), [])
 
     @per_workflow
@@ -317,6 +344,7 @@ class WorkflowMergeTest(unittest.TestCase):
                 self.assertEqual(result["stage"], "merge")
                 self.assertIn("contradicts itself", result["reason"])
                 self.assertIn(answer["reason"], result["reason"])
+                self.assertIn(MERGE_LOG_HINT, result["reason"])
                 self.assertEqual(self.reverts(calls), [])
 
     def test_rule_amend_keeps_its_report_when_the_unit_is_not_merged(self):
@@ -345,6 +373,10 @@ class WorkflowMergeTest(unittest.TestCase):
         self.assertNotIn("record it as merged", source)
         self.assertIn("never recorded as merged", usage[0])
         self.assertIn("harness/CYCLE.md step 7", usage[0])
+        sendback = [entry for entry in listed.group(1).split("; ") if entry.startswith("sendback ")]
+        self.assertEqual(len(sendback), 1)
+        for phrase in ("counts as a failure", "reverted false", "revertProblem", "harness/item revert did not succeed"):
+            self.assertIn(phrase, sendback[0])
 
     def test_the_procedure_the_usage_text_cites_defines_refused(self):
         with open(os.path.join(ROOT, "harness", "CYCLE.md")) as f:
@@ -354,6 +386,265 @@ class WorkflowMergeTest(unittest.TestCase):
         for phrase in ("never recorded as merged", "not a failure", "last three merge-log lines", "harness/merge-request --json",
                        "harness/item revert", "no commits tagged", "docs/stuck/<id>.md"):
             self.assertIn(phrase, " ".join(entry.split()))
+
+
+# Answers that make each workflow send a unit back without asking the merge queue, if it can.
+SENDBACK_BEFORE_MERGE = {
+    "area-loop": ([["spec ", {"specMemo": "docs/spec/x.md", "publicProbeCount": 4, "holdoutProbeCount": 0, "committed": True}]],
+                  "the area has no public probes or no holdout probes"),
+    "compile-fix": ([["rebuild ", {"errorCount": 1, "files": [{"file": "Sources/A.swift", "errors": ["e"]}]}]],
+                    "no progress for two consecutive rounds"),
+}
+# A `harness/item revert` that did not succeed, as the helper relays it, and what the result must name.
+FAILED_REVERTS = [
+    ({"exitStatus": 1, "detail": "item: could not revert abc cleanly; the shard needs attention"}, "did not exit with status 0 (relayed: 1)"),
+    ({"exitStatus": -1}, "did not exit with status 0 (relayed: -1)"),
+    ({"exitStatus": 2, "detail": "usage: harness/item commits|diff|revert <id>"}, "did not exit with status 0 (relayed: 2)"),
+    (None, "the helper that runs harness/item revert M1/unit gave no answer"),
+]
+
+
+class WorkflowExitStatusTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.node = shutil.which("node")
+        if not cls.node:
+            raise AssertionError("node is not installed; the workflow scripts cannot be tested")
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.tmp.cleanup)
+        cls.runner = os.path.join(cls.tmp.name, "runner.js")
+        with open(cls.runner, "w") as f:
+            f.write(RUNNER)
+
+    def launch(self, name, extra):
+        """Runs the workflow with the answers of extra first; returns (the unit's result, the calls)."""
+        args, answers, is_list = CASES[name]
+        proc = subprocess.run([self.node, self.runner, os.path.join(WORKFLOWS, name + ".js"), json.dumps(args),
+                               json.dumps(extra + answers + HAS_DIFF)], text=True, capture_output=True, timeout=60)
+        self.assertEqual(proc.returncode, 0, "%s: %s" % (name, proc.stderr))
+        out = json.loads(proc.stdout)
+        result = out["result"]
+        if is_list:
+            self.assertEqual(len(result), 1, name)
+            result = result[0]
+        self.assertEqual(result["id"], "M1/unit", name)
+        return result, out["calls"]
+
+    def labelled(self, calls, prefix):
+        return [c for c in calls if c["label"].startswith(prefix)]
+
+    def test_the_five_workflows_share_one_reading_of_the_merge_and_the_revert(self):
+        blocks = set()
+        for name in sorted(CASES):
+            with open(os.path.join(WORKFLOWS, name + ".js")) as f:
+                source = f.read()
+            start = source.index("// What a helper relays of harness/merge-request --json")
+            end = "  return { reverted: true }\n}\n"
+            self.assertEqual(source.count(end), 1, name)
+            blocks.add(source[start:source.index(end) + len(end)])
+        self.assertEqual(len(blocks), 1, "the reading of the merge result differs between the workflows")
+        block = blocks.pop()
+        for name in ("const MERGE = {", "function outcomeOf(merge) {", "function unmerged(merge) {", "const REVERT = {", "function revertOutcome(unit, answer) {"):
+            self.assertEqual(block.count(name), 1, name)
+
+    def test_exit_statuses_of_the_fixtures_are_those_merge_request_documents(self):
+        self.assertIn("Exit codes: 0 merged, 1 not merged (sendback or lost), 2 usage.", MERGE_REQUEST.__doc__)
+        self.assertEqual([a["exitStatus"] for a in (MERGED, SENDBACK, REFUSED, NO_COMMITS)], [0, 1, 1, 1])
+
+    @per_workflow
+    def test_result_that_disagrees_with_the_exit_status_is_lost_and_keeps_the_unit(self, name):
+        for answer, wrong in ((MERGED, (1, 2, -1, 137)), (SENDBACK, (0, 2, -1, 137)), (REFUSED, (0, 2, -1, 137)), (NO_COMMITS, (0, 2, -1))):
+            for status in wrong:
+                with self.subTest(answer=answer["status"], exitStatus=status):
+                    result, calls = self.launch(name, [["merge ", dict(answer, exitStatus=status)], ["revert ", REVERTED]])
+                    self.assertEqual((result["status"], result["stage"]), ("lost", "merge"))
+                    self.assertIn("contradicts itself", result["reason"])
+                    self.assertIn("exit status %d)" % status, result["reason"])
+                    self.assertIn(answer["reason"], result["reason"])
+                    self.assertIn(MERGE_LOG_HINT, result["reason"])
+                    self.assertEqual(self.labelled(calls, "revert "), [], "a unit no judge failed is never reverted")
+                    self.assertNotIn("reverted", result)
+
+    @per_workflow
+    def test_result_with_its_documented_exit_status_is_taken(self, name):
+        for answer, status in ((MERGED, "merged"), (SENDBACK, "sendback"), (REFUSED, "refused"), (NO_COMMITS, "refused")):
+            with self.subTest(answer=answer["reason"]):
+                result, _ = self.launch(name, [["merge ", answer], ["revert ", REVERTED]])
+                self.assertEqual(result["status"], status)
+
+    @per_workflow
+    def test_revert_that_is_not_known_to_have_succeeded_is_reported_in_the_sendback(self, name):
+        for answer, phrase in FAILED_REVERTS:
+            with self.subTest(revert=answer):
+                result, calls = self.launch(name, [["merge ", SENDBACK], ["revert ", answer]])
+                self.assertEqual(result["status"], "sendback", "the judges failed the unit whatever became of the revert")
+                self.assertEqual(result["reason"], SENDBACK["reason"])
+                self.assertEqual(result["detail"], SENDBACK["detail"])
+                self.assertEqual(len(self.labelled(calls, "revert ")), 1, "the revert is not tried again")
+                self.assertIs(result["reverted"], False)
+                self.assertIn(phrase, result["revertProblem"])
+                self.assertIn("the unit's commits may still be in the shard", result["revertProblem"])
+                self.assertIn("run harness/item revert M1/unit in the shard before the item runs again", result["revertProblem"])
+                if answer and answer.get("detail"):
+                    self.assertIn(answer["detail"], result["revertProblem"])
+
+    def test_every_sendback_before_the_merge_is_covered(self):
+        reverting = []
+        for name in sorted(CASES):
+            with open(os.path.join(WORKFLOWS, name + ".js")) as f:
+                source = f.read()
+            # One call inside finish(), or rule-amend's own after the merge; any further one is a sendback before it.
+            if len(re.findall(r"status: 'sendback'", source)) > 1:
+                reverting.append(name)
+            self.assertEqual(len(re.findall(r"await revert(Unit)?\(", source)), len(re.findall(r"\.\.\.undone\b", source)),
+                             "%s: every revert's outcome goes into a result" % name)
+        self.assertEqual(reverting, sorted(SENDBACK_BEFORE_MERGE))
+
+    def test_sendback_before_the_merge_reports_its_revert(self):
+        for name in sorted(SENDBACK_BEFORE_MERGE):
+            answers, reason = SENDBACK_BEFORE_MERGE[name]
+            for answer, phrase in [(REVERTED, None)] + FAILED_REVERTS:
+                with self.subTest(workflow=name, revert=answer):
+                    result, calls = self.launch(name, answers + [["revert ", answer]])
+                    self.assertEqual((result["status"], result["reason"]), ("sendback", reason))
+                    self.assertEqual(self.labelled(calls, "merge "), [])
+                    reverts = self.labelled(calls, "revert ")
+                    self.assertEqual(len(reverts), 1)
+                    self.assertEqual(calls[-1], reverts[0])
+                    self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, REVERT_COMMAND), reverts[0]["prompt"])
+                    if phrase is None:
+                        self.assertIs(result["reverted"], True)
+                        self.assertNotIn("revertProblem", result)
+                    else:
+                        self.assertIs(result["reverted"], False)
+                        self.assertIn(phrase, result["revertProblem"])
+
+    def test_rule_amend_reports_the_revert_of_a_run_lost_after_it_committed(self):
+        finding = {"findings": [{"file": "RULEBOOK.md", "kind": "k", "mustFix": True, "problem": "p"}]}
+        lost_at = {"review": [["review1 ", None]], "finalize": [["review", finding], ["finalize ", None]]}
+        for stage in sorted(lost_at):
+            for answer, phrase in [(REVERTED, None)] + FAILED_REVERTS:
+                with self.subTest(stage=stage, revert=answer):
+                    result, calls = self.launch("rule-amend", lost_at[stage] + [["revert ", answer]])
+                    self.assertEqual((result["status"], result["stage"]), ("lost", stage))
+                    self.assertEqual(len(self.labelled(calls, "revert ")), 1)
+                    self.assertEqual(self.labelled(calls, "merge "), [])
+                    if phrase is None:
+                        self.assertIs(result["reverted"], True)
+                        self.assertNotIn("revertProblem", result)
+                    else:
+                        self.assertIs(result["reverted"], False)
+                        self.assertIn(phrase, result["revertProblem"])
+
+    def git(self, repo, *args):
+        proc = subprocess.run(["git", "-c", "core.hooksPath=/dev/null"] + list(args), cwd=repo, env=GIT_ENV, text=True, capture_output=True, timeout=60)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        return proc.stdout
+
+    def commit(self, repo, name, content, message):
+        with open(os.path.join(repo, name), "w") as f:
+            f.write(content)
+        self.git(repo, "add", "--", name)
+        self.git(repo, "commit", "-q", "-m", message, "--", name)
+
+    def repository(self, name):
+        """A root worktree on main holding the real harness/item and harness/merge-request, and its shard-9."""
+        root = os.path.join(self.tmp.name, name)
+        os.makedirs(os.path.join(root, "harness"))
+        for tool in ("item", "merge-request"):
+            shutil.copy(os.path.join(ROOT, "harness", tool), os.path.join(root, "harness", tool))
+        self.git(root, "init", "-q", "-b", "main")
+        for key, value in (("user.name", "t"), ("user.email", "t@example.invalid"), ("commit.gpgsign", "false"), ("core.hooksPath", "/dev/null")):
+            self.git(root, "config", key, value)
+        self.git(root, "add", "--", "harness/item", "harness/merge-request")
+        self.git(root, "commit", "-q", "-m", "[M1][harness] Start", "--", "harness/item", "harness/merge-request")
+        shard = os.path.join(root, ".worktrees", "shard-9")
+        self.git(root, "worktree", "add", "-q", "-b", "shard-9", shard, "main")
+        return root, shard
+
+    def command_of(self, name, prefix):
+        """The command the workflow's prompt gives the helper whose label starts with prefix."""
+        _, calls = self.launch(name, [["merge ", SENDBACK], ["revert ", REVERTED]])
+        helpers = self.labelled(calls, prefix)
+        self.assertEqual(len(helpers), 1, name)
+        return re.search(r"cd %s and run: (.*?)\. Set exitStatus" % re.escape(SHARD), helpers[0]["prompt"]).group(1)
+
+    def run_command(self, command, cwd):
+        proc = subprocess.run(["bash", "-c", command], cwd=cwd, env=dict(GIT_ENV, PYTHONDONTWRITEBYTECODE="1"), text=True, capture_output=True, timeout=120)
+        lines = proc.stdout.splitlines()
+        self.assertTrue(lines, proc.stderr)
+        status = re.fullmatch(r"exit=(-?[0-9]+)", lines[-1])
+        self.assertIsNotNone(status, "the command ends by printing its exit status")
+        return int(status.group(1)), "\n".join(lines[:-1]), proc.stderr.strip()
+
+    def relayed_merge(self, command, cwd):
+        """What a helper that follows the prompt relays after running the merge command in cwd."""
+        status, printed, errors = self.run_command(command, cwd)
+        try:
+            printed_json = json.loads(printed)
+        except ValueError:
+            return {"exitStatus": status, "printedJson": False, "merged": False, "status": "lost", "judged": False, "reason": printed or errors}
+        answer = {key: printed_json[key] for key in ("merged", "status", "judged", "reason", "detail") if key in printed_json}
+        return dict(answer, exitStatus=status, printedJson=True)
+
+    def relayed_revert(self, command, cwd):
+        status, printed, errors = self.run_command(command, cwd)
+        answer = {"exitStatus": status}
+        if printed or errors:
+            answer["detail"] = "\n".join(part for part in (printed, errors) if part)
+        return answer
+
+    def test_the_merge_command_run_for_real_gives_the_status_and_exit_status_the_workflows_expect(self):
+        commands = {name: self.command_of(name, "merge ") for name in sorted(CASES)}
+        self.assertEqual(commands, MERGE_COMMANDS)
+        root, shard = self.repository("merge")
+        for name in sorted(CASES):
+            with self.subTest(workflow=name, what="a unit without commits is refused"):
+                refused = self.relayed_merge(commands[name], shard)
+                self.assertEqual((refused["exitStatus"], refused["printedJson"], refused["status"]), (1, True, "lost"))
+                self.assertEqual(refused["reason"], NO_COMMITS["reason"], "the fixture holds the reason merge-request prints")
+                result, calls = self.launch(name, [["merge ", refused]])
+                self.assertEqual((result["status"], result["stage"], result["reason"]), ("refused", "merge", refused["reason"]))
+                self.assertEqual(self.labelled(calls, "revert "), [])
+            with self.subTest(workflow=name, what="outside a shard merge-request prints no result"):
+                usage = self.relayed_merge(commands[name], root)
+                self.assertEqual((usage["exitStatus"], usage["printedJson"]), (2, False))
+                result, calls = self.launch(name, [["merge ", usage]])
+                self.assertEqual((result["status"], result["stage"]), ("lost", "merge"))
+                self.assertIn("printed no result (exit status 2): merge-request: run inside a shard worktree", result["reason"])
+                self.assertEqual(self.labelled(calls, "revert "), [])
+        with open(os.path.join(root, "harness", "state", "merge-log.jsonl")) as f:
+            logged = [json.loads(line) for line in f]
+        self.assertEqual([(line["item"], line["status"]) for line in logged], [("M1/unit", "lost")] * len(CASES),
+                         "the log the lost reason points to holds one line per decision and none for a usage error")
+
+    def test_the_revert_command_run_for_real_tells_a_revert_that_failed_from_one_that_succeeded(self):
+        commands = {name: self.command_of(name, "revert ") for name in sorted(CASES)}
+        self.assertEqual(set(commands.values()), {REVERT_COMMAND})
+        root, shard = self.repository("revert")
+        self.commit(shard, "a.txt", "one\n", "[M1][x] This unit\n\nBody.\n\nItem: M1/unit")
+        self.commit(shard, "a.txt", "two\n", "[M1][x] Another unit on the same line\n\nBody.\n\nItem: M1/unit-2")
+        listing = lambda: self.git(shard, "log", "--format=%s", "main..HEAD").splitlines()
+        before = listing()
+        failed = self.relayed_revert(REVERT_COMMAND, shard)
+        self.assertEqual(failed["exitStatus"], 1)
+        self.assertIn("could not revert", failed["detail"])
+        self.assertEqual(listing(), before, "a revert that failed leaves the unit's commit in the shard")
+        self.assertEqual(self.git(shard, "status", "--porcelain", "--untracked-files=no"), "")
+        self.git(shard, "revert", "--no-edit", "HEAD")
+        succeeded = self.relayed_revert(REVERT_COMMAND, shard)
+        self.assertEqual(succeeded["exitStatus"], 0)
+        self.assertIn("item: reverted 1 commits of M1/unit", succeeded["detail"])
+        self.assertTrue(listing()[0].startswith("Revert: "))
+        for name in sorted(CASES):
+            with self.subTest(workflow=name):
+                result, _ = self.launch(name, [["merge ", SENDBACK], ["revert ", failed]])
+                self.assertEqual((result["status"], result["reverted"]), ("sendback", False))
+                self.assertIn("did not exit with status 0 (relayed: 1)", result["revertProblem"])
+                self.assertIn("could not revert", result["revertProblem"])
+                result, _ = self.launch(name, [["merge ", SENDBACK], ["revert ", succeeded]])
+                self.assertEqual((result["status"], result["reverted"]), ("sendback", True))
+                self.assertNotIn("revertProblem", result)
 
 
 # The workflows that stop a unit before review, and the label and phase of each one's implementer.
@@ -396,7 +687,7 @@ class WorkflowCommitCheckTest(unittest.TestCase):
             args = json.loads(json.dumps(args))
             for unit in args.get("items", args.get("groups")):
                 unit["critical"] = critical
-        answers = extra + answers + [["merge ", MERGED], ["revert ", {"ok": True}]]
+        answers = extra + answers + [["merge ", MERGED], ["revert ", REVERTED]]
         proc = subprocess.run([self.node, self.runner, os.path.join(WORKFLOWS, name + ".js"), json.dumps(args), json.dumps(answers)],
                               text=True, capture_output=True, timeout=60)
         self.assertEqual(proc.returncode, 0, "%s: %s" % (name, proc.stderr))
