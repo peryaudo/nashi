@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/component_month_value",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc53d04237f37ecca30a025cf76eb7017c623c9d06e99734b21a7405884e06f8"
+}

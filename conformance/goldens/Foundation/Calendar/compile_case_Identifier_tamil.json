@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_case_Identifier_tamil",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcd713475190c5f884890489c136187fef916a27c910b1d58547eddbb620cda4"
+}

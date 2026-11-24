@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/RepeatedTimePolicy_hash_set_dedup",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "firstEqualsLast",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95ed9da15b91bc4d7dd9f91c2970c3719885e953cdfeaea934f2838101295d52"
+}

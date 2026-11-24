@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_odia_ranges",
+  "records": [
+    {
+      "key": "monthsLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": 32
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2612b4a538593f7add7a66a850a99d9e990e04876d46eafeddf767705a720bf"
+}

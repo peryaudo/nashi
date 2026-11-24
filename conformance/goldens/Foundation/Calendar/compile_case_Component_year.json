@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_case_Component_year",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45efb468eaa29c1bdd82760e75be33ba68bb5d3da80857f75ee27eeb5e886b01"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/isDate_equalTo_identical_by_nanosecond",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cca36222789c26a6823434f95c3c100be1af39a6516f90a7083dd79fce130435"
+}

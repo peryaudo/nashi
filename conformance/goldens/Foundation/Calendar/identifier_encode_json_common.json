@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/identifier_encode_json_common",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[{\"gregorian\":{}},{\"iso8601\":{}},{\"japanese\":{}}]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad22d320ebd2899d6595d58a5b176bc71a67a6e8b009011ff93d5ed20b549248"
+}

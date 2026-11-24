@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/range_day_in_day_same_unit",
+  "records": [
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "344b2ba22932f7ba22f50d26abcd77e82f286a3505f75279b7d58a43729c1478"
+}

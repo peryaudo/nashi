@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/encode_json_custom_week_settings",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"current\":0,\"firstWeekday\":4,\"identifier\":\"iso8601\",\"locale\":{\"current\":0,\"identifier\":\"ja_JP\"},\"minimumDaysInFirstWeek\":2,\"timeZone\":{\"identifier\":\"Asia\\/Tokyo\"}}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfb1ee29cec74a99040223f50a085b666c3613d2e7bb916c62b0a8f98966bc8b"
+}

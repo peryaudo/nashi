@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/veryShortStandaloneMonthSymbols_ja_JP",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d312cc5a2bc14781342110b46ce9279bea8c8172f827e34e762db0c209046b7"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_from_chinese_leap_month",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 775094400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e67a940e73a0b2bc746efea22a265db749828caa3fe581cdcadd103a74ea2f08"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/timeZone_set_get",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72bd531f19b3dd3bbc5c9b8093f845277f26c1ce3066364b8b58926082b7c446"
+}

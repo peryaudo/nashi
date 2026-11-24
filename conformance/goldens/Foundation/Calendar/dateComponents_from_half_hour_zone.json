@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_from_half_hour_zone",
+  "records": [
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "minute",
+      "kind": "value",
+      "value": 30
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1681b09539dfcd03558627b44a450386ce1c8beada16083c1864ebb34b621df"
+}

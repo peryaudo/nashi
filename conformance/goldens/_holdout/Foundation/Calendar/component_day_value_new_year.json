@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/component_day_value_new_year",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18260698ec83ec38a8b1bbb0cb5cd9bf98c1b0afd16c40c34b84578ecc5bbde3"
+}

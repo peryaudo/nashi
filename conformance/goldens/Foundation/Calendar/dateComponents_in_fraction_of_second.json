@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_in_fraction_of_second",
+  "records": [
+    {
+      "key": "second",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nanosecond",
+      "kind": "value",
+      "value": 125000000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7fa950f6bcf760bdfe38032da7672b05a626fd700ad65010a0454359e33c9fa5"
+}

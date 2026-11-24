@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_islamicCivil_ranges",
+  "records": [
+    {
+      "key": "monthsLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": 30
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3de53c7024a638a2e80faa2b1d6e5b831db9717796b7c9a3667b9c77bdb0213b"
+}

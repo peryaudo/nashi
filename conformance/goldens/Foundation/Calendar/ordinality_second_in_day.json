@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/ordinality_second_in_day",
+  "records": [
+    {
+      "key": "ordinal",
+      "kind": "value",
+      "value": 3601
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ee94a3a303538d67f5ca9be61458eac66a7e127ca3f29ef129bc3b3053868dc"
+}

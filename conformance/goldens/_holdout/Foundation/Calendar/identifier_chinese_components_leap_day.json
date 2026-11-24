@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_chinese_components_leap_day",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 78
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 25
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92950476471a67f6a7045879019c79733f15f3e973da19dc3e55cdcc38344a10"
+}

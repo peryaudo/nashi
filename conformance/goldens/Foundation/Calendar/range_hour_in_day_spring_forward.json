@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/range_hour_in_day_spring_forward",
+  "records": [
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": 24
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b868c083e4a8e4628d5fc0fce6044ec635d0eff207c07986a121b0aa5734e2a6"
+}

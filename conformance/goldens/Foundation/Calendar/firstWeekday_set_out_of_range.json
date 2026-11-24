@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/firstWeekday_set_out_of_range",
+  "records": [
+    {
+      "key": "afterEight",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterZero",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "035975e62c9c6ea1f852acdb92f384c524ea837cf035c9cd6e5a32ecd1d4126e"
+}

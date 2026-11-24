@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_byAdding_components_large_day_count",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 9411681600.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acc6ef9effa08b8a92fd442d516dc9a949f2b7f1479920e4896da1c5d9012754"
+}

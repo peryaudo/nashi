@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_byAdding_components_era",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 771681600.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "113856e5f5d9eb5f932af56746ddfa9e970f238be52262bb8e06d1341bb9e680"
+}

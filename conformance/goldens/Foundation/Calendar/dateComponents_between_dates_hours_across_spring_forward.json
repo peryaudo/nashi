@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_between_dates_hours_across_spring_forward",
+  "records": [
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": 23
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "505f5c820ddefccb409719c8adc6c1366760b334af78130f0b8817f802ef2843"
+}

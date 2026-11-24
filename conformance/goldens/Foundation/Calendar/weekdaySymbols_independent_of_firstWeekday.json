@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/weekdaySymbols_independent_of_firstWeekday",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "Sunday"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5e843713525860710840792a9b771374c7a88e9cbf8df49bb5d26c4178dffdb"
+}

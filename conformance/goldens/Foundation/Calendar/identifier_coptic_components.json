@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_coptic_components",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 1741
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39e7c27d7601174b4c80e38842380e2e802d66466814ec25d7f289be4fd6a985"
+}

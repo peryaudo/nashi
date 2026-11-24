@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_between_components_one_time_zone_only",
+  "records": [
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": -9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9764c01dcfdbef42645ca6de361d7d1400936f45a0c26f683880e6c01a624fc"
+}

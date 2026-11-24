@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/enumerateDates_february_29_next_time_exact_flags",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [762480000.0, 794016000.0, 825552000.0, 857088000.0]
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": [false, false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61b666e677faacb4e805fe8a40d8e00f348c25b9735e321581a204e553950493"
+}

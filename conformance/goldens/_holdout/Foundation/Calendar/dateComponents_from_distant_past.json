@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_from_distant_past",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4e84c5b4a2a188b5ed664fdb3af1a6a90b432d9ea00a3dce5eafa7bcf6d67e4"
+}

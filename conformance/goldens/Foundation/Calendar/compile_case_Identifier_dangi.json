@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_case_Identifier_dangi",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e59da8ce5bb369a541b2eb78d160df520899188eef250a1ea6fa4517de1051b9"
+}

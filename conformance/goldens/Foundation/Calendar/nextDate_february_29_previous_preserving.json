@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/nextDate_february_29_previous_preserving",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 762393600.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a77e0ade44a72df70d5e1538863cdfafa91fb843412d0dfe81c1eb308ae27c5e"
+}

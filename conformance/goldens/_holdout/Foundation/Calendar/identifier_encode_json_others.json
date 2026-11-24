@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/identifier_encode_json_others",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[{\"buddhist\":{}},{\"chinese\":{}},{\"hebrew\":{}},{\"republicOfChina\":{}}]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b0dfbe95d4352a56fa5d86eda7fcfd9e73127b652cc7136a052566da7808d89"
+}

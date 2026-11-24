@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_from_year_month_day_new_york",
+  "records": [
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 2024
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 31
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": 22
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea6d333d993f46f34b2a734e2d351fc17819a38c9bc273a2362eaa0259023538"
+}

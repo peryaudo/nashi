@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_between_components_own_time_zones_paris_kolkata",
+  "records": [
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": -4
+    },
+    {
+      "key": "minute",
+      "kind": "value",
+      "value": -30
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc0a83031a31f0aeca34ef604409be1801700a3bed5d139cba10b971a818937b"
+}

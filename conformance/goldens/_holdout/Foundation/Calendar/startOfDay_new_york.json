@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/startOfDay_new_york",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 757314000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f02b1834baa0e2b0d4b428caa3922d55ff0eeee64e89f01d55c6c767ef732c7"
+}

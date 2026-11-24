@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/eraSymbols_en_US",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["BC", "AD"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ca4b68d7ad7ab2e024f1d0bf010379187d6bf42480f98203986e652ee45a3bc"
+}

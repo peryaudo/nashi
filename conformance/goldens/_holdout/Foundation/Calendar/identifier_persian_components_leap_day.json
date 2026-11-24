@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_persian_components_leap_day",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 1378
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ed5ae443918a1b63006f0482954852a6ef04558b1aee0460a373fd6bb2fccc9"
+}

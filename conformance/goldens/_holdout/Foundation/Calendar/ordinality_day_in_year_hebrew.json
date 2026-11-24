@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/ordinality_day_in_year_hebrew",
+  "records": [
+    {
+      "key": "ordinal",
+      "kind": "value",
+      "value": 252
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40ee2e3dbfecc5804ab315e90638d7c92f0ccab2e20da558f3e07a75b2f77cc9"
+}

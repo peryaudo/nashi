@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_case_Component_nanosecond",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca2d29718bde5b550c885ee4c5669aa6fc54c982b7c7abb9742c968e467e1cc1"
+}

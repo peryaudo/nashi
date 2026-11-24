@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/isDate_inSameDayAs_depends_on_time_zone",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adea4ec3406ab6f51f1df5a4e2b4d67d679e58dd80fbee4a5eb13b5d654043a8"
+}

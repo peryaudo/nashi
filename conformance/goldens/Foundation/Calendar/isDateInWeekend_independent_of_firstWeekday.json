@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/isDateInWeekend_independent_of_firstWeekday",
+  "records": [
+    {
+      "key": "weekend",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec74c81fcbb67763db9b38d8dbc20f02bfc5bf6ed73c46c74f170a4469d2fa78"
+}

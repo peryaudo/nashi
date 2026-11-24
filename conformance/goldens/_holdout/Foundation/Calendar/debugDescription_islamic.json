@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/debugDescription_islamic",
+  "records": [
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "islamic-umalqura (islamic-umalqura) locale: ar_SA time zone: Asia/Riyadh firstWeekday: 1 minDaysInFirstWeek: 1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96771f33d7768245bff2610ab844536a63a03c219f819a60e269a79ccad50099"
+}

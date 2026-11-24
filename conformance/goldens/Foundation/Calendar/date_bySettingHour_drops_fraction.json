@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_bySettingHour_drops_fraction",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 771687930.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1eaec757df9bc3ce623f8c875955b6600a536a02bc478e2b39afdf9bf70ddc1"
+}

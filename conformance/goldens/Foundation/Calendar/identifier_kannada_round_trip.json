@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_kannada_round_trip",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsOther",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "090f31d1960cbe972c23e08c9bb28b177da9926a8b7ef9881738e862167a9a1f"
+}

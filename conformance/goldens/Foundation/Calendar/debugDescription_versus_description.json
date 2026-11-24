@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/debugDescription_versus_description",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5ac01d5eab76b6e180ee96e47fa20a146ea43bc4e5e14005de4f9be2537d6a8"
+}

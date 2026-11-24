@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/component_minute_value",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 45
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e30ddee64eb9b9e1e74484dd5ee2e31da3b7f8483c6e8a21dcc02bd58fb4c6a0"
+}

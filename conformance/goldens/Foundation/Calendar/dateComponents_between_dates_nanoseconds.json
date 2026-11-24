@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_between_dates_nanoseconds",
+  "records": [
+    {
+      "key": "second",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nanosecond",
+      "kind": "value",
+      "value": 500000000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73ee25f42c1813d23977afaf59b02817e99cc07066fec17976385a76d35c7a1f"
+}

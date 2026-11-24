@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dates_byAdding_components_month_end_does_not_drift",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [762436800.0, 765115200.0, 767707200.0, 770385600.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e427bb686921b6dfaee818d4fcd57fb3cb305c0db3bf9401de9eaa8c68abdf14"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/nextDate_repeated_backward_last",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 783754200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f40c2ff8009f74840b656d205fed8f6b76eea380d35509adf6a1fb1ba0e6c2b"
+}

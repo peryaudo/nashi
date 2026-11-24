@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/veryShortStandaloneMonthSymbols_de_DE",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95e8b8007f90e8f755572eca701c0e62930278c2f8720d9e32140538b670b036"
+}

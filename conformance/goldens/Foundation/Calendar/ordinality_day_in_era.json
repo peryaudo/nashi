@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/ordinality_day_in_era",
+  "records": [
+    {
+      "key": "ordinal",
+      "kind": "value",
+      "value": 730486
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29f58541375acd6185a725ad5a5e7a04234450f123a318de478890dd876d7edf"
+}

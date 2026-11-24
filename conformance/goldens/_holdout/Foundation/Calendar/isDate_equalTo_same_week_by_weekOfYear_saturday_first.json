@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/isDate_equalTo_same_week_by_weekOfYear_saturday_first",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "667783eeef727fb4b4fa197319dfcd46eb51fef8e1bf6ea3aa465b06a1c93a90"
+}

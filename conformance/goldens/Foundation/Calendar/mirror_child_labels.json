@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/mirror_child_labels",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["identifier", "calendar", "locale", "timeZone", "firstWeekday", "minimumDaysInFirstWeek"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dda6418631972c33c1bbdf60f9562362940c8bbaf042cdeddc9132b024a38953"
+}

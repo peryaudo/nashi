@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/component_calendar_requested",
+  "records": [
+    {
+      "key": "hasCalendar",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calendarEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasTimeZone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 15
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdfda3b5dce655b8933c0f1b0d1281a120492903af6daf91aff2127b2fcd2000"
+}

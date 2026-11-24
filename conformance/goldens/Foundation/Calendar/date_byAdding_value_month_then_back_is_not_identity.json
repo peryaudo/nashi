@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_byAdding_value_month_then_back_is_not_identity",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 762436800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5767c5229aa9307fd1faf1c7298e114d10c9299cfd6496276a69d0b76980a7c2"
+}

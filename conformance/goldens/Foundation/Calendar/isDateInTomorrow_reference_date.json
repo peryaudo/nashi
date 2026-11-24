@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/isDateInTomorrow_reference_date",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "436509759d41159ea627f0db955a690c8f46782b7432299b71ea7abce8174f3a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/range_weekday_in_month",
+  "records": [
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68ef1dff57d20b5ebf37f8d1e7ad8fd8d3ec0ae9d617d0632f5bf2fdafa8a40b"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_persian_components",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 1404
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 25
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5afdd43c384f20fde9e9badb8a50c55ab7bf844909aeef4df62d9f9be42f01e1"
+}

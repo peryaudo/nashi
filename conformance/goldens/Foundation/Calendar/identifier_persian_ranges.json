@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_persian_ranges",
+  "records": [
+    {
+      "key": "monthsLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": 32
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16e26aca69d1a07b08c62974d437ea4e2c79c35d690e87ddadc3f0935867a47f"
+}

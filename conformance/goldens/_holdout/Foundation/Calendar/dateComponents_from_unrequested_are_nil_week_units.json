@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_from_unrequested_are_nil_week_units",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "minute",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nanosecond",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "weekdayOrdinal",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "quarter",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "weekOfMonth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "weekOfYear",
+      "kind": "value",
+      "value": 25
+    },
+    {
+      "key": "yearForWeekOfYear",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "dayOfYear",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "isLeapMonth",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2313e8b81c7fac48f347e552acdccad356bfd83720d23ec9c6a1934c1ed60217"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/isDate_equalTo_later_first_by_hour",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82a5968c76bd1ba628f166cedf48f2b8b665819e64f5430633a3ac50d4896fb3"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compare_subsecond_by_nanosecond",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": "ascending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f080476d4a570dfed7ae6216213cc2c4cfd6ad5c9c6c67450c7acb515e4045f7"
+}

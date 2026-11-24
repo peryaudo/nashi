@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/component_second_value",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 30
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d62ad1391d185fade005fb44f7a448d260c5b03f247bb17e22af112f9cf459c8"
+}

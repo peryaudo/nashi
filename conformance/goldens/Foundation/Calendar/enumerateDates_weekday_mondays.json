@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/enumerateDates_weekday_mondays",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [771724800.0, 772329600.0, 772934400.0]
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65c7896abbe9fe74735218552e61c3a031d03fb3041c33c7faa0439d2c10b705"
+}

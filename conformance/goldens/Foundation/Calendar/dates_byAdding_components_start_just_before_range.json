@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dates_byAdding_components_start_just_before_range",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [771681600.0, 771768000.0, 771854400.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e8276c85a4b2cad651bf9b71796ae5b7c6dee9598c009eaf7306b4edf9fee37"
+}

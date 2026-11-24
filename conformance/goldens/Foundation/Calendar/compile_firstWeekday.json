@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_firstWeekday",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e747a23774b4f982137d9603cdbabea2233919f93268ed56a355e22ecc040a4a"
+}

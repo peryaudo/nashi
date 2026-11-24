@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Calendar/maximumRange_islamic_civil",
+  "records": [
+    {
+      "key": "monthLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthUpper",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "dayLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dayUpper",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "dayOfYearLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dayOfYearUpper",
+      "kind": "value",
+      "value": 356
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e362c5408cf0728b8d504f59d2c38bba7c0d1d3d4b8c6c7468d96c27472a135"
+}

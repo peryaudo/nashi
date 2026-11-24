@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/enumerateDates_impossible_strict_passes_nil",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c5e60dd67038974874ce97207df40c2499464ce2a6ed06dce3fe1272c410afa"
+}

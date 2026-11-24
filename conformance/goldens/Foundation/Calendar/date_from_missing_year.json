@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_from_missing_year",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": -63099820800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d709ff14f2562c8a7d6590f2211b77f2b58d52a113a5d2ae4ed15ab28d1b0027"
+}

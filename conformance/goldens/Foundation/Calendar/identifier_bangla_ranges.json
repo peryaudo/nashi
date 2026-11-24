@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_bangla_ranges",
+  "records": [
+    {
+      "key": "monthsLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": 32
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79081f6c9ce02559314eb3cd9b4cd2d6bedc3091973ea09b2044e28bb13b868d"
+}

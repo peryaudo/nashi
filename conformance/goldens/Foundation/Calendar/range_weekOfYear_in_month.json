@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/range_weekOfYear_in_month",
+  "records": [
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": 10
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0c255f48320db476686dcf66b49b90b20f4aeea83919c16679c0dc5fc3be5af"
+}

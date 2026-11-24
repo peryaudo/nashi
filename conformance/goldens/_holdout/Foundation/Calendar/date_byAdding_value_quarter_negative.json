@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_byAdding_value_quarter_negative",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 762177600.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb4113cab9a39f53ecde99e5d8476f8a3eecfd0cc47a90534bca8b6a39fee4b6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_byAdding_components_day_not_wrapping_explicit",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 760104000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4b188d561158d2de8a61263365005ff7bc3ebf4f652cd47a639d33775b8de91"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/component_calendar_and_timeZone_requested",
+  "records": [
+    {
+      "key": "calendarEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zone",
+      "kind": "value",
+      "value": "Europe/Paris"
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 2568
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02d3fd7b19f2c43cf1effdede1668a0e226b6b46f85d0e0dfd141764155295a0"
+}

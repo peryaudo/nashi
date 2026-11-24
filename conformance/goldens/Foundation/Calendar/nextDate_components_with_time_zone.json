@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/nextDate_components_with_time_zone",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 771757200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48431a1c978505285fc66302274ad37f4baa6cfebb21f485d651c7e660f1d266"
+}

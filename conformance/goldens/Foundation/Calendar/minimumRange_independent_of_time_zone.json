@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/minimumRange_independent_of_time_zone",
+  "records": [
+    {
+      "key": "hourLower",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "hourUpper",
+      "kind": "value",
+      "value": 24
+    },
+    {
+      "key": "dayLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dayUpper",
+      "kind": "value",
+      "value": 29
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e70b39b68834592f8bfc0bd9736e1f9dfa6cc0511ea7511e59e0629015c9079"
+}

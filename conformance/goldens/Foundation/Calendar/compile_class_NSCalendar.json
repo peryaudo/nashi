@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_class_NSCalendar",
+  "records": [
+    {
+      "key": "referenceTypeIsNSCalendar",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03d4c874b925391dd5f11c46808537467ea5c7a4a6af8721f55a81452edd1af1"
+}

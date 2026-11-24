@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_in_date_round_trip",
+  "records": [
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": 18
+    },
+    {
+      "key": "minute",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 771683696.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84c356d888cdb1f07b8c723b0ffe67c0e681de211a1d4e32bf537e07f852ad11"
+}

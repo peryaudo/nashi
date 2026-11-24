@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_between_components_missing_year",
+  "records": [
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 31
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68ee85d267c0287ff6b913bc8e02301d63288a0401b53dac24e049b6ecec0c4f"
+}

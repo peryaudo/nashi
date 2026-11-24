@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_from_negative_hour",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 762476400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a651a270544beaa77dff85fe9ddaf6ceaac51abe03b09f0d57652c589b5d6fcf"
+}

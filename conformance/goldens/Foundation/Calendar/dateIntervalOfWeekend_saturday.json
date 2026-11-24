@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateIntervalOfWeekend_saturday",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 771552000.0
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 172800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "441d55556daded4bbba20a9aeeb5704e4e41cbd11fe51e7200e3a10a533ef9fb"
+}

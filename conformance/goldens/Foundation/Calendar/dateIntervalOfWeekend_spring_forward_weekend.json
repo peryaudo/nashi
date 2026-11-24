@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateIntervalOfWeekend_spring_forward_weekend",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 763102800.0
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 169200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dbf582e12ffcb42460f68312875626b2e45b0598342b3e0140809b6151e441a5"
+}

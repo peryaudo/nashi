@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_dates_byAdding_components",
+  "records": [
+    {
+      "key": "sequence",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9960e4b479f23c10e0f88606ec81a3b89f1921febbee7edcad72b4a8651399ef"
+}

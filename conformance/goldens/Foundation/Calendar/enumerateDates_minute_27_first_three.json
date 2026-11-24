@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/enumerateDates_minute_27_first_three",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [771690420.0, 771694020.0, 771697620.0]
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9404736532812768038384c175f0dc03bf170aef0cb8c8af242e6451897addce"
+}

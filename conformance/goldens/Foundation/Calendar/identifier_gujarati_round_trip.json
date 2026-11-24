@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_gujarati_round_trip",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsOther",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9062e613b1cd79156e41501967dc359ea4a4c68c6f94dd99376d901c7e542b6f"
+}

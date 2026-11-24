@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_from_hour_overflow",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 788940000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "724ef26bd2d930bc17a6d55716828f3b3ad795c64400e7aa20b1b32e9f3fe618"
+}

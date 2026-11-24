@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_bySettingHour_repeated_first_explicit",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 783754200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d5f61173491fd4ca734e34c1da169cd5e724c8dcf6784aaddcfed64cc889be9"
+}

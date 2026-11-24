@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/component_dayOfYear_boundary",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 365
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6586ac3578ec6162ead359f3b1e59aedc33225397f0b3c185becaf5950dbb84"
+}

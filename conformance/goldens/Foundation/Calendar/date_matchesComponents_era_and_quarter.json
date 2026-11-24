@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_matchesComponents_era_and_quarter",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24f67aae311dd0f9aaebe486a452b355160520c8c290500ac885469d2d5ebe19"
+}

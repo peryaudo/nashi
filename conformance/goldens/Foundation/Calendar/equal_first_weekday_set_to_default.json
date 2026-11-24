@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/equal_first_weekday_set_to_default",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "952b130010ce199416c1c7ec90679257951a4bae8ba654922aaf68b7b12c645f"
+}

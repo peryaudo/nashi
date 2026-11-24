@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_case_Identifier_ethiopicAmeteMihret",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1280033297cd491efbf7dd8fafb9f5c3889e3b479895d43483cd23ec94d88ac1"
+}

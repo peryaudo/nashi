@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/locale_changes_symbols",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": "January"
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": "enero"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aea675ab679cc4b1b48dcdbef79d99d4c51fda8cfa989e486a9eca05896da1f7"
+}

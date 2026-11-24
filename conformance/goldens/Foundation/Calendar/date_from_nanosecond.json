@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_from_nanosecond",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 771638400.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bff31cecea9be5ab9aaf17161284ff4eef16ad07f6995e32f90b9d9b41b2b46b"
+}

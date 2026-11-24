@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_dateInterval",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0286042e5c7e5a770a438836095a2e88ec0ccfb77ea4148ba3f921481dc13a6c"
+}

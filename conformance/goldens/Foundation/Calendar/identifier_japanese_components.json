@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_japanese_components",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 236
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 15
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c30c0d548f9c8814ecf8bbb2b6ab5109aad6f722491691a5db458b33412229be"
+}

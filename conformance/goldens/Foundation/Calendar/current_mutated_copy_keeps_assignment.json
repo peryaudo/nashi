@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/current_mutated_copy_keeps_assignment",
+  "records": [
+    {
+      "key": "zone",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "fr_FR"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6323693a624ba2af09f6222c249ba92fc77810e7d222f619d1bbf52f2852f3ff"
+}

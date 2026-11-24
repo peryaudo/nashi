@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/monthSymbols_fr_FR",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d428bacf252b2d6c16d852db4947f0ba44e00198323630d36ae601b48919590e"
+}

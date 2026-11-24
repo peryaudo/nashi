@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_shortQuarterSymbols",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae4e952809dd4d8a516d525d3fa0231676ef16d59b9d26b3384b64392bfe7489"
+}

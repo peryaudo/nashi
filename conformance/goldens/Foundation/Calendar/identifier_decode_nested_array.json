@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/identifier_decode_nested_array",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d7d9be3953750623888d1d0b53d4297f87d584e9b47ed9956ec8cb448fc6189"
+}

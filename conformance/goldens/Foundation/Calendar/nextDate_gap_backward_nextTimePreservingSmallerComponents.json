@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/nextDate_gap_backward_nextTimePreservingSmallerComponents",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 763198200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f035a0960386d4d7b8e97c285065858fc07394aa4381086d0f6bff4d58c6c9a"
+}

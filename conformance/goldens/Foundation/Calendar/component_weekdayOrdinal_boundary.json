@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/component_weekdayOrdinal_boundary",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "487577b48a3a3a29b29d14c7f3f45b3d62d2c91ac5f1ac034e28f19f1d0f698c"
+}

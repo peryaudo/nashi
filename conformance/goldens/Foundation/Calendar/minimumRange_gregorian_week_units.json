@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Calendar/minimumRange_gregorian_week_units",
+  "records": [
+    {
+      "key": "weekOfYearLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "weekOfYearUpper",
+      "kind": "value",
+      "value": 53
+    },
+    {
+      "key": "weekOfMonthLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "weekOfMonthUpper",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "weekdayOrdinalLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "weekdayOrdinalUpper",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "yearForWeekOfYearLower",
+      "kind": "value",
+      "value": 140742
+    },
+    {
+      "key": "yearForWeekOfYearUpper",
+      "kind": "value",
+      "value": 140743
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5989b326e79b78746f2d70442f27deec83792b65f6f2baeda9db96c9aa6bf31"
+}

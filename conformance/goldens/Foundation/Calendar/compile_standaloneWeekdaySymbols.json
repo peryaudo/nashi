@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_standaloneWeekdaySymbols",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c64e0a248bedb1444853d8f8cd9e987397f4696919f1674a40bbf7114d82e8e"
+}

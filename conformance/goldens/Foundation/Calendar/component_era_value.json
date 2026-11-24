@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/component_era_value",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d9d1f4b470d6bce933c54e417edb8cafbd6b5427f44bb14c6556c1006ed3395"
+}

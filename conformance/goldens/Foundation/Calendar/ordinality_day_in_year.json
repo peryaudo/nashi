@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/ordinality_day_in_year",
+  "records": [
+    {
+      "key": "ordinal",
+      "kind": "value",
+      "value": 60
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e1116d19e84c745a525a6a68922d5cedecb0172389c16143f7f94cbd6e2922e"
+}

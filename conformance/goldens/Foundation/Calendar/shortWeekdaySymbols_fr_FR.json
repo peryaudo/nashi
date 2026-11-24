@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/shortWeekdaySymbols_fr_FR",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78a61911cf40504b038b90c69925fd8a787ecbffea06157409ab68bf82dcec4b"
+}

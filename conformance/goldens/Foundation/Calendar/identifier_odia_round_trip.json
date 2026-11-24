@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_odia_round_trip",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsOther",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01bcc71b7ef35f33d2ce77221c74474314e7c79e64a8b491cdac8acbaaa198bf"
+}

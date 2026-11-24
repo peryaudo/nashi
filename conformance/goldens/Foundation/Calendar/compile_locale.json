@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_locale",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9bfffe598895b9488134445e440fafd818d322631ea3d97f838ced7bf21007c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_matchesComponents_hour_minute_second",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eba649e278f3310978a1a3fa04d9e1b52a9a89d78646d39e449fce577d0e20b8"
+}

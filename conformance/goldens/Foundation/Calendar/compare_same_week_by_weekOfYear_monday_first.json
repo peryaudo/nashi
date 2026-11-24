@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compare_same_week_by_weekOfYear_monday_first",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": "ascending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19be354ada7dabce014d8bcc37b9d0182ced1f18a1214ac4cdd25850fdcde8e8"
+}

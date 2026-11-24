@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dates_byMatching_agrees_with_enumerateDates",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f722bb30b9418d181ff0e0865c6df4608c5c483a6e10b07d6f3d613bf07f1b53"
+}

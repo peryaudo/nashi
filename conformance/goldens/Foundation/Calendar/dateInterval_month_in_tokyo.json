@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateInterval_month_in_tokyo",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 772988400.0
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 2678400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b91ca016228529c779e10104fb44e909ff5ccb96dfc75706dbeb70b9cff6ad39"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/isDate_equalTo_adjacent_days_by_day_in_new_york",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "206432f03ebfba54f0bd27a29e8b196c6dd543ba9a180dee7ec06d7d41430dc3"
+}

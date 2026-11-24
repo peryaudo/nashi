@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dates_byAdding_value_can_be_iterated_twice",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e042bb4586d0bbeaa02e7ff699a1a9247b871e546b24e4ae25b2be012d49f5a0"
+}

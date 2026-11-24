@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_from_before_gregorian_reform",
+  "records": [
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 1582
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 27
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f845647879bd43780bae8c0fd7998f8c581b13c95cf9c722bc3643b5c87b87e"
+}

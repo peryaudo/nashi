@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/component_timeZone_only",
+  "records": [
+    {
+      "key": "zone",
+      "kind": "value",
+      "value": "America/New_York"
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04c59ad2f000abc92524c42c05a23422e9d2fe12734b0ef4fab5c7acbd9960a0"
+}

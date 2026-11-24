@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_kannada_components",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 1947
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 19
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c891f2a027aab79c7f392ce2fc5b527b6c0c794422038931041f8b2043e34c6"
+}

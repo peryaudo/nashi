@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_persian_round_trip",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsOther",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "edb1e2402dea883cf26015748061aaf4f3c6452dd51d643547a36f48aef06a0d"
+}

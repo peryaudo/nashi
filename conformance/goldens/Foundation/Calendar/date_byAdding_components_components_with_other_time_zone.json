@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_byAdding_components_components_with_other_time_zone",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 763232400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "919ff6e9d69d22e987d08f0de9a56f9cf4e535f526cd4994394059065ee421b2"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_coptic_round_trip",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsOther",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3771d6492383dbf599b09889994af953beefa865efcee0ea66fa141a209f44e"
+}

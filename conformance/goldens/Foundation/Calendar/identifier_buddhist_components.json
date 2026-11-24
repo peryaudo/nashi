@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_buddhist_components",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 2568
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 15
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8888969e15544c4f0e798f67a5ce1fd536d1ff5058c998f78d5fcae241bd7db8"
+}

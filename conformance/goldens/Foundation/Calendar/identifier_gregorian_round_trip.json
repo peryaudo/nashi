@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_gregorian_round_trip",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsOther",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dea02f29935dc3d5152109729b74441e3b5ac9feab8c2a848a593176e0a7e7e7"
+}

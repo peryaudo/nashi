@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_isDateInTomorrow",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a5bdbbdecbef9cec0d693d4101cb7edeeaf4ee3c662a1cbc0b11523c3828d20"
+}

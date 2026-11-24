@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/nextDate_gap_paris_nextTimePreservingSmallerComponents",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 764991000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da93c479abb06cf8922f41c5994f832787beb152eae0185299867a5e6965f0c3"
+}

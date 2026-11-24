@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/MatchingPolicy_encode_json",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[0,1,2,3]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c5db4fb5c4a80667b5f11f78b78793c308deb7d2ef463e13ede4cf3c6d3af1b"
+}

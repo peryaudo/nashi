@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dates_byMatching_start_already_matches",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [771757200.0, 771843600.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e93b226b0b5e09c573f2de982fcbd90e4b45115a816cb125ff0974520607af84"
+}

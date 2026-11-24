@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_from_japanese_era_change_day",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 236
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d51bb120a7e063180c940648537cb0cb8ef4f58ace92eadbe2d2a5273d78b35d"
+}

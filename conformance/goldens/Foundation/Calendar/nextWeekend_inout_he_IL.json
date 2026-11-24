@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/nextWeekend_inout_he_IL",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 771454800.0
+    },
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": 172800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7d771801a5840ba4fcdc7da751118e43e61674ed39f4c319606d21a5ebef3ba"
+}

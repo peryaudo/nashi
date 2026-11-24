@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_bySetting_result_matches_components",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce543a20462d6506bdee043f62652956846a789d8988842212e38d7b0b83a8b7"
+}

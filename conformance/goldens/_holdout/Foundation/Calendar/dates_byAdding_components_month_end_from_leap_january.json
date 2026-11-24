@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dates_byAdding_components_month_end_from_leap_january",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [730900800.0, 733579200.0, 736171200.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1dca2a24ce10993e636413e8eabab4c2563e2a08e37e87c303c822872b4230d9"
+}

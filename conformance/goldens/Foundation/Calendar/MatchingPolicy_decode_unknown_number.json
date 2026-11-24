@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/MatchingPolicy_decode_unknown_number",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb746ce057b5ec9e089efe16151c0fbd9415e5909db36d740780c2611a6714a7"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_gujarati_components",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 2081
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 19
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2650624260b7a9f8a0b46cdad829b9aea2f0fae200b00fd9f167e8ca9b30a91"
+}

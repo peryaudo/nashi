@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/range_hour_in_day",
+  "records": [
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": 24
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02f444d76e06b9a1cc4e0c14a64a8fdc1970bbcb6916b035863325c12963b4a0"
+}

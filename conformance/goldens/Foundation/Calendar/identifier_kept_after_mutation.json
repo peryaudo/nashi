@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/identifier_kept_after_mutation",
+  "records": [
+    {
+      "key": "isJapanese",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "844512f2be43b0ff27f24b750f1f952fcc5606b27950c699a97f667bc304223c"
+}

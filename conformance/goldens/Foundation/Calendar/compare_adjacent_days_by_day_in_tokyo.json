@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compare_adjacent_days_by_day_in_tokyo",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": "ascending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38a0d80b69f484296607c3124fe6c413403eabd550babc9bf0e64b2b82cb060c"
+}

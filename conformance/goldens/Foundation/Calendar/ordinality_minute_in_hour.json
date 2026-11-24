@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/ordinality_minute_in_hour",
+  "records": [
+    {
+      "key": "ordinal",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebbfe09cba319f03acea26f92f0b8ed39c5083e91afeda53309e86218c1eb887"
+}

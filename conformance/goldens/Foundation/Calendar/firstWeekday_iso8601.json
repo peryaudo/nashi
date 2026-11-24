@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/firstWeekday_iso8601",
+  "records": [
+    {
+      "key": "firstWeekday",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d472eb93497b33856488211e9a91cb40697fc5ae7c6d2af08cf9efbdf2691cee"
+}

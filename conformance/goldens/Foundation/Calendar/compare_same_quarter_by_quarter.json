@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compare_same_quarter_by_quarter",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": "ascending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c3cd0bef06ad8ac967acbf049cfab047dae05dcd1108f838aefeb7d683663c2"
+}

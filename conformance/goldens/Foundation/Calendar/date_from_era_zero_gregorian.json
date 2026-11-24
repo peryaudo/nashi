@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_from_era_zero_gregorian",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": -63145699200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3739e6081db05b89f0ddd6a7620bc17d243458fb3f077a5218e52cee8a0e7741"
+}

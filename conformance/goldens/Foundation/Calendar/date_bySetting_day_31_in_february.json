@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_bySetting_day_31_in_february",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 762480000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e31dd5937f294db62e38a0ae8d3734242d0f5c9046e634fafaed5776e1601dc7"
+}

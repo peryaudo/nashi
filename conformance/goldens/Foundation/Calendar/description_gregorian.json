@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/description_gregorian",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "gregorian (gregorian) locale: en_US time zone: GMT firstWeekday: 1 minDaysInFirstWeek: 1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "996ad2786a7634648dff5f5535fd43ca40bea01a7b356d8c9f536528253f8c87"
+}

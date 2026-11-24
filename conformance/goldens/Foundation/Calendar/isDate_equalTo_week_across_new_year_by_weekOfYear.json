@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/isDate_equalTo_week_across_new_year_by_weekOfYear",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7534f8ead20f2f3285272651bed40c40a269bbb3b675fb3f38d3bcb59fd0477"
+}

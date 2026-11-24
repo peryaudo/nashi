@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/enumerateDates_first_matches_nextDate",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "671dd76cc58c49ce7b97abb5863419932c826c433738e69d0898e056e467f711"
+}

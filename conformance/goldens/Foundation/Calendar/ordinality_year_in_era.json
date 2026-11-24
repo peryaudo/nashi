@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/ordinality_year_in_era",
+  "records": [
+    {
+      "key": "ordinal",
+      "kind": "value",
+      "value": 2025
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6f030e46b97ad8ad3304d1a7dff6dd0030ea5f4a448bb5895602ecaf630e41a"
+}

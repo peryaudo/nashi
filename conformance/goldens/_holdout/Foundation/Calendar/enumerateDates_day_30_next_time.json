@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/enumerateDates_day_30_next_time",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [759888000.0, 762480000.0, 764985600.0, 767664000.0]
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": [true, false, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c56f56d5910de398e877af3fbaf85c61a2ef60688fce040e3d88f2349a1be4db"
+}

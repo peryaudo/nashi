@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/nextWeekend_from_exact_weekend_start",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 772156800.0
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 172800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9344ed978bb6fe359adb47649edd4842e691c82d577db709090f857f17ec992f"
+}

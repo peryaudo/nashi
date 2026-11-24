@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/ordinality_day_in_day_same_unit",
+  "records": [
+    {
+      "key": "ordinal",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73e0ab45a109a829bee0ff11f3b758bfdd64b146dec6271ddd032b43c550d60c"
+}

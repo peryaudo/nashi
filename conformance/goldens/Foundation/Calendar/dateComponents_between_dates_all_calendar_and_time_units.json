@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_between_dates_all_calendar_and_time_units",
+  "records": [
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 15
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "minute",
+      "kind": "value",
+      "value": 54
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": 50
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0676526ad9045df1b7edb0ca3b93f02b7ce0b1c086ac81ac6bd402161982868"
+}

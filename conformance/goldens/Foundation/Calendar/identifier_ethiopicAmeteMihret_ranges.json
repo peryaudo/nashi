@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_ethiopicAmeteMihret_ranges",
+  "records": [
+    {
+      "key": "monthsLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": 31
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af115475949d6d1becdd635d57b67d72f67ed4a129d2deac9cd6733055ad5731"
+}

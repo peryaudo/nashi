@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Calendar/minimumRange_islamic_civil",
+  "records": [
+    {
+      "key": "monthLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthUpper",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "dayLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dayUpper",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "dayOfYearLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dayOfYearUpper",
+      "kind": "value",
+      "value": 355
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4be972f5d76ffb371b7946a55d865ec9aec691b9f6f1eacf1231d30fe98f1f7"
+}

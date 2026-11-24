@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/equal_different_time_zone",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd45c336a19c2d824894541b1146f0afd8223880b5a58124dd203165776be206"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/pmSymbol_de_DE",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": "PM"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fa92ecb13b075a3d82b05e1b04aef33007e253544c057ac334949e736fe239d"
+}

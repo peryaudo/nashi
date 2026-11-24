@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/component_year_boundary",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 2024
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58a8ef0b051e198f88bded669bfe5a9a2b945dae0a18591d5b29418b1cd273fc"
+}

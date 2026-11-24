@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/weekdaySymbols_ja_JP",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["日曜日", "月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3905ca3d37f6ab3594e8ffc1f72b47b56309e69c53703e99604e76d0575976e6"
+}

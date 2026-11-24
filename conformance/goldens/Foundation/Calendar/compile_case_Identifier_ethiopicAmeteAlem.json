@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_case_Identifier_ethiopicAmeteAlem",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0257ced8f21edefe954b81fa0ab87e132888a7035c7b5ee09986cd093740fdf2"
+}

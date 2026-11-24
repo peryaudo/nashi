@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Calendar/maximumRange_gregorian_week_units",
+  "records": [
+    {
+      "key": "weekOfYearLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "weekOfYearUpper",
+      "kind": "value",
+      "value": 54
+    },
+    {
+      "key": "weekOfMonthLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "weekOfMonthUpper",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "weekdayOrdinalLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "weekdayOrdinalUpper",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "yearForWeekOfYearLower",
+      "kind": "value",
+      "value": 140742
+    },
+    {
+      "key": "yearForWeekOfYearUpper",
+      "kind": "value",
+      "value": 144684
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2053f735d75f3268795ad24d98e60e8389a16a40a058fcb036c27e5b824ec841"
+}

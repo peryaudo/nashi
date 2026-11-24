@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_between_dates_year_for_week_of_year",
+  "records": [
+    {
+      "key": "yearForWeekOfYear",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "weekOfYear",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d394efaad72c4b1a36ca032f3fe5679b413de59780a5e87a6da5e0f3c87cb8ea"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_marathi_ranges",
+  "records": [
+    {
+      "key": "monthsLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": 31
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fceae004f3cab0e89217514a49d05b7a50ec2a765596063e16861dd5aecd567c"
+}

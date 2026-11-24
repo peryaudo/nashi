@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_chinese_ranges",
+  "records": [
+    {
+      "key": "monthsLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": 30
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba41588ca8d54dfddd83c69a8207c8468ad0b2087fcc12a74fcb898101f3d6c2"
+}

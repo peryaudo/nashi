@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/maximumRange_japanese_era",
+  "records": [
+    {
+      "key": "eraLower",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "eraUpper",
+      "kind": "value",
+      "value": 237
+    },
+    {
+      "key": "yearLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "yearUpper",
+      "kind": "value",
+      "value": 142665
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1bbc627125c0624a43a5697d5967a03ea8906f63feb5ff68ba6926fa14e978e9"
+}

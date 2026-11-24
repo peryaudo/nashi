@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_japanese_round_trip",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsOther",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19193a8a19de91891eb6a47a7143aab23f6f3c79c18c9b08d30c3220ab2f3cae"
+}

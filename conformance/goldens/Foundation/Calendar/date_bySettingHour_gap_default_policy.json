@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_bySettingHour_gap_default_policy",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 763196400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5fc8df997fa62d9355e7006ba7f10a1bc9d801852e1209ba161440275eac278"
+}

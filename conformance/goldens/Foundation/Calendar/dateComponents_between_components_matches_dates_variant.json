@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_between_components_matches_dates_variant",
+  "records": [
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 16
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e626f5203fa79beba17971282251ad080e0a676d2a5fbf14fda5384e25afcd9b"
+}

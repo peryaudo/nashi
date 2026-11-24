@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_isDate_inSameDayAs",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc9e778835c15ac0018e3e59c18f8d3f64ffaca3b5b1422c104b977ea9de23a6"
+}

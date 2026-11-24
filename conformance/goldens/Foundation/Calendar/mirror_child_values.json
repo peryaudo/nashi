@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/mirror_child_values",
+  "records": [
+    {
+      "key": "integers",
+      "kind": "value",
+      "value": {
+        "firstWeekday": 3,
+        "minimumDaysInFirstWeek": 5
+      }
+    },
+    {
+      "key": "kinds",
+      "kind": "value",
+      "value": {
+        "calendar": "other",
+        "firstWeekday": "Int",
+        "identifier": "Calendar.Identifier",
+        "locale": "Locale",
+        "minimumDaysInFirstWeek": "Int",
+        "timeZone": "TimeZone"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3bf92cfa0e15125f6b79d505b97cf504a205cae4ceee050d19f15872969fc8a"
+}

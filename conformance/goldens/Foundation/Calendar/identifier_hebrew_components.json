@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_hebrew_components",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 5785
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 19
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2764a3ba842d12d577205de03310cfb6fed884a422ca92afb279fb5bd743c760"
+}

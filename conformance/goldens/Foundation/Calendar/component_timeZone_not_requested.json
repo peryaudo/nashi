@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/component_timeZone_not_requested",
+  "records": [
+    {
+      "key": "zone",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": 22
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38c92ca9e8a842b627c17fafd6d64b8e5724098ecd4725a9a5a7f9a18af17f31"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_dangi_components",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 78
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 42
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dea4be51be9eef4173931c2ced7fde59f2963fa36784d15b5c27367ebf7de348"
+}

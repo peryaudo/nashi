@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/decode_round_trip_islamic",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameWeekSettings",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "040a47a43f805ea04cf5cf404c054f3583e4aaf12cc60a0769cd400ad98e94f3"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/ordinality_day_in_month_last",
+  "records": [
+    {
+      "key": "ordinal",
+      "kind": "value",
+      "value": 31
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ee634ca0c11fc24cda28b7e43872a096ce468eaf7abee7b1323d2810200db17"
+}

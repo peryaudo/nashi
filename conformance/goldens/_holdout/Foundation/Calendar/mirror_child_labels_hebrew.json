@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/mirror_child_labels_hebrew",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["identifier", "calendar", "locale", "timeZone", "firstWeekday", "minimumDaysInFirstWeek"]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea13687d01ef9ffc2bc5a567336863689d9eeda9d94e96ae1f48d23159527069"
+}

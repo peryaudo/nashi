@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/startOfDay_hebrew_calendar",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 771627600.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6521685672fc916f648fea52da53e9323680cef7c96b9a5dc82e5ec44a806169"
+}

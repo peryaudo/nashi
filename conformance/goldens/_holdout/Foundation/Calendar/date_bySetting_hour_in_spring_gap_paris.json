@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_bySetting_hour_in_spring_gap_paris",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 764989200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7591313dd0ee98bce9f7768f9171958877dbc07313a5d0ce092c9fd2364d288"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_chinese_components",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 78
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 42
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7a5bef0c0dafba9bf333b94e42a52f7aa9c29967bf6806ebfa95c6bbcb128d6"
+}

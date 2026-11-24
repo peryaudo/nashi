@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Calendar/minimumRange_chinese",
+  "records": [
+    {
+      "key": "monthLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthUpper",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "dayLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dayUpper",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "yearLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "yearUpper",
+      "kind": "value",
+      "value": 61
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8776b83ed54d97bc805ff3f72a45321a75d053337470d4419c8254686a829a4f"
+}

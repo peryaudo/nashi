@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/dateIntervalOfWeekend_inout_friday_he_IL",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 771454800.0
+    },
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": 172800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de12f0517f03148cb92a248759012a667b07270b5bb408063c2178256a20f36e"
+}

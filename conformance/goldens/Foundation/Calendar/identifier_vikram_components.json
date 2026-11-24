@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_vikram_components",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 2082
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0262e20e9aa78a2329d1fb7b6a852bd6c1a7b6ee5cdd4b186d6888d0c8d28583"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_from_week_year_boundary_us",
+  "records": [
+    {
+      "key": "weekOfYear",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "yearForWeekOfYear",
+      "kind": "value",
+      "value": 2025
+    },
+    {
+      "key": "weekOfMonth",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb36dcb3f89ef2b301f48a080442fce567f2dec5230d1532e0c29fc42ec528c6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_type_MatchingPolicy",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "296b9cd0a27774f0a2810112c9f73b928bcb3795f49d038f515af6de7a78da65"
+}

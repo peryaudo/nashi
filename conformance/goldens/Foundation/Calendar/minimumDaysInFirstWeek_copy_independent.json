@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/minimumDaysInFirstWeek_copy_independent",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb3a9bbd24f1d1494830c2219710b7a4f546f91bb1e3935c395e25330c9c42e4"
+}

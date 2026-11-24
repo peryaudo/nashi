@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dates_byMatching_range_ends_sequence",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [771757200.0, 771843600.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a61b729c4631507df81dc35babd0e1368d890a9e4927608e56b2db1438b88fc8"
+}

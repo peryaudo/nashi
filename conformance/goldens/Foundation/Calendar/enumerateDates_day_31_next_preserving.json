@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/enumerateDates_day_31_next_preserving",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [759974400.0, 762480000.0, 765072000.0, 767750400.0, 770342400.0]
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": [true, false, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5aa851c20184457e87e9fc099f7fc0f19c3aca59759c9d2c8f3d2d9a2962ed20"
+}

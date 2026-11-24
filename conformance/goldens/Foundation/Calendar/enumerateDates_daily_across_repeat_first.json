@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/enumerateDates_daily_across_repeat_first",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [783667800.0, 783754200.0, 783844200.0]
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99f1a6eec0f8ab7f1763bfa8c76c42d23db368457828cbd80daee46d304ca071"
+}

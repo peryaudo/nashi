@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/nextWeekend_matches_dateIntervalOfWeekend",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "133390b09e9ef5e660d9fe9ae78b29e1c30b366a713bcc6be8c9992b5d9bbd68"
+}

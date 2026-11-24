@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_bySetting_era",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4cf52bf92a7518ddec638e636da72012f7b9373709afd3df9d409327af5b05d2"
+}

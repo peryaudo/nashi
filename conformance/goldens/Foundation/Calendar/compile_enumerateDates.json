@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_enumerateDates",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8d765aec93801fe51a6bc4da81e3258306495cd20074f995ae2d5eede0e98dd"
+}

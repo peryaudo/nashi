@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_standaloneMonthSymbols",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ac90509bb75ca30c310895a73dce761e5a9ffb5aa054a258f9d2279f562f582"
+}

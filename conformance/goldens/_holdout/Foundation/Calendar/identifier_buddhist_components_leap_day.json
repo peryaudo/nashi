@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_buddhist_components_leap_day",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 2543
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 29
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e859b0f68a270e7137a4f56853b55d5ca4ee61a802b7cdb19f08ef47cfdba6bc"
+}

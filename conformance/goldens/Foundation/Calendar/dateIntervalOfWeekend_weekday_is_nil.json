@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateIntervalOfWeekend_weekday_is_nil",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a38a6e7e3c585326e625accdab99179aa5d13a218bf439c5502158dc4ded33b5"
+}

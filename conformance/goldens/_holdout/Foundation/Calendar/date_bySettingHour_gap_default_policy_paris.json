@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_bySettingHour_gap_default_policy_paris",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 764989200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68b5d5551fcf9f061de77cd4a1d276b7db374212ea8ff041d423e60c4fa44f60"
+}

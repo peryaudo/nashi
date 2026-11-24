@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_between_components_missing_fields_take_base_values",
+  "records": [
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "407d82bc6622613a83b44498221341a23f4240fc63d5527fd69eda3ad308e946"
+}

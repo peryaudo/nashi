@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_between_dates_minutes_only",
+  "records": [
+    {
+      "key": "minute",
+      "kind": "value",
+      "value": 1440
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6816574665ad84e6f9d6a7c1126d2b11baa3f39506af3eb663f36c949f3b8e3"
+}

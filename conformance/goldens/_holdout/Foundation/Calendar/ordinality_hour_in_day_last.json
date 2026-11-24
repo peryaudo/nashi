@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/ordinality_hour_in_day_last",
+  "records": [
+    {
+      "key": "ordinal",
+      "kind": "value",
+      "value": 24
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83c92ce2bcac3127e817399ecd963ac415a505a6f510507fbd9499b81a7c3bbb"
+}

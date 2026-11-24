@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/monthSymbols_index_by_month_component",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "June"
+    },
+    {
+      "key": "short",
+      "kind": "value",
+      "value": "Jun"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34220866b1d7f3da1cacbf2d065efae61d60e89feb1255f73844ce547c2dd5b5"
+}

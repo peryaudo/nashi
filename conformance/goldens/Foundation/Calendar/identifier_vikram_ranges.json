@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_vikram_ranges",
+  "records": [
+    {
+      "key": "monthsLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": 31
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bddf7d32c0be51da208ff9a9127c3882c140a1b6ecffd4300f2c6d596325d38"
+}

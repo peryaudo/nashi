@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/component_calendar_date_round_trip",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 771687930.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8ea43de942c10ef5fdd92f29c9e996ce3ee178d632565cc1315852ed48c0514"
+}

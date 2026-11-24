@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compare_same_day_by_day",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "090bd2412090195870b9930ea3057b3113879424fcdd865ebfcdef58835bee17"
+}

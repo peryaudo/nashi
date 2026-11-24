@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/Component_dictionary_key",
+  "records": [
+    {
+      "key": "minute",
+      "kind": "value",
+      "value": "m"
+    },
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea038a7e429232a2cbd7feaae0b062c1f7d8d58340cebdb0787d9acba17f597e"
+}

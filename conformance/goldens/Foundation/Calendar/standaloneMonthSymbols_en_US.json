@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/standaloneMonthSymbols_en_US",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62a6af4fe037961737b1d927565c484f02d556d26a9bab2f4fac56df54e4eba8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/isDateInTomorrow_year_1970",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9b0c10b52cf07ca17714ce6f501af3158b0901255d3c6d0577e23f0f668efe4"
+}

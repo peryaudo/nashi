@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/ordinality_weekdayOrdinal_in_month",
+  "records": [
+    {
+      "key": "ordinal",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ef49986fa03c1a1726a1201b5a759fadb511534a721f32435f322d533e4c5f5"
+}

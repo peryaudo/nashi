@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/longEraSymbols_en_US",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["Before Christ", "Anno Domini"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "529d38d8f1e2a93ba08c0601e226633469afb9f0442e1b4f140f1dfc222b08fb"
+}

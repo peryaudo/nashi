@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/quarterSymbols_en_US",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["1st quarter", "2nd quarter", "3rd quarter", "4th quarter"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74981b957df93508e70ef63a9eef410dc1e49e7f36422e0f31ccf05078410ef1"
+}

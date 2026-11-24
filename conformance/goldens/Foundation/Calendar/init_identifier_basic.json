@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/init_identifier_basic",
+  "records": [
+    {
+      "key": "isGregorian",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32c0f33f903c036fe29811b78971854e76a7165a8f670130a7d4e42b45e044dd"
+}

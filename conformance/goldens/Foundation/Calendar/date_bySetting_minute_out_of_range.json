@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_bySetting_minute_out_of_range",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49f55374b1e61520b968e75fc710846c252527967f3bb4887928dc9002eee4e1"
+}

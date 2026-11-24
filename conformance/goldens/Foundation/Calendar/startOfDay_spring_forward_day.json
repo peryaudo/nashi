@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/startOfDay_spring_forward_day",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 763189200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a33be9e8b15b13781b2962c2343f90a86c0e7d28ab484f3d2eb485e207fcfd8"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_ethiopicAmeteAlem_ranges",
+  "records": [
+    {
+      "key": "monthsLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": 31
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "543eef1f662f757c28aba2a65bb0e79cef60a3f7f784efa19e76d6c8c00e5572"
+}

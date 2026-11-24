@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_type_Identifier",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a64f233a7dcc48f3cd20ca0416616afc518ce5ca56e3ae93fd432bc6b08adc4f"
+}

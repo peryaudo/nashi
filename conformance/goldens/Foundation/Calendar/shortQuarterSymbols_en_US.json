@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/shortQuarterSymbols_en_US",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["Q1", "Q2", "Q3", "Q4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7fb782bd5c1fc3808e8c18c9fb8b61761360e375db7a06172f4eec2d0483eac3"
+}

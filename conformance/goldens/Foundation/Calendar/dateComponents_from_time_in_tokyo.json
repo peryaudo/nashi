@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_from_time_in_tokyo",
+  "records": [
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "minute",
+      "kind": "value",
+      "value": 30
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3db4923b6ef60084453d4c08d11f898780bd3999c0e7cfc2d0a77cd868589bb"
+}

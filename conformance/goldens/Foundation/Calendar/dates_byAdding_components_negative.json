@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dates_byAdding_components_negative",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [771080400.0, 770475600.0, 769870800.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea725ef7485b4feaefd4c5db0679959d61c930753d73e8d87a120b0da72301e7"
+}

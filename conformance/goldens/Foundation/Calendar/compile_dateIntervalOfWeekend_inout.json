@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_dateIntervalOfWeekend_inout",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5dd4388f2965e68b45ad1601efc390d2a14416909c0b260547fbd6bcf29883a6"
+}

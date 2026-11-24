@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateInterval_timeZone_unit",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9818cfe4bdadc2316bd77561509b215e65bb2c5562dbb043a38fced4cd08b38"
+}

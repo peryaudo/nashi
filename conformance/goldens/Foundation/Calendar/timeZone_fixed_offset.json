@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/timeZone_fixed_offset",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": 19800
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "minute",
+      "kind": "value",
+      "value": 30
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b75537d04c0ef95b0707ed672ca4f366b1a200ecf9196e48bf3e6f56510f5d2"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/component_year_republic_of_china",
+  "records": [
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 114
+    },
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "575c677e836d3243539d8f95e74300a1d8d4808151ca36bdcb222906d4896a02"
+}

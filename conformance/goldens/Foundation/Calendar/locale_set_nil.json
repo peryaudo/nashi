@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/locale_set_nil",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccf20e651552d701e91fc750eb9c7b3a34d738756ea1424be00ec26a08a25e06"
+}

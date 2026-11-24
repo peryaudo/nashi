@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_bangla_components",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 1432
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 31
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "499087004686ac5b5412d0e2c69a3be15d8fa9cb0343949c6ac71e592b98a625"
+}

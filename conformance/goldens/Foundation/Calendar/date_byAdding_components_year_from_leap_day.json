@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_byAdding_components_year_from_leap_day",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 762436800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a807b1e99ff443e3b356f268baa6a170b9898aa5f10b02016f3ea3260be5dc6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_bySetting_hour_midnight",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 771724800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfa4d07d8c48bb299344ef950509ef4e4f1d1fda53be499c29eec7f084eb5942"
+}

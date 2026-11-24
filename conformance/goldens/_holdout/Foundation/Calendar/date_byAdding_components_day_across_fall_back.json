@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_byAdding_components_day_across_fall_back",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 783795600.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cc930c57466cb3566df8defa88ee493d63c0335a6bb277462a86af68c3d2677"
+}

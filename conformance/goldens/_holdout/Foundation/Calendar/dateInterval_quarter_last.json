@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateInterval_quarter_last",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 780969600.0
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 7948800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2a02aab5b6c4ad6c13812314fad19c38eb2c5c7756421c5947f75ad335fc403"
+}

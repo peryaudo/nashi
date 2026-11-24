@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/description_interpolation",
+  "records": [
+    {
+      "key": "interpolated",
+      "kind": "value",
+      "value": "hebrew (hebrew) locale: he_IL time zone: Asia/Jerusalem firstWeekday: 1 minDaysInFirstWeek: 1"
+    },
+    {
+      "key": "sameAsDescription",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6eddbef430f2dfd8b9c65e16e01483486ece1b29afc9dcb131f9f464e7111f23"
+}

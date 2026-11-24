@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_timeZone",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffe5a1d93eddda9226dcf2203205e040344dba988d37d8e364ddbf10c36b75a6"
+}

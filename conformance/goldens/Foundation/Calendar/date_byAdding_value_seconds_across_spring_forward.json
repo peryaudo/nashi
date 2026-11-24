@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_byAdding_value_seconds_across_spring_forward",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 763232400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d15c68cba5ac4f776002d3282283cfb365894df9d211ca7660fb35c6ae54bf0"
+}

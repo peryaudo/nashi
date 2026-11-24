@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/range_nanosecond_in_second",
+  "records": [
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": 1000000000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df4b63e3a880d03eaa401d921e07d63d802542ca2f20d6983d38c840b6d19f5c"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/range_month_in_quarter",
+  "records": [
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c403575539e743b4913b980bb19671c137c6478294d54f5025c3c07ba9a821df"
+}

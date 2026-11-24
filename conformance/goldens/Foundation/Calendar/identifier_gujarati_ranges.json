@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_gujarati_ranges",
+  "records": [
+    {
+      "key": "monthsLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": 31
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1bc8ddf00dfe80d3e27288d9958ff5d55a184c55e495cdb95634e455e3930a5"
+}

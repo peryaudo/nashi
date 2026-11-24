@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/isDate_equalTo_by_yearForWeekOfYear",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45cf064acf4a22fedf873a22dc2e36422936c9f4bbfb1e3bedb0f22918e2849c"
+}

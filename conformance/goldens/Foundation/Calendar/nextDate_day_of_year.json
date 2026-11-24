@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/nextDate_day_of_year",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 794016000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d27e66e3c606cbd32e42ac981935d4c43b36ecc93cfbd84fa855a014241de90"
+}

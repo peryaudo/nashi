@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/ordinality_day_in_quarter",
+  "records": [
+    {
+      "key": "ordinal",
+      "kind": "value",
+      "value": 32
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b60655fc3d283f54c067ee0d7c6a6869291b82353633885960a0cae94d965ec3"
+}

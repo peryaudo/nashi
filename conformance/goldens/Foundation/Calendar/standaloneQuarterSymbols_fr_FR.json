@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/standaloneQuarterSymbols_fr_FR",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["1er trimestre", "2e trimestre", "3e trimestre", "4e trimestre"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ece69855a08aec5b486af8ffd821888dc7e868d63fa424d0ecc2627925f82d17"
+}

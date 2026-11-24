@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_islamicUmmAlQura_round_trip",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsOther",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e115e84ce6fa379c5975564300de55018a77a038f4ac08fd47f6b4277761bee"
+}

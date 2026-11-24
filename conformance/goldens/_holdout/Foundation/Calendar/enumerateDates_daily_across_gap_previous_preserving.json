@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/enumerateDates_daily_across_gap_previous_preserving",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [763111800.0, 763194600.0, 763281000.0]
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": [true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cd5f7fe23b651b63459544ef649f87d1fc020b356ed54efbb8750dc9e32588a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/isDate_equalTo_by_weekOfMonth",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "074ea8129eb7f1dd9ef510386bc8771e94ca91660b0d092bcd54e25a2084bb78"
+}

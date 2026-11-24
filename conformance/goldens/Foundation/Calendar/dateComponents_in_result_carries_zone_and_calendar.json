@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_in_result_carries_zone_and_calendar",
+  "records": [
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "zone",
+      "kind": "value",
+      "value": "Europe/Paris"
+    },
+    {
+      "key": "hasCalendar",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calendarZone",
+      "kind": "value",
+      "value": "Europe/Paris"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "579c2cc36d69fa4f5d0955820adbc8c6fac6a27bb464ac47d7a327f4e5c8b567"
+}

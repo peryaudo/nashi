@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateInterval_era",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": -63113904000.0
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 4398046511104.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "717f9e2de733fc974a4ef5214670f67eead9c764416ebd5f5b480ef15ab229ce"
+}

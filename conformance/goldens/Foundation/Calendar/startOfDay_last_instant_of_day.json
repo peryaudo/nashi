@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/startOfDay_last_instant_of_day",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 771638400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4257e719fc86ba0930e83e4620610f38c0aec50a26ee8fd8281c29ca8c923a7b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_veryShortWeekdaySymbols",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc4734168e22aace851046eba2402ba8a14f53c7618daf8591f4f306d8ee8fd9"
+}

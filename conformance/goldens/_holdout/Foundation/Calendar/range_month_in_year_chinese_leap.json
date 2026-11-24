@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/range_month_in_year_chinese_leap",
+  "records": [
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": 13
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccc15c42c563b7638c637e6cbfdbbbac9c041b6de7fd37a1f6deed4b5eba0413"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/component_era_boundary",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0f5a8b2fca8b2f024bb638eeea58cbeb3542dbace93a709e2988868684e98d5"
+}

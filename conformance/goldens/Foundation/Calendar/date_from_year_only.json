@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_from_year_only",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 757382400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "705b65d234b2d372f8716e01ba7eb989916ccc4c2a87a79866bfaa22ce4609dd"
+}

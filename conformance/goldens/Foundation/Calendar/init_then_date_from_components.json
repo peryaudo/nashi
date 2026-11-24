@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/init_then_date_from_components",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "841296e4c8fb53e720fdb2d5676d9dd8b33998806be8e0fe7a415213a60f94a7"
+}

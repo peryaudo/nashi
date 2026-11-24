@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/component_hour_value",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 13
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e2fe0c3c89d63f5de91b99c2e433616280804f92e636b9325a06b16abc2446d"
+}

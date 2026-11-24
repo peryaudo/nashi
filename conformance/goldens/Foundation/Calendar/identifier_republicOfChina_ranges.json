@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_republicOfChina_ranges",
+  "records": [
+    {
+      "key": "monthsLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": 31
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4881141cbad4b533035ba9038c9a36b6c5093eb6e0f2268a724eda55674f98aa"
+}

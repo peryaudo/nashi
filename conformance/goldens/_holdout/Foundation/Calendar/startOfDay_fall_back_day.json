@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/startOfDay_fall_back_day",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 783748800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73438dbfb62124aeb86dcac11b9115a21c54a5351f51c84cb54f84b900418797"
+}

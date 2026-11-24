@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dates_byAdding_value_zero_value",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [771685200.0, 771685200.0, 771685200.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1d8fd2bfd0edea0dcbedace5c89b3f701ad3acc9066d338ac752cd6bdb0bdb5"
+}

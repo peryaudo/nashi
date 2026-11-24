@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_ordinality",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf9f45b927d7625d82e084ba5a070a1d8dc453f32ff3956922d4ca5fe16570f7"
+}

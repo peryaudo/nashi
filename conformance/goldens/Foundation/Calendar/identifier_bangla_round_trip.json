@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_bangla_round_trip",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsOther",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d5fa1e75eb8a85cb29abdac0e14ee1a61875590ac32c923e44e098d5e9cebae"
+}

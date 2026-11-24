@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/range_day_in_year_islamic",
+  "records": [
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": 356
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96bad216ad9ed9b09a5b42867dfce9978931ffa386e1a8a9d1d43aac266082b2"
+}

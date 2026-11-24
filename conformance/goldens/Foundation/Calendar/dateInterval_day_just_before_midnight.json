@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateInterval_day_just_before_midnight",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 771552000.0
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 86400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3dd3e820f29f2d954058d0654e18e7dae509ced6f6e506eda923ba4daea9a62e"
+}

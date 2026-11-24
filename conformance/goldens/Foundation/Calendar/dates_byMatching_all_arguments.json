@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dates_byMatching_all_arguments",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [771724800.0, 772329600.0, 772934400.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cc44a31cdaa02066abb78d7a9fa8373876b015bd9ddf29af6ed9266e7d311aa"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_byAdding_value_year_japanese_calendar",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 583156800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5bf7b94f775dc0c05cb8310508cb61b96448e0a42a2a84cf8e30ba3eb45f2be"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/minimumDaysInFirstWeek_locale_en_GB",
+  "records": [
+    {
+      "key": "minimumDays",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0687b62b90b8da921092d8b0616d4c283602afe1d66c436199225aec057a085b"
+}

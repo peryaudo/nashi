@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_gregorian_iso8601_differ",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "islamicEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b31aa9ab6e8184b471b0473269adbad168486109d7ba12867ad5f6d77b35f8e3"
+}

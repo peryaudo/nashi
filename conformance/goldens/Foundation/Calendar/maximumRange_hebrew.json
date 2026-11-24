@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Calendar/maximumRange_hebrew",
+  "records": [
+    {
+      "key": "monthLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthUpper",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "dayLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dayUpper",
+      "kind": "value",
+      "value": 31
+    },
+    {
+      "key": "dayOfYearLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dayOfYearUpper",
+      "kind": "value",
+      "value": 386
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33f4c78a22873b41122fa810ab724b33a768bebb6bd2c99c265ea40cb6963902"
+}

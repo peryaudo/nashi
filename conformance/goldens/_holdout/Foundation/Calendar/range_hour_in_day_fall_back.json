@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/range_hour_in_day_fall_back",
+  "records": [
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": 24
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b58c699e5fba580f225fca024915928591058f1acb521ff56bfc45ac1250050a"
+}

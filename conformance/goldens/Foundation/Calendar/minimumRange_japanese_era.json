@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/minimumRange_japanese_era",
+  "records": [
+    {
+      "key": "eraLower",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "eraUpper",
+      "kind": "value",
+      "value": 237
+    },
+    {
+      "key": "yearLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "yearUpper",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3669855c07e6838bff2d3755a71355f4c4f2634248a93013d7a9e14a323d7435"
+}

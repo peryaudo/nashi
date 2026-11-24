@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/equal_utc_versus_gmt_identifier",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14202ddd2ee2a6fa5ed79ea3afd1778a58641726bf04991c6e689a891efad739"
+}

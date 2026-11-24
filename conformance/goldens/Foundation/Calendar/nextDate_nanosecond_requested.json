@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/nextDate_nanosecond_requested",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 771685210.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c3ceca2e50ea69c2c776b64f559aa64c8faaadcdbd0a6583f6c4fea630419b0"
+}

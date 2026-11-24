@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_amSymbol",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f65ff7690d6573aa90d1f296824dc21d5dc7a8b09e295f9223324b4b3e4bec97"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/nextWeekend_across_spring_forward",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 763102800.0
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 169200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39af71d961873b99ca5d4cf8b1d2ae445a2f831902b6c65c90c9467754029872"
+}

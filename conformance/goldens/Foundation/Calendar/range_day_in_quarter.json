@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/range_day_in_quarter",
+  "records": [
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": 93
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8bc86ff0fc7e6ab03cae1226734ff77918531ec6c14bc3da103394356e48597"
+}

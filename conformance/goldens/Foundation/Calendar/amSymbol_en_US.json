@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/amSymbol_en_US",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": "AM"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42cc66ffc0532a4d1c1cd22a80dcf89d53fe32d11b1faf17f11d081489c7eb21"
+}

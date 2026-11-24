@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_isDateInWeekend",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5291bdd3b20dd98c1d4ece9cd71e2b46fe198e6d5725c38ba169cb4e3fa30266"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_bySettingHour_gap_previous_preserving",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 763196400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f8194b44e64b8ae7c5bb48aa5e5edea8b9f7249cce2928a8a1668bf5c471cdc"
+}

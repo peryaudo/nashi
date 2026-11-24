@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/range_day_in_month_common_february",
+  "records": [
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": 29
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b95d8ab307e4af870b80050d07111c66ee8d20c6623990557a536cffb933a94f"
+}

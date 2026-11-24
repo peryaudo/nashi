@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_from_reference_date",
+  "records": [
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 2001
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2755c1d373b7950cd58d0ee73795fc1be4329d000351c2b40ed85483f1d77b02"
+}

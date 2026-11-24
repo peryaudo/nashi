@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_byAdding_components_weekday_ordinal_negative",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 770904000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6616eb6765b3664404f12fa81ece39a353e87fa028d21167d954ee5c035c2a4c"
+}

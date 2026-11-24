@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/component_minute_boundary",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 59
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32d0a5f59d2f8b7fa2285d1a3b411d75a3809b74d356805dac4c526f41ce34c4"
+}

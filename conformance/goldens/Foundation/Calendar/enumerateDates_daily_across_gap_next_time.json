@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/enumerateDates_daily_across_gap_next_time",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [763111800.0, 763196400.0, 763281000.0]
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": [true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9944238aa53a60cd282aa402e31d05bc223d376d41cb18323359367723036fb"
+}

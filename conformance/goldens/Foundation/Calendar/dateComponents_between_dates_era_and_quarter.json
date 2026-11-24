@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_between_dates_era_and_quarter",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "quarter",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 10
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cbb24d86a4dbe35c965bd8be576da507781079833268f9a4332651e5197cb0f"
+}

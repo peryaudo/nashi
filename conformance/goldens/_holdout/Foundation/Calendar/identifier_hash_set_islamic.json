@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/identifier_hash_set_islamic",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae8488837ce7782b4fa997245a249bf1d8864c8ed767f1a2866d50289472c6c4"
+}

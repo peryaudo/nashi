@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateInterval_second_with_fraction",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 771687930.0
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2168eda4430edaab62b9212ffe952e6c859b254672e3ba078847db2d529cca5c"
+}

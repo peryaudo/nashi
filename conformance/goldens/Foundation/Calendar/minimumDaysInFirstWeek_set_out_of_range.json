@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/minimumDaysInFirstWeek_set_out_of_range",
+  "records": [
+    {
+      "key": "afterEight",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "afterZero",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9834843e597610004d870519c04492113cedd9b02361c2f4fee9f6675700ffb6"
+}

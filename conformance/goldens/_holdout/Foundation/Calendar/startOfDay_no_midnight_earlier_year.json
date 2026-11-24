@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/startOfDay_no_midnight_earlier_year",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 529729200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c863e4e2994d2ef57e872a7d5f5c92b147d3bc261ca344d191783403aed9a4a"
+}

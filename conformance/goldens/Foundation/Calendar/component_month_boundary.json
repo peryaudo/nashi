@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/component_month_boundary",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 12
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2bab5d092692c41b23ffbb0740ddcb24a93f99635ff889d48fc56bf972869178"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_matchesComponents_one_field_differs",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc208fac77021b25241760a943d4f6f637191d6dd61cfba8b3426d5a6fcdace8"
+}

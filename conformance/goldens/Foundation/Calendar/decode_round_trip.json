@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/decode_round_trip",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameWeekSettings",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "778e14a0da3df85117df3c11b85d6346518e22d7577afe358317ec131fae604b"
+}

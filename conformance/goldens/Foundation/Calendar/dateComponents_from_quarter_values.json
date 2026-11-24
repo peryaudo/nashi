@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_from_quarter_values",
+  "records": [
+    {
+      "key": "quarter",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 11
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11dbf8ff9941f87097d963156ea5040a03ab5f72a10b246f179f3bcbf21de7b2"
+}

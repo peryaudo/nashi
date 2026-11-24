@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/component_weekday_value",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e40ddd058a861a4dd02ffd9523f78b3caf838ce5e570c62bf501c518c96742e"
+}

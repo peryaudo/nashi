@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/component_nanosecond_fraction",
+  "records": [
+    {
+      "key": "nanosecond",
+      "kind": "value",
+      "value": 500000000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb53efef642fc01364cf4486b0043d4b39e7cf9161e7c43145517b42a84a42a0"
+}

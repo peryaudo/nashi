@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_between_dates_one_second_short_of_a_day",
+  "records": [
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": 86399
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9191946feb20323c7950e63489569dd6563d0ff7249c43d91a6f0fb1bb039a2d"
+}

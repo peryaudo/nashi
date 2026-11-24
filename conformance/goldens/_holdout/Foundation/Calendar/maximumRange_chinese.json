@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Calendar/maximumRange_chinese",
+  "records": [
+    {
+      "key": "monthLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthUpper",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "dayLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dayUpper",
+      "kind": "value",
+      "value": 31
+    },
+    {
+      "key": "yearLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "yearUpper",
+      "kind": "value",
+      "value": 61
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7537e254ee820718675c38a4a5275a28aa6449d0dd16b80be35128a498af9b9"
+}

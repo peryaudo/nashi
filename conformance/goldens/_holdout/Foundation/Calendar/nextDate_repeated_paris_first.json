@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/nextDate_repeated_paris_first",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 783131400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77b82f10868c282f3c06b4998b5b9d9f11659686cdb685ee24706f9d4bddb1fe"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/symbols_standalone_differ_from_format",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "января"
+    },
+    {
+      "key": "standalone",
+      "kind": "value",
+      "value": "январь"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "374a7a8efac180d1b98ad8a7ba35019a7361d19650de89dbf75c5726789f37fa"
+}

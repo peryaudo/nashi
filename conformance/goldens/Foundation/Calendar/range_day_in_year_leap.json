@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/range_day_in_year_leap",
+  "records": [
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": 367
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "747c2c2454bca4eeb2fee40c05893cc6bae15b13935104c0cc640f4a148e4f8c"
+}

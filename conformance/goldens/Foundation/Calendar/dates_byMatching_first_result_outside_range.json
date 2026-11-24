@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dates_byMatching_first_result_outside_range",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc94fe45fccca905a038bcb393c73a6e068b9bb600e9fc5affad31999fa1d873"
+}

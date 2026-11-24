@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_from_era_japanese",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 578329200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f648bef8c0528750145469feb0c917426916e0253ed1f51c5829252bfa09179d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/locale_set_after_minimum_days",
+  "records": [
+    {
+      "key": "minimumDays",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df0341bfc5cdc1a06bba430fb085e89e6fff33bbddb0c3f32477f8cf410c9074"
+}

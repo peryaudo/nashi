@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/identifier_from_components_calendar",
+  "records": [
+    {
+      "key": "isCoptic",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "212483d98ed081857161bc728c12f1e98be7b33aaaf7cd91e4e4476d3cadb7cc"
+}

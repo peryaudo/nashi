@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/eraSymbols_buddhist_calendar",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["พ.ศ."]
+    },
+    {
+      "key": "long",
+      "kind": "value",
+      "value": ["พุทธศักราช"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6a3805424751b3b6c6ec4c778d639b98b439c57e8f559700623e98652898884"
+}

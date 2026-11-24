@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/ordinality_second_in_minute_last",
+  "records": [
+    {
+      "key": "ordinal",
+      "kind": "value",
+      "value": 60
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f62e4457aaa829359346a58c60168a99da07b8e3fefeb666d729a3490cd1099"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/eraSymbols_japanese_calendar_english",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 237
+    },
+    {
+      "key": "lastThree",
+      "kind": "value",
+      "value": ["Shōwa", "Heisei", "Reiwa"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f694ba9550687867a356a6e51516902cd2ebbba8fa7ba00e6d2c2d7d5bba5b7c"
+}

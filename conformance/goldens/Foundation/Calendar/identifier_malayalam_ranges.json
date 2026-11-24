@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_malayalam_ranges",
+  "records": [
+    {
+      "key": "monthsLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": 33
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45164cf16b3aaf5e59332279768b801624b7f939da62b314da613b27c6f51f88"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/RepeatedTimePolicy_encode_json",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[0,1]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09aea979ecfbcd4c36ea3e34f7e1981eeba741b08d2906109801d2de6da0cc7c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/nextDate_month_only",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 794016000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c36fef4dfdb1aa1d562934c98f9766209bfd4d512f14b9b10b2c0cc3843a9ab4"
+}
