@@ -48,8 +48,8 @@ a probe that dropped out of the table would never be judged:
 - a directory whose name ends in .swift, and a .swift name that is not a regular file (a FIFO, a
   socket, a device), neither of which is opened;
 - a name that ends in .swift in another case (.SWIFT, .Swift);
-- two directories or .swift names in one directory that differ only in case, because the oracle
-  builds on a file system that cannot hold both;
+- a directory or .swift name that differs only in case from another entry of its directory,
+  whatever kind that entry is, because the oracle builds on a file system that cannot hold both;
 - a .swift file that is not at <Module>/<Area>/<name>.swift, or whose module, area, or name holds
   anything but ASCII letters, digits, and `_`, or whose module or area does not start with a letter;
 - a source that cannot be opened, is over 16 MiB, or is not UTF-8;
@@ -117,8 +117,19 @@ def scan_tree(root, tree, holdout, errors):
         if entries is None:
             continue
         spellings = {}
+        candidates = set()
         for entry in entries:
             spellings.setdefault(entry.name.casefold(), []).append(entry.name)
+            try:
+                if entry.is_dir(follow_symlinks=False) or entry.name.lower().endswith(SUFFIX):
+                    candidates.add(entry.name.casefold())
+            except OSError:
+                pass
+        # One directory or .swift name among them is enough: its twin may be any kind of entry.
+        clashing = {key for key in candidates if len(spellings[key]) > 1}
+        for key in sorted(clashing):
+            errors.append("%s: the names %s differ only in case, and the oracle's file system cannot "
+                          "hold them together" % (shown, ", ".join(spellings[key])))
         for entry in entries:
             name = entry.name
             path = shown + "/" + name
@@ -135,11 +146,7 @@ def scan_tree(root, tree, holdout, errors):
             named_swift = name.lower().endswith(SUFFIX)
             if not directory_entry and not named_swift:
                 continue
-            twins = spellings[name.casefold()]
-            if len(twins) > 1:
-                if name == twins[0]:
-                    errors.append("%s: the names %s differ only in case, and the oracle's file system cannot "
-                                  "hold them together" % (shown, ", ".join(twins)))
+            if name.casefold() in clashing:
                 continue
             if directory_entry:
                 if named_swift:
@@ -669,6 +676,38 @@ class SelfTest(unittest.TestCase):
         self.put("conformance/probes/A/B/Notes.md", "x")
         self.put("conformance/probes/A/B/notes.md", "x")
         self.assertEqual([p.id for p in self.good()], ["A/B/c"])
+
+    def test_directory_or_probe_differing_only_in_case_from_a_passed_over_entry_is_an_error(self):
+        self.put("conformance/probes/Combine", "x")
+        self.put("conformance/probes/combine/Operators/a.swift")
+        self.assertEqual(self.only_error("conformance/probes: the names Combine, combine differ only in case"), [])
+        result = self.run_tool("--format", "json")
+        self.assertEqual((result.returncode, result.stdout), (1, ""))
+        self.assertIn("conformance/probes: the names Combine, combine differ only in case", result.stderr)
+        self.fresh()
+        self.put("conformance/probes/M/AREA", "x")
+        self.put("conformance/probes/M/Area/n.swift")
+        self.only_error("conformance/probes/M: the names AREA, Area differ only in case")
+        self.fresh()
+        self.put("conformance/probes/A/B/c.swift")
+        self.put("conformance/holdout/README", "x")
+        self.put("conformance/holdout/readme/X/y.swift")
+        self.only_error("conformance/holdout: the names README, readme differ only in case")
+        self.fresh()
+        self.put("conformance/probes/A/B/C.SWIFT.bak", "x")
+        self.put("conformance/probes/A/B/c.swift.BAK", "x")
+        self.put("conformance/probes/A/B/d.swift")
+        self.assertEqual([p.id for p in self.good()], ["A/B/d"])
+        self.fresh()
+        self.put("conformance/probes/A/B/c.swift")
+        os.mkfifo(os.path.join(self.root, "conformance/probes/A/b"))
+        self.only_error("conformance/probes/A: the names B, b differ only in case")
+        self.fresh()
+        self.put("conformance/probes/A/b/c.swift")
+        os.symlink("b", os.path.join(self.root, "conformance/probes/A/B"))
+        errors = self.bad("conformance/probes/A: the names B, b differ only in case")
+        self.assertEqual(len(errors), 2)
+        self.assertTrue(any("conformance/probes/A/B: a symbolic link" in e for e in errors))
 
     # Kinds of file-system entry (RULEBOOK R49).
 
