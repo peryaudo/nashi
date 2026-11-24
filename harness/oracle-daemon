@@ -5,7 +5,9 @@
 Processes the job files in <root>/oracle/queue/*.json in name order and writes
 <root>/oracle/results/<id>.json. Started on demand by harness/oracle-request;
 exits after 30 idle minutes. While the Mac is unreachable, jobs stay queued and
-harness/state/oracle-unreachable-since records when the outage began.
+harness/state/oracle-unreachable-since records when the outage began. The result of a run job that
+names a holdout probe is written below oracle/results/conformance/holdout/, and the result that
+every role may read only says where it is (PROMPT.md §7.4).
 
 Job kinds:
   ping  check that the Mac answers
@@ -50,6 +52,7 @@ CACHED_STATUSES = ("golden", "quarantined", "build_error", "crash", "timeout")
 CACHE_PUBLIC = os.path.join(ROOT, "oracle", "cache", "results")
 CACHE_HOLDOUT = os.path.join(ROOT, "oracle", "cache", "conformance", "goldens", "_holdout")
 SCRATCH = os.path.join(ROOT, "oracle", "cache", "conformance", "holdout", "scratch")
+HOLDOUT_RESULTS = os.path.join(RESULTS, "conformance", "holdout")
 # What the Mac needs of the requesting worktree (oracle/OracleHost/README.md, "--root").
 SYNCED = ("oracle/ORACLE_ENV.json", "oracle/run.sh", "oracle/OracleHost/run.py", "oracle/OracleHost/Sources",
           "tools/gen-registry", "api-docs", "conformance/ProbeKit/Sources", "conformance/probes",
@@ -97,8 +100,6 @@ def remote_raw(script, timeout=600, stdin=None, stdout=None, timeout_fails=False
         if timeout_fails:
             raise Refused(EXIT_FAILED, "the Mac did not finish within %ds" % timeout)
         raise Unreachable("timed out after %ds" % timeout)
-    except OSError as error:
-        raise Unreachable("ssh cannot be started (%s)" % type(error).__name__)
     err = proc.stderr.decode("utf-8", "replace")
     if proc.returncode == 255:
         raise Unreachable(err.strip()[-500:])
@@ -287,7 +288,17 @@ def cache_load(run, probe, environment):
         probe.fail("%s; remove oracle/cache/%s to run the probe again"
                    % (str(error).replace(path, "the entry"), os.path.relpath(path, os.path.join(ROOT, "oracle", "cache"))))
         return True
-    probe.status, probe.detail, probe.document, probe.screenshots = entry["status"], entry["detail"], document, shots
+    present = []
+    for key in shots:
+        try:
+            if not in_bucket(key):  # expired (PROMPT.md §7.8): the probe runs again, which captures it again
+                probe.cached = False
+                return False
+        except ValueError as error:
+            probe.screenshot_error = str(error)
+            break
+        present.append(key)
+    probe.status, probe.detail, probe.document, probe.screenshots = entry["status"], entry["detail"], document, present
     return True
 
 
@@ -312,10 +323,17 @@ def r2(arguments):
     return done.returncode, done.stdout.decode("utf-8", "replace").strip()[-500:]
 
 
+def in_bucket(key):
+    status, output = r2(["exists", key])
+    if status not in (0, 1):
+        raise ValueError("tools/r2 exists could not say whether %s is in the bucket (status %s): %s" % (key, status, output))
+    return status == 0
+
+
 def upload(body, key, scratch):
     """Puts one screenshot into the bucket unless the key is there already (PROMPT.md §7.8).
     The local copy exists only while tools/r2 reads it."""
-    if r2(["exists", key])[0] == 0:
+    if in_bucket(key):
         return
     path = os.path.join(scratch, "shot.png")
     try:
@@ -398,7 +416,7 @@ def settle(run, probe, entry, archive, members, environment, scratch):
     cache_store(probe, environment)
 
 
-def run_probes(run, job, scratch):
+def run_probes(run, job, scratch, seen):
     ids, worktree = request(run, job)
     os.makedirs(scratch)
     archive_path = os.path.join(scratch, "tree.tar")
@@ -411,6 +429,7 @@ def run_probes(run, job, scratch):
         if (public is None) == (holdout is None):
             raise Refused(EXIT_UNUSABLE, "%s the id %s" % ("no probe of the worktree has" if public is None else "both sets have a probe with", identifier))
         probes.append(Probe(identifier, public is None, holdout if public is None else public))
+    seen["holdout"] = any(probe.holdout for probe in probes)
 
     stopped = None
     fresh = [probe for probe in probes if not cache_load(run, probe, environment)]
@@ -466,12 +485,34 @@ def run_probes(run, job, scratch):
             "oracle_env_sha256": environment, "probes": [probe.entry() for probe in probes]}
 
 
+def held_back(job, result):
+    """Writes the result of a job that names a holdout probe where the hooks keep implementers
+    from reading, and returns what every role may read of it (PROMPT.md §7.4): the probes' ids
+    and whatever the Mac said, diagnostics and logs that quote their sources, stay in that file."""
+    relative = os.path.join("oracle", "results", "conformance", "holdout", job["id"] + ".json")
+    public = {"ok": result["ok"], "exit": result["exit"], "oracle_env_sha256": result["oracle_env_sha256"], "probes": [],
+              "result": RESULT_VERSION, "holdout_result": relative,
+              "error": None if result["error"] is None else "the job stopped; why is in the result %s" % relative}
+    try:
+        os.makedirs(HOLDOUT_RESULTS, exist_ok=True)
+        temporary = os.path.join(HOLDOUT_RESULTS, job["id"] + ".tmp")
+        with open(temporary, "w") as f:
+            json.dump(dict(result, id=job["id"], kind=job.get("kind")), f, indent=1)
+        os.rename(temporary, os.path.join(ROOT, relative))
+    except OSError as error:
+        del public["holdout_result"]
+        public.update(ok=False, exit=EXIT_FAILED,
+                      error="the result of a job with holdout probes cannot be written to %s (%s)" % (relative, type(error).__name__))
+    return public
+
+
 def job_run(job):
     scratch = os.path.join(SCRATCH, job["id"])
+    seen = {"holdout": False}
     try:
         shutil.rmtree(scratch, ignore_errors=True)
         os.makedirs(os.path.dirname(scratch), exist_ok=True)
-        result = run_probes(run_module(), job, scratch)
+        result = run_probes(run_module(), job, scratch, seen)
     except Refused as refused:
         result = {"ok": False, "exit": refused.status, "error": str(refused), "oracle_env_sha256": None, "probes": []}
     except Unreachable:
@@ -482,7 +523,7 @@ def job_run(job):
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
     result["result"] = RESULT_VERSION
-    return result
+    return held_back(job, result) if seen["holdout"] else result
 
 
 KINDS = {"ping": job_ping, "env": job_env, "run": job_run}

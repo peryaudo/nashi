@@ -19,6 +19,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import tempfile
 import time
 import unittest
 import unittest.mock
@@ -60,6 +61,9 @@ except FileNotFoundError:
 def stored(key):
     return os.path.join(state, "bucket", key)
 if len(args) == 2 and args[0] == "exists":
+    if "exists_status" in mode:
+        print("r2: the bucket did not answer")
+        sys.exit(mode["exists_status"])
     sys.exit(0 if os.path.isfile(stored(args[1])) else 1)
 if len(args) == 3 and args[0] == "put":
     if mode.get("put_fails"):
@@ -147,11 +151,24 @@ class DaemonCase(test_run.OracleRunCase):
         done = subprocess.run([os.path.join(worktree, "harness", "oracle-request"), "--timeout", str(timeout)] + list(arguments),
                               cwd=worktree, stdin=subprocess.DEVNULL, capture_output=True, env=self.environment, timeout=timeout + 60)
         self.stderr = done.stderr.decode()
+        self.stdout = done.stdout.decode()
         try:
-            self.result = json.loads(done.stdout.decode())
+            self.result = self.public = json.loads(self.stdout)
         except ValueError:
             self.fail("no result on standard output (status %d): %r\n%s%s" % (done.returncode, done.stdout[:500], self.stderr, self.daemon_log()))
+        if "holdout_result" in self.public:
+            # oracle/README.md, "Result": the result of a job that names a holdout probe is there.
+            with open(os.path.join(self.main, self.public["holdout_result"])) as f:
+                self.result = json.load(f)
         return done.returncode
+
+    def request(self, *arguments, **changed):
+        """harness/oracle-request with these variables changed; for requests that print no result."""
+        started = time.monotonic()
+        done = subprocess.run([os.path.join(self.root, "harness", "oracle-request"), "--timeout", "60"] + list(arguments), cwd=self.root,
+                              stdin=subprocess.DEVNULL, capture_output=True, env=dict(self.environment, **changed), timeout=120)
+        self.elapsed = time.monotonic() - started
+        return done
 
     def daemon_log(self):
         try:
@@ -529,6 +546,222 @@ class Screenshots(DaemonCase):
         self.assertNotIn("screenshot_error", self.probe_entry(self.a))
         self.assertEqual(self.images_outside_the_bucket(), [])
 
+    def puts(self):
+        return [c[2] for c in self.lines("r2.jsonl") if c[0] == "put"]
+
+    def test_a_cached_screenshot_that_left_the_bucket_is_captured_again(self):
+        self.assertEqual(self.ask(self.a), 0, self.stderr + self.daemon_log())
+        keys = self.keys(self.result["oracle_env_sha256"])
+        os.remove(self.bucket(keys[1]))  # what the 30-day rule does (PROMPT.md §7.8)
+        self.assertEqual(self.ask(self.a), 0, self.stderr + self.daemon_log())
+        entry = self.probe_entry(self.a)
+        self.assertEqual((entry["cached"], entry["screenshots"], len(self.launches()), self.sent()), (False, keys, 6, 2))
+        self.assertNotIn("screenshot_error", entry)
+        self.assertEqual(self.read(self.bucket(keys[1])), PNG + b"detail.v2 run 4")  # of the second three runs
+        self.assertEqual(self.puts(), keys + [keys[1]])
+        self.assertEqual(self.images_outside_the_bucket(), [])
+        self.assertEqual(self.ask(self.a), 0, self.stderr + self.daemon_log())
+        self.assertEqual((self.probe_entry(self.a)["cached"], len(self.launches()), self.puts()), (True, 6, keys + [keys[1]]))
+
+    def test_a_bucket_that_cannot_be_asked_is_an_error_and_not_an_absent_key(self):
+        self.assertEqual(self.ask(self.a), 0, self.stderr + self.daemon_log())
+        keys = self.keys(self.result["oracle_env_sha256"])
+        b = self.probe("UIKit/UIView/other_shot")
+        self.machine["probes"][b] = {"screenshots": ["main"]}
+        for status in (2, 7):
+            with self.subTest(status=status):
+                with open(os.path.join(self.state, "r2.json"), "w") as f:
+                    json.dump({"exists_status": status}, f)
+                said = r"^tools/r2 exists could not say whether %s is in the bucket \(status %d\): r2: the bucket did not answer$"
+                # Cached: the outcome is kept, nothing runs, and the job fails.
+                self.assertEqual(self.ask(self.a), 4, self.stderr + self.daemon_log())
+                entry = self.probe_entry(self.a)
+                self.assertEqual((entry["status"], entry["cached"], entry["screenshots"]), ("golden", True, []))
+                self.assertRegex(entry["screenshot_error"], said % (re.escape(keys[0]), status))
+                # New: nothing is uploaded over a key that may be there, and the probe is not cached.
+                self.assertEqual(self.ask(b), 4, self.stderr + self.daemon_log())
+                entry = self.probe_entry(b)
+                self.assertEqual((entry["status"], entry["cached"], entry["screenshots"]), ("golden", False, []))
+                self.assertRegex(entry["screenshot_error"], said % (r"shots/mac/[0-9a-f]{64}/%s/%s/main\.png" % (re.escape(b), self.sources[b]), status))
+                self.assertEqual(self.puts(), keys)
+        os.remove(os.path.join(self.state, "r2.json"))
+        launched = len(self.launches())
+        self.assertEqual(self.ask(self.a, b), 0, self.stderr + self.daemon_log())
+        self.assertEqual({p["id"]: p["cached"] for p in self.result["probes"]}, {self.a: True, b: False})
+        self.assertEqual((len(self.launches()), len(self.puts())), (launched + 3, 3))
+
+
+class HeldBack(DaemonCase):
+    """PROMPT.md §7.4: what a job says of a holdout probe is only where the hook keeps implementers from reading."""
+
+    MARKER = "zebra_marker_of_the_source"
+
+    def setUp(self):
+        super().setUp()
+        loader = importlib.machinery.SourceFileLoader("nashi_pretool_hook", os.path.join(REPO, ".claude", "hooks", "pretool.py"))
+        spec = importlib.util.spec_from_loader(loader.name, loader)
+        hook = importlib.util.module_from_spec(spec)
+        loader.exec_module(hook)
+        self.kept_from_implementers = hook.HOLDOUT_PATH
+        self.k = self.probe("Foundation/Data/kept_apart", held=True)
+
+    def exposed(self, text):
+        """The files of the repository and its worktrees that hold the text under a name the hook does not keep from implementers."""
+        found = []
+        for base, directories, names in os.walk(self.main):
+            directories[:] = [name for name in directories if name != ".git"]
+            for name in names:
+                path = os.path.join(base, name)
+                relative = os.path.relpath(path, self.main)
+                if os.path.isfile(path) and text.encode() in self.read(path) and not self.kept_from_implementers.search(relative):
+                    found.append(relative)
+        return found
+
+    def assert_held_back(self, status):
+        place = "oracle/results/conformance/%s/%s.json" % (HELD, self.public["id"])
+        self.assertEqual(self.public, {
+            "ok": False, "exit": status, "probes": [], "result": 1, "id": self.public["id"], "kind": "run", "holdout_result": place,
+            "oracle_env_sha256": self.public["oracle_env_sha256"],
+            "error": None if self.result["error"] is None else "the job stopped; why is in the result %s" % place})
+        self.assertRegex(place, self.kept_from_implementers)
+        self.assertEqual(json.loads(self.read(os.path.join(self.main, "oracle", "results", self.public["id"] + ".json"))), self.public)
+        self.assertEqual((self.result["id"], self.result["kind"], self.result["exit"], self.result["ok"]), (self.public["id"], "run", status, False))
+        for text in (self.MARKER, "kept_apart"):
+            self.assertNotIn(text, self.stdout + self.stderr)
+            self.assertEqual(self.exposed(text), [])
+        self.assertIn(self.MARKER.encode(), self.read(os.path.join(self.main, place)))
+
+    def test_the_diagnostics_of_a_holdout_probe_are_only_where_implementers_do_not_read(self):
+        a = self.probe("Foundation/Data/count")
+        self.machine["build_errors"] = {self.k: "cannot find '%s' in scope" % self.MARKER}
+        self.assertEqual(self.ask(a, self.k), 1, self.stderr + self.daemon_log())
+        self.assert_held_back(1)
+        self.assertIsNone(self.result["error"])
+        self.assertEqual({p["id"]: p["status"] for p in self.result["probes"]}, {a: "golden", self.k: "build_error"})
+        self.assertIn("cannot find '%s' in scope" % self.MARKER, self.probe_entry(self.k)["detail"])
+        self.assertEqual(self.read(self.golden_file(a)), document(a, self.sources[a], 1))
+        # From the cache it is the same.
+        self.assertEqual(self.ask(self.k), 1, self.stderr + self.daemon_log())
+        self.assert_held_back(1)
+        self.assertEqual((self.probe_entry(self.k)["cached"], self.sent()), (True, 1))
+
+    def test_what_stops_a_job_with_a_holdout_probe_is_only_there_too(self):
+        said = "OracleHost does not build: let %s = 1" % self.MARKER
+        path = os.path.join(self.root, "oracle", "run.sh")
+        coded = base64.b64encode(said.encode()).decode()  # so that the stand-in script does not hold the text itself
+        with self.subTest("the run stops with a message"):
+            self.fake_run({"error": "@"}, 4)
+            with open(path) as f:
+                script = f.read()
+            self.assertEqual(script.count('"@"'), 1)
+            with open(path, "w") as f:
+                f.write(script.replace("<<'NASHI_EOF'", "<<NASHI_EOF").replace('"@"', '"$(echo %s | base64 -d)"' % coded))
+            self.assertEqual(self.ask(self.k), 4, self.stderr + self.daemon_log())
+            self.assert_held_back(4)
+            self.assertEqual(self.result["error"], said)
+            self.assertEqual(self.probe_entry(self.k)["status"], "error")
+        with self.subTest("the run ends without a report"):
+            with open(path, "w") as f:
+                f.write("#!/bin/bash\necho %s | base64 -d >&2\nexit 9\n" % coded)
+            self.assertEqual(self.ask(self.k), 4, self.stderr + self.daemon_log())
+            self.assert_held_back(4)
+            self.assertRegex(self.result["error"], r"ended with status 9[^\n]*:\n%s$" % re.escape(said))
+            self.assertEqual(self.result["probes"], [])
+
+    def test_a_job_without_a_holdout_probe_has_its_result_in_one_place(self):
+        a = self.probe("Foundation/Data/count")
+        self.assertEqual(self.ask(a), 0, self.stderr + self.daemon_log())
+        self.assertNotIn("holdout_result", self.public)
+        self.assertEqual([p["id"] for p in self.public["probes"]], [a])
+        self.assertEqual(os.listdir(os.path.join(self.main, "oracle", "results")), [self.public["id"] + ".json"])
+        # A job that stops before its probes are looked up names none.
+        self.assertEqual(self.ask("Foundation/Data/absent"), 2, self.stderr + self.daemon_log())
+        self.assertNotIn("holdout_result", self.public)
+        self.assertRegex(self.public["error"], r"no probe of the worktree has the id Foundation/Data/absent")
+
+
+class QuotedRoot(DaemonCase):
+    def setUp(self):
+        real = tempfile.mkdtemp
+        with unittest.mock.patch.object(test_run.tempfile, "mkdtemp", lambda prefix: real(prefix="nashi-oracle'test-")):
+            super().setUp()
+        self.environment["ORACLE_REPO_DIR"] = real(prefix="nashi-oracle-mac-")  # the daemon's commands do not quote it
+        self.addCleanup(shutil.rmtree, self.environment["ORACLE_REPO_DIR"], True)
+
+    def test_the_daemon_starts_in_a_repository_whose_path_has_a_quote(self):
+        self.assertIn("'", self.main)
+        self.assertEqual(self.ask("--kind", "ping"), 0, self.stderr + self.daemon_log())
+        self.assertEqual((self.result["ok"], self.result["kind"]), (True, "ping"))
+
+
+class Starting(DaemonCase):
+    """A daemon that cannot start is a failure of the machinery (RULEBOOK R54), not a Mac that is away."""
+
+    def results(self):
+        directory = os.path.join(self.main, "oracle", "results")
+        return sorted(os.listdir(directory)) if os.path.isdir(directory) else []
+
+    def test_a_daemon_that_cannot_start_fails_the_request_and_leaves_no_job(self):
+        a = self.probe("Foundation/Data/count")
+        script = os.path.join(self.main, "harness", "env.sh")
+        good = self.read(script)
+
+        def write(data):
+            with open(script, "wb") as f:
+                f.write(data)
+
+        for name, make, changed, said in (
+                ("a retry interval that is no time", lambda: None, {"NASHI_ORACLE_RETRY_SECONDS": "soon"}, "NASHI_ORACLE_RETRY_SECONDS must be"),
+                ("an env.sh that fails", lambda: write(b"echo 'env.sh says no' >&2\nfalse\n"), {}, "env.sh says no"),
+                ("no env.sh", lambda: os.remove(script), {}, "harness/env.sh: No such file or directory")):
+            with self.subTest(name):
+                make()
+                done = self.request(a, **changed)
+                write(good)
+                self.assertEqual(done.returncode, 5, done.stderr.decode())
+                self.assertEqual(done.stdout, b"")
+                self.assertIn("oracle-request: RuntimeError: the oracle daemon ended with status 1 and none is running; the job was taken off the queue",
+                              done.stderr.decode())
+                self.assertIn(said, done.stderr.decode())
+                self.assertLess(self.elapsed, 30)
+                self.assertEqual((self.queued(), self.results(), self.sent()), ([], [], 0))
+                self.assertFalse(os.path.exists(os.path.join(self.main, "harness", "state", "oracle-unreachable-since")))
+        self.assertEqual(self.ask(a), 0, self.stderr + self.daemon_log())
+        self.assertEqual(self.read(self.golden_file(a)), document(a, self.sources[a], 1))
+
+    def test_a_daemon_that_cannot_start_does_not_fail_a_request_that_a_running_daemon_answers(self):
+        self.assertEqual(self.ask("--kind", "ping"), 0, self.stderr + self.daemon_log())
+        done = self.request("--kind", "ping", NASHI_ORACLE_RETRY_SECONDS="soon")
+        self.assertEqual(done.returncode, 0, done.stderr.decode() + self.daemon_log())
+        self.assertEqual(json.loads(done.stdout.decode())["ok"], True)
+        self.assertIn("NASHI_ORACLE_RETRY_SECONDS must be", self.daemon_log())
+
+    def test_an_ssh_that_cannot_be_started_fails_the_job_and_is_no_outage(self):
+        a = self.probe("Foundation/Data/count")
+        # A PATH with everything but ssh: one that fails to start in one directory is looked for in the next.
+        os.remove(os.path.join(self.bin, "ssh"))
+        rest = os.path.join(self.tmp, "path-without-ssh")
+        os.mkdir(rest)
+        for directory in self.environment["PATH"].split(os.pathsep)[1:]:
+            for name in os.listdir(directory) if os.path.isdir(directory) else []:
+                if name != "ssh" and not os.path.lexists(os.path.join(rest, name)):
+                    os.symlink(os.path.join(directory, name), os.path.join(rest, name))
+        found = self.environment["PATH"]
+        self.environment["PATH"] = self.bin + os.pathsep + rest
+        marker = os.path.join(self.main, "harness", "state", "oracle-unreachable-since")
+        self.assertEqual(self.ask("--kind", "ping", timeout=30), 1, self.stderr + self.daemon_log())
+        self.assertEqual(self.result["ok"], False)
+        self.assertRegex(self.result["error"], r"^FileNotFoundError: .*ssh")
+        self.assertEqual((self.queued(), os.path.exists(marker)), ([], False))
+        self.assertEqual(self.ask(a, timeout=30), 4, self.stderr + self.daemon_log())
+        self.assertRegex(self.result["error"], r"^the run job failed: FileNotFoundError: .*ssh")
+        self.assertEqual((self.queued(), os.path.exists(marker)), ([], False))
+        with open(os.path.join(self.bin, "ssh"), "w") as f:
+            f.write(FAKE_SSH)
+        os.chmod(os.path.join(self.bin, "ssh"), 0o755)
+        self.environment["PATH"] = found
+        self.assertEqual(self.ask(a), 0, self.stderr + self.daemon_log())
+
 
 class Requests(DaemonCase):
     def assert_refused(self, status, pattern):
@@ -770,6 +1003,12 @@ class Units(unittest.TestCase):
             self.assertIn("did not finish within 5s", str(raised.exception))
             with self.assertRaises(self.daemon.Unreachable):
                 self.daemon.remote_raw("true", timeout=5)
+        # An ssh that cannot be started is a fault of this machine, which waiting does not clear.
+        with unittest.mock.patch.dict(os.environ, {"ORACLE_HOST": "fake-mac", "ORACLE_REPO_DIR": "/nowhere"}), \
+                unittest.mock.patch.object(self.daemon.subprocess, "run", side_effect=PermissionError(13, "Permission denied", "ssh")):
+            with self.assertRaises(PermissionError):
+                self.daemon.remote_raw("true", timeout=5)
+        self.assertFalse(issubclass(PermissionError, self.daemon.Unreachable))
         self.assertFalse(issubclass(self.daemon.Refused, self.daemon.Unreachable))
         self.assertIn("timeout_fails=True", self.source().split("def on_mac")[1].split("REMOTE_RUN")[1].split("\n")[0])
 
