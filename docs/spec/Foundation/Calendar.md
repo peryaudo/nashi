@@ -299,8 +299,11 @@ Settings
   `firstWeekday_iso8601`, `minimumDaysInFirstWeek_locale_en_US`,
   `minimumDaysInFirstWeek_locale_en_GB`, `minimumDaysInFirstWeek_locale_de_DE`,
   `minimumDaysInFirstWeek_iso8601`.
-- Values outside 1...7: `firstWeekday_set_out_of_range`,
-  `minimumDaysInFirstWeek_set_out_of_range`.
+- Values outside 1...7: `firstWeekday_set_out_of_range` (8),
+  `firstWeekday_set_zero_after_valid`, `firstWeekday_set_negative_after_valid`,
+  `minimumDaysInFirstWeek_set_out_of_range`. The three `firstWeekday` probes first assign a
+  valid value that is neither the locale's default nor what wrapping or clamping would give, so
+  that "ignored", "reset to the default", "wrapped", and "clamped" each record another number.
 - What the two week settings change (week intervals, week numbers, the week-numbering year,
   week of month) and what they leave alone: `firstWeekday_changes_week_interval`,
   `firstWeekday_changes_week_of_year`, `firstWeekday_does_not_change_weekday`,
@@ -312,7 +315,10 @@ Settings
 - `current` and `autoupdatingCurrent`, as far as the answer does not depend on the user's
   settings: `autoupdatingCurrent_equals_itself`, `autoupdatingCurrent_not_equal_to_current`,
   `autoupdatingCurrent_mutated_copy`, `current_equals_itself`,
-  `current_mutated_copy_keeps_assignment`.
+  `current_mutated_copy_keeps_assignment`. `autoupdatingCurrent_mutated_copy` assigns a
+  `firstWeekday` computed to differ from the one the calendar has, so the assignment cannot
+  coincide with the device's setting, and records only whether it was kept and whether the copy
+  still equals an autoupdating calendar.
 
 Symbols
 - The symbols for locales other than English, where the pages give no values:
@@ -343,7 +349,9 @@ Ranges, ordinality, intervals
 - The interval of each component, including those that are not spans of time, and days and hours
   at daylight-saving changes: `dateInterval_weekday`, `dateInterval_weekdayOrdinal`,
   `dateInterval_quarter`, `dateInterval_era`, `dateInterval_nanosecond`,
-  `dateInterval_calendar_unit`, `dateInterval_timeZone_unit`, `dateInterval_dayOfYear`,
+  `dateInterval_calendar_unit`, `dateInterval_timeZone_unit`,
+  `dateInterval_isLeapMonth_unit_chinese_leap_month`, `dateInterval_isRepeatedDay_unit`,
+  `dateInterval_dayOfYear`,
   `dateInterval_yearForWeekOfYear`, `dateInterval_day_spring_forward`,
   `dateInterval_day_fall_back`, `dateInterval_hour_repeated_first`.
 - Whether the `inout` forms leave their arguments alone when they fail:
@@ -435,8 +443,11 @@ Searching
   `nextDate_gap_nextTime`, `nextDate_gap_nextTimePreservingSmallerComponents`,
   `nextDate_gap_previousTimePreservingSmallerComponents`, `nextDate_gap_strict`,
   `nextDate_gap_backward_nextTimePreservingSmallerComponents`,
-  `nextDate_gap_backward_previousTimePreservingSmallerComponents`, `nextDate_day_31_next_time`,
+  `nextDate_gap_backward_previousTimePreservingSmallerComponents`,
+  `nextDate_gap_backward_strict_paris`, `nextDate_gap_backward_nextTime_paris`,
+  `nextDate_day_31_next_time`,
   `nextDate_day_31_strict`, `nextDate_february_29_next_time`, `nextDate_february_29_strict`,
+  `nextDate_february_29_backward_strict_from_2023`,
   `nextDate_february_29_previous_preserving`, `nextDate_february_29_next_preserving`,
   `enumerateDates_day_31_next_time`, `enumerateDates_day_31_strict`,
   `enumerateDates_day_31_previous_preserving`, `enumerateDates_day_31_next_preserving`.
@@ -530,7 +541,7 @@ Conformances of `Calendar` (no member pages)
 
 ## Probes
 
-1144 probes: 936 public and 208 holdout (18.2%).
+1151 probes: 943 public and 208 holdout (18.1%).
 
 - 129 compile probes (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names each under
   `compileProbe`): one per type, case, and member, and one per type for its conformances. A
@@ -544,8 +555,14 @@ Conformances of `Calendar` (no member pages)
   interaction). Defaulted parameters are left out in at least one behavior probe of each method
   that has them, since a function type cannot show a default.
 - The holdout repeats the public groups with other inputs (other identifiers, locales, time
-  zones, dates, components, and coded shapes) and observes no behavior that the public set does
-  not.
+  zones, dates, components, and coded shapes). The review of this unit found three holdout
+  behaviors without a public probe (a backward `.strict` search, a backward `.nextTime` search
+  at a gap, and `dateInterval(of:for:)` for `.isLeapMonth`); the public probes
+  `nextDate_gap_backward_strict_paris`, `nextDate_gap_backward_nextTime_paris`,
+  `nextDate_february_29_backward_strict_from_2023`,
+  `dateInterval_isLeapMonth_unit_chinese_leap_month`, and
+  `firstWeekday_set_negative_after_valid` now observe them with other inputs. No file-by-file
+  proof exists that nothing else is observed only in the holdout.
 
 Conventions: every probe names its calendar, time zone, and locale explicitly. Instants are
 written as seconds since the reference date with the UTC time in a comment, and recorded the
