@@ -131,7 +131,8 @@ def cmd_list(limit):
         # Without paths nothing can be ruled out for a task, so it is treated as critical.
         critical = item["critical"] or is_critical(paths, globs) or (item["kind"] != "area" and not paths)
         sampled = not critical and int(hashlib.sha256(item["id"].encode()).hexdigest(), 16) % 10 == 0
-        reviewers = 2 if critical or item["trial"] or item["sendback"] or module in two or sampled else 1
+        # One reviewer at most, by the human's instruction (PROMPT_AMENDMENTS.md item 23).
+        reviewers = 1
         entry = attempts.get(item["id"], {})
         out.append({"kind": item["kind"], "id": item["id"], "module": module, "workflow": WORKFLOW[item["kind"]], "paths": paths,
                     "critical": critical, "reviewers": reviewers, "sampled": sampled and reviewers == 2 and not (item["trial"] or item["sendback"] or module in two),

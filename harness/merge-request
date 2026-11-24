@@ -7,7 +7,7 @@ Usage (inside a shard worktree):
 
 Only the commits of the unit (trailer "Item: <id>", see harness/item) are replayed onto
 main inside the dedicated worktree .worktrees/merge-queue. There, in order:
-  1. a unit that touches a critical path must have had two reviewers (PROMPT.md §4.4.2);
+  1. (withdrawn: one reviewer is the maximum everywhere, PROMPT_AMENDMENTS.md item 23);
   2. `make check` must pass (it includes the pass-count ratchet);
   3. with --area, the conformance gate `tools/conform --gate --holdout --filter <area>` must pass.
 Only then is main fast-forwarded. Requests are serialized by a lock; a rejection leaves main untouched.
@@ -216,9 +216,6 @@ def attempt(root, wt, item, reviewers, area):
                         (pick.stdout + pick.stderr)[-2000:])
     files = [f for f in git(mq, "diff", "--name-only", "--no-renames", "-z", "main", "HEAD").stdout.split("\0") if f]
     critical = critical_files(root, files)
-    if critical and reviewers < 2:
-        return sendback("critical-path files were changed with fewer than two reviewers; mark the BACKLOG line critical and redo",
-                        "\n".join(printable(p) for p in critical))
     if not files:
         return sendback("the unit's commits cancel out; there is nothing to merge")
     check = subprocess.run(["make", "-C", mq, "check"], text=True, capture_output=True)
