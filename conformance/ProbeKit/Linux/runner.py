@@ -20,6 +20,7 @@ import stat
 import subprocess
 import sys
 import threading
+import time
 
 PLAN_VERSION = 1
 RESULT_SCHEMA = 1
@@ -49,6 +50,10 @@ DEFAULT_TIMEOUT = 10.0
 # Set by tools/conform for the judges' own tests, which never build or run the repository's probes.
 SELFTEST = "NASHI_CONFORM_SELFTEST"
 MAX_BUILD_LOG = 64 * 1024 * 1024
+# What one run may spend on finding the probes that do not compile: builds asked for, and seconds
+# from the first of them until another may be asked for.
+MAX_BUILDS = 200
+MAX_BUILD_SECONDS = 3600.0
 COLOR = re.compile(r"\x1b\[[0-9;]*m")
 DIAGNOSTIC = re.compile(r"(?P<file>[^:\s][^:]*):(?P<line>\d{1,9}):(?P<column>\d{1,9}): (?P<severity>error|warning): (?P<message>.*)\Z")
 PLAN_PROBES = 500
@@ -271,6 +276,9 @@ class Runner:
     self_timeout = 0.3
     # The time each of the other probes of the self-check may run, whatever --timeout says.
     self_check_timeout = DEFAULT_TIMEOUT
+    max_builds = MAX_BUILDS
+    max_build_seconds = MAX_BUILD_SECONDS
+    clock = staticmethod(time.monotonic)
 
     def __init__(self, root, gateway=None, registry=None, limiter=None, host=None):
         self.root = os.path.abspath(root)
@@ -290,6 +298,9 @@ class Runner:
         self.results = os.path.join(self.sealed, "results")
         self.public_results = os.path.join(self.root, *self.work_parts, "results")
         self.launches = 0
+        self.builds = 0
+        self.build_started = None
+        self.left_out = (0, 0)
         self.environment = None
 
     # ---- files the runner owns ----
@@ -580,7 +591,18 @@ class Runner:
 
     def request_build(self):
         """Asks the build daemon for a build. Returns None when it succeeded, otherwise the
-        diagnostics of the failed build."""
+        diagnostics of the failed build. A run asks for no more builds than its budget allows:
+        a failed build names few of the probes that do not compile, so a cause shared by many
+        probes would otherwise be found one build at a time, with the lock held."""
+        now = self.clock()
+        if self.build_started is None:
+            self.build_started = now
+        if self.builds >= self.max_builds or now - self.build_started > self.max_build_seconds:
+            raise Stop(FAILED, "the build still fails after %d builds in %d seconds, with %d of the %d probes left out so far because they do not "
+                               "compile; one run asks for at most %d builds and for none after %d seconds. The probes found are kept, so the "
+                               "next run goes on from them; when that many probes do not compile, look for a cause they share"
+                       % (self.builds, now - self.build_started, self.left_out[0], self.left_out[1], self.max_builds, self.max_build_seconds))
+        self.builds += 1
         status, out, err = self.tool(self.gateway + ["--json"], 4000, cwd=self.root)
         if status == 4:
             raise Stop(FAILED, "the build daemon did not answer")
@@ -693,10 +715,12 @@ class Runner:
         excluded = self.cached_exclusions(signature, probes)
         # The compiler stops at the first sources it cannot compile, so a failed build names
         # some of the probes that do not compile, not all of them. Every failed round leaves
-        # out at least one probe that was staged, so the rounds end; what a round found is
-        # kept at once, so a run that is stopped does not have to find it again.
+        # out at least one probe that was staged; request_build ends a run that asks for more
+        # builds than its budget. What a round found is kept at once, so a run that is stopped
+        # does not have to find it again.
         while True:
             staged = [probe for probe in probes if probe.id not in excluded]
+            self.left_out = (len(excluded), len(probes))
             token, answer, blamed, stray = self.attempt(staged + own)
             if answer is None:
                 break
@@ -704,6 +728,10 @@ class Runner:
                 raise self.outside(own, answer, blamed, stray)
             excluded.update(blamed or self.culprit(staged, own, stray))
             self.remember(signature, excluded)
+            # Counts only: a line of standard error names no probe (R56).
+            sys.stderr.write("conform: build %d failed; %d of %d probes are left out so far because they do not compile\n"
+                             % (self.builds, len(excluded), len(probes)))
+            sys.stderr.flush()
         self.remember(signature, excluded)
         try:
             mode = os.stat(self.host).st_mode

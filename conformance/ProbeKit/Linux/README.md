@@ -47,7 +47,7 @@ sets. The comparator then judges the directory the run wrote, in place of `.buil
    hashed for `source_sha256`. Whatever else lies in the stage is removed.
 5. Asks the build daemon for a build. When it fails, every probe with an error diagnostic in its
    staged source or in its row of the table is `build_error` with those diagnostics, and the build
-   is asked for again without them, at most 16 times. When the compiler places the errors in no
+   is asked for again without them, within the budget of builds stated below. When the compiler places the errors in no
    probe (a declaration of a probe that meets one outside its file, an error of the linker), the
    build is asked for with the runner's own probes alone: if that fails too, the failure is not
    the probes' and ends the run; otherwise the probe that causes it is searched for by halving
@@ -76,11 +76,19 @@ and written again.
 
 The compiler stops at the first sources it cannot compile, so one failed build names some of the
 probes that do not compile and not all of them, and how many it names depends on how its jobs
-were scheduled (on main, 29 such probes among 3,452 took 14 failed builds in one run and more
-than 16 in another). The runner therefore builds again for as long as a failed build leaves out
-a probe that was staged, which is at most once for every probe, and has no other limit on the
-number of builds; it writes `excluded.json` after every failed build, so a run that is stopped
-keeps what it found.
+were scheduled. The runner therefore builds again for as long as a failed build leaves out a
+probe that was staged, and writes `excluded.json` after every failed build, so a run that is
+stopped keeps what it found. After every failed build it prints one line on standard error with
+the number of builds asked for and the number of probes left out so far, and no name.
+
+One run asks for at most 200 builds, counting those of the search by halving, and for none once
+3600 seconds have passed since it asked for the first; a build already asked for is waited for.
+A run that needs more ends with status 3 and a message that gives the builds asked for, the
+seconds, the number of probes left out so far, and both limits. The next run goes on from the
+probes the stopped one kept, as long as no source has changed. The budget bounds what a cause
+shared by many probes costs (a ProbeKit name every probe calls, say, would otherwise take one
+build for every few probes, with `runner.lock` and the merge queue held); it is not a limit on
+how many probes may fail to compile.
 
 The tests of the judges never build or run the repository's probes: `tools/conform` runs them
 with `NASHI_CONFORM_SELFTEST` set, and a runner that was given no stand-in for
