@@ -14,9 +14,10 @@ PROMPT_AMENDMENTS.md item 17 says that only a judged failure (sendback) counts a
 ADR-0014 and harness/CYCLE.md step 7 say what the status refused means.
 
 WorkflowCommitCheckTest covers what task-loop, area-loop, and burndown do before review: a unit whose
-implementer committed nothing, or whose `harness/item diff` is empty, is lost before any reviewer is
-launched, and the fixer is told to report a must-fix finding outside the unit. The command the
-workflows give the helper is taken from the prompt and run against the real harness/item.
+implementer committed nothing, or whose `harness/item diff` is empty or holds no commit of this
+implementer, is lost before any reviewer is launched, and the fixer is told to report a must-fix
+finding outside the unit. The workflows list the unit's commits before and after the implementer; the
+command they give the helper is taken from the prompt and run against the real harness/item.
 """
 import importlib.machinery
 import importlib.util
@@ -144,8 +145,18 @@ NO_JSON = {"printedJson": False, "merged": False, "status": "lost", "judged": Fa
 # Every status a workflow can return besides those of the merge stage.
 OTHER_STATUSES = {"task-loop": set(), "burndown": set(), "compile-fix": set(), "area-loop": {"waiting-for-oracle"}, "rule-amend": {"no-change"}}
 MERGE_STATUSES = {"merged", "sendback", "lost", "refused"}
-# What the helper relays when `harness/item diff <unit> | wc -c` printed a positive count.
-HAS_DIFF = {"counted": True, "diffBytes": 4096}
+# Commit names as `harness/item commits <unit>` prints them.
+EARLIER = "a" * 40
+NEW = "b" * 40
+
+
+def listed(*names):
+    """What the helper relays when harness/item commits exited with 0 and printed these names."""
+    return {"exitStatus": 0, "commits": list(names)}
+
+
+# The unit held no commit before its implementer ran and holds one after it.
+HAS_DIFF = [["commits before ", listed()], ["commits after ", listed(NEW)]]
 
 
 def per_workflow(test):
@@ -172,7 +183,7 @@ class WorkflowMergeTest(unittest.TestCase):
     def run_workflow(self, name, merge):
         """Returns (the unit's result, the labels and prompts of the agents launched, the merge schema)."""
         args, answers, is_list = CASES[name]
-        answers = answers + [["merge ", merge], ["revert ", {"ok": True}], ["diff ", HAS_DIFF]]
+        answers = answers + [["merge ", merge], ["revert ", {"ok": True}]] + HAS_DIFF
         proc = subprocess.run([self.node, self.runner, os.path.join(WORKFLOWS, name + ".js"), json.dumps(args), json.dumps(answers)],
                               text=True, capture_output=True, timeout=60)
         self.assertEqual(proc.returncode, 0, "%s: %s" % (name, proc.stderr))
@@ -347,10 +358,15 @@ class WorkflowMergeTest(unittest.TestCase):
 
 # The workflows that stop a unit before review, and the label and phase of each one's implementer.
 COMMIT_CHECKED = {"task-loop": "impl ", "area-loop": "impl ", "burndown": "fix "}
+# Whether the commits a unit held before its implementer ran can only be an implementer's. In
+# area-loop the spec and oracle stages commit under the same trailer, so there they cannot.
+EARLIER_WORK_IS_AN_IMPLEMENTATION = {"task-loop": True, "area-loop": False, "burndown": True}
 WORK_DONE = {"committed": True, "summary": "done"}
 NOT_COMMITTED = {"committed": False, "summary": "wrote the files and left them uncommitted"}
-DIFF_COMMAND = "harness/item diff M1/unit | wc -c"
+COMMITS_COMMAND = 'harness/item commits M1/unit; echo "exit=$?"'
 GIT = ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null"]
+# A test started from a git hook must act on its temporary repository, never on the one of the hook.
+GIT_ENV = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
 
 
 def per_checked_workflow(test):
@@ -392,11 +408,17 @@ class WorkflowCommitCheckTest(unittest.TestCase):
     def implementer(self, name, answer):
         return [COMMIT_CHECKED[name], answer, "Implement"]
 
-    def after_implementer(self, name, calls):
-        """The agents launched after the implementer, in order."""
+    def lists(self, before, after):
+        return [["commits before ", before], ["commits after ", after]]
+
+    def implementer_at(self, name, calls):
         at = [i for i, c in enumerate(calls) if c["phase"] == "Implement" and c["label"].startswith(COMMIT_CHECKED[name])]
         self.assertEqual(len(at), 1, "%s launches one implementer" % name)
-        return calls[at[0] + 1:]
+        return at[0]
+
+    def after_implementer(self, name, calls):
+        """The agents launched after the implementer, in order."""
+        return calls[self.implementer_at(name, calls) + 1:]
 
     def assert_stopped_before_review(self, name, result, calls, stage):
         self.assertEqual(result["status"], "lost")
@@ -404,68 +426,141 @@ class WorkflowCommitCheckTest(unittest.TestCase):
         self.assertTrue(result["reason"])
         self.assertEqual(result["reviewers"], REVIEWERS[name])
         for call in calls:
-            if not call["label"].startswith("diff "):
+            if not call["label"].startswith("commits "):
                 self.assertNotEqual(call["phase"], "Review", call["label"])
             self.assertNotIn(call["phase"], ("Fix", "Judge"), call["label"])
             self.assertNotIn("harness/merge-request", call["prompt"])
             self.assertNotIn("harness/item revert", call["prompt"])
+            self.assertNotIn("harness/item diff", call["prompt"])
 
     def test_the_three_workflows_are_the_ones_named(self):
         for name in sorted(COMMIT_CHECKED):
             self.assertIn(name, CASES)
             with open(os.path.join(WORKFLOWS, name + ".js")) as f:
                 self.assertIn("nothingToReview(", f.read())
+        self.assertEqual(sorted(COMMIT_CHECKED), sorted(EARLIER_WORK_IS_AN_IMPLEMENTATION))
+
+    def test_the_three_workflows_share_one_check(self):
+        blocks = set()
+        for name in sorted(COMMIT_CHECKED):
+            with open(os.path.join(WORKFLOWS, name + ".js")) as f:
+                source = f.read()
+            blocks.add(source[source.index("const COMMITS = {"):source.index("// Adversarial review of the unit's own commits")])
+        self.assertEqual(len(blocks), 1, "the commit check differs between the workflows")
 
     @per_checked_workflow
     def test_implementer_that_did_not_commit_is_lost_before_review(self, name):
-        result, calls = self.launch(name, [self.implementer(name, NOT_COMMITTED), ["diff ", HAS_DIFF]])
+        result, calls = self.launch(name, [self.implementer(name, NOT_COMMITTED)] + self.lists(listed(), listed(NEW)))
         self.assert_stopped_before_review(name, result, calls, "implement")
         self.assertIn("committed nothing", result["reason"])
+        self.assertIn("no diff to review", result["reason"])
+        self.assertIn("still uncommitted in the shard", result["reason"])
         self.assertEqual(result["detail"], NOT_COMMITTED["summary"])
         self.assertEqual(self.after_implementer(name, calls), [], "nothing runs after an implementer that did not commit")
 
     @per_checked_workflow
-    def test_empty_item_diff_is_lost_before_review(self, name):
-        result, calls = self.launch(name, [self.implementer(name, WORK_DONE), ["diff ", {"counted": True, "diffBytes": 0, "detail": "item: no commits"}]])
-        self.assert_stopped_before_review(name, result, calls, "commit-check")
-        self.assertIn("harness/item diff M1/unit is empty", result["reason"])
-        self.assertEqual(result["detail"], "item: no commits")
-        self.assertEqual([c["label"] for c in self.after_implementer(name, calls)], ["diff M1/unit"])
+    def test_nothing_new_to_commit_on_a_retry_reviews_only_an_earlier_implementation(self, name):
+        # An earlier run was lost or refused after its implementer: the unit's commits are still in the shard.
+        result, calls = self.launch(name, [self.implementer(name, NOT_COMMITTED)] + self.lists(listed(EARLIER), listed(EARLIER)))
+        after = self.after_implementer(name, calls)
+        if EARLIER_WORK_IS_AN_IMPLEMENTATION[name]:
+            self.assertEqual(result["status"], "merged")
+            self.assertEqual(after[0]["label"], "commits after M1/unit")
+            self.assertTrue(after[1]["label"].startswith("review1 "))
+        else:
+            self.assert_stopped_before_review(name, result, calls, "implement")
+            self.assertIn("committed nothing", result["reason"])
+            self.assertIn("spec and oracle stages", result["reason"])
+            self.assertNotIn("no diff to review", result["reason"])
+            self.assertEqual(result["detail"], NOT_COMMITTED["summary"])
+            self.assertEqual(after, [])
 
     @per_checked_workflow
-    def test_only_a_positive_count_the_command_printed_reaches_review(self, name):
-        unusable = [None, {"counted": False, "diffBytes": 0}, {"counted": False, "diffBytes": 4096}, {"counted": True, "diffBytes": -1},
-                    {"counted": True, "diffBytes": 1.5}, {"counted": True, "diffBytes": "4096"}, {"counted": True}, {"counted": "true", "diffBytes": 4096},
-                    {"diffBytes": 4096}]
-        for answer in unusable:
-            with self.subTest(answer=answer):
-                result, calls = self.launch(name, [self.implementer(name, WORK_DONE), ["diff ", answer]])
+    def test_earlier_commits_that_are_gone_leave_nothing_to_review(self, name):
+        result, calls = self.launch(name, [self.implementer(name, NOT_COMMITTED)] + self.lists(listed(EARLIER), listed()))
+        self.assert_stopped_before_review(name, result, calls, "implement" if name == "area-loop" else "commit-check")
+
+    @per_checked_workflow
+    def test_reported_commit_that_is_not_in_the_list_is_lost_before_review(self, name):
+        # The commits of the spec stage, of the oracle stage, or of an earlier run carry the same trailer.
+        for before, after in ((listed(EARLIER), listed(EARLIER)), (listed(EARLIER, NEW), listed(NEW, EARLIER)), (listed(EARLIER, NEW), listed(NEW))):
+            with self.subTest(before=before, after=after):
+                result, calls = self.launch(name, [self.implementer(name, WORK_DONE)] + self.lists(before, after))
                 self.assert_stopped_before_review(name, result, calls, "commit-check")
-                self.assertEqual([c["label"] for c in self.after_implementer(name, calls)], ["diff M1/unit"])
+                self.assertIn("lists none that was not there before it ran", result["reason"])
+                self.assertEqual([c["label"] for c in self.after_implementer(name, calls)], ["commits after M1/unit"])
+
+    @per_checked_workflow
+    def test_empty_item_diff_is_lost_before_review(self, name):
+        empty = dict(listed(), detail="a warning of git")
+        result, calls = self.launch(name, [self.implementer(name, WORK_DONE)] + self.lists(listed(), empty))
+        self.assert_stopped_before_review(name, result, calls, "commit-check")
+        self.assertIn("harness/item diff M1/unit is empty", result["reason"])
+        self.assertEqual(result["detail"], "a warning of git")
+        self.assertEqual([c["label"] for c in self.after_implementer(name, calls)], ["commits after M1/unit"])
+
+    UNUSABLE = [None, {"exitStatus": 1, "commits": [NEW]}, {"exitStatus": -1, "commits": [NEW]}, {"exitStatus": "0", "commits": [NEW]},
+                {"exitStatus": 0.5, "commits": [NEW]}, {"commits": [NEW]}, {"exitStatus": 0}, {"exitStatus": 0, "commits": NEW},
+                {"exitStatus": 0, "commits": [NEW[:7]]}, {"exitStatus": 0, "commits": [NEW.upper()]}, {"exitStatus": 0, "commits": [NEW, NEW]},
+                {"exitStatus": 0, "commits": [1]}, {"exitStatus": 0, "commits": ["item: no commits"]}, {"exitStatus": 0, "commits": [NEW + " "]}]
+
+    @per_checked_workflow
+    def test_only_a_list_the_command_printed_reaches_review(self, name):
+        for answer in self.UNUSABLE:
+            with self.subTest(answer=answer):
+                result, calls = self.launch(name, [self.implementer(name, WORK_DONE)] + self.lists(listed(), answer))
+                self.assert_stopped_before_review(name, result, calls, "commit-check")
+                self.assertEqual([c["label"] for c in self.after_implementer(name, calls)], ["commits after M1/unit"])
+
+    @per_checked_workflow
+    def test_without_the_list_before_it_the_implementer_is_not_launched(self, name):
+        for answer in self.UNUSABLE:
+            with self.subTest(answer=answer):
+                result, calls = self.launch(name, self.lists(answer, listed(NEW)))
+                self.assert_stopped_before_review(name, result, calls, "commit-check")
+                self.assertEqual(calls[-1]["label"], "commits before M1/unit")
+                self.assertEqual([c for c in calls if c["phase"] == "Implement" and c["label"].startswith(COMMIT_CHECKED[name])], [])
+
+    @per_checked_workflow
+    def test_a_failure_of_the_command_is_reported_as_one_and_not_as_no_commits(self, name):
+        failed = {"exitStatus": 128, "commits": [], "detail": "fatal: bad revision 'main'"}
+        result, calls = self.launch(name, [self.implementer(name, WORK_DONE)] + self.lists(listed(), failed))
+        self.assert_stopped_before_review(name, result, calls, "commit-check")
+        self.assertIn("did not exit with status 0", result["reason"])
+        self.assertIn("128", result["reason"])
+        self.assertNotIn("is empty", result["reason"])
+        self.assertEqual(result["detail"], failed["detail"])
 
     @per_checked_workflow
     def test_committed_work_with_a_diff_is_reviewed_after_the_check(self, name):
         for critical in (True, False):
-            with self.subTest(critical=critical):
-                result, calls = self.launch(name, [self.implementer(name, WORK_DONE), ["diff ", {"counted": True, "diffBytes": 1}]], critical)
-                self.assertEqual(result["status"], "merged")
-                after = self.after_implementer(name, calls)
-                self.assertEqual(after[0]["label"], "diff M1/unit")
-                self.assertEqual(len([c for c in calls if c["label"].startswith("diff ")]), 1)
-                self.assertTrue(after[1]["label"].startswith("review1 "), "the reviewers follow the check")
-                check = after[0]
-                self.assertIn("cd %s and run: %s." % (SHARD, DIFF_COMMAND), check["prompt"])
-                self.assertIn("do not retry", check["prompt"])
-                self.assertEqual(check["agentType"], "nashi-helper-critical" if critical else "nashi-helper")
-                self.assertEqual(check["model"], "claude-fable-5-2" if critical else "claude-opus-5-5")
-                self.assertEqual(check["schema"]["required"], ["counted", "diffBytes"])
-                self.assertEqual(check["schema"]["properties"]["counted"]["type"], "boolean")
-                self.assertEqual(check["schema"]["properties"]["diffBytes"]["type"], "integer")
-                # The reviewers read the same diff the check measured.
-                self.assertIn("cd %s && harness/item diff M1/unit" % SHARD, after[1]["prompt"])
+            for before in (listed(), listed(EARLIER)):
+                with self.subTest(critical=critical, before=before):
+                    after_it = listed(*(before["commits"] + [NEW]))
+                    result, calls = self.launch(name, [self.implementer(name, WORK_DONE)] + self.lists(before, after_it), critical)
+                    self.assertEqual(result["status"], "merged")
+                    at = self.implementer_at(name, calls)
+                    first = calls[at - 1]
+                    self.assertEqual(first["label"], "commits before M1/unit", "the list is taken just before the implementer, after every earlier stage")
+                    after = calls[at + 1:]
+                    self.assertEqual(after[0]["label"], "commits after M1/unit")
+                    self.assertEqual(len([c for c in calls if c["label"].startswith("commits ")]), 2)
+                    self.assertTrue(after[1]["label"].startswith("review1 "), "the reviewers follow the check")
+                    for check in (first, after[0]):
+                        self.assertIn("cd %s and run: %s." % (SHARD, COMMITS_COMMAND), check["prompt"])
+                        self.assertIn("do not retry", check["prompt"])
+                        self.assertIn("Do not edit anything", check["prompt"])
+                        self.assertEqual(check["agentType"], "nashi-helper-critical" if critical else "nashi-helper")
+                        self.assertEqual(check["model"], "claude-fable-5-2" if critical else "claude-opus-5-5")
+                        self.assertEqual(check["schema"]["required"], ["exitStatus", "commits"])
+                        self.assertEqual(check["schema"]["properties"]["exitStatus"]["type"], "integer")
+                        self.assertEqual(check["schema"]["properties"]["commits"]["type"], "array")
+                        self.assertEqual(check["schema"]["properties"]["commits"]["items"]["type"], "string")
+                    # The reviewers read the diff of the commits the check listed.
+                    self.assertIn("cd %s && harness/item diff M1/unit" % SHARD, after[1]["prompt"])
 
     def git(self, repo, *args):
-        proc = subprocess.run(GIT + list(args), cwd=repo, text=True, capture_output=True, timeout=60)
+        proc = subprocess.run(GIT + list(args), cwd=repo, env=GIT_ENV, text=True, capture_output=True, timeout=60)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         return proc.stdout
 
@@ -475,14 +570,29 @@ class WorkflowCommitCheckTest(unittest.TestCase):
         self.git(repo, "add", "--", name)
         self.git(repo, "commit", "-q", "-m", message, "--", name)
 
-    def measured(self, repo):
-        """What the helper relays after running the command of the prompt in repo with the real harness/item."""
-        proc = subprocess.run(["bash", "-c", DIFF_COMMAND], cwd=repo, text=True, capture_output=True, timeout=60)
-        last = proc.stdout.strip().splitlines()[-1]
-        self.assertRegex(last, r"^[0-9]+$")
-        return {"counted": True, "diffBytes": int(last), "detail": proc.stderr.strip()}
+    def command_of(self, name):
+        """The command the workflow's prompt gives the helper."""
+        _, calls = self.launch(name, HAS_DIFF)
+        commands = set()
+        for call in calls:
+            if call["label"].startswith("commits "):
+                commands.add(re.search(r"cd %s and run: (.*?)\. Set exitStatus" % re.escape(SHARD), call["prompt"]).group(1))
+        self.assertEqual(len(commands), 1, name)
+        return commands.pop()
+
+    def relayed(self, command, repo):
+        """What a helper that follows the prompt relays after running the command in repo with the real harness/item."""
+        proc = subprocess.run(["bash", "-c", command], cwd=repo, env=GIT_ENV, text=True, capture_output=True, timeout=60)
+        lines = proc.stdout.splitlines()
+        status = re.fullmatch(r"exit=(-?[0-9]+)", lines[-1]) if lines else None
+        answer = {"exitStatus": int(status.group(1)) if status else -1, "commits": [line for line in lines[:-1] if line]}
+        if proc.stderr.strip():
+            answer["detail"] = proc.stderr.strip()
+        return answer
 
     def test_the_command_of_the_check_tells_a_unit_with_commits_from_one_without(self):
+        commands = {name: self.command_of(name) for name in sorted(COMMIT_CHECKED)}
+        self.assertEqual(set(commands.values()), {COMMITS_COMMAND})
         repo = os.path.join(self.tmp.name, "repo")
         os.makedirs(os.path.join(repo, "harness"))
         shutil.copy(os.path.join(ROOT, "harness", "item"), os.path.join(repo, "harness", "item"))
@@ -490,34 +600,72 @@ class WorkflowCommitCheckTest(unittest.TestCase):
         self.git(repo, "add", "--", "harness/item")
         self.git(repo, "commit", "-q", "-m", "[M1][harness] Start", "--", "harness/item")
         self.git(repo, "checkout", "-q", "-b", "shard-9")
+        measure = lambda: self.relayed(COMMITS_COMMAND, repo)
+        # (what happened, the list before the implementer, the list after it, whether a reviewer may be launched)
         cases = []
-        cases.append(("no commit at all", self.measured(repo), False))
+        start = measure()
+        self.assertEqual(start, listed())
+        cases.append(("no commit at all", start, measure(), False))
         with open(os.path.join(repo, "untracked.txt"), "w") as f:
             f.write("written and never committed\n")
-        cases.append(("files left uncommitted", self.measured(repo), False))
+        cases.append(("files left uncommitted", start, measure(), False))
         self.commit(repo, "other.txt", "[M1][x] Other unit\n\nBody.\n\nItem: M1/unit-2")
-        cases.append(("only another unit's commit", self.measured(repo), False))
+        cases.append(("only another unit's commit", start, measure(), False))
+        self.commit(repo, "spec.txt", "[M1][x] Spec of this unit\n\nBody.\n\nItem: M1/unit")
+        earlier = measure()
+        self.assertEqual(len(earlier["commits"]), 1)
+        cases.append(("only the commit of an earlier stage or run, made before the implementer", earlier, measure(), False))
         self.commit(repo, "mine.txt", "[M1][x] This unit\n\nBody.\n\nItem: M1/unit")
-        cases.append(("a commit with the unit's trailer", self.measured(repo), True))
-        for what, answer, has_diff in cases:
-            self.assertEqual(answer["diffBytes"] > 0, has_diff, what)
-            if not has_diff:
-                self.assertEqual(answer["diffBytes"], 0, what)
-                self.assertIn("no commits", answer["detail"], what)
+        both = measure()
+        self.assertEqual(both["commits"][:1], earlier["commits"])
+        self.assertEqual(len(both["commits"]), 2)
+        cases.append(("a commit of the implementer after one of an earlier stage", earlier, both, True))
+        cases.append(("a commit of the implementer in a unit that had none", start, both, True))
+        self.git(repo, "branch", "-m", "main", "trunk")
+        broken = measure()
+        self.assertNotEqual(broken["exitStatus"], 0)
+        self.assertEqual(broken["commits"], [])
+        cases.append(("harness/item fails", start, broken, False))
+        for what, before, after, reviewable in cases:
             for name in sorted(COMMIT_CHECKED):
                 with self.subTest(what=what, workflow=name):
-                    result, calls = self.launch(name, [self.implementer(name, WORK_DONE), ["diff ", answer]])
-                    if has_diff:
+                    result, calls = self.launch(name, [self.implementer(name, WORK_DONE)] + self.lists(before, after))
+                    if reviewable:
                         self.assertEqual(result["status"], "merged")
                     else:
                         self.assert_stopped_before_review(name, result, calls, "commit-check")
+        result, _ = self.launch("task-loop", [self.implementer("task-loop", WORK_DONE)] + self.lists(start, broken))
+        self.assertIn("did not exit with status 0", result["reason"])
+        self.assertIn("main", result["detail"])
 
     def test_area_loop_stops_when_the_spec_author_did_not_commit(self):
         spec = dict(CASES["area-loop"][1][0][1], committed=False)
-        result, calls = self.launch("area-loop", [["spec ", spec]])
+        result, calls = self.launch("area-loop", [["spec ", spec], ["commits spec ", listed()]] + HAS_DIFF)
         self.assertEqual((result["status"], result["stage"]), ("lost", "spec"))
         self.assertIn("committed nothing", result["reason"])
-        self.assertEqual([c["label"] for c in calls], ["spec M1/unit"])
+        self.assertEqual([c["label"] for c in calls], ["spec M1/unit", "commits spec M1/unit"])
+        self.assertIn("cd %s and run: %s." % (SHARD, COMMITS_COMMAND), calls[1]["prompt"])
+
+    def test_area_loop_goes_on_when_the_spec_of_an_earlier_run_is_committed(self):
+        # After waiting-for-oracle or a lost later stage the spec author has nothing left to commit.
+        spec = dict(CASES["area-loop"][1][0][1], committed=False)
+        result, calls = self.launch("area-loop", [["spec ", spec], ["commits spec ", listed(EARLIER)]] + self.lists(listed(EARLIER), listed(EARLIER, NEW)))
+        self.assertEqual(result["status"], "merged")
+        labels = [c["label"] for c in calls]
+        self.assertEqual(labels[:3], ["spec M1/unit", "commits spec M1/unit", "oracle M1/unit"])
+
+    def test_area_loop_is_lost_at_the_spec_stage_when_the_commits_cannot_be_listed(self):
+        spec = dict(CASES["area-loop"][1][0][1], committed=False)
+        for answer in self.UNUSABLE:
+            with self.subTest(answer=answer):
+                result, calls = self.launch("area-loop", [["spec ", spec], ["commits spec ", answer]] + HAS_DIFF)
+                self.assertEqual((result["status"], result["stage"]), ("lost", "spec"))
+                self.assertTrue(result["reason"])
+                self.assertEqual([c["label"] for c in calls], ["spec M1/unit", "commits spec M1/unit"])
+
+    def test_area_loop_does_not_list_the_commits_of_a_spec_author_that_committed(self):
+        _, calls = self.launch("area-loop", HAS_DIFF)
+        self.assertEqual([c["label"] for c in calls][:2], ["spec M1/unit", "oracle M1/unit"])
 
     def fixer(self, calls):
         fixers = [c for c in calls if c["phase"] == "Fix"]
@@ -528,7 +676,7 @@ class WorkflowCommitCheckTest(unittest.TestCase):
     def test_fixer_is_told_to_report_a_must_fix_outside_the_unit(self, name):
         outside = [{"file": "harness/merge-request", "problem": "p", "needed": "n"}]
         verdict = {"fixed": 1, "declined": [], "secondReviewerNewDefects": 0, "outOfScope": outside}
-        result, calls = self.launch(name, [["diff ", HAS_DIFF], ["fix ", verdict, "Fix"]])
+        result, calls = self.launch(name, HAS_DIFF + [["fix ", verdict, "Fix"]])
         fixer = self.fixer(calls)
         prompt = fixer["prompt"]
         for phrase in ("When a must-fix finding names a file outside that, do not edit the file and do not skip the finding silently",
@@ -540,6 +688,10 @@ class WorkflowCommitCheckTest(unittest.TestCase):
         self.assertNotIn("null", scope.group(1))
         expected = {"task-loop": "the paths of the task (p)", "area-loop": "the module UIKit", "burndown": "the module UIKit"}[name]
         self.assertIn(expected, scope.group(1))
+        # A defect in a file the unit's own commits changed (a Makefile line, a test list) is the unit's to fix.
+        self.assertIn("files the commits of this unit already touch", scope.group(1))
+        if name == "area-loop":
+            self.assertIn("but never a probe or a golden", scope.group(1))
         schema = fixer["schema"]
         self.assertIn("outOfScope", schema["required"])
         self.assertEqual(schema["properties"]["outOfScope"]["type"], "array")
@@ -559,7 +711,7 @@ class WorkflowCommitCheckTest(unittest.TestCase):
                 else:
                     changed["items"][0]["paths"] = paths
                 proc = subprocess.run([self.node, self.runner, os.path.join(WORKFLOWS, "task-loop.js"), json.dumps(changed),
-                                       json.dumps([["diff ", HAS_DIFF], ["merge ", MERGED]])], text=True, capture_output=True, timeout=60)
+                                       json.dumps(HAS_DIFF + [["merge ", MERGED]])], text=True, capture_output=True, timeout=60)
                 self.assertEqual(proc.returncode, 0, proc.stderr)
                 prompt = self.fixer(json.loads(proc.stdout)["calls"])["prompt"]
                 self.assertIn("This unit covers the files the commits of this unit already touch. When", prompt)
