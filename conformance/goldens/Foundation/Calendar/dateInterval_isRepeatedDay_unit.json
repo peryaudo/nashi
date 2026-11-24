@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateInterval_isRepeatedDay_unit",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93b0b8523e2d404782da26eff9a400602a6662db2019e83f4c30134528583dcc"
+}

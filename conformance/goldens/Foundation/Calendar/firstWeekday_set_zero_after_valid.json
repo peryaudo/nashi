@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/firstWeekday_set_zero_after_valid",
+  "records": [
+    {
+      "key": "afterZero",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08f00838f3fd99f5dbad738661c04e584389f452cfdc9c96bd3747c4b1e098dd"
+}

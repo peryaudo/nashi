@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/nextDate_february_29_backward_strict_from_2023",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 604627200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a7bacd29fd510c8ca6d04b625e4945b547b8232ba5a324ef1eb63d9eb30a8bf"
+}

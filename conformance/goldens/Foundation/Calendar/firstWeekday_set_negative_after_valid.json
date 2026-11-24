@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/firstWeekday_set_negative_after_valid",
+  "records": [
+    {
+      "key": "firstWeekday",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "925c296ccdfe8e601a4bfa0f1681e8c30e477cb10246743b4d55787c14733f02"
+}

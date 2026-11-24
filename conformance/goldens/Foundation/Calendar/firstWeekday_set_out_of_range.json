@@ -5,14 +5,9 @@
       "key": "afterEight",
       "kind": "value",
       "value": 1
-    },
-    {
-      "key": "afterZero",
-      "kind": "value",
-      "value": 1
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "035975e62c9c6ea1f852acdb92f384c524ea837cf035c9cd6e5a32ecd1d4126e"
+  "source_sha256": "745a7e359c7b4a209888f498b9a12735dfa5d00ae52d62b74ffc34da99e60382"
 }
