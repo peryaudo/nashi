@@ -53,11 +53,9 @@ JSON: `{"schema": 2, "probes": [{"id", "function", "path", "holdout"}, ...]}`, s
 --check
 -------
 Checks the tree as for a table and writes none; it goes with no option but --root. On success it
-prints `gen-registry: OK <n> probes`. One state passes that is an error for a table: when
-`conformance` exists and neither `conformance/probes` nor `conformance/holdout` does, whatever
-kind of entry it would be, no probe has been written yet (git keeps no empty directory), and the
-line is `gen-registry: NO_PROBE_TREES`. With one of the two present the other is missing, which
-fails.
+prints `gen-registry: OK <n> probes`. Everything that fails for a table fails here, a missing
+probe tree included: git keeps no empty directory, so a tree without probes is kept in the
+repository by a hidden file in it (`.gitkeep`), which is passed over.
 
 What fails
 ----------
@@ -66,6 +64,9 @@ a probe that dropped out of the table would never be judged:
 
 - no conformance directory, or conformance/probes or conformance/holdout missing (a tree without
   probes is an empty directory) or not a real directory;
+- an entry of conformance whose name differs only in case from `probes` or `holdout` (`Probes`),
+  whatever kind it is and whether or not the tree of the right name is there;
+- a conformance directory that cannot be listed;
 - a directory that cannot be listed, or an entry that cannot be examined;
 - a symbolic link of any name, wherever it points;
 - a directory whose name ends in .swift, and a .swift name that is not a regular file (a FIFO, a
@@ -228,6 +229,14 @@ def collect(root):
         return probes, ["conformance: a symbolic link; the probe trees are in a real directory"]
     if not os.path.isdir(conformance):
         return probes, ["conformance: not a directory under the root given"]
+    names = {os.path.basename(tree) for tree, _ in TREES}
+    try:
+        for name in sorted(os.listdir(conformance)):
+            if name not in names and name.casefold() in names:
+                errors.append("conformance/%s: differs only in case from conformance/%s, which is the "
+                              "name of the probe tree" % (name, name.casefold()))
+    except OSError as error:
+        errors.append("conformance: cannot be listed (%s)" % type(error).__name__)
     for tree, holdout in TREES:
         probes += scan_tree(root, tree, holdout, errors)
     probes.sort(key=lambda p: (p.id, p.holdout))
@@ -241,14 +250,6 @@ def collect(root):
             errors.append("%s: these paths give the same function name %s (§7.1)"
                           % (", ".join(p.path for p in group), group[0].function))
     return probes, sorted(errors)
-
-
-def no_probe_trees(root):
-    """True when conformance is a real directory that holds neither probe tree, in any form."""
-    conformance = os.path.join(root, "conformance")
-    if os.path.islink(conformance) or not os.path.isdir(conformance):
-        return False
-    return not any(os.path.lexists(os.path.join(root, tree)) for tree, _ in TREES)
 
 
 def swift_string(text):
@@ -361,7 +362,7 @@ def main(argv):
                     allow_abbrev=False)
     parser.add_argument("--root", default=ROOT)
     parser.add_argument("--output")
-    parser.add_argument("--format", choices=("swift", "json"), default="swift")
+    parser.add_argument("--format", choices=("swift", "json"))
     parser.add_argument("--public-only", action="store_true")
     parser.add_argument("--self-test", action="store_true")
     parser.add_argument("--check", action="store_true")
@@ -377,10 +378,8 @@ def main(argv):
     if options.root == "":
         parser.error("--root needs the path of a directory")
     if options.check:
-        if options.output is not None or options.public_only or options.format != "swift":
+        if options.output is not None or options.public_only or options.format is not None:
             parser.error("--check takes no other option than --root")
-        if no_probe_trees(options.root):
-            return 0 if print_table("gen-registry: NO_PROBE_TREES\n") else 1
     probes, errors = collect(options.root)
     if errors:
         for error in errors:
@@ -584,13 +583,24 @@ class SelfTest(unittest.TestCase):
         self.assertEqual((result.returncode, result.stdout), (1, ""))
         self.assertIn("conformance/probes/A/stray.swift: a probe must be at", result.stderr)
 
-    def test_check_names_a_tree_without_either_set_and_fails_with_one(self):
+    MISSING = "gen-registry: %s: missing; a tree without probes is an empty directory\n"
+
+    def test_check_fails_without_either_set_and_with_one(self):
         for tree, _ in TREES:
             os.rmdir(os.path.join(self.root, tree))
+        both = self.MISSING % TREES[1][0] + self.MISSING % TREES[0][0]
         result = self.run_tool("--check")
-        self.assertEqual((result.returncode, result.stdout, result.stderr), (0, "gen-registry: NO_PROBE_TREES\n", ""))
-        # Only --check has that outcome.
-        self.assertEqual(self.run_tool().returncode, 1)
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (1, "", both))
+        # As for a table.
+        result = self.run_tool()
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (1, "", both))
+        # Nothing else in conformance stands in for the two trees.
+        self.put("conformance/ProbeKit/Sources/Recorder.swift")
+        self.put("conformance/probes.bak/A/B/c.swift")
+        self.put("conformance/probes.swift/A/B/c.swift")
+        os.makedirs(os.path.join(self.root, "conformance/fixtures"))
+        result = self.run_tool("--check")
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (1, "", both))
         for tree, other in (TREES[0][0], TREES[1][0]), (TREES[1][0], TREES[0][0]):
             with self.subTest(present=tree):
                 self.fresh()
@@ -629,8 +639,51 @@ class SelfTest(unittest.TestCase):
         self.assertEqual((result.returncode, result.stdout), (1, ""))
         self.assertIn("conformance: a symbolic link", result.stderr)
 
+    def test_a_tree_named_in_another_case_is_reported(self):
+        for tree, _ in TREES:
+            name = os.path.basename(tree)
+            for twin in (name.capitalize(), name.upper()):
+                for kind in ("directory", "file", "link"):
+                    for beside in (False, True):
+                        with self.subTest(twin=twin, kind=kind, beside=beside):
+                            self.fresh()
+                            if not beside:
+                                os.rmdir(os.path.join(self.root, tree))
+                            path = os.path.join(self.root, "conformance", twin)
+                            if kind == "directory":
+                                self.put("conformance/%s/A/B/c.swift" % twin)
+                            elif kind == "file":
+                                self.put("conformance/" + twin, "")
+                            else:
+                                os.symlink("nowhere", path)
+                            expected = ["conformance/%s: differs only in case from conformance/%s, which is "
+                                        "the name of the probe tree" % (twin, name)]
+                            if not beside:
+                                expected.append("%s: missing; a tree without probes is an empty directory" % tree)
+                            self.assertEqual(collect(self.root), ([], sorted(expected)))
+                            for arguments in (("--check",), ()):
+                                result = self.run_tool(*arguments)
+                                self.assertEqual((result.returncode, result.stdout), (1, ""))
+                                self.assertEqual(result.stderr,
+                                                 "".join("gen-registry: %s\n" % e for e in sorted(expected)))
+        # Both trees misnamed: what the review of this check found passing.
+        self.fresh()
+        for tree, _ in TREES:
+            os.rmdir(os.path.join(self.root, tree))
+        self.put("conformance/Probes/A/B/c.swift")
+        os.makedirs(os.path.join(self.root, "conformance/Holdout"))
+        result = self.run_tool("--check")
+        self.assertEqual((result.returncode, result.stdout), (1, ""))
+        self.assertEqual(len(result.stderr.splitlines()), 4)
+
+    def test_a_conformance_directory_that_cannot_be_listed_is_reported(self):
+        with unittest.mock.patch("os.listdir", side_effect=PermissionError("x")):
+            probes, errors = collect(self.root)
+        self.assertEqual((probes, errors), ([], ["conformance: cannot be listed (PermissionError)"]))
+
     def test_check_goes_with_no_option_but_root(self):
-        for arguments in (("--format", "json"), ("--public-only",), ("--output", os.path.join(self.root, "t.swift"))):
+        for arguments in (("--format", "json"), ("--format", "swift"), ("--public-only",),
+                          ("--output", os.path.join(self.root, "t.swift"))):
             with self.subTest(arguments=arguments):
                 result = self.run_tool("--check", *arguments)
                 self.assertEqual((result.returncode, result.stdout), (2, ""))
@@ -639,7 +692,20 @@ class SelfTest(unittest.TestCase):
 
     def test_make_check_runs_the_check_over_the_real_tree(self):
         with open(os.path.join(ROOT, "Makefile"), encoding="utf-8") as f:
-            self.assertEqual(f.read().splitlines().count("\ttools/gen-registry --check"), 1)
+            lines = f.read().splitlines()
+        self.assertEqual(lines.count("\ttools/gen-registry --check"), 1)
+        # The line is a step of `lint`, and `check` depends on `lint`.
+        recipes = {}
+        for line in lines:
+            if line.startswith("\t"):
+                recipes[target].append(line)
+            elif re.match(r"[a-z-]+:", line):
+                target, _, needs = line.partition(":")
+                recipes[target] = []
+                if target == "check":
+                    self.assertIn("lint", needs.split())
+        self.assertIn("\ttools/gen-registry --check", recipes["lint"])
+        self.assertIn("check", recipes)
 
     # Paths.
 
