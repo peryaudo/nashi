@@ -22,7 +22,7 @@ func probe_Foundation_JSONDecoder_decode_dictionary_int_key_forms(_ r: Recorder)
         }
     }
     let decoder = JSONDecoder()
-    let json = #"{"01": "a", "+2": "b", " 3": "c"}"#
+    let json = #"{"01": "a"}"#
     r.record("outcome", attempt {
         let value = try decoder.decode([Int: String].self, from: Data(json.utf8))
         return value.keys.sorted().map { String($0) + "=" + (value[$0] ?? "") }

@@ -22,7 +22,7 @@ func probe_Foundation_JSONDecoder_decode_string_unicode_escape(_ r: Recorder) {
         }
     }
     let decoder = JSONDecoder()
-    let json = #"["éあ"]"#
+    let json = #"["\u00e9\u3042"]"#
     r.record("outcome", attempt {
         let value = try decoder.decode([String].self, from: Data(json.utf8))
         return value.map { Array($0.unicodeScalars).map { $0.value } }

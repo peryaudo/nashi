@@ -3,6 +3,9 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_JSONDecoder_json5_unquoted_keys_with_snake_strategy(_ r: Recorder) {
+    struct User: Decodable {
+        var userId: Int
+    }
     func attempt(_ body: () throws -> Any) -> Any {
         func path(_ context: DecodingError.Context) -> String {
             "[" + context.codingPath.map { $0.stringValue }.joined(separator: "/") + "]"
@@ -26,7 +29,7 @@ func probe_Foundation_JSONDecoder_json5_unquoted_keys_with_snake_strategy(_ r: R
     decoder.keyDecodingStrategy = .convertFromSnakeCase
     let json = #"{user_id: 1}"#
     r.record("outcome", attempt {
-        let value = try decoder.decode([String: Int].self, from: Data(json.utf8))
-        return value.keys.sorted()
+        let value = try decoder.decode(User.self, from: Data(json.utf8))
+        return value.userId
     })
 }

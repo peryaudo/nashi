@@ -23,7 +23,7 @@ func probe_Foundation_JSONDecoder_json5_extra_whitespace(_ r: Recorder) {
     }
     let decoder = JSONDecoder()
     decoder.allowsJSON5 = true
-    let data = Data("\u{FEFF}[\u{A0}1,\u{2028}2\u{0B}\u{0C}]".utf8)
+    let data = Data("[\u{A0}1]".utf8)
     r.record("outcome", attempt {
         try decoder.decode([Int].self, from: data)
     })

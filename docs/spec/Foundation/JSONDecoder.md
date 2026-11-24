@@ -221,7 +221,10 @@ Strings
 - The standard escapes, `\u` escapes, surrogate pairs, and lone surrogates:
   `decode_string_escapes`, `decode_string_unicode_escape`, `decode_string_surrogate_pair`,
   `decode_string_lone_high_surrogate`, `decode_string_lone_low_surrogate`,
-  `decode_string_escaped_nul`.
+  `decode_string_escaped_nul`. The JSON text of these probes holds the escape itself (a
+  backslash, `u`, and four hexadecimal digits), never the character it stands for.
+- Whether the hexadecimal digits of an escape may be upper case:
+  `decode_string_unicode_escape_upper_hex` (the other probes write them in lower case).
 - Whether strings and keys are normalized: `decode_string_not_normalized`,
   `decode_string_key_not_normalized`.
 - Whether a number converts to a string: `decode_string_from_number`.
@@ -262,10 +265,12 @@ Errors for a value that does not fit ("the corresponding error")
   `decode_error_from_type_passes_through`.
 
 Other types and shapes
-- Dictionaries: string keys, integer keys and which spellings of an integer are accepted, keys
-  of another type: `decode_dictionary_string_int`, `decode_dictionary_int_keys`,
-  `decode_dictionary_int_key_not_number`, `decode_dictionary_int_key_forms`,
-  `decode_dictionary_enum_keys`.
+- Dictionaries: string keys, integer keys, keys of another type:
+  `decode_dictionary_string_int`, `decode_dictionary_int_keys`,
+  `decode_dictionary_int_key_not_number`, `decode_dictionary_enum_keys`.
+- Which spellings of an integer are accepted as an integer key, one spelling per probe: a
+  leading zero, a plus sign, a leading space: `decode_dictionary_int_key_forms`,
+  `decode_dictionary_int_key_plus_sign`, `decode_dictionary_int_key_leading_space`.
 - Raw-value enumerations with an unknown raw value: `decode_enum_raw_string`,
   `decode_enum_raw_string_unknown`.
 - `URL` and `UUID` from strings: `decode_url_string`, `decode_url_empty_string`,
@@ -307,7 +312,10 @@ What the `Decoder` handed to a type reports
   `key_snake_other_separators`.
 - Whether a key already in camel case still matches: `key_snake_camel_key_still_matches`.
 - Two JSON keys that convert to the same key: which value is kept, and whether the order in the
-  text decides: `key_snake_collision_snake_first`, `key_snake_collision_camel_first`.
+  text decides. Both probes decode a type with a keyed container, since the keys of a decoded
+  `Dictionary` are not the subject of the strategy and would not collide; they differ only in
+  the order of the two keys: `key_snake_collision_snake_first`,
+  `key_snake_collision_camel_first`.
 - A coding key whose raw value is itself snake case: `key_snake_explicit_snake_coding_key`.
 - Whether the conversion applies at every depth, and to the keys of a decoded `Dictionary`:
   `key_snake_nested_levels`, `key_snake_dictionary_keys`, `key_snake_values_untouched`.
@@ -323,9 +331,12 @@ What the `Decoder` handed to a type reports
 - `custom`: how often it runs ("once for each key"), for keys the type never asks for, and when
   no keyed container is involved: `key_custom_call_count`,
   `key_custom_not_called_without_keyed_container`.
-- `custom`: several JSON keys mapped to one key; dictionary keys; a returned key with an integer
-  value; the error when no key matches: `key_custom_collision`, `key_custom_dictionary_keys`,
-  `key_custom_int_key_result`, `key_custom_missing_key_error`.
+- `custom`: several JSON keys mapped to one key, read through a keyed container, with the keys
+  in ascending and in descending order in the text (which value is kept, or whether decoding
+  fails): `key_custom_collision`, `key_custom_collision_reversed`.
+- `custom`: dictionary keys; a returned key with an integer value; the error when no key
+  matches: `key_custom_dictionary_keys`, `key_custom_int_key_result`,
+  `key_custom_missing_key_error`.
 
 `dateDecodingStrategy`
 - `deferredToDate`: which number `Date` reads and what a string gives:
@@ -416,14 +427,21 @@ What the `Decoder` handed to a type reports
   `json5_hex_as_double`, `json5_leading_decimal_point`, `json5_trailing_decimal_point`,
   `json5_trailing_decimal_point_as_int`, `json5_plus_sign`, `json5_leading_zero`,
   `json5_infinity_and_nan`, `json5_nan_as_int`, `json5_nan_string_still_mismatch`.
-- Parts of JSON5 the page does not list: unquoted keys, trailing commas, the extra escapes, the
-  extra whitespace characters, an unquoted string as a value: `json5_unquoted_keys`,
-  `json5_unquoted_key_starting_with_digit`, `json5_unquoted_string_value`,
-  `json5_trailing_comma_array`, `json5_trailing_comma_object`, `json5_lone_comma`,
-  `json5_double_trailing_comma`, `json5_hex_escape`, `json5_escape_of_ordinary_letter`,
-  `json5_extra_escapes`, `json5_extra_whitespace`.
+- Parts of JSON5 the page does not list: unquoted keys, trailing commas, an unquoted string as
+  a value: `json5_unquoted_keys`, `json5_unquoted_key_starting_with_digit`,
+  `json5_unquoted_string_value`, `json5_trailing_comma_array`, `json5_trailing_comma_object`,
+  `json5_lone_comma`, `json5_double_trailing_comma`.
+- The extra escapes of JSON5, one escape per probe: the two-digit hexadecimal escape, the
+  vertical tab, the NUL escape, and a backslash before a letter that names no escape (`q`, and
+  `a`): `json5_hex_escape`, `json5_extra_escapes`, `json5_escape_nul`,
+  `json5_escape_of_ordinary_letter`, `json5_escape_of_letter_a`.
+- The extra whitespace characters of JSON5, one character per probe: U+00A0, U+000B, U+000C,
+  U+2028, and U+FEFF before the document: `json5_extra_whitespace`,
+  `json5_whitespace_vertical_tab`, `json5_whitespace_form_feed`,
+  `json5_whitespace_line_separator`, `json5_whitespace_byte_order_mark`.
 - Whether standard JSON and its errors are unchanged, a scalar document, repeated keys in the
-  three spellings, the key strategy on unquoted keys, and the error context:
+  three spellings, the key strategy on unquoted keys (read into a type with a keyed container,
+  so that the converted key is what must match), and the error context:
   `json5_standard_json_unchanged`, `json5_still_rejects_truncated`, `json5_top_level_scalar`,
   `json5_duplicate_keys`, `json5_unquoted_keys_with_snake_strategy`,
   `json5_invalid_underlying_error`.
@@ -444,7 +462,8 @@ What the `Decoder` handed to a type reports
 - Whether only the top level is assumed, whether the option needs to be on, and whether it
   turns JSON5 on: `topLevel_inner_value_not_assumed`, `topLevel_off_rejects_bare_members`,
   `topLevel_off_json5_rejects_bare_members`, `topLevel_does_not_change_allowsJSON5`,
-  `topLevel_with_snake_strategy`.
+  `topLevel_with_snake_strategy` (the key strategy on a bare top-level member, read into a type
+  with a keyed container).
 
 `decode(_:from:configuration:)` (both pages are empty)
 - That the configuration reaches `init(from:configuration:)`, as a value and from a provider:
@@ -474,7 +493,7 @@ the documentation permits (PROMPT.md §3):
 
 ## Probes
 
-501 probes: 399 public and 102 holdout (20.4%). Each of the 35 entries has one compile probe
+513 probes: 409 public and 104 holdout (20.3%). Each of the 35 entries has one compile probe
 (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). `init()`, the
 three `decode` methods, the seven properties, and the fourteen cases each have at least three
 behavior probes (normal, boundary, interaction); the class entry, the four enumeration entries,
