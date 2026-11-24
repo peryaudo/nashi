@@ -13,9 +13,10 @@ Usage:
       a run there leaves them as they are and says so, unless it is given --record, which only
       the merge queue passes. A tree in which git tracks none of them is written as before.
   tools/conform --ratchet
-      The check of `make check` (§2.3.4): the comparator's own tests, then every probe listed as
-      passing must still pass, then the verification of the judges (below), of which (b) and
-      (c) must hold. Writes nothing.
+      The check of `make check` (§2.3.4): the comparator's own tests, which build and run no
+      probe of this tree, then one build and one run of every probe, on whose results every
+      probe listed as passing must still pass and the verification of the judges (below) is
+      made, of which (b) and (c) must hold. Writes nothing.
   tools/conform --gate --holdout --filter <Module>/<Area>
       The merge gate (PROMPT_AMENDMENTS item 14). Writes nothing.
   tools/conform --gate --holdout --baseline --filter <Module>/<Area>
@@ -70,8 +71,10 @@ def limit_memory():
 
 def selftest():
     """The tests run with their address space capped, so that a test that allocates without
-    limit fails by itself instead of taking the session with it (RULEBOOK R47)."""
-    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+    limit fails by itself instead of taking the session with it (RULEBOOK R47), and with the
+    runner told that it is under test, so that none of them builds or runs the probes of this
+    tree: the check that runs the tests does that once, after them."""
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", **{runner.SELFTEST: "1"})
     for directory in (os.path.join(HERE, "comparator"), os.path.dirname(runner.__file__), os.path.dirname(verify.__file__)):
         status = subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", directory, "-p", "test_*.py"],
                                 env=env, stdout=subprocess.DEVNULL if "--json" in sys.argv else None, preexec_fn=limit_memory).returncode

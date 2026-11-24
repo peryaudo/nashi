@@ -40,6 +40,8 @@ KEPT = ("conform: STATUS.json and the lists of passing probes are tracked here a
 # row of the table, one that holds UNPLACED an error in the host's source, one that holds
 # LINKS_BADLY a failure with no diagnostic, and a successful build writes a host that behaves as
 # each source says in a line `// behave: <word>`. Files directly in the stage are git's, not probes.
+# In the mode `first-error` it stops as the compiler does, at the first source with an error, and
+# names no other; `first-error until <n>` gives no answer from its call n + 1 on.
 GATEWAY = r'''#!/usr/bin/env python3
 import json, os, re, sys
 root = os.getcwd()
@@ -86,6 +88,11 @@ for path in sorted(files):
         identifier = re.search(r'id: "([^"]+)"', rows[row[0]]).group(1)
         behave = re.search(r"// behave: (\S+)", text)
         behaviors[identifier] = behave.group(1) if behave else "self-" + identifier.split("/")[2]
+if mode.startswith("first-error"):
+    first = [item["file"] for item in diagnostics if item["severity"] == "error"][:1]
+    diagnostics = [item for item in diagnostics if item["severity"] != "error" or item["file"] in first]
+    if " until " in mode and len(open(os.path.join(root, "gateway.calls")).read().splitlines()) > int(mode.split(" until ")[1]):
+        sys.exit(4)
 if mode == "stray":
     diagnostics.append({"file": "Sources/Foundation/Thing.swift", "line": 7, "column": 3, "severity": "error", "message": "broken elsewhere"})
 if mode == "stray-in-stage":
@@ -649,6 +656,98 @@ class Build(RunnerCase):
         self.assertEqual(len(calls), 8)
         self.assertIn("probes/probe_Mod_Area_broken.swift", calls[7])
         self.assertNotIn("status", self.tree.document("Mod/Area/broken"))
+
+    def broken_and_fine(self, count):
+        """`count` probes that do not compile and two that do, before and after them in id order."""
+        broken = ["Mod/Area/broken%02d" % index for index in range(count)]
+        for identifier in broken:
+            self.tree.probe(identifier, extra="DOES_NOT_COMPILE")
+        for identifier in ("Mod/Area/a_fine", "Mod/Area/z_fine"):
+            self.tree.probe(identifier)
+        return broken
+
+    def staged(self, call):
+        return sorted(path[len("probes/probe_"):-len(".swift")].replace("_", "/", 2) for path in call if path.startswith("probes/probe_Mod_Area_"))
+
+    def excluded(self):
+        with open(self.tree.path(".build", "conform", "conformance", "holdout", "excluded.json")) as f:
+            return sorted(json.load(f)["probes"])
+
+    def test_a_build_that_names_one_probe_at_a_time_is_repeated_until_every_one_is_left_out(self):
+        """The compiler stops at the first source it cannot compile. On main 29 probes that do not
+        compile took more failed builds than a limit of 16 allowed, and the run stopped with exit
+        code 3 although nothing was wrong but those probes."""
+        broken = self.broken_and_fine(20)
+        self.tree.mode("gateway", "first-error")
+        self.tree.run()
+        calls = self.tree.gateway_calls()
+        self.assertEqual(len(calls), 21)
+        # Each failed build leaves out exactly the probe it named, and the last one builds the rest.
+        for index, call in enumerate(calls):
+            self.assertEqual(self.staged(call), ["Mod/Area/a_fine"] + broken[index:] + ["Mod/Area/z_fine"], index)
+        for identifier in broken:
+            document = self.tree.document(identifier)
+            self.assertEqual(document["status"], "build_error", identifier)
+            self.assertEqual(document["detail"], "conformance/probes/%s.swift:2:5: error: cannot find 'missingAPI' in scope" % identifier)
+        for identifier in ("Mod/Area/a_fine", "Mod/Area/z_fine"):
+            self.assertNotIn("status", self.tree.document(identifier))
+            self.assertEqual(self.tree.document(identifier)["records"], [{"key": "k", "kind": "value", "value": 1}])
+        self.assertEqual(self.excluded(), broken)
+        # Known not to build, none of them is staged again.
+        self.tree.run()
+        self.assertEqual(len(self.tree.gateway_calls()), 22)
+        self.assertEqual(self.staged(self.tree.gateway_calls()[-1]), ["Mod/Area/a_fine", "Mod/Area/z_fine"])
+
+    def test_a_run_that_is_stopped_keeps_the_probes_it_found_not_to_compile(self):
+        broken = self.broken_and_fine(6)
+        self.tree.mode("gateway", "first-error until 4")
+        self.assertEqual(self.tree.stop(self, runner.FAILED), "the build daemon did not answer")
+        self.assertEqual(len(self.tree.gateway_calls()), 5)
+        self.assertEqual(self.excluded(), broken[:4])
+        self.assertFalse(os.path.exists(self.tree.path(".build", "conform", "results", "Mod", "Area", "a_fine.json")))
+        # The next run starts from what the stopped one had found: two failed builds are left.
+        self.tree.mode("gateway", "first-error")
+        self.tree.run()
+        calls = self.tree.gateway_calls()
+        self.assertEqual(len(calls), 8)
+        self.assertEqual(self.staged(calls[5]), ["Mod/Area/a_fine"] + broken[4:] + ["Mod/Area/z_fine"])
+        self.assertEqual(self.staged(calls[7]), ["Mod/Area/a_fine", "Mod/Area/z_fine"])
+        self.assertEqual(self.excluded(), broken)
+        for identifier in broken:
+            self.assertEqual(self.tree.document(identifier)["status"], "build_error", identifier)
+            self.assertIn("conformance/probes/%s.swift:2:5: error: " % identifier, self.tree.document(identifier)["detail"])
+        self.assertNotIn("status", self.tree.document("Mod/Area/z_fine"))
+        # What a stopped run kept is of the sources it was found on: a change tries every probe again.
+        self.tree.probe("Mod/Area/a_fine", extra="// edited")
+        self.tree.mode("gateway", "first-error until 9")
+        self.tree.stop(self, runner.FAILED)
+        self.assertEqual(self.staged(self.tree.gateway_calls()[8]), ["Mod/Area/a_fine"] + broken + ["Mod/Area/z_fine"])
+
+    def test_the_tests_of_the_judges_cannot_build_through_the_build_daemon(self):
+        """Under tools/conform --selftest a runner that was given no stand-in for the gateway
+        stops before it touches the tree; the same runner outside the tests goes on to the build."""
+        import unittest.mock
+        self.tree.probe("Mod/Area/fine")
+        self.tree.write("harness/build-request", "#!/bin/sh\necho asked >> \"$(dirname \"$0\")/asked\"\nexit 4\n")
+        os.chmod(self.tree.path("harness", "build-request"), 0o755)
+        real = runner.Runner(self.tree.root, registry=self.tree.runner.registry, limiter=[])
+        self.assertEqual(real.gateway, [self.tree.path("harness", "build-request")])
+        with unittest.mock.patch.dict(os.environ, {runner.SELFTEST: "1"}):
+            with self.assertRaises(runner.Stop) as caught:
+                real.run()
+            self.assertEqual(caught.exception.status, runner.FAILED)
+            self.assertIn("a test of the judges asked for a build through the build daemon (NASHI_CONFORM_SELFTEST is set)", caught.exception.message)
+            self.assertFalse(os.path.exists(self.tree.path(".build")))
+            self.assertFalse(os.path.exists(self.tree.path("harness", "asked")))
+            # A stand-in for the gateway is what a test is to use, and it runs.
+            self.tree.run()
+            self.assertNotIn("status", self.tree.document("Mod/Area/fine"))
+        environment = {key: value for key, value in os.environ.items() if key != runner.SELFTEST}
+        with unittest.mock.patch.dict(os.environ, environment, clear=True):
+            with self.assertRaises(runner.Stop) as caught:
+                real.run()
+        self.assertEqual((caught.exception.status, caught.exception.message), (runner.FAILED, "the build daemon did not answer"))
+        self.assertTrue(os.path.exists(self.tree.path("harness", "asked")))
 
     def test_a_list_of_excluded_probes_that_cannot_be_used_is_ignored_and_replaced(self):
         self.tree.probe("Mod/Area/broken", extra="DOES_NOT_COMPILE")

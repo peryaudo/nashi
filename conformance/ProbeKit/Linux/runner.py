@@ -46,7 +46,8 @@ MAX_LOG = 1024 * 1024
 MAX_DETAIL = 4000
 MAX_TIMEOUT = 600.0
 DEFAULT_TIMEOUT = 10.0
-BUILD_ROUNDS = 16
+# Set by tools/conform for the judges' own tests, which never build or run the repository's probes.
+SELFTEST = "NASHI_CONFORM_SELFTEST"
 MAX_BUILD_LOG = 64 * 1024 * 1024
 COLOR = re.compile(r"\x1b\[[0-9;]*m")
 DIAGNOSTIC = re.compile(r"(?P<file>[^:\s][^:]*):(?P<line>\d{1,9}):(?P<column>\d{1,9}): (?P<severity>error|warning): (?P<message>.*)\Z")
@@ -273,6 +274,7 @@ class Runner:
 
     def __init__(self, root, gateway=None, registry=None, limiter=None, host=None):
         self.root = os.path.abspath(root)
+        self.real_build = gateway is None
         self.gateway = gateway or [os.path.join(self.root, "harness", "build-request")]
         self.registry = registry or [sys.executable, "-B", os.path.join(self.root, "tools", "gen-registry")]
         self.limiter = [os.path.join(self.root, "harness", "limited")] if limiter is None else limiter
@@ -502,6 +504,10 @@ class Runner:
         known = {probe.id for probe in probes}
         return {identifier: detail for identifier, detail in cache["probes"].items() if identifier in known}
 
+    def remember(self, signature, excluded):
+        cache = {"cache": CACHE_VERSION, "signature": signature, "probes": excluded}
+        self.replace(os.path.join(self.sealed, "excluded.json"), (json.dumps(cache, indent=1, sort_keys=True) + "\n").encode("utf-8", "replace"))
+
     def write_stage(self, probes):
         """Copies the probes into the stage, has tools/gen-registry write their table, and
         returns the stage's token. A file that has not changed is left as it is, so that the
@@ -685,7 +691,11 @@ class Runner:
         own = list(own.values())
         signature = self.signature(probes + own)
         excluded = self.cached_exclusions(signature, probes)
-        for _ in range(BUILD_ROUNDS):
+        # The compiler stops at the first sources it cannot compile, so a failed build names
+        # some of the probes that do not compile, not all of them. Every failed round leaves
+        # out at least one probe that was staged, so the rounds end; what a round found is
+        # kept at once, so a run that is stopped does not have to find it again.
+        while True:
             staged = [probe for probe in probes if probe.id not in excluded]
             token, answer, blamed, stray = self.attempt(staged + own)
             if answer is None:
@@ -693,10 +703,8 @@ class Runner:
             if not staged or any(probe.id in blamed for probe in own):
                 raise self.outside(own, answer, blamed, stray)
             excluded.update(blamed or self.culprit(staged, own, stray))
-        else:
-            raise Stop(FAILED, "the build still fails after %d rounds of leaving out the probes that do not compile" % BUILD_ROUNDS)
-        cache = {"cache": CACHE_VERSION, "signature": signature, "probes": excluded}
-        self.replace(os.path.join(self.sealed, "excluded.json"), (json.dumps(cache, indent=1, sort_keys=True) + "\n").encode("utf-8", "replace"))
+            self.remember(signature, excluded)
+        self.remember(signature, excluded)
         try:
             mode = os.stat(self.host).st_mode
         except OSError:
@@ -873,6 +881,9 @@ class Runner:
         documents. Returns a Session; judge its `results` and close it."""
         if isinstance(timeout, bool) or not isinstance(timeout, (int, float)) or not math.isfinite(timeout) or not 0.001 <= timeout <= MAX_TIMEOUT:
             raise Stop(UNUSABLE, "the time a probe may run must be between 0.001 and %d seconds" % MAX_TIMEOUT)
+        if self.real_build and os.environ.get(SELFTEST):
+            raise Stop(FAILED, "a test of the judges asked for a build through the build daemon (%s is set); a test gives the runner a "
+                               "stand-in for harness/build-request, and the probes of the repository are built and run by the check itself" % SELFTEST)
         self.own(self.work_parts)
         lock = os.open(os.path.join(self.root, *self.work_parts, "runner.lock"), os.O_RDWR | os.O_CREAT | os.O_CLOEXEC | os.O_NOFOLLOW, 0o644)
         handled = threading.current_thread() is threading.main_thread()
