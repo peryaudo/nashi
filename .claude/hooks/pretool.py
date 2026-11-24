@@ -20,12 +20,18 @@ IMAGE_EXT = r"\.(png|jpe?g|gif|webp|heic|heif|tiff?|bmp|ico|icns)$"
 IMAGE_PATH = re.compile(r"(^|/)(conformance/(?!fixtures/)|docs/)(.*/)?[^/]*" + IMAGE_EXT, re.I)
 IMAGE_DIR = re.compile(r"(^|/)(conformance(?!/fixtures)|docs)(/|$)")
 PROMPT_PATH = re.compile(r"(^|/)PROMPT\.md$")
-HOLDOUT_PATH = re.compile(r"(^|/)conformance/(holdout|goldens/_holdout)(/|$)")
+# What implementers must not read: the holdout, its goldens, the oracle daemon's copies of both
+# (below holdout-named directories), and the oracle's queue, whose jobs name holdout probes (RULEBOOK R56).
+HOLDOUT_PATH = re.compile(r"(^|/)conformance/(holdout|goldens/_holdout)(/|$)|^oracle/queue(/|$)")
 # Directories that are not holdout-named themselves but have a holdout-named directory below them:
 # every conformance/ and conformance/goldens/, and what leads to the oracle daemon's copies
 # (oracle/results/conformance/holdout, oracle/cache/conformance/holdout, oracle/cache/conformance/goldens/_holdout).
 HOLDOUT_PARENT = re.compile(r"^(\.|\.worktrees|oracle|oracle/(results|cache))$|(^|/)conformance(/goldens)?$")
-HOLDOUT_WORD = re.compile(r"conformance/holdout|goldens/_holdout|\bHOLDOUT=|--holdout\b")
+HOLDOUT_WORD = re.compile(r"conformance/holdout|goldens/_holdout|\boracle/queue\b|\bHOLDOUT=|--holdout\b")
+SHELL_PATTERN = re.compile(r"[*?\[{]")
+# Options of grep, rg, and ag whose value is a file filter or the pattern, not a place to search.
+FILTER_OPTIONS = {"-g", "--glob", "--iglob", "--include", "--exclude", "--exclude-dir"}
+PATTERN_OPTIONS = {"-e", "--regexp", "-f", "--file"}
 GOLDEN_PATH = re.compile(r"(^|/)conformance/(goldens/|PASSING\.txt$|STATUS\.json$|quarantine\.txt$)")
 PROBE_PATH = re.compile(r"(^|/)conformance/(probes|holdout|regressions)/")
 RULES_PROTECTED = re.compile(r"(^|/)(CLAUDE\.md|RULEBOOK\.md|PROMPT_AMENDMENTS\.md)$")
@@ -111,6 +117,26 @@ def exposes_holdout(r):
     if os.path.isabs(r):
         return ROOT == r or ROOT.startswith(r.rstrip("/") + "/")
     return bool(HOLDOUT_PARENT.search(r) or HOLDOUT_PATH.search(r + "/"))
+
+
+def pattern_root(word):
+    """Directory in which the shell expands the wildcards and braces of word: what stands before
+    the first of them, less a partial last component. "" is the current directory; None means
+    the word has no wildcard or brace."""
+    m = SHELL_PATTERN.search(word)
+    return os.path.dirname(word[:m.start()]) if m else None
+
+
+def pattern_reaches_holdout(word, cwd):
+    """True if word, expanded by the shell in cwd, could name something that exposes the holdout:
+    it expands in a directory that does, or climbs out of where it expands with `..`."""
+    root = pattern_root(word)
+    if root is None:
+        return False
+    if re.search(r"(^|/)\.\.(/|$)", word[len(root):]):
+        return True
+    directory = os.path.join(cwd, os.path.expanduser(root)) if root else cwd
+    return exposes_holdout(rel(directory, cwd))
 
 
 # ---------------------------------------------------------------- shell parsing
@@ -419,14 +445,28 @@ def check_bash(event, role):
                 message_next = prog == "git" and a in {"-m", "--message", "-F"}
                 if HOLDOUT_WORD.search(a) or (prog not in {"echo", "printf", "git"} and re.search(r"conformance/[^/\s]*[*?\[{]", a)):
                     deny("implementers must not read or run the holdout (PROMPT.md §7.4).")
+                # The words of a search program are read below, where its pattern and filters are told from its places.
+                if prog not in SEARCHERS | {"echo", "printf", "git"} and pattern_root(a) and pattern_reaches_holdout(a, cwd):
+                    deny("implementers must not read or run the holdout (PROMPT.md §7.4): the wildcard or brace in `%s` is expanded in a directory that leads to it." % a)
             if prog in SEARCHERS:
                 recursive = prog in {"rg", "ag", "find", "tree", "tar", "zip", "du"} or any(re.match(r"^-[a-zA-Z]*[rR]", a) or a == "--recursive" for a in args)
                 targets = positional[1:] if prog in {"rg", "ag", "grep", "egrep", "fgrep", "awk", "sed"} else positional
                 if prog == "find":
                     targets = args[:next((i for i, a in enumerate(args) if a.startswith("-") or a in {"(", "!"}), len(args))]
+                if prog in {"rg", "ag", "grep", "egrep", "fgrep"}:
+                    # Read again without the values of options: a filter is no place to search, and
+                    # a pattern given by an option leaves every positional argument a place.
+                    valued = {i + 1 for i, a in enumerate(args) if a in FILTER_OPTIONS | PATTERN_OPTIONS}
+                    places = [a for i, a in enumerate(args) if i not in valued and not a.startswith("-")]
+                    if not any(a in PATTERN_OPTIONS for a in args):
+                        places = places[1:]
+                    targets = targets + [a for a in places if a not in targets] + ([] if places or not recursive else ["."])
+                    unexpanded = places
+                else:
+                    unexpanded = targets
                 for a in targets or (["."] if recursive else []):
-                    if a in {"*", "**"} or exposes_holdout(rel(os.path.join(cwd, a), cwd)):
-                        deny("implementers must scope file commands below conformance/probes, conformance/goldens/<Module>, or Sources/ so the holdout is not read (PROMPT.md §7.4).")
+                    if a in {"*", "**"} or (a in unexpanded and pattern_reaches_holdout(a, cwd)) or exposes_holdout(rel(os.path.join(cwd, a), cwd)):
+                        deny("implementers must scope file commands below conformance/probes, conformance/goldens/<Module>, or Sources/, without a wildcard or brace that is expanded above them, so the holdout is not read (PROMPT.md §7.4).")
 
 
 def check_write(event, role, path):
@@ -460,7 +500,7 @@ def check_read(event, role, path, recursive):
     if is_implementer(role):
         r = rel(path, base) if path else rel(base, base)
         if HOLDOUT_PATH.search(r + "/"):
-            deny("implementers must not read conformance/holdout/ or its goldens (PROMPT.md §7.4).")
+            deny("implementers must not read conformance/holdout/, its goldens, or the oracle's queue, which names holdout probes (PROMPT.md §7.4, RULEBOOK R56).")
         if recursive and exposes_holdout(r):
             deny("implementers must give searches a path below conformance/probes, conformance/goldens/<Module>, or Sources/ so the holdout is not read (PROMPT.md §7.4).")
 
@@ -486,7 +526,7 @@ def main():
     elif tool in {"Grep", "Glob"}:
         check_read(event, role, inp.get("path") or "", True)
         pattern = (inp.get("glob") or "") + " " + ((inp.get("pattern") or "") if tool == "Glob" else "")
-        if is_implementer(role) and re.search(r"holdout", pattern, re.I):
+        if is_implementer(role) and re.search(r"holdout|(^|[/\s{,])\.\.(/|$)|\boracle/queue\b", pattern, re.I):
             deny("implementers must not read conformance/holdout/ or its goldens (PROMPT.md §7.4).")
         if re.search(APPLE_PLACE + r"|\.swiftinterface|\.tbd\b", pattern):
             deny("reading or searching the Apple SDK, Xcode, or simulator runtime is prohibited (PROMPT.md §2.1 item 2).")
