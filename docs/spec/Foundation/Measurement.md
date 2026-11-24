@@ -191,7 +191,10 @@ Descriptions and reflection (no member pages)
 - Whether `debugDescription` differs from `description`: `debug_description_basic`,
   `debug_description_reflecting`, `debug_description_nonfinite`.
 - The mirror's children, their labels and order, their values, and the display style:
-  `mirror_child_labels`, `mirror_child_values`, `mirror_display_style`.
+  `mirror_child_labels`, `mirror_child_values`, `mirror_display_style`. For the `unit` child
+  the probe records what kind of value it is (a string, a unit object, the very unit the
+  measurement was built with) and its text or symbol, never a type name or an object
+  description, which carry platform class names and addresses.
 
 Hashing (no member pages)
 - Whether measurements that compare equal hash alike, with the same unit, across units of one
