@@ -5,35 +5,64 @@ The document format is described in tools/comparator/README.md. `compare_documen
 of human-readable differences; an empty list means the two documents agree under the rules.
 
 Numbers are compared as exact decimals against the limits of the §7.3 table as they stand; no
-limit is widened for the 6-decimal rounding of recorded values (§7.1).
+limit is widened for the 6-decimal rounding of recorded values (§7.1). An integer matches only the
+same integer under every rule, so a tolerance never reaches a count or an index.
 """
 import decimal
 import json
-import math
 from decimal import Context, Decimal
 
-CONTEXT = Context(prec=60)
 FLOAT_TOLERANCE = Decimal("0.000001")
 KINDS = ("value", "geometry", "color", "sample", "text", "snapshot")
 PRIVATE = "<private>"
 GEOMETRY_KEYS = frozenset(("frame", "bounds", "position", "rootFrame"))
 # Without a recorded scale one pixel is taken at 3x, the smallest pixel of any iOS device.
 DEFAULT_SCALE = Decimal(3)
+SCALES = (1, 2, 3)
+SCHEMA = 1
 SIZE_KEYS = frozenset(("width", "height", "size"))
 MAX_DIFFS = 20
+# A finite Double is below 1.8e308 and a 64-bit integer has at most 20 digits, so no number
+# ProbeKit writes comes near these bounds; a literal beyond them is never converted.
+MAX_NUMBER_LENGTH = 64
+MAX_EXPONENT = 400
+# Arithmetic on anything larger than a document can hold stops with decimal.Overflow.
+CONTEXT = Context(prec=60, Emax=999, Emin=-999, traps=[decimal.InvalidOperation, decimal.DivisionByZero, decimal.Overflow])
 
 
 class Malformed(Exception):
     """A document does not have the shape the comparator requires."""
 
 
+def reject_constant(name):
+    raise ValueError("%s is not a JSON number" % name)
+
+
+def unique_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("an object states the key %s twice" % show(key))
+        result[key] = value
+    return result
+
+
+def bounded(text):
+    """Refuse a number literal by its spelling, before anything is computed from it."""
+    if len(text) > MAX_NUMBER_LENGTH:
+        raise ValueError("a number is spelled with more than %d characters" % MAX_NUMBER_LENGTH)
+    exponent = text.lower().partition("e")[2]
+    if exponent and abs(int(exponent)) > MAX_EXPONENT:
+        raise ValueError("a number has an exponent beyond %d" % MAX_EXPONENT)
+    return text
+
+
 def loads(text):
     """Parse JSON keeping every number exact: integers as int, the rest as Decimal. A number
-    that Decimal cannot hold is a ValueError, like any other unreadable document."""
-    try:
-        return json.loads(text, parse_float=Decimal, parse_constant=float)
-    except decimal.DecimalException as error:
-        raise ValueError("a number is outside the representable range (%s)" % type(error).__name__)
+    outside the bounds of `bounded`, a NaN or Infinity literal, and an object that states a key
+    twice are a ValueError, like any other unreadable document."""
+    return json.loads(text, parse_int=lambda literal: int(bounded(literal)), parse_float=lambda literal: Decimal(bounded(literal)),
+                      parse_constant=reject_constant, object_pairs_hook=unique_keys)
 
 
 def absolute(tolerance):
@@ -48,27 +77,19 @@ SYSTEM_FONT_SIZE = ("system-font-size",)
 
 
 def is_number(value):
-    return type(value) in (int, Decimal, float)
-
-
-def to_decimal(value):
-    return value if type(value) is Decimal else Decimal(value)
+    return type(value) in (int, Decimal)
 
 
 def numbers_match(golden, actual, rule):
-    nonfinite = [v for v in (golden, actual) if type(v) is float and not math.isfinite(v)]
-    if nonfinite:
-        if len(nonfinite) != 2:
-            return False
-        return (math.isnan(golden) and math.isnan(actual)) or golden == actual
-    if rule is GENERIC and (type(golden) is int or type(actual) is int):
+    if type(golden) is int or type(actual) is int:
         return type(golden) is type(actual) and golden == actual
-    g, a = to_decimal(golden), to_decimal(actual)
-    difference = abs(CONTEXT.subtract(g, a))
+    if not (golden.is_finite() and actual.is_finite()):
+        return False
+    difference = abs(CONTEXT.subtract(golden, actual))
     if rule is GENERIC:
-        return difference <= FLOAT_TOLERANCE or difference <= CONTEXT.multiply(FLOAT_TOLERANCE, abs(g))
+        return difference <= FLOAT_TOLERANCE or difference <= CONTEXT.multiply(FLOAT_TOLERANCE, abs(golden))
     if rule is SYSTEM_FONT_SIZE:
-        return difference <= max(CONTEXT.multiply(Decimal("0.05"), abs(g)), Decimal(2))
+        return difference <= max(CONTEXT.multiply(Decimal("0.05"), abs(golden)), Decimal(2))
     return difference <= rule[1]
 
 
@@ -97,6 +118,9 @@ def walk(golden, actual, path, out, rule=GENERIC, key_rule=None):
     if is_number(golden) and is_number(actual):
         if not numbers_match(golden, actual, rule):
             out.append("%s: expected %s, got %s" % (path, show(golden), show(actual)))
+        return
+    if type(golden) is float or type(actual) is float:
+        out.append("%s: a binary float is not a comparable number; documents are read with compare.loads" % path)
         return
     if type(golden) is not type(actual):
         out.append("%s: expected %s %s, got %s %s" % (path, type_name(golden), show(golden), type_name(actual), show(actual)))
@@ -127,9 +151,9 @@ def scale_of(record, side):
     if "scale" not in record:
         return DEFAULT_SCALE
     scale = record["scale"]
-    if not is_number(scale) or (type(scale) is float and not math.isfinite(scale)) or scale <= 0:
-        raise Malformed("%s: the \"scale\" of a %s record must be a positive number" % (side, record.get("kind")))
-    return to_decimal(scale)
+    if not is_number(scale) or scale not in SCALES:
+        raise Malformed("%s: the \"scale\" of a %s record must be 1, 2, or 3" % (side, record.get("kind")))
+    return Decimal(scale)
 
 
 def snapshot_key_rule(pixel):
@@ -216,10 +240,16 @@ def compare_text(golden, actual, path, out, system_font):
 def records_of(document, side):
     if type(document) is not dict or type(document.get("records")) is not list:
         raise Malformed("%s: the document needs an array \"records\"" % side)
+    if type(document.get("schema")) is not int or document["schema"] != SCHEMA:
+        raise Malformed("%s: the document needs \"schema\": %d, the only format the comparator knows" % (side, SCHEMA))
+    keys = set()
     for record in document["records"]:
-        if type(record) is not dict or type(record.get("key")) is not str or "value" not in record:
-            raise Malformed("%s: every record needs a string \"key\" and a \"value\"" % side)
-        if record.get("kind", "value") not in KINDS:
+        if type(record) is not dict or type(record.get("key")) is not str or not record["key"] or "value" not in record:
+            raise Malformed("%s: every record needs a non-empty string \"key\" and a \"value\"" % side)
+        if record["key"] in keys:
+            raise Malformed("%s: the key %s is recorded twice" % (side, show(record["key"])))
+        keys.add(record["key"])
+        if type(record.get("kind", "value")) is not str or record.get("kind", "value") not in KINDS:
             raise Malformed("%s: record %s has the unknown kind %s" % (side, show(record["key"]), show(record.get("kind"))))
     return document["records"]
 
@@ -242,7 +272,6 @@ def compare_record(golden, actual, path, out, system_font):
         compare_text(g, a, value_path, out, system_font)
     else:
         pixel = absolute(CONTEXT.divide(Decimal(1), scale_of(golden, "golden")))
-        scale_of(actual, "result")
         if kind == "geometry":
             walk(g, a, value_path, out, pixel)
         else:
@@ -255,7 +284,8 @@ def compare_documents(golden, actual, system_font=False):
     out = []
     try:
         g_records, a_records = records_of(golden, "golden"), records_of(actual, "result")
-        walk(golden.get("schema"), actual.get("schema"), "schema", out)
+        if not g_records:
+            raise Malformed("golden: it holds no records, so nothing would be compared")
         if [r["key"] for r in g_records] != [r["key"] for r in a_records]:
             out.append("records: expected keys %s, got %s" % (show([r["key"] for r in g_records]), show([r["key"] for r in a_records])))
             return out

@@ -21,11 +21,16 @@ PROBE_DIRS = {PUBLIC: ("conformance", "probes"), HOLDOUT: ("conformance", "holdo
 GOLDEN_DIRS = {PUBLIC: ("conformance", "goldens"), HOLDOUT: ("conformance", "goldens", "_holdout")}
 PASSING_FILES = {PUBLIC: ("conformance", "PASSING.txt"), HOLDOUT: ("conformance", "goldens", "_holdout", "PASSING.txt")}
 RESULT_DIRS = {PUBLIC: (), HOLDOUT: ("_holdout",)}
+QUARANTINE_FILE = ("conformance", "quarantine.txt")
+STATUS_FILE = ("conformance", "STATUS.json")
 DEFAULT_RESULTS = (".build", "conform", "results")
 COMPONENT = r"[A-Za-z0-9_]+"
 PROBE_ID = re.compile(r"^%s(/%s){2}$" % (COMPONENT, COMPONENT))
 FILTER = re.compile(r"^%s(/%s){0,2}$" % (COMPONENT, COMPONENT))
+AREA = re.compile(r"^%s/%s$" % (COMPONENT, COMPONENT))
 OVERFIT_POINTS = 10
+# No document or list the comparator reads comes near this size; a larger file is not read.
+MAX_FILE_BYTES = 16 * 1024 * 1024
 
 
 class ConformError(Exception):
@@ -45,52 +50,123 @@ def in_scope(probe_id, prefix):
     return matches(probe_id, prefix)
 
 
-def area_in_scope(area, prefix):
-    return prefix is None or matches(area, prefix) or matches(prefix, area)
+def where(kind, parts, is_file):
+    """The name of a path of a probe tree for a diagnostic. A holdout path is named only down to
+    its area, because the names of holdout probes describe what is withheld (§7.4)."""
+    if kind == PUBLIC:
+        return "/".join(PROBE_DIRS[kind] + tuple(parts))
+    named = [p for p in (parts[:-1] if is_file else parts)[:2] if re.match("^%s$" % COMPONENT, p)]
+    return "a path of the holdout%s" % (" under " + "/".join(named) if named else "")
 
 
-def discover(root, kind):
+def discover(root, kind, required=True):
     """Sorted probe ids of one set: the paths of its .swift files without the extension. Names
-    starting with "." (editor locks, caches) are skipped, as tools/gen-registry skips them."""
+    starting with "." (editor locks, caches) are skipped, as tools/gen-registry skips them. A set
+    without probes is an empty directory; a directory that is missing is an error, as it is for
+    tools/gen-registry, unless `required` is false, and one that cannot be walked always is."""
     top = os.path.join(root, *PROBE_DIRS[kind])
+    label = "/".join(PROBE_DIRS[kind])
     ids = []
-    for directory, subdirectories, files in os.walk(top):
-        subdirectories[:] = sorted(d for d in subdirectories if not d.startswith("."))
-        for name in sorted(files):
-            if name.startswith(".") or not name.endswith(".swift"):
+    if not os.path.lexists(top):
+        if required:
+            raise ConformError("%s is missing; a set without probes is an empty directory" % label)
+        return ids
+    if os.path.islink(top) or not os.path.isdir(top):
+        raise ConformError("%s is not a directory" % label)
+
+    def scan(directory, parts):
+        try:
+            entries = sorted(os.scandir(directory), key=lambda entry: entry.name)
+        except OSError as error:
+            raise ConformError("%s cannot be read: %s" % (where(kind, parts, False) if parts else label, error.strerror))
+        for entry in entries:
+            if entry.name.startswith("."):
                 continue
-            probe_id = os.path.relpath(os.path.join(directory, name), top)[:-len(".swift")].replace(os.sep, "/")
-            if not PROBE_ID.match(probe_id) or probe_id.startswith("_holdout/"):
-                raise ConformError("%s is not at <Module>/<Area>/<name>.swift with a usable name" % os.path.join(*PROBE_DIRS[kind], probe_id + ".swift"))
-            ids.append(probe_id)
+            here = parts + [entry.name]
+            if entry.is_symlink():
+                raise ConformError("%s is a symbolic link; probes are files of the tree itself" % where(kind, here, False))
+            if entry.is_dir(follow_symlinks=False):
+                scan(entry.path, here)
+            elif entry.name.endswith(".swift"):
+                probe_id = "/".join(here)[:-len(".swift")]
+                if not PROBE_ID.match(probe_id) or probe_id.startswith("_holdout/"):
+                    raise ConformError("%s is not at <Module>/<Area>/<name>.swift with a usable name" % where(kind, here, True))
+                ids.append(probe_id)
+
+    try:
+        scan(top, [])
+    except RecursionError:
+        raise ConformError("%s is nested too deeply to be a probe tree" % label)
     return sorted(ids)
 
 
-def read_id_list(path):
+def read_id_list(root, parts, secret=False):
     """Probe ids of a line-oriented list (PASSING.txt, quarantine.txt): the first word of each
-    line; blank lines and # comments are skipped."""
+    line; blank lines and # comments are skipped. Returns None if the file does not exist. A list
+    that cannot be read, a word that is not a probe id, and an id listed twice are errors; the
+    diagnostics of a `secret` list (the holdout's) give the line and never the word."""
+    path, label = os.path.join(root, *parts), "/".join(parts)
+    if not os.path.lexists(path):
+        return None
     ids = set()
-    if not os.path.exists(path):
-        return ids
-    with open(path) as f:
-        for number, line in enumerate(f, 1):
-            words = line.split("#", 1)[0].split()
-            if not words:
-                continue
-            if not PROBE_ID.match(words[0]):
-                raise ConformError("%s:%d: %r is not a probe id" % (path, number, words[0]))
-            ids.add(words[0])
+    try:
+        lines = read_text(path).split("\n")
+    except (OSError, ValueError) as error:
+        raise ConformError("%s cannot be read: %s" % (label, getattr(error, "strerror", None) or error))
+    for number, line in enumerate(lines, 1):
+        words = line.split("#", 1)[0].split()
+        if not words:
+            continue
+        shown = "" if secret else " %r" % words[0]
+        if not PROBE_ID.match(words[0]):
+            raise ConformError("%s:%d:%s is not a probe id" % (label, number, shown))
+        if words[0] in ids:
+            raise ConformError("%s:%d:%s is listed twice" % (label, number, shown))
+        ids.add(words[0])
     return ids
 
 
+def read_text(path):
+    """The UTF-8 text of a file of at most MAX_FILE_BYTES; anything else is an OSError or a ValueError."""
+    with open(path, "rb") as f:
+        data = f.read(MAX_FILE_BYTES + 1)
+    if len(data) > MAX_FILE_BYTES:
+        raise ValueError("it is larger than %d bytes" % MAX_FILE_BYTES)
+    try:
+        return data.decode("utf-8")
+    except UnicodeDecodeError:
+        raise ValueError("it is not UTF-8 text")
+
+
 def load_json(path):
-    with open(path, encoding="utf-8") as f:
-        return compare.loads(f.read())
+    return compare.loads(read_text(path))
 
 
 def sha256_of(path):
+    digest = hashlib.sha256()
     with open(path, "rb") as f:
-        return hashlib.sha256(f.read()).hexdigest()
+        for block in iter(lambda: f.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def read_document(path, probe_id, source_hash, side):
+    """A golden or a Linux result as (document, None), or (None, why it is unusable). Both must
+    name their probe and carry the hash of the probe source they were produced from; `stale`
+    tells a document of another version of the source from a malformed one."""
+    try:
+        document = load_json(path)
+    except (OSError, ValueError, RecursionError) as error:
+        return None, ("unreadable", "the %s cannot be read: %s" % (side, getattr(error, "strerror", None) or error))
+    if type(document) is not dict:
+        return None, ("malformed", "malformed %s: the document must be an object" % side)
+    if document.get("probe") != probe_id:
+        return None, ("malformed", "malformed %s: it must name its probe, and it names %s" % (side, compare.show(document.get("probe"))))
+    if type(document.get("source_sha256")) is not str:
+        return None, ("malformed", "malformed %s: it does not say which probe source it was produced from (\"source_sha256\")" % side)
+    if document["source_sha256"] != source_hash:
+        return None, ("stale", "the %s was produced from a different version of the probe source" % side)
+    return document, None
 
 
 def judge_probe(root, kind, probe_id, quarantine, results_dir):
@@ -100,37 +176,28 @@ def judge_probe(root, kind, probe_id, quarantine, results_dir):
         return QUARANTINED, []
     source = os.path.join(root, *PROBE_DIRS[kind], probe_id + ".swift")
     golden_path = os.path.join(root, *GOLDEN_DIRS[kind], probe_id + ".json")
-    if not os.path.exists(golden_path):
+    if not os.path.lexists(golden_path):
         return NO_GOLDEN, []
     try:
-        golden = load_json(golden_path)
-    except (OSError, ValueError, RecursionError) as error:
-        return FAIL, ["the golden cannot be read: %s" % error]
-    if type(golden) is not dict:
-        return FAIL, ["malformed golden: the document must be an object"]
-    if golden.get("probe", probe_id) != probe_id:
-        return FAIL, ["malformed golden: it belongs to the probe %s" % compare.show(golden.get("probe"))]
+        source_hash = sha256_of(source)
+    except OSError as error:
+        return FAIL, ["the probe source cannot be read: %s" % error.strerror]
+    golden, problem = read_document(golden_path, probe_id, source_hash, "golden")
+    if problem:
+        return (NO_GOLDEN, [problem[1] + "; it needs an oracle run"]) if problem[0] == "stale" else (FAIL, [problem[1]])
     if golden.get("status", "ok") != "ok":
         return FAIL, ["malformed golden: its status is %s; goldens exist only for clean runs" % compare.show(golden.get("status"))]
-    source_hash = sha256_of(source)
-    if "source_sha256" in golden and golden["source_sha256"] != source_hash:
-        return NO_GOLDEN, ["the golden was recorded from a different version of the probe source; it needs an oracle run"]
     result_path = os.path.join(results_dir, *RESULT_DIRS[kind], probe_id + ".json")
-    if not os.path.exists(result_path):
+    if not os.path.lexists(result_path):
         return FAIL, ["there is no Linux result for this probe"]
-    try:
-        actual = load_json(result_path)
-    except (OSError, ValueError, RecursionError) as error:
-        return FAIL, ["the Linux result cannot be read: %s" % error]
-    if type(actual) is not dict:
-        return FAIL, ["malformed result: the document must be an object"]
-    if actual.get("probe") != probe_id:
-        return FAIL, ["malformed result: it belongs to the probe %s" % compare.show(actual.get("probe"))]
-    if "source_sha256" in actual and actual["source_sha256"] != source_hash:
-        return FAIL, ["the Linux result was produced from a different version of the probe source"]
+    actual, problem = read_document(result_path, probe_id, source_hash, "Linux result")
+    if problem:
+        return FAIL, [problem[1]]
     status = actual.get("status", "ok")
     if status == "trap":
-        return TRAP, ["unimplemented: %s" % compare.show(actual.get("trap"))]
+        if type(actual.get("trap")) is not str or not actual["trap"]:
+            return FAIL, ["malformed Linux result: a trap must name the unimplemented API in \"trap\""]
+        return TRAP, ["unimplemented: %s" % compare.show(actual["trap"])]
     if status != "ok":
         return FAIL, ["the probe did not finish on Linux: status %s %s" % (compare.show(status), compare.show(actual.get("detail", "")))]
     differences = compare.compare_documents(golden, actual, system_font=probe_id.split("/")[1] == "SystemFont")
@@ -156,7 +223,8 @@ def judged(counts):
 
 
 def rates_diverge(public, holdout):
-    """True if the pass rates over the non-quarantined probes differ by more than 10 points."""
+    """True if the pass rates over the non-quarantined probes differ by more than 10 points. A
+    set without a non-quarantined probe has no pass rate, and so no difference."""
     n1, n2 = judged(public), judged(holdout)
     if n1 == 0 or n2 == 0:
         return False
@@ -183,24 +251,37 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
     them) or "gate" (PROMPT_AMENDMENTS item 14). Only a plain run writes STATUS.json and the lists
     of passing probes; the judging modes leave the tree untouched."""
     if prefix is not None:
-        prefix = prefix.rstrip("/")
+        prefix = prefix[:-1] if prefix.endswith("/") else prefix
         if not FILTER.match(prefix):
             raise ConformError("the filter %r is not <Module>[/<Area>[/<name>]]" % prefix)
-    if mode == "gate" and (not holdout or prefix is None):
+    if mode == "gate" and (not holdout or prefix is None or not AREA.match(prefix)):
         raise ConformError("the gate judges one area including its holdout: --gate --holdout --filter <Module>/<Area>")
     if mode == "ratchet" and prefix is not None:
         raise ConformError("the ratchet is checked over every listed probe; it takes no filter")
+    if not os.path.isdir(os.path.join(root, "conformance")):
+        raise ConformError("%s has no conformance directory" % root)
+    if results_dir is not None and not os.path.isdir(results_dir):
+        raise ConformError("the results directory %s does not exist" % results_dir)
     results_dir = results_dir or os.path.join(root, *DEFAULT_RESULTS)
-    quarantine = read_id_list(os.path.join(root, "conformance", "quarantine.txt"))
+    # Without a quarantine.txt no probe is excused; the oracle creates it with its first entry.
+    quarantine = read_id_list(root, QUARANTINE_FILE) or set()
+    status = read_status(root)
+    # The ratchet needs no probe tree: a listed probe that cannot be found violates it.
+    probes = {kind: discover(root, kind, required=mode != "ratchet") for kind in (PUBLIC, HOLDOUT)}
+    both = sorted(set(probes[PUBLIC]) & set(probes[HOLDOUT]))
+    if both:
+        raise ConformError("probe ids exist in both the public set and the holdout, in: %s" % ", ".join(sorted({area_of(i) for i in both})))
+    listed = {}
+    for kind in (PUBLIC, HOLDOUT):
+        listed[kind] = read_id_list(root, PASSING_FILES[kind], secret=kind == HOLDOUT)
+        if listed[kind] is None:
+            if status is not None and (kind == PUBLIC or any(HOLDOUT in by_set for by_set in status.values())):
+                raise ConformError("%s is missing though STATUS.json records a run that wrote it; the ratchet cannot be checked without it"
+                                   % "/".join(PASSING_FILES[kind]))
+            listed[kind] = set()
     sets = [PUBLIC, HOLDOUT] if holdout or mode == "ratchet" else [PUBLIC]
-    probes = {kind: discover(root, kind) for kind in sets}
-    if len(sets) == 2:
-        both = sorted(set(probes[PUBLIC]) & set(probes[HOLDOUT]))
-        if both:
-            raise ConformError("probe ids exist in both the public set and the holdout: %s" % ", ".join(sorted({area_of(i) for i in both})))
-    listed = {kind: read_id_list(os.path.join(root, *PASSING_FILES[kind])) for kind in sets}
     report = Report()
-    report.listed = sum(len(ids) for ids in listed.values())
+    report.listed = sum(len(listed[kind]) for kind in sets)
     verdicts = {}
 
     def verdict(kind, probe_id):
@@ -218,6 +299,8 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
             report.problems.append("no probes match the filter %s" % prefix)
         for entry in report.entries:
             report.areas.setdefault(area_of(entry["id"]), {})
+        if mode == "gate":
+            report.areas.setdefault(prefix, {})
         for area in report.areas:
             for kind in sets:
                 report.areas[area][kind] = count(e for e in report.entries if e["set"] == kind and area_of(e["id"]) == area)
@@ -239,74 +322,109 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
                 report.ratchet.append({"id": probe_id, "set": kind, "result": result, "details": details})
 
     if mode == "gate":
-        for area in sorted(report.areas):
-            public, held = report.areas[area][PUBLIC], report.areas[area][HOLDOUT]
-            if judged(public) == 0:
-                report.gate.append("%s: no public probe was judged" % area)
-            if judged(held) == 0:
-                report.gate.append("%s: no holdout probe was judged" % area)
-            not_passing = judged(public) - public["pass"], judged(held) - held["pass"]
-            if not_passing[0] or not_passing[1]:
-                report.gate.append("%s: %d public and %d holdout probes do not pass" % (area, not_passing[0], not_passing[1]))
-            if area in report.overfit:
-                report.gate.append("%s: the public and holdout pass rates differ by more than %d points" % (area, OVERFIT_POINTS))
+        # Item 14, as written: a probe in each set, every non-quarantined probe passing, the
+        # rates within 10 points, and the ratchet.
+        public, held = report.areas[prefix][PUBLIC], report.areas[prefix][HOLDOUT]
+        if public["total"] == 0:
+            report.gate.append("%s: there is no public probe" % prefix)
+        if held["total"] == 0:
+            report.gate.append("%s: there is no holdout probe" % prefix)
+        not_passing = judged(public) - public["pass"], judged(held) - held["pass"]
+        if not_passing[0] or not_passing[1]:
+            report.gate.append("%s: %d public and %d holdout probes do not pass" % (prefix, not_passing[0], not_passing[1]))
+        if prefix in report.overfit:
+            report.gate.append("%s: the public and holdout pass rates differ by more than %d points" % (prefix, OVERFIT_POINTS))
         if report.ratchet:
             report.gate.append("the ratchet is violated in: %s" % ", ".join(sorted({area_of(v["id"]) for v in report.ratchet})))
 
     if mode == "plain" and write:
-        record(root, report, prefix, sets, quarantine)
+        record(root, report, prefix, sets, quarantine, status or {}, probes)
     return report
 
 
 def write_atomically(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    if os.path.exists(path):
-        with open(path) as f:
-            if f.read() == text:
-                return
+    try:
+        if read_text(path) == text:
+            return
+    except (OSError, ValueError):
+        pass
     handle, temporary = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".conform-")
-    with os.fdopen(handle, "w") as f:
-        f.write(text)
-    os.chmod(temporary, 0o644)
-    os.replace(temporary, path)
+    try:
+        with os.fdopen(handle, "w", encoding="utf-8") as f:
+            f.write(text)
+        os.chmod(temporary, 0o644)
+        os.replace(temporary, path)
+    except OSError:
+        os.unlink(temporary)
+        raise
 
 
-def record(root, report, prefix, sets, quarantine):
+def record(root, report, prefix, sets, quarantine, areas, probes):
     """Bring the lists of passing probes and STATUS.json up to date with a plain run.
 
     A list only grows by probes that pass; a listed probe that fails stays listed (that is the
-    ratchet), and only a quarantined probe leaves it. STATUS.json holds counts per area and set,
-    and a run replaces the counts of exactly the areas and sets it judged in full."""
+    ratchet), and only a quarantined probe leaves it. Every run writes the list of each set it
+    judged and then STATUS.json, so a STATUS.json without its lists means a list was removed."""
     conformance = os.path.join(root, "conformance")
-    os.makedirs(conformance, exist_ok=True)
     lock = os.open(conformance, os.O_RDONLY)
     try:
         fcntl.flock(lock, fcntl.LOCK_EX)
         for kind in sets:
-            path = os.path.join(root, *PASSING_FILES[kind])
-            before = read_id_list(path)
+            before = read_id_list(root, PASSING_FILES[kind], secret=kind == HOLDOUT) or set()
             after = (before | {e["id"] for e in report.entries if e["set"] == kind and e["result"] == PASS}) - quarantine
-            if after != before:
-                write_atomically(path, "".join(i + "\n" for i in sorted(after)))
+            write_atomically(os.path.join(root, *PASSING_FILES[kind]), "".join(i + "\n" for i in sorted(after)))
         if prefix is None or len(prefix.split("/")) <= 2:
-            write_status(os.path.join(conformance, "STATUS.json"), report, prefix, sets)
+            update_status(areas, report, prefix, sets, probes)
+        write_atomically(os.path.join(root, *STATUS_FILE), json.dumps(render_status(areas), indent=1, sort_keys=True) + "\n")
     finally:
         os.close(lock)
 
 
-def write_status(path, report, prefix, sets):
+def is_counts(value):
+    if type(value) is not dict or set(value) != set(empty_counts()):
+        return False
+    if any(type(v) is not int or v < 0 for v in value.values()):
+        return False
+    return value["total"] > 0 and value["total"] == sum(value[result.lower()] for result in RESULTS)
+
+
+def read_status(root):
+    """The counts of STATUS.json as area -> {set: counts}, or None if there is no STATUS.json.
+    A file that is not exactly what `render_status` writes for those counts is an error."""
+    path, label = os.path.join(root, *STATUS_FILE), "/".join(STATUS_FILE)
+    if not os.path.lexists(path):
+        return None
+    try:
+        document = compare.loads(read_text(path))
+    except (OSError, ValueError, RecursionError) as error:
+        raise ConformError("%s cannot be read: %s" % (label, getattr(error, "strerror", None) or error))
     areas = {}
-    if os.path.exists(path):
-        try:
-            with open(path) as f:
-                old = json.load(f)
-            for module, entry in old.get("modules", {}).items():
-                for name, by_set in entry.get("areas", {}).items():
-                    areas["%s/%s" % (module, name)] = {k: v for k, v in by_set.items() if k in (PUBLIC, HOLDOUT)}
-        except (ValueError, AttributeError) as error:
-            raise ConformError("%s cannot be read: %s" % (path, error))
+    modules = document.get("modules") if type(document) is dict else None
+    usable = type(modules) is dict
+    for module, entry in modules.items() if usable else ():
+        by_area = entry.get("areas") if type(entry) is dict else None
+        if type(by_area) is not dict or not by_area:
+            usable = False
+            break
+        for name, by_set in by_area.items():
+            area = "%s/%s" % (module, name)
+            if (not AREA.match(area) or type(by_set) is not dict or not by_set or set(by_set) - {PUBLIC, HOLDOUT}
+                    or not all(is_counts(counts) for counts in by_set.values())):
+                usable = False
+            areas[area] = by_set
+    canonical = lambda value: json.dumps(value, sort_keys=True, default=str)
+    if not usable or canonical(render_status(areas)) != canonical(document):
+        raise ConformError("%s is not what the comparator writes; restore it from git or delete it together with the lists of passing probes" % label)
+    return areas
+
+
+def update_status(areas, report, prefix, sets, probes):
+    """Replace the counts of exactly the areas and sets a run judged in full. The holdout counts
+    of an area judged without its holdout are kept as the record of the last holdout run, unless
+    the number of holdout probes has changed since, which makes that record wrong."""
     for area in set(areas) | set(report.areas):
-        if not area_in_scope(area, prefix):
+        if not matches(area, prefix):
             continue
         by_set = areas.setdefault(area, {})
         for kind in sets:
@@ -315,18 +433,24 @@ def write_status(path, report, prefix, sets):
                 by_set[kind] = counts
             else:
                 by_set.pop(kind, None)
+        if HOLDOUT not in sets and HOLDOUT in by_set:
+            if by_set[HOLDOUT]["total"] != sum(1 for probe_id in probes[HOLDOUT] if area_of(probe_id) == area):
+                del by_set[HOLDOUT]
         if not by_set:
             del areas[area]
-    if not areas and not os.path.exists(path):
-        return
+
+
+def render_status(areas):
+    """The STATUS.json document: "total" and the counts of a module are the public probes, which
+    is what tools/readme-status shows; the holdout is counted apart."""
     modules = {}
-    total = empty_counts()
+    totals = {PUBLIC: empty_counts(), HOLDOUT: empty_counts()}
     for area in sorted(areas):
         module, name = area.split("/")
-        entry = modules.setdefault(module, dict(empty_counts(), areas={}))
+        entry = modules.setdefault(module, dict(empty_counts(), holdout=empty_counts(), areas={}))
         entry["areas"][name] = areas[area]
-        for counts in areas[area].values():
-            for key in total:
-                entry[key] += counts.get(key, 0)
-                total[key] += counts.get(key, 0)
-    write_atomically(path, json.dumps({"total": total, "modules": modules}, indent=1, sort_keys=True) + "\n")
+        for kind, counts in areas[area].items():
+            for key in totals[kind]:
+                (entry if kind == PUBLIC else entry["holdout"])[key] += counts[key]
+                totals[kind][key] += counts[key]
+    return {"total": totals[PUBLIC], "holdout_total": totals[HOLDOUT], "modules": modules}
