@@ -7,10 +7,17 @@ Each test runs a real script of .claude/workflows/ in node with stand-ins for th
 allows, except the agents a test names by label; the merge helper answers what the test says
 harness/merge-request printed. The test then reads the workflow's result and the agents it launched.
 
-The statuses and the field "judged" are those documented at the top of harness/merge-request;
-PROMPT_AMENDMENTS.md item 17 says that only a judged failure (sendback) counts as a failure.
+The statuses, the field "judged", and the prefix of a lost reason are those documented at the top of
+harness/merge-request, and the refused and sendback answers are built by that script's own lost()
+and sendback(), so a renamed field or a reworded prefix there fails these tests.
+PROMPT_AMENDMENTS.md item 17 says that only a judged failure (sendback) counts as a failure;
+ADR-0014 and harness/CYCLE.md step 7 say what the status refused means.
 """
+import importlib.machinery
+import importlib.util
 import json
+import re
+import sys
 import os
 import shutil
 import subprocess
@@ -102,14 +109,35 @@ CASES = {
 # The reviewer count each case's arguments give; rule-amend always has two.
 REVIEWERS = {"task-loop": 2, "area-loop": 1, "burndown": 1, "compile-fix": 2, "rule-amend": 2}
 
+
+
+def load_merge_request():
+    """harness/merge-request as a module, without leaving bytecode beside it."""
+    path = os.path.join(ROOT, "harness", "merge-request")
+    loader = importlib.machinery.SourceFileLoader("nashi_merge_request", path)
+    module = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
+    before = sys.dont_write_bytecode
+    sys.dont_write_bytecode = True
+    try:
+        loader.exec_module(module)
+    finally:
+        sys.dont_write_bytecode = before
+    return module
+
+
+MERGE_REQUEST = load_merge_request()
+# The prefix the docstring of harness/merge-request gives for the reason of a result no judge decided.
 LOST_PREFIX = "not judged (lost): "
-MERGED = {"merged": True, "status": "merged", "judged": True, "reason": "merged", "nothingToMerge": False}
-SENDBACK = {"merged": False, "status": "sendback", "judged": True, "reason": "make check failed on main plus this unit",
-            "detail": "the output of make", "nothingToMerge": False}
-LOST = {"merged": False, "status": "lost", "judged": False, "detail": "a.txt", "nothingToMerge": False,
-        "reason": LOST_PREFIX + "the shard has uncommitted files on paths this unit's commits touch; commit them by explicit path first"}
-NOTHING = {"merged": False, "status": "lost", "judged": False, "nothingToMerge": True,
-           "reason": LOST_PREFIX + "no commits tagged (item: M1/unit) between main and the shard HEAD"}
+# What the helper relays: the fields merge-request printed, and that it printed them.
+MERGED = {"printedJson": True, "merged": True, "status": "merged", "judged": True, "reason": "merged"}
+SENDBACK = dict(MERGE_REQUEST.sendback("make check failed on main plus this unit", "the output of make"), printedJson=True)
+REFUSED = dict(MERGE_REQUEST.lost("the shard has uncommitted files on paths this unit's commits touch; commit them by explicit path first", "a.txt"),
+               printedJson=True)
+NO_COMMITS = dict(MERGE_REQUEST.lost("no commits tagged (item: M1/unit) between main and the shard HEAD"), printedJson=True)
+NO_JSON = {"printedJson": False, "merged": False, "status": "lost", "judged": False, "reason": "Traceback (most recent call last):"}
+# Every status a workflow can return besides those of the merge stage.
+OTHER_STATUSES = {"task-loop": set(), "burndown": set(), "compile-fix": set(), "area-loop": {"waiting-for-oracle"}, "rule-amend": {"no-change"}}
+MERGE_STATUSES = {"merged", "sendback", "lost", "refused"}
 
 
 def per_workflow(test):
@@ -169,14 +197,19 @@ class WorkflowMergeTest(unittest.TestCase):
         self.assertEqual(schema["properties"]["status"]["type"], "string")
         self.assertEqual(schema["properties"]["merged"]["type"], "boolean")
         self.assertEqual(schema["properties"]["judged"]["type"], "boolean")
-        self.assertEqual(schema["properties"]["nothingToMerge"]["type"], "boolean")
-        for key in ("merged", "status", "judged", "reason", "nothingToMerge"):
+        self.assertEqual(schema["properties"]["printedJson"]["type"], "boolean")
+        for key in ("printedJson", "merged", "status", "judged", "reason"):
             self.assertIn(key, schema["required"])
         self.assertIn("detail", schema["properties"])
+        # Apart from printedJson the helper reports only fields that merge-request itself prints.
+        printed = set(MERGE_REQUEST.lost("r", "d")) | set(MERGE_REQUEST.sendback("r", "d"))
+        self.assertEqual(set(schema["properties"]) - {"printedJson"}, printed)
+        self.assertNotIn("nothingToMerge", schema["properties"])
         self.assertIn("cd %s and run: harness/merge-request --item M1/unit --reviewers %d" % (SHARD, REVIEWERS[name]), merge["prompt"])
         self.assertIn("--json", merge["prompt"])
-        for field in ("status", "judged", "nothingToMerge"):
+        for field in ("status", "judged", "printedJson"):
             self.assertIn(field, merge["prompt"])
+        self.assertNotIn("nothingToMerge", merge["prompt"])
         self.assertIn("do not retry", merge["prompt"])
 
     @per_workflow
@@ -196,21 +229,32 @@ class WorkflowMergeTest(unittest.TestCase):
         self.assertIn("cd %s and run: harness/item revert M1/unit." % SHARD, reverts[0]["prompt"])
         self.assertEqual(calls[-1], reverts[0], "the revert follows the merge request")
 
+    def test_fixtures_have_the_form_merge_request_documents(self):
+        doc = MERGE_REQUEST.__doc__
+        self.assertIn('A lost reason starts with "%s"' % LOST_PREFIX, doc)
+        for answer in (REFUSED, NO_COMMITS):
+            self.assertEqual((answer["merged"], answer["status"], answer["judged"]), (False, "lost", False))
+            self.assertTrue(answer["reason"].startswith(LOST_PREFIX))
+        self.assertEqual((SENDBACK["merged"], SENDBACK["status"], SENDBACK["judged"]), (False, "sendback", True))
+        for status in ("merged", "sendback", "lost"):
+            self.assertRegex(doc, r"(?m)^  %s +\S" % status)
+
     @per_workflow
-    def test_lost_keeps_the_unit_and_is_not_a_failure(self, name):
-        result, calls, _ = self.run_workflow(name, LOST)
-        self.assertEqual(result["status"], "lost")
+    def test_refusal_keeps_the_unit_and_is_refused_not_lost_and_not_a_failure(self, name):
+        result, calls, _ = self.run_workflow(name, REFUSED)
+        self.assertEqual(result["status"], "refused")
         self.assertEqual(result["stage"], "merge")
-        self.assertEqual(result["reason"], LOST["reason"])
-        self.assertEqual(result["detail"], LOST["detail"])
+        self.assertEqual(result["reason"], REFUSED["reason"])
+        self.assertEqual(result["detail"], REFUSED["detail"])
+        self.assertEqual(result["reviewers"], REVIEWERS[name], "the supervisor submits the unit again with this count")
         self.assertEqual(self.reverts(calls), [])
 
     @per_workflow
-    def test_no_unmerged_commits_is_its_own_outcome(self, name):
-        result, calls, _ = self.run_workflow(name, NOTHING)
-        self.assertEqual(result["status"], "nothing-to-merge")
+    def test_no_unmerged_commits_is_refused_and_never_merged(self, name):
+        result, calls, _ = self.run_workflow(name, NO_COMMITS)
+        self.assertEqual(result["status"], "refused")
         self.assertEqual(result["stage"], "merge")
-        self.assertEqual(result["reason"], NOTHING["reason"])
+        self.assertEqual(result["reason"], NO_COMMITS["reason"])
         self.assertEqual(self.reverts(calls), [])
 
     @per_workflow
@@ -222,12 +266,15 @@ class WorkflowMergeTest(unittest.TestCase):
         self.assertEqual(self.reverts(calls), [])
 
     @per_workflow
-    def test_nothing_to_merge_never_overrides_a_verdict(self, name):
-        result, calls, _ = self.run_workflow(name, dict(SENDBACK, nothingToMerge=True))
-        self.assertEqual(result["status"], "sendback")
-        self.assertEqual(len(self.reverts(calls)), 1)
-        result, calls, _ = self.run_workflow(name, dict(MERGED, nothingToMerge=True))
-        self.assertEqual(result["status"], "merged")
+    def test_no_printed_result_is_lost_whatever_the_helper_fills_in(self, name):
+        for answer in (NO_JSON, dict(SENDBACK, printedJson=False), dict(MERGED, printedJson=False), dict(REFUSED, printedJson=False)):
+            with self.subTest(answer=answer):
+                result, calls, _ = self.run_workflow(name, answer)
+                self.assertEqual(result["status"], "lost")
+                self.assertEqual(result["stage"], "merge")
+                self.assertIn("printed no result", result["reason"])
+                self.assertIn(answer["reason"], result["reason"])
+                self.assertEqual(self.reverts(calls), [])
 
     @per_workflow
     def test_report_that_contradicts_itself_is_lost(self, name):
@@ -238,10 +285,11 @@ class WorkflowMergeTest(unittest.TestCase):
             dict(MERGED, merged=False),
             dict(SENDBACK, merged=True),
             dict(SENDBACK, judged=False),
-            dict(LOST, merged=True),
-            dict(LOST, judged=True),
-            dict(NOTHING, judged=True),
-            dict(NOTHING, merged=True),
+            dict(REFUSED, merged=True),
+            dict(REFUSED, judged=True),
+            dict(NO_COMMITS, judged=True),
+            dict(NO_COMMITS, merged=True),
+            dict(REFUSED, reason=REFUSED["reason"][len(LOST_PREFIX):]),
         ]
         for answer in contradictions:
             with self.subTest(answer=answer):
@@ -252,13 +300,41 @@ class WorkflowMergeTest(unittest.TestCase):
                 self.assertIn(answer["reason"], result["reason"])
                 self.assertEqual(self.reverts(calls), [])
 
+    def test_rule_amend_keeps_its_report_when_the_unit_is_not_merged(self):
+        amended = CASES["rule-amend"][1][0][1]
+        for answer in (REFUSED, NO_COMMITS, None):
+            with self.subTest(answer=answer):
+                result, _, _ = self.run_workflow("rule-amend", answer)
+                self.assertEqual(result["regenerate"], amended["regenerate"])
+                self.assertEqual(result["rules"], amended["rules"])
+                self.assertEqual(result["promotedToClaudeMd"], amended["promotedToClaudeMd"])
+
     @per_workflow
-    def test_usage_text_names_every_status(self, name):
+    def test_usage_text_lists_exactly_the_statuses_the_script_returns(self, name):
         with open(os.path.join(WORKFLOWS, name + ".js")) as f:
-            usage = [line for line in f if line.startswith("  whenToUse: ")]
+            source = f.read()
+        usage = [line for line in source.splitlines() if line.startswith("  whenToUse: ")]
         self.assertEqual(len(usage), 1)
-        for status in ("merged", "sendback", "lost", "nothing-to-merge"):
-            self.assertIn(status, usage[0])
+        listed = re.search(r"Result statuses: (.*)\.',$", usage[0])
+        self.assertIsNotNone(listed)
+        names = [entry.split(" ", 1)[0] for entry in listed.group(1).split("; ")]
+        self.assertEqual(len(names), len(set(names)))
+        returned = set(re.findall(r"\bstatus: '([a-z-]+)'", source))
+        self.assertEqual(returned, MERGE_STATUSES | OTHER_STATUSES[name])
+        self.assertEqual(set(names), returned)
+        self.assertNotIn("nothing-to-merge", source)
+        self.assertNotIn("record it as merged", source)
+        self.assertIn("never recorded as merged", usage[0])
+        self.assertIn("harness/CYCLE.md step 7", usage[0])
+
+    def test_the_procedure_the_usage_text_cites_defines_refused(self):
+        with open(os.path.join(ROOT, "harness", "CYCLE.md")) as f:
+            cycle = f.read()
+        step = re.search(r"(?ms)^7\. .*?(?=^8\. )", cycle).group(0)
+        entry = re.search(r"(?ms)^   - `refused`.*?(?=^   - )", step).group(0)
+        for phrase in ("never recorded as merged", "not a failure", "last three merge-log lines", "harness/merge-request --json",
+                       "harness/item revert", "no commits tagged", "docs/stuck/<id>.md"):
+            self.assertIn(phrase, " ".join(entry.split()))
 
 
 if __name__ == "__main__":
