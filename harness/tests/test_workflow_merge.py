@@ -24,6 +24,11 @@ implementer committed nothing, or whose `harness/item diff` is empty or holds no
 implementer, is lost before any reviewer is launched, and the fixer is told to report a must-fix
 finding outside the unit. The workflows list the unit's commits before and after the implementer; the
 command they give the helper is taken from the prompt and run against the real harness/item.
+
+WorkflowBaselineTest covers what area-loop does with a baseline area (PROMPT_AMENDMENTS.md item 24):
+no implementer, a reviewer that reads the spec and probe commits, probe findings that go to the spec
+author and back to the oracle and never to the fixer, a merge through the baseline gate, the failing
+public probes in the result, and a retry that continues from the commits an earlier run left.
 """
 import importlib.machinery
 import importlib.util
@@ -1233,6 +1238,454 @@ class WorkflowCommitCheckTest(unittest.TestCase):
         self.assertEqual(len(usage), 1)
         self.assertIn("or the implementer left no commit for the reviewers to read", usage[0])
         self.assertIn("carries outOfScope", usage[0])
+
+
+# ---- Baseline areas (PROMPT_AMENDMENTS.md item 24) ----
+AREA = "Foundation/IndexSet"
+BASELINE_ITEM = {"id": AREA, "module": "Foundation", "critical": False, "reviewers": 1, "sampled": False, "baseline": True}
+SPEC_DONE = {"specMemo": "docs/spec/Foundation/IndexSet.md", "publicProbeCount": 4, "holdoutProbeCount": 1, "committed": True}
+ORACLE_DONE = {"goldens": 5, "quarantined": [], "rejected": [], "oracleReachable": True}
+BASELINE_MERGE = 'harness/merge-request --item Foundation/IndexSet --reviewers 1 --area Foundation/IndexSet --baseline --json; echo "exit=$?"'
+PLAIN_MERGE = 'harness/merge-request --item Foundation/IndexSet --reviewers 1 --area Foundation/IndexSet --json; echo "exit=$?"'
+STATE_COMMAND = 'tools/conform --holdout --no-write --json --filter Foundation/IndexSet; echo "exit=$?"'
+FAILING_COMMAND = 'tools/conform --no-write --filter Foundation/IndexSet; echo "exit=$?"'
+FAILING_IDS = ["Foundation/IndexSet/shift_basic", "Foundation/IndexSet/filtered_empty"]
+FAILING = {"exitStatus": 1, "failing": FAILING_IDS, "detail": "conform: 255/257 PASS (1 FAIL, 1 TRAP); not everything passes"}
+ALL_PASS = {"exitStatus": 0, "failing": []}
+
+
+def state(public=4, holdout=1, public_without=0, holdout_without=0, **changed):
+    return dict({"exitStatus": 1, "printedJson": True, "publicProbes": public, "holdoutProbes": holdout,
+                 "publicWithoutGolden": public_without, "holdoutWithoutGolden": holdout_without}, **changed)
+
+
+def finding(file, problem, must_fix=True):
+    return {"file": file, "kind": "spec-mismatch", "mustFix": must_fix, "problem": problem}
+
+
+PUBLIC_PROBE = finding("conformance/probes/Foundation/IndexSet/shift_basic.swift", "PROBLEM-IN-A-PUBLIC-PROBE")
+HELD_PROBE = finding("conformance/holdout/Foundation/IndexSet/held.swift", "PROBLEM-IN-A-HOLDOUT-PROBE")
+GOLDEN = finding("conformance/goldens/Foundation/IndexSet/shift_basic.json", "PROBLEM-IN-A-GOLDEN")
+MISSING_PROBE = finding("conformance/probes/Foundation/IndexSet/", "PROBLEM-OF-A-MISSING-PROBE")
+MEMO = finding("docs/spec/Foundation/IndexSet.md", "PROBLEM-IN-THE-MEMO")
+API_DOCS = finding("api-docs/Foundation.json", "PROBLEM-IN-API-DOCS", must_fix=False)
+PROBE_FIXED = {"fixed": 2, "declined": [{"problem": "p", "why": "w"}], "changedProbes": ["Foundation/IndexSet/shift_basic", "Foundation/IndexSet/held"],
+               "committed": True}
+FIXED = {"fixed": 1, "declined": [], "secondReviewerNewDefects": 0, "outOfScope": [{"file": "harness/item", "problem": "p"}]}
+IMPLEMENTERS = ("nashi-implementer", "nashi-implementer-critical")
+FIXERS = ("nashi-fixer", "nashi-fixer-critical")
+
+
+class WorkflowBaselineTest(unittest.TestCase):
+    """What area-loop does with an item that tools/next-work returned with baseline true."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.node = shutil.which("node")
+        if not cls.node:
+            raise AssertionError("node is not installed; the workflow scripts cannot be tested")
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.tmp.cleanup)
+        cls.runner = os.path.join(cls.tmp.name, "runner.js")
+        with open(cls.runner, "w") as f:
+            f.write(RUNNER)
+
+    # A first run: the unit holds no commit before the spec author and two when the reviewer comes.
+    FRESH = [["commits held ", listed()], ["commits review ", listed(EARLIER, NEW)], ["spec ", SPEC_DONE], ["oracle ", ORACLE_DONE],
+             ["failing ", FAILING], ["merge ", MERGED], ["revert ", REVERTED]]
+    # A retry: an earlier run left its spec and golden commits in the shard.
+    RETRY = [["commits held ", listed(EARLIER, NEW)], ["state ", state()], ["commits review ", listed(EARLIER, NEW)],
+             ["failing ", FAILING], ["merge ", MERGED], ["revert ", REVERTED]]
+
+    def launch(self, extra, item=None, base=None):
+        """Runs area-loop on one item with the answers of extra first; returns (its result, the calls)."""
+        args = {"milestone": "M1", "shardDir": SHARD, "items": [dict(BASELINE_ITEM, **(item or {}))]}
+        answers = extra + (self.FRESH if base is None else base)
+        proc = subprocess.run([self.node, self.runner, os.path.join(WORKFLOWS, "area-loop.js"), json.dumps(args), json.dumps(answers)],
+                              text=True, capture_output=True, timeout=60)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        out = json.loads(proc.stdout)
+        self.assertEqual(len(out["result"]), 1)
+        self.assertEqual(out["result"][0]["id"], AREA)
+        return out["result"][0], out["calls"]
+
+    def labels(self, calls):
+        return [c["label"] for c in calls]
+
+    def one(self, calls, prefix):
+        found = [c for c in calls if c["label"].startswith(prefix)]
+        self.assertEqual(len(found), 1, "%s: %s" % (prefix, self.labels(calls)))
+        return found[0]
+
+    def assert_no_implementer(self, calls):
+        for call in calls:
+            self.assertNotIn(call["agentType"], IMPLEMENTERS, call["label"])
+            self.assertNotEqual(call["phase"], "Implement", call["label"])
+            self.assertFalse(call["label"].startswith("impl "), call["label"])
+            self.assertNotIn("implement until every public probe passes", call["prompt"])
+
+    def assert_not_merged(self, result, calls, status, stage=None):
+        self.assertEqual(result["status"], status, result)
+        if stage is not None:
+            self.assertEqual(result["stage"], stage, result)
+            self.assertTrue(result["reason"], result)
+        self.assertEqual([c for c in calls if "harness/merge-request" in c["prompt"]], [], "the merge queue was asked")
+
+    # The stages of a baseline area
+
+    def test_a_baseline_area_runs_no_implementer_and_merges_through_the_baseline_gate(self):
+        result, calls = self.launch([])
+        self.assertEqual(self.labels(calls), ["commits held " + AREA, "spec " + AREA, "oracle " + AREA, "commits review " + AREA,
+                                              "review1 " + AREA, "failing " + AREA, "merge " + AREA])
+        self.assert_no_implementer(calls)
+        self.assertEqual((result["status"], result["baseline"], result["module"], result["reviewers"]), ("merged", True, "Foundation", 1))
+        merge = self.one(calls, "merge ")
+        self.assertIn("cd %s and run: %s. Set exitStatus to the number after" % (SHARD, BASELINE_MERGE), merge["prompt"])
+        self.assertEqual(merge["prompt"].count("harness/merge-request"), 1)
+        self.assertEqual(merge["prompt"].count("--baseline"), 1)
+
+    def test_an_area_that_is_not_a_baseline_area_is_judged_as_it_was(self):
+        for item in ({"baseline": False}, None):
+            with self.subTest(item=item):
+                args_item = dict(BASELINE_ITEM, **(item or {}))
+                if item is None:
+                    del args_item["baseline"]
+                args = {"milestone": "M1", "shardDir": SHARD, "items": [args_item]}
+                answers = [["spec ", SPEC_DONE], ["merge ", MERGED]] + HAS_DIFF
+                proc = subprocess.run([self.node, self.runner, os.path.join(WORKFLOWS, "area-loop.js"), json.dumps(args), json.dumps(answers)],
+                                      text=True, capture_output=True, timeout=60)
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                out = json.loads(proc.stdout)
+                result, calls = out["result"][0], out["calls"]
+                self.assertEqual(self.labels(calls), ["spec " + AREA, "oracle " + AREA, "commits before " + AREA, "impl " + AREA, "commits after " + AREA,
+                                                      "review1 " + AREA, "fix " + AREA, "merge " + AREA])
+                self.assertEqual(result["status"], "merged")
+                self.assertNotIn("baseline", result)
+                self.assertNotIn("failingPublicProbes", result)
+                merge = self.one(calls, "merge ")
+                self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, PLAIN_MERGE), merge["prompt"])
+                self.assertNotIn("--baseline", merge["prompt"])
+                self.assertIn(self.one(calls, "impl ")["agentType"], IMPLEMENTERS)
+                self.assertIn('nashiUnimplemented("<Type.member>")', self.one(calls, "spec ")["prompt"])
+
+    def test_a_baseline_flag_that_is_not_a_boolean_stops_the_item(self):
+        for value in ("true", 1, None, "baseline"):
+            with self.subTest(value=value):
+                result, calls = self.launch([], item={"baseline": value})
+                self.assertEqual((result["status"], result["stage"]), ("lost", "arguments"))
+                self.assertIn("baseline must be true or false", result["reason"])
+                self.assertEqual(calls, [])
+
+    def test_the_spec_author_of_a_baseline_area_writes_no_declarations(self):
+        _, calls = self.launch([])
+        spec = self.one(calls, "spec ")
+        self.assertEqual((spec["agentType"], spec["phase"]), ("nashi-spec-author", "Spec and probes"))
+        for phrase in ("steps 2–4 of PROMPT.md §7.6 for the baseline API area Foundation/IndexSet (PROMPT_AMENDMENTS item 24)",
+                       "The module Foundation has no target in Package.swift", "write no declarations and nothing under Sources/",
+                       "conformance/holdout/", 'trailer "Item: Foundation/IndexSet"'):
+            self.assertIn(phrase, spec["prompt"])
+        self.assertNotIn("nashiUnimplemented", spec["prompt"])
+        self.assertNotIn("harness/build-request", spec["prompt"])
+        self.assertNotIn("An earlier run of this unit", spec["prompt"])
+
+    def test_an_area_without_probes_in_both_sets_is_sendback_and_reverted(self):
+        for counts in ({"publicProbeCount": 0}, {"holdoutProbeCount": 0}):
+            with self.subTest(counts=counts):
+                result, calls = self.launch([["spec ", dict(SPEC_DONE, **counts)]])
+                self.assert_not_merged(result, calls, "sendback")
+                self.assertIs(result["reverted"], True)
+                self.assertEqual(self.labels(calls), ["commits held " + AREA, "spec " + AREA, "revert " + AREA])
+
+    def test_a_spec_author_without_an_answer_or_a_commit_loses_the_unit(self):
+        result, calls = self.launch([["spec ", None]])
+        self.assert_not_merged(result, calls, "lost")
+        self.assertEqual(result["stage"], "spec")
+        result, calls = self.launch([["spec ", dict(SPEC_DONE, committed=False)]])
+        self.assert_not_merged(result, calls, "lost", "spec")
+        self.assertIn("committed nothing", result["reason"])
+        self.assertEqual(self.labels(calls), ["commits held " + AREA, "spec " + AREA])
+
+    def test_an_oracle_that_cannot_be_reached_leaves_the_item_waiting(self):
+        result, calls = self.launch([["oracle ", dict(ORACLE_DONE, oracleReachable=False)]])
+        self.assert_not_merged(result, calls, "waiting-for-oracle")
+        self.assertEqual(self.labels(calls)[-1], "oracle " + AREA)
+        self.assertIs(result["baseline"], True)
+
+    def test_probes_the_oracle_rejects_go_to_the_spec_author(self):
+        rejected = dict(ORACLE_DONE, rejected=[{"probe": "Foundation/IndexSet/x", "reason": "build error"}])
+        result, calls = self.launch([["oracle ", rejected], ["probe-fix ", ORACLE_DONE]])
+        self.assertEqual(result["status"], "merged")
+        repair = self.one(calls, "probe-fix ")
+        self.assertEqual(repair["agentType"], "nashi-spec-author")
+        self.assertEqual(self.labels(calls)[2:4], ["oracle " + AREA, "probe-fix " + AREA])
+
+    # The review
+
+    def test_the_reviewer_is_given_the_spec_and_probe_commits(self):
+        _, calls = self.launch([])
+        at = self.labels(calls).index("review1 " + AREA)
+        check, review = calls[at - 1], calls[at]
+        self.assertEqual(check["label"], "commits review " + AREA)
+        self.assertIn("cd %s and run: harness/item commits %s; echo \"exit=$?\"." % (SHARD, AREA), check["prompt"])
+        self.assertEqual((review["agentType"], review["phase"]), ("nashi-reviewer", "Review"))
+        for phrase in ("cd %s && harness/item diff %s" % (SHARD, AREA), "spec memo docs/spec/Foundation/IndexSet.md",
+                       "the unit is the spec memo, the api-docs entries, the probes, and their goldens, and there is no implementation",
+                       "PROMPT_AMENDMENTS item 24", "A golden that the oracle did not write", "anything written under Sources/",
+                       "That a probe fails or traps on Linux is not a finding", "Do not fix anything."):
+            self.assertIn(phrase, review["prompt"])
+
+    def test_a_unit_without_commits_is_lost_before_the_review(self):
+        for answer in [listed()] + WorkflowCommitCheckTest.UNUSABLE:
+            with self.subTest(answer=answer):
+                result, calls = self.launch([["commits review ", answer]])
+                self.assert_not_merged(result, calls, "lost", "commit-check")
+                self.assertEqual(self.labels(calls)[-1], "commits review " + AREA)
+                self.assertEqual([c for c in calls if c["phase"] == "Review" and not c["label"].startswith("commits ")], [])
+
+    def test_a_reviewer_without_an_answer_loses_the_unit(self):
+        result, calls = self.launch([["review1 ", None]])
+        self.assert_not_merged(result, calls, "lost", None)
+        self.assertEqual(result["stage"], "review")
+        self.assertEqual(self.labels(calls)[-1], "review1 " + AREA)
+
+    def test_without_findings_nobody_fixes(self):
+        _, calls = self.launch([])
+        self.assertEqual([c["label"] for c in calls if c["phase"] == "Fix"], [])
+
+    # Findings: probes are never the fixer's
+
+    def test_probe_findings_go_to_the_spec_author_and_the_rest_to_the_fixer(self):
+        found = [PUBLIC_PROBE, MEMO, HELD_PROBE, GOLDEN, API_DOCS, MISSING_PROBE]
+        result, calls = self.launch([["review1 ", {"findings": found}], ["probe-review ", PROBE_FIXED], ["oracle-again ", ORACLE_DONE], ["fix ", FIXED, "Fix"]])
+        self.assertEqual(self.labels(calls), ["commits held " + AREA, "spec " + AREA, "oracle " + AREA, "commits review " + AREA, "review1 " + AREA,
+                                              "probe-review " + AREA, "oracle-again " + AREA, "fix " + AREA, "failing " + AREA, "merge " + AREA])
+        author, fixer = self.one(calls, "probe-review "), self.one(calls, "fix ")
+        self.assertEqual((author["agentType"], author["phase"]), ("nashi-spec-author", "Fix"))
+        self.assertEqual((fixer["agentType"], fixer["phase"]), ("nashi-fixer", "Fix"))
+        in_probes = ("PROBLEM-IN-A-PUBLIC-PROBE", "PROBLEM-IN-A-HOLDOUT-PROBE", "PROBLEM-IN-A-GOLDEN", "PROBLEM-OF-A-MISSING-PROBE")
+        elsewhere = ("PROBLEM-IN-THE-MEMO", "PROBLEM-IN-API-DOCS")
+        for problem in in_probes:
+            self.assertIn(problem, author["prompt"])
+            self.assertNotIn(problem, fixer["prompt"])
+        for problem in elsewhere:
+            self.assertIn(problem, fixer["prompt"])
+            self.assertNotIn(problem, author["prompt"])
+        for phrase in ("Do not edit, add, or delete a probe or a golden", "write nothing under Sources/", "but never a probe or a golden",
+                       "list it under outOfScope", "Then run make check and commit."):
+            self.assertIn(phrase, fixer["prompt"])
+        for phrase in ("never so that it passes on Linux", "Never edit, add, or delete a golden, and delete no probe",
+                       "List under changedProbes"):
+            self.assertIn(phrase, author["prompt"])
+        self.assertEqual(result["status"], "merged")
+        self.assertEqual(result["findings"], found)
+        self.assertEqual((result["fixed"], result["declined"], result["outOfScope"]), (3, PROBE_FIXED["declined"], FIXED["outOfScope"]))
+
+    def test_no_agent_that_may_be_a_fixer_is_ever_given_a_probe_finding(self):
+        for critical in (False, True):
+            for found in ([PUBLIC_PROBE], [HELD_PROBE, GOLDEN], [MISSING_PROBE, PUBLIC_PROBE]):
+                with self.subTest(critical=critical, found=found):
+                    result, calls = self.launch([["review1 ", {"findings": found}], ["probe-review ", PROBE_FIXED], ["oracle-again ", ORACLE_DONE]],
+                                                item={"critical": critical})
+                    self.assertEqual(result["status"], "merged")
+                    self.assertEqual([c["label"] for c in calls if c["agentType"] in FIXERS], [])
+                    self.assertEqual([c["label"] for c in calls if c["phase"] == "Fix"], ["probe-review " + AREA])
+                    self.assertEqual(result["outOfScope"], [])
+        result, calls = self.launch([["review1 ", {"findings": [MEMO, PUBLIC_PROBE]}], ["probe-review ", PROBE_FIXED], ["oracle-again ", ORACLE_DONE],
+                                     ["fix ", FIXED, "Fix"]], item={"critical": True})
+        fixer = self.one(calls, "fix ")
+        self.assertEqual(fixer["agentType"], "nashi-fixer-critical")
+        self.assertNotIn("PROBLEM-IN-A-PUBLIC-PROBE", fixer["prompt"])
+
+    def test_findings_outside_the_probes_alone_launch_no_spec_author_and_no_oracle(self):
+        result, calls = self.launch([["review1 ", {"findings": [MEMO]}], ["fix ", FIXED, "Fix"]])
+        self.assertEqual(result["status"], "merged")
+        self.assertEqual([c["label"] for c in calls if c["phase"] == "Fix"], ["fix " + AREA])
+        self.assertEqual([c for c in calls if c["label"].startswith(("probe-review ", "oracle-again "))], [])
+
+    def test_the_changed_probes_go_to_the_oracle_again(self):
+        _, calls = self.launch([["review1 ", {"findings": [PUBLIC_PROBE]}], ["probe-review ", PROBE_FIXED], ["oracle-again ", ORACLE_DONE]])
+        labels = self.labels(calls)
+        self.assertEqual(labels.index("oracle-again " + AREA), labels.index("probe-review " + AREA) + 1)
+        again = self.one(calls, "oracle-again ")
+        self.assertEqual((again["agentType"], again["phase"]), ("nashi-helper", "Oracle"))
+        self.assertIn("harness/oracle-request", again["prompt"])
+        self.assertIn(json.dumps(PROBE_FIXED["changedProbes"], separators=(",", ":")), again["prompt"])
+        self.assertIn("Commit the goldens the oracle daemon wrote, without changing them", again["prompt"])
+
+    def test_without_a_changed_probe_the_oracle_is_not_asked_again(self):
+        result, calls = self.launch([["review1 ", {"findings": [PUBLIC_PROBE]}], ["probe-review ", dict(PROBE_FIXED, changedProbes=[], fixed=0)]])
+        self.assertEqual(result["status"], "merged")
+        self.assertEqual([c for c in calls if c["label"].startswith("oracle-again ")], [])
+
+    def test_the_second_oracle_pass_can_stop_the_unit_like_the_first(self):
+        review = [["review1 ", {"findings": [PUBLIC_PROBE]}], ["probe-review ", PROBE_FIXED]]
+        result, calls = self.launch(review + [["oracle-again ", dict(ORACLE_DONE, oracleReachable=False)]])
+        self.assert_not_merged(result, calls, "waiting-for-oracle")
+        result, calls = self.launch(review + [["oracle-again ", None]])
+        self.assert_not_merged(result, calls, "lost")
+        self.assertEqual(result["stage"], "oracle-again")
+        rejected = dict(ORACLE_DONE, rejected=[{"probe": "Foundation/IndexSet/shift_basic", "reason": "build error"}])
+        result, calls = self.launch(review + [["oracle-again ", rejected], ["probe-refix ", ORACLE_DONE]])
+        self.assertEqual(result["status"], "merged")
+        self.assertEqual(self.one(calls, "probe-refix ")["agentType"], "nashi-spec-author")
+        result, calls = self.launch(review + [["oracle-again ", rejected], ["probe-refix ", dict(ORACLE_DONE, oracleReachable=False)]])
+        self.assert_not_merged(result, calls, "waiting-for-oracle")
+
+    def test_a_spec_author_whose_answer_cannot_be_used_loses_the_unit(self):
+        for answer in (None, dict(PROBE_FIXED, changedProbes="Foundation/IndexSet/a"), dict(PROBE_FIXED, changedProbes=["UIKit/UIView/a"]),
+                       dict(PROBE_FIXED, changedProbes=[7])):
+            with self.subTest(answer=answer):
+                result, calls = self.launch([["review1 ", {"findings": [PUBLIC_PROBE, MEMO]}], ["probe-review ", answer]])
+                self.assert_not_merged(result, calls, "lost")
+                self.assertEqual(result["stage"], "probe-review")
+                self.assertEqual(self.labels(calls)[-1], "probe-review " + AREA)
+
+    def test_a_fixer_without_an_answer_loses_the_unit(self):
+        result, calls = self.launch([["review1 ", {"findings": [MEMO]}], ["fix ", None, "Fix"]])
+        self.assert_not_merged(result, calls, "lost")
+        self.assertEqual(result["stage"], "fix")
+
+    # The failing public probes
+
+    def test_the_result_carries_the_failing_public_probes(self):
+        result, calls = self.launch([])
+        self.assertEqual(result["status"], "merged")
+        self.assertEqual(result["failingPublicProbes"], FAILING_IDS)
+        helper = self.one(calls, "failing ")
+        self.assertEqual((helper["agentType"], helper["phase"]), ("nashi-helper", "Judge"))
+        self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, FAILING_COMMAND), helper["prompt"])
+        self.assertNotIn("--holdout", helper["prompt"])
+        for phrase in ('"FAIL " or "TRAP "', "Do not edit anything", "do not retry"):
+            self.assertIn(phrase, helper["prompt"])
+        self.assertEqual(self.labels(calls)[-2:], ["failing " + AREA, "merge " + AREA], "taken after every fix and just before the merge")
+
+    def test_an_area_in_which_everything_passes_carries_an_empty_list(self):
+        for answer in (ALL_PASS, {"exitStatus": 1, "failing": []}):
+            with self.subTest(answer=answer):
+                result, _ = self.launch([["failing ", answer]])
+                self.assertEqual((result["status"], result["failingPublicProbes"]), ("merged", []))
+
+    def test_failing_probes_that_are_not_known_lose_the_unit_before_the_merge(self):
+        unusable = [None, dict(FAILING, exitStatus=2), dict(FAILING, exitStatus=3), dict(FAILING, exitStatus=-1), dict(FAILING, exitStatus="1"),
+                    {"exitStatus": 1}, dict(FAILING, failing="Foundation/IndexSet/a"), dict(FAILING, failing=["UIKit/UIView/a"]),
+                    dict(FAILING, failing=["Foundation/IndexSet"]), dict(FAILING, failing=["Foundation/IndexSet/"]),
+                    dict(FAILING, failing=["Foundation/IndexSet/a b"]), dict(FAILING, failing=["Foundation/IndexSet/a/b"]),
+                    dict(FAILING, failing=["FAIL Foundation/IndexSet/a"]), dict(FAILING, failing=["Foundation/IndexSet/a"] * 2),
+                    dict(FAILING, failing=[3]), dict(FAILING, exitStatus=0)]
+        for answer in unusable:
+            with self.subTest(answer=answer):
+                result, calls = self.launch([["failing ", answer]])
+                self.assert_not_merged(result, calls, "lost", "baseline-results")
+                self.assertNotIn("failingPublicProbes", result)
+                self.assertEqual(self.labels(calls)[-1], "failing " + AREA)
+
+    def test_every_outcome_of_the_merge_keeps_the_list(self):
+        for merge, status in ((MERGED, "merged"), (SENDBACK, "sendback"), (REFUSED, "refused"), (NO_JSON, "lost"), (None, "lost")):
+            with self.subTest(status=status):
+                result, calls = self.launch([["merge ", merge]])
+                self.assertEqual(result["status"], status)
+                self.assertEqual(result["failingPublicProbes"], FAILING_IDS)
+                self.assertIs(result["baseline"], True)
+                reverts = [c for c in calls if "harness/item revert" in c["prompt"]]
+                self.assertEqual(len(reverts), 1 if status == "sendback" else 0)
+                if status == "sendback":
+                    self.assertIs(result["reverted"], True)
+
+    # A retry continues from the commits of the earlier run
+
+    def test_a_retry_whose_spec_and_goldens_are_committed_writes_neither_again(self):
+        result, calls = self.launch([], base=self.RETRY)
+        self.assertEqual(self.labels(calls), ["commits held " + AREA, "state " + AREA, "commits review " + AREA, "review1 " + AREA,
+                                              "failing " + AREA, "merge " + AREA])
+        for call in calls:
+            self.assertNotEqual(call["agentType"], "nashi-spec-author", call["label"])
+            self.assertNotIn("harness/oracle-request", call["prompt"], call["label"])
+        self.assert_no_implementer(calls)
+        self.assertEqual((result["status"], result["failingPublicProbes"]), ("merged", FAILING_IDS))
+        self.assertIn(BASELINE_MERGE, self.one(calls, "merge ")["prompt"])
+        self.assertIn("the spec memo of the area under docs/spec/Foundation/", self.one(calls, "review1 ")["prompt"])
+
+    def test_the_state_of_a_retry_is_read_with_the_comparator(self):
+        _, calls = self.launch([], base=self.RETRY)
+        helper = self.one(calls, "state ")
+        self.assertEqual((helper["agentType"], helper["phase"]), ("nashi-helper", "Spec and probes"))
+        self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, STATE_COMMAND), helper["prompt"])
+        for phrase in ('the member "Foundation/IndexSet" of its member "areas"', "publicProbes is public.total", "publicWithoutGolden is public.no_golden",
+                       "holdoutProbes is holdout.total", "holdoutWithoutGolden is holdout.no_golden", "Report nothing else of the holdout",
+                       "Do not edit anything", "do not retry"):
+            self.assertIn(phrase, helper["prompt"])
+        self.assertEqual(sorted(helper["schema"]["required"]),
+                         sorted(["exitStatus", "printedJson", "publicProbes", "holdoutProbes", "publicWithoutGolden", "holdoutWithoutGolden"]))
+
+    def test_a_first_run_does_not_ask_for_the_state(self):
+        _, calls = self.launch([])
+        self.assertEqual([c for c in calls if c["label"].startswith("state ")], [])
+
+    def test_a_retry_whose_goldens_are_missing_asks_the_oracle_and_not_the_spec_author(self):
+        for counts in (dict(public_without=2), dict(holdout_without=1), dict(public_without=4, holdout_without=1)):
+            with self.subTest(counts=counts):
+                result, calls = self.launch([["state ", state(**counts)], ["oracle ", ORACLE_DONE]], base=self.RETRY)
+                self.assertEqual(self.labels(calls), ["commits held " + AREA, "state " + AREA, "oracle " + AREA, "commits review " + AREA,
+                                                      "review1 " + AREA, "failing " + AREA, "merge " + AREA])
+                self.assertEqual(result["status"], "merged")
+                oracle = self.one(calls, "oracle ")
+                self.assertIn("that has no golden of its present source", oracle["prompt"])
+                self.assertIn("harness/oracle-request", oracle["prompt"])
+
+    def test_a_retry_without_probes_in_both_sets_has_the_spec_author_continue(self):
+        for counts in (dict(public=0, holdout=0), dict(public=3, holdout=0), dict(public=0, holdout=2)):
+            with self.subTest(counts=counts):
+                result, calls = self.launch([["state ", state(**counts)], ["spec ", SPEC_DONE], ["oracle ", ORACLE_DONE]], base=self.RETRY)
+                self.assertEqual(self.labels(calls)[:4], ["commits held " + AREA, "state " + AREA, "spec " + AREA, "oracle " + AREA])
+                self.assertEqual(result["status"], "merged")
+                spec = self.one(calls, "spec ")
+                for phrase in ("An earlier run of this unit left 2 commits in the shard under the same trailer", "write only what is missing",
+                               "do not write again or rewrite a memo, an api-docs entry, or a probe that is already committed"):
+                    self.assertIn(phrase, spec["prompt"])
+        # Its spec author has nothing left to commit: the unit goes on with what it holds.
+        result, calls = self.launch([["state ", state(public=0, holdout=0)], ["spec ", dict(SPEC_DONE, committed=False)], ["oracle ", ORACLE_DONE]],
+                                    base=self.RETRY)
+        self.assertEqual(result["status"], "merged")
+
+    def test_a_retry_whose_state_is_not_known_is_lost_and_writes_nothing(self):
+        unusable = [None, state(exitStatus=2), state(exitStatus=3), state(exitStatus=-1), state(exitStatus="0"), state(printedJson=False),
+                    state(public=-1), state(holdout=1.5), state(public="4"), state(public_without=5), state(holdout_without=2),
+                    {"exitStatus": 1, "printedJson": True, "publicProbes": 4, "holdoutProbes": 1}]
+        for answer in unusable:
+            with self.subTest(answer=answer):
+                result, calls = self.launch([["state ", answer]], base=self.RETRY)
+                self.assert_not_merged(result, calls, "lost", "state")
+                self.assertEqual(self.labels(calls), ["commits held " + AREA, "state " + AREA])
+
+    def test_a_list_of_held_commits_that_cannot_be_had_is_lost_before_anything_is_written(self):
+        for answer in WorkflowCommitCheckTest.UNUSABLE:
+            with self.subTest(answer=answer):
+                result, calls = self.launch([["commits held ", answer]])
+                self.assert_not_merged(result, calls, "lost", "commit-check")
+                self.assertEqual(self.labels(calls), ["commits held " + AREA])
+
+    # What the helpers are told to run exists
+
+    def test_the_commands_of_the_helpers_use_flags_the_tools_take(self):
+        proc = subprocess.run([sys.executable, "-B", os.path.join(ROOT, "tools", "conform"), "--help"], capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        for command in (STATE_COMMAND, FAILING_COMMAND):
+            flags = [word for word in command.split(";")[0].split() if word.startswith("--")]
+            self.assertTrue(flags)
+            for flag in flags:
+                self.assertRegex(proc.stdout, r"(?m)(^|[\s\[])%s\b" % re.escape(flag))
+        parser_flags = subprocess.run([sys.executable, "-B", os.path.join(ROOT, "harness", "merge-request"), "--help"], capture_output=True, text=True)
+        self.assertEqual(parser_flags.returncode, 0, parser_flags.stderr)
+        for flag in [word for word in BASELINE_MERGE.split(";")[0].split() if word.startswith("--")]:
+            self.assertRegex(parser_flags.stdout, r"(?m)(^|[\s\[])%s\b" % re.escape(flag))
+
+    def test_usage_text_says_what_a_baseline_item_is_and_what_its_result_carries(self):
+        with open(os.path.join(WORKFLOWS, "area-loop.js")) as f:
+            usage = [line for line in f.read().splitlines() if line.startswith("  whenToUse: ")]
+        self.assertEqual(len(usage), 1)
+        for phrase in ("items: [{id, module, critical, reviewers, sampled, baseline}]", "An item with baseline true is a baseline area",
+                       "PROMPT_AMENDMENTS item 24", "no implementer runs", "failingPublicProbes"):
+            self.assertIn(phrase, usage[0])
 
 
 if __name__ == "__main__":
