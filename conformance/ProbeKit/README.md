@@ -16,8 +16,7 @@ fails on Linux.
   `ContiguousArray`, and dictionaries with `String` keys of these, and `NSNull`, `NSNumber`,
   `NSString`, `NSArray`, and `NSDictionary` with string keys. Anything else stops the probe: a set,
   a range, a struct, a `Date`, a dictionary that states a key twice or uses the key `$nonFinite`,
-  more than 64 arrays and dictionaries inside one another (an empty one counts, and so does a
-  point, size, or rectangle, which is written as an array). So do an empty key and a key used twice in one probe.
+  nesting deeper than 64 levels. So do an empty key and a key used twice in one probe.
 - `r.record(key, value, as: kind)` chooses the comparison rule of §7.3 for the numbers in the value:
 
   | `kind` | For | Stops the probe when |
