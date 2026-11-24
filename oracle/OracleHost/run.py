@@ -49,6 +49,9 @@ MAX_TEXT = 16000
 MAX_TIMEOUT = 600.0
 LAUNCH_ALLOWANCE = 120.0
 BUILD_ROUNDS = 8
+NO_GOLDEN = ("quarantined", "build_error", "crash", "timeout")
+HELD_WORK = os.path.join("conformance", "holdout")  # below --work: where everything about a holdout probe is kept
+HELD_REPORT = os.path.join(HELD_WORK, "report.json")
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -287,7 +290,7 @@ def registry(root, python):
         raise Stop(EXIT_FAILED, str(error))
 
 
-def requested_ids(args):
+def requested_ids(args, held):
     ids = list(args.probes)
     if args.ids_file is not None:
         try:
@@ -297,6 +300,10 @@ def requested_ids(args):
         ids.extend(line.strip() for line in text.splitlines() if line.strip())
     if not ids:
         raise Stop(EXIT_UNUSABLE, "no probe id was given")
+    # Known before any message can name one of them: from here on the run speaks of the holdout
+    # only in the holdout report.
+    held.extend(identifier for identifier in sorted(set(ids)) if PROBE_ID.match(identifier)
+                and os.path.lexists(os.path.join(args.root, "conformance", "holdout", identifier + ".swift")))
     seen = set()
     for identifier in ids:
         if not PROBE_ID.match(identifier):
@@ -326,6 +333,10 @@ class Probe:
 
     def staged(self):
         return os.path.join("conformance", "holdout" if self.holdout else "probes", self.id + ".swift")
+
+
+def area_of(identifier):
+    return "/".join(identifier.split("/")[:2])
 
 
 # ---- Building OracleHost.app (§7.2 step 1) ----
@@ -363,6 +374,7 @@ def blame(log, stage, table_path, probes):
     about something that is not a probe. A diagnostic is about the probe whose source it is in,
     or whose row of the registration table it is in."""
     by_path = {os.path.join(stage, probe.staged()): probe.id for probe in probes}
+    held = {probe.id for probe in probes if probe.holdout}
     try:
         with open(table_path, encoding="utf-8") as f:
             rows = f.read().splitlines()
@@ -377,16 +389,22 @@ def blame(log, stage, table_path, probes):
             if owner is None and header.group("path") == table_path and 1 <= number <= len(rows):
                 named = [probe.id for probe in probes if '"%s"' % probe.id in rows[number - 1]]
                 owner = named[0] if len(named) == 1 else None
+            place = owner
             if header.group("kind") == "note" and blocks:
                 owner = blocks[-1][0]  # a note belongs to the diagnostic it follows
-            blocks.append([owner, header.group("kind"), [line]])
+            if place in held and place != owner:
+                # The place and the lines quoted from it are a holdout probe's; another probe's
+                # diagnostics say only that, and the build log in the holdout's directory has the rest.
+                blocks.append([owner, header.group("kind"), ["%s: in a holdout probe of %s (withheld)" % (header.group("kind"), area_of(place))], False])
+            else:
+                blocks.append([owner, header.group("kind"), [line], True])
         elif UNPLACED_ERROR.match(line):
-            blocks.append([None, "error", [line]])
-        elif blocks:
+            blocks.append([None, "error", [line], True])
+        elif blocks and blocks[-1][3]:
             blocks[-1][2].append(line)
     blamed = {}
     stray = False
-    for owner, kind, lines in blocks:
+    for owner, kind, lines, _ in blocks:
         if owner is not None:
             blamed.setdefault(owner, {"error": False, "lines": []})
             blamed[owner]["lines"].extend(lines)
@@ -423,11 +441,11 @@ def public_class_names(root):
     return sorted(names)
 
 
-def build(root, work, pin, python, probes, log):
+def build(root, scratch, pin, python, probes, log):
     """Builds OracleHost.app from the probes that compile. A probe with a build error is settled
     as `build_error` with its diagnostics and left out; the rest are built again without it."""
-    build_dir = os.path.join(work, "build")
-    stage = os.path.join(work, "stage")
+    build_dir = os.path.join(scratch, "build")
+    stage = os.path.join(scratch, "stage")
     empty_directory(build_dir)
     kit = swift_sources(os.path.join(root, "conformance", "ProbeKit", "Sources"), "ProbeKit")
     host = swift_sources(os.path.join(HERE, "Sources", "Core"), "the host") + swift_sources(os.path.join(HERE, "Sources", "App"), "the host")
@@ -567,7 +585,7 @@ def check_document(data, probe):
         raise ValueError("the result document is not an object")
     if document.get("probe") != probe.id:
         raise ValueError("the result document is of the probe %r" % (document.get("probe"),))
-    if document.get("schema") != RESULT_SCHEMA or isinstance(document.get("schema"), bool):
+    if type(document.get("schema")) is not int or document["schema"] != RESULT_SCHEMA:  # neither true nor 1.0 is the integer 1
         raise ValueError("the result document is not of schema %d" % RESULT_SCHEMA)
     if document.get("source_sha256") != probe.digest:
         raise ValueError("the result document is of another source than the one built")
@@ -629,6 +647,19 @@ class Runner:
         if events is None:
             raise Stop(EXIT_FAILED, "the host did not start the plan it was given:\n%s" % shorten(console))
         return events, console
+
+    def clear(self):
+        """Removes the plan and the output of the last launch, which name the probes that ran,
+        from the app's data container. Whatever else is there is not the run's and stays."""
+        plan, out = os.path.join(self.directory, "plan.json"), os.path.join(self.directory, "out")
+        if os.path.islink(self.directory) or not os.path.isdir(self.directory):
+            return
+        if os.path.isfile(plan) and not os.path.islink(plan):
+            os.remove(plan)
+        if os.path.isdir(out) and not os.path.islink(out):
+            shutil.rmtree(out)
+        if not os.listdir(self.directory):
+            os.rmdir(self.directory)
 
     def check_environment(self, events, console):
         if not events or events[0][0] != "env":
@@ -735,7 +766,41 @@ def enter(directory, name, create):
     return path
 
 
+def golden_file(out, identifier, holdout):
+    return os.path.join(out, "conformance", "goldens", *((["_holdout"] if holdout else []) + [identifier + ".json"]))
+
+
+def quarantine_file(out):
+    """The path of conformance/quarantine.txt, or None when there is no such file yet."""
+    directory = enter(out, "conformance", False)
+    if directory is None:
+        return None
+    twins = [entry for entry in os.listdir(directory) if entry.lower() == "quarantine.txt" and entry != "quarantine.txt"]
+    if twins:
+        raise ValueError("%s: quarantine.txt is there in another letter case" % os.path.join(directory, twins[0]))
+    path = os.path.join(directory, "quarantine.txt")
+    return path if os.path.lexists(path) else None
+
+
+def quarantined(out):
+    """The bytes of conformance/quarantine.txt and the ids it lists."""
+    path = quarantine_file(out)
+    existing = read_regular(path, "the quarantine list") if path is not None else b""
+    listed = set()
+    for line in existing.decode("utf-8", "replace").splitlines():
+        words = line.split("#")[0].split()
+        if words:
+            listed.add(words[0])
+    return existing, listed
+
+
 def write_golden(out, probe, data):
+    """Writes the golden of a probe whose runs agreed, in place of the one an earlier oracle run
+    wrote. A quarantine line for the probe says the opposite of this outcome, and no tool may
+    drop it: the golden is then not written, and the error names the list."""
+    if probe.id in quarantined(out)[1]:
+        raise ValueError("%s lists %s as quarantined, and this run would give it a golden; the list changes only by the "
+                         "quarantine rules of PROMPT.md §7.2" % (os.path.join(out, "conformance", "quarantine.txt"), probe.id))
     parts = probe.id.split("/")
     directory = out
     for name in ["conformance", "goldens"] + (["_holdout"] if probe.holdout else []) + parts[:2]:
@@ -755,20 +820,16 @@ def write_golden(out, probe, data):
 
 
 def quarantine(out, identifiers):
-    """Appends the probes to conformance/quarantine.txt, each once."""
-    directory = enter(out, "conformance", True)
-    twins = [entry for entry in os.listdir(directory) if entry.lower() == "quarantine.txt" and entry != "quarantine.txt"]
-    if twins:
-        raise ValueError("%s: quarantine.txt is there in another letter case" % os.path.join(directory, twins[0]))
-    path = os.path.join(directory, "quarantine.txt")
-    existing = b""
-    if os.path.lexists(path):
-        existing = read_regular(path, "the quarantine list")
-    listed = set()
-    for line in existing.decode("utf-8", "replace").splitlines():
-        words = line.split("#")[0].split()
-        if words:
-            listed.add(words[0])
+    """Appends the probes to conformance/quarantine.txt, each once. A golden that an earlier
+    run left for one of them says the opposite of this outcome, and no tool may remove it:
+    nothing is appended then, and the error names the golden."""
+    for identifier in identifiers:
+        for holdout in (False, True):
+            if os.path.lexists(golden_file(out, identifier, holdout)):
+                raise ValueError("%s: a golden of an earlier run is there for a probe whose %d runs did not agree; a golden "
+                                 "changes only by an oracle run that makes one (PROMPT.md §2.3)" % (golden_file(out, identifier, holdout), RUNS))
+    existing, listed = quarantined(out)
+    path = os.path.join(enter(out, "conformance", True), "quarantine.txt")
     added = "".join("%s %s\n" % (identifier, QUARANTINE_NOTE) for identifier in identifiers if identifier not in listed)
     if not added:
         return
@@ -781,8 +842,24 @@ def quarantine(out, identifiers):
 
 # ---- The run ----
 
+def work_directory(argv):
+    """The directory --work names, as far as the command line says it, so that even a command
+    line that is refused leaves its report there in place of an earlier one."""
+    parser = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+    parser.add_argument("--root", default=os.path.dirname(os.path.dirname(HERE)))
+    parser.add_argument("--work")
+    try:
+        known = parser.parse_known_args(argv)[0]
+    except SystemExit:
+        return None
+    work = os.path.abspath(known.work) if known.work else os.path.join(os.path.abspath(known.root), "oracle", "cache", "run")
+    if os.path.lexists(work) and (os.path.islink(work) or not os.path.isdir(work)):
+        raise Stop(EXIT_UNUSABLE, "--work %s is not a directory" % work)
+    return work
+
+
 def parse_arguments(argv):
-    parser = argparse.ArgumentParser(prog="oracle/run.sh", add_help=True)
+    parser = argparse.ArgumentParser(prog="oracle/run.sh", add_help=True, allow_abbrev=False)
     parser.add_argument("--root", default=os.path.dirname(os.path.dirname(HERE)))
     parser.add_argument("--out")
     parser.add_argument("--work")
@@ -803,24 +880,44 @@ def parse_arguments(argv):
         raise Stop(EXIT_UNUSABLE, "--timeout must be a number of seconds above 0 and at most %d" % MAX_TIMEOUT)
     args.root = os.path.abspath(args.root)
     args.out = os.path.abspath(args.out) if args.out else args.root
-    args.work = os.path.abspath(args.work) if args.work else os.path.join(args.root, "oracle", "cache", "run")
     for what, path in (("--root", args.root), ("--out", args.out)):
         if not os.path.isdir(path):
             raise Stop(EXIT_UNUSABLE, "%s %s is not a directory" % (what, path))
-    if os.path.lexists(args.work) and not os.path.isdir(args.work):
-        raise Stop(EXIT_UNUSABLE, "--work %s is not a directory" % args.work)
     return args
 
 
-def execute(args, probes_out):
+def clear_work(work):
+    """Removes what an earlier run left below --work, so that whatever this run ends with, the
+    report, logs, screenshots, and build products found there afterwards are its own."""
+    report = os.path.join(work, "report.json")
+    if os.path.isfile(report) and not os.path.islink(report):
+        os.remove(report)
+    held = work
+    for name in HELD_WORK.split(os.sep):
+        held = os.path.join(held, name)
+        if os.path.islink(held) or (os.path.lexists(held) and not os.path.isdir(held)):
+            raise Stop(EXIT_FAILED, "%s is in the way and is not a directory" % held)
+    for path in [os.path.join(work, name) for name in ("logs", "shots", "build", "stage")] + [held]:
+        if os.path.islink(path) or (os.path.lexists(path) and not os.path.isdir(path)):
+            raise Stop(EXIT_FAILED, "%s is in the way and is not a directory" % path)
+        if os.path.isdir(path):
+            shutil.rmtree(path)
+    parent = os.path.dirname(held)
+    if os.path.isdir(parent) and not os.listdir(parent):
+        os.rmdir(parent)
+    os.mkdir(os.path.join(work, "shots"))  # there after every run, empty unless this run kept a screenshot
+
+
+def execute(args, probes_out, held):
     pin, pin_digest = load_pin(args.root)
-    ids = requested_ids(args)
+    ids = requested_ids(args, held)
     differences = environment_differences(args.root, pin)
     if differences:
         raise Stop(EXIT_ENVIRONMENT, "\n".join(differences))
 
     python = sys.executable
     rows = registry(args.root, python)
+    held.extend(identifier for identifier in ids if identifier in rows and rows[identifier]["holdout"] and identifier not in held)
     unknown = [identifier for identifier in ids if identifier not in rows]
     if unknown:
         raise Stop(EXIT_UNUSABLE, "no probe of the tree has the id %s" % ", ".join(unknown))
@@ -833,25 +930,30 @@ def execute(args, probes_out):
         probes_out.append(Probe(identifier, rows[identifier]["holdout"], source))
     probes = probes_out
 
-    os.makedirs(args.work, exist_ok=True)
-    for name in ("logs", "shots"):
-        empty_directory(os.path.join(args.work, name))
+    # Build logs quote sources and launch logs name probes, the table lists them, and the app
+    # holds them: with a holdout probe in the run all of it is kept in the holdout's directory.
+    scratch = os.path.join(args.work, HELD_WORK) if held else args.work
+    os.makedirs(scratch, exist_ok=True)
+    empty_directory(os.path.join(scratch, "logs"))
     counter = [0]
 
     def log(title, text):
         counter[0] += 1
-        with open(os.path.join(args.work, "logs", "%03d.log" % counter[0]), "w", encoding="utf-8") as f:
+        with open(os.path.join(scratch, "logs", "%03d.log" % counter[0]), "w", encoding="utf-8") as f:
             f.write("# %s\n%s" % (title, text))
 
-    app = build(args.root, args.work, pin, python, probes, log)
+    app = build(args.root, scratch, pin, python, probes, log)
     if app is not None:
         bundle(args.root, pin, app, classes)
         udid, container = prepare_device(pin, app)
         runner = Runner(pin, args.work, udid, container, args.timeout, log)
-        for run in range(1, RUNS + 1):
-            running = [probe for probe in probes if probe.status is None]
-            if running:
-                runner.run(running, run)
+        try:
+            for run in range(1, RUNS + 1):
+                running = [probe for probe in probes if probe.status is None]
+                if running:
+                    runner.run(running, run)
+        finally:
+            runner.clear()
 
     agreed = []
     for probe in probes:
@@ -863,40 +965,89 @@ def execute(args, probes_out):
             else:
                 agreed.append(probe)
     try:
+        listed = quarantined(args.out)[1]
+        for probe in probes:
+            # What an earlier run left and this outcome contradicts is named, never changed.
+            place = golden_file(args.out, probe.id, probe.holdout)
+            if probe.status in NO_GOLDEN and os.path.lexists(place):
+                probe.status, probe.detail = "error", shorten(
+                    "this run gives the probe no golden (%s), and %s holds the golden of an earlier run; a golden changes only "
+                    "by an oracle run that makes one (PROMPT.md §2.3)\n%s" % (probe.status, place, probe.detail))
+            elif probe in agreed and probe.id in listed:
+                probe.settle("error", "the %d runs agreed, and %s lists the probe as quarantined; the list changes only by the "
+                             "quarantine rules of PROMPT.md §7.2" % (RUNS, os.path.join(args.out, "conformance", "quarantine.txt")))
         disagreeing = [probe.id for probe in probes if probe.status == "quarantined"]
         if disagreeing:
             quarantine(args.out, disagreeing)
     except (ValueError, OSError) as error:
         raise Stop(EXIT_FAILED, "the quarantine list cannot be appended to, so no golden was written: %s" % error)
     for probe in agreed:
-        try:
-            probe.golden = write_golden(args.out, probe, probe.documents[0])
-            probe.settle("golden")
-        except (ValueError, OSError) as error:
-            probe.settle("error", "the golden cannot be written: %s" % error)
+        if probe.status is None:
+            try:
+                probe.golden = write_golden(args.out, probe, probe.documents[0])
+                probe.settle("golden")
+            except (ValueError, OSError) as error:
+                probe.settle("error", "the golden cannot be written: %s" % error)
     return pin_digest
+
+
+def write_report(path, text):
+    """Writes a report in place of nothing or of a regular file; never through a link."""
+    if os.path.lexists(path) and (os.path.islink(path) or not os.path.isfile(path)):
+        raise OSError("in the way and not a regular file")
+    temporary = "%s.%d.tmp" % (path, os.getpid())
+    fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o644)
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write(text)
+    os.replace(temporary, path)
+
+
+def without_holdout(report, held):
+    """What may be said of a run outside the holdout's directory (PROMPT.md §7.4): the public
+    probes, the areas whose holdout probes got no golden, and where the whole report is."""
+    golden = {entry["id"] for entry in report["probes"] if entry["status"] == "golden"}
+    names = "|".join(re.escape(name) for identifier in held for name in (identifier, identifier.replace("/", "_")))
+    naming = re.compile(r"(?<![A-Za-z0-9_])(%s)(?![A-Za-z0-9_])" % names)
+    public = dict(report)
+    public["probes"] = []
+    for entry in report["probes"]:
+        if not entry["holdout"]:
+            # A public probe's log can hold lines of the launch it shared with a holdout probe.
+            lines = ["[a line that names a holdout probe is in the whole report]" if naming.search(line) else line
+                     for line in entry["detail"].split("\n")]
+            public["probes"].append(dict(entry, detail="\n".join(lines)))
+    public["holdout_report"] = HELD_REPORT
+    public["holdout_failed_areas"] = sorted({area_of(identifier) for identifier in held if identifier not in golden})
+    if report["error"] is not None:
+        public["error"] = "the run stopped; it names a holdout probe, so why is in %s below --work" % HELD_REPORT
+    return public
 
 
 def main(argv):
     probes = []
+    held = []
     report = {"report": REPORT_VERSION, "oracle_env_sha256": None, "error": None, "probes": []}
     work = None
+    trace = ""
     try:
         if sys.version_info < (3, 9):
             raise Stop(EXIT_FAILED, "this python3 is older than 3.9")
+        work = work_directory(argv)
+        if work is not None:
+            os.makedirs(work, exist_ok=True)
+            clear_work(work)
         args = parse_arguments(argv)
-        work = args.work
-        report["oracle_env_sha256"] = execute(args, probes)
+        args.work = work
+        report["oracle_env_sha256"] = execute(args, probes, held)
         statuses = {probe.status for probe in probes}
         status = EXIT_FAILED if "error" in statuses else EXIT_GOLDENS if statuses == {"golden"} else EXIT_NO_GOLDEN
     except Stop as stop:
         status = stop.status
         report["error"] = stop.message
-        sys.stderr.write("oracle/run.sh: %s\n" % stop.message)
     except Exception as error:  # nothing may end the run without a report and a status of the table
         status = EXIT_FAILED
         report["error"] = "the run failed: %s: %s" % (type(error).__name__, error)
-        sys.stderr.write("oracle/run.sh: %s\n%s" % (report["error"], traceback.format_exc()))
+        trace = traceback.format_exc()
     for probe in probes:
         probe.settle("error", "the run stopped before this probe was decided")
     for probe in probes:
@@ -906,18 +1057,40 @@ def main(argv):
             entry["golden"] = probe.golden
         report["probes"].append(entry)
     report["exit"] = status
-    text = json.dumps(report, indent=1, sort_keys=True) + "\n"
-    if work is not None and os.path.isdir(work):
-        try:
-            with open(os.path.join(work, "report.json"), "w", encoding="utf-8") as f:
-                f.write(text)
-        except OSError as error:
-            unwritten = "%s cannot be written (%s)" % (os.path.join(work, "report.json"), type(error).__name__)
-            sys.stderr.write("oracle/run.sh: %s\n" % unwritten)
-            report["error"] = unwritten if report["error"] is None else "%s\n%s" % (report["error"], unwritten)
-            report["exit"] = status = EXIT_FAILED
-            text = json.dumps(report, indent=1, sort_keys=True) + "\n"
-    sys.stdout.write(text)
+
+    # The whole report goes to the holdout's directory when it names a holdout probe; report.json
+    # and standard error then carry what without_holdout() leaves. Standard output is the oracle
+    # daemon's and carries the whole report (README.md, "Report").
+    if held and trace:
+        report["error"] += "\n" + trace
+    unwritten = []
+
+    def elsewhere():
+        public = without_holdout(report, held)
+        if any(HELD_REPORT in line for line in unwritten):
+            public["error"] = "\n".join(unwritten)
+        return public
+
+    targets = ([(HELD_REPORT, lambda: report)] if held else []) + [("report.json", elsewhere if held else lambda: report)]
+    failed = True
+    while failed and work is not None and os.path.isdir(work):
+        failed = False
+        for relative, form in targets:
+            path = os.path.join(work, relative)
+            if any(path in line for line in unwritten):
+                continue
+            try:
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                write_report(path, json.dumps(form(), indent=1, sort_keys=True) + "\n")
+            except OSError as error:
+                failed = True
+                unwritten.append("%s cannot be written (%s)" % (path, type(error).__name__))
+                report["error"] = "\n".join(([report["error"]] if report["error"] is not None else []) + unwritten[-1:])
+                report["exit"] = status = EXIT_FAILED
+    said = elsewhere()["error"] if held else report["error"]
+    if said is not None:
+        sys.stderr.write("oracle/run.sh: %s\n%s" % (said, "" if held else trace))
+    sys.stdout.write(json.dumps(report, indent=1, sort_keys=True) + "\n")
     return status
 
 

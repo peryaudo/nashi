@@ -63,9 +63,9 @@ def compile_swift(machine, args):
     built = []
     errors = []
     for path in sources:
-        for tree in ("/conformance/probes/", "/conformance/holdout/"):
+        for tree in ("/stage/conformance/probes/", "/stage/conformance/holdout/"):
             if tree in path:
-                identifier = path.split(tree)[1][:-len(".swift")]
+                identifier = path.rpartition(tree)[2][:-len(".swift")]
                 built.append(identifier)
                 row = [n for n, line in enumerate(rows, 1) if '"%s"' % identifier in line]
                 if len(row) != 1:
@@ -73,6 +73,11 @@ def compile_swift(machine, args):
                 if identifier in machine.get("build_errors", {}):
                     errors.append("%s:3:9: error: %s\n    let x = y\n        ^\n%s:1:1: note: declared here"
                                   % (path, machine["build_errors"][identifier], entry[0]))
+                if identifier in machine.get("notes_into", {}):  # an error in this probe with a note placed in another
+                    other = [s for s in sources if s.endswith("/%s.swift" % machine["notes_into"][identifier][0])]
+                    if other:
+                        errors.append("%s:4:6: error: invalid redeclaration of 'helper()'\n%s:2:6: note: 'helper()' previously declared here\n%s\n     ^"
+                                      % (path, other[0], machine["notes_into"][identifier][1]))
                 if identifier in machine.get("table_errors", {}):
                     errors.append("%s:%d:80: error: %s" % (table[0], row[0], machine["table_errors"][identifier]))
                 if identifier in machine.get("warnings", {}):
@@ -100,6 +105,8 @@ def host(machine, args):
         return
     with open(os.path.join(directory, "plan.json")) as f:
         plan = json.load(f)
+    with open(os.path.join(STATE, "plans.jsonl"), "a") as f:  # for the test: the run keeps no plan in the container
+        f.write(json.dumps(plan) + "\n")
     if plan.get("plan") != 1 or not plan.get("probes") or not 0 < plan["timeout_seconds"] <= 600:
         fail("OracleHost: the plan is refused", 64)
     out = os.path.join(directory, "out")
@@ -107,15 +114,20 @@ def host(machine, args):
     os.makedirs(out)
     journal = open(os.path.join(out, "journal.txt"), "w")
 
-    def line(text, newline="\n"):
+    def line(text, newline="\n", echo=True):
         journal.write(text + newline)
         journal.flush()
-        sys.stderr.write("OracleHost: %s\n" % text)
+        if echo:
+            sys.stderr.write("OracleHost: %s\n" % text)
 
     line("begin " + (plan["run"] if mode != "other_token" else "r0-l0-stale"))
     if machine.get("host_blocks_shots"):  # not the host's doing: something takes a name the run needs while the host runs
         with open(machine["host_blocks_shots"], "w") as f:
             f.write("in the way")
+    if machine.get("host_makes_directory"):  # the same, with a directory
+        os.makedirs(machine["host_makes_directory"], exist_ok=True)
+    if machine.get("host_makes_link") and not os.path.lexists(machine["host_makes_link"][1]):  # and with a link that leads elsewhere
+        os.symlink(*machine["host_makes_link"])
     locale = machine.get("host_locale", option(args, "-AppleLocale") or "en_US")
     zone = machine.get("host_timezone", os.environ.get("SIMCTL_CHILD_TZ") or "America/Los_Angeles")
     line("env " + json.dumps({"locale": locale, "locale_expected": plan["locale"], "timezone": zone, "timezone_expected": plan["timezone"]}))
@@ -139,7 +151,7 @@ def host(machine, args):
         if behavior.get("out_of_order"):
             line("start Other/Probe/name")
             return
-        line("start " + identifier)
+        line("start " + identifier, echo=not behavior.get("start_not_printed"))  # a console that lost the line
         if attempt in behavior.get("crash_on", []):
             sys.stderr.write("Fatal error: ProbeKit: boom in %s\n" % identifier)
             sys.exit(134)

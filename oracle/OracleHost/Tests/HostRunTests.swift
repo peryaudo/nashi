@@ -100,6 +100,100 @@ final class HostPlanTests: XCTestCase {
             }
         }
     }
+
+    // RULEBOOK R58: the kind of every value of the plan is decided from the JSON text, so a
+    // boolean, a number, and a string are never taken for one another, on the Mac or on Linux.
+
+    /// The text of a plan in which `member` has the JSON value `value`; with `inProbe`, the member
+    /// is one of the plan's one probe.
+    private func planText(_ member: String, _ value: String, inProbe: Bool = false) -> Data {
+        var plan = [
+            "plan": "1", "run": "\"r1-l1\"", "timeout_seconds": "5", "locale": "\"en_US_POSIX\"", "timezone": "\"UTC\"",
+        ]
+        var probe = ["id": "\"Host/Run/first\"", "source_sha256": "\"\(digestA)\""]
+        if inProbe {
+            probe[member] = value
+        } else {
+            plan[member] = value
+        }
+        if plan["probes"] == nil {
+            plan["probes"] = "[{" + probe.sorted { $0.key < $1.key }.map { "\"\($0.key)\": \($0.value)" }.joined(separator: ", ") + "}]"
+        }
+        return Data(("{" + plan.sorted { $0.key < $1.key }.map { "\"\($0.key)\": \($0.value)" }.joined(separator: ", ") + "}").utf8)
+    }
+
+    private func assertRefused(_ data: Data, _ expected: String, line: UInt = #line) {
+        do {
+            _ = try HostPlan(data: data)
+            XCTFail("accepted \(String(decoding: data, as: UTF8.self))", line: line)
+        } catch {
+            XCTAssertTrue("\(error)".contains(expected), "expected \"\(expected)\" for \(String(decoding: data, as: UTF8.self)), got: \(error)", line: line)
+        }
+    }
+
+    func testTheHelperWritesAPlanTheHostAccepts() throws {
+        let plan = try HostPlan(data: planText("run", "\"r2\""))
+        XCTAssertEqual(plan.run, "r2")
+        XCTAssertEqual(plan.timeout, 5)
+        XCTAssertEqual(plan.probes, [HostPlan.Entry(id: "Host/Run/first", sourceSHA256: digestA)])
+    }
+
+    func testANumberIsANumberHoweverItIsWritten() throws {
+        XCTAssertEqual(try HostPlan(data: planText("timeout_seconds", "5")).timeout, 5)
+        XCTAssertEqual(try HostPlan(data: planText("timeout_seconds", "5.0")).timeout, 5)
+        XCTAssertEqual(try HostPlan(data: planText("timeout_seconds", "2.5")).timeout, 2.5)
+        XCTAssertEqual(try HostPlan(data: planText("timeout_seconds", "25e-1")).timeout, 2.5)
+        XCTAssertEqual(try HostPlan(data: planText("plan", "1.0")).run, "r1-l1")
+        assertRefused(planText("plan", "1.5"), "not of format 1")
+        assertRefused(planText("plan", "0"), "not of format 1")
+        assertRefused(planText("plan", "-1"), "not of format 1")
+    }
+
+    func testABooleanIsNeverANumber() {
+        for value in ["true", "false"] {
+            assertRefused(planText("plan", value), "not of format 1")
+            assertRefused(planText("timeout_seconds", value), "timeout_seconds")
+            assertRefused(planText("plan", "[\(value)]"), "not of format 1")
+            assertRefused(planText("timeout_seconds", "[\(value)]"), "timeout_seconds")
+            assertRefused(planText("timeout_seconds", "{\"seconds\": \(value)}"), "timeout_seconds")
+        }
+    }
+
+    func testAStringIsNeverANumberAndNothingIsInPlaceOfOne() {
+        for value in ["\"1\"", "\"true\"", "null", "[1]", "{\"value\": 1}"] {
+            assertRefused(planText("plan", value), "not of format 1")
+            assertRefused(planText("timeout_seconds", value), "timeout_seconds")
+        }
+    }
+
+    func testABooleanOrANumberIsNeverAString() {
+        for value in ["true", "false", "1", "0", "1.5", "null", "[\"r1\"]", "[true]", "{\"run\": \"r1\"}"] {
+            assertRefused(planText("run", value), "run token")
+            assertRefused(planText("locale", value), "no locale or no time zone")
+            assertRefused(planText("timezone", value), "no locale or no time zone")
+            assertRefused(planText("id", value, inProbe: true), "lacks its id")
+            assertRefused(planText("source_sha256", value, inProbe: true), "lacks its id")
+        }
+    }
+
+    func testTheListOfProbesHoldsNothingButObjects() {
+        for value in ["true", "1", "null", "\"Host/Run/first\"", "{}"] {
+            assertRefused(planText("probes", value), "lists no probes")
+        }
+        for value in ["true", "1", "1.5", "null", "\"Host/Run/first\"", "[]"] {
+            assertRefused(planText("probes", "[\(value)]"), "lacks its id")
+        }
+    }
+
+    func testAnIdIsOneThatTheRegistrationTableCanHold() throws {
+        for id in ["Host/Run/_first9", "H0_st/R_9/9"] {
+            XCTAssertEqual(try HostPlan(data: planText("id", "\"\(id)\"", inProbe: true)).probes.map(\.id), [id])
+        }
+        for id in ["9Host/Run/first", "_Host/Run/first", "Host/9Run/first", "Host/_Run/first", "Host//first", "Host/Run/", "Host/Run/fir st",
+                   "Host/Run/first/more", "Hôst/Run/first", "Host/Run/first.swift"] {
+            assertRefused(planText("id", "\"\(id)\"", inProbe: true), "not <Module>/<Area>/<name>")
+        }
+    }
 }
 
 final class HostRunTests: XCTestCase {
