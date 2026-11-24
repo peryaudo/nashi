@@ -13,23 +13,27 @@ log shows it passing with at least one test. XCTest writes, for each suite,
     Test Suite '<name>' passed at <time>
     <tab> Executed <n> tests, with <f> failures (<u> unexpected) in <seconds> (<seconds>) seconds
 
-and a suite counts only when every such pair of lines for its name says `passed`, a count above
-zero, and no failure. A suite all of whose tests were removed still prints `passed`, with a count
-of zero, and does not count.
+and, once a test of the suite was skipped (XCTSkip), `with <k> tests skipped and <f> failures` in
+the second line (swift-corelibs-xctest, PrintObserver.swift); <n> includes the <k> skipped. A
+skipped test did not run: a suite counts only when every such pair of lines for its name says
+`passed`, no failure, and more tests executed than skipped. A suite all of whose tests were removed
+still prints `passed`, with a count of zero, and does not count; neither does one all of whose
+tests were skipped. The tests skipped in the named suites are counted on the OK line as skipped.
 
 `--gateway <file>` runs another command in place of harness/build-request; the self-test uses it.
 
 Exit status
 -----------
 0  the build and the tests passed and every named suite ran;
-1  the tests failed, or a named suite is not in the log, did not pass, or ran no test;
+1  the tests failed, or a named suite is not in the log, did not pass, ran no test, or had every
+   test skipped;
 2  a wrong command line: no suite, a suite named twice, a name that is not an identifier;
 3  the build failed;
 4  the build daemon did not answer;
 5  the check could not be made: the gateway could not be run or ended with a status it does not
    document, its answer is not the JSON object it documents or disagrees with its exit status, the
-   log is missing, not a regular file, over 64 MiB, or cut off inside a suite's result, or this
-   tool failed in a way it did not foresee.
+   log is missing, not a regular file, over 64 MiB, cut off inside a suite's result, or counts
+   more tests skipped than executed, or this tool failed in a way it did not foresee.
 
 Statuses 1, 3, and 4 are those of harness/build-request. Every failure is named on standard error.
 """
@@ -49,7 +53,7 @@ GATEWAY = os.path.join(ROOT, "harness", "build-request")
 MAX_LOG_BYTES = 64 * 1024 * 1024
 SUITE_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*\Z")
 RESULT_LINE = re.compile(r"Test Suite '([^']*)' (passed|failed) at [^\n]*\Z")
-COUNT_LINE = re.compile(r"\t Executed ([0-9]+) tests?, with ([0-9]+) failures? \(([0-9]+) unexpected\) in [^\n]*\Z")
+COUNT_LINE = re.compile(r"\t Executed ([0-9]+) tests?, with (?:([0-9]+) tests? skipped and )?([0-9]+) failures? \(([0-9]+) unexpected\) in [^\n]*\Z")
 OK, FAILED, USAGE, BUILD_FAILED, NO_ANSWER, CANNOT_CHECK = 0, 1, 2, 3, 4, 5
 
 
@@ -86,7 +90,7 @@ def read_log(path):
 
 
 def suite_results(lines):
-    """For each suite name in the log, its results in order: (passed, tests executed, failures)."""
+    """For each suite name in the log, its results in order: (passed, tests run, skipped, failures)."""
     results = {}
     for index, line in enumerate(lines):
         result = RESULT_LINE.match(line)
@@ -96,28 +100,37 @@ def suite_results(lines):
         if count is None:
             raise CannotCheck("the build log is cut off or malformed after the result of the suite %s: "
                               "no line with its count of tests follows" % result.group(1))
+        executed, skipped = int(count.group(1)), int(count.group(2) or 0)
+        if skipped > executed:
+            raise CannotCheck("the build log counts more tests skipped than executed (%d of %d) for the suite %s"
+                              % (skipped, executed, result.group(1)))
         results.setdefault(result.group(1), []).append(
-            (result.group(2) == "passed", int(count.group(1)), int(count.group(2))))
+            (result.group(2) == "passed", executed - skipped, skipped, int(count.group(3))))
     return results
 
 
 def missing_suites(lines, suites):
-    """What keeps each named suite from counting, one message for each; and the tests they ran."""
+    """What keeps each named suite from counting, one message for each; the tests they ran and skipped."""
     results = suite_results(lines)
     problems = []
     executed = 0
+    skips = 0
     for suite in suites:
         found = results.get(suite)
         if not found:
             problems.append("the build log shows no result for the suite %s; is its test target still in "
                             "Package.swift?" % suite)
-        elif any(not passed or failures for passed, _, failures in found):
+        elif any(not passed or failures for passed, _, _, failures in found):
             problems.append("the suite %s did not pass" % suite)
-        elif any(tests == 0 for _, tests, _ in found):
+        elif any(tests == 0 and skipped for _, tests, skipped, _ in found):
+            problems.append("the suite %s passed with every test skipped (%d)"
+                            % (suite, max(skipped for _, tests, skipped, _ in found if tests == 0)))
+        elif any(tests == 0 for _, tests, _, _ in found):
             problems.append("the suite %s passed without running a test" % suite)
         else:
-            executed += sum(tests for _, tests, _ in found)
-    return problems, executed
+            executed += sum(tests for _, tests, _, _ in found)
+            skips += sum(skipped for _, _, skipped, _ in found)
+    return problems, executed, skips
 
 
 def ask_gateway(gateway):
@@ -177,12 +190,14 @@ def check(gateway, suites):
     if status == FAILED:
         say("the tests failed (log %s)" % result["log"])
         return FAILED
-    problems, executed = missing_suites(read_log(result["log"]), suites)
+    problems, executed, skips = missing_suites(read_log(result["log"]), suites)
     for problem in problems:
         say("%s (log %s)" % (problem, result["log"]))
     if problems:
         return FAILED
-    sys.stdout.write("check-suites: OK %d suites, %d tests (log %s)\n" % (len(suites), executed, result["log"]))
+    skipped = ", %d skipped" % skips if skips else ""
+    sys.stdout.write("check-suites: OK %d suites, %d tests%s (log %s)\n"
+                     % (len(suites), executed, skipped, result["log"]))
     sys.stdout.flush()
     return OK
 
@@ -363,6 +378,63 @@ class SelfTest(unittest.TestCase):
         # Also when the suite cut off is not one of those named.
         self.write_log(cut)
         self.cannot(reason, "HostRunTests")
+
+    # Skipped tests. The count lines are those PrintObserver.swift of swift-corelibs-xctest writes.
+
+    def test_a_skipped_test_is_counted_as_skipped_and_not_as_run(self):
+        self.write_log(self.LOG.replace("Executed 6 tests, with 0 failures",
+                                        "Executed 6 tests, with 1 test skipped and 0 failures"))
+        self.expect(OK, "check-suites: OK 2 suites, 6 tests, 1 skipped (log %s)\n" % self.log, "")
+        self.write_log(self.LOG.replace("Executed 6 tests, with 0 failures",
+                                        "Executed 6 tests, with 5 tests skipped and 0 failures"))
+        self.expect(OK, "check-suites: OK 2 suites, 2 tests, 5 skipped (log %s)\n" % self.log, "")
+        # A skip in a suite that is not named, or in the sum of all suites, changes nothing.
+        self.write_log(self.LOG.replace("Executed 7 tests, with 0 failures",
+                                        "Executed 7 tests, with 7 tests skipped and 0 failures"))
+        self.expect(OK, "check-suites: OK 2 suites, 7 tests (log %s)\n" % self.log, "")
+        self.write_log(self.LOG.replace("Executed 6 tests, with 0 failures",
+                                        "Executed 6 tests, with 6 tests skipped and 0 failures"))
+        self.expect(OK, "check-suites: OK 1 suites, 1 tests (log %s)\n" % self.log, "", "HostRunTests")
+
+    def test_a_suite_with_every_test_skipped_fails(self):
+        self.write_log(self.LOG.replace("Executed 6 tests, with 0 failures",
+                                        "Executed 6 tests, with 6 tests skipped and 0 failures"))
+        self.fails("the suite RegistryTests passed with every test skipped (6)")
+        self.write_log(self.LOG.replace("Executed 1 test, with 0 failures",
+                                        "Executed 1 test, with 1 test skipped and 0 failures"))
+        self.fails("the suite HostRunTests passed with every test skipped (1)")
+        # Also when another result of the same name ran its tests.
+        self.write_log(self.LOG + "Test Suite 'RegistryTests' passed at 2026-11-23 20:09:00.000\n"
+                       "\t Executed 2 tests, with 2 tests skipped and 0 failures (0 unexpected) in 0.0 (0.0) seconds\n")
+        self.fails("the suite RegistryTests passed with every test skipped (2)")
+
+    def test_a_failure_beside_a_skip_is_a_failure(self):
+        failed = self.LOG.replace("Test Suite 'RegistryTests' passed", "Test Suite 'RegistryTests' failed")
+        self.write_log(failed.replace("Executed 6 tests, with 0 failures",
+                                      "Executed 6 tests, with 1 test skipped and 1 failure"))
+        self.fails("the suite RegistryTests did not pass")
+        self.write_log(failed.replace("Executed 6 tests, with 0 failures",
+                                      "Executed 6 tests, with 6 tests skipped and 1 failure"))
+        self.fails("the suite RegistryTests did not pass")
+        # The count of failures decides, not the count of unexpected ones or the word `passed`.
+        self.write_log(self.LOG.replace("Executed 6 tests, with 0 failures",
+                                        "Executed 6 tests, with 1 test skipped and 1 failure"))
+        self.fails("the suite RegistryTests did not pass")
+        self.write_log(self.LOG.replace("Executed 6 tests, with 0 failures", "Executed 6 tests, with 1 failure"))
+        self.fails("the suite RegistryTests did not pass")
+
+    def test_more_tests_skipped_than_executed_cannot_be_checked(self):
+        self.write_log(self.LOG.replace("Executed 6 tests, with 0 failures",
+                                        "Executed 6 tests, with 7 tests skipped and 0 failures"))
+        reason = "the build log counts more tests skipped than executed (7 of 6) for the suite RegistryTests"
+        self.cannot(reason)
+        self.cannot(reason, "HostRunTests")
+        for wrong in ("with 1 test skipped, 0 failures", "with one test skipped and 0 failures",
+                      "with 1 test skipped and and 0 failures", "with -1 tests skipped and 0 failures"):
+            with self.subTest(wrong=wrong):
+                self.write_log(self.LOG.replace("Executed 6 tests, with 0 failures", "Executed 6 tests, " + wrong))
+                self.cannot("the build log is cut off or malformed after the result of the suite RegistryTests: "
+                            "no line with its count of tests follows")
 
     # The log as a file-system entry.
 
