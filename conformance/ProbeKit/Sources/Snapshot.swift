@@ -44,8 +44,28 @@ struct SnapshotText: Equatable, Sendable {
     var pointSize: Double?
 }
 
+/// A color of a view as far as public API tells it.
+enum SnapshotColor: Equatable, Sendable {
+    /// The view has no such color.
+    case absent
+    /// `[r, g, b, a]`.
+    case rgba([Double])
+    /// The view has a color that has no RGBA components, such as a pattern.
+    case unconvertible
+
+    static let unconvertibleName = "<unconvertible>"
+
+    var json: JSONValue {
+        switch self {
+        case .absent: return .null
+        case .rgba(let components): return numbers(components)
+        case .unconvertible: return .string(SnapshotColor.unconvertibleName)
+        }
+    }
+}
+
 /// One node of a view hierarchy as observed through public API, before the class name is checked
-/// against the documented classes. Rectangles are `[x, y, width, height]`, colors `[r, g, b, a]`.
+/// against the documented classes. Rectangles are `[x, y, width, height]`.
 struct SnapshotNode: Equatable, Sendable {
     var className: String
     var frame: [Double]
@@ -54,8 +74,8 @@ struct SnapshotNode: Equatable, Sendable {
     var rootFrame: [Double]
     var isHidden: Bool
     var alpha: Double
-    var backgroundColor: [Double]?
-    var tintColor: [Double]?
+    var backgroundColor: SnapshotColor
+    var tintColor: SnapshotColor
     var text: SnapshotText?
     var layer: SnapshotLayer
     /// Present when the view is itself an accessibility element.
@@ -75,8 +95,8 @@ struct SnapshotNode: Equatable, Sendable {
             "rootFrame": numbers(rootFrame),
             "isHidden": .bool(isHidden),
             "alpha": .number(alpha),
-            "backgroundColor": backgroundColor.map(numbers) ?? .null,
-            "tintColor": tintColor.map(numbers) ?? .null,
+            "backgroundColor": backgroundColor.json,
+            "tintColor": tintColor.json,
             "layer": layer.json,
             "children": .array(children.map { $0.json(publicClassNames: publicClassNames) }),
         ]
@@ -103,7 +123,38 @@ private func numbers(_ values: [Double]) -> JSONValue {
 }
 
 extension Recorder {
-    func recordSnapshot(_ key: String, root: SnapshotNode) {
-        append(key: key, kind: "snapshot", value: root.json(publicClassNames: publicClassNames))
+    /// Records a snapshot. Without the list of documented classes every node would be written as
+    /// `"<private>"`, which the comparator does not compare, so that is an error of the host.
+    func recordSnapshot(_ key: String, root: SnapshotNode) throws {
+        if publicClassNames.isEmpty {
+            throw ProbeKitError("snapshot(\"\(key)\"): the recorder was given no public class names, so no node could be compared")
+        }
+        try append(key: key, kind: "snapshot", value: root.json(publicClassNames: publicClassNames))
+    }
+
+    /// The longest side, in points, of the size a snapshot gives its root view.
+    static let longestSnapshotSide: Double = 10_000
+
+    /// The longest side, in points, of a view a screenshot renders: the bitmap grows with the
+    /// area, at up to three pixels a point.
+    static let longestScreenshotSide: Double = 2_048
+
+    /// The size a snapshot gives its root view must be finite, not negative, and at most
+    /// `longestSnapshotSide` a side.
+    static func check(snapshotSize width: Double, _ height: Double, key: String) throws {
+        // Each comparison is false for NaN.
+        guard width >= 0, height >= 0, width <= longestSnapshotSide, height <= longestSnapshotSide else {
+            throw ProbeKitError("snapshot(\"\(key)\"): each side of the size must be 0...\(longestSnapshotSide) points, not \(width) x \(height)")
+        }
+    }
+
+    /// The bounds `[x, y, width, height]` of a view a screenshot renders must be finite, with a
+    /// width and a height above zero and at most `longestScreenshotSide`.
+    static func check(screenshotBounds bounds: [Double], key: String) throws {
+        guard bounds.count == 4, bounds[0].isFinite, bounds[1].isFinite,
+            bounds[2] > 0, bounds[3] > 0, bounds[2] <= longestScreenshotSide, bounds[3] <= longestScreenshotSide
+        else {
+            throw ProbeKitError("screenshot(\"\(key)\"): the view's bounds must be finite with a width and a height above 0 and at most \(longestScreenshotSide) points, not \(bounds)")
+        }
     }
 }

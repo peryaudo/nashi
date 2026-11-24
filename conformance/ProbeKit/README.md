@@ -1,29 +1,90 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 # ProbeKit
 
 The library every probe imports (PROMPT.md §7.1). The same source is built for the iOS simulator
 (Swift 6.2) and on Linux; it uses only Foundation, and UIKit where `canImport(UIKit)` holds.
 
+ProbeKit is part of the judge. Whatever it cannot accept stops the probe with a message that starts
+with `ProbeKit: `; it never records a substitute. A probe that stops gets no golden on the Mac and
+fails on Linux.
+
+The result document is a format shared with the comparator, the oracle run, and the Linux probe
+runner. Its contract is `tools/comparator/README.md` ("Documents", "Record kinds", "Text
+measurement", "Snapshots"), version `schema` 1. This file says which part of that contract ProbeKit
+writes and how; where the two differ the contract is right and ProbeKit is wrong. An incompatible
+change of the document changes the contract and raises `schema` there and `Recorder.schemaVersion`
+here in the same unit of work. `Tests/` checks the document against the contract, not against what
+`tools/conform` accepts.
+
+ProbeKit opens, reads, and writes no file and never looks at the file system. The one place where a
+recorded name becomes a file name, on the host's side, is a screenshot key, which is restricted
+below so that the host never has to decide what a hidden name, a path, or two names that differ
+only in letter case mean.
+
 ## API for probes
 
-- `r.record(key, value)`: any value that can be made into JSON: `nil`, `Bool`, integers, `Double`,
-  `Float`, `CGFloat`, `String`, `Substring`, `Character`, `CGPoint` as `[x, y]`, `CGSize` as
-  `[width, height]`, `CGRect` as `[x, y, width, height]`, optionals, ordered collections and
-  string-keyed dictionaries of these, and `NSNull`, `NSNumber`, `NSString`, `NSArray`,
-  `NSDictionary`. Anything else (a set, a struct, a `Date`) stops the probe, as do an empty key and
-  a key used twice.
-- `r.snapshot(key, view, size:)` (UIKit only): gives the view the size, lays it out, records the structure.
+- `r.record(key, value)`: any value that can be made into JSON: `nil`, `Bool`, the integer types,
+  `Double`, `Float`, `CGFloat`, `String`, `Substring`, `Character`, `CGPoint` as `[x, y]`, `CGSize`
+  as `[width, height]`, `CGRect` as `[x, y, width, height]`, optionals, `Array`, `ArraySlice`,
+  `ContiguousArray`, and dictionaries with `String` keys of these, and `NSNull`, `NSNumber`,
+  `NSString`, `NSArray`, and `NSDictionary` with string keys, and a `JSONValue`, which is taken as
+  it is. Anything else stops the probe: a set, a range, a struct, a `Date`, a dictionary that states
+  a key twice, more than 64 arrays and dictionaries inside one another (an empty one counts, and so
+  does a point, size, or rectangle, which is written as an array). So do an empty key and a key
+  used twice in one probe.
+- `r.record(key, value, as: kind)` chooses the comparison rule of §7.3 for the numbers in the value:
+
+  | `kind` | For | Stops the probe when |
+  |---|---|---|
+  | `.value` (the default) | everything else | |
+  | `.geometry` | a frame, bounds, or position in points | the value holds no number, or one that is NaN or infinite |
+  | `.color` | RGBA components, 0...1 for sRGB; an extended-range color may lie outside | the value holds no number, or one that is NaN or infinite |
+  | `.sample` | RGBA components of points sampled from content the probe drew | the value holds no number, or one outside 0...1 (divide bytes by 255), NaN and infinite included |
+
+  A tolerance cannot apply to a number that is not finite. Record such a value (the null rectangle,
+  for one) with the default kind, where it is written as a string and compared exactly. Members of
+  a `.geometry`, `.color`, or `.sample` value that are not numbers are compared exactly.
+
+- `r.record(key, text: TextMeasurement(lines:width:height:))`: a text measurement; each line has
+  the UTF-16 `location` and `length` of its character range and its `width` and `height`. A size
+  that is negative or not finite, or a negative range member, stops the probe.
+- `r.snapshot(key, view, size:)` (UIKit only): gives the view the size, lays it out, records the
+  structure. Stops the probe when a side of the size is negative, not finite, or above 10,000
+  points, when the root view has a transform (its frame is then undefined; put it in a container),
+  and when the host gave the recorder no public class names.
 - `r.screenshot(key, view)` (UIKit only): keeps a PNG for people to look at; never compared. The key
-  becomes a file name: letters, digits, `.`, `_`, `-`.
-- `r.clock`: a `VirtualClock`. `schedule(after:)`, `schedule(every:)`, `cancel`, `advance(by:)`, `now`, `date`.
-  Due actions run in order of due time, then of scheduling. Time is kept in whole nanoseconds.
+  becomes a file name: letters, digits, `.`, `_`, `-`, not starting with `.`, and unique apart from
+  letter case. A view whose bounds are not finite, have no area, or have a side above 2,048 points
+  stops the probe.
+- `r.clock`: a `VirtualClock`. `schedule(after:)`, `schedule(every:)`, `cancel`, `advance(by:)`,
+  `now`, `date`, `pendingCount`. Due actions run in order of due time, then of scheduling. Time is
+  kept in whole nanoseconds. The clock drives only what is scheduled on it; timers, queues, and
+  dates of the frameworks under test do not follow it. What stops the probe: a time that is NaN,
+  infinite, or beyond the clock's range of about 292 years; going back; an interval below one
+  nanosecond; an advance that would run more than 100,000 actions, those of advances made from
+  inside its actions included; more than 16 advances inside one another (an action may advance the
+  clock, which then never goes back); more than 1,000 actions scheduled at one time; a repeating
+  action that falls due when its following run would lie beyond the clock's range.
 - `ProbeRunLoop.turn(passes)`, `ProbeRunLoop.run(until:timeout:)`, `ProbeRunLoop.run(for:)`: drive
-  the current run loop in the default mode.
+  the current run loop in the default mode. `turn` never waits; the other two let real time pass
+  inside the run loop, so record what happened and never how long it took. `passes` is 0...10,000
+  and a timeout or duration is 0...1 second (the default timeout is 0.5); anything else, NaN
+  included, stops the probe.
 
 ## API for hosts
 
-`Recorder(probeID:publicClassNames:)`, then `resultJSON()` for the document and `screenshots` for
-the PNG bodies. `publicClassNames` are the class names that have a documentation page; with the
-default empty set every class is recorded as `"<private>"`.
+`Recorder(probeID:publicClassNames:)`, then `resultJSON(sourceSHA256:)` for the document and
+`screenshots` for the PNG bodies. The probe ID must be `<Module>/<Area>/<name>` in letters, digits,
+and `_`. `publicClassNames` are the class names that have a documentation page; it defaults to the
+empty set, with which `snapshot` stops the probe.
+
+`sourceSHA256` is the SHA-256 of the bytes of the probe source, which the contract requires in
+every golden and result as `source_sha256`: 64 lowercase hexadecimal digits, anything else stops
+the run. `resultJSON()` and `result` give the document without it, which the comparator does not
+accept as it stands. All three stop the run when the probe recorded nothing.
+
+ProbeKit writes the document of a probe that ran to its end. The `status` and `trap` members of the
+contract describe a probe that did not, and are the host's to write.
 
 ## Result document
 
@@ -33,16 +94,25 @@ by ProbeKit itself, so the same values give the same bytes on both platforms.
 ```
 {
   "probe": "<Module>/<Area>/<name>",
-  "records": [ { "key": "...", "kind": "value" | "snapshot", "value": ... } ],   in recording order
+  "records": [ { "key": "...", "kind": "...", "value": ... } ],   in recording order
   "schema": 1,
-  "screenshots": [ "<key>", ... ]                                               not compared
+  "screenshots": [ "<key>", ... ],                                 not compared
+  "source_sha256": "<64 hexadecimal digits>"                       with resultJSON(sourceSHA256:)
 }
 ```
 
-Numbers: an integer is written without a fractional part (`2`); a floating-point number always
-with one (`2.0`, `0.333333`), rounded to 6 decimal places, half away from zero. Magnitudes of 2^53
-and above are written as Swift prints them (`1e+300`). JSON has no non-finite numbers; they are
-the strings `"NaN"`, `"+Infinity"`, `"-Infinity"`.
+`kind` is `value`, `geometry`, `color`, `sample`, `text`, or `snapshot`. The value of a `text`
+record is `{ "lines": [ { "range": [location, length], "width", "height" } ], "width", "height" }`.
+ProbeKit writes no `scale` on a record, so the comparator takes one pixel as 1/3 pt.
+
+Numbers: an integer is written without a fractional part or an exponent (`2`); a floating-point
+number always with one of them (`2.0`, `0.333333`, `1e+300`), rounded to 6 decimal places. The
+rounding is of the exact value the number holds, half away from zero, and a result of zero has no
+sign. Magnitudes of 2^53 and above have no fractional part and are written as Swift prints them
+(`9007199254740992.0`, `1e+300`), in at most 24 characters. JSON has no non-finite numbers; as the
+contract says, one is written as the string `"NaN"`, `"+Infinity"`, or `"-Infinity"` and matches
+as a string. The document therefore does not tell a NaN from the recorded string `"NaN"`; removing
+that needs a change of the contract and a new `schema`.
 
 ## Snapshot node
 
@@ -52,9 +122,20 @@ the strings `"NaN"`, `"+Infinity"`, `"-Infinity"`.
 | `frame`, `bounds` | `[x, y, width, height]` |
 | `rootFrame` | the view's bounds converted to the snapshot's root view, for comparing nodes below a `<private>` node |
 | `isHidden`, `alpha` | |
-| `backgroundColor`, `tintColor` | `[r, g, b, a]` resolved for the view's traits, or `null` |
+| `backgroundColor`, `tintColor` | `[r, g, b, a]` resolved for the view's traits; `null` when the view has no such color; `"<unconvertible>"` when it has one without RGBA components, such as a pattern |
 | `text` | `{ "string", "pointSize" }`, only for a public class with text (`UILabel`, `UITextField`, `UITextView`, `UIButton`) |
 | `layer` | `position` `[x, y]`, `bounds`, `transform` (m11 ... m44, 16 numbers), `cornerRadius`, `opacity` |
 | `accessibility` | `{ "label", "value", "traits", "frame" }`, only when the view is an accessibility element |
 | `accessibilityElements` | the same for each element the view lists, only when it lists any |
 | `children` | the subviews, in order; kept below a `<private>` node |
+
+## Tests
+
+`Tests/` holds XCTest cases for a `ProbeKitTests` target that imports `ProbeKit` with `@testable`.
+The checks behind the public entry points throw, so the tests call them directly, and run
+themselves again in a child process to see the public call stop it. The one check that needs a
+view, the root transform in `snapshot`, has no test on Linux.
+
+`Package.swift` has no `ProbeKit` and `ProbeKitTests` targets yet (BACKLOG `M1/probekit-build`), so
+until it has, `harness/build-request --test` and `make check` neither compile this directory nor run
+these tests.

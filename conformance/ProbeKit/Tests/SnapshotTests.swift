@@ -13,8 +13,8 @@ final class SnapshotTests: XCTestCase {
             rootFrame: [15, 25, 100, 50.3333333],
             isHidden: false,
             alpha: 0.5,
-            backgroundColor: [1, 0, 0.5019607843, 1],
-            tintColor: nil,
+            backgroundColor: .rgba([1, 0, 0.5019607843, 1]),
+            tintColor: .absent,
             text: text,
             layer: SnapshotLayer(
                 position: [60, 45.16666665], bounds: [0, 0, 100, 50.3333333],
@@ -24,9 +24,9 @@ final class SnapshotTests: XCTestCase {
             children: children)
     }
 
-    func testNodeDocument() {
+    func testNodeDocument() throws {
         let r = Recorder(probeID: "UIKit/UILabel/basic", publicClassNames: ["UILabel"])
-        r.recordSnapshot("tree", root: node("UILabel", text: SnapshotText(string: "Hi", pointSize: 17)))
+        try r.recordSnapshot("tree", root: node("UILabel", text: SnapshotText(string: "Hi", pointSize: 17)))
         let expected = """
             {
               "probe": "UIKit/UILabel/basic",
@@ -96,6 +96,7 @@ final class SnapshotTests: XCTestCase {
         let inner = members(children(rootChildren.first).first)
         XCTAssertEqual(inner["class"], .string("UILabel"))
         XCTAssertEqual(inner["text"], .object(["string": .string("inner"), "pointSize": .number(12)]))
+        XCTAssertEqual(inner["rootFrame"], .array([.number(15), .number(25), .number(100), .number(50.3333333)]))
 
         let text = value.serialized()
         XCTAssertFalse(text.contains("_UISecretLabel"))
@@ -103,12 +104,90 @@ final class SnapshotTests: XCTestCase {
         XCTAssertFalse(text.contains("secret text"))
     }
 
-    func testWithoutAListOfDocumentedClassesEveryClassIsHidden() {
-        let r = Recorder(probeID: "p")
-        r.recordSnapshot("tree", root: node("UIView", children: [node("UILabel", text: SnapshotText(string: "t", pointSize: 1))]))
-        XCTAssertFalse(r.resultJSON().contains("UIView"))
-        XCTAssertFalse(r.resultJSON().contains("UILabel"))
-        XCTAssertTrue(r.resultJSON().contains("\"class\": \"<private>\""))
+    /// With no list of documented classes every node would be "<private>", which is never
+    /// compared: the snapshot would pass whatever the views were.
+    func testASnapshotWithoutAListOfDocumentedClassesIsRejected() throws {
+        let r = Recorder(probeID: "M/A/p")
+        assertFails("snapshot(\"tree\"): the recorder was given no public class names") {
+            try r.recordSnapshot("tree", root: node("UIView"))
+        }
+        assertFails("recorded nothing") { _ = try r.document() }
+    }
+
+    func testSnapshotKeysMustBeNonEmptyAndUnique() throws {
+        let r = Recorder(probeID: "M/A/p", publicClassNames: ["UIView"])
+        try r.recordSnapshot("tree", root: node("UIView"))
+        assertFails("the key \"tree\" was recorded twice") { try r.recordSnapshot("tree", root: node("UIView")) }
+        assertFails("a key must not be empty") { try r.recordSnapshot("", root: node("UIView")) }
+    }
+
+    func testTheSnapshotSizeMustBeFiniteAndNotNegative() {
+        XCTAssertNoThrow(try Recorder.check(snapshotSize: 0, 0, key: "k"))
+        XCTAssertNoThrow(try Recorder.check(snapshotSize: 390, 844.5, key: "k"))
+        XCTAssertNoThrow(try Recorder.check(snapshotSize: 10_000, 10_000, key: "k"))
+        let bad: [(Double, Double)] = [
+            (.nan, 1), (1, .nan), (.infinity, 1), (1, .infinity), (-.infinity, 1), (-1, 1), (1, -0.001),
+            (10_000.001, 1), (1, 10_000.001), (1e300, 1), (1, .greatestFiniteMagnitude),
+        ]
+        for (width, height) in bad {
+            assertFails("snapshot(\"k\"): each side of the size must be 0...10000.0 points, not \(width) x \(height)") {
+                try Recorder.check(snapshotSize: width, height, key: "k")
+            }
+        }
+    }
+
+    /// A screenshot allocates a bitmap as large as the view, so the bounds have an upper limit too.
+    func testTheBoundsOfAScreenshotMustBeFiniteWithAnAreaAndNotHuge() {
+        XCTAssertNoThrow(try Recorder.check(screenshotBounds: [0, 0, 1, 1], key: "k"))
+        XCTAssertNoThrow(try Recorder.check(screenshotBounds: [-5, 12.5, 390, 844], key: "k"))
+        XCTAssertNoThrow(try Recorder.check(screenshotBounds: [0, 0, 2_048, 2_048], key: "k"))
+        let bad: [[Double]] = [
+            [0, 0, 0, 1], [0, 0, 1, 0], [0, 0, -1, 1], [0, 0, 1, -1],
+            [0, 0, .nan, 1], [0, 0, 1, .nan], [.nan, 0, 1, 1], [0, .nan, 1, 1],
+            [0, 0, .infinity, 1], [0, 0, 1, .infinity], [.infinity, 0, 1, 1], [0, -.infinity, 1, 1],
+            [0, 0, 2_048.5, 1], [0, 0, 1, 2_049], [0, 0, 1e300, 1e300],
+            [], [0, 0, 1], [0, 0, 1, 1, 1],
+        ]
+        for bounds in bad {
+            assertFails("screenshot(\"k\"): the view's bounds must be finite with a width and a height above 0 and at most 2048.0 points") {
+                try Recorder.check(screenshotBounds: bounds, key: "k")
+            }
+        }
+    }
+
+    /// No color, a color with components, and a color without components are three different records.
+    func testColors() {
+        var view = node("UIView")
+        view.backgroundColor = .absent
+        view.tintColor = .unconvertible
+        let value = members(view.json(publicClassNames: ["UIView"]))
+        XCTAssertEqual(value["backgroundColor"], .null)
+        XCTAssertEqual(value["tintColor"], .string("<unconvertible>"))
+        view.tintColor = .rgba([0, 0.25, 1, 0.5])
+        XCTAssertEqual(members(view.json(publicClassNames: ["UIView"]))["tintColor"], .array([.number(0), .number(0.25), .number(1), .number(0.5)]))
+    }
+
+    /// A number that is not finite is written as the string of the comparator's contract, also
+    /// under a member that is compared with a tolerance: the string then matches exactly or not.
+    func testNonFiniteNumbersInANode() throws {
+        var view = node("UIView")
+        view.frame = [.infinity, -.infinity, 0, 0]
+        view.alpha = .nan
+        let r = Recorder(probeID: "M/A/p", publicClassNames: ["UIView"])
+        try r.recordSnapshot("tree", root: view)
+        let text = r.resultJSON()
+        XCTAssertTrue(text.contains("\"frame\": [\"+Infinity\", \"-Infinity\", 0.0, 0.0],\n"), text)
+        XCTAssertTrue(text.contains("\"alpha\": \"NaN\",\n"), text)
+        XCTAssertNotNil(try JSONSerialization.jsonObject(with: Data(text.utf8)) as? [String: Any])
+    }
+
+    func testWithoutAListOfDocumentedClassesEveryClassOfANodeIsHidden() {
+        let value = node("UIView", children: [node("UILabel", text: SnapshotText(string: "t", pointSize: 1))]).json(publicClassNames: [])
+        let text = value.serialized(pretty: true)
+        XCTAssertFalse(text.contains("UIView"))
+        XCTAssertFalse(text.contains("UILabel"))
+        XCTAssertTrue(text.contains("\"class\": \"<private>\""))
+        XCTAssertFalse(text.contains("\"text\""))
     }
 
     func testTextWithoutAStringOrFont() {
@@ -133,5 +212,9 @@ final class SnapshotTests: XCTestCase {
         ])]))
         // Accessibility is observed through public API on any view, so it stays on a hidden class.
         XCTAssertNotNil(members(element.json(publicClassNames: []))["accessibility"])
+        XCTAssertNotNil(members(element.json(publicClassNames: ["UIView"]))["accessibility"])
+        // A view that lists no elements differs from one that lists none of its own.
+        element.accessibilityElements = []
+        XCTAssertEqual(members(element.json(publicClassNames: ["UIButton"]))["accessibilityElements"], .array([]))
     }
 }
