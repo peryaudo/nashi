@@ -7,8 +7,9 @@ README.md beside this file.
 (b) `broken_implementations`: what each of ten kinds of broken implementation makes a passing
     probe record is judged FAIL, for every passing probe the kind applies to, against the real
     goldens, by the comparator's own decision and by the command `tools/conform`.
-(c) `broken_probes`: in a copy of the tree, a probe listed as passing that is rewritten or
-    removed is reported by `tools/conform --ratchet` as a ratchet violation, and nothing else is.
+(c) `broken_probes`: in a copy of the tree, a probe listed as passing that is rewritten,
+    removed, or made to fail or to trap is reported by `tools/conform --ratchet` as a ratchet
+    violation, and nothing else is.
 
 `tools/conform --verify-judges` runs all three; `tools/conform --ratchet`, and so `make check`,
 runs them after the ratchet and fails on (b) and (c).
@@ -453,7 +454,26 @@ BROKEN_PROBES = (
     ("probe_rewritten", PUBLIC, "a public probe listed as passing is rewritten", "NO_GOLDEN"),
     ("probe_removed", PUBLIC, "a public probe listed as passing is removed", "MISSING"),
     ("holdout_probe_rewritten", HOLDOUT, "a holdout probe listed as passing is rewritten", "NO_GOLDEN"),
+    ("probe_fails", PUBLIC, "a public probe listed as passing now fails", FAIL),
+    ("probe_traps", PUBLIC, "a public probe listed as passing now traps", TRAP),
+    ("holdout_probe_fails", HOLDOUT, "a holdout probe listed as passing now fails", FAIL),
+    ("holdout_probe_traps", HOLDOUT, "a holdout probe listed as passing now traps", TRAP),
 )
+DONE_TO = {"NO_GOLDEN": "rewritten", "MISSING": "removed", FAIL: "made to fail", TRAP: "made to trap"}
+
+
+def no_longer_passing(outcome, key, source, data):
+    """The result a broken implementation leaves a passing probe with: for FAIL that of the
+    first of the ten breaks that applies to the probe (a crash applies to every probe), for
+    TRAP that of an API left unimplemented."""
+    for entry in BROKEN_IMPLEMENTATIONS if outcome == FAIL else (UNIMPLEMENTED,):
+        try:
+            changed = entry[4](compare.loads(data.decode("utf-8")), runner.Probe(key[1], key[0] == HOLDOUT, "", source))
+        except RecursionError:
+            continue
+        if changed is not None:
+            return changed
+    raise VerifyError("no break gives a passing probe a result that is %s" % outcome)
 
 
 def broken_probes(tree, command):
@@ -504,6 +524,9 @@ def broken_probes(tree, command):
         document_parts_ = judge.DEFAULT_RESULTS + judge.RESULT_DIRS[kind] + document_parts(victim)
         if outcome == "MISSING":
             os.unlink(source_path)
+        elif outcome in (FAIL, TRAP):
+            # The core of §2.3 item 4: the probe is as the oracle ran it, and no longer passes.
+            write(copy, document_parts_, no_longer_passing(outcome, key, source, document))
         else:
             # The probe as rewritten, and the result the Linux runner gives the rewritten source.
             write(copy, source_parts(kind, victim), rewritten(source))
@@ -520,7 +543,7 @@ def broken_probes(tree, command):
             raise VerifyError("tools/conform --ratchet printed a report without its violations")
         wanted = ([(victim, outcome)], []) if kind == PUBLIC else ([], [judge.area_of(victim)])
         shown = victim if kind == PUBLIC else "a holdout probe of %s" % judge.area_of(victim)
-        result["summary"] = "%s, %s" % (shown, "removed" if outcome == "MISSING" else "rewritten")
+        result["summary"] = "%s, %s" % (shown, DONE_TO[outcome])
         if status != 1 or report.get("ok") is not False:
             result["problems"].append("UNDETECTED: tools/conform --ratchet exits with status %d though %s was broken" % (status, shown))
         if (violations, areas) != wanted:

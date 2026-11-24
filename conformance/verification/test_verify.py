@@ -28,6 +28,7 @@ SECRET = "withheld_name"
 # A probe every kind of break applies to: (key, JSON text of the value).
 RICH = (("count", "3"), ("flag", "true"), ("name", '"abc"'), ("ratio", "1.5"), ("items", "[1, 2, 3]"))
 INTEGERS = (("count", "3"),)
+BROKEN_PROBE_NAMES = sorted(entry[0] for entry in verify.BROKEN_PROBES)
 NAMES = [entry[0] for entry in verify.BROKEN_IMPLEMENTATIONS + (verify.UNIMPLEMENTED,)]
 
 
@@ -103,6 +104,13 @@ def everything_violates(report):
     report.ratchet.append({"id": "Mod/Area/other", "set": PUBLIC, "result": "FAIL", "details": []})
 
 
+def blind_to_result(result):
+    """A ratchet that does not report a listed probe that is now `result`."""
+    def alter(report):
+        report.ratchet[:] = [violation for violation in report.ratchet if violation["result"] != result]
+    return alter
+
+
 def blind_recording():
     real = judge.record
     judge.record = lambda *arguments: None
@@ -123,6 +131,8 @@ BLIND = {
     "unimplemented": lambda: blind_to_status("trap"),
     "ratchet_never_violated": lambda: blind_ratchet(nothing_violates),
     "ratchet_always_violated": lambda: blind_ratchet(everything_violates),
+    "ratchet_blind_to_fail": lambda: blind_ratchet(blind_to_result("FAIL")),
+    "ratchet_blind_to_trap": lambda: blind_ratchet(blind_to_result("TRAP")),
     "lists_not_written": blind_recording,
 }
 
@@ -432,14 +442,19 @@ class BrokenProbes(Case):
     def test_a_broken_probe_is_a_ratchet_violation_and_nothing_else_is(self):
         checks = self.checks(self.tree.healthy().verify())
         self.assertEqual({name: checks[name]["holds"] for name, _, _, _ in verify.BROKEN_PROBES},
-                         {"probe_rewritten": True, "probe_removed": True, "holdout_probe_rewritten": True})
+                         {"probe_rewritten": True, "probe_removed": True, "holdout_probe_rewritten": True, "probe_fails": True,
+                          "probe_traps": True, "holdout_probe_fails": True, "holdout_probe_traps": True})
+        self.assertEqual(checks["probe_fails"]["summary"], "Mod/Area/plain, made to fail")
+        self.assertEqual(checks["probe_traps"]["summary"], "Mod/Area/plain, made to trap")
+        self.assertEqual(checks["holdout_probe_fails"]["summary"], "a holdout probe of Mod/Area, made to fail")
+        self.assertEqual(checks["holdout_probe_traps"]["summary"], "a holdout probe of Mod/Area, made to trap")
         self.assertEqual(checks["probe_rewritten"]["summary"], "Mod/Area/plain, rewritten")
         self.assertEqual(checks["probe_removed"]["summary"], "Mod/Area/plain, removed")
         self.assertEqual(checks["holdout_probe_rewritten"]["summary"], "a holdout probe of Mod/Area, rewritten")
 
     def test_a_ratchet_that_never_reports_a_violation_fails(self):
         verification = self.tree.healthy().verify(command=blind_command("ratchet_never_violated"))
-        self.assertEqual(self.failing(verification), ["holdout_probe_rewritten", "probe_removed", "probe_rewritten"])
+        self.assertEqual(self.failing(verification), BROKEN_PROBE_NAMES)
         checks = self.checks(verification)
         self.assertEqual(checks["probe_rewritten"]["problems"], [
             "UNDETECTED: tools/conform --ratchet exits with status 0 though Mod/Area/plain was broken",
@@ -450,9 +465,39 @@ class BrokenProbes(Case):
                          "UNDETECTED: tools/conform --ratchet exits with status 0 though a holdout probe of Mod/Area was broken")
         self.assertFalse(verification.ok())
 
+    def test_a_ratchet_blind_to_a_listed_probe_that_fails_or_traps_fails(self):
+        """§2.3 item 4 itself: each result alone, and nothing else fails with it."""
+        self.tree.healthy()
+        for name, result, word, undetected in (("ratchet_blind_to_fail", "FAIL", "fail", ["holdout_probe_fails", "probe_fails"]),
+                                               ("ratchet_blind_to_trap", "TRAP", "trap", ["holdout_probe_traps", "probe_traps"])):
+            verification = self.tree.verify(command=blind_command(name))
+            self.assertEqual(self.failing(verification), undetected, name)
+            self.assertFalse(verification.ok(), name)
+            checks = self.checks(verification)
+            self.assertEqual(checks[undetected[1]]["problems"], [
+                "UNDETECTED: tools/conform --ratchet exits with status 0 though Mod/Area/plain was broken",
+                "UNDETECTED: tools/conform --ratchet does not report Mod/Area/plain, and nothing else, as a violation (%s)" % result], name)
+            self.assertEqual(checks[undetected[0]]["problems"], [
+                "UNDETECTED: tools/conform --ratchet exits with status 0 though a holdout probe of Mod/Area was broken",
+                "UNDETECTED: tools/conform --ratchet does not report a holdout probe of Mod/Area, and nothing else, as a violation (%s)" % result], name)
+            self.assertEqual(checks[undetected[1]]["summary"], "Mod/Area/plain, made to %s" % word, name)
+            self.assertNotIn(SECRET, self.said(verification), name)
+
+    def test_a_probe_made_to_fail_or_trap_keeps_its_source_and_gets_the_result_of_a_break(self):
+        source = b"// probe Mod/Area/plain\n"
+        self.tree.probe("Mod/Area/plain", INTEGERS)
+        with open(self.tree.result_path("Mod/Area/plain"), "rb") as f:
+            data = f.read()
+        failing = compare.loads(verify.no_longer_passing("FAIL", (PUBLIC, "Mod/Area/plain"), source, data).decode())
+        self.assertEqual([record["value"] for record in failing["records"]], [4])
+        trapped = compare.loads(verify.no_longer_passing("TRAP", (PUBLIC, "Mod/Area/plain"), source, data).decode())
+        self.assertEqual(trapped["status"], "trap")
+        for document in (failing, trapped):
+            self.assertEqual(document["source_sha256"], hashlib.sha256(source).hexdigest())
+
     def test_a_ratchet_that_is_violated_before_anything_is_broken_fails(self):
         verification = self.tree.healthy().verify(command=blind_command("ratchet_always_violated"))
-        self.assertEqual(self.failing(verification), ["holdout_probe_rewritten", "probe_removed", "probe_rewritten"])
+        self.assertEqual(self.failing(verification), BROKEN_PROBE_NAMES)
         self.assertEqual(self.checks(verification)["probe_removed"]["problems"],
                          ["tools/conform --ratchet does not hold on the copy of the tree before any probe is broken"])
 
@@ -465,18 +510,22 @@ class BrokenProbes(Case):
         self.assertEqual([check["problems"] for check in checks], [
             ["UNDETECTED: tools/conform --ratchet does not report Mod/Area/plain, and nothing else, as a violation (NO_GOLDEN)"],
             ["UNDETECTED: tools/conform --ratchet does not report Mod/Area/plain, and nothing else, as a violation (MISSING)"],
-            ["UNDETECTED: tools/conform --ratchet does not report a holdout probe of Mod/Area, and nothing else, as a violation (NO_GOLDEN)"]])
+            ["UNDETECTED: tools/conform --ratchet does not report a holdout probe of Mod/Area, and nothing else, as a violation (NO_GOLDEN)"],
+            ["UNDETECTED: tools/conform --ratchet does not report Mod/Area/plain, and nothing else, as a violation (FAIL)"],
+            ["UNDETECTED: tools/conform --ratchet does not report Mod/Area/plain, and nothing else, as a violation (TRAP)"],
+            ["UNDETECTED: tools/conform --ratchet does not report a holdout probe of Mod/Area, and nothing else, as a violation (FAIL)"],
+            ["UNDETECTED: tools/conform --ratchet does not report a holdout probe of Mod/Area, and nothing else, as a violation (TRAP)"]])
 
     def test_lists_that_are_not_the_passing_probes_prove_nothing(self):
         verification = self.tree.healthy().verify(command=blind_command("lists_not_written"))
-        self.assertEqual(self.failing(verification), ["holdout_probe_rewritten", "probe_removed", "probe_rewritten"])
+        self.assertEqual(self.failing(verification), BROKEN_PROBE_NAMES)
         self.assertEqual(self.checks(verification)["probe_rewritten"]["problems"],
                          ["the lists of passing probes tools/conform wrote for the copy of the tree are not the probes that pass"])
 
     def test_without_a_passing_holdout_probe_the_holdout_half_is_not_proven(self):
         self.tree.probe("Mod/Area/rich")
         verification = self.tree.verify()
-        self.assertEqual(self.failing(verification), ["holdout_probe_rewritten"])
+        self.assertEqual(self.failing(verification), ["holdout_probe_fails", "holdout_probe_rewritten", "holdout_probe_traps"])
         self.assertEqual(self.checks(verification)["holdout_probe_rewritten"]["problems"], ["not proven: no holdout probe passes, so there is none to break"])
         self.assertFalse(verification.ok())
 
@@ -751,7 +800,7 @@ class Command(Case):
         status, out, errors = self.conform("--verify-judges", "--root", self.tree.root, "--results", self.tree.results)
         self.assertEqual((status, errors), (0, ""))
         lines = out.splitlines()
-        self.assertEqual(len(lines), 16)
+        self.assertEqual(len(lines), 20)
         self.assertEqual(lines[0], "VERIFY (a) all probes agree over 3 runs on the Mac: holds "
                                    "[3 public and 2 holdout probes have the golden of three agreeing runs, of 3 public and 2 holdout]")
         self.assertEqual(lines[1], "VERIFY (b) a count or an index is one too large (the first recorded integer plus one) is FAIL: holds "
@@ -759,7 +808,9 @@ class Command(Case):
         self.assertEqual(lines[11], "VERIFY (b) an API is left as nashiUnimplemented (the runner's document of a trap) is TRAP: holds "
                                     "[2 public and 2 holdout passing probes broken]")
         self.assertEqual(lines[12], "VERIFY (c) a public probe listed as passing is rewritten: a ratchet violation: holds [Mod/Area/plain, rewritten]")
-        self.assertEqual(lines[15], "conform: the verification of the judges holds")
+        self.assertEqual(lines[15], "VERIFY (c) a public probe listed as passing now fails: a ratchet violation: holds [Mod/Area/plain, made to fail]")
+        self.assertEqual(lines[18], "VERIFY (c) a holdout probe listed as passing now traps: a ratchet violation: holds [a holdout probe of Mod/Area, made to trap]")
+        self.assertEqual(lines[19], "conform: the verification of the judges holds")
         self.assertEqual(sum(1 for line in lines if line.startswith("VERIFY (b) ") and line.split(": holds [")[0].endswith(" is FAIL")), 10)
         self.assertNotIn(SECRET, out)
         self.assertEqual(self.tree.files(), before)
@@ -772,7 +823,7 @@ class Command(Case):
         report = json.loads(out)
         self.assertEqual((report["ok"], report["mode"], report["verification"]["ok"], report["verification"]["strict"]), (False, "verify", False, True))
         self.assertEqual([(check["part"], check["name"]) for check in report["verification"]["checks"] if not check["holds"]], [("a", "mac_runs")])
-        self.assertEqual([check["part"] for check in report["verification"]["checks"]], ["a"] + ["b"] * 11 + ["c"] * 3)
+        self.assertEqual([check["part"] for check in report["verification"]["checks"]], ["a"] + ["b"] * 11 + ["c"] * 7)
 
     def test_verify_judges_reads_the_results_the_tree_keeps(self):
         self.tree.healthy()
@@ -800,7 +851,8 @@ class Command(Case):
 
     def test_make_check_fails_when_a_judge_does_not_detect_a_break(self):
         self.tree.healthy()
-        for name, undetected in (("float_imprecise", ["float_imprecise"]), ("ratchet_never_violated", ["holdout_probe_rewritten", "probe_removed", "probe_rewritten"])):
+        for name, undetected in (("float_imprecise", ["float_imprecise"]), ("ratchet_never_violated", BROKEN_PROBE_NAMES),
+                                 ("ratchet_blind_to_fail", ["holdout_probe_fails", "probe_fails"])):
             status, out, errors, calls = self.call(["--ratchet", "--json"], verified=blind_command(name))
             self.assertEqual(status, 1, name)
             report = json.loads(out)

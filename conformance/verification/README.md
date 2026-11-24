@@ -92,6 +92,10 @@ must hold on the copy as it is. Then, one at a time and restored afterwards:
 | `probe_rewritten` | the first public probe listed, its source changed, with the result the runner gives the new source | that probe as `NO_GOLDEN`, and nothing else |
 | `probe_removed` | the same probe, its source removed | that probe as `MISSING`, and nothing else |
 | `holdout_probe_rewritten` | the first holdout probe listed, rewritten | its area as a holdout violation, and nothing else |
+| `probe_fails` | the first public probe listed, source and golden untouched, its Linux result replaced by that of the first break of (b) that applies to it | that probe as `FAIL`, and nothing else |
+| `probe_traps` | the same probe, its Linux result replaced by the runner's document of a trap | that probe as `TRAP`, and nothing else |
+| `holdout_probe_fails` | the first holdout probe listed, made to fail in the same way | its area as a holdout violation, and nothing else |
+| `holdout_probe_traps` | the same holdout probe, made to trap | its area as a holdout violation, and nothing else |
 
 each with exit status 1 of `tools/conform --root <copy> --ratchet --json`.
 
@@ -109,4 +113,5 @@ holdout probe only counts and the names of areas are printed (RULEBOOK R56).
 `test_verify.py`, run by `tools/conform --selftest`. A verification that held whatever the
 judges did would prove nothing, so for each of the eleven breaks and for the ratchet the tests
 give it a judge that is blind to exactly that, once in the comparator's decision and once in the
-command, and require the line to fail.
+command, and require the line to fail. The ratchet is tried blind to everything, blind to a
+listed probe that is `FAIL`, and blind to one that is `TRAP`, each alone.
