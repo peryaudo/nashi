@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/pathComponents_hidden_file",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["/", "a", ".hidden"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37067bc9184d6a47e975dce7dbb2d80b598ccb568ad14f06db9dedf440a51966"
+}

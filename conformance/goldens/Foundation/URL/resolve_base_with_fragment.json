@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_base_with_fragment",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "417a5b79b49755551bef152da865a83ef1b68a1397c0fc8a48ece740bbe84fa6"
+}

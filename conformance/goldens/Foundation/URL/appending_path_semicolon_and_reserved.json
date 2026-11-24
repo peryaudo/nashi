@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appending_path_semicolon_and_reserved",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b/c;d=e&f+g:h@i"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c74d0fcb90c2fd7d0c749a5df256a7c98380927b16b467ba8352baf78f93f4bf"
+}

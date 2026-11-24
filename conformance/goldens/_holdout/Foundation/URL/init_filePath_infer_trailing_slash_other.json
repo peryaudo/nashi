@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_filePath_infer_trailing_slash_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///probe/x/y/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1c6fa2af8b55afa4437bf6d24d59d3c3eb930a651a0c524b006c9289a1f55a3"
+}

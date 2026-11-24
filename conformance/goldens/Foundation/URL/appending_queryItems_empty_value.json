@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appending_queryItems_empty_value",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b?k="
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a24f9622c18518e9f5b484519e84028b28e10c258330cc1336a8981d96af32c9"
+}

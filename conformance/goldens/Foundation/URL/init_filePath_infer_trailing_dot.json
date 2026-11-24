@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_filePath_infer_trailing_dot",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/dir/."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdabfa0e7b9e0c017817f819fd072d454f1ff485c3a78a6010595cfa45579abe"
+}

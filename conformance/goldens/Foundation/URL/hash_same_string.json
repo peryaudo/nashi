@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/hash_same_string",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameHashValue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0920800f2ba5c2effa816076515fb3b67d646a9b48cac13ad35583b120ed18a3"
+}

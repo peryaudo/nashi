@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/fragment_method_true_lowercase_hex_kept",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "%c3%a9"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0467337afb4aef5af5ffb6edaa5f7e5ef1a2cd9f45e7a32f5a2c9b5aa2a93240"
+}

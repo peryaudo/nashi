@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/compile_resolvingSymlinksInPath",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72dcc38eb5c4315af7c5914c3eb22a4867cac66ba9eccc4d53814852010482d4"
+}

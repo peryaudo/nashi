@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/codable_json_shape_absolute_other",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"https://example.org/x%20y\"]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d79330b61c5f697df0674b2225cc4dd3c1708422996812f917c3763de7d3a0c"
+}

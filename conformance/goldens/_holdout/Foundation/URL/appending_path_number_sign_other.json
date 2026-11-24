@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appending_path_number_sign_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x/y/%23z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7953f157b32c739f32d46d4d05266763f0d0a514d8f2916c6b6f7f14b1cd8c3c"
+}

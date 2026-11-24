@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_fileSystemRepresentation_plain_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///probe/a/b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8530c6a0a19ae1b7eb9fdb7ce575f8a5c7ce713294133a1fd178bad84827f7b5"
+}

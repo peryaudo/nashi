@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendPathExtension_file",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/dir/file.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fad4379ba37f649989262ebbc2859933b5b04733bbfc4d1c66ddefc10e369f8"
+}

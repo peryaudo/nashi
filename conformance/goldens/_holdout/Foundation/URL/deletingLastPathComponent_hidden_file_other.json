@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/deletingLastPathComponent_hidden_file_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c52dcad84d295cfaaa6e5673298b43a16d9b10996f1808094937354432650935"
+}

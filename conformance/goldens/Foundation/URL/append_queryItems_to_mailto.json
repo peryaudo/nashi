@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/append_queryItems_to_mailto",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "mailto:someone@example.com?subject=Hi%20there"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd9c2c8e906c6db5dadf76fc3be200bb703d7b0764eabf7617dbb6970a8a869b"
+}

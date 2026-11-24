@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/appending_path_leaves_receiver",
+  "records": [
+    {
+      "key": "receiver",
+      "kind": "value",
+      "value": "http://example.com/a/b"
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "http://example.com/a/b/c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "659f6e9bf3de4786f43d6f917bb8bfda90dac9b77e35d6ff7305506b4bb12659"
+}

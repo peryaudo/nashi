@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/user_method_false_full",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "us er"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a91419ee582c264b648bd4715e1774969f19c1f123e483e844a1ae86b73abfca"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendingPathExtension_percent",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b.100%25"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17e0033d6e2172191f867b905544413671fb166ffec3699d928b1cf968a18d9e"
+}

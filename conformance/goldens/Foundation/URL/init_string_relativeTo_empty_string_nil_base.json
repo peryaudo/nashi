@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_string_relativeTo_empty_string_nil_base",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f744837684a882bd5fa478036b2db39963bee78906959ccf295e28bb89168e1"
+}

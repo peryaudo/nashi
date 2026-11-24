@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/hasDirectoryPath_empty_reference_to_directory_base",
+  "records": [
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e11b7f7e7bcb978450c9dc03f49e45a85b23c1d96f4b6eb9080e86ca4a8c594"
+}

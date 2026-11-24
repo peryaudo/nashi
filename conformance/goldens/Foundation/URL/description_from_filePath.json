@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/description_from_filePath",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "file:///nashi/my%20file"
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "file:///nashi/my%20file"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70907476f47273c13463f10fc5fc4b81e49726301e8f6327a70757e39f7df45d"
+}

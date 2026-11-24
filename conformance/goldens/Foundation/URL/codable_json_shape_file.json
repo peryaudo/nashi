@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/codable_json_shape_file",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"file:///nashi/dir/\"]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfbb394cd993ff98d100a8669e9008b7d3b118bc359200c16eedfe6283b70d15"
+}

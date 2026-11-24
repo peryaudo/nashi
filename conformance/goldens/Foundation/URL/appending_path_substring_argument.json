@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appending_path_substring_argument",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b/c/d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2cd6ef9a94670afb7643fc1dfbb0d5bf30d6547fff7056c56ef052a70c66c23"
+}

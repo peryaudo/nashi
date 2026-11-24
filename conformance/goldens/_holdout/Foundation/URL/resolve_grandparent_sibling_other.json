@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_grandparent_sibling_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/w"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c48e19c92e9c3966cbe1d4844e338cb04f23c659fbbf737565d6bd8c1d4e5943"
+}

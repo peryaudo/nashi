@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_encoding_false_brackets_in_path",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49433dd611ec6c98c2ebc10df8a019e9837817959f9f0f7130fd1456377b654d"
+}

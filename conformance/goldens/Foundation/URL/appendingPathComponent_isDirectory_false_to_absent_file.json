@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendingPathComponent_isDirectory_false_to_absent_file",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi-probe-absent/dir/c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fac916dcf8efa02fda032d4df825d90d3e1602cde3561194a7a032350c7fff1"
+}

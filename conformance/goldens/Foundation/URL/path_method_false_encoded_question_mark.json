@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/path_method_false_encoded_question_mark",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "/a?b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80fa448ac7b78aa71a68e2a31ac78aa79550ab6b43b5742e4cb22ccbe637369e"
+}

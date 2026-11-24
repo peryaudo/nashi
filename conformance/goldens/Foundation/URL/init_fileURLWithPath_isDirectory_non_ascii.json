@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_fileURLWithPath_isDirectory_non_ascii",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/cafe%CC%81"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed3238899178f40d3384d5036aaa8b4eaccc260ea71d97cb71898cd02023800d"
+}

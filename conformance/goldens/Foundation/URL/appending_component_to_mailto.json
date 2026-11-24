@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appending_component_to_mailto",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "mailto:someone@example.com/c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ad2974e9603eb3d52f82637c79ad63c2596cb02e84825e43bad2c242c5a53a0"
+}

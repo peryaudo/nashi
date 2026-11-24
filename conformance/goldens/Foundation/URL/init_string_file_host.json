@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_file_host",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file://host.example/a/b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cbaca047f8509fcbcaebefa8c1de1e06c4a044ad506b620ffb939352d71561d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/codable_json_decode_object_with_relative_and_base",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88d0a80a7d8a8f3fd3135c0db96fea6d25e654df1195aa3ebc9a9556f0d1f46d"
+}

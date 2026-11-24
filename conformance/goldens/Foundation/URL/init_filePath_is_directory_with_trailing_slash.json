@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_filePath_is_directory_with_trailing_slash",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/dir/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "203e19819aed7dffe73a8e8fda0383e3277b79ebcd247d424b01dd57daaaada5"
+}

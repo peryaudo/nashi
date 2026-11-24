@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/pathExtension_extension_with_space",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1f913f5d54e088d60981c5ad673921976f2ac77d4bcd83b0cb16e8108b5a6d6"
+}

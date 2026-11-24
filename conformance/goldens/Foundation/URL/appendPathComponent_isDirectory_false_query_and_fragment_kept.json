@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendPathComponent_isDirectory_false_query_and_fragment_kept",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b/c?q=1#f"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fffedb28ac3fe4cd1869ec5db4bbea5e3d3958cd8344b632dc2e5206fe22e3e"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/codable_json_decode_relative_string",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "decoded"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "a/b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "565d8f99836d3c858d50e77faa64d60d71829ca0f4ee7dc2d185cc20f0bc94cc"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/absoluteString_preserves_hex_case",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "http://example.com/%c3%A9"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df0adac8fd171dcca467e7591cb3ecc96f4822689d1d8a37b61f14479c1a4bce"
+}

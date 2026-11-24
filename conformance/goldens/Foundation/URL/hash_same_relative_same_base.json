@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/hash_same_relative_same_base",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameHashValue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0633b1cb43475547c93b33ab14f2d0c08b28cb141e9823ca8e3025e540443b5c"
+}

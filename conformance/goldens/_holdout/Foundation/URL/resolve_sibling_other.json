@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_sibling_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x/y/h.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07f7d84856a7300a534c6e3d8661e9d71a08f45107168f6a5f67dbac75b285d0"
+}

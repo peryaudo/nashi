@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_curly_braces_in_path",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/%7Bid%7D"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66eb82ebfcae78529b7cb48f33acbd662058221f0ebddc448900d3bec866da68"
+}

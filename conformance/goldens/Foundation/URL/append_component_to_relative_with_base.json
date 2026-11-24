@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/append_component_to_relative_with_base",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "c/d/e"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": "http://example.com/a/b"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/c/d/e"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be16271883b4412b152d6b9865beaba403092ad8861ffc30ce05a236f3fb20b1"
+}

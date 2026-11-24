@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/DirectoryHint_checkFileSystem_differs_from_inferFromPath",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bca799ed059b0f662b8f8eed4c6bd539735e278e27a08622c286703bd309da2b"
+}

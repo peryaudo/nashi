@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/compile_appending_component_directoryHint",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "827147e91bbf11054ffd3cef039142fb7385465087c00b7e094dd7e9d8459753"
+}

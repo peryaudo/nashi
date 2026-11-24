@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_fileSystemRepresentation_non_ascii",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/caf%C3%A9"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fab431be8d539e66ba82b553184000c48d209b4e322ef965e044e1074df053a"
+}

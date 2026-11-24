@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolveSymlinksInPath_no_scheme",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "a/../b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3bf7fb7aa1a47bc4378eb637add627368565fe2372f14cd8fd65233193ee585"
+}

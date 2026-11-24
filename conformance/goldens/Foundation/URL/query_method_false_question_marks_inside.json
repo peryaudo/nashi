@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/query_method_false_question_marks_inside",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "?a?b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83cc2b046f20e859dc533952353a40ffd6d24fb57770bc2769099fdc12576222"
+}

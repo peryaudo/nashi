@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/deletePathExtension_single_dot_last",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1bd0184bd2d94358c5f38e403574141aa0aea036a6186b59817652c4e1eeb6f9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/compile_appending_queryItems",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d8cf82b08863293916d808375801621db9ec4298f0cc17476ab79a058f47841"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URL/init_string_relativeTo_nil_base_absolute",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "https://example.org/z"
+    },
+    {
+      "key": "hasBase",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "199e20cc9d3e0f60558c3dc56b5710e57d9699cf100719750518cc7d6a30d026"
+}

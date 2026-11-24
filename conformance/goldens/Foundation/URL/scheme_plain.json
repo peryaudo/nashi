@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/scheme_plain",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "https"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "306231b0d96ec97ea367c34c5a43414ddff4f75081fb76cef80e1c6eab90e30c"
+}

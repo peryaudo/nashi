@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_base_scheme_only_path",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "mailto:x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53dde2f1fed61eb876e44e7c219da6d9ef3659137e4535bb716a6a5ed7778c98"
+}

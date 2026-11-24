@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/pathComponents_file_directory",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["/", "nashi", "dir.d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7caabd63843780eed60bf09308823a1e49165a24c9c61f337ec0f0d43d8785fc"
+}

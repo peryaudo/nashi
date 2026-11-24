@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/append_queryItems_nil_value",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b?flag"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce9ab0e7b104bd4787dfe9940de5bd5fcf79b7cc49d031f54994b5a2ae321d30"
+}

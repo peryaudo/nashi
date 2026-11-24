@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/deletingPathExtension_relative_single_with_base",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "c"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": "http://example.com/a/b"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab9b430a378b303305b1eb66d1caf73b709ed1946205b20041a54e3529c0a1e8"
+}

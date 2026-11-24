@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appending_queryItems_nil_value_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x/y?a&b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71e9475093a2226bd7b4f82497b4b4c62071f37613afed3929af2d14bdc0d4aa"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/deletePathExtension_double_slashes",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a//b/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4ffb5db5aeba0b090521028e31eb733e71eb8b0e125856ebe9525a15beb172c"
+}

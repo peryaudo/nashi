@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/host_method_true_ipv6_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "2001:db8::2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "873bfe1f31f3d488d97b6fbe360f2ebf9ab3bbe76751135f9087c773a2ecf743"
+}

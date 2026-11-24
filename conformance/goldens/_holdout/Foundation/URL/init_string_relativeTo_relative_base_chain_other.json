@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/init_string_relativeTo_relative_base_chain_other",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "../w"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": "https://example.org/x/y/z/"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x/y/w"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83d499ec327ac07b95b510cc98ee995b4f9ae211934b987d0dc01c0536e76a9d"
+}

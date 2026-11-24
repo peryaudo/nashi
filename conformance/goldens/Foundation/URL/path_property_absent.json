@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/path_property_absent",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "/only/a/path"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36c9f294c4c4bb286a48e1bb8e5b682cb091e4f91ff396e1c8141e8fb2e6d283"
+}

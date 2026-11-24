@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_filePath_default_hint_infers",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/dir/"
+    },
+    {
+      "key": "hasDirectoryPath",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60328fdb841aaa700c83b16f6b93f9777755a91b125bfb529abe7c706b41f782"
+}

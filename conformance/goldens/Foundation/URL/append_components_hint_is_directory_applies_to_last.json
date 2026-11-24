@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/append_components_hint_is_directory_applies_to_last",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b/c/d/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ea40d4b2a9682106595e152dd750f35a2c93b85c19328a3bd6d797c8bbbe641"
+}

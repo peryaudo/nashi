@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendPathExtension_trailing_dot",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fa8b4c78befe89b0469f2bc4a5dc1d82507e1332acf4a411b02c99cad4d59bc"
+}

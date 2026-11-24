@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/lastPathComponent_plain_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "z.tar.gz"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70c6b868bd8afe968ca5b944defe15ee0e586270ee43ada72315bfff06f5e1e1"
+}

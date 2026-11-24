@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_string_relativeTo_empty_string",
+  "records": [
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60d27252e0005dfd0ae526e1a78e5030b730c919140e10ce28d9adc3d3c352ea"
+}

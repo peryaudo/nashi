@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/fragment_method_true_lone_delimiter",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9954c8f5e688f9c0a8f6b58d7d9957b05a0f331dd62e5a711de8ba450719ddc8"
+}

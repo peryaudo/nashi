@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/codable_json_round_trip_empty_reference_with_base",
+  "records": [
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0960617bd96000057a49589a1c32657b2c0b0ecac8d555446e52285e850ef2d7"
+}

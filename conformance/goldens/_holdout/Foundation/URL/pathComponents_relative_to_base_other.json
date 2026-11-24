@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/pathComponents_relative_to_base_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["/", "x", "e.png"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b22eb47deb86e3408d83cf9e75d76a0c880eb8b6771e737ebd4c7f967f8bff1"
+}

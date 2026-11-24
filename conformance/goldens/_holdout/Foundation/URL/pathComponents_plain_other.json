@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/pathComponents_plain_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["/", "x", "y", "z.tar.gz"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ce709cd83f98371460ba8dcbc3b6df9e4139591aac4700d9669a5cd8e96304f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendPathExtension_leading_dot_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x/y..md"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d5858527f1d0767d0ab7edf7e4849432324b9ad0bd79bc3f545380c8983e845"
+}

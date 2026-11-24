@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/dataRepresentation_round_trip_ascii",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [104, 116, 116, 112, 58, 47, 47, 97, 47, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c72da139cf353bf16a833e58b880f6508d97728614dd5391c34410139481c034"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_ipv6",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://[2001:db8::1]:8080/a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2828d28d185fa1d6837077475376f83b697a48a55cd88e79b2ecf7d0564b1efd"
+}

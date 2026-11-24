@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/baseURL_no_scheme",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a26ee366acf88dbe0d527a58bd417a1718215307e09aba168182a47d69b1768"
+}

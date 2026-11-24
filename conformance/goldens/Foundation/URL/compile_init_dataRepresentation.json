@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/compile_init_dataRepresentation",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d60f83f4e67d0628e65b45b29e61641d9661b0a62eaa5970317583dd48541b2"
+}

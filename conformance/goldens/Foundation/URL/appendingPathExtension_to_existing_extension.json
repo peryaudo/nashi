@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendingPathExtension_to_existing_extension",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b.tar.gz"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6abe2ccbc6d25a72557ef27fe93c167ba16d7a5f2c5f370391bd30ae5bbcfd0"
+}

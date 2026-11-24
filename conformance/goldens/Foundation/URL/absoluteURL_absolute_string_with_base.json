@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URL/absoluteURL_absolute_string_with_base",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://other.example/p"
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "https://other.example/p"
+    },
+    {
+      "key": "hasBase",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSelf",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "040f657f3404f77d99741dd1434fcedd6b91cb297cb6076114c8f68765646502"
+}

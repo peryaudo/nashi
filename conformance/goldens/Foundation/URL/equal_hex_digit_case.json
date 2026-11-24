@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/equal_hex_digit_case",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e872719b15bd77d597766481dde3a7fbcb4b29092e8dc629c88b9c0c2a8611d"
+}

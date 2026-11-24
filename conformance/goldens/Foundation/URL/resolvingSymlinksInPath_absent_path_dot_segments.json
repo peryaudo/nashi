@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolvingSymlinksInPath_absent_path_dot_segments",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi-probe-absent/b/c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "067b6f138bb2dfa16658c42072891a41cce68c4f2ab3addebc0656254b973461"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/relativeString_no_scheme",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "a/b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d51de13e6b78d51ba2dddea84ef86755aa25b9699084ef4138ac080b9c81769"
+}

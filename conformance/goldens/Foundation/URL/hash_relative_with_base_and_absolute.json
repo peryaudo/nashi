@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/hash_relative_with_base_and_absolute",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameHashValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f03d80cf87c662a379847e8ea5a18bdbfd2ef80cffe1b41c17dc296b1c99d62"
+}

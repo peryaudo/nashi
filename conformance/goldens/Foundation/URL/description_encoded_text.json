@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/description_encoded_text",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "http://example.com/a%20b"
+    },
+    {
+      "key": "describing",
+      "kind": "value",
+      "value": "http://example.com/a%20b"
+    },
+    {
+      "key": "interpolated",
+      "kind": "value",
+      "value": "http://example.com/a%20b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c1a250a547207bfbda371e1c0d375fcdf3a33d4d5e34c8b798c3b7743ac71c8"
+}

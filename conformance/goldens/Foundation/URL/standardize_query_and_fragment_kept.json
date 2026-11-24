@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/standardize_query_and_fragment_kept",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/b?x=/./y#/../z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87c7252c6fc10d4d17c55a16745d3e0ee2c6033597dc03f684733534b23e15f6"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/equal_relative_and_same_string_without_base",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27fad2daba121ba145ba5b0c374d18b9364f4aa498bd0034bff8d79e8c9d4e3b"
+}

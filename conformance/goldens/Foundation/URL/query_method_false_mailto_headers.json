@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/query_method_false_mailto_headers",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "subject=Hi there"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84e004632efb37e830bb174006bdeba4c6ec0ae055e57965e5f1de338184b767"
+}

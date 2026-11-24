@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_filePath_root_not_directory",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e23edbe64fbb8ca013b9ae215da11fd968d5f50e1786ae913a880813046a5387"
+}

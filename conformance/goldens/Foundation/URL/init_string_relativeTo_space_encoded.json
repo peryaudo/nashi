@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/init_string_relativeTo_space_encoded",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "c%20d"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": "http://example.com/a/b"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/c%20d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3d7150da24e395cd2197abad4d1a2a56de319af4d97f8bc5c52d5893b5294a2"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URL/codable_plist_shape_file",
+  "records": [
+    {
+      "key": "elementIsString",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["relative"]
+    },
+    {
+      "key": "relative",
+      "kind": "value",
+      "value": "file:///nashi/dir/"
+    },
+    {
+      "key": "baseKeys",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "baseRelative",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a60da9bb07f4d02b4c53cfd4d5568c956f1fcec61a77108415ed33d0ff9217a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appending_path_empty",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34d2c37564178c04b563b72af3e4a326eefa47b09a0f25ba04b2444ed184cd1a"
+}

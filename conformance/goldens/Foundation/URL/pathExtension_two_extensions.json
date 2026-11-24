@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/pathExtension_two_extensions",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "gz"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "598fb33f5c8f7255a3e0b5df21e36ed16ddde0ebd260d8ddf89bbfa15ba6a127"
+}

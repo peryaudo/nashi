@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_trailing_double_dot_name",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://a/b/c/g.."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e24643c7fa10600e2a322e0eecbca5f5bcd31208a60cd5e267d481b4e02f028"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/user_method_false_encoded_at_sign",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "a@b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39c3cc450c808c5fb04c63220193390421bc9a7aa68fd2a9f76d43c22530f19e"
+}

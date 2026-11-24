@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/equal_host_case_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11390f70cc2f628a68dd3bd66dfc35064514a6fcef3cef97fb74a180c08ffb3a"
+}

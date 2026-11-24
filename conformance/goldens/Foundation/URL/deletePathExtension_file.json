@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/deletePathExtension_file",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/dir/file"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "061cbca6cf96a8eb624c0109c7fae513351b68dbcddf674fa411af51a96436dc"
+}

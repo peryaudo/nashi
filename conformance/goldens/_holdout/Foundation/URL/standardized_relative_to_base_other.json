@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/standardized_relative_to_base_other",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "m/n"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": "https://example.org/x/y/"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x/y/m/n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46513534e2251eb86411419f7921c8666cc1639573a6a17c3c218adb3b907620"
+}

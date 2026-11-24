@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_filePath_space_encoded",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/my%20file.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1d11d2af08bac68ec20c03b791d32c00b655cd184bdbff26c0085712717876d"
+}

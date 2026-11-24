@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/equal_same_string_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "notEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb55984b1b65d0d5801fdd2def9ff1623bb22b3fcd6d313ef91f00fe3273ceb9"
+}

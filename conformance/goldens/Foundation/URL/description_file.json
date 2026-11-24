@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/description_file",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "file:///nashi/dir/"
+    },
+    {
+      "key": "describing",
+      "kind": "value",
+      "value": "file:///nashi/dir/"
+    },
+    {
+      "key": "interpolated",
+      "kind": "value",
+      "value": "file:///nashi/dir/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3fcea82dc55ccbbf8710f655ef761412fd70f631573155aa0612788bc23ea28"
+}

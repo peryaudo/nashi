@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_empty",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44652d5b48a1d717045acd5e67048d64ba8e65bd7b2cfff4a2e2418ef089d58a"
+}

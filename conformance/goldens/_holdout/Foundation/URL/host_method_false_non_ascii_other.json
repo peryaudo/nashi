@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/host_method_false_non_ascii_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "xn--caf-dma.example"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "789388b2d5b5a252c61063e7591affecfa0f11a540a4cfd8b778ba4a680c9cb5"
+}

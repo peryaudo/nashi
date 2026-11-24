@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_far_above_root",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://a/g"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ece7ac6c776c85976227ce88e5c3b78ea3a65149077a5376f5c2a031c9567fa3"
+}

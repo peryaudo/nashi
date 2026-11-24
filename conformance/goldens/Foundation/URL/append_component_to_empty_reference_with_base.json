@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/append_component_to_empty_reference_with_base",
+  "records": [
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c13b82300d1d9946d13f3b5dbe0c11977e62268782982b7d5dfc342f91c5c7a0"
+}

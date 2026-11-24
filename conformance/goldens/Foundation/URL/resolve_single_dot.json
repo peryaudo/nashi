@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_single_dot",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://a/b/c/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f929a84e7208ccadee6675a45edd8ecc4ed9e7466044ca76a0371aa9d711d2ed"
+}

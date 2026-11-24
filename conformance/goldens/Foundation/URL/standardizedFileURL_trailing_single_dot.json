@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/standardizedFileURL_trailing_single_dot",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b/."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b151a326fcd2db013c5474faa9b5cc4d781a4d2e0894ed47dc4573197800da8"
+}

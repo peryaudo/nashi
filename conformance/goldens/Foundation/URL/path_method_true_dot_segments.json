@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/path_method_true_dot_segments",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "/a/./b/../c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f9d245f2bd27d02d769f57a39bd96a5ae4632bcf7fd1878064d68e44833c4aa"
+}

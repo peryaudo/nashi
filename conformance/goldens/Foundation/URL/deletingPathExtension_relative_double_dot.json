@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/deletingPathExtension_relative_double_dot",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": ".."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3be49aac7df5faca5069a1f29b7481a82fe06335ea57c58d3a4745a2fd22706b"
+}

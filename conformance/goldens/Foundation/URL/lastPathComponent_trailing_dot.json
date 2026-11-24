@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/lastPathComponent_trailing_dot",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "name."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81b8ef741a0088bcd9706e9817ceaeff0ce97d376a1c5f16683e89d064600827"
+}

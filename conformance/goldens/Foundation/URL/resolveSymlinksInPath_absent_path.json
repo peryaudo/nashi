@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolveSymlinksInPath_absent_path",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi-probe-absent/a/b.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18316e7d222f2284de3521c4d034baf1843b8873b5ad0b8292558d419d10678e"
+}

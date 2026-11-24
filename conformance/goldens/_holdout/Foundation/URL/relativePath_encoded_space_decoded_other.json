@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/relativePath_encoded_space_decoded_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "x y/z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44b4d00c770e2ce41f9d073ccbcdf1dad8304275183bcc3ac12166081c6566b8"
+}

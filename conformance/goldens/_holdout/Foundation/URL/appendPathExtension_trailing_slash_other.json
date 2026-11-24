@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendPathExtension_trailing_slash_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x/y.bundle/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cc478d4ea6073be3b2188a764eee4313af5eedc7f292c7a54d1af477ad3919f"
+}

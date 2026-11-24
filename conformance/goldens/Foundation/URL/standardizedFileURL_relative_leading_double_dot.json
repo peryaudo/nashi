@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/standardizedFileURL_relative_leading_double_dot",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "../a/./b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7aa4a20dd01593c56f9076ba6c64fe06f5865aa161862deab42806e8b4659e74"
+}

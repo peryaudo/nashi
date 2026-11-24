@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/init_filePath_relativeTo_http_base",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "sub/file.txt"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": "http://example.com/a/"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/sub/file.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a1fd9a84269397bc628754d60c4e63935783e16fbc3fe94520c947a8b0bcf75"
+}

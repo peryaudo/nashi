@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_filePath_percent_encoded",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/100%25.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ab60704d12d9f1f1856be12aaa2df07844750e2fef33c70568d801473441e28"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/path_method_false_plus_sign",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "/a+b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2f1edadb522106030e80a8656ce1984a1ea1eb06b44f79380fdc054225dcd83"
+}

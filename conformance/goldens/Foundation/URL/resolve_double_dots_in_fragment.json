@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_double_dots_in_fragment",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://a/b/c/g#s/../x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d070943b80fcd189fcdae98d32b922bda5efa51f1f0cf4743f919c06a16eab4"
+}

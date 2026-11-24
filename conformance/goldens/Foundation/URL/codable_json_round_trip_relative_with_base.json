@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/codable_json_round_trip_relative_with_base",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "http://example.com/a/c/d"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c31a67fd2a8685291b374d582d4f9b54fc698b41faeeac009c7636b217edb321"
+}

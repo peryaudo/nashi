@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_query_only_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x/y/z?k=v"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f445f67b340b3ca8c93ab70ce595c728ae6755c276c288c976f66a9502199092"
+}

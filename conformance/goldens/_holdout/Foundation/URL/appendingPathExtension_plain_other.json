@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendingPathExtension_plain_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x/readme.md"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "574d4d7bba80e1e57ac3d5e8a6db617a83ea7a9a9f9e315b53b0eef67ee7a1d5"
+}

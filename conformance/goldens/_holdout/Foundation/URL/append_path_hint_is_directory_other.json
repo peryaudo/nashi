@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/append_path_hint_is_directory_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x/y/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6838fcf0fe652c1aafec1b213be061336d4f05d56544717f0be159a38838ec5"
+}

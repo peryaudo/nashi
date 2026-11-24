@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/pathComponents_only_dots",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["/", "a", "..."]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cbd4f383b4f0d61629e4411eb86eb22464a9587a1612a030d5a5de7b1cb1fce"
+}

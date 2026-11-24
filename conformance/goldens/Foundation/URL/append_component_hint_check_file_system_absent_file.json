@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/append_component_hint_check_file_system_absent_file",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi-probe-absent/a/c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd3fdbb2afb5a07a42a280b7590859316de3830be11e8c2ddee08560d0cf933f"
+}

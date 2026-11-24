@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_only_dot",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a23f52e6ef1cb3ab0eff6948646fb756c02f2fdc674bcdc5691fd0db39a793a"
+}

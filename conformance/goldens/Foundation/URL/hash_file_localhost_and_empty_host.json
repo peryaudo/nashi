@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/hash_file_localhost_and_empty_host",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameHashValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9de08d893fe3c714b06c7f5d5c5da076eaacd39d530fb6902a25dfc69c4ca67a"
+}

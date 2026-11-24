@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/port_leading_zeros",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 80
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18a9d8e1333795144e67bb937ce94b7721d3f13b9fd65b42a1d30f25e1174f7a"
+}

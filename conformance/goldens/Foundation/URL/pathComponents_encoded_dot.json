@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/pathComponents_encoded_dot",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["/", "a", "b.txt"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e987d1d20426a9d6e5c8d10f51ec826bc176fe92d73e24594078eae8ebb4bc1"
+}

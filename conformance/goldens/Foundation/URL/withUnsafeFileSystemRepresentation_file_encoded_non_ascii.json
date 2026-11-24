@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/withUnsafeFileSystemRepresentation_file_encoded_non_ascii",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "/nashi/café"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc72abccc36a0cb422d0b86fbc6009c8265b78a00d951666620a7e7ef5b715dd"
+}

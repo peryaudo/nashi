@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/appending_component_to_relative_with_base_other",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "m/n%2Fo"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": "https://example.org/x/y/"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x/y/m/n%2Fo"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "061809c5f84a04f7f6315cadc1b57364d53d7f2d9996ad5812cab8f9f91e3d7b"
+}

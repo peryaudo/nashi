@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URL/init_string_relativeTo_nil_base",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "c/d"
+    },
+    {
+      "key": "hasBase",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "c/d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78893435c883736020d10197e32c12241563e909e6d227ade364df5905a5962b"
+}

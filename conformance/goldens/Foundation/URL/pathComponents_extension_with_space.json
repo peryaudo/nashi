@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/pathComponents_extension_with_space",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["/", "a", "b.t xt"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9e6de312015cb6ad602f17d3b8d6425aa592172de4ff7fba13b43d05eba7dc4"
+}

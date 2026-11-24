@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/isFileURL_file_with_host",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80255e8a292779976555a9cf674e9cb493d04cf5aef82dc9b267847e9476cf4a"
+}

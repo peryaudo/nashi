@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/path_method_true_opaque_mailto",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "someone@example.com"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36fd7e6955ac07e73ad79a04e2b02b731dcabd8afeccdd3a6885da772a62b7a3"
+}

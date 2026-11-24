@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/standardized_no_path",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61bd7aebe4d74bb44bdef6d04c908b4e0dc130db1eea58baf0370b71f842fb14"
+}

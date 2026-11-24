@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_filePath_tilde_in_middle",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/~user/x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98eb775f14ace78a72042de0ac36948e63ce61ed800f5441b1b826125bff38c3"
+}

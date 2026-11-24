@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/append_component_hint_not_directory_trailing_slash_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x/y%2Fz%2F"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "597a20f39cf18063e88e989e8ce157eca3fb31fcf4793eb73005ae719f175b7d"
+}

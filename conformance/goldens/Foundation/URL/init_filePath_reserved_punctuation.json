@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_filePath_reserved_punctuation",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a:b@c&d=e+f,g$h!i*j'k(l)m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57560521c11eb2efa6b1c58cd7a060bce872faa1252357b740ebc5d446dc008a"
+}

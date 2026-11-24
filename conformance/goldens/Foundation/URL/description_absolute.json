@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/description_absolute",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "http://example.com/a/b?q#f"
+    },
+    {
+      "key": "describing",
+      "kind": "value",
+      "value": "http://example.com/a/b?q#f"
+    },
+    {
+      "key": "interpolated",
+      "kind": "value",
+      "value": "http://example.com/a/b?q#f"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ec4e1ae1145de9915463810290e5cc1ad01e0ac1c1918f2c629b3e4da172e4b"
+}

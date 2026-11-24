@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_grandparent",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://a/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76f464622b8ff2350935f2a49f360c738440d57c1625b915da42d5bffe0dc374"
+}

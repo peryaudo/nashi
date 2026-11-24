@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/resolvingSymlinksInPath_relative_to_absent_base",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "file:///nashi-probe-absent/a/d"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi-probe-absent/a/d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a8b6f1e08a453216af9b4266b9ed14899a186d58f1ed0be7da7cc5563287727"
+}

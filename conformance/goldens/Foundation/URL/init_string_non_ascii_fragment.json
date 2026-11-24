@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_non_ascii_fragment",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/#%C3%A9"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d642d4d02af62050dfdb519c2f1ba6f7a7eb2f1e7772b4654011aa6ff8dc2b63"
+}

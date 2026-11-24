@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_network_path",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://g"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ba0d92a82d845698e3604f9ce25757f7d44deedf0dcd5d30f8df5176ade281d"
+}

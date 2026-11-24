@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/absoluteString_preserves_host_case_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "HTTPS://Example.ORG/Path"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b0e04c4c7c31a48436fd8aa555bab03bf40da30fdb44da316b186042ed826a4"
+}

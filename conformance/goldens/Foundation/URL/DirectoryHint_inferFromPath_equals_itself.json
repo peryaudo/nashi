@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/DirectoryHint_inferFromPath_equals_itself",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameHashValue",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3611bb798931c33b9ee6cdfb47b64be9b2f4b350a859f4000b73151e6f595e2c"
+}

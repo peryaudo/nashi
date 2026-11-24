@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/append_component_to_root",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83f38c68f40d846f8c275cfc58a72900005f9ac4824fe893ca3a41a874c31d4d"
+}

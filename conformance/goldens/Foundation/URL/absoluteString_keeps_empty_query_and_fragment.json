@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/absoluteString_keeps_empty_query_and_fragment",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "http://example.com/?#"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "620eb13b1c8e209d5925e1d56beb51afe32eb35c19936f70a1fb069eb0c7df0b"
+}

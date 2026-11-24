@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/pathExtension_file_directory",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0370ae561467c5ac62a6d0fca547e6f9ae50bb08b8468529d37a94b7e124f70"
+}

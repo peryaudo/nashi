@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/append_queryItems_to_empty_reference_with_base_query",
+  "records": [
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2743b0c90fbb14d98431f282df7d3a7aba2f1a68abc8c81fe0e873476399ad7c"
+}

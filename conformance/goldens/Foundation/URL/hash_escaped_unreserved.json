@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/hash_escaped_unreserved",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameHashValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b3bd23594a168edf722d8a8cf0204deba4989faba102fc2c069b9e743c05255"
+}

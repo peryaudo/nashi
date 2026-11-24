@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/description_relative_with_base",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "c/d -- http://example.com/a/b"
+    },
+    {
+      "key": "describing",
+      "kind": "value",
+      "value": "c/d -- http://example.com/a/b"
+    },
+    {
+      "key": "interpolated",
+      "kind": "value",
+      "value": "c/d -- http://example.com/a/b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adadff75950bf4ccd3834bfd349ce9260de198d9176da01a49298bc6d7c61c8e"
+}

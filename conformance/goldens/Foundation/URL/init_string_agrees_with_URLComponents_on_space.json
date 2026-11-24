@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/init_string_agrees_with_URLComponents_on_space",
+  "records": [
+    {
+      "key": "urlIsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "componentsIsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "strictURLIsNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e66e457878ff1b1cd4eb4c85af7f7325436e21ca72443a0531420e78b794575"
+}

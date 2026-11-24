@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_ipv4",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://192.168.0.1:80/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a55c75049e4635530ca28e607aee43ebf5ae9af3738ee129ff0a1fcbe3fc969d"
+}

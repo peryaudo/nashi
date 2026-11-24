@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/standardize_trailing_double_dot",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc956934964f4408f3ac48fe6d19ee6f16c7c09e8969f5d264f49adcd17b2df8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_absolute_reference_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "ftp://third.example/q"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "661fded13d213c2525da2133de3c5b49872508cf72fb17c83397a6583043752c"
+}

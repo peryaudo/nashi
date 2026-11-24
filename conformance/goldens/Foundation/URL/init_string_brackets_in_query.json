@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_brackets_in_query",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/?a%5B0%5D=1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcf70037e14faaa79496749da6d58777f8d031eaf9c6492d0c582db05906df2b"
+}

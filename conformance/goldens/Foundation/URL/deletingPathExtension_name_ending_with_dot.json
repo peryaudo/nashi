@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/deletingPathExtension_name_ending_with_dot",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe49b258df97b43ffccd4d84fc7889adc2829b7faced45c15115f15d7259c0de"
+}

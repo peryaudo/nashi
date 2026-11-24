@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_no_scheme",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "example.com/path"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52900b71cf07419e5f1762e9eab20c4ce8c1c8248dd2613f32552ed19ef66b7c"
+}

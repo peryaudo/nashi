@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/hash_into_matches_equal_values",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "557395746d4a56b16e4c87cab915507a9970346f4eaf1391d13a63b273340d8a"
+}

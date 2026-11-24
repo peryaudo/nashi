@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/DirectoryHint_inferFromPath_differs_from_isDirectory",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23a192bacf30e7aa1d94d1bc37d325b578806541a0251b71aa3feab56c23cdd8"
+}

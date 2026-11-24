@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/append_component_hint_check_file_system_http",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b/c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab400afe37a556d296d2f60673c80506351441785289a2658d292b8c47a11c1c"
+}

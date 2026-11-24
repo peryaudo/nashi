@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/dataRepresentation_encoded_text_kept",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "http://example.com/a%20b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fecee608c3bf959fcf0230f0cd0c089965794157946c13c4d4014679efd749af"
+}

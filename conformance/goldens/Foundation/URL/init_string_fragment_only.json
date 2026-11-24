@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_fragment_only",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "#frag"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d003783b84d0895c16bd9811294c6e7fbb957e7cc0a7f82de1d1c7d1e49015f1"
+}

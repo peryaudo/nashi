@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_filePath_existing_escape_encoded_again",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a%2520b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e571d74ab5465c37aa1f6590b6e6c8e4d212537dc0975cf1be00c49d1f5a91f"
+}

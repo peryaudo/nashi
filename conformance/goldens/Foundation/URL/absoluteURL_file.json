@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URL/absoluteURL_file",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/dir/file.txt"
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "file:///nashi/dir/file.txt"
+    },
+    {
+      "key": "hasBase",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSelf",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa0477c975499ef19a2f1bd6018e02bd1fe02ffb35ec2fd50fbe7b572d52bb34"
+}

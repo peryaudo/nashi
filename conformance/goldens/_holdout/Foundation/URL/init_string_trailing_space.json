@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_trailing_space",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/%20"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7935ecbd9febf11bfc4d2dfcddb02c140a2d4f4274b5c99e62de25a493373750"
+}

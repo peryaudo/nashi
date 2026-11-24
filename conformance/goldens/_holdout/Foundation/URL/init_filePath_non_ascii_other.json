@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_filePath_non_ascii_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///probe/%E6%97%A5%E6%9C%AC%E8%AA%9E"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ec2bfbed2e1f52dd39b53687a9212c376aaa4af7af7abfda5aeadb80da6f9cb"
+}

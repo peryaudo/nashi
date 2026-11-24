@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/port_absent",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5eebc46eaa2d5f8b2d4cfbccccc9f5441c8fdf33159b0385fd64d66b3574c1cc"
+}

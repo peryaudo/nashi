@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/dataRepresentation_relative_to_base",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "c/d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7ffbf56bfa2eb6fa5e4fe0ce29640d7afe65d04fb10677ff821ee2e252242e9"
+}

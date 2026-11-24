@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/path_method_false_relative_to_base_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "/x/d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d84c280c6d5a882b7246e9eca391017235789b2a8a99d86a361c1c29e56893cf"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/host_method_false_full",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "example.com"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc9e77b44f9f490f5c425cf0723aa30ba3a207526df28b3e20be36026258b3a3"
+}

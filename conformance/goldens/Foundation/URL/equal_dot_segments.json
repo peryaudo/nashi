@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/equal_dot_segments",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f78e59c9bae94fcb8540fa6fc68c67bb3914b9d6c2da895164040a987d7f2aaa"
+}

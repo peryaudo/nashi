@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendingPathExtension_then_deleting",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fb0b98a9694bf695ab07b4b574b96cce28ed78903ad1b59024adc1300778897"
+}

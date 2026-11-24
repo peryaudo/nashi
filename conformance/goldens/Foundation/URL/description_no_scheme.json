@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/description_no_scheme",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "a/b"
+    },
+    {
+      "key": "describing",
+      "kind": "value",
+      "value": "a/b"
+    },
+    {
+      "key": "interpolated",
+      "kind": "value",
+      "value": "a/b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e632a85b07cbc7b7430e887b8bb0c9e73236dd218baf290e5586ad08a674a93c"
+}

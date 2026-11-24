@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appending_component_space",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b/c%20d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4da8d60beaea74c968997505b5069b79b9169a364b846b72245f8a3006863891"
+}

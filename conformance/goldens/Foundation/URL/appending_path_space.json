@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appending_path_space",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b/c%20d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e84726ec4529a5e7a7015630dc47f203b12939f6cdfc34a9946dacd08aa2e8b"
+}

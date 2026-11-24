@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appending_component_to_empty_relative_path_with_fragment",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "./c#f"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c49ac29e9a28ac335785821b3f709be2ecdf8c473cb3ac9932b432eb2fc8b72"
+}

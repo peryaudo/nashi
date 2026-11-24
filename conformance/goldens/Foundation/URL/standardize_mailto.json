@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/standardize_mailto",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "mailto:someone@example.com"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6dc39d4154103c982b88e630b1820577f494f73643f27f24966b9b385f79a99"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/init_string_relativeTo_absolute_string_keeps_or_drops_base",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "https://other.example/x"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://other.example/x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80ab4113db5ff0e2db3f7b42ee0604fc832a13e31a2895c8252be3d898a953be"
+}

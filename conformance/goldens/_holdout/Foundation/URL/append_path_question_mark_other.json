@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/append_path_question_mark_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x/y/z%3Fw=1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89d4d6b50d4f7b549ee48b5066e2c1b7fe4ebc9be6cd613be0a61b4ff5d9c46a"
+}

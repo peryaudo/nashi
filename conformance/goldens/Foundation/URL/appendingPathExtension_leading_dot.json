@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendingPathExtension_leading_dot",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b..txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11b96cdcd34c788a4d8183384405676c3d500390a263d3769f5626e3d46a9bae"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/compile_deleteLastPathComponent",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0124a9624a29ba3a2c799eeee21cef8d62efd33cb1ddf34a80b2746be7ffb95b"
+}

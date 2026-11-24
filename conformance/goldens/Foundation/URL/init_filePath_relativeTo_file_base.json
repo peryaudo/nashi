@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/init_filePath_relativeTo_file_base",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "other.txt"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": "file:///nashi/dir/file.txt"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/dir/other.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e740c8871047c5ff3a9754262d975dc76b36b4a4c9df5dc1ffe333822aea9b2d"
+}

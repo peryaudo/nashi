@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_base_file_directory",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/dir/sub/file.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45508ab0d5018c3006cc3674178e14ed77edd01aca687b8accea81b40b758e9d"
+}

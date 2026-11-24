@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_name_double_dot_name_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x/y/o"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "869f33ffffa046d893009058025b4d10b2357b0abac902d11d4a00f4321f58dc"
+}

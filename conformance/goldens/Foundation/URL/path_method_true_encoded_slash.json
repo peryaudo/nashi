@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/path_method_true_encoded_slash",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "/a%2Fb/c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c82fd11b76a8f9bc855f7f9e169c47c057afaf8c9c237187bff2cf5438e10556"
+}

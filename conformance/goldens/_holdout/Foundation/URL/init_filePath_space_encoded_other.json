@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_filePath_space_encoded_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///probe/a%20b/c%20d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0850d1409c7338ec40d836661875f34414b7d48c7712eb54a04287e15e7e60f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendingPathExtension_query_and_fragment_kept",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b.txt?q=1#f"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab36357a1a14682a1d71cb1abf6f4fef4ada11a08017d4272eb078c964b3d06a"
+}

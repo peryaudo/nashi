@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/absoluteURL_empty_reference_to_base",
+  "records": [
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6bea78bd04e39e9b66e9a70f0baf4504b2dd08943a9847220b74761b5b8d3e4b"
+}

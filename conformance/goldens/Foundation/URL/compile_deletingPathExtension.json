@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/compile_deletingPathExtension",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61d76c69d5bf4cc34a234f165c160f4aa4d18fb1cec299a576f7a538b28a868f"
+}

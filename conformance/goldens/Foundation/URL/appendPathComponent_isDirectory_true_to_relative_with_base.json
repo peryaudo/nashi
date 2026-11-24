@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/appendPathComponent_isDirectory_true_to_relative_with_base",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "c/d/e/"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": "http://example.com/a/b"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/c/d/e/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7b3b4b6fb845b0ed09ecfffef9ff79dcb8b17e37a241dfeea7c0847b2cebfac"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendPathExtension_slash_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x/y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "077045309488b23d274f3d2c63e0428c93239b15ceaac3d278fa4d79829b85c0"
+}

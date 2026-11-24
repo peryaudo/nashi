@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_absolute_path_double_dot",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://a/g"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cefedea5243f346941b6fd030210d3d713b45844c5016cc08766854073db813"
+}

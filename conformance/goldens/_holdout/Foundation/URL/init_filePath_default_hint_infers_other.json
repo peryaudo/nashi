@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_filePath_default_hint_infers_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///probe/file"
+    },
+    {
+      "key": "hasDirectoryPath",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8189a60510cbc16f4a23c186047d3297a13e0a6674bce596e56a1443bac1eab2"
+}

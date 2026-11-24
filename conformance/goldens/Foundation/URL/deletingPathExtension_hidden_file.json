@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/deletingPathExtension_hidden_file",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/.hidden"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16fb55eadf794c94f2218cefe627c84c5ea8e4f1566bdd7cad548e09cd66378b"
+}

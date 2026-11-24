@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/standardized_relative_to_base_climbing",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": "http://example.com/a/b/c"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b/d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb57ac33ab0bdab290352c87bd24794e007f33fd3c4570ff0a445fa725e951d3"
+}

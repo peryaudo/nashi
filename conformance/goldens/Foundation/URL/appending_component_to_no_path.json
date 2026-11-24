@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appending_component_to_no_path",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8b03e0b9729f0c6d23a5ba9dfe6099ca200922ca8806e88d6b3249855cf7ca8"
+}

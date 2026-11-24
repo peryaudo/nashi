@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_double_dot_slash",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://a/b/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "422db4b57cbab788a7de7cd67a8a2425324950d52ed204605a556b53d590971d"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/hash_empty_path_and_root",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameHashValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18d978ecfeaff0c52d32aa0130fd24bae5e7a9f8d3878301693cc37be0b48958"
+}

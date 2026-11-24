@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appending_queryItems_existing_escape_in_value",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b?p=a%2520b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b7c988080c413427b8326173cd7facadd91ad7af12257618b5992ecc8273e11"
+}

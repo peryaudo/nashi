@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/equal_different_path",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c3211364bface0e254b580ffbae74f78277f7e7eeae37f415afb98f98c97af1"
+}

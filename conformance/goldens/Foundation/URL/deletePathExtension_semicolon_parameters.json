@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/deletePathExtension_semicolon_parameters",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b.txt;v=1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd1df57ccf4a35eed23881f30e18055a249559451267ffc8197e66a3b971dfdf"
+}

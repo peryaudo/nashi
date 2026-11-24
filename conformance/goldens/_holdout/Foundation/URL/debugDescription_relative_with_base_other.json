@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/debugDescription_relative_with_base_other",
+  "records": [
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "?q=1 -- https://example.org/x/y"
+    },
+    {
+      "key": "reflecting",
+      "kind": "value",
+      "value": "?q=1 -- https://example.org/x/y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0e9210427a097c1484d488fbd40ecb184362a667a10664a352a146db51e6a1b"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/hash_trailing_slash",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameHashValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7324daa3aa43adcfb9568eff8ec5a0dd3a32425e8565f65ea2cb69ca3cfeb67"
+}

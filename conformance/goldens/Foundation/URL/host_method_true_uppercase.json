@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/host_method_true_uppercase",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "EXAMPLE.COM"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c69c662fe90198f02726fca8e8fd5d434d940c7317958046423156883fdbaa1"
+}

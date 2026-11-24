@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/path_property_encoded_question_mark",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "/a?b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7315c51aa0a46e0a18ab6908dc876270dac573c1632bea661eb5de5290fcf179"
+}

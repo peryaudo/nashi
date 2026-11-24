@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/lastPathComponent_two_extensions",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "b.tar.gz"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b87bca89914153fd4b70182cea3c78de5d820fe2f41b255ef3938952e67ee30"
+}

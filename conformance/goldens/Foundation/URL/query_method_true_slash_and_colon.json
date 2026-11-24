@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/query_method_true_slash_and_colon",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "u=http://x/y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0beb01d99e0048cde6912361dbe4b47d97014683be4773937b3007dc96387719"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_leading_space",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "038ffcf0abc6e8880b97be655d5fc325acdad35e07cc73a5eae632f4afb67b46"
+}

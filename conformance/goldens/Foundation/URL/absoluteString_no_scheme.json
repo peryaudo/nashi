@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/absoluteString_no_scheme",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "a/b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f1a5958ec243d15e5fd2926b9dfe1ac16af3c03e901a4b25029c3bf9e77ba39"
+}

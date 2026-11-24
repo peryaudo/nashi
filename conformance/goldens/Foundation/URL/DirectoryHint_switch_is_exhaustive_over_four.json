@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/DirectoryHint_switch_is_exhaustive_over_four",
+  "records": [
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["isDirectory", "notDirectory", "checkFileSystem", "inferFromPath"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00e52e55f980bbd3d262a61b975a42bec45562c746fdde0c79434cda9dea2784"
+}

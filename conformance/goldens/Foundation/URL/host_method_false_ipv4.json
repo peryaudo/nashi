@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/host_method_false_ipv4",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "127.0.0.1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94f254ec0ceced578c1aae8530f3ba1d14807d12c2697682c285358fa17747a4"
+}

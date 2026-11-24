@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/absoluteString_keeps_default_port",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "http://example.com:80/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "993ce054a3a57a3ff06baf36d55e6e28cc329be04369577583dfdf31b0bc4e6c"
+}

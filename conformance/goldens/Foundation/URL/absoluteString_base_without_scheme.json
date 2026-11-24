@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/absoluteString_base_without_scheme",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "dir/leaf"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "235c26f002a72c90fb962456bcff34a6a5cdd7ff583beb35a5e45f999d6a56a9"
+}

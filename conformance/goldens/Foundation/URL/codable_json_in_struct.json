@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/codable_json_in_struct",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"link\":\"http://example.com/a\"}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2aede45434cf67d23e08fa97ddb6142b132cfaac2d0873e4a1950b0bcab42fbc"
+}

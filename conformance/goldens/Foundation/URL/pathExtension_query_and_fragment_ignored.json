@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/pathExtension_query_and_fragment_ignored",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b18bf81416969d42a2f56b474eac07a4a41edf107e774575a2c078e3a50a092a"
+}

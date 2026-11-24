@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/append_component_to_file_directory",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/dir/sub/leaf.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "209396c0bb6206e33039ba44c1a332e0995896cca33ce168f9fdafad7b7483cb"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendingPathComponent_question_mark",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b/c%3Fd"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1174992c137d1a0e0aba074ab22bdb73a13c8c36c5489a0a2cf16007960bd9c5"
+}

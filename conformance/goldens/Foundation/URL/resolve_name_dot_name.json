@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_name_dot_name",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://a/b/c/g/h"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c4260f538da45d9034eb85199310c48fe5fc77e1e9d727819e0006c1b7c5826"
+}

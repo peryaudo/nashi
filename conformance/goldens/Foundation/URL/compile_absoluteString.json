@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/compile_absoluteString",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73c1659d94d40cd587bc6ba75e7ad2f5047767c5c095d23127604776310313b4"
+}

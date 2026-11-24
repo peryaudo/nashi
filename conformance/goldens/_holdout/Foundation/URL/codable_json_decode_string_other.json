@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/codable_json_decode_string_other",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "decoded"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x?y#z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c00de3c489c1eb8e18c87144c9b61d3dfe769fd7fc1709c985e8d03a176efadc"
+}

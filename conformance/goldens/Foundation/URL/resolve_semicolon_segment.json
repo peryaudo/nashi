@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_semicolon_segment",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://a/b/c/;x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "455a388712d7cb2c9980735ae871a1c8f43fe1dc0d1b8c6507267d1c861fd518"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendingPathComponent_isDirectory_file_true",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/dir/sub/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3799e981f248f428b1fde34df6260fcf7dd58ef6e1dc973bb9ffc6a46188a178"
+}

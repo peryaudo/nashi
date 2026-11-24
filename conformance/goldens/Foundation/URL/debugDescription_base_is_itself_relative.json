@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/debugDescription_base_is_itself_relative",
+  "records": [
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "leaf -- dir/base"
+    },
+    {
+      "key": "reflecting",
+      "kind": "value",
+      "value": "leaf -- dir/base"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6f012507631f31b04e8b55ce968abef3dfca00078abb651c0f305c4036212d2"
+}

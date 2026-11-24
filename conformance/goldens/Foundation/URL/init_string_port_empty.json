@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_port_empty",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com:/a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a91547e18a03d581a33cfd687c377aad562fee8d24df6629ff12aefe377761c2"
+}

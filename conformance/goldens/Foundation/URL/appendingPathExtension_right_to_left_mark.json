@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendingPathExtension_right_to_left_mark",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b.t%E2%80%8Fxt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1aa847f206c85288fb79fcf911e22d3ded0851c3ab7cbdb38ae9c729161dd90"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/compile_appendingPathComponent",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58bf3a10e9233a9a305c08bbffca85ca16018d2832886cbfab73ffc24e69c9bb"
+}

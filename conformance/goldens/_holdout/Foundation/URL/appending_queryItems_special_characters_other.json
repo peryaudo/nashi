@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appending_queryItems_special_characters_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x?n%3Dm=1%262%203+4"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50a2c510baa961dbfb634d82360c94446f93737c710b413258419af356bf58b1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/compile_init_string_encodingInvalidCharacters",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d36e0c13f21601d931c8d96dbc8449e92e84954cba0313b34f6fb320fccedfba"
+}

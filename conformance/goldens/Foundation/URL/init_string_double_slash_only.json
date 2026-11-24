@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_double_slash_only",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "//"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9cd0d8863fbc181eba2aeabe58c619991f30177a06ce7547c7fc7d9a2870bfad"
+}

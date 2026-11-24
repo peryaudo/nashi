@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/relativeString_relative_to_base_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "../e"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27362105c53bb6b5f86bf518dbd27550ef57bc5e55fcfbbedfa3ab13b1736e37"
+}

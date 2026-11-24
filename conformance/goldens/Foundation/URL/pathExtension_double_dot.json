@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/pathExtension_double_dot",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39128b593721eaf850cc37437cd41cd5a82d2ac1df08c5a4f6b1da6a2883c291"
+}

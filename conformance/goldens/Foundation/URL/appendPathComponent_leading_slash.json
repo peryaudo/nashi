@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendPathComponent_leading_slash",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b/c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "636e7adbaa3f2bc8125dbad73dbe184be21823fb220711203d0ab19f35e4daa9"
+}

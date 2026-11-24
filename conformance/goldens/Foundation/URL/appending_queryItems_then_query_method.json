@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/appending_queryItems_then_query_method",
+  "records": [
+    {
+      "key": "encoded",
+      "kind": "value",
+      "value": "a%20b=c%26d"
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": "a b=c&d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bca878346d02b999a421f71698b4b5ec42adc1217b5a2c8aeec594a761216c60"
+}

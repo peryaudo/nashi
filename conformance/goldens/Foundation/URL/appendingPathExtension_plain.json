@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendingPathExtension_plain",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "379a4c008f198d1bc9dc974b0d091e83caa5b30e92681a010a0d6d2c11c6e6fa"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/equal_default_port",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ac18d8fb09a757ba507634a72b3a67a6fa53e5acfd68afd0055cae7bf7c678a"
+}

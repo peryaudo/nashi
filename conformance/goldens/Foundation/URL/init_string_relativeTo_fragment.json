@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/init_string_relativeTo_fragment",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "#frag"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": "http://example.com/a/b"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b#frag"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6636447f852005a0ff30da3166b11ff5c6f70437d9200c839d6fb4c96efa7820"
+}

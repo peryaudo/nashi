@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_data_scheme",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "data:text/plain;base64,SGk="
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2732ff728f5d080210e739a6399838fa0c9e84dd0dca07fb1a6c0468027ef97"
+}

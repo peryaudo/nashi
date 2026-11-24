@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendingPathComponent_existing_escape",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b/c%2520d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d341513cf6a125ab3ae1a6415053e6d074aaee4ebcf8e26de4da348f41ac2fe"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/port_absent_no_default_for_https",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1dfb1c608100d888c485c636d38ac11c4383ed166f81d4779e327782a1e0ef43"
+}

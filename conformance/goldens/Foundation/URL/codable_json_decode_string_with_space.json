@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/codable_json_decode_string_with_space",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "decoded"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a%20b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea283237dbf14829e5efba5174651e1930167442a937facf07ebbaec5756d039"
+}

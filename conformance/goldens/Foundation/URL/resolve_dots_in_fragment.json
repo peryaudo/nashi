@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/resolve_dots_in_fragment",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://a/b/c/g#s/./x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc3c058019131d4dc09886e6ec6c1f5a4b584f2833e2302e4fd0949dcf1b7209"
+}

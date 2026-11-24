@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/standardize_file_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///probe/x/z/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f845832fff6e566212d966c9286538b35c212774bf6a4dddbeeb522b649d5b89"
+}

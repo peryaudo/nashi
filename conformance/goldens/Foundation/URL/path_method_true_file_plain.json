@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/path_method_true_file_plain",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "/nashi/dir/file.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d700b168ebc9ec5d0887229dbebf749842760ae185cc3b6618d5020dc3aea8e0"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_filePath_check_file_system_absent_path",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi-probe-absent/dir"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3f27d6b950fd2196e1b9dc7c36903e52a901419f1079c2c46e89dbbf107b03d"
+}

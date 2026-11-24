@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/pathExtension_relative_to_base",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33bddb9ddc0b6951d7a9f7bc6765ef001b24a9718f45f03f9025a7f1a4256b9b"
+}

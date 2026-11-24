@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/init_string_relativeTo_base_without_scheme",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "leaf"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": "dir/base"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "dir/leaf"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99fc03c038be9bd335931cc31303e5dfd16f8eec48ad340c6fd44b4ab8410733"
+}

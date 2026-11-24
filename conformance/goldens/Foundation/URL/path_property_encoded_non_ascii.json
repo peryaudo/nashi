@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/path_property_encoded_non_ascii",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "/café"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "501d82b80b2a3c997ab01c93ab1fc065a6efa56729c647383d93da11caa48c3c"
+}

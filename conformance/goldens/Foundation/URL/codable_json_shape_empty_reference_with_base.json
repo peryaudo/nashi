@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/codable_json_shape_empty_reference_with_base",
+  "records": [
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e224eb4cee34f0bc900aa9e7edae95d68868dd340463a3cec21f63fac3c2e7b"
+}

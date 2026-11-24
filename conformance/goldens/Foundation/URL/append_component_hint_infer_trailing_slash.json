@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/append_component_hint_infer_trailing_slash",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b/c%2F"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1154d10e40e67547c8b39a4b2e9d2336a6f2e8ce145d6f579a3c4c47a87cb3b"
+}

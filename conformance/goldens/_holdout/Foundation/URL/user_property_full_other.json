@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/user_property_full_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "Admin"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46a7f09d1b20082c8d5cf59197b1ae8d071225f02517238b3575d5561dec03cf"
+}

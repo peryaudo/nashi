@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/compile_standardizedFileURL",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2a360a8e95a378d8bd31c2c9b4722bb16445024af7a1f5f5ba12f834334d972"
+}

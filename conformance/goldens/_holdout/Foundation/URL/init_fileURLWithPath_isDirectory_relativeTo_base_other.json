@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/init_fileURLWithPath_isDirectory_relativeTo_base_other",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "leaf.txt"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": "file:///probe/base/"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///probe/base/leaf.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a3c46985aec925ebcfe9a008fa6e16a24e7637608bfceeadc34a3b8da28af20"
+}

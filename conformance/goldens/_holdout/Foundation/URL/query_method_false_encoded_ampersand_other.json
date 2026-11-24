@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/query_method_false_encoded_ampersand_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "x=y=&="
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "863397a238bf14a9bcb0cd591114c9ac715668143d0a12eefccce84eb339c1d2"
+}

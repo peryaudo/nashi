@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_fileSystemRepresentation_space",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/my%20file"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "754e96bef551d7604d7f81c9cd9e34d7ae1f37c00109976f4dd601bfa228851e"
+}

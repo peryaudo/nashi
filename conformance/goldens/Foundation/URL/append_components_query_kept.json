@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/append_components_query_kept",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b/c?q=1#f"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8932296d27a06c17d5ce0fa3079e167f2b55ffdd4c982dec2bac7e8e08a121fe"
+}

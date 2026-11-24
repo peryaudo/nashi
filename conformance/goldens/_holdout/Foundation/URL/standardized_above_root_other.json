@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/standardized_above_root_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d334d32b63e18b8d7e47b43000b3985dc4e9b06d3d973f9645730acb372213a"
+}

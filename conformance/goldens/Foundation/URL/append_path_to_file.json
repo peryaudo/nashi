@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/append_path_to_file",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/dir/c%20d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8149493f4f46e3937e0038c21f549e530c0a127ef7203bf57a52be5eeb3c94a"
+}

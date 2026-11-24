@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/lastPathComponent_query_and_fragment_ignored",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "b.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0a4b593f58f38653b206a518522c92804d03c272a3fddd222a782ecc87f1f79"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/init_string_relativeTo_query",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "?q=1"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": "http://example.com/a/b?old=1"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b?q=1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec22ce890507ac8ba0351bcdbff8e10f5b863c21e11c1e8d933d06b3d80b22d5"
+}

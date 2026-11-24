@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/fragment_method_false_slash_inside",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "/route/1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "235824d796c2c1ca5de9296e68d94ebf18d4a047eeb82b3ca3c7065905ffe903"
+}

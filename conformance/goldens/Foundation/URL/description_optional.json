@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/description_optional",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Optional(http://example.com/a)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05d0c74676d446b677d2b45d7289e0f3b98f1f1052743e1f024591cfeab0ba2c"
+}

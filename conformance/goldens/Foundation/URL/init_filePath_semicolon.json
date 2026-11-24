@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_filePath_semicolon",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a;b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d974962740943dd91d08952364d635b2acaf6f35cd4bf09ff0cdfee9c478133d"
+}

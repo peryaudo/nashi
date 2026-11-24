@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appending_component_percent",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b/100%25"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28128f0dbf4d1db2337fb04a447e2f44b270cb060fb900abc6324697387b771f"
+}

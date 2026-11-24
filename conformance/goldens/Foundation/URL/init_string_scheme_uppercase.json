@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_scheme_uppercase",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "HTTP://EXAMPLE.com/A"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c48db866621d3339b537935240b91d3a0f98ca70c4ee09367f162e2cad775768"
+}

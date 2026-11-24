@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/hash_file_directory_and_file",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameHashValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a7cca889afcdc21e16f92da3ef26f6f646e7ec40ffe606006e5802806cdc3de"
+}

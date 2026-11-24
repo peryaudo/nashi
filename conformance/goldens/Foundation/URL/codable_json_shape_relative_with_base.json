@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/codable_json_shape_relative_with_base",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"http://example.com/a/c/d\"]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85a78d021b5155772198fc331d0801bbecbd7f6be03439ad51695ce5fad2aa9e"
+}

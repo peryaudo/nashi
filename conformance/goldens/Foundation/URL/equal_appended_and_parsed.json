@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/equal_appended_and_parsed",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46bc6605d3db9bf4be1879f012f540372f8b870f0df2f58cb8156afa7f787d36"
+}

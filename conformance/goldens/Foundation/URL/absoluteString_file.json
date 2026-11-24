@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/absoluteString_file",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "file:///nashi/dir/file.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00e6ca7c9045c2381f83702651ae14c9157e802656dc526100f6da6cda937ca1"
+}

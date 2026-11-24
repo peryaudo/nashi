@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/path_method_false_double_slashes",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "//a//b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ed3e72893c687f1733421b9a2f836334846d4a950d11814dcb3a0ac9821a78c"
+}

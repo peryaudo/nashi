@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/hash_different_split_same_absolute",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameHashValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48cce0412da46579fcdfa0716a6714bc170875f5cc0a38111ea913538f71f8d9"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_tel_scheme",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "tel:+1-555-0100"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f241bcbbbebfffb9773b9ce351148d1f94e9c38a57394c9d5cdea34d65f85ed"
+}

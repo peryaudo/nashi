@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/user_property_invalid_utf8",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9758c476dec1b8186d4c10a2265a5bdc64bf7434f6374dd3ec05d747b98a8974"
+}
