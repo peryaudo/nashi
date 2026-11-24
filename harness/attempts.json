@@ -1,1 +1,14 @@
-{}
+{
+ "M1/ProbeKit": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M1/comparator": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M1/gen-registry": {
+  "fails": 0,
+  "moved": 0
+ }
+}

@@ -2,6 +2,13 @@
 
 Reports for the human. No reply is awaited. Newest first.
 
+## 2026-11-23 — Cycle 2: first M1 trial run
+
+- `task-loop` trial merged `M1/ProbeKit`, `M1/gen-registry`, `M1/comparator`; `make check` passes on main.
+- **ProbeKit is merged but has never been compiled.** `Package.swift` has no ProbeKit target, so `make check` built none of it and ran none of its tests. Queued first as `M1/probekit-build`.
+- The ProbeKit implementer did not commit, so both reviewers reviewed untracked files instead of a diff. Queued as `M1/workflow-commit-check`.
+- `rule-amend-2` added RULEBOOK R44-R46 (from 32 boundary-case and 14 spec-mismatch findings) and sent all three units back for regeneration under them.
+
 ## 2026-11-23 — M0 bootstrap done on Fable 5.2; supervisor loop started
 
 - The earlier note (first session launched on Opus 5.5, nothing written) is resolved: this session ran on `claude-fable-5-2`.
