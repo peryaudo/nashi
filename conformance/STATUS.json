@@ -1,0 +1,110 @@
+{
+ "holdout_total": {
+  "fail": 12,
+  "no_golden": 0,
+  "pass": 205,
+  "quarantined": 0,
+  "total": 217,
+  "trap": 0
+ },
+ "modules": {
+  "Foundation": {
+   "areas": {
+    "Date": {
+     "holdout": {
+      "fail": 6,
+      "no_golden": 0,
+      "pass": 54,
+      "quarantined": 0,
+      "total": 60,
+      "trap": 0
+     },
+     "public": {
+      "fail": 22,
+      "no_golden": 0,
+      "pass": 226,
+      "quarantined": 0,
+      "total": 248,
+      "trap": 0
+     }
+    },
+    "IndexSet": {
+     "holdout": {
+      "fail": 3,
+      "no_golden": 0,
+      "pass": 62,
+      "quarantined": 0,
+      "total": 65,
+      "trap": 0
+     },
+     "public": {
+      "fail": 11,
+      "no_golden": 0,
+      "pass": 256,
+      "quarantined": 0,
+      "total": 267,
+      "trap": 0
+     }
+    },
+    "Measurement": {
+     "holdout": {
+      "fail": 3,
+      "no_golden": 0,
+      "pass": 27,
+      "quarantined": 0,
+      "total": 30,
+      "trap": 0
+     },
+     "public": {
+      "fail": 1,
+      "no_golden": 0,
+      "pass": 125,
+      "quarantined": 0,
+      "total": 126,
+      "trap": 0
+     }
+    },
+    "URLComponents": {
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 62,
+      "quarantined": 0,
+      "total": 62,
+      "trap": 0
+     },
+     "public": {
+      "fail": 3,
+      "no_golden": 0,
+      "pass": 242,
+      "quarantined": 0,
+      "total": 245,
+      "trap": 0
+     }
+    }
+   },
+   "fail": 37,
+   "holdout": {
+    "fail": 12,
+    "no_golden": 0,
+    "pass": 205,
+    "quarantined": 0,
+    "total": 217,
+    "trap": 0
+   },
+   "no_golden": 0,
+   "pass": 849,
+   "quarantined": 0,
+   "total": 886,
+   "trap": 0
+  }
+ },
+ "total": {
+  "fail": 37,
+  "no_golden": 0,
+  "pass": 849,
+  "quarantined": 0,
+  "total": 886,
+  "trap": 0
+ }
+}
