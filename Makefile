@@ -17,6 +17,7 @@ lint:
 	tools/usage-log --verify
 	tools/readme-check
 	python3 harness/tests/test_merge_request.py
+	python3 harness/tests/test_workflow_merge.py
 	@for f in tools/* harness/* .claude/hooks/*; do \
 		[ -f "$$f" ] || continue; \
 		if head -1 "$$f" | grep -q '^#!' && [ ! -x "$$f" ]; then echo "lint: $$f has a shebang but is not executable"; exit 1; fi; \
