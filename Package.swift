@@ -1,6 +1,23 @@
 // swift-tools-version:6.0
 // SPDX-License-Identifier: Apache-2.0
+import Foundation
 import PackageDescription
+
+// swift-syntax is taken from the toolchain itself (ADR-0019): the directory beside the compiler
+// that holds the SwiftSyntax and SwiftParser modules and their shared libraries.
+func toolchainHostLibraries() -> String {
+    for directory in (ProcessInfo.processInfo.environment["PATH"] ?? "").split(separator: ":") {
+        let compiler = String(directory) + "/swiftc"
+        if FileManager.default.isExecutableFile(atPath: compiler) {
+            let bin = URL(fileURLWithPath: compiler).resolvingSymlinksInPath().deletingLastPathComponent()
+            return bin.deletingLastPathComponent().appendingPathComponent("lib/swift/host").path
+        }
+    }
+    fatalError("Package.swift: no swiftc on PATH, so the toolchain's swift-syntax cannot be found")
+}
+
+let hostLibraries = toolchainHostLibraries()
+let importsSwiftSyntax: [SwiftSetting] = [.unsafeFlags(["-I", hostLibraries])]
 
 let package = Package(
     name: "Nashi",
@@ -20,5 +37,13 @@ let package = Package(
         .target(name: "ProbeStage", dependencies: ["ProbeKit", "NashiRuntime"], path: "conformance/ProbeKit/Linux/Stage"),
         .executableTarget(name: "ProbeHost", dependencies: ["ProbeKit", "ProbeStage"], path: "conformance/ProbeKit/Linux/Host",
                           sources: ["main.swift"]),
+        .target(name: "ApiUsageCore", path: "tools/api-usage/Sources/ApiUsageCore", swiftSettings: importsSwiftSyntax,
+                linkerSettings: [
+                    .unsafeFlags(["-L", hostLibraries, "-Xlinker", "-rpath", "-Xlinker", hostLibraries]),
+                    .linkedLibrary("SwiftSyntax"), .linkedLibrary("SwiftParser"),
+                ]),
+        .executableTarget(name: "api-usage", dependencies: ["ApiUsageCore"], path: "tools/api-usage/Sources/api-usage",
+                          swiftSettings: importsSwiftSyntax),
+        .testTarget(name: "ApiUsageTests", dependencies: ["ApiUsageCore"], path: "tools/api-usage/Tests", swiftSettings: importsSwiftSyntax),
     ]
 )

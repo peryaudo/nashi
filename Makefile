@@ -7,7 +7,8 @@ build:
 
 # The suites named here must be seen passing, each with at least one test, in the build log: a test
 # target that dropped out of Package.swift would otherwise go unnoticed, as ProbeKit's did.
-TEST_SUITES = UnimplementedTests JSONValueTests ProbeRunLoopTests RecorderTests RegistryTests SnapshotTests VirtualClockTests HostPlanTests HostRunTests
+TEST_SUITES = UnimplementedTests JSONValueTests ProbeRunLoopTests RecorderTests RegistryTests SnapshotTests VirtualClockTests HostPlanTests HostRunTests \
+	ApiUsageCollectorTests ApiUsageScanTests ApiUsagePinsTests ApiUsageCommandTests
 
 test:
 	conformance/ProbeKit/check-suites $(TEST_SUITES)
@@ -21,6 +22,7 @@ lint:
 	tools/gen-registry --check
 	tools/clone-apps --self-test
 	tools/clone-apps --check
+	tools/api-usage/run --check docs/api-usage.md
 	conformance/ProbeKit/check-suites --self-test
 	tools/usage-log --verify
 	tools/readme-check
