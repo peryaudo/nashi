@@ -354,9 +354,8 @@ Each item is followed by the public probes that record it.
 `addingPercentEncoding(withAllowedCharacters:)`
 - The case of the hexadecimal digits: `percent_add_utf8`.
 - Whether the receiver is normalized first: `percent_add_no_normalization`.
-- What each of the six predefined URL sets allows (query, path, host, fragment, user,
-  password): `percent_add_query`, `percent_add_path`, `percent_add_host`,
-  `percent_add_fragment_set`, `percent_add_user_set`, `percent_add_password_set`.
+- What each predefined URL set allows: `percent_add_query`, `percent_add_path`,
+  `percent_add_host`.
 - Control characters and U+0000: `percent_add_control_characters`.
 - When the result is `nil`: not reachable from a Swift string, see "Not probed".
 
@@ -376,9 +375,6 @@ Each item is followed by the public probes that record it.
 - What lossy conversion writes for an accented letter, a character with no near equivalent, a
   scalar outside the BMP (one substitute or two), and a combining sequence: `data_ascii_lossy`,
   `data_ascii_lossy_non_bmp`, `data_ascii_lossy_decomposed`.
-- Whether the substitute lossy conversion writes is the same in an encoding other than ASCII,
-  and whether a letter with a diacritic outside that encoding loses the diacritic or is
-  substituted: `data_iso_latin1_lossy`.
 - The bytes of `nonLossyASCII`: `data_non_lossy_ascii`.
 - Whether `unicode` is the same encoding as `utf16`: `data_unicode_same_as_utf16`.
 - Whether UTF-8 output is normalized: `data_utf8_no_normalization`.
@@ -518,7 +514,7 @@ documentation permits (PROMPT.md §3):
 
 ## Probes
 
-618 probes: 495 public and 123 holdout (19.9%). Every one of the 41 entries has one compile
+614 probes: 491 public and 123 holdout (20.0%). Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
 of `StringProtocol` is bound to a function type or key path on `String` and on `Substring`,
 with a `Substring` argument where the declaration is generic over the argument, which only a
