@@ -152,6 +152,8 @@ def host(machine, args):
             line("start Other/Probe/name")
             return
         line("start " + identifier, echo=not behavior.get("start_not_printed"))  # a console that lost the line
+        for text in behavior.get("says", []):  # what the probe prints
+            sys.stderr.write(text + "\n")
         if attempt in behavior.get("crash_on", []):
             sys.stderr.write("Fatal error: ProbeKit: boom in %s\n" % identifier)
             sys.exit(134)

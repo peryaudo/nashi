@@ -40,11 +40,24 @@ oracle/run.sh [--root <dir>] [--out <dir>] [--work <dir>] [--timeout <seconds>]
   `conformance/ProbeKit/Sources`, the probe trees, the test fonts. Default: the tree `run.sh` is in.
 - `--out`: the tree to write goldens and quarantine lines into. Default: the root.
 - `--work`: build products, logs, screenshots, and `report.json`. Default: `<root>/oracle/cache/run`.
-  What an earlier run left there is removed before anything else is read (see "What is written").
+  What an earlier run left there is removed once the command line is judged, before anything
+  else is read (see "What is written").
+  Because the run clears it, it may not be the root, `--out`, or the directory of `run.py`, hold
+  one of them, or lie in a tree the run reads or writes (`conformance`, `tools`, and `api-docs` of
+  the root, `conformance` of `--out`, the directory of `run.py`), by its own path or through a
+  link; a `--work` that is something other than a directory is refused as well.
 - `--timeout`: seconds one probe may run, above 0 and at most 600. Default 10.
 - The probes to run are the ids on the command line and the ids in `--ids-file`, one per line.
   An id that is not `<Module>/<Area>/<name>`, an id given twice, an id that no probe of the tree
   has, and no id at all are refused before anything runs.
+- There is no other option: `--help` and `-h` are refused like any option the run does not have,
+  and the refusal carries the usage line.
+
+The command line is judged whole (its options, `--root`, `--out`, `--work`, `--timeout`) before
+the run creates or removes anything. No directory is made for a `--root` or `--out` that is not
+there. When the command line is refused and still names a `--work` the run can use (given, or the
+default below a root that is there), that directory is cleared as for any run and gets the report
+of the refusal; otherwise the report is on standard output only and nothing is touched.
 
 ## What the run does
 
@@ -57,7 +70,9 @@ oracle/run.sh [--root <dir>] [--out <dir>] [--work <dir>] [--timeout <seconds>]
    before anything is built. The locale and time zone are checked when the host starts (see "Journal").
 2. Takes the table of the whole tree from `tools/gen-registry` and the names of the classes that
    have a documentation page from `api-docs/*.json`; an `api-docs/` without such a file, or with
-   no symbol of kind `class` in any of them, is a tree that cannot be used (status 2). Copies the sources of the probes
+   no symbol of kind `class` in any of them, is a tree that cannot be used (status 2). The table of
+   the whole tree lists its holdout probes, so the run has it written to
+   `<work>/conformance/holdout/registry.json` and removes it once read. Copies the sources of the probes
    asked for to `<work>/stage`, and has `tools/gen-registry` write the table of that stage. The
    bytes copied are the bytes hashed for `source_sha256`.
 3. Builds ProbeKit as a module and the app from `Sources/`, the table, and the staged probes, with
@@ -76,20 +91,31 @@ oracle/run.sh [--root <dir>] [--out <dir>] [--work <dir>] [--timeout <seconds>]
 
 ## Holdout probes
 
-A run names a holdout probe when an id it was asked for has an entry at
-`conformance/holdout/<id>.swift` of the root, or a holdout row in the table. Such a run keeps
-everything that names or quotes a probe below `<work>/conformance/holdout/`, a path the hooks keep
-implementers from reading (PROMPT.md §7.4, RULEBOOK R56): the whole report, the logs, the staged
-sources, the table, and the build. `<work>/report.json` and standard error then say of the holdout
-only which areas have a holdout probe without a golden and where the whole report is. Three things
-about a holdout probe are still outside such a path, because their place is stated by another
-unit's contract and has to move there first:
+A run names the holdout when one of these holds:
 
-- the report on standard output, which is the oracle daemon's and which it holds back on Linux
-  (`oracle/README.md`, "Result");
-- `<work>/shots/<id>/`, where the daemon fetches the screenshots;
-- the probe's line in `<out>/conformance/quarantine.txt`, the one list
-  `tools/comparator/README.md` has.
+- an id it was asked for has an entry at `conformance/holdout/<id>.swift` of the root, or a
+  holdout row in the table;
+- an argument it refuses (something that is no id, an id that differs from a holdout probe's only
+  in letter case, an option it does not have, the path of `--ids-file`) contains the id of a
+  holdout probe of the root, that id with `_` for `/`, or the word `holdout`, in any letter case;
+- `tools/gen-registry` refuses the tree with a message about the holdout, whatever was asked for;
+- a golden under `conformance/goldens/_holdout/` is in the way of a public probe's outcome
+  ("What is written").
+
+Such a run keeps everything that names or quotes a holdout probe below `<work>/conformance/holdout/`,
+a path the hooks keep implementers from reading (PROMPT.md §7.4, RULEBOOK R56): the whole report,
+the logs, the staged sources, the table, and the build. `<work>/report.json` and standard error
+then say of the holdout only which areas have a holdout probe without a golden and where the whole
+report is ("Report").
+
+Three places are shared with another unit and name a holdout probe outside such a path as long as
+that unit reads them where they are:
+
+- the report on standard output, which `harness/oracle-daemon` takes as the result of the run
+  (`oracle/README.md`, "What the daemon does" 3);
+- `<work>/shots/<id>/`, which the daemon fetches and names by that form (the same section, 3 and 5);
+- the probe's line in `<out>/conformance/quarantine.txt`, the one quarantine list
+  `tools/comparator/README.md` ("Where things are") has.
 
 ## Exit statuses
 
@@ -97,7 +123,7 @@ unit's contract and has to move there first:
 |---|---|
 | 0 | every probe asked for has a golden from this run |
 | 1 | the run finished, and at least one probe has no golden (`quarantined`, `build_error`, `crash`, `timeout`) |
-| 2 | the request or the tree cannot be used (`--root`, `--out`, or `--work` is something other than a directory, a bad id, an unusable `ORACLE_ENV.json` or `api-docs/`); nothing was run |
+| 2 | the request or the tree cannot be used (an option the run does not have, `--root`, `--out`, or `--work` is something other than a directory, a `--work` the run may not clear, a bad id, an unusable `ORACLE_ENV.json` or `api-docs/`); nothing was run |
 | 3 | `ORACLE_ENV.json` and the environment disagree; nothing was written (PROMPT.md §7.2 item 6, then §3) |
 | 4 | the run itself failed (the host does not build, the simulator refused, something is in the way of a file to write, any other failure of the file system or of the program itself), or a probe is `error` |
 
@@ -128,16 +154,34 @@ written through), the report on standard output says so in `error` and the statu
 sorted by id and is empty when the run stopped before the probes were read. `golden` is there only
 for the status `golden` and is relative to `--out`; `screenshots` are relative to `--work`.
 
-When the run names a holdout probe, that report is also `<work>/conformance/holdout/report.json`
+When the run names the holdout, that report is also `<work>/conformance/holdout/report.json`
 (with the traceback at the end of `error` when the run failed in a way nobody foresaw), and
 `<work>/report.json` differs from it: `probes` has the public probes only, `holdout_report` is
 `conformance/holdout/report.json`, `holdout_failed_areas` is the sorted list of the `<Module>/<Area>`
-that have a holdout probe asked for and left without a golden, and `error`, when the run stopped,
-is one sentence that points to the whole report. Standard error has that sentence and nothing
-else. In the `detail` of a public probe, a compiler note placed in a holdout probe is one line
-that names the area, without the place and the source lines; and in `<work>/report.json` a line
-of a public probe's `detail` that names a holdout probe of the run is replaced by a line that
-says so.
+that have a holdout probe asked for, or named by a refused argument, and left without a golden,
+and `error`, when the run stopped, is the one sentence
+`the run stopped; it names a holdout probe, so why is in conformance/holdout/report.json below --work`.
+Standard error has that sentence and nothing else. (A refused command line that names the holdout
+and gives no `--work` the run can use has no such file; the sentence then says so.)
+
+The `detail` of a public probe differs between the two files in these ways and no other:
+
+- a compiler note placed in a holdout probe is, in both files, one line that names the area,
+  without the place and the source lines;
+- in `<work>/report.json`, a line that names a holdout probe of the run (its id, its id with `_`
+  for `/` as in its function name or a symbol made from it, or `<name>.swift`, in any letter
+  case) is the line `[a line that names a holdout probe is in the whole report]`;
+- in `<work>/report.json`, the log of a `crash` or `timeout` whose console lacks the line of the
+  probe's own start, and which is therefore the whole console of the launch, is the line
+  `[this log is the whole console of a launch that also ran a holdout probe; it is in the whole report]`;
+  a log that starts at the probe's own start line is that probe's alone, because the probe ended
+  the host;
+- in `<work>/report.json`, the first line of an `error` that names a golden under
+  `conformance/goldens/_holdout/` is
+  `what an earlier run left for this id says the opposite of this run's outcome (<outcome>); the whole report names it`.
+
+A `detail` longer than 16000 characters is cut to its end, from the start of a line on, after a
+line `[...]`; the first line of an `error` that names what an earlier run left is never cut.
 
 | `status` | Meaning | `detail` |
 |---|---|---|
@@ -154,8 +198,8 @@ says so.
   `<out>/conformance/goldens/_holdout/<id>.json`: the bytes the host wrote, unchanged.
 - `<out>/conformance/quarantine.txt`: one line `<id> oracle: 3 runs did not agree` appended per
   quarantined probe that the file does not list yet; the file is created when it is not there.
-  The quarantine lines are written before any golden, and a run that cannot write them writes no
-  golden.
+  The quarantine lines are written before any golden, and a run that cannot read or write the
+  list stops with status 4 and writes no golden.
 - `<work>/shots/<id>/<key>.png`: the screenshots of the first run, for the daemon to move to the
   bucket (PROMPT.md §7.8). Nothing below `--out` is an image. `<work>/shots` is there after
   every run, empty when the run kept none.
@@ -165,10 +209,13 @@ says so.
 
 What an earlier run left (RULEBOOK R57):
 
-- Below `--work`: `report.json`, `logs`, `shots`, `build`, `stage`, and `conformance/holdout` are
-  removed when the run starts, so what is there afterwards is of this run, whatever its status.
-  One of these names taken by something that is not a directory (a link, a file, a FIFO) ends the
-  run with status 4 and is neither removed nor written through.
+- Below `--work`: `report.json`, a `report.json.tmp` or `report.json.<n>.tmp` that a run left
+  unfinished, `logs`, `shots`, `build`, `stage`, and `conformance/holdout` are removed when the
+  run starts, once its command line names a `--work` it can use ("Command line"), so what is
+  there afterwards is of this run, whatever its status. One of these names taken by something that
+  is not a directory (a link, a file, a FIFO) ends the run with status 4 and is neither removed
+  nor written through; the others are cleared all the same. A report is written to
+  `report.json.tmp` and renamed, and that file is removed when the report cannot be written.
 - In the app's data container: `Documents/oracle/out` is removed before every launch, and the plan
   and the output of the last launch when the run ends; anything else there stays.
 - A golden is replaced only by the golden of a run whose three runs agreed. When a run gives a
@@ -176,9 +223,15 @@ What an earlier run left (RULEBOOK R57):
   is in `--out`, the golden stays as it is, no quarantine line is appended, and the probe is
   `error` with a `detail` that names the golden and the outcome. When the three runs agreed and
   `quarantine.txt` lists the probe, the list stays as it is, no golden is written, and the probe
-  is `error` with a `detail` that names the list. No golden and no line of the list is removed by
-  the run (PROMPT.md §2.3 items 3 and 4, §7.2). `write_golden` and `quarantine` of `run.py`, which
-  the daemon also calls, refuse the same two cases with an error that names the file.
+  is `error` with a `detail` that names the list. A probe is in one set, so the golden of the same
+  id in the other set (`conformance/goldens/<id>.json` for a holdout probe,
+  `conformance/goldens/_holdout/<id>.json` for a public one), left from when the probe was there,
+  counts in both cases as a golden of an earlier run, and it also stands in the way of a new
+  golden: when the three runs agreed and it is there, no golden is written and the probe is
+  `error` with a `detail` that names it. Each of these makes that one probe `error`; the other
+  probes of the run get their goldens and quarantine lines. No golden and no line of the list is
+  removed by the run (PROMPT.md §2.3 items 3 and 4, §7.2). `write_golden` and `quarantine` of
+  `run.py`, which the daemon also calls, refuse the same cases with an error that names the file.
 
 Nothing is written through an entry that is not what it should be. A component of a golden's path
 that is a symbolic link or not a directory, a golden's name taken by something that is not a

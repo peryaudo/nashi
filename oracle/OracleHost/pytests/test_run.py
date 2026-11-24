@@ -63,6 +63,11 @@ MACHINE = {
 DEDICATED = {"udid": "DEDICATED-1", "name": DEVICE_NAME, "state": "Shutdown", "isAvailable": True, "deviceTypeIdentifier": DEVICE_TYPE}
 STATUSES = {"golden", "quarantined", "build_error", "crash", "timeout", "error"}
 HELD = "hold" + "out"
+# What README "Report" says report.json and standard error carry in place of what names the holdout.
+POINTER = "the run stopped; it names a %s probe, so why is in conformance/%s/report.json below --work" % (HELD, HELD)
+WITHHELD_LINE = "[a line that names a %s probe is in the whole report]" % HELD
+WITHHELD_LOG = "[this log is the whole console of a launch that also ran a %s probe; it is in the whole report]" % HELD
+WITHHELD_EARLIER = re.compile(r"what an earlier run left for this id says the opposite of this run's outcome \([a-z0-9_ ]+\); the whole report names it\Z")
 
 
 def document(identifier, digest, value, keys=()):
@@ -143,9 +148,9 @@ class OracleRunCase(unittest.TestCase):
         return done.returncode
 
     def assert_reports_agree(self):
-        """README "Report": report.json is the report on standard output, unless the run names a
-        holdout probe; then the whole report is in the holdout's directory, and report.json has
-        the public probes, the failed holdout areas, and that file's path."""
+        """README "Report": report.json is the report on standard output, unless the run names the
+        holdout; then the whole report is in the holdout's directory, and report.json has the
+        public probes, the failed holdout areas, and that file's path."""
         whole = os.path.join(self.work, "conformance", HELD, "report.json")
         if not os.path.lexists(whole):
             self.assertEqual(self.elsewhere, self.report)
@@ -154,25 +159,26 @@ class OracleRunCase(unittest.TestCase):
             return
         with open(whole) as f:
             self.assertEqual(json.load(f), self.report)
-        areas = self.elsewhere.get(HELD + "_failed_areas")
+        self.assertEqual(set(self.elsewhere), set(self.report) | {HELD + "_report", HELD + "_failed_areas"})
+        self.assertEqual(self.elsewhere[HELD + "_report"], "conformance/%s/report.json" % HELD)
+        for key in ("report", "exit", "oracle_env_sha256"):
+            self.assertEqual(self.elsewhere[key], self.report[key])
+        self.assertEqual(self.elsewhere["error"], None if self.report["error"] is None else POINTER)
+        areas = self.elsewhere[HELD + "_failed_areas"]
         self.assertIsInstance(areas, list)
-        for entry in self.report["probes"]:
-            if entry[HELD]:
-                self.assertEqual("/".join(entry["id"].split("/")[:2]) in areas, entry["status"] != "golden", (entry, areas))
-        withheld = "[a line that names a %s probe is in the whole report]" % HELD
-        names = [n for p in self.report["probes"] if p[HELD] for n in (p["id"], p["id"].replace("/", "_"))]
-        public = []
-        for entry in self.report["probes"]:
-            if not entry[HELD]:
-                lines = [withheld if any(re.search(r"(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])" % re.escape(n), line) for n in names) else line
-                         for line in entry["detail"].split("\n")]
-                public.append(dict(entry, detail="\n".join(lines)))
-        expected = dict(self.report, probes=public)
-        expected[HELD + "_report"] = "conformance/%s/report.json" % HELD
-        expected[HELD + "_failed_areas"] = areas
-        if self.report["error"] is not None:
-            expected["error"] = "the run stopped; it names a %s probe, so why is in conformance/%s/report.json below --work" % (HELD, HELD)
-        self.assertEqual(self.elsewhere, expected)
+        kept = [p for p in self.report["probes"] if p[HELD]]
+        if self.report["probes"]:  # a run that stopped before it read its probes: the test of that stop states the areas
+            self.assertEqual(areas, sorted({"/".join(p["id"].split("/")[:2]) for p in kept if p["status"] != "golden"}))
+        public = [p for p in self.report["probes"] if not p[HELD]]
+        self.assertEqual(len(self.elsewhere["probes"]), len(public))
+        for said, entry in zip(self.elsewhere["probes"], public):
+            self.assertEqual(dict(said, detail=""), dict(entry, detail=""))
+            for line in said["detail"].split("\n"):
+                if line not in (WITHHELD_LINE, WITHHELD_LOG) and not WITHHELD_EARLIER.match(line):
+                    self.assertIn(line, entry["detail"].split("\n"))
+            for probe in kept:
+                for name in (probe["id"], probe["id"].replace("/", "_"), probe["id"].split("/")[2] + ".swift"):
+                    self.assertNotIn(name.lower(), said["detail"].lower())
 
     def entry(self, identifier):
         found = [p for p in self.report["probes"] if p["id"] == identifier]
@@ -840,6 +846,92 @@ class Failures(OracleRunCase):
         self.assertEqual(self.written(), [])
 
 
+class CommandLine(OracleRunCase):
+    """README "Command line": a command line is judged whole before the run creates or removes anything."""
+
+    def start(self, *arguments):
+        environment = dict(os.environ, PATH=self.bin + os.pathsep + os.environ["PATH"], FAKE_ORACLE=self.state)
+        done = subprocess.run([RUN] + list(arguments), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=environment, timeout=120)
+        report = json.loads(done.stdout.decode())
+        self.assertEqual(report["exit"], done.returncode)
+        return done.returncode, report, done.stderr.decode()
+
+    def assert_no_tool_was_asked(self):
+        """Nothing but run.sh looking for its python3."""
+        with open(os.path.join(self.state, "calls.jsonl")) as f:
+            calls = [json.loads(line) for line in f]
+        self.assertTrue(calls)
+        for call in calls:
+            self.assertEqual((call["tool"], call["args"]), ("xcrun", ["-f", "python3"]))
+
+    def test_a_root_that_is_not_there_is_refused_and_not_made(self):
+        missing = os.path.join(self.tmp, "no", "such", "root")
+        status, report, stderr = self.start("--root", missing, "Foundation/Data/count")
+        self.assertEqual(status, 2, stderr)
+        self.assertEqual(report["error"], "--root %s is not a directory" % missing)
+        self.assertEqual(stderr, "oracle/run.sh: --root %s is not a directory\n" % missing)
+        self.assertFalse(os.path.lexists(os.path.join(self.tmp, "no")))
+        self.assert_no_tool_was_asked()
+
+    def test_an_out_that_is_not_there_is_refused_and_not_made(self):
+        a = self.probe("Foundation/Data/count")
+        shutil.rmtree(self.out)
+        self.assertEqual(self.run_oracle(a), 2, self.stderr)
+        self.assertEqual(self.report["error"], "--out %s is not a directory" % self.out)
+        self.assertFalse(os.path.lexists(self.out))
+
+    def test_the_default_work_directory_is_below_the_root(self):
+        a = self.probe("Foundation/Data/count")
+        self.write("oracle/ORACLE_ENV.json", json.dumps(self.pin).encode())
+        with open(os.path.join(self.state, "machine.json"), "w") as f:
+            json.dump(self.machine, f)
+        status, report, stderr = self.start("--root", self.root, "--out", self.out, a)
+        self.assertEqual(status, 0, stderr)
+        with open(os.path.join(self.root, "oracle", "cache", "run", "report.json")) as f:
+            self.assertEqual(json.load(f), report)
+
+    def test_asking_for_help_is_a_command_line_that_is_refused_with_a_report(self):
+        a = self.probe("Foundation/Data/count")
+        for request in (["--help"], ["-h"], ["--help", a]):
+            with self.subTest(request=request):
+                self.assertEqual(self.run_oracle(*request), 2, self.stderr)
+                self.assertIn("the command line cannot be used", self.report["error"])
+                self.assertIn("usage: oracle/run.sh [--root <dir>]", self.report["error"])
+                self.assert_nothing_ran()
+
+    def test_a_work_directory_the_run_reads_or_writes_is_refused_and_nothing_in_it_is_removed(self):
+        a = self.probe("Foundation/Data/count")
+        self.probe("Foundation/Data/kept", held=True)
+        self.probe("logs/Area/in_a_module_named_as_the_logs")
+        self.write("oracle/ORACLE_ENV.json", json.dumps(self.pin).encode())
+        for relative in ("conformance/%s/Foundation/Data/earlier.json" % HELD, "logs/earlier.log", "shots/earlier.png"):
+            for top in (self.root, self.out):
+                os.makedirs(os.path.dirname(os.path.join(top, relative)), exist_ok=True)
+                with open(os.path.join(top, relative), "w") as f:
+                    f.write("not the run's to remove")
+
+        def everything():
+            found = []
+            for top in (self.root, self.out):
+                for base, directories, names in os.walk(top):
+                    found.extend(os.path.join(base, name) for name in names + directories)
+            return sorted(found + os.listdir(self.tmp))
+
+        linked = os.path.join(self.tmp, "linked")
+        os.symlink(self.root, linked)
+        before = everything()
+        places = [self.root, self.out, self.tmp, linked, os.path.join(linked, "conformance"), os.path.join(self.root, "conformance"),
+                  os.path.join(self.root, "conformance", "probes"), os.path.join(self.root, "tools", "work"),
+                  os.path.join(self.root, "api-docs"), os.path.join(self.out, "conformance", "work")]
+        for work in places:
+            with self.subTest(work=work):
+                self.assertEqual(self.run_oracle(a, work=work, report_file=False, write_pin=False), 2, self.stderr)
+                self.assertIn("--work %s " % work, self.report["error"])
+                self.assertEqual(self.report["probes"], [])
+                self.assertEqual(everything(), before)
+                self.assert_no_tool_was_asked()
+
+
 class Requests(OracleRunCase):
     def test_a_request_that_cannot_be_used_runs_nothing(self):
         a = self.probe("Foundation/Data/count")
@@ -913,8 +1005,8 @@ def load_source(name, path):
 class HeldApart(OracleRunCase):
     """RULEBOOK R56: what a run says of a holdout probe is in files below a path the hooks keep
     implementers from reading; everything else has the failed areas and that path. README
-    "Report" and "What is written" name the three places that are the daemon's and the
-    comparator's to move: standard output, the screenshots, and a line of quarantine.txt."""
+    "Holdout probes" states the three places this holds for only once the oracle daemon and the
+    comparator read them elsewhere: standard output, the screenshots, and a line of quarantine.txt."""
 
     MARKER = "zebra_marker_of_the_source"
     NAME = "kept_apart"
@@ -1000,7 +1092,7 @@ class HeldApart(OracleRunCase):
         self.assert_held_apart(["shots/Foundation/Data/%s/whole.png" % self.NAME])
 
     def test_what_stops_a_run_that_names_a_holdout_probe_is_kept_apart(self):
-        pointer = "the run stopped; it names a %s probe, so why is in conformance/%s/report.json below --work" % (HELD, HELD)
+        pointer = POINTER
 
         def host_does_not_build():
             self.machine["host_error"] = "cannot find type '%s' in scope" % self.MARKER
@@ -1050,17 +1142,79 @@ class HeldApart(OracleRunCase):
                 texts.append(f.read())
         self.assertEqual([quoted in text for text in texts], [False, True, False, False, False, False], texts)
 
-    def test_a_public_probes_log_does_not_name_a_holdout_probe_of_the_same_launch(self):
+    def test_a_public_probes_log_holds_nothing_a_holdout_probe_of_the_same_launch_printed(self):
         z = self.probe("Foundation/Data/z_crash")
-        self.machine["probes"] = {z: {"crash_on": [1], "start_not_printed": True}}
-        self.assertEqual(self.run_oracle(self.k, z), 1, self.stderr)
-        self.assertEqual(self.statuses(), {self.k: "golden", z: "crash"})
-        # Without the line of its own start, the log is the whole console of the launch.
-        self.assertIn("OracleHost: start %s\nOracleHost: done %s\n" % (self.k, self.k), self.entry(z)["detail"])
-        elsewhere = {p["id"]: p for p in self.elsewhere["probes"]}[z]["detail"]
-        withheld = "[a line that names a %s probe is in the whole report]" % HELD
-        self.assertEqual(elsewhere.splitlines()[-3:], [withheld, withheld, "Fatal error: ProbeKit: boom in " + z])
+        printed = "recorded value 42"  # a line of the holdout probe's output that does not name it
+        for lost in (True, False):
+            with self.subTest(start_line_lost=lost):
+                self.reset()
+                self.machine = copy.deepcopy(MACHINE)
+                self.machine["probes"] = {z: {"crash_on": [1], "start_not_printed": lost}, self.k: {"says": [printed]}}
+                self.assertEqual(self.run_oracle(self.k, z), 1, self.stderr)
+                self.assertEqual(self.statuses(), {self.k: "golden", z: "crash"})
+                elsewhere = {p["id"]: p for p in self.elsewhere["probes"]}[z]["detail"]
+                if lost:
+                    # Without the line of its own start, the log is the whole console of the launch.
+                    self.assertIn("OracleHost: start %s\n%s\nOracleHost: done %s\n" % (self.k, printed, self.k), self.entry(z)["detail"])
+                    self.assertEqual(elsewhere, WITHHELD_LOG)
+                else:
+                    self.assertEqual(elsewhere, "OracleHost: start %s\nFatal error: ProbeKit: boom in %s" % (z, z))
+                    self.assertEqual(self.entry(z)["detail"], elsewhere)
+                self.assertNotIn(printed, json.dumps(self.elsewhere))
+                self.assert_held_apart()
+
+    def test_a_public_probes_diagnostics_do_not_name_a_holdout_probe_in_any_form(self):
+        forms = ["cannot convert 'probe_Foundation_Data_%s' to the expected type" % self.NAME,
+                 "'helper()' is also declared in %s.swift" % self.NAME,
+                 "undefined symbol $s10OracleHost30probe_Foundation_Data_%syy" % self.NAME,
+                 "ambiguous with a declaration of %s" % self.k]
+        for said in forms:
+            with self.subTest(said=said):
+                self.reset()
+                self.machine = copy.deepcopy(MACHINE)
+                self.machine["build_errors"] = {self.a: said}
+                self.assertEqual(self.run_oracle(self.a, self.k), 1, self.stderr)
+                self.assertEqual(self.statuses(), {self.a: "build_error", self.k: "golden"})
+                self.assertIn(said, self.entry(self.a)["detail"])
+                lines = self.elsewhere["probes"][0]["detail"].split("\n")
+                self.assertEqual(lines[0], WITHHELD_LINE)
+                self.assertIn("    let x = y", lines)
+                self.assert_held_apart()
+
+    def test_an_argument_that_is_no_id_and_names_a_holdout_probe_is_kept_apart(self):
+        listed = os.path.join(self.tmp, "ids.txt")
+        with open(listed, "w") as f:
+            f.write("%s and more\n" % self.k)
+        requests = [["conformance/%s/%s.swift" % (HELD, self.k)], [self.k + ".swift"], [self.k.upper()], ["--ids-file", listed],
+                    ["--no-such-option=" + self.k, self.a], [self.a, "probe_" + self.k.replace("/", "_")]]
+        for request in requests:
+            with self.subTest(request=request):
+                self.assertEqual(self.run_oracle(*request), 2, self.stderr)
+                self.assertEqual(self.stderr, "oracle/run.sh: %s\n" % POINTER)
+                self.assertEqual(self.elsewhere["error"], POINTER)
+                self.assertEqual(self.elsewhere[HELD + "_failed_areas"], ["Foundation/Data"])
+                self.assertNotIn(self.NAME, self.stderr.lower())
+                self.assert_held_apart()
+                self.assertIn(self.NAME, self.report["error"].lower())
+                self.assert_nothing_ran()
+
+    def test_an_argument_that_is_no_id_and_names_no_holdout_probe_is_named(self):
+        for request, said in ([self.a + ".swift"], repr(self.a + ".swift")), (["--no-such-option", self.a], "--no-such-option"):
+            with self.subTest(request=request):
+                self.assertEqual(self.run_oracle(*request), 2, self.stderr)
+                self.assertIn(said, self.stderr)
+                self.assertEqual(self.elsewhere, self.report)
+
+    def test_a_tree_refused_for_its_holdout_is_kept_apart_when_only_public_probes_are_asked_for(self):
+        entry = "zebra_linked_entry"
+        os.symlink(self.NAME + ".swift", os.path.join(self.root, "conformance", HELD, "Foundation", "Data", entry + ".swift"))
+        self.assertEqual(self.run_oracle(self.a), 2, self.stderr)
+        self.assertEqual(self.stderr, "oracle/run.sh: %s\n" % POINTER)
+        self.assertEqual(self.elsewhere["error"], POINTER)
+        self.assertIn("gen-registry", self.report["error"])
+        self.assertNotIn(entry, self.stderr + json.dumps(self.elsewhere))
         self.assert_held_apart()
+        self.assert_nothing_ran()
 
     def test_a_note_in_another_public_probe_is_quoted(self):
         b = self.probe("Foundation/Data/other")
@@ -1220,6 +1374,69 @@ class LeftOver(OracleRunCase):
                         self.assertEqual(f.read(), before)
                     self.assertEqual(self.written(), sorted([self.golden(a, held), self.golden(b)]))
 
+    def test_a_golden_of_the_same_id_in_the_other_set_is_named_and_spares_the_other_probes(self):
+        for held in (False, True):
+            for outcome, behavior in (("quarantined", {"values": [1, 2, 3]}), ("crash", {"crash_on": [2]}), ("the 3 runs agreed", {})):
+                with self.subTest(outcome=outcome, held=held):
+                    self.reset()
+                    shutil.rmtree(os.path.join(self.root, "conformance"))
+                    self.setUp_tree()
+                    self.machine = copy.deepcopy(MACHINE)
+                    a = self.probe("Foundation/Data/moved", held=held)  # it was in the other set when its golden was made
+                    b = self.probe("Foundation/Data/steady")
+                    stale = os.path.join(self.out, self.golden(a, not held))
+                    os.makedirs(os.path.dirname(stale))
+                    with open(stale, "w") as f:
+                        f.write("of an earlier run")
+                    self.machine["probes"] = {a: behavior}
+                    self.assertEqual(self.run_oracle(a, b), 4, self.stderr)
+                    self.assertIsNone(self.report["error"])
+                    self.assertEqual(self.statuses(), {a: "error", b: "golden"})
+                    self.assertIn(stale, self.entry(a)["detail"].split("\n")[0])
+                    self.assertIn(outcome, self.entry(a)["detail"].split("\n")[0])
+                    with open(stale) as f:
+                        self.assertEqual(f.read(), "of an earlier run")
+                    self.assertEqual(self.written(), sorted([self.golden(a, not held), self.golden(b)]))
+                    self.assertEqual(self.stderr, "")
+                    if not held:  # the place named is one of the holdout's goldens: only the whole report names it
+                        said = {p["id"]: p for p in self.elsewhere["probes"]}[a]["detail"].split("\n")[0]
+                        self.assertRegex(said, WITHHELD_EARLIER)
+                        self.assertIn(outcome, said)
+                        self.assertNotIn("_" + HELD, json.dumps(self.elsewhere))
+
+    def test_a_golden_in_both_sets_is_named_twice(self):
+        a = self.probe("Foundation/Data/moved")
+        places = [os.path.join(self.out, self.golden(a, held)) for held in (False, True)]
+        for place in places:
+            os.makedirs(os.path.dirname(place))
+            with open(place, "w") as f:
+                f.write("of an earlier run")
+        self.machine["probes"] = {a: {"values": [1, 2, 3]}}
+        self.assertEqual(self.run_oracle(a), 4, self.stderr)
+        self.assertIn("%s holds the golden of an earlier run, and so does %s" % tuple(places), self.entry(a)["detail"])
+        self.assertEqual(self.written(), sorted([self.golden(a), self.golden(a, True)]))
+
+    def test_an_error_that_names_an_earlier_golden_keeps_its_first_line_after_a_long_log(self):
+        a = self.probe("Foundation/Data/was_golden")
+        self.assertEqual(self.run_oracle(a), 0, self.stderr)
+        self.machine["build_errors"] = {a: "x" * 20000}
+        self.assertEqual(self.run_oracle(a), 4, self.stderr)
+        lines = self.entry(a)["detail"].split("\n")
+        self.assertIn("this run gives the probe no golden (build_error), and %s holds" % os.path.join(self.out, self.golden(a)), lines[0])
+        self.assertEqual(lines[1], "[...]")
+        self.assertIn("note: declared here", lines[-1])
+
+    def test_a_report_that_was_not_finished_is_not_kept(self):
+        a = self.probe("Foundation/Data/count")
+        for name in ("report.json.tmp", "report.json.4242.tmp"):
+            self.leave(name)
+        self.assertEqual(self.run_oracle(a), 0, self.stderr)
+        self.assertEqual([name for name in os.listdir(self.work) if name.startswith("report")], ["report.json"])
+        os.remove(os.path.join(self.work, "report.json"))
+        os.makedirs(os.path.join(self.work, "report.json"))
+        self.assertEqual(self.run_oracle(a, report_file=False), 4, self.stderr)
+        self.assertEqual([name for name in os.listdir(self.work) if name.startswith("report")], ["report.json"])
+
     def setUp_tree(self):
         for name in ("probes", HELD):
             os.makedirs(os.path.join(self.root, "conformance", name))
@@ -1259,6 +1476,13 @@ class LeftOver(OracleRunCase):
                 self.assertEqual(self.quarantine_lines(), ["Foundation/Data/other oracle: 3 runs did not agree"])
                 # A golden is replaced by the golden of a later run that agrees (PROMPT.md §2.3 item 3).
                 run.write_golden(self.out, probe, b"later\n")
+                with open(place, "rb") as f:
+                    self.assertEqual(f.read(), b"later\n")
+                # The same id in the other set gets no golden beside it: a probe is in one set.
+                moved = run.Probe(probe.id, not held, b"source")
+                with self.assertRaisesRegex(ValueError, re.escape(place) + ": a golden of an earlier run is there for the same id in the other set"):
+                    run.write_golden(self.out, moved, b"moved\n")
+                self.assertFalse(os.path.lexists(os.path.join(self.out, self.golden(probe.id, not held))))
                 with open(place, "rb") as f:
                     self.assertEqual(f.read(), b"later\n")
 
@@ -1303,6 +1527,12 @@ class Contract(unittest.TestCase):
         self.assertEqual(set(re.findall(r'"([a-z_]+)"', found.group(1))), STATUSES)
         exits = self.readme.split("## Exit statuses")[1].split("\n## ")[0]
         self.assertEqual(re.findall(r"(?m)^\| (\d) \|", exits), ["0", "1", "2", "3", "4"])
+
+    def test_what_stands_in_for_the_holdout_is_documented(self):
+        report = " ".join(self.readme.split("## Report")[1].split("\n## ")[0].split())
+        for sentence in (POINTER, WITHHELD_LINE, WITHHELD_LOG,
+                         "what an earlier run left for this id says the opposite of this run's outcome (<outcome>); the whole report names it"):
+            self.assertIn("`%s`" % sentence, report)
 
     def test_the_journal_words_are_documented(self):
         journal = self.readme.split("## Journal")[1].split("\n## ")[0]
