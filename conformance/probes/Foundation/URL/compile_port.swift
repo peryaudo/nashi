@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+func probe_Foundation_URL_compile_port(_ r: Recorder) {
+    let reference: KeyPath<URL, Int?> = \URL.port
+    _ = reference
+    r.record("compiled", true)
+}
