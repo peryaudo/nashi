@@ -227,38 +227,21 @@ implementation may do whatever the documentation permits (PROMPT.md §3):
 
 ## Probes
 
-147 probes: 117 public and 30 holdout (20.4%). Every symbol of the area has one compile probe
-(`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`) and at least
-three behavior probes (normal, boundary, interaction); the holdout repeats every group with
-other units and amounts. A compile probe records one value because a probe that records nothing
-stops the run; `compile_unit` records that the key path to `unit` is not writable, which is how
+156 probes: 126 public and 30 holdout (19.2%). Every member and operator of `Measurement` has
+one compile probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under
+`compileProbe`) and at least three behavior probes (normal, boundary, interaction). The nine
+class entries (`Unit`, `Dimension`, the unit classes, the converters, `NSMeasurement`) and the
+`Sendable` and `ReferenceConvertible` conformances have only their compile probe; their behavior
+belongs to their own areas. The holdout repeats the main groups with other units and amounts. A
+compile probe records one value because a probe that records nothing stops the run;
+`compile_unit` records that the key path to `unit` is not writable, which is how
 a probe can tell `let` from `var`. `compile_less` and `compile_equal` bind the operators to a
 function type with two different unit types, which only the two-parameter generic form accepts.
 
 No probe depends on the locale, the time zone, the clock, or the file system.
 
-## Declarations: none under `Sources/` yet
+## Declarations
 
-No file under `Sources/` declares this API, and this is deliberate, not an omission:
-
-- Before M2, Nashi is built with the unmodified toolchain (PROMPT.md §6.3), where
-  `import Foundation` is the toolchain's own Foundation (swift-corelibs-foundation, Apple's
-  official OSS, PROMPT.md §2.2 item 8). It already declares `Measurement`, and `NashiRuntime`,
-  ProbeKit, and every probe import it. `Package.swift` has no `Foundation` target, and this role
-  may not edit `Package.swift`. A target of that name would, as far as the author can tell
-  without trying it, take the place of the toolchain's module for every target of the package.
-- A declaration of `Measurement` needs `Unit` and `Dimension`, which are Objective-C classes
-  (`NSUnit`, `NSDimension`, deriving from `NSObject`), the scope of M4.
-- A source file that no target compiles could not be checked by `harness/build-request`, and a
-  stub that is not built gives app code neither a declaration nor a trap.
-
-What was checked instead: `tools/conform --filter Foundation/Measurement --no-write` built all
-117 public probes through the build daemon against the toolchain's Foundation and ran them; each
-ended without a trap or a crash and is `NO_GOLDEN` until the oracle has run. The holdout probes
-were not built on Linux by the author (`make conform HOLDOUT=1` is the fixer's).
-
-Consequence for step 6 of §7.6: on Linux these probes currently judge the toolchain's
-Foundation. Where a golden differs from it, the fix is a Nashi-owned `Measurement`, which needs
-a decision on how a module named `Foundation` exists before M2 (an ADR and a change to
-`Package.swift`, both the supervisor's); until then there is no file in this unit for an
-implementer to change.
+`Package.swift` has no `Foundation` target, so this is a baseline area (PROMPT_AMENDMENTS
+item 24, ADR-0018): nothing under `Sources/` declares this API, the probes judge the
+toolchain's Foundation on Linux, and every public probe has its oracle golden.
