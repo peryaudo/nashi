@@ -3798,6 +3798,835 @@
       "area": "Foundation/URLComponents",
       "compileProbe": "Foundation/URLComponents/compile_URLQueryItem_reference_type",
       "membersTranscribed": false
+    },
+    {
+      "name": "Date",
+      "kind": "struct",
+      "declaration": "struct Date",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_type"
+    },
+    {
+      "name": "Date.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/init()",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_init"
+    },
+    {
+      "name": "Date.init(timeIntervalSinceNow:)",
+      "kind": "init",
+      "declaration": "init(timeIntervalSinceNow: TimeInterval)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/init(timeintervalsincenow:)",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_init_timeIntervalSinceNow"
+    },
+    {
+      "name": "Date.init(timeInterval:since:)",
+      "kind": "init",
+      "declaration": "init(timeInterval: TimeInterval, since date: Date)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/init(timeinterval:since:)",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_init_timeInterval_since"
+    },
+    {
+      "name": "Date.init(timeIntervalSinceReferenceDate:)",
+      "kind": "init",
+      "declaration": "init(timeIntervalSinceReferenceDate ti: TimeInterval)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/init(timeintervalsincereferencedate:)",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_init_timeIntervalSinceReferenceDate"
+    },
+    {
+      "name": "Date.init(timeIntervalSince1970:)",
+      "kind": "init",
+      "declaration": "init(timeIntervalSince1970: TimeInterval)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/init(timeintervalsince1970:)",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_init_timeIntervalSince1970"
+    },
+    {
+      "name": "Date.now",
+      "kind": "property",
+      "declaration": "@backDeployed(before: macOS 12, iOS 15, tvOS 15, watchOS 8) static var now: Date { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/now",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_now"
+    },
+    {
+      "name": "Date.distantFuture",
+      "kind": "property",
+      "declaration": "static let distantFuture: Date",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/distantfuture",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_distantFuture"
+    },
+    {
+      "name": "Date.distantPast",
+      "kind": "property",
+      "declaration": "static let distantPast: Date",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/distantpast",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_distantPast"
+    },
+    {
+      "name": "Date.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Date, rhs: Date) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/==(_:_:)",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_equal"
+    },
+    {
+      "name": "Date.>(_:_:)",
+      "kind": "operator",
+      "declaration": "static func > (lhs: Date, rhs: Date) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/_(_:_:)-880ns",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_greater"
+    },
+    {
+      "name": "Date.>=(_:_:)",
+      "kind": "operator",
+      "declaration": "@backDeployed(before: macOS 27.2, iOS 27.2, tvOS 27.2, watchOS 27.2, visionOS 27.2) static func >= (lhs: Date, rhs: Date) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/_=(_:_:)-9dues",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_greater_or_equal"
+    },
+    {
+      "name": "Date.<(_:_:)",
+      "kind": "operator",
+      "declaration": "static func < (lhs: Date, rhs: Date) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/_(_:_:)-42kro",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_less"
+    },
+    {
+      "name": "Date.<=(_:_:)",
+      "kind": "operator",
+      "declaration": "@backDeployed(before: macOS 27.2, iOS 27.2, tvOS 27.2, watchOS 27.2, visionOS 27.2) static func <= (lhs: Date, rhs: Date) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/_=(_:_:)-9co12",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_less_or_equal"
+    },
+    {
+      "name": "Date.compare(_:)",
+      "kind": "method",
+      "declaration": "func compare(_ other: Date) -> ComparisonResult",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/compare(_:)",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_compare"
+    },
+    {
+      "name": "Date.distance(to:)",
+      "kind": "method",
+      "declaration": "func distance(to other: Date) -> TimeInterval",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/distance(to:)",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_distance"
+    },
+    {
+      "name": "Date.timeIntervalSince(_:)",
+      "kind": "method",
+      "declaration": "func timeIntervalSince(_ date: Date) -> TimeInterval",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/timeintervalsince(_:)",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_timeIntervalSince"
+    },
+    {
+      "name": "Date.timeIntervalSinceNow",
+      "kind": "property",
+      "declaration": "var timeIntervalSinceNow: TimeInterval { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/timeintervalsincenow",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_timeIntervalSinceNow"
+    },
+    {
+      "name": "Date.timeIntervalSinceReferenceDate",
+      "kind": "property",
+      "declaration": "var timeIntervalSinceReferenceDate: TimeInterval { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/timeintervalsincereferencedate-swift.property",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_timeIntervalSinceReferenceDate"
+    },
+    {
+      "name": "Date.timeIntervalSince1970",
+      "kind": "property",
+      "declaration": "var timeIntervalSince1970: TimeInterval { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/timeintervalsince1970",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_timeIntervalSince1970"
+    },
+    {
+      "name": "Date.timeIntervalSinceReferenceDate",
+      "kind": "property",
+      "declaration": "static var timeIntervalSinceReferenceDate: TimeInterval { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/timeintervalsincereferencedate-swift.type.property",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_static_timeIntervalSinceReferenceDate"
+    },
+    {
+      "name": "Date.timeIntervalBetween1970AndReferenceDate",
+      "kind": "property",
+      "declaration": "static let timeIntervalBetween1970AndReferenceDate: Double",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/timeintervalbetween1970andreferencedate",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_timeIntervalBetween1970AndReferenceDate"
+    },
+    {
+      "name": "Date.Stride",
+      "kind": "typealias",
+      "declaration": "typealias Stride = TimeInterval",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/stride",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_Stride"
+    },
+    {
+      "name": "Date.addTimeInterval(_:)",
+      "kind": "method",
+      "declaration": "mutating func addTimeInterval(_ timeInterval: TimeInterval)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/addtimeinterval(_:)",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_addTimeInterval"
+    },
+    {
+      "name": "Date.addingTimeInterval(_:)",
+      "kind": "method",
+      "declaration": "func addingTimeInterval(_ timeInterval: TimeInterval) -> Date",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/addingtimeinterval(_:)",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_addingTimeInterval"
+    },
+    {
+      "name": "Date.advanced(by:)",
+      "kind": "method",
+      "declaration": "func advanced(by n: TimeInterval) -> Date",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/advanced(by:)",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_advanced"
+    },
+    {
+      "name": "Date.+(_:_:)",
+      "kind": "operator",
+      "declaration": "static func + (lhs: Date, rhs: TimeInterval) -> Date",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/+(_:_:)",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_add"
+    },
+    {
+      "name": "Date.+=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func += (lhs: inout Date, rhs: TimeInterval)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/+=(_:_:)",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_add_assign"
+    },
+    {
+      "name": "Date.-(_:_:)",
+      "kind": "operator",
+      "declaration": "static func - (lhs: Date, rhs: TimeInterval) -> Date",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/-(_:_:)",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_subtract"
+    },
+    {
+      "name": "Date.-=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func -= (lhs: inout Date, rhs: TimeInterval)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/-=(_:_:)",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_subtract_assign"
+    },
+    {
+      "name": "Date.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/description",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_description"
+    },
+    {
+      "name": "Date.description(with:)",
+      "kind": "method",
+      "declaration": "func description(with locale: Locale?) -> String",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date/description(with:)",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_description_with"
+    },
+    {
+      "name": "Date.customPlaygroundQuickLook",
+      "kind": "property",
+      "declaration": "var customPlaygroundQuickLook: PlaygroundQuickLook { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/foundation/date/customplaygroundquicklook",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_customPlaygroundQuickLook"
+    },
+    {
+      "name": "Date:Comparable",
+      "kind": "conformance",
+      "declaration": "extension Date : Comparable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_conforms_comparable"
+    },
+    {
+      "name": "Date:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Date : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_conforms_equatable"
+    },
+    {
+      "name": "Date:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Date : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_conforms_hashable"
+    },
+    {
+      "name": "Date:Encodable",
+      "kind": "conformance",
+      "declaration": "extension Date : Encodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_conforms_encodable"
+    },
+    {
+      "name": "Date:Decodable",
+      "kind": "conformance",
+      "declaration": "extension Date : Decodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_conforms_decodable"
+    },
+    {
+      "name": "Date:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension Date : CustomStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_conforms_custom_string_convertible"
+    },
+    {
+      "name": "Date:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension Date : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_conforms_custom_debug_string_convertible"
+    },
+    {
+      "name": "Date:CustomReflectable",
+      "kind": "conformance",
+      "declaration": "extension Date : CustomReflectable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_conforms_custom_reflectable"
+    },
+    {
+      "name": "Date:Strideable",
+      "kind": "conformance",
+      "declaration": "extension Date : Strideable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_conforms_strideable"
+    },
+    {
+      "name": "Date:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Date : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_conforms_sendable"
+    },
+    {
+      "name": "Date:ReferenceConvertible",
+      "kind": "conformance",
+      "declaration": "extension Date : ReferenceConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/date",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_conforms_reference_convertible"
+    },
+    {
+      "name": "TimeInterval",
+      "kind": "typealias",
+      "declaration": "typealias TimeInterval = Double",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timeinterval",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_typealias_TimeInterval"
+    },
+    {
+      "name": "NSDate",
+      "kind": "class",
+      "declaration": "class NSDate",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdate",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_class_nsdate",
+      "membersTranscribed": false
     }
   ]
 }
