@@ -4,10 +4,10 @@
     {
       "key": "outcome",
       "kind": "value",
-      "value": ["a1=1", "a2=2", "a3=3"]
+      "value": 1
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c69d1d80a77562e7ff689c8a66f7a26fb706a946d31c7abc57142bc00a18efff"
+  "source_sha256": "e66bab8f4c895b180dd78efd7df4c7b05f29811feb10a99e765efbef27dfc35a"
 }

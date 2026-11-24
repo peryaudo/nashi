@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_dictionary_int_key_leading_space",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch Int [ 3]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b5808df0ae432b42182d44302fe7e8d84260820e88e26796144670ce4adda3b"
+}

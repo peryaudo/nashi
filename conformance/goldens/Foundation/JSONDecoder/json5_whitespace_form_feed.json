@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_whitespace_form_feed",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e810a91e3af0d366c7caeb82c32eb3209818edea98baeb9a1b6d700e20ba91a1"
+}

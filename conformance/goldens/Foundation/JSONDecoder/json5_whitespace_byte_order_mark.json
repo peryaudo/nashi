@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_whitespace_byte_order_mark",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37878bd74c60a7b3aa45c2663f3b3bc2a9022f29a8edd000b8a16896c166542f"
+}

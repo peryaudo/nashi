@@ -4,10 +4,10 @@
     {
       "key": "outcome",
       "kind": "value",
-      "value": "typeMismatch Int [ 3]"
+      "value": ["1=a"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f95c0d721f06d642a8fc1e0851437a9a7dc15da2f7c68f6a757de3b64348e9e9"
+  "source_sha256": "e7ed36ce4a0ed518eb255e2d41b7b227279accecd62b3210c87618a164e5d12b"
 }
