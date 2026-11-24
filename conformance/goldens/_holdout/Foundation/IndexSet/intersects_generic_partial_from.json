@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/intersects_generic_partial_from",
+  "records": [
+    {
+      "key": "fromLast",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pastLast",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbbfa10faed43bed2c3dce7f2ed33174b4feff3bfd599f75cc082d20048b4745"
+}

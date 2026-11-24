@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/IndexSet/range_view_after_mutation",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [1, 2],
+        [3, 10],
+        [13, 14]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b5f958ab7831cdaf4279013de50a1180b0aa11fdc8db144805f4debd0d5f64e"
+}

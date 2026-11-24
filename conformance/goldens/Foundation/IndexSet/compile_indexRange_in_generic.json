@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/compile_indexRange_in_generic",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2dc2f55d2ad5561c192cc8a1cb776c4706c38cfb190180d9ee6de81c8509c7e"
+}

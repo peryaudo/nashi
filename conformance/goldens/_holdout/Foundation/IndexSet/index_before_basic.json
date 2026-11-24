@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/index_before_basic",
+  "records": [
+    {
+      "key": "element",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3d3826218e08468e584f7cacedec0f8b3837e78622c85b08569459d833dc3a6"
+}

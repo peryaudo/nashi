@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/compile_integerLessThanOrEqualTo",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1839d820bca85afb03054e72194a02dfd294dbc5e26e1e405b0e80af8a716944"
+}

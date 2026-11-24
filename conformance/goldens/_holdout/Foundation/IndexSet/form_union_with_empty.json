@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/form_union_with_empty",
+  "records": [
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 7, 8, 9, 13]
+    },
+    {
+      "key": "filled",
+      "kind": "value",
+      "value": [4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bb4ed09432aeb19a20fc9f07cf5821aeb585e157dc05ed3883f6f6c9150f9b4"
+}

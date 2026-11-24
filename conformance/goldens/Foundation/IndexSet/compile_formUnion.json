@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/compile_formUnion",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d6fbda81bc7aadf103fdcf24b15027be080a4d42bf1663652a88d030f39dfdc"
+}

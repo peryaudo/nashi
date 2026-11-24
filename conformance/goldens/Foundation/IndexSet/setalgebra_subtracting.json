@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/setalgebra_subtracting",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [1, 4, 7, 8, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e0775ae0da62e286c15af8e950a9bd14ebfc0a3e4c0e5f9d6dafecc583e3ca5"
+}

@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/IndexSet/remove_range_splits",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 3],
+        [6, 10]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91cd31c37ced62ddb87362016cb014b27c11354a187000623b76cc90345e95eb"
+}

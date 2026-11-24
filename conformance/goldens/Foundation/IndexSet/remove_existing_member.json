@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/remove_existing_member",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 8, 9, 13]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72786c5e265e668f379497f612cf91597aca64f1b6e94d4a4c3dc87869188f6f"
+}

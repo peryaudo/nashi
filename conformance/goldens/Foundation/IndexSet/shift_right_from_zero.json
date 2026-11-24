@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/shift_right_from_zero",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [11, 12, 13, 14, 17, 18, 19, 23]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f505c9ed56d941e7379d6817a69da1d237c96667dc6a9d1f40a3a4660cd672a"
+}

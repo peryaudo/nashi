@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/filtered_in_closed_basic",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [4, 7, 8, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "311e1a441000be34ee933a444210ec64d87806a35978a7f22ae3c7a108aa6645"
+}

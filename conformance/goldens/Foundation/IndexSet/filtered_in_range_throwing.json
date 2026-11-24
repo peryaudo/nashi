@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/filtered_in_range_throwing",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0b9763c9148dc4b1b6e6edfd01fc469bf57f7d476a8d76400b31ce9e8a32e5f"
+}

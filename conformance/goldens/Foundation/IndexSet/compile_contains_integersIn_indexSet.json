@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/compile_contains_integersIn_indexSet",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df621fe50432362eeafba10574e3a0255424ba7036327ccb25bb2c3b3098545c"
+}

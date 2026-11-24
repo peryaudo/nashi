@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/compile_intersects_integersIn_generic",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93673dc5461267188bec50db4debdf0d47075df1a09f3eebba366ac432d1e771"
+}

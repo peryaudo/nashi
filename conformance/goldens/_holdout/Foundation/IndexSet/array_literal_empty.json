@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/array_literal_empty",
+  "records": [
+    {
+      "key": "isEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsInit",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9cecda8d16ec2b88eeb9524f1db8442f9fb907eb22829445b7e64b5ba4fe13c9"
+}

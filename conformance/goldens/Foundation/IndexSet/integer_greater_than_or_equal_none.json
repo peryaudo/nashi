@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexSet/integer_greater_than_or_equal_none",
+  "records": [
+    {
+      "key": "past",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "emptySet",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "079ffc240005af3ade79207dfca28159e27338da67fbac442998f6755f1b1fa9"
+}

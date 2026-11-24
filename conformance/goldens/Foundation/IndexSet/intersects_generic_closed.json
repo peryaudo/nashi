@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/intersects_generic_closed",
+  "records": [
+    {
+      "key": "reachesMember",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gapOnly",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f125f42df07e5c4cd79f57535dc2d1a6855475225adc7d99ce2267bbbc70dc96"
+}

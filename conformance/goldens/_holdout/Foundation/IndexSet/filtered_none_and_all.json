@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/filtered_none_and_all",
+  "records": [
+    {
+      "key": "none",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "all",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f642eec4426adcf1918da8ef5580aba4dac13c29cf0fb3871886a80f3e6618a2"
+}

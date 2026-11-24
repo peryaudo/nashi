@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/count_in_range_empty_range",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6796855fb00981ad4a92ef3ff477472d6e8bef00f991599156a660a3b57de79a"
+}

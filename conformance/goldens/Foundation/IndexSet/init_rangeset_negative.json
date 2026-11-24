@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/init_rangeset_negative",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "950912983ca3470f5b792ed48c145ae00803fa696c4f3a9950ba3ff641fe4500"
+}

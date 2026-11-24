@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/integer_greater_than_non_member",
+  "records": [
+    {
+      "key": "gap",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "belowFirst",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ecf6e3e4e34e8a81d67cbcd85ce87a8062b4dee907563a3f837d376d6e56fbb"
+}

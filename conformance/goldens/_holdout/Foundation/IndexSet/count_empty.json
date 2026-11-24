@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/count_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af30448893565f3b6d8bdcf99a1e1bab317fb1d498b17816e189cb56c2993d0d"
+}

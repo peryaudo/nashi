@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/remove_all_then_insert",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7b916f12925f32b821064a66cedf08f1eebd3de7cc7bcead908304c05d9c6d1"
+}

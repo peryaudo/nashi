@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/setalgebra_is_disjoint",
+  "records": [
+    {
+      "key": "gapOnly",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sharesOne",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cb950fdaed745655d8b8bae8c1a4c5ead57f1b72272d3681a2948ef7a11f705"
+}

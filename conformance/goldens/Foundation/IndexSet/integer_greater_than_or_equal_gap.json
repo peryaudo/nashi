@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/integer_greater_than_or_equal_gap",
+  "records": [
+    {
+      "key": "gap",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca9bbbb365698fcaa39d8a1ca872139ab5e69ac5452b1bfe58084d3b14e65b24"
+}

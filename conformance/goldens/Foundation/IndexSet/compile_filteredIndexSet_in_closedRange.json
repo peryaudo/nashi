@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/compile_filteredIndexSet_in_closedRange",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebd34d1ed0818349cb3650f3e4900e474ca1116eff8ecf3f69605a95114a7ceb"
+}

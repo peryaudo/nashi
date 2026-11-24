@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/compile_count_in_range",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11bb45b37244ad645c5fe3ca21ce537caa6dc3c5dde75d62763c75ea746feadf"
+}

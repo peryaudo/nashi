@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/contains_index_set_self",
+  "records": [
+    {
+      "key": "self",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "superset",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa54e986ca11effdb330464f626dae225c383a443800ac11e9c01d159a0b7584"
+}

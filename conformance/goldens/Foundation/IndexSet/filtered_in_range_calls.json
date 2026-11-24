@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/filtered_in_range_calls",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [3, 4, 7, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4db85f15f72f2234412078e2b2ea77d7e5188cafb95397b3c7a25a18fd2d8eed"
+}

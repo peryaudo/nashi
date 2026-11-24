@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexSet/union_with_empty",
+  "records": [
+    {
+      "key": "right",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "left",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45913743cc9d86747bb7b2e0f1d1f64fe6d5c1dbef332350be235c5b6a69043a"
+}

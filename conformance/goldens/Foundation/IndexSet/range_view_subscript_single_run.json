@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/range_view_subscript_single_run",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [4, 9]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc63be72eec5d1bd5127012be31b25e012fab531ce9f97202b971775d916c96d"
+}

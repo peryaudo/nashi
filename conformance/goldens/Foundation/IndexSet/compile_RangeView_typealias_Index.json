@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/compile_RangeView_typealias_Index",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2679e284b7c6db9c5784b129ceba8abb91e2a54bed4640dd739fc9c1a7378527"
+}

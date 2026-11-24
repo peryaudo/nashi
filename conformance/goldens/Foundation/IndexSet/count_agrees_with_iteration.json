@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/count_agrees_with_iteration",
+  "records": [
+    {
+      "key": "iterated",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e092b3385fc87f882c508c4046a1be77cda45778c90fddc17aafa3cdd073b99"
+}

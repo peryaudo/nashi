@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/IndexSet/collection_min_max",
+  "records": [
+    {
+      "key": "min",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 13
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d877bd59d91dec7b5a300e0202eb761c16abcf98bdd75ba713272da24aa7e5c5"
+}

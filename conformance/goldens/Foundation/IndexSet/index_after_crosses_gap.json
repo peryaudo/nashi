@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/index_after_crosses_gap",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a0e425ca7f8135909cf5d518d310601aa7352104db78a02b3aff17b23be14bb"
+}

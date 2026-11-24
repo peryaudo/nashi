@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/IndexSet/intersection_clips_ranges",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [3, 5],
+        [7, 9]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6de280323a79d6dd995dea8b1d6eb63e9191e442e2f99e1601320c08442ed630"
+}

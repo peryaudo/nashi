@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/range_view_index_after",
+  "records": [
+    {
+      "key": "step",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [7, 10]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c82b7395d7f1403c40f92ef07d7d0e29b57ce676c7684412c4e822dcb1d36f9"
+}

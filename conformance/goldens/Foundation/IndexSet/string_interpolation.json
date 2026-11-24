@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/string_interpolation",
+  "records": [
+    {
+      "key": "interpolated",
+      "kind": "value",
+      "value": "3 indexes"
+    },
+    {
+      "key": "sameAsDescription",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecba533033ce45d1f239c7b00b8ed57b2c5ab07ff4fad73a18f92f11c042c5ad"
+}

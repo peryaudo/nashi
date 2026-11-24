@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/remove_closed_matches_half_open",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [1, 2, 9, 13]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a24c1e61c23aed4f9136c8d2a4585d7321bae8a140a49a8699cd21a6d0e7dff"
+}

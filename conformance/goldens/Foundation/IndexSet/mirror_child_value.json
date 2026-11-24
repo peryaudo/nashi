@@ -1,0 +1,47 @@
+{
+  "probe": "Foundation/IndexSet/mirror_child_value",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isRangeArray",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rangeArray",
+      "kind": "value",
+      "value": [
+        [1, 5],
+        [7, 10],
+        [13, 14]
+      ]
+    },
+    {
+      "key": "isClosedRangeArray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "closedRangeArray",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "isRangeView",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rangeView",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "111177da20230a1223ee9bf90c907a000ccbf0dde3d9dc5e5a23a85012beb242"
+}

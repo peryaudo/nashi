@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/intersection_disjoint",
+  "records": [
+    {
+      "key": "disjoint",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "withEmpty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74ab90fa0eb7db733ac943d1337d7dc6a893f0fb70725435ee8e9077d410b8e0"
+}

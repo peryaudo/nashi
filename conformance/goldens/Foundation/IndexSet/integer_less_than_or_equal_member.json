@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/integer_less_than_or_equal_member",
+  "records": [
+    {
+      "key": "member",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 13
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73d5ce1c1e649cae3d52b5210c8da0db548ec2f64b301f77268abd4dd311eb5c"
+}

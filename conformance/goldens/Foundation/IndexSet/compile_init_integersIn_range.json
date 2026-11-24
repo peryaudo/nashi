@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/compile_init_integersIn_range",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49aa91b9fb345aa3001ae1f6617150b0b70f16a1f12f580e1d35c902f7498c4f"
+}

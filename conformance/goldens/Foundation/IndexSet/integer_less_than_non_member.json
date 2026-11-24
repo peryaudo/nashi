@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/integer_less_than_non_member",
+  "records": [
+    {
+      "key": "gap",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "past",
+      "kind": "value",
+      "value": 13
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ed43167e3280ef2e18d339912141c219d3057e8e28495efbc8a962a94aacf7b"
+}

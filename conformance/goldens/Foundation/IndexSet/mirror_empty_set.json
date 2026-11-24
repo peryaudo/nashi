@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/mirror_empty_set",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["ranges"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "228b7f670aa970db1465ccaa4d8d125c5f1137b372715f77eccb6d446d17eb9a"
+}

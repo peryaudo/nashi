@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/init_generic_partial_through",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f2f899728888da0cd2f759f21a826746b726fbe755a5ce6fa81cf607528d758"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/is_empty_basic",
+  "records": [
+    {
+      "key": "isEmpty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e619c770d9292f7a173cf4978f6ae6a68e23e17f97c2abc861c83e0ea16f3ca1"
+}
