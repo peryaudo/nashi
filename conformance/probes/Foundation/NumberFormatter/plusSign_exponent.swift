@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+func probe_Foundation_NumberFormatter_plusSign_exponent(_ r: Recorder) {
+    let f = NumberFormatter()
+    f.locale = Locale(identifier: "en_US")
+    f.positiveFormat = "0.0E+0"
+    f.plusSign = "p"
+    r.record("string", f.string(from: 12345))
+}
