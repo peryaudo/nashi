@@ -15,6 +15,16 @@ main inside the dedicated worktree .worktrees/merge-queue. There, in order:
      module has a target in Package.swift. --baseline without --area is a usage error.
 Only then is main fast-forwarded. Requests are serialized by a lock; a rejection leaves main untouched.
 
+A unit that passed the gate of its area takes the record of what passes onto main with it
+(PROMPT.md §2.3 item 4: the ratchet is checked against conformance/PASSING.txt of main). After the
+gate the queue has the comparator write that record in its worktree, `tools/conform --record
+--holdout` over every probe (the lists of passing probes of both sets and conformance/STATUS.json;
+written by the comparator only, PROMPT_AMENDMENTS.md item 15), has tools/readme-status bring the
+status block of README.md up to date with it, and commits exactly those files on top of the unit.
+That commit names no unit, so harness/item never takes it for a unit's work. The result says
+"recorded": whether such a commit was made. What an attempt that did not merge left of these files
+in the queue's worktree is put back to the committed state before the next attempt.
+
 Uncommitted files in the shard (modified, staged, or untracked and not ignored) belong to other units
 still at work. They never reach main, because only commits are replayed, so the unit is judged
 whenever none of them lies on a path its commits touch; when one does, the request is refused.
@@ -32,7 +42,8 @@ The result carries "status" (PROMPT_AMENDMENTS.md item 17):
             tools/conform closed with exit code 1);
   lost      the unit was not failed by any judge: the request was refused before judging, git
             failed, the gate gave no verdict (tools/conform exited with anything but 0 or 1: it
-            refused the request, or the probes could not be built or run), or main could not be
+            refused the request, or the probes could not be built or run), the record of the
+            passing probes could not be written or committed, or main could not be
             fast-forwarded. It does not count as a failure.
 "judged" tells whether the judges ran to a verdict. A lost reason starts with "not judged (lost): ".
 Exit codes: 0 merged, 1 not merged (sendback or lost), 2 usage.
@@ -178,6 +189,61 @@ def sendback(reason, detail=None):
     return result
 
 
+RECORD_FILES = ("conformance/PASSING.txt", "conformance/goldens/_holdout/PASSING.txt", "conformance/STATUS.json")
+README = "README.md"
+MILESTONE = re.compile(r"^Current milestone: (M\d+)", re.M)
+
+
+def discard_record(mq):
+    """Puts the record and the README of the queue's worktree back to what its HEAD holds: what is
+    there otherwise was written for an attempt that did not merge, and is the record of no main."""
+    for path in RECORD_FILES + (README,):
+        if git(mq, "cat-file", "-e", "HEAD:" + path, check=False).returncode == 0:
+            git(mq, "checkout", "-q", "HEAD", "--", path)
+        elif path != README:
+            git(mq, "rm", "-q", "--cached", "--ignore-unmatch", "--", path)
+            if os.path.lexists(os.path.join(mq, path)):
+                os.unlink(os.path.join(mq, path))
+
+
+def record(mq, item, area):
+    """Has the comparator write the record of the tree that passed the gate and commits it in the
+    queue's worktree. Returns (whether a commit was made, None), or (False, the lost result)."""
+    run = subprocess.run([os.path.join(mq, "tools", "conform"), "--record", "--holdout"], cwd=mq, text=True, capture_output=True)
+    # 0 and 1 are verdicts on the probes of the whole tree, written either way; an area merged
+    # through the baseline gate has probes that fail, so 1 is no verdict on this unit.
+    if run.returncode not in (0, 1):
+        return False, lost("the unit passed the judges, but the comparator did not write the record of the passing probes: "
+                           "tools/conform --record --holdout exited with status %d" % run.returncode, (run.stdout + run.stderr)[-4000:])
+    missing = [path for path in RECORD_FILES if not os.path.isfile(os.path.join(mq, path))]
+    if missing:
+        return False, lost("the unit passed the judges, but tools/conform --record --holdout left no %s" % ", ".join(missing),
+                           (run.stdout + run.stderr)[-4000:])
+    status = subprocess.run([os.path.join(mq, "tools", "readme-status")], cwd=mq, text=True, capture_output=True)
+    if status.returncode != 0:
+        return False, lost("the unit passed the judges, but tools/readme-status could not bring README.md up to date with the record "
+                           "(exit status %d)" % status.returncode, (status.stdout + status.stderr)[-4000:])
+    paths = RECORD_FILES + (README,)
+    changed = git(mq, "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all", "--", *paths).stdout
+    changed = [entry[3:] for entry in changed.split("\0") if entry]
+    if not changed:
+        return False, None
+    with open(os.path.join(mq, "PROGRESS.md"), encoding="utf-8") as f:
+        milestone = MILESTONE.search(f.read())
+    if not milestone:
+        raise RuntimeError("PROGRESS.md names no current milestone, so the commit of the record has no subject")
+    message = ("[%s][conformance] Record what the comparator judged on main\n\n"
+               "The lists of passing probes and STATUS.json as tools/conform --record\n"
+               "--holdout wrote them after the unit %s passed the gate of\n%s, and the status block of README.md that\n"
+               "tools/readme-status made from them. Committed by harness/merge-request\n"
+               "so that the ratchet of PROMPT.md 2.3 item 4 is checked on main.\n" % (milestone.group(1), item, area))
+    git(mq, "add", "--", *changed)
+    done = subprocess.run(["git", "-C", mq, "commit", "-q", "-F", "-", "--"] + changed, input=message, text=True, capture_output=True)
+    if done.returncode != 0:
+        raise RuntimeError("the record of the passing probes could not be committed: %s" % (done.stderr.strip() or done.stdout.strip()))
+    return True, None
+
+
 def attempt(root, wt, item, reviewers, area, baseline=False):
     mq = os.path.join(root, ".worktrees", "merge-queue")
     unmerged = unmerged_commits(wt)
@@ -210,6 +276,7 @@ def attempt(root, wt, item, reviewers, area, baseline=False):
         return lost("the root worktree is not on main")
     if not os.path.isdir(mq):
         git(root, "worktree", "add", "-q", "--detach", mq, "main")
+    discard_record(mq)
     if git(mq, "status", "--porcelain", "--untracked-files=no").stdout.strip():
         git(mq, "cherry-pick", "--abort", check=False)
         if git(mq, "status", "--porcelain", "--untracked-files=no").stdout.strip():
@@ -223,6 +290,7 @@ def attempt(root, wt, item, reviewers, area, baseline=False):
         return lost("the unit's commits do not apply to main on their own (conflict, or they depend on another unit's unmerged work); "
                     "ask again after the other units of the run have merged",
                         (pick.stdout + pick.stderr)[-2000:])
+    recorded = False
     files = [f for f in git(mq, "diff", "--name-only", "--no-renames", "-z", "main", "HEAD").stdout.split("\0") if f]
     critical = critical_files(root, files)
     if not files:
@@ -244,6 +312,9 @@ def attempt(root, wt, item, reviewers, area, baseline=False):
             return lost("%s gave no verdict for %s: tools/conform exited with status %d (2: the request or the conformance "
                         "tree cannot be used; 3: the probes could not be built or run; anything else: it did not finish)"
                         % (name, area, gate.returncode), (gate.stdout + gate.stderr)[-4000:])
+        recorded, failure = record(mq, item, area)
+        if failure:
+            return failure
     merged_sha = git(mq, "rev-parse", "HEAD").stdout.strip()
     ff = git(root, "merge", "-q", "--ff-only", merged_sha, check=False)
     if ff.returncode != 0:
@@ -251,7 +322,13 @@ def attempt(root, wt, item, reviewers, area, baseline=False):
     sync = git(wt, "merge", "-q", "--no-edit", "main", check=False)
     if sync.returncode != 0:
         git(wt, "merge", "--abort", check=False)
-    return {"merged": True, "status": "merged", "judged": True, "reason": "merged", "main": merged_sha, "commits": len(commits), "shard_synced": sync.returncode == 0}
+        unsynced = (sync.stdout + sync.stderr)[-2000:]
+    result = {"merged": True, "status": "merged", "judged": True, "reason": "merged", "main": merged_sha, "commits": len(commits),
+              "recorded": recorded, "shard_synced": sync.returncode == 0}
+    if sync.returncode != 0:
+        # Merged all the same; the usual cause is a file in the shard that main now tracks.
+        result["detail"] = "main could not be merged back into the shard:\n" + unsynced
+    return result
 
 
 def main():
