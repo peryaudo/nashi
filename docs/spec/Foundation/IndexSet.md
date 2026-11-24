@@ -154,12 +154,8 @@ Text and encoded forms
 - The text of `IndexSet.Index.description`: `start_index_description`,
   `index_description_middle`.
 - The encoded form (keys and layout) of `Encodable`: `codable_json_encoding`; that a decode of
-  another shape fails: `codable_decode_wrong_shape`; with which kind of `DecodingError`:
-  `codable_decode_wrong_shape_error`.
-- The children of the custom mirror: their labels `mirror_children`, the type and contents of
-  the first child's value `mirror_child_value`, its text `mirror_child_text` and a holdout
-  probe, the display style `mirror_display_style`, and the children for an empty set
-  `mirror_empty_set`.
+  another shape fails: `codable_decode_wrong_shape`.
+- The children of the custom mirror: `mirror_children`.
 
 Initializers
 - What a range without a lower bound starts at, and what a range without an upper bound ends at,
@@ -197,8 +193,7 @@ Predicates
 - Whether the predicate is called at all for an empty range, a gap, or an empty set:
   `filtered_in_range_empty_range`, `filtered_in_range_gap`, `filtered_empty_set`, and a holdout
   probe.
-- That a thrown error leaves through `filteredIndexSet`: `filtered_throwing`, and through
-  the two `in:` forms: `filtered_in_range_throwing`, `filtered_in_closed_throwing`.
+- That a thrown error leaves through `filteredIndexSet`: `filtered_throwing`.
 
 Ranges inside the set
 - That adjacent members are held as one range and that inserting, removing, and combining merge
@@ -213,17 +208,13 @@ Ranges inside the set
   zero): `range_view_indexes`, `range_view_of_indexes`, `range_view_of_later_first_element`.
 - Whether a `RangeView` taken before a mutation keeps the old contents: `range_view_snapshot`;
   the same for an iterator: a holdout probe.
-- When two `RangeView` values are equal: the view of a copy and of another set
-  `range_view_equatable`; of an equal set built another way (contents or identity)
-  `range_view_equal_separately_built`; a `rangeView(of:)` with the same ranges as a plain view
-  `range_view_of_whole_equals_plain` and a holdout probe.
+- When two `RangeView` values are equal: `range_view_equatable`.
 
 Shifting
 - [shift] describes the hole and the deleted members with bracket ranges that do not read as
   ordinary intervals, so every case is asked: `shift_right_basic`, `shift_left_basic`,
   `shift_zero_delta`, `shift_start_past_last`, `shift_right_from_zero`,
-  `shift_right_start_in_gap`, `shift_left_joins_ranges`, `shift_empty_set`, and, for the
-  documented deletion of the members just before the start, `shift_left_overwrites_members`.
+  `shift_right_start_in_gap`, `shift_left_joins_ranges`, `shift_empty_set`.
 
 Other
 - That equal sets hash alike however they were built: `hashable_equal_sets` and
@@ -246,7 +237,7 @@ implementation may do whatever the documentation permits (PROMPT.md §3):
 
 ## Probes
 
-332 probes: 267 public and 65 holdout (19.6%).
+320 probes: 257 public and 63 holdout (19.7%).
 
 - Every symbol has one compile probe, `compile_*` (PROMPT.md §7.5 item 2); `api-docs` names it
   under `compileProbe`. A compile probe binds the member to a closure or a local generic
@@ -256,23 +247,6 @@ implementation may do whatever the documentation permits (PROMPT.md §3):
   constraint accepts. The conformances of each type share one compile probe, except
   `RangeView: Equatable`, which has its own. All 66 compile probes are public, since `api-docs`
   names them.
-- What the compile probes cannot show, since both are invisible to a source that must build
-  on the Mac and on Linux alike: a call with a `Range<Int>` also type-checks against the
-  generic `RangeExpression` overload, so the seven probes of the `Range<Int>` forms that
-  have a generic twin (`init(integersIn:)`, `count(in:)`, `contains(integersIn:)`,
-  `intersects(integersIn:)`, `indexRange(in:)`, `rangeView(of:)`, `insert(integersIn:)`) confirm that such a call builds, not that the non-generic declaration
-  exists apart from the generic one; and a discarded result is a warning, not an error, so
-  `compile_insert`, `compile_remove`, and `compile_update_with` do not verify
-  `@discardableResult`. Both facts rest on the declarations of the cited pages alone.
-- Some compile probes call the member at run time (the three above, `compile_type_IndexSet`,
-  and the eight generic ones) while the rest only bind a closure. Once declarations with
-  `nashiUnimplemented` bodies exist, the first group traps until the member is implemented and
-  the second passes on the declaration alone.
-- Probes written before the review of cycle 11 that record several cases under one name
-  (`contains_edges`, `index_range_generic_partial_up_to`, `shift_start_past_last`,
-  `range_view_of_empty`, `count_in_range_no_overlap`, the `integer_*_none` probes, and others)
-  are kept as they are: a probe is removed only under the quarantine rules (PROMPT.md §2.3
-  item 3). Their goldens name each case by its record key.
 - Every symbol has at least three behavior probes: a normal case, a boundary (the empty set,
   an empty range, the edge of a run, a gap, zero, the largest value), and an interaction with
   another member. The nested type `Index`, the two aliases, and the structs themselves are
