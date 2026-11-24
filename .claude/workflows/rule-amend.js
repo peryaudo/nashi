@@ -1,7 +1,7 @@
 export const meta = {
   name: 'rule-amend',
   description: 'Turn review findings that recurred five or more times into one-sentence RULEBOOK rules, reviewed by two reviewers',
-  whenToUse: 'When harness/review-findings.jsonl holds a kind of finding five or more times. args: {milestone, shardDir, id, findingsLog}; id names this run, e.g. rule-amend-7. Result statuses: merged; sendback (judged and failed, counts as a failure, and reverted: when the result has reverted false, harness/item revert did not succeed and revertProblem says what to run in the shard before the item runs again); lost (an agent gave no usable answer: not judged, the item stays queued); no-change (no finding needed a rule: nothing was committed); refused (harness/merge-request refused the unit without judging it: its commits stay in the shard, it is not a failure and never recorded as merged, and running the workflow again does not clear it: follow harness/CYCLE.md step 7).',
+  whenToUse: 'When harness/review-findings.jsonl holds a kind of finding five or more times. args: {milestone, shardDir, id, findingsLog}; id names this run, e.g. rule-amend-7. Result statuses: merged; sendback (judged and failed, counts as a failure, and reverted: when the result has reverted false, harness/item revert is not known to have succeeded, the commits of the unit may still be in the shard, and the item must not run again until what revertProblem says has been done there); lost (an agent gave no usable answer: not judged, the item stays queued, and a run lost after it committed is reverted: when the result has reverted false, the same holds as for a sendback, and the item must not run again until what revertProblem says has been done in the shard); no-change (no finding needed a rule: nothing was committed); refused (harness/merge-request refused the unit without judging it: its commits stay in the shard, it is not a failure and never recorded as merged, and running the workflow again does not clear it: follow harness/CYCLE.md step 7).',
   phases: [{ title: 'Amend' }, { title: 'Review' }, { title: 'Finalize' }, { title: 'Judge' }],
 }
 
@@ -83,13 +83,18 @@ const REVERT = {
 const revertPrompt = unit => `cd ${args.shardDir} and run: harness/item revert ${unit}; echo "exit=$?". Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line, and put everything else it printed in detail. Do not use any other git command, do not edit anything, and do not retry.`
 // {reverted: true}, or {reverted: false, revertProblem} when the revert is not known to have
 // succeeded: the unit's commits may then still be in the shard, where a later run of the same id
-// would take them for its own.
+// would take them for its own. revertProblem says what clears that. For a revert that harness/item
+// could not make it is not the same command again, which fails the same way.
 function revertOutcome(unit, answer) {
-  const clear = `run harness/item revert ${unit} in the shard before the item runs again`
-  if (!answer) return { reverted: false, revertProblem: `the helper that runs harness/item revert ${unit} gave no answer, so the unit's commits may still be in the shard; ${clear}` }
+  const command = `harness/item revert ${unit}`
+  const until = `so the unit's commits may still be in the shard; do not run the item again until ${command}, run in the shard, has exited with status 0`
+  const stuck = `as things are it stops at the same commit every time, after first reverting the reverts it already made, so first undo in the shard what is in the way of the commit it names (a later commit of another unit on the same lines, RULEBOOK R40, or uncommitted changes to the same files) and then run it once more`
+  const once = `Run it once: after a revert that had succeeded it reverts that revert and makes it again, which leaves the same files; when it exits with status 1 and prints "could not revert", ${stuck}`
+  if (!answer) return { reverted: false, revertProblem: `the helper that runs ${command} gave no answer, ${until}. ${once}` }
   if (answer.exitStatus !== 0) {
-    const printed = typeof answer.detail === 'string' && answer.detail ? `: ${answer.detail}` : ''
-    return { reverted: false, revertProblem: `harness/item revert ${unit} did not exit with status 0 (relayed: ${JSON.stringify(answer.exitStatus)}), so the unit's commits may still be in the shard; ${clear}${printed}` }
+    const printed = typeof answer.detail === 'string' && answer.detail ? `. It printed: ${answer.detail}` : ''
+    const next = answer.exitStatus === 1 ? `Do not simply run it again: ${stuck}` : once
+    return { reverted: false, revertProblem: `${command} did not exit with status 0 (relayed: ${JSON.stringify(answer.exitStatus)}), ${until}. ${next}${printed}` }
   }
   return { reverted: true }
 }
