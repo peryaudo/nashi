@@ -41,6 +41,9 @@ parentheses is where the rule comes from.
 - R27. Put about one probe in five into `conformance/holdout/`, chosen so that the holdout covers the same behaviors as the public set (§7.4).
 - R28. Treat an oracle build error as proof that the probe has an API name or type wrong, and correct `api-docs` from the diagnostic (§7.2).
 - R29. Call only public, documented APIs from probes (§2.1.1).
+- R59. For every "Unspecified" item of the spec memo, write a public probe whose inputs make the answers the memo leaves open come out differently and which records the value that tells them apart, so that the golden settles the item (trial findings of cycle 11, §7.6).
+- R60. Give every behavior a holdout probe observes a public probe that observes the same behavior with other inputs, and state in the memo only the holdout coverage that the files show, so that the holdout never holds the only answer to an item (trial findings of cycle 11, §7.4).
+- R61. In a baseline area write only the spec memo, the `api-docs` entries, the probes, and their goldens, and nothing under `Sources/` (PROMPT_AMENDMENTS item 24).
 
 ## Working together
 
