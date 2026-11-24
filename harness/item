@@ -25,9 +25,12 @@
 # undoes nothing, and the commit that one names is reverted anew. Each revert is worked out without touching the index or the
 # working tree and then taken by a fast-forward, so a revert that cannot be made leaves the commits
 # made so far and nothing in progress.
+# api-docs/<Module>.json is merged by the driver tools/api-docs-merge (.gitattributes), so a revert
+# takes out the entries the commit added and leaves those other units appended after them; revert
+# defines the driver in the repository's configuration before it works anything out.
 # Exit status of revert: 0 when nothing of the unit is left to undo; 1 with "could not revert" when
 # the commit it names cannot be undone as the shard stands, or a "Revert:" commit of the unit cannot
-# be read; 3 when git itself failed.
+# be read; 3 when git itself failed or the merge driver could not be registered.
 set -euo pipefail
 cmd="${1:-}"
 id="${2:-}"
@@ -74,6 +77,11 @@ case "$cmd" in
     git show --stat --patch --format='commit %h%n%s%n' "${commits[@]}"
     ;;
   revert)
+    # api-docs/<Module>.json is merged by entries (.gitattributes); the driver's definition is not versioned.
+    if ! "$(dirname "${BASH_SOURCE[0]}")/../tools/api-docs-merge" --register; then
+      echo "item: the merge driver of api-docs (tools/api-docs-merge --register) could not be registered" >&2
+      exit 3
+    fi
     # position: where a "Revert:" commit of the unit stands, oldest first, counted from 1.
     declare -A position=() names=() cancelled=() undone=()
     for (( i=0; i<${#reverts[@]}; i++ )); do

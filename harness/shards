@@ -4,11 +4,17 @@
 # Usage: harness/shards init | sync | status | path <n> | clean-caches
 set -euo pipefail
 . "$(dirname "$0")/env.sh"
+api_docs_merge="$(cd "$(dirname "$0")/../tools" && pwd)/api-docs-merge"
 cd "$NASHI_ROOT"
 count=$(python3 -c "import json;print(json.load(open('harness/concurrency.json'))['shards'])")
 
 case "${1:-status}" in
   init)
+    # The merge driver .gitattributes names for api-docs/*.json; its definition is not versioned.
+    if ! "$api_docs_merge" --register; then
+      echo "shards: the merge driver of api-docs (tools/api-docs-merge --register) could not be registered" >&2
+      exit 1
+    fi
     for i in $(seq 0 $((count - 1))); do
       dir=".worktrees/shard-$i"
       if [ ! -d "$dir" ]; then

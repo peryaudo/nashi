@@ -1,0 +1,308 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Git merge driver of api-docs/<Module>.json (PROMPT.md §7.5): merges by entries, not by lines.
+
+Usage:
+  tools/api-docs-merge <base> <ours> <theirs> [<path>]   what git hands a merge driver (%O %A %B %P)
+  tools/api-docs-merge --register                        define the driver in this repository
+
+Every area of a module appends its entries at the end of the one array `symbols`, so a line merge
+reports a conflict whenever two areas touch the file. This driver merges the three documents by
+the entries of `symbols` and writes the result to <ours>. .gitattributes names it for
+api-docs/*.json; its definition is not versioned, so harness/shards init, harness/merge-request, and
+harness/item revert set it with --register before they merge.
+
+An entry is identified by its `name`, `kind`, and `declaration`, together with its `where` clause
+when it has one (two overloads of an operator differ in nothing else). For each identity, with the
+entry of the base, of ours, and of theirs (or none):
+  both sides hold the same entry, or both hold none   that is the result;
+  one side holds what the base holds                  the other side's is the result (its change,
+                                                      its addition, or its removal);
+  anything else                                       a conflict: the entry was changed differently
+                                                      on the two sides, changed on one and removed
+                                                      on the other, or added differently by both.
+The result holds ours' entries in ours' order, then those only theirs added, in theirs' order. Two
+entries are the same when their keys, the order of the keys, and the values are. Theirs moving
+entries the base holds, in a way ours did not, is a conflict too: the result follows ours' order
+and would drop the move. A top-level key other than `symbols` that differs between ours and theirs
+is a conflict.
+
+An empty <base> is how git says that the file has no common ancestor (both sides added it): no
+entry is then taken for removed.
+
+The result is written as the spec authors write the file: 2-space indent, the keys of every object
+in their order, a final newline, and non-ASCII characters as <ours> has them (as they are, or as
+\\u escapes; when <ours> has none, as <theirs> has them). <ours> and <theirs> must already be in
+that form, so that a merge changes no line but those of the entries it merges.
+
+Exit status:
+  0  merged; <ours> holds the result.
+  1  conflict; <ours> is left as it was and every conflict is named on standard error. Git then
+     records the path as unmerged, as after any conflict.
+  2  usage, or an input that is not such a document (not a regular file, not UTF-8, not JSON, a
+     key twice in one object, no `symbols` array, an entry without the identifying keys, two
+     entries of one identity, not in the written form); <ours> is left as it was.
+  3  the driver itself failed (a file could not be read or written, git failed).
+"""
+import json
+import os
+import shlex
+import stat
+import subprocess
+import sys
+import tempfile
+
+DRIVER = "nashi-api-docs"
+IDENTITY = ("name", "kind", "declaration")
+OPTIONAL_IDENTITY = ("where",)
+
+
+class Malformed(Exception):
+    """An input is not a document this driver merges."""
+
+
+class Failed(Exception):
+    """The driver could not do its work."""
+
+
+def no_duplicate_keys(pairs):
+    seen = {}
+    for key, value in pairs:
+        if key in seen:
+            raise ValueError("the key %s appears twice in one object" % json.dumps(key))
+        seen[key] = value
+    return seen
+
+
+def not_a_number(text):
+    raise ValueError("%s is not a JSON number" % text)
+
+
+def finite(text):
+    value = float(text)
+    if value in (float("inf"), float("-inf")):
+        raise ValueError("the number %s is out of range" % text)
+    return value
+
+
+def written(document, ascii_only):
+    """The bytes of the document in the form the spec authors write."""
+    return (json.dumps(document, indent=2, ensure_ascii=ascii_only, allow_nan=False) + "\n").encode("utf-8")
+
+
+def same(entry):
+    """What two entries must share to be the same entry: keys, their order, values, and the types of the values."""
+    return json.dumps(entry, ensure_ascii=True, allow_nan=False)
+
+
+class Side:
+    """One of the three documents: its top-level keys, its entries by identity in their order,
+    and how it writes non-ASCII characters (None when it has none)."""
+
+    def __init__(self, role, path, shown, may_be_absent=False, must_be_written=True):
+        self.label = "%s (%s, %s)" % (shown, role, path) if shown else "%s (%s)" % (path, role)
+        self.role = role
+        raw = self.read(path)
+        self.entries = {}
+        self.top = {}
+        self.ascii_only = None
+        if may_be_absent and raw == b"":
+            self.absent = True
+            return
+        self.absent = False
+        try:
+            text = raw.decode("utf-8")
+        except UnicodeDecodeError as error:
+            raise Malformed("%s: not UTF-8: %s" % (self.label, error))
+        try:
+            document = json.loads(text, object_pairs_hook=no_duplicate_keys, parse_constant=not_a_number, parse_float=finite)
+        except (ValueError, RecursionError) as error:
+            raise Malformed("%s: not JSON: %s" % (self.label, error or type(error).__name__))
+        if not isinstance(document, dict):
+            raise Malformed("%s: the document is not an object" % self.label)
+        symbols = document.get("symbols")
+        if not isinstance(symbols, list):
+            raise Malformed("%s: the document has no array `symbols`" % self.label)
+        for index, entry in enumerate(symbols):
+            identity = self.identity(index, entry)
+            if identity in self.entries:
+                raise Malformed("%s: two entries of `symbols` have the identity %s" % (self.label, describe(identity)))
+            self.entries[identity] = entry
+        self.top = {key: value for key, value in document.items() if key != "symbols"}
+        self.keys = list(document)
+        try:
+            forms = [ascii_only for ascii_only in (False, True) if written(document, ascii_only) == raw]
+        except (ValueError, RecursionError) as error:
+            raise Malformed("%s: the document cannot be written again: %s" % (self.label, error or type(error).__name__))
+        if must_be_written and not forms:
+            raise Malformed("%s: the document is not in the form the spec authors write (2-space indent, one key per line, "
+                            "non-ASCII characters either all as they are or all as \\u escapes, a final newline), so merging "
+                            "it would change lines that no side changed" % self.label)
+        self.ascii_only = forms[0] if len(forms) == 1 else None
+
+    def read(self, path):
+        try:
+            mode = os.lstat(path).st_mode
+        except OSError as error:
+            raise Failed("%s: cannot be read: %s" % (self.label, error.strerror))
+        if not stat.S_ISREG(mode):
+            raise Malformed("%s: not a regular file" % self.label)
+        try:
+            with open(path, "rb") as f:
+                return f.read()
+        except OSError as error:
+            raise Failed("%s: cannot be read: %s" % (self.label, error.strerror))
+
+    def identity(self, index, entry):
+        if not isinstance(entry, dict):
+            raise Malformed("%s: entry %d of `symbols` is not an object" % (self.label, index))
+        for key in IDENTITY:
+            if not isinstance(entry.get(key), str):
+                raise Malformed("%s: entry %d of `symbols` has no string `%s`, which identifies it" % (self.label, index, key))
+        for key in OPTIONAL_IDENTITY:
+            if key in entry and not isinstance(entry[key], str):
+                raise Malformed("%s: entry %d of `symbols` has a `%s` that is not a string" % (self.label, index, key))
+        return tuple(entry[key] for key in IDENTITY) + tuple(entry.get(key) for key in OPTIONAL_IDENTITY)
+
+
+def describe(identity):
+    named = dict(zip(IDENTITY + OPTIONAL_IDENTITY, identity))
+    return json.dumps({key: value for key, value in named.items() if value is not None}, ensure_ascii=True)
+
+
+def state(entry, base):
+    if entry is None:
+        return "removed" if base is not None else "absent"
+    if base is None:
+        return "added"
+    return "unchanged" if same(entry) == same(base) else "changed"
+
+
+def merge(base, ours, theirs):
+    """Returns (the merged document, the conflicts). The document is None when there is a conflict."""
+    conflicts = []
+    if same(ours.top) != same(theirs.top):
+        for key in sorted(set(ours.top) | set(theirs.top)):
+            if key not in ours.top or key not in theirs.top or same(ours.top[key]) != same(theirs.top[key]):
+                conflicts.append("the top-level key %s differs between ours and theirs" % json.dumps(key))
+        if not conflicts:
+            conflicts.append("the top-level keys are in a different order in ours and theirs")
+    resolved = {}
+    for identity in list(ours.entries) + [i for i in theirs.entries if i not in ours.entries] + \
+            [i for i in base.entries if i not in ours.entries and i not in theirs.entries]:
+        b, o, t = base.entries.get(identity), ours.entries.get(identity), theirs.entries.get(identity)
+        if (o is None) == (t is None) and (o is None or same(o) == same(t)):
+            resolved[identity] = o
+        elif (o is None) == (b is None) and (o is None or same(o) == same(b)):
+            resolved[identity] = t
+        elif (t is None) == (b is None) and (t is None or same(t) == same(b)):
+            resolved[identity] = o
+        else:
+            conflicts.append("the entry %s is %s in ours and %s in theirs%s" % (
+                describe(identity), state(o, b), state(t, b), "" if None in (o, t) else ", differently"))
+    shared = set(base.entries) & set(ours.entries) & set(theirs.entries)
+    order = {role: [i for i in side.entries if i in shared] for role, side in (("base", base), ("ours", ours), ("theirs", theirs))}
+    if order["theirs"] != order["base"] and order["theirs"] != order["ours"]:
+        conflicts.append("theirs moved entries the base holds, and ours does not hold them in that order")
+    if conflicts:
+        return None, conflicts
+    symbols = [resolved[i] for i in ours.entries if resolved[i] is not None]
+    symbols += [resolved[i] for i in theirs.entries if i not in ours.entries and resolved[i] is not None]
+    document = {key: (symbols if key == "symbols" else ours.top[key]) for key in ours.keys}
+    return document, []
+
+
+def replace(path, data):
+    """Puts data in place of the file in one step, so that git never reads half a result."""
+    directory = os.path.dirname(os.path.abspath(path))
+    try:
+        mode = stat.S_IMODE(os.stat(path).st_mode)
+        handle, temporary = tempfile.mkstemp(dir=directory, prefix=".api-docs-merge-")
+    except OSError as error:
+        raise Failed("%s: the result cannot be written: %s" % (path, error.strerror))
+    try:
+        with os.fdopen(handle, "wb") as f:
+            f.write(data)
+        os.chmod(temporary, mode)
+        os.replace(temporary, path)
+    except OSError as error:
+        try:
+            os.unlink(temporary)
+        except OSError:
+            pass
+        raise Failed("%s: the result cannot be written: %s" % (path, error.strerror))
+
+
+def drive(base_path, ours_path, theirs_path, shown):
+    base = Side("base", base_path, shown, may_be_absent=True, must_be_written=False)
+    ours = Side("ours", ours_path, shown)
+    theirs = Side("theirs", theirs_path, shown)
+    document, conflicts = merge(base, ours, theirs)
+    name = shown or ours_path
+    if conflicts:
+        for conflict in conflicts:
+            print("api-docs-merge: %s: conflict: %s" % (name, conflict), file=sys.stderr)
+        return 1
+    ascii_only = next((side.ascii_only for side in (ours, theirs) if side.ascii_only is not None), False)
+    try:
+        data = written(document, ascii_only)
+    except (ValueError, RecursionError) as error:
+        raise Failed("%s: the result cannot be written: %s" % (name, error or type(error).__name__))
+    replace(ours_path, data)
+    return 0
+
+
+def git(*args):
+    try:
+        proc = subprocess.run(["git"] + list(args), capture_output=True, text=True)
+    except OSError as error:
+        raise Failed("git %s could not be run: %s" % (" ".join(args), error.strerror))
+    return proc
+
+
+def register():
+    """Defines the driver in the repository's own configuration, which every worktree shares. The
+    command names the copy of this tool in the root worktree, which is on main: the same reviewed
+    copy merges in the root worktree, in every shard, and in .worktrees/merge-queue, from whatever
+    directory git runs it."""
+    common = git("rev-parse", "--path-format=absolute", "--git-common-dir")
+    if common.returncode != 0 or not common.stdout.strip():
+        raise Failed("not inside a git repository: %s" % common.stderr.strip())
+    root = os.path.dirname(common.stdout.rstrip("\n"))
+    wanted = {
+        "merge.%s.name" % DRIVER: "merge api-docs/<Module>.json by the entries of symbols",
+        "merge.%s.driver" % DRIVER: "%s %%O %%A %%B %%P" % shlex.quote(os.path.join(root, "tools", "api-docs-merge")),
+    }
+    for key, value in wanted.items():
+        held = git("config", "--local", "--null", "--get-all", key)
+        if held.returncode not in (0, 1):
+            raise Failed("git config could not read %s: %s" % (key, held.stderr.strip()))
+        if held.returncode == 0 and held.stdout == value + "\0":
+            continue
+        done = git("config", "--local", "--replace-all", key, value)
+        if done.returncode != 0:
+            raise Failed("git config could not set %s: %s" % (key, done.stderr.strip()))
+    return 0
+
+
+def main(argv):
+    if argv == ["--register"]:
+        return register()
+    if len(argv) not in (3, 4) or any(arg.startswith("--") for arg in argv[:1]):
+        print("usage: tools/api-docs-merge <base> <ours> <theirs> [<path>] | --register", file=sys.stderr)
+        return 2
+    return drive(argv[0], argv[1], argv[2], argv[3] if len(argv) == 4 else None)
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except Malformed as error:
+        print("api-docs-merge: %s" % error, file=sys.stderr)
+        sys.exit(2)
+    except Failed as error:
+        print("api-docs-merge: %s" % error, file=sys.stderr)
+        sys.exit(3)
+    except Exception as error:  # the top level: a failure of the driver is never a merge result
+        print("api-docs-merge: failed: %s: %s" % (type(error).__name__, error), file=sys.stderr)
+        sys.exit(3)
