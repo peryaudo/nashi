@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/range_regex_empty_match",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a4473b35ff3d334d2969707d51f8fa867213bc4ec9032dff771c65f2c362b41"
+}

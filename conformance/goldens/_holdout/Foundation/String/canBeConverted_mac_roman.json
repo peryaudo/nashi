@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/canBeConverted_mac_roman",
+  "records": [
+    {
+      "key": "accent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kana",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5d9d81b90667241310d3eb38cc31fd2e60a03ec4e81c99055273d5365d61d31"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/range_literal",
+  "records": [
+    {
+      "key": "precomposedSearch",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sameScalars",
+      "kind": "value",
+      "value": [3, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3135b5656258c64af270a80d69cb50cc2c7bf7bd197641d52ac8fc5b06a0c41"
+}

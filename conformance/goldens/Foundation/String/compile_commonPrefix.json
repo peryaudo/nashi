@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_commonPrefix",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a5f1bd4c5ee94cbd78faf97ab98cd6eccea2e71ecf5acefd82c475bb886ac65"
+}

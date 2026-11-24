@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/format_no_specifiers",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "plain text"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "997fb85a60833d598cf3e56d2e1cb3720765b89ee7ef1f8343c481ef7c48b4de"
+}

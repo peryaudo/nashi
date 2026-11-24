@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/appending_basic",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "Error: disk full"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa26363a02c2706a3206e3d66cdbb4b90c24d0ecf0c42ff60880961dd2aa341d"
+}

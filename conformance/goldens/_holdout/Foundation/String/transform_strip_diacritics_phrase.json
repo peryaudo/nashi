@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/transform_strip_diacritics_phrase",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["53", "77", "69", "65", "74", "6f", "20", "142", "6f", "64", "7a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a31c9a397877683fa3c16a319941f409b1c31670455b9b67f9d62a6fc58c20d"
+}

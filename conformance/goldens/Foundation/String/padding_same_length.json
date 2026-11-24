@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/padding_same_length",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "abc"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5366b1eb04b48da54a11ef311d0d82e7fe932b1749fb91e6266c6c121ee9531e"
+}

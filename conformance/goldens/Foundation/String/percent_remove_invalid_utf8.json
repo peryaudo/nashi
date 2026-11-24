@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/percent_remove_invalid_utf8",
+  "records": [
+    {
+      "key": "loneHighByte",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "truncatedSequence",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aca224aaeaf9bb9834131a57e4a3b08350f1cee8acfd3fc239511ffdf7b5fbeb"
+}

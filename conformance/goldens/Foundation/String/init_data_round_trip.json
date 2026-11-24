@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/init_data_round_trip",
+  "records": [
+    {
+      "key": "sameScalars",
+      "kind": "value",
+      "value": {
+        "utf16": true,
+        "utf16BigEndian": true,
+        "utf32": true,
+        "utf8": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1205182a3f39e97bb8539e92d345c506772de72ad209d6429320c4f8216bee96"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_precomposedStringWithCanonicalMapping",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4218108a5d8620ff9cc02729b689ebb24f007505ad3f35d385485f4b0a819dae"
+}

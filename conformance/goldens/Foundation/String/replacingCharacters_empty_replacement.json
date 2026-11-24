@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/replacingCharacters_empty_replacement",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "ad"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1829fde3b86b4cb58dac2924bdb7a7a320b49066d5e7623e5a20b0c513abca59"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/String/enumerateSubstrings_sentences",
+  "records": [
+    {
+      "key": "substrings",
+      "kind": "value",
+      "value": ["One. ", "Two? ", "Three! ", "four"]
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 5],
+        [5, 10],
+        [10, 17],
+        [17, 21]
+      ]
+    },
+    {
+      "key": "enclosing",
+      "kind": "value",
+      "value": [
+        [0, 5],
+        [5, 10],
+        [10, 17],
+        [17, 21]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ada667e0fe5d0ab7b838494da74829ad11fb60e4b1befa00cb4a6923ed8bedd"
+}

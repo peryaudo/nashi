@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/init_data_latin1_ascii_range",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "Hi!"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7dc48c5913f1c74b65d7cc878080157432567baf08539b24c97370c7bbbc374"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/padding_zero_length",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70be4ca800bb2c2d7da24f8e7ed2c7b0eb70af1ec789eb1bba7a61fa61e99c5b"
+}

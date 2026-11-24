@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_backwards",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [5, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "186eaad7a56fac3226c10055ba305aa3424c9104c7624aa3c336b12d2b2d4b11"
+}

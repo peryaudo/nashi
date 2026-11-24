@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/replacingCharacters_full_range",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "438e66312fae30ed8849bb4d49286b1cc2e3a95b0dfe42e8b3e4a4e9db8cdd3b"
+}

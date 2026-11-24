@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_rangeOfCharacter",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26196d5af13695e78d95f7c74cad3ca1b74bdda6360e054f64950a0c868c4fad"
+}

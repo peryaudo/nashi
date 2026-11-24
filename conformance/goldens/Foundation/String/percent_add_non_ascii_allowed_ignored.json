@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/percent_add_non_ascii_allowed_ignored",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "abc%64%C3%A9%F0%9F%98%80"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e2101b3d326f629014a26a09ab3b58c469388af167dfdbf20cdd2a6f9dda9e4"
+}

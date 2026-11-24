@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/compare_non_bmp",
+  "records": [
+    {
+      "key": "emojiVsBMP",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "literalEmojiVsBMP",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ac0a04d49da28fa427a326425645ec9cb67d855b3c867824cd9ad2bdbacb82b"
+}

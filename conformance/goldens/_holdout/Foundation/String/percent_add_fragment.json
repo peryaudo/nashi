@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/percent_add_fragment",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "sec%20tion%231?x%5By%5D"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de29073b8190c588e3b50bcbedbf8c62d55e8fd6d6fe18dc46cb0f13acd11cfd"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_inverted_set",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ba672ebe5967542aa59a2f8a18c8cdcc459c8f0ccb8c0dfb847f4c500c2f94b"
+}

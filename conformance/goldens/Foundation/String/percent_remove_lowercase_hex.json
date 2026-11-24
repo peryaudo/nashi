@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/percent_remove_lowercase_hex",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["e9", "2f"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4f13548db9541ef8f0513173122f28a6ea33df8f6883d430d19ffe7ac1925e0"
+}

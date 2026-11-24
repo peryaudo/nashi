@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/capitalized_non_ascii",
+  "records": [
+    {
+      "key": "accent",
+      "kind": "value",
+      "value": ["c9", "63", "6f", "6c", "65", "20", "c9", "74", "e9"]
+    },
+    {
+      "key": "sharpS",
+      "kind": "value",
+      "value": ["53", "73", "61"]
+    },
+    {
+      "key": "digraph",
+      "kind": "value",
+      "value": ["1c5", "61", "20", "1c4", "61"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb01facce4d2e1d0ddb9b0a679440a4784c9831ef972dc2ee887886608ebf0a9"
+}

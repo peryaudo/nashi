@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/replacing_multiple_words",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "a cat and a hat"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a043e29e915de30edb7ef05f02ad4eecc919db93586436800dc2b3599a2e3a9d"
+}

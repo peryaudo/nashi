@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/paragraphRange_range_expressions",
+  "records": [
+    {
+      "key": "closed",
+      "kind": "value",
+      "value": [0, 6]
+    },
+    {
+      "key": "partialFrom",
+      "kind": "value",
+      "value": [6, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47744df6bb6ccc78591ae83352e6631e48bbdea9ebb00c7a89505cbe1553c35a"
+}

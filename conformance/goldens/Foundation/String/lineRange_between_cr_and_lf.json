@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/lineRange_between_cr_and_lf",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22336b20f51ea0a5b1ee654a7374c31f44d2a1f5bc0362bfe6e720184cb3930c"
+}

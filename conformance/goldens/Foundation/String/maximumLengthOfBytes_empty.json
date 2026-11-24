@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/maximumLengthOfBytes_empty",
+  "records": [
+    {
+      "key": "utf8",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0617ad068e59eb05dad3bb7fb5d38bce9a6ae2832be55aa969aeb629ed2ced07"
+}

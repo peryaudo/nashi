@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/percent_remove_invalid_hex",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4044a5c4f1113fcbbe6d097e27da9c97812f5c883f457edf648f2c8d61759fc"
+}

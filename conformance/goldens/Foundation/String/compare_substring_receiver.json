@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/compare_substring_receiver",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f39c84a08fc8e181b9d7262be1b14c9808d77a74b9e2b7d5032f8e2326062ea9"
+}

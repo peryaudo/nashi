@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_type_EnumerationOptions",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f61f2142f3bcb081d61d01f25d8b1769e9ab934f69f5d61f8269d8fb0246663"
+}

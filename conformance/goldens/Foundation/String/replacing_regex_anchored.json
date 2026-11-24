@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/replacing_regex_anchored",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "X-aaa"
+    },
+    {
+      "key": "noMatchAtStart",
+      "kind": "value",
+      "value": "-aaa"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5aefde4471fdadc80b5b6ef5b8965cc370f4d659e9be4d098b484dd09f97aadd"
+}

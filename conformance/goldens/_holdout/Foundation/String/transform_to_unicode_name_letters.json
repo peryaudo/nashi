@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/transform_to_unicode_name_letters",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "\\N{LATIN SMALL LETTER E WITH ACUTE}\\N{HIRAGANA LETTER A}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03daf204b53e7c673cb3cc62100b0495ccf6dfc540b983213cab9b7740074ba4"
+}

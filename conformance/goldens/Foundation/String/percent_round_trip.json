@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/percent_round_trip",
+  "records": [
+    {
+      "key": "encoded",
+      "kind": "value",
+      "value": "q%3D%C3%A9t%C3%A9%20%26%20100%25%20%F0%9F%98%80"
+    },
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3814f2cbdfaa458e26c19c9b11d591cefcd43c86e78ff8c416644fb84c326d55"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_applyingTransform",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbe4b920aa4e152238021f8b379e6977d35d56fc61af2d5b089feab9097bfcea"
+}

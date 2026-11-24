@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/decomposedCompatibility_accent",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["65", "301"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "254c378fdd1d21bffb7673becdb74d3a3e658c5200d9e2d9d525bd3e9b55114a"
+}

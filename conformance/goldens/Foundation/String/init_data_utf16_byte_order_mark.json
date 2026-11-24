@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/init_data_utf16_byte_order_mark",
+  "records": [
+    {
+      "key": "littleEndianMark",
+      "kind": "value",
+      "value": ["41"]
+    },
+    {
+      "key": "bigEndianMark",
+      "kind": "value",
+      "value": ["41"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14e76a53691a41468453045e2dec64b885d69993ecf73789806ec4df1c611d5e"
+}

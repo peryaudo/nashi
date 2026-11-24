@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/format_object",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "<text>"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": "<42>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a41f1007c8e1c6c9dcfb702c904104eb970d5ce015414c8deac73180f75d29f"
+}

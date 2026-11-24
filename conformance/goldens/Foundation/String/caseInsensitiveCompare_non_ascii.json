@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/caseInsensitiveCompare_non_ascii",
+  "records": [
+    {
+      "key": "accent",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "greek",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf982f72c277ea044f95cf039cda6e0e76762b541d70fd32a800b1c0921fe944"
+}

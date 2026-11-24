@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/normalization_swift_equality",
+  "records": [
+    {
+      "key": "decomposedEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decomposedSameScalars",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "compatibilityEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d0eefdfc101886fbb072581d6f891167703e38b946347552c43e5c72fca6f6b"
+}

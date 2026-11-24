@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/enumerateLines_empty_string",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "effeddc48afd95117e895dd5b6b18582d00ee11e855f6785a55d37128b5b7a96"
+}

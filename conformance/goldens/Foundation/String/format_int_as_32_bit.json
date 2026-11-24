@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/format_int_as_32_bit",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "913ae32840fe191075e9fd1dbb86c9e5c5ffa36ae2a75243071d2de98163a11d"
+}

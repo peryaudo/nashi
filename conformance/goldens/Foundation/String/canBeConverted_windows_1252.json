@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/canBeConverted_windows_1252",
+  "records": [
+    {
+      "key": "euro",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kana",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38c2cf6e0af972c8d9ba7b363c3d522f4ad11cad44ab0fb91c158a2e105fe5ec"
+}

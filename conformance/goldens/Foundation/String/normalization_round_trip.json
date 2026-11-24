@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/normalization_round_trip",
+  "records": [
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": ["1ec7", "d55c", "e9"]
+    },
+    {
+      "key": "sameScalars",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4693a22fbb270213947a5fb31b50cf19448abaad145dbc714819febb6f43be24"
+}

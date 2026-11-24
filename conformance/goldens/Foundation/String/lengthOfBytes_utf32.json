@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/lengthOfBytes_utf32",
+  "records": [
+    {
+      "key": "utf32",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a686eb8f43dd5f182f151a321cfc9372c3e91392157bacbcc95bcdd9f6f17732"
+}

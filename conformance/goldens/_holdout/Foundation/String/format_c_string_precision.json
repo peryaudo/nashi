@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/format_c_string_precision",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "[trun][       tru]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24c3e266254f8b5ce3bd9fc2bfef5294a602999f68bdfc4438b470986a4914a0"
+}

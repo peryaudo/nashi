@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/format_float_rounding_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "4 6 0.3"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67dcee7b667f08562828eab6574141bb91b41b8e3e7f07d1a2cf9c1c75566844"
+}

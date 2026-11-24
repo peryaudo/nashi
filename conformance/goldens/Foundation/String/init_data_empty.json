@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/init_data_empty",
+  "records": [
+    {
+      "key": "utf8",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "ascii",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d04a20a45fc5d0c42c48284ee6557e52d7d4ce3e359284b80c96e7e9e98b405a"
+}

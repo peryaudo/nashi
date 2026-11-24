@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/lengthOfBytes_utf16_no_mark",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "dataCount",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f2a6dc7649a925e647bd50046fb213c042566146f29fa98b6d0770be541fd2f"
+}

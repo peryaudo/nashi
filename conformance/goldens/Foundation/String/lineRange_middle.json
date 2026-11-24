@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/lineRange_middle",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [3, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70514a76e5df7bf5e2596a3b6c8edbd66286ecda5651266882474d11b3691b55"
+}

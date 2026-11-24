@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/format_non_ascii_template",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "été 1 😀 あ"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1d98d1201af6029643bf9aa38592d93f341dd3b0e2875c55474f16de1790b37"
+}

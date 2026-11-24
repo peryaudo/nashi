@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/commonPrefix_partial_grapheme",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "literal",
+      "kind": "value",
+      "value": ["65"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "518f9a47a3a7976bf3539a00b0e7794508d0e738e0a42fb63e4b30ea19ad2d5e"
+}

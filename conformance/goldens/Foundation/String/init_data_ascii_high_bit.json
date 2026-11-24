@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/init_data_ascii_high_bit",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6722db406960f0543afa42257117a5412c0d8e1834e416fc3496060d08df073"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/replacing_empty_replacement",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "abc"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb153f86a7933fab75440aac3688090a9d90afce0e69c2e89c2239c9cc934fd5"
+}

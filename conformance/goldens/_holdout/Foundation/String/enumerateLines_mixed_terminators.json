@@ -1,0 +1,24 @@
+{
+  "probe": "Foundation/String/enumerateLines_mixed_terminators",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": [
+        ["61"],
+        ["62"],
+        ["63"],
+        ["64"],
+        ["65"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e38b4914ad88c20813b1ddfbfa87104c37fb32cfba96349877f0a16289faed60"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/data_utf32_big_endian_non_bmp",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [0, 1, 246, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23930c9fb05a363221baff372e15944d3d06562f4b35731b1aeb989a8acbb86c"
+}

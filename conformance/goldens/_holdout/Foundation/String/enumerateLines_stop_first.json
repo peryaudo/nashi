@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/enumerateLines_stop_first",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5337fea2a61c6b0de882257160bee733616ed05d604d15660d2841a000be1db4"
+}

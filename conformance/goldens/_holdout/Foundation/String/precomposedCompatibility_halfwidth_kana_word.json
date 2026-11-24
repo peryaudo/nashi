@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/precomposedCompatibility_halfwidth_kana_word",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["30cf", "309a", "30f3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b546a2adfd9b0bf05400ebf8551c881e4a6a38239bdf2204d11ae9b959442b92"
+}

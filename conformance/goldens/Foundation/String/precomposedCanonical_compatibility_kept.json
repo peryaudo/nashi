@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/precomposedCanonical_compatibility_kept",
+  "records": [
+    {
+      "key": "ligature",
+      "kind": "value",
+      "value": ["fb01"]
+    },
+    {
+      "key": "fullwidth",
+      "kind": "value",
+      "value": ["ff21"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0aaa90450d34c7288e302372791d205f09f371bc4250fd41d52ddd7c5f4f8db6"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/range_search_range_excludes",
+  "records": [
+    {
+      "key": "cutMatch",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emptyRange",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5deecdfc4515680bdfe3ec62725baa412825b57eec950e8862bcc06ea4f444c"
+}

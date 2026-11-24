@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/init_data_utf8_byte_order_mark",
+  "records": [
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": ["41"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32915f8f45d0f66ba46de366edbded2744ff4dfa480ce54a39f2d1066a6833ce"
+}

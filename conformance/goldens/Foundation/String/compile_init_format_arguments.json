@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_init_format_arguments",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b64852ce7b0193d3eea590426ad70c04ed23a1142e04f6eb07bf478853bc57ad"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/trimming_empty_set",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": " keep "
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5975c588a2dc5a973b1a8fb2ed2a53119bea68f7a27939e3e40797c597b19540"
+}

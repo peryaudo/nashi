@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/format_star_width",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "[    42][7   ]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2949e22a9981e86f73dfd2440e526fba31c59c91147433edf4f6dca41765bd19"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/commonPrefix_case_sensitive_default",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "he"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb9c0a72d8c2513c854a70d006d4ed239f4b887a77dff68a03b3356ef973bb18"
+}

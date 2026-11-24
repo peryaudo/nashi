@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/init_bytes_other_sequences",
+  "records": [
+    {
+      "key": "fromSlice",
+      "kind": "value",
+      "value": "AB"
+    },
+    {
+      "key": "fromData",
+      "kind": "value",
+      "value": "CD"
+    },
+    {
+      "key": "fromUTF8View",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0055cfdde65f1cff56b25c336ada79fbc56fa42d43851198194728b41de3f586"
+}

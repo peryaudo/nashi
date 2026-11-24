@@ -1,0 +1,39 @@
+{
+  "probe": "Foundation/String/enumerateSubstrings_words_apostrophe_hyphen",
+  "records": [
+    {
+      "key": "substrings",
+      "kind": "value",
+      "value": ["can't", "re", "do", "a_b", "3.5", "x", "y.z"]
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 5],
+        [6, 8],
+        [9, 11],
+        [12, 15],
+        [16, 19],
+        [20, 21],
+        [22, 25]
+      ]
+    },
+    {
+      "key": "enclosing",
+      "kind": "value",
+      "value": [
+        [0, 6],
+        [6, 9],
+        [9, 12],
+        [12, 16],
+        [16, 20],
+        [20, 22],
+        [22, 25]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d9098852909f3454c9dfb1167f63274e310ee1280d9d3286c355350af1afc2f"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/lengthOfBytes_utf16_non_bmp",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "utf32",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "789fb8fad5b0e5df3bb45637dae4372b388c2bc66715fe6a1921d4fbee3437be"
+}

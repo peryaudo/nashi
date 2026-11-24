@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/format_locale_arguments_matches_variadic",
+  "records": [
+    {
+      "key": "viaArray",
+      "kind": "value",
+      "value": "0,50|12"
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b86e21a559ffee585bfd6eca72916cb8e3657447b8c45e851a0aa945cec9efda"
+}

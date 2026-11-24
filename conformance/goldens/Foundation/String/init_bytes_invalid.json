@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/init_bytes_invalid",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7935f9e79edde39253e2639bdff90f8c4c73fda4f36b985ac87b0305265e6693"
+}

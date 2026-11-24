@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/capitalized_digits",
+  "records": [
+    {
+      "key": "leadingDigit",
+      "kind": "value",
+      "value": "3Rd Place"
+    },
+    {
+      "key": "innerDigit",
+      "kind": "value",
+      "value": "A1B C2D"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c9d28cfbe9ccf5414d59850da8fbd93aa34593c4f17c367a78aa610af716111"
+}

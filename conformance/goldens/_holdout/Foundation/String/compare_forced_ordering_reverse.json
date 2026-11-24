@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compare_forced_ordering_reverse",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4355d92a9682e117c6252eadea5f8f53e5af969a8f8e5ee5cb82e5aa08bd1a3"
+}

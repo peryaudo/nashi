@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/compare_locale",
+  "records": [
+    {
+      "key": "noLocale",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "german",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "swedish",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b99808959dc2e9ffd725264bc2410cb00a5c6ed957e16ffdc4ed752f804ffbf"
+}

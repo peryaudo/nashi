@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/format_positional",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "second then first"
+    },
+    {
+      "key": "repeated",
+      "kind": "value",
+      "value": "5 5 6"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da112cf73802318391e5f5911635ce57f26f62bc5c9567b0e973cad68d14eb7a"
+}

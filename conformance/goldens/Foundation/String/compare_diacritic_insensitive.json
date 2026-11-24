@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/compare_diacritic_insensitive",
+  "records": [
+    {
+      "key": "standard",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "insensitive",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf5e0a45f96bad236abb2bf7ca9f27dfa83cddbf3afec37c91fdec936f2a92ad"
+}

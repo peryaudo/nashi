@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/percent_remove_truncated",
+  "records": [
+    {
+      "key": "oneDigit",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "lonePercent",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "117ddab35f8fd2ef2c99316057bcaec04f9cd50227c15e5a715ee5732babc5b8"
+}

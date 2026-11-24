@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/canBeConverted_matches_data",
+  "records": [
+    {
+      "key": "agree",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e415ebf1c6d3c924ab562142b1e8b08cbe478221678dfa57cc9cc455c1875144"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_empty_set",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcadcd53d5e6cfea362ed8c71153aff5b7b1f5acd15820bbf01b38f8f93089bf"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/decomposedCompatibility_accented_ligature",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["73", "307"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54cdf1b5425cad15dc023a4b36599a1797581cf1dc85ea5d2eed81c04c7e98fb"
+}

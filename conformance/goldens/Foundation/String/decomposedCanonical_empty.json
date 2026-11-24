@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/decomposedCanonical_empty",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71ea9bd3b0e35af1dd0d25c20e1862ed51592e111aadaab2d61661dc76cfe2c0"
+}

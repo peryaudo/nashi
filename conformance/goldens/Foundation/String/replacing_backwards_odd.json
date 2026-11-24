@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/replacing_backwards_odd",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "xy"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82e78cafc1a79dd57f9ac40b1a21f8687cb531ac2f74afc88d14c441ab20e86b"
+}

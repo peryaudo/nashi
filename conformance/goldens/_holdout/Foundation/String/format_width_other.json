@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/format_width_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "[  123456][9  ][005]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de1462aea34b56dbd1e20890bd79c93d7faf5ce785553d0d0d83719d4574c402"
+}

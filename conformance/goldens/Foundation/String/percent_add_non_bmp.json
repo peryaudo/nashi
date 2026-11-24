@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/percent_add_non_bmp",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "%F0%9F%98%80"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e6de67d0bdfa8c430baa9d7f125699d208e3c7ab163851a45d766eee1f64dc7"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/components_string_adjacent",
+  "records": [
+    {
+      "key": "parts",
+      "kind": "value",
+      "value": ["a", "", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39a1d96d386a1c0b59ec6f5be4fc3ed0b94d5377970fba03efab61cd0dce3ae9"
+}

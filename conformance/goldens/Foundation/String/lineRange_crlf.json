@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/lineRange_crlf",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42e1efe879031e05b00a495dd15d24d40bb01267cc73d933ab8f6c4096423250"
+}

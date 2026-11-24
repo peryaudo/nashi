@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/String/enumerateSubstrings_sentences_two",
+  "records": [
+    {
+      "key": "substrings",
+      "kind": "value",
+      "value": ["It works. ", "Does it?  ", "Yes."]
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 10],
+        [10, 20],
+        [20, 24]
+      ]
+    },
+    {
+      "key": "enclosing",
+      "kind": "value",
+      "value": [
+        [0, 10],
+        [10, 20],
+        [20, 24]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75818e9402f5e06709f56e39a2721ef9e7a2ff76079d1966a50c60f0c472c8b5"
+}

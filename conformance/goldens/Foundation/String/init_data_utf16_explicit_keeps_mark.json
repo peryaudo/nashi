@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/init_data_utf16_explicit_keeps_mark",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["feff", "41"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f740a00afd5ea6c9760c092f99c13e80d431b844f03bc2c2e315c2d4e2da00ff"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/paragraphRange_spanning",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [3, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72dd4ff08f5ccc2d911d09b37eef052d34a2bd47f2f1f620a2b34a36509f566b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_components_separatedBy_string",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05288ccfa11465c5d0994295e493e06dab400de2a6be01678346c70d0f678fd1"
+}

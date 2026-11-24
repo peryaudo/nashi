@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/transform_icu_identifier",
+  "records": [
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": "MIXED CASE"
+    },
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": "Any-Upper"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e2f5b950d386c2a2e1431af25011fe8dd70d3e94bdb9f9465b8e3892cd7292f"
+}

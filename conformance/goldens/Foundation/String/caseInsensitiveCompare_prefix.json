@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/caseInsensitiveCompare_prefix",
+  "records": [
+    {
+      "key": "shorterFirst",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "longerFirst",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41f3af0ea2b434a8da27c1e836a42089dd0490e0d2f91b352e5b4041ecdbdcd0"
+}

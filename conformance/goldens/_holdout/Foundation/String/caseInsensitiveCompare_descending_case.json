@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/caseInsensitiveCompare_descending_case",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "reversed",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0cb86375287880903922025080402518d10c14d3d103b9aefc785d8227f2520b"
+}

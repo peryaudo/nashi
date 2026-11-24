@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/folding_no_options",
+  "records": [
+    {
+      "key": "mixedCase",
+      "kind": "value",
+      "value": "MiXed"
+    },
+    {
+      "key": "decomposed",
+      "kind": "value",
+      "value": ["65", "301"]
+    },
+    {
+      "key": "precomposed",
+      "kind": "value",
+      "value": ["e9"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "269fef2e09ace9c28e915a47df2d2cc8ec5eb45c5e92f99e8cbeae7520122402"
+}

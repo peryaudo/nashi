@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/precomposedCanonical_hangul_trailing_only",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["ac00", "11a8"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92e3a99e9c86786eb8b0ad4de19da3d43b917c232144257a04dd1fb7dc861698"
+}

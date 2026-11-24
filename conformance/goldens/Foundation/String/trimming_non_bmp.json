@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/trimming_non_bmp",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["61", "1f600", "1f601"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f54fc37df900ef2b7a9938ef708a08e4ec4eca6ec357e375df30a7a32b86f57"
+}

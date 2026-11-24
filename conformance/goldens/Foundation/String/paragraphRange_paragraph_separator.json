@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/paragraphRange_paragraph_separator",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [3, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2ceb08d2b43858ab4d521413107183be59b78653db4120a4e92bf2b7d244dd2"
+}

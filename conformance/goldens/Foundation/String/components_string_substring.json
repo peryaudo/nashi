@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/components_string_substring",
+  "records": [
+    {
+      "key": "parts",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9835f4244ad12ae77416cf9e21b61ffd21d1ea21737013a566f2fc873664c93"
+}
