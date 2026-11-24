@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/paragraphRange_first",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "209e453b1e099e2819b535f0d79d75aaa986b4ea0c6849b1c3244a51abbde91f"
+}

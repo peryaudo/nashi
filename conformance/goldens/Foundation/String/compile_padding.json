@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_padding",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c4883a5b9caa48661fbe086f81f01387fd9ff80b79f949b9ef84e25b98ceba8"
+}

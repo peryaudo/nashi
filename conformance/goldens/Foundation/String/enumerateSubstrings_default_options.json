@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/String/enumerateSubstrings_default_options",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [1, 4]
+      ]
+    },
+    {
+      "key": "substrings",
+      "kind": "value",
+      "value": ["b c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c2a6cf30837bafb51375d5178b5f347c1bd36776958c74945f3ba0e39a1e299"
+}

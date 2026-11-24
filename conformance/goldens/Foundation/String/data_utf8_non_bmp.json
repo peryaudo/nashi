@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/data_utf8_non_bmp",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [240, 159, 152, 128]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f367899815d5d0b689cad33fe2b34a687e24e16c54dda1d1a46128412b2eea9"
+}

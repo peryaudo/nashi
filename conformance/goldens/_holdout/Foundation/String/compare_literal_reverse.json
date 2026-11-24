@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/compare_literal_reverse",
+  "records": [
+    {
+      "key": "standard",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "literal",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e32b2df5956f76156ae172d51d61a59dfa9b2f2eb6c6c8992774b7651c77f9a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/components_string_empty_receiver",
+  "records": [
+    {
+      "key": "parts",
+      "kind": "value",
+      "value": [""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52eb788824a6bed6922237fe6fbc785d0198cff2cb7a4a3612fa948b7112114c"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/folding_locale_turkish",
+  "records": [
+    {
+      "key": "noLocale",
+      "kind": "value",
+      "value": ["69"]
+    },
+    {
+      "key": "english",
+      "kind": "value",
+      "value": ["69"]
+    },
+    {
+      "key": "turkish",
+      "kind": "value",
+      "value": ["131"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73ec30e9c1673b91cd41d2746c3fa3db2087e7ec9830277759df26b872e215f5"
+}

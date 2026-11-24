@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/replacingCharacters_remove_mark",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["78", "75", "79"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b5def0bf8c0f701849a7fe1c2a8ce03ad251a33a1c6c7f2d7ac98e145f53f4d"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/percent_add_no_normalization",
+  "records": [
+    {
+      "key": "decomposed",
+      "kind": "value",
+      "value": "%65%CC%81"
+    },
+    {
+      "key": "precomposed",
+      "kind": "value",
+      "value": "%C3%A9"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccbbb057a39090f9233f42895b61d5448ed4c27f36a8b4b07d4fde482e9c0dee"
+}

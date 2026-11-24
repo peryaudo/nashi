@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/canBeConverted_japanese_euc",
+  "records": [
+    {
+      "key": "kanji",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "euro",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ebcbb591d0d94eca242b77312e6c305d2fd001854b2b475e644bd939e3c7eb5"
+}

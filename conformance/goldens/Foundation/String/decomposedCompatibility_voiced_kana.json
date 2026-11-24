@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/decomposedCompatibility_voiced_kana",
+  "records": [
+    {
+      "key": "halfwidth",
+      "kind": "value",
+      "value": ["30ab", "3099"]
+    },
+    {
+      "key": "fullwidth",
+      "kind": "value",
+      "value": ["30ab", "3099"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c792230ba01cf57c98dbb9202147ad5af416b44927bd90084bce85d069fcc7f"
+}

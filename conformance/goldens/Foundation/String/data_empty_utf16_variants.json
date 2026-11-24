@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/data_empty_utf16_variants",
+  "records": [
+    {
+      "key": "bigEndian",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "unicode",
+      "kind": "value",
+      "value": [255, 254]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9e23fabb486be17c99053f7de2bbed68fb9fe90f19b03cb27d94cbc3472526a"
+}

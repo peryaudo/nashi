@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/replacingCharacters_inside_grapheme",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["61", "6f", "301", "62"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7df81da60c97d44c081c406864e28d0290a9d211157d6f7b1ac33aa0a1d54737"
+}

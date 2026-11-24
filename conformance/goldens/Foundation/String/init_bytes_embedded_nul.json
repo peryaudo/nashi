@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/init_bytes_embedded_nul",
+  "records": [
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": ["61", "0", "62", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66f23ac88c38bd2e7e0f5dc27945205183dedf4508bf2904649f0b77ea271d87"
+}

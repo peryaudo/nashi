@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/compare_prefix_length",
+  "records": [
+    {
+      "key": "longerFirst",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "shorterFirst",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65ebd11b5ceaf84d7f44007c041ec18f93400a2bbe0db3bf8d26b4c58f515c59"
+}

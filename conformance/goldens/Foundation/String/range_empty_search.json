@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/range_empty_search",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "inEmpty",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5dd3a98895a43133e276ea84e2e469c999088b26bd5739603bd1d017e266d397"
+}

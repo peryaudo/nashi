@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/init_data_utf8",
+  "records": [
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": ["61", "e9", "20ac"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9466ea010109d23747161b25aeb18a4f95f46d33ca0d087f7d06f6179dd9a2d7"
+}

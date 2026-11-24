@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/String/enumerateSubstrings_reverse_words",
+  "records": [
+    {
+      "key": "substrings",
+      "kind": "value",
+      "value": ["gamma", "beta", "alpha"]
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [11, 16],
+        [6, 10],
+        [0, 5]
+      ]
+    },
+    {
+      "key": "enclosing",
+      "kind": "value",
+      "value": [
+        [11, 16],
+        [6, 11],
+        [0, 6]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2c870d02ac07dfc048747166fdb2b321dcd8f74c4fdc892334d9b65a8d93c14"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/precomposedCanonical_singleton",
+  "records": [
+    {
+      "key": "angstrom",
+      "kind": "value",
+      "value": ["c5"]
+    },
+    {
+      "key": "ohm",
+      "kind": "value",
+      "value": ["3a9"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f2bf1408f342d8dc2e7c48ef014afe4a1d29f3355150357992e920ca4ffacf5"
+}

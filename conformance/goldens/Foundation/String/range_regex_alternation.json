@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/range_regex_alternation",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [4, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "867ef369ec7218a763c743a2e851cbd0966025f92a8f3fde72a7e64f3067f981"
+}

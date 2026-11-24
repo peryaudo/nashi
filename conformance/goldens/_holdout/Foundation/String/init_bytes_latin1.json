@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/init_bytes_latin1",
+  "records": [
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": ["a1", "4f", "6c", "e9"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e023117a65b2ce74d5af78dcdb726e959e204a37078bf51e3dc0c82efab1a47e"
+}

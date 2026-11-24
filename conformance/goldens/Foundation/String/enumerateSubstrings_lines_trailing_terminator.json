@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/String/enumerateSubstrings_lines_trailing_terminator",
+  "records": [
+    {
+      "key": "substrings",
+      "kind": "value",
+      "value": ["ab", "cd"]
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 2],
+        [3, 5]
+      ]
+    },
+    {
+      "key": "enclosing",
+      "kind": "value",
+      "value": [
+        [0, 3],
+        [3, 6]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c18202feacd174be17f0ee76e547b6479b7c60fd290e2048be281ba993696ff2"
+}

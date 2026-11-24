@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/components_set_edges",
+  "records": [
+    {
+      "key": "parts",
+      "kind": "value",
+      "value": ["", "a", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4e25c9106ed4e2d2731f593f4d9a2d4de1e29f3afbc75060a2ae9fa9c3f068c"
+}

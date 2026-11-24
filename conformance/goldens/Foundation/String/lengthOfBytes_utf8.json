@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/lengthOfBytes_utf8",
+  "records": [
+    {
+      "key": "ascii",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "accent",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "nonBMP",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f825f01fc9a734b9af0603971288a455cc3117ef750e632ac8ea31976ea19f6"
+}

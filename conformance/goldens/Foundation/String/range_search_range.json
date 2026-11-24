@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/range_search_range",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [3, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d074cd14dafd22308a40747dd1a8f7ea299072dc458c280ce5309764f7d764c"
+}

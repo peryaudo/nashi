@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/capitalized_unicode_spaces",
+  "records": [
+    {
+      "key": "noBreakSpace",
+      "kind": "value",
+      "value": "Ab Cd"
+    },
+    {
+      "key": "lineSeparator",
+      "kind": "value",
+      "value": "Ab Cd"
+    },
+    {
+      "key": "ideographicSpace",
+      "kind": "value",
+      "value": "Ab　Cd"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3dd54a2d4b45c59743dcb676dc1a5704a641733b85bdb6c6dab203fca2c64766"
+}

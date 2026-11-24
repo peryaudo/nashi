@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/padding_extend_dots",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "Name......"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ee02bd5dc31b54ee9044a0e389ce26e0720c6f22413dc44d4e17a04f791e676"
+}

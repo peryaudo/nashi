@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/range_partial_grapheme_umlaut",
+  "records": [
+    {
+      "key": "baseLetter",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "literalBase",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "763f9ff0677e391556be93fb924d9803fce03b3d780f222a47d08284364f8a0b"
+}

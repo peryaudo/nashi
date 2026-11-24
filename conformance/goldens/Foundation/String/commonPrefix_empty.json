@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/commonPrefix_empty",
+  "records": [
+    {
+      "key": "emptyReceiver",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "emptyArgument",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f675fb4087666cbcf29c1602c6e386da02643ccd640d7a8ad6479c26ceb44a32"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/format_percent_literal",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "100% of 7"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a667851c63d80e441acbb92701c6155df45f30ef80edc51c863f9f6b6244664f"
+}

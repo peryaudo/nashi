@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/data_ascii_lossy_two_emoji",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [255, 255]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f182d3fbada982bca75618b944174181154345700c1d3dc41f33387e5b1ad331"
+}

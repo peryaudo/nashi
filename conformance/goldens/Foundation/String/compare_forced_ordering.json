@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/compare_forced_ordering",
+  "records": [
+    {
+      "key": "insensitiveOnly",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "forced",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9ba9c769a39f3ba5fe0a786cb3b518d5608b358d2a36c88e5a985c9ee7989ab"
+}

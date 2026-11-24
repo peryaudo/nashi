@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/trimming_all_custom",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06171fc4d467e1d8979bbfbb9c41679302ab6229876f0717c8050c8bc8d3398b"
+}

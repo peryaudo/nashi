@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/compare_range_empty",
+  "records": [
+    {
+      "key": "againstEmpty",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "againstLetter",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13785b363abbb3c2536062981ee1ad735abd24e0028de736b84e7d6cc7b3e487"
+}

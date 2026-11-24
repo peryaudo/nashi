@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/lineRange_end_index_after_crlf",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [4, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98b84e20cdc27d56ab13c8733fa1d97b2d0b31cbeee648efa77f170ce73cfcfb"
+}

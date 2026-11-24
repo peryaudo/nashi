@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/canBeConverted_unicode_encodings",
+  "records": [
+    {
+      "key": "utf8",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "utf32",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f4d5b106ccc998a97908a8dfcf2b219f6dfbb301a6e462ec488321a3e481111"
+}

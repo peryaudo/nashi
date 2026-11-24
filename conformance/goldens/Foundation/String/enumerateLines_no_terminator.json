@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/String/enumerateLines_no_terminator",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": [
+        ["73", "69", "6e", "67", "6c", "65", "20", "6c", "69", "6e", "65"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7311f9025a4f4ffb1e95f4b30015e51a1c9a35042638260a98ff9e776239e906"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/format_locale_arguments_german",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "1,500 kg"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e830092ee9b8fec43907cbb1f8add67181c1fed8e3aed69c79f8ee91538ebcce"
+}

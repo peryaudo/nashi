@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_anchored_backwards",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "earlierOnly",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cdb10bf1f2fba2a45dab16f9d5ddd466674614aea545c71389b59d92dba1e5a"
+}

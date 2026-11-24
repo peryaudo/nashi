@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/percent_add_path",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "/dir%20name/file%3Fx%23y;z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c05d77e0d597194a9999296ad1405f98a2a5a393a1bb9bc906a39f383f66779"
+}

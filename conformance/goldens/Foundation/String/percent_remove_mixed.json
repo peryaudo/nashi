@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/percent_remove_mixed",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "x/y?z=1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fb0a7a759570d0ce1327b6a06f7df89be61364ab2b8b1502d01b1d28542a22d"
+}

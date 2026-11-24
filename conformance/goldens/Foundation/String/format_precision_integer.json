@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/format_precision_integer",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "[007][     007][]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57d357a005c583a4471d8ecc217485d629e35f3e74db1cea057610fb9890ac2b"
+}

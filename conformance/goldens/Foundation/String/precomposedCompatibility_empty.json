@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/precomposedCompatibility_empty",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf632e5b021a14657fc1f8a1d2cd171881d5ca69927607f41e2d496287c719ff"
+}

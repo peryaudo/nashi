@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/decomposedCompatibility_empty",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86a24a0abcc95de4e01cf492d4d8e0bd474e2b127310a0acdf63176d96c20142"
+}

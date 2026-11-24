@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/range_second_half",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [13, 18]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c09dc04e49f4a7f767a41abce02e373d05b7f97f1f32602efc9817de3d6f54d0"
+}

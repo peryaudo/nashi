@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/folding_width",
+  "records": [
+    {
+      "key": "fullwidthLatin",
+      "kind": "value",
+      "value": ["41", "62", "31"]
+    },
+    {
+      "key": "halfwidthKatakana",
+      "kind": "value",
+      "value": ["30ab"]
+    },
+    {
+      "key": "ideographicSpace",
+      "kind": "value",
+      "value": ["3000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1b94fbd509b039be8c52b2264833f1f06421877dd48a2dcef3f9dd3668178eb"
+}

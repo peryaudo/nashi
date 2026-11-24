@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/replacing_range_tail",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "x.x.yy.yy"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95a2f4064e095e0710307289997976871de54aa7c4d3b644d24843f607d59f6a"
+}

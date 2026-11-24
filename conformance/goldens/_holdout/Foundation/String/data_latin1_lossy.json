@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/data_latin1_lossy",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [63, 53, 32, 63]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e581a29e86b9908f6e809ab1c07048c113aa2c953340df05545f9389d85009eb"
+}

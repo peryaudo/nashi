@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_basic",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [5, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6bf0707095fed92526bd2ba859ab27704b50efd38b824b151f4b76b7abb03eba"
+}

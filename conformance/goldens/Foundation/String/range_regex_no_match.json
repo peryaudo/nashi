@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/range_regex_no_match",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a3bd17b77322a4301d7ad0aad0f460f9c8519a01ef8fc58f32817f9665b1932"
+}

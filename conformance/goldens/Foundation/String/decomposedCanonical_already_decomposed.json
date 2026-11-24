@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/decomposedCanonical_already_decomposed",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["65", "301"]
+    },
+    {
+      "key": "ascii",
+      "kind": "value",
+      "value": ["70", "6c", "61", "69", "6e"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56a226139bcf63852b21181e73946ca5bb7ce968cad5d8794cab2d7696d8943e"
+}

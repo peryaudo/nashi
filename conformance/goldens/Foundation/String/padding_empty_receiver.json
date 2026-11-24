@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/padding_empty_receiver",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "aba"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "510380697de37acd0d9f170fb43943d10f0f27695d8109189d80a679a30e850a"
+}

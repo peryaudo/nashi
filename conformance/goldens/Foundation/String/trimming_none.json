@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/trimming_none",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "word"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "011b1d5eaa1a95d1406c882b6bbd7adc8d2bfa1654a6ff8e17b2f72a8e856de3"
+}

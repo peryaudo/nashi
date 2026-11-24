@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/String/enumerateSubstrings_substring_not_required",
+  "records": [
+    {
+      "key": "substrings",
+      "kind": "value",
+      "value": ["<nil>", "<nil>"]
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 3],
+        [4, 7]
+      ]
+    },
+    {
+      "key": "enclosing",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 7]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba25051a5e46d703bc4f91d4fb65d6349d4a06c484455ea938337756a1e53916"
+}

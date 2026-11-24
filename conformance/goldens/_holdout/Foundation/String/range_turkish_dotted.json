@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/range_turkish_dotted",
+  "records": [
+    {
+      "key": "noLocale",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "turkish",
+      "kind": "value",
+      "value": [0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23baef0dd21db4b82d2fa100b892360dcd9f1753af8f2670d27edee55e332ba3"
+}

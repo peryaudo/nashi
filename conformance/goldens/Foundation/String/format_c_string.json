@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/format_c_string",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "[bytes][   bytes][bytes   ][by]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9087a9597b705a17f440029d545f78b734ff97d9bcc9bcbf58998629b96a3ec9"
+}

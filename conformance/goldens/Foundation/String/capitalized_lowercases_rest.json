@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/capitalized_lowercases_rest",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "Hello World"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "965c6941ace2745a1c7a5f62341d57c136528b97475e5a93d2e7ad8b3edd6a3b"
+}

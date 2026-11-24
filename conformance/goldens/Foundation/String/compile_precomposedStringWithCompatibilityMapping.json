@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_precomposedStringWithCompatibilityMapping",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "040a397dcd61c4716d24908b09a1411f2b7226a486b272e158f58d3775365226"
+}

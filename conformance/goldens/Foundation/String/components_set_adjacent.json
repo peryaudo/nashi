@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/components_set_adjacent",
+  "records": [
+    {
+      "key": "parts",
+      "kind": "value",
+      "value": ["a", "", "b", "", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6e1fd4f141afbefadf6885812a82f1883233bc967b8917f52cc3a09191dd825"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/format_object_width",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "[ab][cd]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "908d208219de8846cb9c8942d2fdbaa61e4c87e14ea4af3af7cc71cbafbb5904"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/data_utf8_cjk",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [230, 188, 162, 229, 173, 151]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6574bea766101a35778e66d81d8883ba22d1efe20309f2988cc4cf369235c3ff"
+}

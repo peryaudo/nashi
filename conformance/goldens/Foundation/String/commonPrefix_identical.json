@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/commonPrefix_identical",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "465c1afb64cd9d0c6540c6360a1a75798c6acc496530ad91ac045c5336179a4a"
+}

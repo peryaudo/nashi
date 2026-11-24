@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/components_string_overlapping",
+  "records": [
+    {
+      "key": "parts",
+      "kind": "value",
+      "value": ["", "", "a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a5449abab5026288d1bdaa2c82c28beceff05b095e1dc25a4c3952dada1e033"
+}

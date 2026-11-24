@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/data_ascii_lossy_decomposed",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [101, 255]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e983a70a783bc930963756b6499a93a83a4fe9dc1cf4aa0938116d369f4baf51"
+}

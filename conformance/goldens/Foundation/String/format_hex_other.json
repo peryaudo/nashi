@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/format_hex_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "beef|BEEF|100"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84ec801daf032b00551dcdb5959a1022cb357bb69616b6c24d3abd9a0a4d378b"
+}

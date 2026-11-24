@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_type_NSString_EnumerationOptions",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8379e3fe063b7a01ab16e73ce18d5cc56f9392afc6afc46f8821171d67f719e8"
+}

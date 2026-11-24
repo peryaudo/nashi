@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/folding_case",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "hello world"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f40346492963fdafcbfa7929ffd3c9b8c12209d01a41a59c40d6ed1bd8915eba"
+}

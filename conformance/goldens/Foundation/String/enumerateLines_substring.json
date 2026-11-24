@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/enumerateLines_substring",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["ab", "cd"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4495f2fd74330cc90ce55a0b4c9397d1b9d0b7e7613f7789518bc8e253cec443"
+}

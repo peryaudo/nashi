@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/commonPrefix_one_is_prefix",
+  "records": [
+    {
+      "key": "shorterReceiver",
+      "kind": "value",
+      "value": "ab"
+    },
+    {
+      "key": "longerReceiver",
+      "kind": "value",
+      "value": "ab"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55b12d8fc9220892aa25476d46ff2ae41e4ac98084ea32e40cc1170fef5d4e23"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_enumerateLines",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0afd66382b54ae4cd8aa448d3ed433b94914cb11013741846d982a3da8a8a130"
+}

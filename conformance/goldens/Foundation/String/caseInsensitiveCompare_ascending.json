@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/caseInsensitiveCompare_ascending",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8f84b3a331021fbb8a4098822f17a97e7a7e39583818218f161f2b9086cf5d1"
+}

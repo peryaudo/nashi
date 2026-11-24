@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/range_empty_receiver",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b5298d7c71f93f29a660f26cc09c3f1d940f0c6634aa8ff831006a1d78d0423"
+}
