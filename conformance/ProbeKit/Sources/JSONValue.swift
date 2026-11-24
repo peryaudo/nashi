@@ -31,26 +31,22 @@ struct JSONConversionError: Error, Equatable, CustomStringConvertible {
 }
 
 extension JSONValue {
-    /// The member name of the object that stands for a non-finite number, `{"$nonFinite": "NaN"}`.
-    /// A recorded dictionary may not use it, so the object can only come from a number.
-    static let nonFiniteKey = "$nonFinite"
-
-    /// "NaN", "+Infinity", or "-Infinity"; nil for a finite number.
-    static func nonFiniteName(_ value: Double) -> String? {
-        if value.isNaN { return "NaN" }
-        if value.isInfinite { return value < 0 ? "-Infinity" : "+Infinity" }
-        return nil
+    /// Rounds to 6 decimal places, half away from zero. Non-finite values and values too large to
+    /// have a fractional part are returned unchanged.
+    public static func rounded6(_ value: Double) -> Double {
+        guard let parts = decimalParts(value) else { return value }
+        let magnitude = Double(parts.whole) + Double(parts.millionths) / 1_000_000
+        return parts.negative ? -magnitude : magnitude
     }
 
-    /// The whole part and the millionths of `value` after rounding to 6 decimal places, half away
-    /// from zero, or nil when `value` is not finite or is at least 2^53 in magnitude (and so has
-    /// no fractional part).
+    /// The whole part and the millionths of `value` after rounding to 6 decimal places, or nil when
+    /// `value` is not finite or is at least 2^53 in magnitude (and so has no fractional part).
     static func decimalParts(_ value: Double) -> (negative: Bool, whole: UInt64, millionths: UInt64)? {
         let magnitude = value.magnitude
         guard magnitude < 9_007_199_254_740_992 else { return nil }  // also false for NaN
         let wholePart = magnitude.rounded(.towardZero)
         var whole = UInt64(wholePart)
-        var millionths = roundedMillionths(magnitude - wholePart)
+        var millionths = UInt64(((magnitude - wholePart) * 1_000_000).rounded(.toNearestOrAwayFromZero))
         if millionths >= 1_000_000 {
             millionths -= 1_000_000
             whole += 1
@@ -59,28 +55,12 @@ extension JSONValue {
         return (value < 0 && !isZero, whole, millionths)
     }
 
-    /// `fraction`, which is at least 0 and below 1, times one million and rounded to a whole
-    /// number, half away from zero. The decision is made on the exact product: the product computed
-    /// in floating point is itself rounded, and what that rounding lost is recovered exactly with a
-    /// fused multiply-add.
-    static func roundedMillionths(_ fraction: Double) -> UInt64 {
-        let product = fraction * 1_000_000
-        guard product >= 0.25 else { return 0 }
-        let lost = (-product).addingProduct(fraction, 1_000_000)
-        let below = product.rounded(.down)
-        let rest = product - below
-        let up = rest > 0.5 || (rest == 0.5 && lost >= 0)
-        return UInt64(below) + (up ? 1 : 0)
-    }
-
     /// The JSON text of a floating-point number: rounded to 6 decimal places, always written with a
     /// fractional part or an exponent so that it stays distinguishable from an integer.
-    /// JSON has no non-finite numbers; one is written as the object `{"$nonFinite": "NaN"}` (or
-    /// "+Infinity", "-Infinity"), which no recorded string, number, or dictionary can equal.
+    /// JSON has no non-finite numbers; they are written as the strings "NaN", "+Infinity", "-Infinity".
     static func numberText(_ value: Double) -> String {
-        if let name = nonFiniteName(value) {
-            return "{" + stringText(nonFiniteKey) + ": " + stringText(name) + "}"
-        }
+        if value.isNaN { return "\"NaN\"" }
+        if value.isInfinite { return value < 0 ? "\"-Infinity\"" : "\"+Infinity\"" }
         guard let parts = decimalParts(value) else {
             return value.description  // "9007199254740992.0" or "1e+300": both valid JSON numbers
         }
@@ -179,28 +159,21 @@ extension JSONValue {
 }
 
 extension JSONValue {
-    /// How deeply arrays and dictionaries may be nested in a recorded value.
-    static let maximumDepth = 64
-
     /// Converts a value passed to `Recorder.record`.
     ///
     /// Accepted: `nil`, `Bool`, the integer types, `Double`, `Float`, `CGFloat`, `String`,
     /// `Substring`, `Character`, `CGPoint` (`[x, y]`), `CGSize` (`[width, height]`), `CGRect`
-    /// (`[x, y, width, height]`), optionals, arrays (`Array`, `ArraySlice`, `ContiguousArray`) and
-    /// dictionaries with string keys of any of these, and the Foundation objects
-    /// `NSNull`, `NSNumber`, `NSString`, `NSArray`, and `NSDictionary` with string keys.
-    /// Everything else is an error, including sets, whose order is not defined, a dictionary that
-    /// holds a key twice or uses the key reserved for non-finite numbers, and nesting deeper than
-    /// `maximumDepth`.
-    static func converting(_ value: Any?, path: String = "$", depth: Int = 0) throws -> JSONValue {
+    /// (`[x, y, width, height]`), optionals, ordered collections, and dictionaries with string keys
+    /// of any of these, a `JSONValue`, and the Foundation objects `NSNull`, `NSNumber`, `NSString`,
+    /// `NSArray`, and `NSDictionary` with string keys. Everything else is an error, including sets,
+    /// whose order is not defined.
+    static func converting(_ value: Any?, path: String = "$") throws -> JSONValue {
         guard let value = value else { return .null }
-        if depth > maximumDepth {
-            throw JSONConversionError(path: path, typeName: "\(type(of: value))", hint: "nested more than \(maximumDepth) levels deep")
-        }
         if type(of: value) is AnyClass {
-            return try convertingObject(value, path: path, depth: depth)
+            return try convertingObject(value, path: path)
         }
         switch value {
+        case let v as JSONValue: return v
         case let v as Bool: return .bool(v)
         case let v as String: return .string(v)
         case let v as Substring: return .string(String(v))
@@ -230,11 +203,11 @@ extension JSONValue {
         let mirror = Mirror(reflecting: value)
         switch mirror.displayStyle {
         case .optional:
-            return try converting(mirror.children.first?.value, path: path, depth: depth)
+            return try converting(mirror.children.first?.value, path: path)
         case .collection:
             var elements: [JSONValue] = []
             for (index, child) in mirror.children.enumerated() {
-                elements.append(try converting(child.value, path: "\(path)[\(index)]", depth: depth + 1))
+                elements.append(try converting(child.value, path: "\(path)[\(index)]"))
             }
             return .array(elements)
         case .dictionary:
@@ -244,7 +217,7 @@ extension JSONValue {
                 guard pair.count == 2, type(of: pair[0]) == String.self, let key = pair[0] as? String else {
                     throw JSONConversionError(path: path, typeName: "\(type(of: value))", hint: "dictionary keys must be String")
                 }
-                try add(key, try converting(pair[1], path: "\(path).\(key)", depth: depth + 1), to: &members, path: path, typeName: "\(type(of: value))")
+                members[key] = try converting(pair[1], path: "\(path).\(key)")
             }
             return .object(members)
         case .set:
@@ -254,30 +227,16 @@ extension JSONValue {
         }
     }
 
-    private static func add(_ key: String, _ member: JSONValue, to members: inout [String: JSONValue], path: String, typeName: String) throws {
-        if key == nonFiniteKey {
-            throw JSONConversionError(path: path, typeName: typeName, hint: "the key \"\(nonFiniteKey)\" is reserved for non-finite numbers")
-        }
-        if members.updateValue(member, forKey: key) != nil {
-            throw JSONConversionError(path: path, typeName: typeName, hint: "the key \"\(key)\" occurs twice")
-        }
-    }
-
     private static func unsigned(_ value: UInt64) -> JSONValue {
         value <= UInt64(Int64.max) ? .integer(Int64(value)) : .unsignedInteger(value)
     }
 
-    /// Whether `number` was made from a `Bool`. On Apple platforms the two boolean objects are
-    /// singletons and report the same type code as an 8-bit integer; where they are not
-    /// singletons a boolean reports the type code "B".
-    private static func isBoolean(_ number: NSNumber) -> Bool {
-        number === NSNumber(value: true) || number === NSNumber(value: false) || String(cString: number.objCType) == "B"
-    }
-
-    private static func convertingObject(_ value: Any, path: String, depth: Int) throws -> JSONValue {
+    private static func convertingObject(_ value: Any, path: String) throws -> JSONValue {
         if value is NSNull { return .null }
         if let number = value as? NSNumber {
-            if isBoolean(number) { return .bool(number.boolValue) }
+            // The two boolean objects are singletons, which is what tells a boolean from the number 1.
+            if number === NSNumber(value: true) { return .bool(true) }
+            if number === NSNumber(value: false) { return .bool(false) }
             switch String(cString: number.objCType) {
             case "d", "f": return .number(number.doubleValue)
             case "Q": return unsigned(number.uint64Value)
@@ -288,7 +247,7 @@ extension JSONValue {
         if value is NSArray, let elements = value as? [Any] {
             var out: [JSONValue] = []
             for (index, element) in elements.enumerated() {
-                out.append(try converting(element, path: "\(path)[\(index)]", depth: depth + 1))
+                out.append(try converting(element, path: "\(path)[\(index)]"))
             }
             return .array(out)
         }
@@ -298,7 +257,7 @@ extension JSONValue {
                 guard let key = anyKey.base as? String else {
                     throw JSONConversionError(path: path, typeName: "\(type(of: value))", hint: "dictionary keys must be String")
                 }
-                try add(key, try converting(member, path: "\(path).\(key)", depth: depth + 1), to: &members, path: path, typeName: "\(type(of: value))")
+                members[key] = try converting(member, path: "\(path).\(key)")
             }
             return .object(members)
         }
