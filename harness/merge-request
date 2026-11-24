@@ -28,12 +28,9 @@ with the trailer in the last paragraph (ADR-0015).
 
 The result carries "status" (PROMPT_AMENDMENTS.md item 17):
   merged    main was fast-forwarded;
-  sendback  a judge failed the unit (the replay, the reviewer count, make check, a gate that
-            tools/conform closed with exit code 1);
+  sendback  a judge failed the unit (the replay, the reviewer count, make check, the gate);
   lost      the unit was not failed by any judge: the request was refused before judging, git
-            failed, the gate gave no verdict (tools/conform exited with anything but 0 or 1: it
-            refused the request, or the probes could not be built or run), or main could not be
-            fast-forwarded. It does not count as a failure.
+            failed, or main could not be fast-forwarded. It does not count as a failure.
 "judged" tells whether the judges ran to a verdict. A lost reason starts with "not judged (lost): ".
 Exit codes: 0 merged, 1 not merged (sendback or lost), 2 usage.
 """
@@ -233,14 +230,8 @@ def attempt(root, wt, item, reviewers, area, baseline=False):
             return lost("tools/conform does not exist yet, so an API area cannot be judged")
         flags = ["--gate", "--holdout"] + (["--baseline"] if baseline else [])
         gate = subprocess.run([conform] + flags + ["--filter", area], cwd=mq, text=True, capture_output=True)
-        name = "the %sconformance gate" % ("baseline " if baseline else "")
-        if gate.returncode == 1:
-            return sendback("%s failed for %s" % (name, area), (gate.stdout + gate.stderr)[-4000:])
         if gate.returncode != 0:
-            # tools/conform exits with 1 for a closed gate; every other status is a verdict on no probe.
-            return lost("%s gave no verdict for %s: tools/conform exited with status %d (2: the request or the conformance "
-                        "tree cannot be used; 3: the probes could not be built or run; anything else: it did not finish)"
-                        % (name, area, gate.returncode), (gate.stdout + gate.stderr)[-4000:])
+            return sendback("the %sconformance gate failed for %s" % ("baseline " if baseline else "", area), (gate.stdout + gate.stderr)[-4000:])
     merged_sha = git(mq, "rev-parse", "HEAD").stdout.strip()
     ff = git(root, "merge", "-q", "--ff-only", merged_sha, check=False)
     if ff.returncode != 0:
