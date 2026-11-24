@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/query_method_true_fragment_only_reference_to_base",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "bq"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "836d9cbe1ee6951f91772d4e77d7cdf1dae55148b42635b4eb1f9c03e5498ede"
+}
