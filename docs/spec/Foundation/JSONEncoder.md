@@ -204,6 +204,17 @@ Numbers
   `encode_decimal`, `encode_decimal_long`, `float_decimal_nan`.
 - Whether the float strategy applies to `CGFloat`, and which string a negative or signaling NaN
   gets: `float_cgfloat_infinity`, `float_convert_negative_nan`.
+- [floatE] says the given string is written for the number and nothing about a string that
+  holds a quotation mark or a slash, which a string value would get escaped. Whether the
+  strings of `.convertToString` are escaped, as elements of an array, as the value of a
+  dictionary, as members of a struct, and as the top-level value:
+  `float_convert_escaped_strings`, `float_convert_escaped_strings_in_dictionary`,
+  `float_convert_escaped_strings_in_struct`, `float_convert_escaped_strings_top_level`.
+  Oracle observation (golden of `float_convert_escaped_strings`, iOS 26.2): in an array of
+  doubles the strings stand between quotation marks with neither the quotation marks nor the
+  slash inside them escaped, so the output is not valid JSON. That golden decides for the
+  array (R2); the other three have no golden yet, so whether the same holds in the other
+  places is open until the oracle has run them.
 
 Strings
 - The escapes of the named control characters, of the other control characters and DEL, and the
@@ -273,14 +284,21 @@ Output formatting
   original or the converted key: `key_snake_coding_path`, `key_snake_error_path`.
 
 `.custom` for keys
-- The path element for an array index, and whether the path holds the parents' original or
-  converted keys: `key_custom_path_through_array`, `key_custom_path_after_renamed_parent`.
+- The path element for an array index: `key_custom_path_through_array`.
+- Whether the path the function gets holds the parents' original or converted keys:
+  `key_custom_path_after_renamed_parent`. The parent is a key of a keyed container, which the
+  function does change, and the function joins the path as it gets it and puts a mark only on
+  the key it returns, so a converted parent shows as a second mark.
 - Whether the function is applied to dictionary keys, and what it gets for an integer key:
   `key_custom_dictionary_keys`, `key_custom_int_dictionary_keys`.
 - Two keys mapped to one name; a returned key with an integer value: `key_custom_collision`,
   `key_custom_returns_int_key`.
 - Whether the function is asked about the key of `superEncoder()`: `key_custom_super_key`.
-- The coding path a nested value sees below a changed key: `key_custom_coding_path`.
+- Whether the coding path a nested value sees below a changed key holds the original or the
+  changed key: `key_custom_coding_path`, with a member of a struct as the key. Oracle
+  observation (golden of `key_custom_dictionary_keys`, iOS 26.2): the function is not applied
+  to the keys of a dictionary with string keys, so such a key cannot serve as the changed
+  parent in either of these two probes.
 - [keyCus] says the function runs once per key; `key_custom_call_count` counts the calls.
 
 Dates
@@ -296,9 +314,11 @@ Dates
 - `.formatted`: a formatter with an empty pattern, and a formatter changed after the
   assignment: `date_formatted_empty_pattern`, `date_formatted_formatter_changed_later`.
 - `.custom`: the coding path of the encoder the function gets, whether the key strategy applies
-  to keys the function writes, and a function that writes through an unkeyed container the
-  number it took from the date: `date_custom_coding_path`, `date_custom_key_strategy_inside`,
-  `date_custom_nested_date`.
+  to keys the function writes, and whether the date strategy applies again to a date the
+  function encodes through the encoder it was given: `date_custom_coding_path`,
+  `date_custom_key_strategy_inside`, `date_custom_nested_date`. The last one encodes the date
+  again in the first call only and counts the calls, as `data_custom_nested_data` does and for
+  the same reason (see "Data").
 
 Data
 - The form `.deferredToData` gives: `data_deferred_basic`.
@@ -333,7 +353,7 @@ the documentation permits (PROMPT.md §3):
 
 ## Probes
 
-413 probes: 330 public and 83 holdout (20.1%).
+416 probes: 333 public and 83 holdout (20.0%).
 
 | Group | Public | Holdout | What |
 |---|---|---|---|
@@ -347,7 +367,7 @@ the documentation permits (PROMPT.md §3):
 | `userinfo_*` | 12 | 3 | `userInfo` |
 | `date_*` | 48 | 12 | the six date strategies, the property |
 | `data_*` | 27 | 8 | the three data strategies, the property |
-| `float_*` | 24 | 5 | the two float strategies, the property |
+| `float_*` | 27 | 5 | the two float strategies, the property |
 
 - Every `api-docs` entry has a compile probe (PROMPT.md §7.5 item 2), named under
   `compileProbe`; all 36 are public since `api-docs` names them. A compile probe binds the
@@ -408,6 +428,13 @@ for the oracle to settle, and is listed here:
 - The second run, after those three corrections, was queued behind the runs of other areas and
   had not ended when this memo was committed; that the three corrected probes build and end is
   therefore not yet shown by a run.
+- After the review, four probes were corrected (`key_custom_coding_path`,
+  `key_custom_path_after_renamed_parent`, `date_custom_nested_date`, and the header of
+  `float_convert_escaped_strings`) and three `float_convert_escaped_strings_*` probes were
+  added. A run of the area on Linux was started for them and stopped at its time limit of 25
+  minutes while it still shared the build daemon with the runs of other areas, so no Linux
+  result of the seven exists. The builds it did make reported no error in the four corrected
+  sources; the three new ones were not yet among the sources those builds compiled.
 - `encode_struct_key_order_unsorted` gave the members in neither declaration nor alphabetical
   order on Linux, which is why it may not be stable on the oracle either (see "Unspecified").
 

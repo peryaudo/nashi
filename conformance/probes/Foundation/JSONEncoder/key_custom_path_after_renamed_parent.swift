@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
-// Unspecified in the documentation: whether the path holds the original or the already converted keys of the parents.
+// Unspecified in the documentation: whether the path handed to the closure holds the original
+// or the already converted keys of the parents. The closure joins the path as it gets it and
+// marks only the key it returns, so a converted parent shows as a second mark.
 import Foundation
 import ProbeKit
 
@@ -48,9 +50,17 @@ private struct Fields: Encodable {
     }
 }
 
+private struct Nest: Encodable {
+    func encode(to encoder: any Encoder) throws {
+        var c = encoder.container(keyedBy: AnyKey.self)
+        try c.encode(Fields(names: ["inner"]), forKey: AnyKey("outer"))
+    }
+}
+
 func probe_Foundation_JSONEncoder_key_custom_path_after_renamed_parent(_ r: Recorder) {
     let e = JSONEncoder()
-    e.outputFormatting = .sortedKeys
-    e.keyEncodingStrategy = .custom { path in AnyKey(path.map { $0.stringValue.uppercased() }.joined(separator: ">")) }
-    note(r) { try e.encode(["outer": Fields(names: ["inner"])]) }
+    e.keyEncodingStrategy = .custom { path in
+        AnyKey(path.map { $0.stringValue }.joined(separator: ">") + "!")
+    }
+    note(r) { try e.encode(Nest()) }
 }
