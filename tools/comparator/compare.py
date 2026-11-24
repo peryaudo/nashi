@@ -237,11 +237,15 @@ def compare_text(golden, actual, path, out, system_font):
     walk(rest[0], rest[1], path, out, GENERIC, lambda key: SYSTEM_FONT_SIZE if key in SIZE_KEYS else None)
 
 
+def check_schema(document, side):
+    if type(document) is not dict or type(document.get("schema")) is not int or document["schema"] != SCHEMA:
+        raise Malformed("%s: the document needs \"schema\": %d, the only format the comparator knows" % (side, SCHEMA))
+
+
 def records_of(document, side):
     if type(document) is not dict or type(document.get("records")) is not list:
         raise Malformed("%s: the document needs an array \"records\"" % side)
-    if type(document.get("schema")) is not int or document["schema"] != SCHEMA:
-        raise Malformed("%s: the document needs \"schema\": %d, the only format the comparator knows" % (side, SCHEMA))
+    check_schema(document, side)
     keys = set()
     for record in document["records"]:
         if type(record) is not dict or type(record.get("key")) is not str or not record["key"] or "value" not in record:
@@ -252,6 +256,14 @@ def records_of(document, side):
         if type(record.get("kind", "value")) is not str or record.get("kind", "value") not in KINDS:
             raise Malformed("%s: record %s has the unknown kind %s" % (side, show(record["key"]), show(record.get("kind"))))
     return document["records"]
+
+
+def golden_records(document):
+    """The records of a golden, which must hold at least one."""
+    records = records_of(document, "golden")
+    if not records:
+        raise Malformed("golden: it holds no records, so nothing would be compared")
+    return records
 
 
 def compare_record(golden, actual, path, out, system_font):
@@ -283,9 +295,7 @@ def compare_documents(golden, actual, system_font=False):
     the looser text-measurement rule for probes under <Module>/SystemFont/."""
     out = []
     try:
-        g_records, a_records = records_of(golden, "golden"), records_of(actual, "result")
-        if not g_records:
-            raise Malformed("golden: it holds no records, so nothing would be compared")
+        g_records, a_records = golden_records(golden), records_of(actual, "result")
         if [r["key"] for r in g_records] != [r["key"] for r in a_records]:
             out.append("records: expected keys %s, got %s" % (show([r["key"] for r in g_records]), show([r["key"] for r in a_records])))
             return out

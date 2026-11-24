@@ -99,6 +99,10 @@ class Tree:
     def status(self):
         return json.loads(self.read("conformance", "STATUS.json"))
 
+    def status_after_run(self, *args):
+        self.conform(*args)
+        return self.status()
+
     def files(self):
         found = {}
         for directory, _, names in os.walk(self.root):
@@ -313,6 +317,39 @@ class FiveResults(Case):
             os.rmdir(side("M/A/p"))
             self.tree.write(side("M/A/p"), good)
             self.assertEqual(self.result("M/A/p")[0], "PASS")
+
+    def test_a_document_whose_hash_field_is_not_a_hash_is_malformed_not_stale(self):
+        self.tree.probe("M/A/p")
+        digest = self.tree.digest("M/A/p")
+        for value in ("", digest.upper(), digest[:63], digest + "0", "g" * 64, digest + "\n"):
+            for side in (self.tree.golden_path, self.tree.result_path):
+                self.tree.edit(side("M/A/p"), source_sha256=value)
+                result, details = self.result("M/A/p")
+                self.assertEqual(result, "FAIL", value)
+                self.assertIn("64 lowercase hexadecimal digits", details[0])
+                self.tree.edit(side("M/A/p"), source_sha256=digest)
+        self.assertEqual(self.result("M/A/p")[0], "PASS")
+
+    def test_a_malformed_document_fails_even_when_the_result_is_a_trap(self):
+        self.tree.probe("M/A/p", status="trap")
+        self.assertEqual(self.result("M/A/p")[0], "TRAP")
+        self.tree.edit(self.tree.result_path("M/A/p"), remove=("records",))
+        self.assertEqual(self.result("M/A/p")[0], "TRAP")
+        golden, trap = self.tree.golden_path("M/A/p"), self.tree.result_path("M/A/p")
+        changes = [(golden, dict(schema=2)), (golden, dict(records=[])), (golden, dict(records=None)), (golden, dict(records=[3])),
+                   (golden, dict(records=records() + records())), (golden, dict(records=[{"key": "v", "kind": "exact", "value": 1}])),
+                   (trap, dict(schema=7)), (trap, dict(schema=None)), (trap, dict(source_sha256=""))]
+        for path, change in changes:
+            with open(path) as f:
+                before = f.read()
+            self.tree.edit(path, **change)
+            result, details = self.result("M/A/p")
+            self.assertEqual(result, "FAIL", change)
+            self.assertIn("malformed", details[0], change)
+            self.tree.write(path, before)
+        self.assertEqual(self.result("M/A/p")[0], "TRAP")
+        self.tree.edit(golden, schema=2, records=[])
+        self.assertEqual(self.tree.status_after_run()["total"], dict(ZERO, total=1, fail=1))
 
     def test_a_golden_without_records_compares_nothing_and_fails(self):
         self.tree.probe("M/A/p")
@@ -958,6 +995,34 @@ class Recording(Case):
         self.assertIn("RATCHET M/A/q", out)
         self.assertEqual(self.tree.listed(), ["M/A/p", "M/A/q"])
 
+    def test_a_run_that_overlaps_another_keeps_the_counts_the_other_wrote(self):
+        self.tree.probe("M/A/p")
+        self.tree.probe("M/B/p")
+        self.tree.probe("M/C/p", actual=2)
+        self.tree.conform("--filter", "M/C")
+        self.tree.probe("M/C/p")
+        real, done = judge.judge_probe, []
+
+        def judge_while_another_run_finishes(*args):
+            # The other runs start and finish after this one has read the tree and before it writes.
+            if not done:
+                done.append(True)
+                self.assertEqual(self.tree.conform("--filter", "M/B")[0], 0)
+                self.assertEqual(self.tree.conform("--filter", "M/C")[0], 0)
+            return real(*args)
+
+        judge.judge_probe = judge_while_another_run_finishes
+        try:
+            report = judge.run(self.tree.root, prefix="M/A")
+        finally:
+            judge.judge_probe = real
+        self.assertTrue(done and report.ok())
+        one = dict(ZERO, total=1, **{"pass": 1})
+        areas = self.tree.status()["modules"]["M"]["areas"]
+        self.assertEqual(areas, {"A": {"public": one}, "B": {"public": one}, "C": {"public": one}})
+        self.assertEqual(self.tree.listed(), ["M/A/p", "M/B/p", "M/C/p"])
+        self.assertEqual(self.tree.conform("--ratchet")[0], 0)
+
     def test_a_filtered_run_keeps_the_rest_of_the_list(self):
         self.tree.probe("M/A/p")
         self.tree.probe("M/B/p")
@@ -1183,12 +1248,22 @@ class Gate(Case):
         self.tree.probe("M/A/h1", HOLDOUT, actual=2)
         self.tree.quarantine("M/A/p1", "M/A/h1")
         self.opened()
-        self.tree.quarantine("M/A/p1", "M/A/h1", "M/A/h0")
-        self.opened()
-        self.tree.quarantine("M/A/p0", "M/A/p1", "M/A/p2", "M/A/h1", "M/A/h0")
-        self.opened()
-        self.tree.quarantine("M/A/p0", "M/A/p2", "M/A/h1", "M/A/h0")
+        self.tree.quarantine("M/A/p0", "M/A/p2", "M/A/h1")
         self.closed("1 public and 0 holdout probes do not pass")
+
+    def test_closed_when_one_side_is_entirely_quarantined(self):
+        self.tree.probe("M/A/h1", HOLDOUT)
+        self.tree.quarantine("M/A/h0", "M/A/h1")
+        self.closed("M/A: no holdout probe was judged")
+        self.tree.quarantine("M/A/p0", "M/A/p1", "M/A/p2")
+        self.closed("M/A: no public probe was judged")
+        self.tree.quarantine("M/A/p0", "M/A/p1", "M/A/p2", "M/A/h0", "M/A/h1")
+        code, out = self.tree.conform(*GATE)
+        self.assertEqual(code, 1, out)
+        self.assertIn("no public probe was judged", out)
+        self.assertIn("no holdout probe was judged", out)
+        self.tree.quarantine("M/A/h1")
+        self.opened()
 
     def test_closed_by_every_result_but_pass(self):
         for kind, name in ((PUBLIC, "M/A/p1"), (HOLDOUT, "M/A/h0")):

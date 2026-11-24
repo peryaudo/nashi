@@ -28,6 +28,7 @@ COMPONENT = r"[A-Za-z0-9_]+"
 PROBE_ID = re.compile(r"^%s(/%s){2}$" % (COMPONENT, COMPONENT))
 FILTER = re.compile(r"^%s(/%s){0,2}$" % (COMPONENT, COMPONENT))
 AREA = re.compile(r"^%s/%s$" % (COMPONENT, COMPONENT))
+SHA256 = re.compile(r"[0-9a-f]{64}")
 OVERFIT_POINTS = 10
 # No document or list the comparator reads comes near this size; a larger file is not read.
 MAX_FILE_BYTES = 16 * 1024 * 1024
@@ -152,8 +153,8 @@ def sha256_of(path):
 
 def read_document(path, probe_id, source_hash, side):
     """A golden or a Linux result as (document, None), or (None, why it is unusable). Both must
-    name their probe and carry the hash of the probe source they were produced from; `stale`
-    tells a document of another version of the source from a malformed one."""
+    name their probe, state the schema, and carry the hash of the probe source they were produced
+    from; `stale` tells a document of another version of the source from a malformed one."""
     try:
         document = load_json(path)
     except (OSError, ValueError, RecursionError) as error:
@@ -162,8 +163,14 @@ def read_document(path, probe_id, source_hash, side):
         return None, ("malformed", "malformed %s: the document must be an object" % side)
     if document.get("probe") != probe_id:
         return None, ("malformed", "malformed %s: it must name its probe, and it names %s" % (side, compare.show(document.get("probe"))))
+    try:
+        compare.check_schema(document, side)
+    except compare.Malformed as error:
+        return None, ("malformed", "malformed %s" % error)
     if type(document.get("source_sha256")) is not str:
         return None, ("malformed", "malformed %s: it does not say which probe source it was produced from (\"source_sha256\")" % side)
+    if not SHA256.fullmatch(document["source_sha256"]):
+        return None, ("malformed", "malformed %s: \"source_sha256\" is not 64 lowercase hexadecimal digits" % side)
     if document["source_sha256"] != source_hash:
         return None, ("stale", "the %s was produced from a different version of the probe source" % side)
     return document, None
@@ -171,7 +178,8 @@ def read_document(path, probe_id, source_hash, side):
 
 def judge_probe(root, kind, probe_id, quarantine, results_dir):
     """Returns (result, details) for one probe. The order of the checks is the definition of the
-    five results: quarantine first, then the golden, then the Linux result, then the comparison."""
+    five results: quarantine first, then the golden, then the Linux result, then the comparison.
+    A malformed golden or result is FAIL before the result's status is looked at."""
     if probe_id in quarantine:
         return QUARANTINED, []
     source = os.path.join(root, *PROBE_DIRS[kind], probe_id + ".swift")
@@ -187,6 +195,10 @@ def judge_probe(root, kind, probe_id, quarantine, results_dir):
         return (NO_GOLDEN, [problem[1] + "; it needs an oracle run"]) if problem[0] == "stale" else (FAIL, [problem[1]])
     if golden.get("status", "ok") != "ok":
         return FAIL, ["malformed golden: its status is %s; goldens exist only for clean runs" % compare.show(golden.get("status"))]
+    try:
+        compare.golden_records(golden)
+    except compare.Malformed as error:
+        return FAIL, ["malformed %s" % error]
     result_path = os.path.join(results_dir, *RESULT_DIRS[kind], probe_id + ".json")
     if not os.path.lexists(result_path):
         return FAIL, ["there is no Linux result for this probe"]
@@ -224,7 +236,7 @@ def judged(counts):
 
 def rates_diverge(public, holdout):
     """True if the pass rates over the non-quarantined probes differ by more than 10 points. A
-    set without a non-quarantined probe has no pass rate, and so no difference."""
+    set without a non-quarantined probe has no pass rate; the gate closes on it by itself."""
     n1, n2 = judged(public), judged(holdout)
     if n1 == 0 or n2 == 0:
         return False
@@ -322,13 +334,15 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
                 report.ratchet.append({"id": probe_id, "set": kind, "result": result, "details": details})
 
     if mode == "gate":
-        # Item 14, as written: a probe in each set, every non-quarantined probe passing, the
-        # rates within 10 points, and the ratchet.
+        # Item 14: a probe in each set, every non-quarantined probe passing, the rates within 10
+        # points, and the ratchet. A set whose probes are all quarantined verifies nothing and
+        # has no rate to compare, so it closes the gate like a set without probes.
         public, held = report.areas[prefix][PUBLIC], report.areas[prefix][HOLDOUT]
-        if public["total"] == 0:
-            report.gate.append("%s: there is no public probe" % prefix)
-        if held["total"] == 0:
-            report.gate.append("%s: there is no holdout probe" % prefix)
+        for counts, name in ((public, "public"), (held, "holdout")):
+            if counts["total"] == 0:
+                report.gate.append("%s: there is no %s probe" % (prefix, name))
+            elif judged(counts) == 0:
+                report.gate.append("%s: no %s probe was judged; all of them are quarantined" % (prefix, name))
         not_passing = judged(public) - public["pass"], judged(held) - held["pass"]
         if not_passing[0] or not_passing[1]:
             report.gate.append("%s: %d public and %d holdout probes do not pass" % (prefix, not_passing[0], not_passing[1]))
@@ -338,7 +352,7 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
             report.gate.append("the ratchet is violated in: %s" % ", ".join(sorted({area_of(v["id"]) for v in report.ratchet})))
 
     if mode == "plain" and write:
-        record(root, report, prefix, sets, quarantine, status or {}, probes)
+        record(root, report, prefix, sets, quarantine, probes)
     return report
 
 
@@ -360,12 +374,13 @@ def write_atomically(path, text):
         raise
 
 
-def record(root, report, prefix, sets, quarantine, areas, probes):
+def record(root, report, prefix, sets, quarantine, probes):
     """Bring the lists of passing probes and STATUS.json up to date with a plain run.
 
     A list only grows by probes that pass; a listed probe that fails stays listed (that is the
     ratchet), and only a quarantined probe leaves it. Every run writes the list of each set it
-    judged and then STATUS.json, so a STATUS.json without its lists means a list was removed."""
+    judged and then STATUS.json, so a STATUS.json without its lists means a list was removed.
+    Both are read again under the lock, so runs that overlap in one tree keep each other's work."""
     conformance = os.path.join(root, "conformance")
     lock = os.open(conformance, os.O_RDONLY)
     try:
@@ -374,6 +389,7 @@ def record(root, report, prefix, sets, quarantine, areas, probes):
             before = read_id_list(root, PASSING_FILES[kind], secret=kind == HOLDOUT) or set()
             after = (before | {e["id"] for e in report.entries if e["set"] == kind and e["result"] == PASS}) - quarantine
             write_atomically(os.path.join(root, *PASSING_FILES[kind]), "".join(i + "\n" for i in sorted(after)))
+        areas = read_status(root) or {}
         if prefix is None or len(prefix.split("/")) <= 2:
             update_status(areas, report, prefix, sets, probes)
         write_atomically(os.path.join(root, *STATUS_FILE), json.dumps(render_status(areas), indent=1, sort_keys=True) + "\n")

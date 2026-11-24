@@ -75,7 +75,7 @@ The host that runs a probe may add:
 The host that runs a probe, on the Mac and on Linux, must add:
 
 - `"source_sha256"`: the SHA-256 of the bytes of the probe source the document was produced from, in
-  lowercase hexadecimal. A golden of another version of the source is `NO_GOLDEN` (it needs an
+  lowercase hexadecimal; anything else in the field is malformed. A golden of another version of the source is `NO_GOLDEN` (it needs an
   oracle run); a result of another version is `FAIL`; a document without the field is malformed.
 
 `probe` must be the probe's id and `schema` must be `1` in both documents. `records` are compared
@@ -146,7 +146,8 @@ Elsewhere `rootFrame` is ignored.
 Decided in this order: `QUARANTINED` (listed in `quarantine.txt`); `NO_GOLDEN` (no golden, or one
 of another version of the probe source); `FAIL` (the golden or the probe source is unreadable or
 malformed; there is no result, or it is unreadable, malformed, or of another version of the source);
-`TRAP` (the result says so); `FAIL` (the run did not finish, or there is a difference); `PASS`.
+`TRAP` (the result says so; a malformed golden, or a result that is malformed as a trap, is `FAIL`
+even then); `FAIL` (the run did not finish, or there is a difference); `PASS`.
 
 ## Modes
 
@@ -161,8 +162,8 @@ malformed; there is no result, or it is unreadable, malformed, or of another ver
 - **`--ratchet`**: every listed probe, public and holdout, must exist and pass unless quarantined.
 - **`--gate --holdout --filter <Module>/<Area>`** (PROMPT_AMENDMENTS item 14): the area has at least
   one public and one holdout probe, every non-quarantined probe of it passes, its pass rates are
-  within 10 points, and the ratchet holds over the whole tree. A set without a non-quarantined probe
-  has no pass rate to compare.
+  within 10 points, and the ratchet holds over the whole tree. A set whose probes are all
+  quarantined verifies nothing and has no pass rate to compare, so it closes the gate too.
 
 `--ratchet` and `--gate` write nothing, so the merge queue's worktree stays clean. Holdout probes are
 never named and their differences never printed, in reports and in diagnostics alike; only counts
