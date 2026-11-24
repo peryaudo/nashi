@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/copy_is_independent",
+  "records": [
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "example.com"
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": "q=1&r=two words"
+    },
+    {
+      "key": "copyHost",
+      "kind": "value",
+      "value": "other.example"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9f975d1a065930414251f587b71899e1e9a2f8ef47e79579fb86464f0309439"
+}

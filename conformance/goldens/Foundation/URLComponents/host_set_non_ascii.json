@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLComponents/host_set_non_ascii",
+  "records": [
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "bücher.example"
+    },
+    {
+      "key": "encodedHost",
+      "kind": "value",
+      "value": "xn--bcher-kva.example"
+    },
+    {
+      "key": "percentEncodedHost",
+      "kind": "value",
+      "value": "b%C3%BCcher.example"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "http://xn--bcher-kva.example"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29e227bb2721ff6e4a0f9d3dd50bad6119fd5ac1738c13f1c462c8bc753542f3"
+}

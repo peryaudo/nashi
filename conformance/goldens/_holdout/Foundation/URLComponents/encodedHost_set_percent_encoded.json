@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/encodedHost_set_percent_encoded",
+  "records": [
+    {
+      "key": "encodedHost",
+      "kind": "value",
+      "value": "a%20b"
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "a b"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "http://a%20b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff69cff86ff0df513bab72dce6fcdb15e91464fdd2e19ba4921a98ee3d4d074c"
+}

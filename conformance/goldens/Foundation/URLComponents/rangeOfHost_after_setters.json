@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/rangeOfHost_after_setters",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag/x"
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [18, 29]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11b7c7ae28e8fd060f20d107d2b75ff9581a161c8c4c5565f6c187da0cb3c634"
+}

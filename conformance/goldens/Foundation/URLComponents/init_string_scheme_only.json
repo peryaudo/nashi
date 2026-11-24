@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLComponents/init_string_scheme_only",
+  "records": [
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "mailto"
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "mailto:"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a90804d3327ebc18068820e82c6ef4e18b1b1be32d3804657524cc036dc949a"
+}

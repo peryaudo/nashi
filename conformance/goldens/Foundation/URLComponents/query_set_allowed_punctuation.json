@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/query_set_allowed_punctuation",
+  "records": [
+    {
+      "key": "percentEncodedQuery",
+      "kind": "value",
+      "value": "-._~!$&'()*+,;=:@/?"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7bcaafb816759e99f20e857e54f887c4d2b88300b506a7b20dbdffd6dc0fb29d"
+}

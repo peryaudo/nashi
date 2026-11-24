@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLComponents/init_url_file_scheme",
+  "records": [
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "file"
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/dir/x y"
+    },
+    {
+      "key": "percentEncodedPath",
+      "kind": "value",
+      "value": "/dir/x%20y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5693a96fafa92bae0c0e26b9ca590cf513d996bcf6aa45a79b91939b477839c9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/query_with_question_mark_and_slash",
+  "records": [
+    {
+      "key": "query",
+      "kind": "value",
+      "value": "a?b/c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "520046d8c028ee4cff3e3a3e7b5b75a4dbf375ae71deb5875d4437e3ca64dd80"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/codable_round_trip_encoded_characters",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "http://us%40er@example.com/a%20b?k=&#%23"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63f7c216edbf13dd4e61f1089d9144194c174cb380253789c78b5095bac7e3ce"
+}

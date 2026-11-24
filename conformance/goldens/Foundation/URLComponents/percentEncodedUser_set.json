@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/percentEncodedUser_set",
+  "records": [
+    {
+      "key": "percentEncodedUser",
+      "kind": "value",
+      "value": "a%40b"
+    },
+    {
+      "key": "user",
+      "kind": "value",
+      "value": "a@b"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "http://a%40b@example.com/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b9de6c2e3ab44693993acf63eea8b40baba924148fda71d3a66de2079c5ea7b"
+}

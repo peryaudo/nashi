@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/compile_fragment",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64d2451ffb2089ea5a2293679b98d264c1bb2436bdb118da46d69e333775c41c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/equatable_encoded_and_unencoded_setters",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62da31a2174affcd0ce6917c6a703607a7c99c57fe37899889ee0f56cea509cb"
+}

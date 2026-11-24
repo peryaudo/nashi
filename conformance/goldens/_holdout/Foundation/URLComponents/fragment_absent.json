@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/fragment_absent",
+  "records": [
+    {
+      "key": "fragmentIsNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9158b106251c5f32e78c5124938fee0b6be8e3b628678fdd54475c14593499f4"
+}

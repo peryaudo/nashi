@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/equatable_parsed_and_built",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2bff9ec50447611c14abf481ddc6823f86c755009cb75ec9deb32d297699edfd"
+}

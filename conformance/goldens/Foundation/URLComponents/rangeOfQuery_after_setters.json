@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/rangeOfQuery_after_setters",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag/x"
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [43, 60]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c376fafbc3b880ce81d481cc88e41c8e3e7df057906560dab3430ad7df94f3ee"
+}

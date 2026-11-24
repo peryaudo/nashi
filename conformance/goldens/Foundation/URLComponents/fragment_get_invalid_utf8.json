@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/fragment_get_invalid_utf8",
+  "records": [
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "percentEncodedFragment",
+      "kind": "value",
+      "value": "%FF"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2684e8448ec3d3906e5502f3c6d84be0fe3f88ea49d22cc4bf420d2347d6bfbe"
+}

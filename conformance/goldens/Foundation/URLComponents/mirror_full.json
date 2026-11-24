@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/mirror_full",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["scheme", "user", "password", "host", "port", "path", "queryItems", "fragment"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["https", "user", "pass", "example.com", "8443", "/a/b c", "[q=1, r=two words]", "frag/x"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "struct"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f95043c286b69558aae5a5ae8e146742ae2dd266172bf9d15463a921b512284"
+}

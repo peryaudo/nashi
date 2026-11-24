@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/URLComponents/queryItems_empty_pairs",
+  "records": [
+    {
+      "key": "queryItems",
+      "kind": "value",
+      "value": [
+        ["", null],
+        ["a", null],
+        ["", null],
+        ["", "b"],
+        ["c", ""],
+        ["", null]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69a0674b8ebb72111f07aa1ebd5f04063131dd25b82c79f7a5c827ea3bc42298"
+}

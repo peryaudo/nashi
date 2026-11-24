@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/path_set_allowed_punctuation",
+  "records": [
+    {
+      "key": "percentEncodedPath",
+      "kind": "value",
+      "value": "/-._~!$&'()*+,=:@"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca0b4e27984f73af05181ae3ce178291e5ece30cc78b20adbf73ed3c658680ee"
+}

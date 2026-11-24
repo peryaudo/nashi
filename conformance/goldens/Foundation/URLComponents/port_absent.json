@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/port_absent",
+  "records": [
+    {
+      "key": "portIsNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "041934b5b4ab3306dec764c360d0e740e283b8227216c25877103a1bb61d3310"
+}

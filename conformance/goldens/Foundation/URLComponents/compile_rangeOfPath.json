@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/compile_rangeOfPath",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09647d374f33d46d4605e951a7973dca34b40d26ffd6296b0cc1eacb2a198f38"
+}

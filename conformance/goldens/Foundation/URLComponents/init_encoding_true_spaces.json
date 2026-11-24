@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLComponents/init_encoding_true_spaces",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "http://example.com/a%20b?c%20d#e%20f"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/a b"
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": "c d"
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": "e f"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66755a20b697913e83179ba4b309cf3c2cd24b86cb24476eb76abb85fa8f6232"
+}

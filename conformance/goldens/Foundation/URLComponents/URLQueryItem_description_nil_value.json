@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/URLQueryItem_description_nil_value",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f49836686b0f44961eb89b9ab3430681bf0fee52b438125a53d68f8a4bc67cec"
+}

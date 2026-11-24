@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/host_case_preserved",
+  "records": [
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "EXAMPLE.Com"
+    },
+    {
+      "key": "encodedHost",
+      "kind": "value",
+      "value": "EXAMPLE.Com"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "http://EXAMPLE.Com/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b72a2ebbfb342643b9e41f2142cc64b2761cdf5b6e96b78bb174fe4cfa696df5"
+}

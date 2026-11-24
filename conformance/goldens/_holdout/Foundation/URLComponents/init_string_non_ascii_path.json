@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/init_string_non_ascii_path",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "percentEncodedPath",
+      "kind": "value",
+      "value": "/%C3%A9"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1236bb02e41fd11957906fc1fd4231c32952fd3093ca64499e36231c1321481"
+}

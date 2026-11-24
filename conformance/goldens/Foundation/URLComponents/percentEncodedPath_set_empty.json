@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/percentEncodedPath_set_empty",
+  "records": [
+    {
+      "key": "percentEncodedPath",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "http://example.com"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d399bdcece31bf0bb145fd8a694cf0f9b8b7b9b1dd7eb6b6726f0e53cfe57f7d"
+}

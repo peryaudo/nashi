@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/percentEncodedQueryItems_nil_without_query",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01cac2a518c3ac5be7813f9c212450051242cba03bb330e75745b01b2a5e26c5"
+}

@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/URLComponents/queryItems_set_special_characters",
+  "records": [
+    {
+      "key": "percentEncodedQuery",
+      "kind": "value",
+      "value": "a%26b%3Dc=d%26e%3Df+g;h%20%C3%A9"
+    },
+    {
+      "key": "queryItems",
+      "kind": "value",
+      "value": [
+        ["a&b=c", "d&e=f+g;h é"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9b41f5603fbb4f380ffae4e3e4dd4ab7262368511bab1cf932e905708e2e88b"
+}

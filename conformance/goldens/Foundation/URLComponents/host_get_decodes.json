@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/host_get_decodes",
+  "records": [
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "example.com"
+    },
+    {
+      "key": "percentEncodedHost",
+      "kind": "value",
+      "value": "ex%61mple.com"
+    },
+    {
+      "key": "encodedHost",
+      "kind": "value",
+      "value": "ex%61mple.com"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6bd9be35cd3b576983ce629ca8c73339f774d0da6b0d5cf68ed53d4bdd5b36a0"
+}

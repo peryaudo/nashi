@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/init_string_then_string",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2Fx"
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "704c85e61b33cfb5e25b1493dcb347482d71131cd13c8f3193e82f00a2a94ed9"
+}

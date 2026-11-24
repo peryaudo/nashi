@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/query_absent",
+  "records": [
+    {
+      "key": "queryIsNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f060b83afab9f6bef41e66f22edf085fe83711d4244027f5b91a020da07c329"
+}

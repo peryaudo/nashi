@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/url_all_components",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag/x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2761568a8323fe5351aab12a7015bcccd9a766579ecb2a5f17bd60124c1ff813"
+}

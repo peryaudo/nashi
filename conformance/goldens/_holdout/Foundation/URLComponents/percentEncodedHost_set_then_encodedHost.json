@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/percentEncodedHost_set_then_encodedHost",
+  "records": [
+    {
+      "key": "encodedHost",
+      "kind": "value",
+      "value": "a%20b.example"
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "a b.example"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7efe380d01003b3df12d8715463ee34ee663c3e2a1351afb3c7ef4642321e5da"
+}

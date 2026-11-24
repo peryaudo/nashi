@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/percentEncodedQuery_get",
+  "records": [
+    {
+      "key": "percentEncodedQuery",
+      "kind": "value",
+      "value": "a=%20%2b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a029eb78d94957c124ffb4741ec60e231b25b350492dba06266008a590c80d52"
+}

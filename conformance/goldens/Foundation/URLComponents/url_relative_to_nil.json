@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/url_relative_to_nil",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/p"
+    },
+    {
+      "key": "baseIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameAsURL",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e59701d18f93bc5e8d48cdb171682415d1803c2acca97591e3c9a221a0cc1e70"
+}

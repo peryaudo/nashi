@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/init_encoding_true_existing_escape",
+  "records": [
+    {
+      "key": "percentEncodedPath",
+      "kind": "value",
+      "value": "/a%2520b%20c"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/a%20b c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7eaabb0b1cf64cb20805f138e7a73b8416e400454e35ecde7a72f1d6df394bcd"
+}

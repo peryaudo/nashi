@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/URLQueryItem_copy_is_independent",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "n"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "v"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6396df332f6d5a8b5d48b495b079babb0a9c82e5d741d2ec235ffeaf4e32170"
+}

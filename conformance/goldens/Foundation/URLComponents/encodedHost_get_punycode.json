@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/encodedHost_get_punycode",
+  "records": [
+    {
+      "key": "encodedHost",
+      "kind": "value",
+      "value": "xn--bcher-kva.example"
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "bücher.example"
+    },
+    {
+      "key": "percentEncodedHost",
+      "kind": "value",
+      "value": "b%C3%BCcher.example"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90d59beef9f9c8147dc4b2a6af18e9b603283fa4cf0f1c86933c31a58dff66a5"
+}
