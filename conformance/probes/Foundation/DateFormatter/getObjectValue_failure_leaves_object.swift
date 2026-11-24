@@ -14,18 +14,18 @@ func probe_Foundation_DateFormatter_getObjectValue_failure_leaves_object(_ r: Re
     f.timeZone = zone
     f.dateFormat = "yyyy-MM-dd"
     let text = "not a date"
-    var object: AnyObject?
+    // The out-parameter holds a marker object before the call, so that "left as it was" and
+    // "set to nil" give different records.
+    let marker = NSObject()
+    var object: AnyObject? = marker
     var range = NSRange(location: 0, length: (text as NSString).length)
     var outcome = "returned"
-    var domain: String?
-    var code: Int?
     do {
         try f.getObjectValue(&object, for: text, range: &range)
     } catch {
         outcome = "threw"
-        domain = (error as NSError).domain
-        code = (error as NSError).code
     }
     r.record("outcome", outcome)
+    r.record("objectIsMarker", object === marker)
     r.record("objectIsNil", object == nil)
 }
