@@ -4,7 +4,7 @@
     {
       "key": "json",
       "kind": "value",
-      "value": "[[7,\"inner\"]]"
+      "value": "[[\"wrapped\",\"again\"]]"
     },
     {
       "key": "error",
@@ -15,9 +15,14 @@
       "key": "path",
       "kind": "value",
       "value": []
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 2
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "1b239a21d4fc41934fea8ca9b893b16d871943abc8829eefe175a33cc617ae94"
+  "source_sha256": "0b7bbbb3197f28052ba14b333368780d2517c3540b678cf0feb65315440c248b"
 }
