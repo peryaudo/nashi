@@ -11,11 +11,23 @@
   "fails": 0,
   "moved": 0
  },
+ "M1/cycle-step7-reverted": {
+  "fails": 0,
+  "moved": 0
+ },
  "M1/gen-registry": {
+  "fails": 1,
+  "moved": 0
+ },
+ "M1/holdout-hook-oracle-dirs": {
   "fails": 0,
   "moved": 0
  },
  "M1/item-trailer-block": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M1/linux-probe-runner": {
   "fails": 0,
   "moved": 0
  },
@@ -36,7 +48,7 @@
   "moved": 0
  },
  "M1/workflow-commit-check": {
-  "fails": 0,
+  "fails": 1,
   "moved": 0
  },
  "M1/workflow-lost-status": {

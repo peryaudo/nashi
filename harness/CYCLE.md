@@ -16,7 +16,7 @@ workflows (their roles fix the models); never use built-in agent types.
      workflow. Revert what that cycle merged (`git revert`, by explicit commits), write an ADR and a
      note in `NOTES_FOR_HUMAN.md`, then `tools/usage-log --cycle <n> --discarded ADR-<nnnn>`.
    - Otherwise repairing it is the only work of this cycle: launch `burndown` (or `compile-fix` for
-     build errors) with the failures grouped by root cause, `critical: true`, `reviewers: 2`.
+     build errors) with the failures grouped by root cause, `critical: true`, `reviewers: 1`.
 5. `harness/shards init && harness/shards sync`, then `tools/next-work`. It prints
    `{milestone, concurrency, items: [{kind, id, module, workflow, paths, description, critical, reviewers, sampled, trial, fails, advice}]}`.
    - `advice: change-approach` — tell the workflow which approach failed and to take a different one.
@@ -32,14 +32,14 @@ workflows (their roles fix the models); never use built-in agent types.
    - `rule-amend`: `{milestone, shardDir, id, findingsLog: "<absolute path of harness/review-findings.jsonl>"}`
    `shardDir` is the output of `harness/shards path <n>`. Ids contain only letters, digits, and `_ . / + -`.
    Items sharing a shard must not overlap in files and must not depend on each other's unmerged work.
-   A new workflow or a new milestone starts with a trial run on 3 small items with 2 reviewers (§4.6):
+   A new workflow or a new milestone starts with a trial run on 3 small items (§4.6; one reviewer, PROMPT_AMENDMENTS item 23):
    mark those BACKLOG lines `trial`, read the findings, amend `RULEBOOK.md` and the workflow prompts,
    and only then roll out. Trial output may be thrown away.
 7. When a workflow returns, verify before recording (§4.2 step 5): `git log main` shows the unit's
    commits, `harness/state/merge-log.jsonl` shows the merge, and `make check` passes on main. Then per item:
    - `merged`: `tools/next-work --record <id> ok`.
    - `sendback` (judged and failed): `tools/next-work --record <id> fail`, and add the flag `sendback`
-     to the BACKLOG line so the next round has 2 reviewers. If the reason is that critical-path files
+     to the BACKLOG line (it still has one reviewer, PROMPT_AMENDMENTS item 23). If the reason is that critical-path files
      were touched, add the flag `critical` instead. The implementer is told only the area name.
      The workflow reverted the unit in the shard and the result says how that went. `reverted: true`:
      nothing more to do. `reverted: false`, or no `reverted` field at all: the revert is not known to
@@ -85,8 +85,7 @@ workflows (their roles fix the models); never use built-in agent types.
      - bound: when the item's last three merge-log lines all have `status: lost`, stop retrying it:
        write the three reasons in `docs/stuck/<id>.md` and a note in `NOTES_FOR_HUMAN.md`, and take
        other work until the cause named there is gone.
-   - Every non-critical item that had 2 reviewers (sampled, trial, sendback, or a two-reviewer
-     module): `tools/next-work --yield <module> <id> <1 if secondReviewerNewDefects > 0 else 0>`.
+   - Review yield is no longer recorded: no unit has a second reviewer (PROMPT_AMENDMENTS item 23).
    - Append every finding as one JSON line `{"unit", "module", "kind", "mustFix", "problem"}` to
      `harness/review-findings.jsonl`; when a kind reaches 5 occurrences, launch `rule-amend`.
    - `rule-amend` result: for each id in `regenerate`, un-tick its BACKLOG line (or add a new line)

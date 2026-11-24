@@ -2,6 +2,14 @@
 
 Reports for the human. No reply is awaited. Newest first.
 
+## 2026-11-24 — Cycle 9: the Linux probe runner is merged; regeneration stopped
+
+- Merged: `M1/linux-probe-runner`, `M1/OracleHost`, `M1/holdout-hook-oracle-dirs`, `M1/cycle-step7-reverted`. Probes can now be built and run on both sides; no probe exists yet. Next are the three trial areas through `area-loop`.
+- Your two instructions of this cycle are in force (PROMPT_AMENDMENTS items 22 and 23, ADR-0016, ADR-0017): one reviewer per unit, no blanket regeneration. The run of this cycle had already started with two reviewers. Five "regenerate under" lines were ticked without running again.
+- Sent back: `M1/gen-registry` and `M1/workflow-commit-check`; both were regenerations and are not queued again. What they tried to close (holdout rows in the registry table on standard output) is listed with five other open holdout exposures in `docs/known-gaps.md` under "Harness". None makes a judge wrong, but they weaken the separation between implementers and the holdout until closed.
+- `harness/item revert` can stop half-way when one revert is empty; this happened once and was finished by hand (shard equals main). Queued as `M1/item-revert-empty`.
+- `rule-amend.js` and `fuzz-loop.js` still hard-code a second reviewer (queued as `M1/workflows-one-reviewer`); neither runs before that merges.
+
 ## 2026-11-24 — Cycle 4: comparator regenerated; two units lost to a merge-queue refusal
 
 - `M1/comparator` merged after regeneration under R44-R47; `make check` passes on main.
