@@ -33,17 +33,28 @@ on github.com), and `status`, and by status:
 Cloning
 -------
 A new app is pinned to the commit its default branch has at that moment. A pinned app is fetched
-at exactly its pin. The clone is shallow (that one commit), has no remote, and takes neither
-submodules nor Git LFS objects. The pin is written once the checkout is at that commit.
+at exactly its pin. The clone is shallow (that one commit), has no remote, and takes no Git LFS
+objects. The pin is written once the checkout is at that commit.
+
+Submodules are part of an app's source. Each one the pinned tree records, at any depth, is cloned
+in the same way into its own path, at exactly the commit the enclosing tree records for it, from
+the URL the enclosing tree's .gitmodules gives for that path (a URL beginning with ./ or ../ is
+taken relative to the URL of the enclosing repository). The app fails, keeping its pin, when a
+submodule has no URL or more than one, has a URL that is not https://, cannot be fetched, or
+when there are more than 100 of them; the next run fetches what is still missing.
 
 What a run finds at apps/<name>/src decides what it does, and it never deletes or moves anything:
 
 - nothing, or an empty directory: clone;
 - a repository without a checked-out commit (an earlier run stopped midway): continue it;
-- a repository at the pin with no tracked file changed: `present`, with no network access;
+- a repository at the pin with no tracked file changed: `present`, with no network access, or
+  `completed` when submodules were missing and this run fetched them;
 - a repository at another commit, one with tracked files changed, or one where no commit is
   pinned: the app fails; move the directory away and run again;
 - anything else (a symbolic link, a file, a directory that is no repository): the app fails.
+
+The same holds for the path of every submodule, except that one at another commit than its
+enclosing tree records counts as a tracked file changed.
 
 One app failing does not stop the others; the exit status is 1 when any failed.
 
@@ -54,8 +65,8 @@ a regular file, is over 1 MiB, is not the JSON described above (a repeated key, 
 extra key, a wrong order, a commit that is not 40 lower-case hexadecimal digits), holds an
 unpinned app, or holds a removed app that docs/known-gaps.md does not name; when git tracks a
 path at or below an apps/<name>/src, or does not ignore one; and when a clone that is there is
-not at its pin. Clones that are absent pass (a fresh checkout has none); --verify fails on them
-too, and on tracked files changed in a clone.
+not at its pin or lacks a submodule its tree records. Clones that are absent pass (a fresh
+checkout has none); --verify fails on them too, and on tracked files changed in a clone.
 
 Exit status: 0; 1 for an app or a check that failed; 2 for a wrong command line; 3 when the tool
 itself could not do its work (git missing, an unreadable directory), reported as
@@ -81,6 +92,7 @@ KNOWN_GAPS = "docs/known-gaps.md"
 COMMIT = re.compile(r"[0-9a-f]{40}\Z")
 NETWORK_TIMEOUT = 3600
 LOCAL_TIMEOUT = 600
+MAX_SUBMODULES = 100
 
 # (name, repository), in the order of PROMPT.md §9.2. A name is the repository's own name, with
 # the owner in front where the repository's name alone does not say which app it is.
@@ -110,6 +122,22 @@ TARGET_APPS = (
 
 def github_url(repository):
     return "https://github.com/%s.git" % repository
+
+
+def https_only(url):
+    return url.startswith("https://") and all(c.isprintable() and not c.isspace() for c in url)
+
+
+def resolved(url, base):
+    """A submodule's URL as git reads it: one that begins with ./ or ../ is relative to `base`."""
+    if not url.startswith(("./", "../")):
+        return url
+    base = base.rstrip("/")
+    while url.startswith(("./", "../")):
+        if url.startswith("../"):
+            base = base.rpartition("/")[0]
+        url = url.partition("/")[2].lstrip("/")
+    return base + "/" + url
 
 
 class Failed(Exception):
@@ -147,7 +175,8 @@ def clean_environment():
 def run_git(arguments, cwd, timeout):
     """git's (exit status, standard output, standard error); a ToolError when it cannot be run."""
     command = ["git", "-c", "core.hooksPath=/dev/null", "-c", "credential.helper=", "-c", "core.fsmonitor=false",
-               "-c", "advice.detachedHead=false", "-c", "init.defaultBranch=main"] + list(arguments)
+               "-c", "advice.detachedHead=false", "-c", "init.defaultBranch=main",
+               "-c", "protocol.ext.allow=never"] + list(arguments)
     try:
         done = subprocess.run(command, cwd=cwd, env=clean_environment(), stdin=subprocess.DEVNULL,
                               capture_output=True, timeout=timeout)
@@ -178,10 +207,11 @@ def kind_of(path):
 class Apps:
     """The apps of one tree: `root` holds apps/, `table` is ((name, repository), ...)."""
 
-    def __init__(self, root, table=None, url_of=None):
+    def __init__(self, root, table=None, url_of=None, url_allowed=None):
         self.root = os.path.abspath(root)
         self.table = TARGET_APPS if table is None else table
         self.url_of = github_url if url_of is None else url_of
+        self.url_allowed = https_only if url_allowed is None else url_allowed
 
     # --- apps/PINS.json
 
@@ -304,9 +334,12 @@ class Apps:
 
     def in_clone(self, name, *arguments, timeout=LOCAL_TIMEOUT):
         """git in the clone and in no other repository, whatever directory encloses it."""
-        source = self.source(name)
-        return run_git(["--git-dir=" + os.path.join(source, ".git"), "--work-tree=" + source] + list(arguments),
-                       source, timeout)
+        return self.git_at(self.source(name), *arguments, timeout=timeout)
+
+    @staticmethod
+    def git_at(directory, *arguments, timeout=LOCAL_TIMEOUT):
+        return run_git(["--git-dir=" + os.path.join(directory, ".git"), "--work-tree=" + directory]
+                       + list(arguments), directory, timeout)
 
     def place(self, name):
         """'absent' or 'directory' for apps/<name>/src; Failed when it, or a directory above it, is neither."""
@@ -324,10 +357,12 @@ class Apps:
 
     def state(self, name):
         """('absent', None), ('partial', None), or ('at', <commit>); Failed for anything else."""
-        shown = "apps/%s/src" % name
-        source = self.source(name)
         if self.place(name) == "absent":
             return "absent", None
+        return self.state_at(self.source(name), "apps/%s/src" % name)
+
+    def state_at(self, source, shown):
+        """state, for a directory that is there: a clone, or the path of a submodule."""
         try:
             empty = not os.listdir(source)
         except OSError as error:
@@ -336,7 +371,7 @@ class Apps:
             return "absent", None
         if kind_of(os.path.join(source, ".git")) != "directory":
             raise Failed("%s is not empty and is not a clone made by this tool; move it away and run again" % shown)
-        status, out, err = self.in_clone(name, "rev-parse", "--verify", "--quiet", "HEAD^{commit}")
+        status, out, err = self.git_at(source, "rev-parse", "--verify", "--quiet", "HEAD^{commit}")
         if status == 1 and not out.strip():
             return "partial", None
         if status != 0 or not COMMIT.match(out.strip()):
@@ -364,25 +399,127 @@ class Apps:
 
     def fetch(self, name, repository, commit):
         """Bring apps/<name>/src, absent or partial, to `commit`."""
-        source = self.source(name)
+        self.fetch_into(self.source(name), "apps/%s/src" % name, repository, self.url_of(repository), commit)
+
+    def fetch_into(self, source, shown, what, url, commit):
+        """Bring the directory `source`, absent or partial, to `commit` of the repository at `url`."""
         try:
             os.makedirs(source, exist_ok=True)
         except OSError as error:
-            raise ToolError("cannot create apps/%s/src (%s)" % (name, type(error).__name__))
+            raise ToolError("cannot create %s (%s)" % (shown, type(error).__name__))
         status, _, err = run_git(["init", "--quiet", "--template=", source], self.root, LOCAL_TIMEOUT)
         if status != 0:
-            raise Failed("apps/%s/src: git init failed (%s)" % (name, last_line(err)))
-        status, _, err = self.in_clone(name, "fetch", "--quiet", "--depth", "1", "--no-tags", "--no-recurse-submodules",
-                                       self.url_of(repository), commit, timeout=NETWORK_TIMEOUT)
+            raise Failed("%s: git init failed (%s)" % (shown, last_line(err)))
+        status, _, err = self.git_at(source, "fetch", "--quiet", "--depth", "1", "--no-tags",
+                                     "--no-recurse-submodules", url, commit, timeout=NETWORK_TIMEOUT)
         if status != 0:
-            raise Failed("%s cannot be obtained at %s: git fetch failed (%s)" % (repository, commit, last_line(err)))
-        status, _, err = self.in_clone(name, "checkout", "--quiet", "--detach", "--force", commit,
-                                       timeout=NETWORK_TIMEOUT)
+            raise Failed("%s cannot be obtained at %s: git fetch failed (%s)" % (what, commit, last_line(err)))
+        status, _, err = self.git_at(source, "checkout", "--quiet", "--detach", "--force", commit,
+                                     timeout=NETWORK_TIMEOUT)
         if status != 0:
-            raise Failed("apps/%s/src: git checkout of %s failed (%s)" % (name, commit, last_line(err)))
-        state, head = self.state(name)
-        if (state, head) != ("at", commit):
-            raise Failed("apps/%s/src is not at %s after the checkout" % (name, commit))
+            raise Failed("%s: git checkout of %s failed (%s)" % (shown, commit, last_line(err)))
+        if self.state_at(source, shown) != ("at", commit):
+            raise Failed("%s is not at %s after the checkout" % (shown, commit))
+
+    # --- the submodules of one clone
+
+    def gitlinks(self, source, shown):
+        """([(path, commit), ...] of the submodules the checked-out tree records, whether it has a .gitmodules)."""
+        status, out, err = self.git_at(source, "ls-tree", "-r", "-z", "HEAD")
+        if status != 0:
+            raise Failed("%s: git ls-tree failed (%s)" % (shown, last_line(err)))
+        links, declares = [], False
+        for record in out.split("\0"):
+            if not record:
+                continue
+            head, tab, path = record.partition("\t")
+            fields = head.split(" ")
+            if not tab or len(fields) != 3 or not path:
+                raise Failed("%s: git ls-tree gave a line that cannot be read" % shown)
+            if fields[0] == "160000":
+                if not COMMIT.match(fields[2]):
+                    raise Failed("%s records no commit of 40 hexadecimal digits for its submodule %s" % (shown, path))
+                links.append((path, fields[2]))
+            elif path == ".gitmodules" and fields[1] == "blob":
+                declares = True
+        return links, declares
+
+    def declared_urls(self, source, shown):
+        """{path: [url, ...]} from the .gitmodules of the checked-out tree."""
+        status, out, err = self.git_at(source, "config", "--blob", "HEAD:.gitmodules", "--null", "--list")
+        if status != 0:
+            raise Failed("%s: its .gitmodules cannot be read (%s)" % (shown, last_line(err)))
+        paths, urls = {}, {}
+        for record in out.split("\0"):
+            key, _, value = record.partition("\n")
+            if not key.startswith("submodule.") or key.count(".") < 2:
+                continue
+            section, _, variable = key[len("submodule."):].rpartition(".")
+            if variable == "path":
+                paths.setdefault(section, []).append(value)
+            elif variable == "url":
+                urls.setdefault(section, []).append(value)
+        declared = {}
+        for section, values in paths.items():
+            for path in values:
+                declared.setdefault(path, []).extend(urls.get(section, []))
+        return declared
+
+    def submodule_place(self, source, shown, path, seen_top):
+        """Failed unless a submodule's path, which the checkout made, and all above it are directories."""
+        parts = path.split("/")
+        if any(part in ("", ".", "..") or part.lower() == ".git" for part in parts):
+            raise Failed("%s records a submodule at %r, which is no path inside it" % (shown, path))
+        place = source
+        for i, part in enumerate(parts):
+            place = os.path.join(place, part)
+            kind = kind_of(place)
+            if kind != "directory":
+                raise Failed("%s/%s is not a directory (%s); move %s away and run again"
+                             % (shown, "/".join(parts[:i + 1]), kind, seen_top))
+
+    def submodules(self, source, shown, url, fetch, seen):  # seen[0] is the clone, the rest its submodules
+        """Failed unless every submodule below `source`, at any depth, is at the commit its enclosing
+        tree records; with `fetch`, the ones that are missing are fetched first. The number fetched."""
+        links, declares = self.gitlinks(source, shown)
+        if not links:
+            return 0
+        declared = self.declared_urls(source, shown) if fetch and declares else {}
+        fetched = 0
+        for path, commit in links:
+            inner, inner_shown = os.path.join(source, *path.split("/")), "%s/%s" % (shown, path)
+            seen.append(inner_shown)
+            if len(seen) > MAX_SUBMODULES + 1:
+                raise Failed("%s has more than %d submodules" % (seen[0], MAX_SUBMODULES))
+            inner_url = None
+            if fetch:
+                urls = declared.get(path, [])
+                if len(urls) != 1:
+                    raise Failed("%s: .gitmodules gives %s for the submodule %s; it cannot be obtained"
+                                 % (shown, "%d URLs" % len(urls) if urls else "no URL", path))
+                inner_url = resolved(urls[0], url)
+                if not self.url_allowed(inner_url):
+                    raise Failed("%s: the submodule %s has the URL %s, which is not an https:// URL; "
+                                 "it cannot be obtained" % (shown, path, inner_url[:200]))
+            self.submodule_place(source, shown, path, seen[0])
+            state, head = self.state_at(inner, inner_shown)
+            if state == "at":
+                if head != commit:
+                    raise Failed("%s is at %s, not at the %s that %s records; move %s away and run again"
+                                 % (inner_shown, head, commit, shown, inner_shown))
+            elif not fetch:
+                raise Failed("%s lacks its submodule %s; run tools/clone-apps" % (shown, path))
+            else:
+                self.fetch_into(inner, inner_shown, "the submodule %s (%s)" % (inner_shown, inner_url[:200]),
+                                inner_url, commit)
+                fetched += 1
+            fetched += self.submodules(inner, inner_shown, inner_url, fetch, seen)
+        return fetched
+
+    def complete(self, entry, fetch):
+        """submodules, for the clone of one app."""
+        shown = "apps/%s/src" % entry["name"]
+        return self.submodules(self.source(entry["name"]), shown, self.url_of(entry["repository"]), fetch, [shown])
 
     def obtain(self, entry, entries):
         """Clone or confirm one app; the word that says what was done."""
@@ -397,8 +534,9 @@ class Apps:
                 if head != pin:
                     raise Failed("apps/%s/src is at %s, not at the pinned %s; %s" % (name, head, pin, away))
                 self.unmodified(name)
-                return "present"
+                return "completed" if self.complete(entry, True) else "present"
             self.fetch(name, repository, pin)
+            self.complete(entry, True)
             return "restored"
         if state == "at":
             raise Failed("apps/%s/src is a clone at %s but no commit is pinned for it; %s" % (name, head, away))
@@ -407,6 +545,7 @@ class Apps:
         entry["status"] = "pinned"
         entry["commit"] = commit
         self.write_pins(entries)
+        self.complete(entry, True)
         return "cloned"
 
     # --- commands
@@ -497,6 +636,7 @@ class Apps:
                     raise Failed("apps/%s/src is an unfinished clone; run tools/clone-apps" % name)
                 if head != entry["commit"]:
                     raise Failed("apps/%s/src is at %s, not at the pinned %s" % (name, head, entry["commit"]))
+                self.complete(entry, False)
                 if need_clones:
                     self.unmodified(name)
                 present += 1
@@ -608,9 +748,37 @@ class SelfTest(unittest.TestCase):
         self.remotes = {}
         for _, repository in self.TABLE:
             self.remote_commit(repository, "App.swift", "// %s 1\n" % repository)
-        self.apps = Apps(self.root, self.TABLE, self.url_of)
+        self.apps = Apps(self.root, self.TABLE, self.url_of, self.local_url)
 
     # --- fixtures
+
+    def local_url(self, url):
+        return url.startswith("file://" + self.top + "/remotes/")
+
+    def remote_submodule(self, repository, path, commit, url, section=None):
+        """Add a commit to the fake remote that records a submodule at `path`; url None declares none."""
+        directory = os.path.join(self.top, "remotes", repository)
+        self.raw_git(directory, "update-index", "--add", "--cacheinfo", "160000,%s,%s" % (commit, path))
+        text = ""
+        if os.path.exists(os.path.join(directory, ".gitmodules")):
+            with open(os.path.join(directory, ".gitmodules"), encoding="utf-8") as f:
+                text = f.read()
+        if url is not None:
+            text += '[submodule "%s"]\n\tpath = %s\n\turl = %s\n' % (section or path, path, url)
+        return self.remote_commit(repository, ".gitmodules", text)
+
+    def with_submodule(self, url=True, later=True):
+        """The app alpha with the submodule Packages/Types, whose remote may have moved on since; its commit."""
+        recorded = self.remote_commit("lib/types", "Types.swift", "// types 1\n")
+        if later:
+            self.remote_commit("lib/types", "Types.swift", "// types 2\n")
+        self.remote_submodule("one/alpha", "Packages/Types", recorded,
+                              self.url_of("lib/types") if url is True else url)
+        return recorded
+
+    def submodule_head(self, name, path):
+        source = os.path.join(self.root, "apps", name, "src", path)
+        return self.raw_git(source, "--git-dir=" + os.path.join(source, ".git"), "rev-parse", "HEAD")
 
     def url_of(self, repository):
         return "file://" + os.path.join(self.top, "remotes", repository)
@@ -686,6 +854,9 @@ class SelfTest(unittest.TestCase):
         return {"schema": 1, "apps": [
             {"index": i + 1, "name": name, "repository": repository, "status": "pinned",
              "commit": self.remotes[repository]} for i, (name, repository) in enumerate(self.TABLE)]}
+
+    def good_document_commit(self, i):
+        return self.pins()["apps"][i]["commit"]
 
     def check_fails_with(self, expected, method="check", argument=False):
         status, out, err = self.call(method, argument)
@@ -814,6 +985,218 @@ class SelfTest(unittest.TestCase):
         status, out, err = self.call("clone", ["alpha"])
         self.assertEqual((status, err, out[0]), (0, [], "clone-apps: restored alpha " + self.remotes["one/alpha"]))
         self.assertEqual(self.head("alpha"), self.remotes["one/alpha"])
+
+    # --- submodules
+
+    def test_a_submodule_is_cloned_at_the_commit_the_pinned_tree_records(self):
+        recorded = self.with_submodule()
+        self.assertNotEqual(recorded, self.remotes["lib/types"])
+        out = self.clone_all()
+        self.assertEqual(out[0], "clone-apps: cloned alpha " + self.remotes["one/alpha"])
+        self.assertEqual(self.read_source("alpha", "Packages/Types/Types.swift"), "// types 1\n")
+        self.assertEqual(self.submodule_head("alpha", "Packages/Types"), recorded)
+        inner = os.path.join(self.root, "apps", "alpha", "src", "Packages", "Types")
+        self.assertEqual(self.raw_git(inner, "--git-dir=" + os.path.join(inner, ".git"), "remote"), "")
+        for need_clones in (False, True):
+            self.assertEqual(self.call("check", need_clones),
+                             (0, ["clone-apps: OK 3 apps: 3 pinned, 0 removed, 0 unpinned; 3 clones present"], []))
+        # Complete, the clone needs no network again.
+        self.apps.url_of = lambda repository: "file://" + os.path.join(self.top, "nowhere", repository)
+        self.assertEqual([line.split()[1] for line in self.clone_all()], ["present", "present", "present", "OK"])
+
+    def test_a_clone_without_its_submodule_fails_the_checks_and_a_run_completes_it(self):
+        recorded = self.with_submodule()
+        self.clone_all()
+        import shutil
+        inner = os.path.join(self.root, "apps", "alpha", "src", "Packages", "Types")
+        leftovers = {
+            "empty directory": lambda: os.makedirs(inner),
+            "repository without a commit": lambda: (os.makedirs(inner), self.raw_git(inner, "init", "--quiet")),
+        }
+        for label, leave in leftovers.items():
+            with self.subTest(leftover=label):
+                shutil.rmtree(inner)
+                leave()
+                message = "apps/alpha/src lacks its submodule Packages/Types; run tools/clone-apps"
+                self.check_fails_with([message])
+                self.check_fails_with([message], argument=True)
+                recorded_pins = self.pins_bytes()
+                out = self.clone_all()
+                self.assertEqual(out[:2], ["clone-apps: completed alpha " + self.remotes["one/alpha"],
+                                           "clone-apps: present ios " + self.remotes["two/ios"]])
+                self.assertEqual(self.pins_bytes(), recorded_pins)
+                self.assertEqual(self.submodule_head("alpha", "Packages/Types"), recorded)
+                self.assertEqual(self.read_source("alpha", "Packages/Types/Types.swift"), "// types 1\n")
+                self.assertEqual(self.call("check", True)[0], 0)
+
+    def test_a_restored_clone_gets_its_submodules(self):
+        recorded = self.with_submodule()
+        self.put_pins(self.good_document())
+        self.remote_commit("one/alpha", "App.swift", "// later\n")
+        status, out, err = self.call("clone", ["alpha"])
+        self.assertEqual((status, err, out[0]), (0, [], "clone-apps: restored alpha " + self.good_document_commit(0)))
+        self.assertEqual(self.submodule_head("alpha", "Packages/Types"), recorded)
+
+    def test_a_submodule_that_cannot_be_obtained_fails_the_app_and_keeps_its_pin(self):
+        recorded = self.with_submodule()
+        pinned = self.remotes["one/alpha"]
+        allowed = self.apps.url_allowed
+        away = os.path.join(self.top, "remotes", "lib", "types")
+        os.rename(away, away + "-away")
+        status, out, err = self.call("clone", [])
+        self.assertEqual(status, 1)
+        self.assertEqual([line.split()[1:3] for line in out], [["cloned", "ios"], ["cloned", "gamma"]])
+        self.assertEqual(len(err), 2, err)
+        self.assertTrue(err[0].startswith(
+            "clone-apps: FAILED alpha: the submodule apps/alpha/src/Packages/Types (%s) cannot be obtained at %s: "
+            "git fetch failed (" % (self.url_of("lib/types"), recorded)), err)
+        self.assertEqual(self.pins(), self.good_document())
+        self.assertEqual(self.head("alpha"), pinned)
+        self.check_fails_with(["apps/alpha/src lacks its submodule Packages/Types; run tools/clone-apps"])
+        # The app's default branch moving on does not move the pin of the unfinished app.
+        self.remote_commit("one/alpha", "App.swift", "// later\n")
+        os.rename(away + "-away", away)
+        self.assertEqual(self.clone_all()[0], "clone-apps: completed alpha " + pinned)
+        self.assertEqual(self.submodule_head("alpha", "Packages/Types"), recorded)
+        self.assertIs(self.apps.url_allowed, allowed)
+
+    def test_a_submodule_at_another_commit_fails_and_is_left_alone(self):
+        recorded = self.with_submodule()
+        self.clone_all()
+        inner = os.path.join(self.root, "apps", "alpha", "src", "Packages", "Types")
+        with open(os.path.join(inner, "Types.swift"), "w", encoding="utf-8") as f:
+            f.write("// local\n")
+        self.raw_git(inner, "--git-dir=" + os.path.join(inner, ".git"), "--work-tree=" + inner,
+                     "commit", "--quiet", "-m", "local", "Types.swift")
+        moved = self.submodule_head("alpha", "Packages/Types")
+        message = ("apps/alpha/src/Packages/Types is at %s, not at the %s that apps/alpha/src records; "
+                   "move apps/alpha/src/Packages/Types away and run again" % (moved, recorded))
+        self.check_fails_with([message])
+        self.check_fails_with([message], argument=True)
+        status, out, err = self.call("clone", ["alpha"])
+        self.assertEqual((status, out), (1, []))
+        self.assertEqual(err[0], "clone-apps: FAILED alpha: apps/alpha/src has 1 tracked files changed; the source "
+                                 "must stay unmodified, so move the directory away and run again")
+        self.assertEqual(self.submodule_head("alpha", "Packages/Types"), moved)
+        self.assertEqual(self.read_source("alpha", "Packages/Types/Types.swift"), "// local\n")
+
+    def test_a_changed_file_of_a_submodule_fails_a_run_and_a_verify(self):
+        self.with_submodule()
+        self.clone_all()
+        with open(os.path.join(self.root, "apps", "alpha", "src", "Packages", "Types", "Types.swift"), "w",
+                  encoding="utf-8") as f:
+            f.write("// patched\n")
+        message = ("apps/alpha/src has 1 tracked files changed; the source must stay unmodified, "
+                   "so move the directory away and run again")
+        self.check_fails_with([message], argument=True)
+        self.assertEqual(self.call("clone", ["alpha"])[2][0], "clone-apps: FAILED alpha: " + message)
+        self.assertEqual(self.read_source("alpha", "Packages/Types/Types.swift"), "// patched\n")
+
+    def test_a_submodule_of_a_submodule_is_cloned_from_a_relative_url(self):
+        deep = self.remote_commit("lib/deep", "Deep.swift", "// deep\n")
+        self.remote_commit("lib/types", "Types.swift", "// types 1\n")
+        middle = self.remote_submodule("lib/types", "Vendor/Deep", deep, "../deep")
+        self.remote_submodule("one/alpha", "Packages/Types", middle, "../../lib/./types")
+        self.assertEqual(self.clone_all()[0], "clone-apps: cloned alpha " + self.remotes["one/alpha"])
+        self.assertEqual(self.submodule_head("alpha", "Packages/Types"), middle)
+        self.assertEqual(self.submodule_head("alpha", "Packages/Types/Vendor/Deep"), deep)
+        self.assertEqual(self.read_source("alpha", "Packages/Types/Vendor/Deep/Deep.swift"), "// deep\n")
+        self.assertEqual(self.call("check", True)[0], 0)
+        import shutil
+        shutil.rmtree(os.path.join(self.root, "apps", "alpha", "src", "Packages", "Types", "Vendor", "Deep"))
+        os.makedirs(os.path.join(self.root, "apps", "alpha", "src", "Packages", "Types", "Vendor", "Deep"))
+        self.check_fails_with(["apps/alpha/src/Packages/Types lacks its submodule Vendor/Deep; run tools/clone-apps"])
+        self.assertEqual(self.clone_all()[0], "clone-apps: completed alpha " + self.remotes["one/alpha"])
+        self.assertEqual(self.submodule_head("alpha", "Packages/Types/Vendor/Deep"), deep)
+
+    def test_a_submodule_without_one_usable_url_fails_the_app(self):
+        outside = "file://" + os.path.join(self.top, "outside")
+        cases = (
+            (None, "apps/alpha/src: .gitmodules gives no URL for the submodule Packages/Types; it cannot be obtained"),
+            ("git@example.invalid:lib/types.git",
+             "apps/alpha/src: the submodule Packages/Types has the URL git@example.invalid:lib/types.git, "
+             "which is not an https:// URL; it cannot be obtained"),
+            (outside, "apps/alpha/src: the submodule Packages/Types has the URL %s, which is not an https:// URL; "
+                      "it cannot be obtained" % outside),
+        )
+        recorded = self.remote_commit("lib/types", "Types.swift", "// types 1\n")
+        for url, message in cases:
+            with self.subTest(url=url):
+                self.remote_submodule("one/alpha", "Packages/Types", recorded, url)
+                status, out, err = self.call("clone", ["alpha"])
+                self.assertEqual((status, out), (1, []))
+                self.assertEqual(err, ["clone-apps: FAILED alpha: " + message, "clone-apps: 1 of 1 apps failed"])
+                self.assertEqual(os.listdir(os.path.join(self.root, "apps", "alpha", "src", "Packages", "Types")), [])
+                self.assertFalse(os.path.exists(os.path.join(self.top, "outside")))
+                import shutil
+                shutil.rmtree(os.path.join(self.root, "apps"))
+                shutil.rmtree(os.path.join(self.top, "remotes", "one", "alpha"))
+                self.remote_commit("one/alpha", "App.swift", "// one/alpha 1\n")
+
+    def test_a_submodule_with_two_urls_or_no_gitmodules_fails_the_app(self):
+        recorded = self.with_submodule(later=False)
+        self.remote_submodule("one/alpha", "Packages/Types", recorded, self.url_of("lib/types"), section="again")
+        status, out, err = self.call("clone", ["alpha"])
+        self.assertEqual((status, err[0]), (1, "clone-apps: FAILED alpha: apps/alpha/src: .gitmodules gives 2 URLs "
+                                               "for the submodule Packages/Types; it cannot be obtained"))
+        directory = os.path.join(self.top, "remotes", "two", "ios")
+        self.raw_git(directory, "update-index", "--add", "--cacheinfo", "160000,%s,Lost" % recorded)
+        self.remote_commit("two/ios", "App.swift", "// two/ios 2\n")
+        status, out, err = self.call("clone", ["ios"])
+        self.assertEqual((status, err[0]), (1, "clone-apps: FAILED ios: apps/ios/src: .gitmodules gives no URL "
+                                               "for the submodule Lost; it cannot be obtained"))
+
+    def test_a_link_or_nothing_where_a_submodule_belongs_fails_and_is_never_followed(self):
+        self.with_submodule()
+        self.clone_all()
+        import shutil
+        elsewhere = os.path.join(self.top, "elsewhere")
+        os.makedirs(elsewhere)
+        packages = os.path.join(self.root, "apps", "alpha", "src", "Packages")
+        changed = ("clone-apps: FAILED alpha: apps/alpha/src has 1 tracked files changed; the source must stay "
+                   "unmodified, so move the directory away and run again")
+        for label, path, shown, kind in (("the path", os.path.join(packages, "Types"), "Packages/Types", "link"),
+                                         ("a directory above it", packages, "Packages", "link"),
+                                         ("nothing", os.path.join(packages, "Types"), "Packages/Types", "absent")):
+            with self.subTest(there=label):
+                shutil.rmtree(path)
+                if kind == "link":
+                    os.symlink(elsewhere, path)
+                self.check_fails_with(["apps/alpha/src/%s is not a directory (%s); move apps/alpha/src away and "
+                                       "run again" % (shown, kind)])
+                status, out, err = self.call("clone", ["alpha"])
+                self.assertEqual((status, out, err[0]), (1, [], changed))
+                self.assertEqual(os.listdir(elsewhere), [])
+                self.assertEqual(os.path.lexists(path), kind == "link")
+                if kind == "link":
+                    os.unlink(path)
+                shutil.rmtree(os.path.join(self.root, "apps", "alpha"))
+                self.clone_all()
+
+    def test_more_submodules_than_the_limit_fail_the_app(self):
+        recorded = self.with_submodule(later=False)
+        self.remote_submodule("one/alpha", "Packages/More", recorded, self.url_of("lib/types"))
+        with unittest.mock.patch(__name__ + ".MAX_SUBMODULES", 2):
+            self.assertEqual(self.clone_all()[0], "clone-apps: cloned alpha " + self.remotes["one/alpha"])
+        with unittest.mock.patch(__name__ + ".MAX_SUBMODULES", 1):
+            self.check_fails_with(["apps/alpha/src has more than 1 submodules"])
+            status, out, err = self.call("clone", ["alpha"])
+            self.assertEqual((status, err[0]), (1, "clone-apps: FAILED alpha: apps/alpha/src has more than 1 submodules"))
+
+    def test_submodule_urls_are_https_only_and_relative_ones_follow_the_enclosing_repository(self):
+        self.assertIs(Apps(self.root).url_allowed, https_only)
+        for url, allowed in (("https://github.com/o/n.git", True), ("http://github.com/o/n", False),
+                             ("ext::sh -c x", False), ("/tmp/x", False), ("file:///tmp/x", False),
+                             ("git@github.com:o/n.git", False), ("https://github.com/o/n x", False),
+                             ("--upload-pack=x", False), ("", False)):
+            self.assertEqual(https_only(url), allowed, url)
+        base = "https://github.com/o/n.git"
+        for url, expected in (("https://example.invalid/x", "https://example.invalid/x"),
+                              ("../m.git", "https://github.com/o/m.git"), ("./m", "https://github.com/o/n.git/m"),
+                              ("../../p/m", "https://github.com/p/m"), ("..//m", "https://github.com/o/m"),
+                              ("../../../../m", "https:/m"), ("git@github.com:o/m.git", "git@github.com:o/m.git")):
+            self.assertEqual(resolved(url, base), expected, url)
+        self.assertFalse(https_only(resolved("../../../../m", base)))
 
     # --- what an earlier run or anybody else left at apps/<name>/src
 
