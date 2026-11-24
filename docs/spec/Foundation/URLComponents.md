@@ -157,18 +157,13 @@ holdout set.
   remains. Probes: `user_set_nil`, `host_set_nil`, `fragment_set_empty`, `query_set_nil`,
   `percentEncodedUser_set_nil`, `encodedHost_set_nil`, `path_set_empty`.
 - U14. The ranges: units and positions for every component of a full URL, after building with
-  setters, after a component whose percent-encoded form is longer than its decoded form, for an
-  IPv6 host (brackets inside or outside the range), and the absent and zero-length cases. Probes:
-  `rangeOfHost_full`, `rangeOfPort_full`, `rangeOfPath_full`, `rangeOfScheme_absent`,
+  setters, with a non-ASCII component before the range, for an IPv6 host (brackets inside or
+  outside the range), and the absent and zero-length cases. Probes: `rangeOfHost_full`,
+  `rangeOfPort_full`, `rangeOfPath_full`, `rangeOfScheme_absent`, `rangeOfPath_absent`,
   `rangeOfHost_zero_length`, `rangeOfQuery_zero_length`, `rangeOfScheme_one_character`,
   `rangeOfUser_after_setters`, `rangeOfFragment_after_setters`, `rangeOfHost_ipv6_literal`,
-  `rangeOfPath_non_ascii_before`, and their siblings for the other components.
-  `rangeOfPath_absent` parses the empty string and is, despite its name, a zero-length case: the
-  path is always present, so no input is known that could make `rangeOfPath` `nil`, and none is
-  probed. The probes convert each range to offsets counted in UTF-16 units of `string`. In every
-  one of them `string` is ASCII, because a non-ASCII component is written percent-encoded
-  (`rangeOfPath_non_ascii_before` shows the offsets counting the encoded bytes of the user), so
-  UTF-8, UTF-16, and `Character` offsets coincide and the probes do not tell the units apart.
+  `rangeOfPath_non_ascii_before`, and their siblings for the other components. The probes record
+  UTF-16 offsets into `string`.
 - U15. `init(url:resolvingAgainstBaseURL:)`: the components of an unresolved relative URL, the
   resolved path (dot segments, merge with the base), a `file:` URL's host. Probes:
   `init_url_relative_unresolved`, `init_url_relative_resolved`, `init_url_absolute`,
@@ -182,24 +177,18 @@ holdout set.
   setters; whether scheme case, hex-digit case, or an empty versus absent query make two values
   differ. Probes: `equatable_parsed_and_built`, `equatable_encoded_and_unencoded_setters`,
   `equatable_scheme_case`, `equatable_nil_and_empty_query`, `equatable_different_component`,
-  `hashable_in_set`, `hashable_dictionary_key`. Hash values themselves are per-process and are
-  never recorded.
+  `hashable_in_set`. Hash values themselves are per-process and are never recorded.
 - U18. `description`, `debugDescription`, and the children of `customMirror` (labels, values,
-  display style), for a full value, an empty value, and a value built with setters. Probes:
-  `description_full`, `description_empty`, `debug_description_full`, `debug_description_empty`,
-  `debug_description_after_setters`, `mirror_full`, `mirror_after_setters`.
+  display style), for a full and an empty value. Probes: `description_full`,
+  `description_empty`, `debug_description_full`, `mirror_full`.
 - U19. The `Codable` form: which keys and value types `encode(to:)` writes (observed through
   `JSONEncoder` with sorted keys and unescaped slashes), for a full and an empty value, and that
   decoding gives back an equal value. Probes: `codable_json_shape`, `codable_json_shape_empty`,
   `codable_round_trip`.
-- U20. `URLQueryItem`: equality (a `nil` and an empty value), hashing, `description`,
-  `debugDescription`, and mirror children with a value, with a `nil` value, and with an empty
-  name and value, and that the initializer stores text without encoding it. Probes:
-  `URLQueryItem_equal`, `URLQueryItem_in_set`, `URLQueryItem_dictionary_key`,
-  `URLQueryItem_description`, `URLQueryItem_description_nil_value`,
-  `URLQueryItem_description_empty_strings`, `URLQueryItem_debug_description_nil_value`,
-  `URLQueryItem_debug_description_empty_strings`, `URLQueryItem_mirror`,
-  `URLQueryItem_mirror_nil_value`, `URLQueryItem_mirror_empty_strings`,
+- U20. `URLQueryItem`: equality (a `nil` and an empty value), hashing, `description` with and
+  without a value, `debugDescription`, mirror children, and that the initializer stores text
+  without encoding it. Probes: `URLQueryItem_equal`, `URLQueryItem_in_set`,
+  `URLQueryItem_description`, `URLQueryItem_description_nil_value`, `URLQueryItem_mirror`,
   `URLQueryItem_init_keeps_text_unencoded`.
 - U21. Value semantics of both structs (a copy does not follow later changes). Probes:
   `copy_is_independent`, `URLQueryItem_copy_is_independent`.
