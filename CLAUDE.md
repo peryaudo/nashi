@@ -38,7 +38,7 @@ It reimplements Apple's frameworks from official documentation and oracle observ
 ## Parallel work (§4.5)
 
 - Edit only the files the workflow assigned to you, inside your shard's worktree; never create your own worktree.
-- Commit with `git commit -m "[M<n>][<module>] <description> (item: <id>)" -- <paths>`; never `git add -A`, `git add .`, or `git commit -a`.
+- Commit by explicit path with a message in the form of `harness/commit-template.txt`: subject `[M<n>][<module>] <summary>` of at most 72 characters, blank line, description of what changed and why, blank line, trailer `Item: <id>`; never `git add -A`, `git add .`, or `git commit -a`.
 - Never run `swift build`/`swift test` yourself: request the shard's build daemon. Never use `ssh`/`scp`/`rsync`: queue oracle work.
 - Changes reach main only through `harness/merge-request`; workers never merge or commit in the root worktree.
 - Workers never edit `CLAUDE.md`, `RULEBOOK.md`, or `PROMPT_AMENDMENTS.md`; only critical-path roles edit `.claude/`, `harness/`, `tools/`, `Makefile`, `Package.swift`.

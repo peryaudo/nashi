@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: Apache-2.0
-# Work on the commits of one unit of work inside a shard. A unit's commits are those whose subject
-# ends with "(item: <id>)" and that are not yet on main.
+# Work on the commits of one unit of work inside a shard. A unit's commits are those whose message
+# has the trailer "Item: <id>" (or, in commits older than the template, whose subject ends with
+# "(item: <id>)") and that are not yet on main.
 # Usage (inside a shard worktree):
 #   harness/item commits <id>   list the unit's commits, oldest first
 #   harness/item diff <id>      show them as patches (what the reviewers read)
@@ -16,12 +17,11 @@ fi
 tag="(item: $id)"
 # A commit replayed onto main by the merge queue keeps its author date and subject; those are skipped.
 on_main="$(git log --no-merges -n 5000 --format='%at %s' main)"
-mapfile -t all < <(git log --reverse --no-merges --format='%H %at %s' main..HEAD)
 commits=()
-for entry in "${all[@]}"; do
-  [[ "$entry" == *"$tag" ]] || continue
-  grep -qxF -- "${entry#* }" <<< "$on_main" || commits+=("${entry%% *}")
-done
+while IFS=$'\x1f' read -r sha at trailers subject; do
+  [[ "$subject" == *"$tag" || ",$trailers," == *",$id,"* ]] || continue
+  grep -qxF -- "$at $subject" <<< "$on_main" || commits+=("$sha")
+done < <(git log --reverse --no-merges --format='%H%x1f%at%x1f%(trailers:key=Item,valueonly,separator=%x2C)%x1f%s' main..HEAD)
 
 case "$cmd" in
   commits)
@@ -29,13 +29,13 @@ case "$cmd" in
     ;;
   diff)
     if [ "${#commits[@]}" -eq 0 ]; then
-      echo "item: no commits tagged $tag between main and HEAD" >&2
+      echo "item: no commits with the trailer \"Item: $id\" between main and HEAD" >&2
       exit 1
     fi
     git show --stat --patch --format='commit %h%n%s%n' "${commits[@]}"
     ;;
   revert)
-    # Newest first. A revert commit keeps the tag at the end of its subject so that it stays part of the unit.
+    # Newest first. A revert commit carries the unit's trailer so that it stays part of the unit.
     for (( i=${#commits[@]}-1; i>=0; i-- )); do
       sha="${commits[$i]}"
       subject="$(git log -1 --format=%s "$sha")"
@@ -44,7 +44,8 @@ case "$cmd" in
         echo "item: could not revert $sha cleanly; the shard needs attention" >&2
         exit 1
       fi
-      git commit -q -m "Revert: ${subject% "$tag"} $tag"
+      short="${subject% "$tag"}"
+      git commit -q -m "Revert: ${short:0:60}" -m "This reverts commit $sha of the unit $id, which did not pass its judges." -m "Item: $id"
     done
     echo "item: reverted ${#commits[@]} commits of $id"
     ;;
