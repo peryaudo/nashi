@@ -12,6 +12,7 @@ import os
 import resource
 import shutil
 import stat
+import subprocess
 import sys
 import tempfile
 import textwrap
@@ -28,6 +29,11 @@ import runner  # noqa: E402
 
 HELD = "holdout"
 SECRET = "withheld_name"
+# The record of a tree (tools/comparator/README.md, "Modes"): a plain run leaves all three as they
+# are where git tracks any one of them.
+RECORD = ("conformance/STATUS.json", "conformance/PASSING.txt", "conformance/goldens/_%s/PASSING.txt" % HELD)
+KEPT = ("conform: STATUS.json and the lists of passing probes are tracked here and were left as they are; "
+        "harness/merge-request records them on main\n")
 
 # Stands in for harness/build-request --json. It "compiles" the stage by reading it: a staged
 # source that holds DOES_NOT_COMPILE gets an error, one that holds ROW_ERROR gets an error in its
@@ -1126,15 +1132,39 @@ class Command(unittest.TestCase):
         loader.exec_module(command)
         return command
 
-    def call(self, arguments, outcome, forced=True):
+    def git(self, tree, *arguments):
+        env = dict(os.environ, HOME=tree.root, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+        done = subprocess.run(["git", "-C", tree.root] + list(arguments), env=env, text=True, capture_output=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        return done.stdout
+
+    def call(self, arguments, outcome, forced=True, repository=False, present=(), tracked=()):
         """The exit status and standard error of tools/conform with a runner that records how
-        it was called and then does `outcome`, and a judge that records its results directory."""
+        it was called and then does `outcome`, and a judge that records its results directory.
+        The command lies in a tree of the test's own, so that what git tracks in the checkout
+        the test runs in decides nothing: the tree is a git repository when `repository` says
+        so, it holds the files of `present`, and git tracks those of `tracked`."""
         import contextlib
         import io
         command = self.command()
+        # Without --root the command judges the tree it lies in.
+        self.assertEqual(command.HERE, os.path.join(REPO, "tools"))
         calls = []
         tree = Tree(self)
         tree.probe("Mod/Area/fine")
+        command.HERE = tree.path("tools")
+        if repository:
+            self.git(tree, "init", "-q")
+            self.git(tree, "add", "--", "conformance/probes/Mod/Area/fine.swift")
+        if present:
+            # The record as the judge itself writes it for this tree.
+            os.mkdir(tree.path("none"))
+            judge.run(tree.root, holdout=True, results_dir=tree.path("none"), write=True)
+            self.assertEqual([relative for relative in present if not os.path.isfile(tree.path(*relative.split("/")))], [])
+        for relative in tracked:
+            self.git(tree, "add", "--", relative)
+        if repository:
+            self.assertEqual(sorted(self.git(tree, "ls-files", "--", *RECORD).split()), sorted(tracked))
 
         class Stand:
             def __init__(self, root):
@@ -1173,19 +1203,39 @@ class Command(unittest.TestCase):
 
     def test_each_mode_runs_what_it_judges_and_judges_what_was_run(self):
         both = (runner.PUBLIC, runner.HOLDOUT)
+        # The last two columns: whether the judge is asked to write where git tracks nothing of
+        # the record, and where it tracks some of it.
         cases = (
-            ([], None, (runner.PUBLIC,), "plain", True),
-            (["--filter", "Mod/Area/"], "Mod/Area", (runner.PUBLIC,), "plain", True),
-            (["--filter", "Mod", "--" + HELD, "--no-write", "--timeout", "2"], "Mod", both, "plain", False),
-            (["--ratchet"], None, both, "ratchet", True),
-            (["--gate", "--" + HELD, "--filter", "Mod/Area"], None, both, "gate", True),
+            ([], None, (runner.PUBLIC,), "plain", True, False),
+            (["--filter", "Mod/Area/"], "Mod/Area", (runner.PUBLIC,), "plain", True, False),
+            (["--filter", "Mod", "--" + HELD], "Mod", both, "plain", True, False),
+            (["--filter", "Mod", "--" + HELD, "--no-write", "--timeout", "2"], "Mod", both, "plain", False, False),
+            (["--record"], None, (runner.PUBLIC,), "plain", True, True),
+            (["--record", "--" + HELD], None, both, "plain", True, True),
+            (["--record", "--filter", "Mod/Area/"], "Mod/Area", (runner.PUBLIC,), "plain", True, True),
+            (["--ratchet"], None, both, "ratchet", True, True),
+            (["--gate", "--" + HELD, "--filter", "Mod/Area"], None, both, "gate", True, True),
         )
-        for arguments, prefix, kinds, mode, write in cases:
-            status, errors, calls, tree = self.call(arguments, "session")
-            self.assertEqual(calls[0], ("root", REPO), arguments)
-            self.assertEqual(calls[1], ("run", {"prefix": prefix, "kinds": kinds, "timeout": 2.0 if "--timeout" in arguments else 10.0}), arguments)
-            self.assertEqual(calls[2], ("judge", tree.path("results"), write, mode), arguments)
-            self.assertEqual(calls[3:], [("close",)], arguments)
+        untracked = (
+            {},
+            {"present": RECORD},
+            {"repository": True},
+            {"repository": True, "present": RECORD},
+        )
+        tracked = tuple({"repository": True, "present": RECORD, "tracked": files} for files in tuple((one,) for one in RECORD) + (RECORD,))
+        self.assertEqual((len(untracked), len(tracked)), (4, 4))
+        for fixtures, column in ((untracked, 4), (tracked, 5)):
+            for fixture in fixtures:
+                for case in cases:
+                    arguments, prefix, kinds, mode = case[:4]
+                    told = (arguments, fixture)
+                    status, errors, calls, tree = self.call(arguments, "session", **fixture)
+                    self.assertEqual(calls[0], ("root", tree.root), told)
+                    self.assertEqual(calls[1], ("run", {"prefix": prefix, "kinds": kinds, "timeout": 2.0 if "--timeout" in arguments else 10.0}), told)
+                    self.assertEqual(calls[2], ("judge", tree.path("results"), case[column], mode), told)
+                    self.assertEqual(calls[3:], [("close",)], told)
+                    # Only the run that would have written and did not says that it kept the record.
+                    self.assertEqual(errors, KEPT if case[4] and not case[column] else "", told)
 
     def test_results_from_elsewhere_are_judged_as_they_are(self):
         directory = tempfile.mkdtemp()
