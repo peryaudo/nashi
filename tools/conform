@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""The comparator (PROMPT.md §7.3): judges the Linux results of the probes against the goldens.
+
+Usage:
+  tools/conform [--filter <Module>[/<Area>[/<name>]]] [--holdout] [--verbose] [--json] [--no-write]
+      Judge the probes, print every public probe that does not pass with its differences, and
+      update conformance/STATUS.json and the lists of passing probes.
+  tools/conform --ratchet
+      The check of `make check` (§2.3.4): the comparator's own tests, then every probe listed as
+      passing must still pass. Writes nothing.
+  tools/conform --gate --holdout --filter <Module>/<Area>
+      The merge gate (PROMPT_AMENDMENTS item 14). Writes nothing.
+  tools/conform --selftest
+      Run the comparator's own tests.
+
+Results are PASS, FAIL, NO_GOLDEN, QUARANTINED, TRAP. Holdout probes are reported only as counts
+per area (§7.4). Exit codes: 0 everything judged passes, 1 something does not, 2 the request or
+the conformance tree is unusable. Formats and rules: tools/comparator/README.md.
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "comparator"))
+import judge  # noqa: E402
+
+
+def selftest():
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+    return subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", os.path.join(HERE, "comparator"), "-p", "test_*.py"],
+                          env=env, stdout=subprocess.DEVNULL if "--json" in sys.argv else None).returncode
+
+
+def summary(counts):
+    others = ", ".join("%d %s" % (counts[r.lower()], r) for r in judge.RESULTS[1:] if counts[r.lower()])
+    return "%d/%d PASS%s" % (counts["pass"], counts["total"], " (%s)" % others if others else "")
+
+
+def as_json(report, mode):
+    public_only = lambda items: [i for i in items if i["set"] == judge.PUBLIC]
+    return {
+        "ok": report.ok(),
+        "mode": mode,
+        "areas": report.areas,
+        "probes": [{k: e[k] for k in ("id", "result", "details")} for e in public_only(report.entries)],
+        "ratchet": {
+            "listed": report.listed,
+            "probes": [{k: v[k] for k in ("id", "result", "details")} for v in public_only(report.ratchet)],
+            "holdout_areas": sorted({judge.area_of(v["id"]) for v in report.ratchet if v["set"] == judge.HOLDOUT}),
+        },
+        "overfit": report.overfit,
+        "gate": report.gate,
+        "problems": report.problems,
+    }
+
+
+def print_report(report, mode, verbose):
+    for entry in report.entries:
+        if entry["set"] != judge.PUBLIC or (entry["result"] == judge.PASS and not verbose):
+            continue
+        print("%s %s" % (entry["result"], entry["id"]))
+        for line in entry["details"][:None if verbose else 5]:
+            print("    " + line)
+    for area in sorted(report.areas):
+        print("%s: %s" % (area, "; ".join("%s %s" % (kind, summary(counts)) for kind, counts in report.areas[area].items())))
+    for violation in report.ratchet:
+        if violation["set"] == judge.PUBLIC:
+            print("RATCHET %s is listed in PASSING.txt and is now %s" % (violation["id"], violation["result"]))
+            for line in violation["details"][:5]:
+                print("    " + line)
+    for area in sorted({judge.area_of(v["id"]) for v in report.ratchet if v["set"] == judge.HOLDOUT}):
+        print("RATCHET a holdout probe of %s that passed no longer passes" % area)
+    for area in report.overfit:
+        print("OVERFIT %s: the public and holdout pass rates differ by more than %d points" % (area, judge.OVERFIT_POINTS))
+    for problem in report.problems:
+        print("conform: %s" % problem)
+    if mode == "gate":
+        for reason in report.gate:
+            print("GATE %s" % reason)
+        print("conform: gate %s" % ("open" if report.ok() else "closed"))
+    elif mode == "ratchet":
+        print("conform: ratchet %s (%d probes listed)" % ("ok" if report.ok() else "violated", report.listed))
+    else:
+        total = judge.count(report.entries)
+        print("conform: %s%s" % (summary(total), "" if report.ok() else "; not everything passes"))
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Judge probes against goldens (PROMPT.md §7.3).")
+    parser.add_argument("--filter")
+    parser.add_argument("--holdout", action="store_true")
+    parser.add_argument("--ratchet", action="store_true")
+    parser.add_argument("--gate", action="store_true")
+    parser.add_argument("--selftest", action="store_true")
+    parser.add_argument("--results", help="directory of Linux result documents (default: .build/conform/results)")
+    parser.add_argument("--root", help="judge another tree; the comparator's own tests use this")
+    parser.add_argument("--no-write", action="store_true")
+    parser.add_argument("--verbose", action="store_true")
+    parser.add_argument("--json", action="store_true")
+    args = parser.parse_args()
+    if sum((args.ratchet, args.gate, args.selftest)) > 1:
+        parser.error("--ratchet, --gate, and --selftest exclude each other")
+    if args.selftest:
+        return 1 if selftest() else 0
+    mode = "ratchet" if args.ratchet else "gate" if args.gate else "plain"
+    if mode == "ratchet" and args.root is None and selftest() != 0:
+        print("conform: the comparator's own tests fail, so its verdicts cannot be trusted", file=sys.stderr)
+        return 1
+    root = os.path.abspath(args.root) if args.root else os.path.dirname(HERE)
+    try:
+        report = judge.run(root, prefix=args.filter, holdout=args.holdout, results_dir=args.results and os.path.abspath(args.results),
+                           mode=mode, write=not args.no_write)
+    except judge.ConformError as error:
+        print("conform: %s" % error, file=sys.stderr)
+        return 2
+    if args.json:
+        print(json.dumps(as_json(report, mode), indent=1, sort_keys=True))
+    else:
+        print_report(report, mode, args.verbose)
+    return 0 if report.ok() else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
