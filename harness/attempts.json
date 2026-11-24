@@ -23,7 +23,15 @@
   "fails": 0,
   "moved": 0
  },
+ "M1/oracle-daemon-run": {
+  "fails": 0,
+  "moved": 0
+ },
  "M1/probekit-build": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M1/rulebook-r53-step": {
   "fails": 0,
   "moved": 0
  },
