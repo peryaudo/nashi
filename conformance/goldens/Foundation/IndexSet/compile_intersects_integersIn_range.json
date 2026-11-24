@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/compile_intersects_integersIn_range",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "486b4e45f25ab4896be429ba60c8153be09cfb600909674c0c3e69c5e901d1b3"
+}

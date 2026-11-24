@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/shift_left_overwrites_members",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [0, 1, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9d9603e9d1dd4b78e206cf1a8c0c76133a4bd1235da8780766e9d2ba8afdee6"
+}

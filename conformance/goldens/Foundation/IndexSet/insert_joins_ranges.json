@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/IndexSet/insert_joins_ranges",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [1, 6]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7a4395aba37fe9efee89ea6aae1ef650988a09102d47555dc259e2e5fcf6969"
+}

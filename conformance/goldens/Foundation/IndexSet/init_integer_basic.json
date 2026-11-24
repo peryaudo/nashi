@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/init_integer_basic",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [5]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d8247d58b69f9b5112ca8e41752e3452aa5d3fa27aa0a8641a094018cc298a4"
+}

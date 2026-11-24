@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/range_view_subscript_middle",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [7, 10]
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8096438f46d6e839f0c820cb70978e7c0b99e5c9529920e985696de309eb410"
+}

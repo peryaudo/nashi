@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/compile_insert",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "129e2c12bb01ea7df6551ea967a1dc76fa7bf2331580f7f5c8f092210cc4b372"
+}

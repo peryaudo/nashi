@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/range_view_index_round_trip",
+  "records": [
+    {
+      "key": "back",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f61443862a396d29e084e136812f659013210d318b7879eea8ad1eb5cc06b1de"
+}

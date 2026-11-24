@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/IndexSet/shift_right_splits_range",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 3],
+        [7, 10]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c62c7cee5666fa647610ddff61631be43b8d3545ff5953f80b8d530594093fe2"
+}

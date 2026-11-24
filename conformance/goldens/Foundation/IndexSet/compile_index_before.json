@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/compile_index_before",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d8d5731347cb76e17473e596a9b796c1d29be8163b2baa264e3794cd7653f05"
+}

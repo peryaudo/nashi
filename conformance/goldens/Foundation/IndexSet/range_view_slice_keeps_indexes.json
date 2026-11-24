@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexSet/range_view_slice_keeps_indexes",
+  "records": [
+    {
+      "key": "startMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "endMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [7, 10]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8e5a319135478aa17120a48958e7c6023f13edd98d49b75ea5ac9b43a17ee5a"
+}

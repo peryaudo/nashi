@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/range_view_iterator_empty",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8bef91fbc3ca5536fd677ca1f3c077dfe3b4edbc487a5b1cf47f645f3eb594e"
+}

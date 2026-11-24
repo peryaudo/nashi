@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/IndexSet/range_view_of_generic_partial_from",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [8, 10],
+        [13, 14]
+      ]
+    },
+    {
+      "key": "past",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97a9439b5f021cdddc71248992cf7238395981f429427cd78516cd130c2fac92"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/subscript_index_range",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [2, 3, 4, 7, 8, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cab94780593ac135f86f6f699df0f56a3841d91422af4c91cc324c6076f0752"
+}

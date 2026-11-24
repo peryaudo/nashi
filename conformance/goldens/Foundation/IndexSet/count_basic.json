@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/count_basic",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f91cbe84d929535a1f0cb321186a4513bc82ba989e767c13308f73261e67f638"
+}

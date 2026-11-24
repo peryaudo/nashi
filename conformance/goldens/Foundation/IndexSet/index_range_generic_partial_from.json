@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/index_range_generic_partial_from",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [8, 9, 13]
+    },
+    {
+      "key": "upperIsEnd",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed7c31251a4ae954ed383b155d804c5fd073a807129e59758c52fa9a3b6c1675"
+}

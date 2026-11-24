@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/symmetric_difference_commutes",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7d818e79240e4b71ae40898d6a8a15db0cda07d1e193424eae665cdba19fff4"
+}

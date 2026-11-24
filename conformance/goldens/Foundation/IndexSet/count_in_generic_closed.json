@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/count_in_generic_closed",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "single",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ffc14b709057b80f40988a6a26423665b48b259b2a05a311f7709f545b34c63"
+}

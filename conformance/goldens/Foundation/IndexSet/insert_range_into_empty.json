@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/insert_range_into_empty",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [0, 1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7affc1a297eef0084ab8639d527fb15d6b3ae18642a585dd608a48cada1d4ec"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexSet/range_view_of_empty",
+  "records": [
+    {
+      "key": "emptyRange",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "gap",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "emptySet",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab46d5336d9d59de940bb7521bab50dc8d1f62fc61a47ef9399d6d75554abb8d"
+}

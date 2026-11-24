@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/compile_symmetricDifference",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae11118b0ec0ef1c55629cc2a457c149737d35127c6864ad7712696cc3d4302d"
+}

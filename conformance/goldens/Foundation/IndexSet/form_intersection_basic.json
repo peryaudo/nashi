@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/form_intersection_basic",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [2, 3, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aab0d4d9e7a821cec50e7bf6a47eb0032c9bed02cedf76936b598d79f4ba6fe4"
+}

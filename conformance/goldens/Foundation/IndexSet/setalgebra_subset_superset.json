@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/IndexSet/setalgebra_subset_superset",
+  "records": [
+    {
+      "key": "isSubset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isSuperset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reverseSubset",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "strictSubsetOfSelf",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a329a5625115d482d9b5fddb19e02b3f41667fff2fd43924c1c02f56311d1ff"
+}

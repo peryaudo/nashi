@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/count_in_generic_partial_from",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "past",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c1097712139f2c837f15aedf16033af68ce03da83a0f612055230a27a3186c7"
+}

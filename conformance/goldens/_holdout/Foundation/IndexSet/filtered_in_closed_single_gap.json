@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/filtered_in_closed_single_gap",
+  "records": [
+    {
+      "key": "isEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c69dacc86f0f099848fa304a7181cd5ab911f35b2a8c67aff8ab37c95a04f13b"
+}

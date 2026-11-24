@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/count_after_duplicate_insert",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bad1958ad55799f56d4c16e845a39a6538cf3c25fca1bf554a098da9540787a"
+}

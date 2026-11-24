@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/integer_less_than_member",
+  "records": [
+    {
+      "key": "inRun",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "acrossGap",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb5da71f9e90f928f3d403ed1dcec3cd77636f8bb95bd0a657820513f1d02051"
+}

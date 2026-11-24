@@ -1,0 +1,22 @@
+{
+  "probe": "Foundation/IndexSet/range_view_iterator",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [1, 5],
+        [7, 10],
+        [13, 14]
+      ]
+    },
+    {
+      "key": "afterEnd",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bddace259b7ba431e9b92929a339eee6f3dcdc466ce6801aedb98015526cc4dd"
+}

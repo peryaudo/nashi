@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/hashable_dictionary_key",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "second"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9181d4ca92d264ef50b39cd3df11706fb0c687f99dfd974b7b3ef8c31e75094c"
+}

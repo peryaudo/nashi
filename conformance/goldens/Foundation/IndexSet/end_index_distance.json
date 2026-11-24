@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/end_index_distance",
+  "records": [
+    {
+      "key": "steps",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "atEnd",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e548f028f27a3f95bc471c631284a9ce8d60f8a5397038a9eb12a2d7eaa5761"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/codable_decode_wrong_shape_error",
+  "records": [
+    {
+      "key": "kind",
+      "kind": "value",
+      "value": "typeMismatch"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "019e56006e6c697de3c0818beb72e09a3b1310624aa6ddd1b7fb5927cafb3ec6"
+}

@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/IndexSet/range_view_of_generic_closed",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [2, 5],
+        [7, 9]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c18262cf337fe8c9432ddd2fc85eea64ce2cb336d985ba654c6421e7c82f66c"
+}

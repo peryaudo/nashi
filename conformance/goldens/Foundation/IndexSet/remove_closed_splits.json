@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/IndexSet/remove_closed_splits",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 3],
+        [7, 10]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1517fcd3b95b1106832713bf26ff097b3dce3bd6e68cac8d03338c0956015f72"
+}

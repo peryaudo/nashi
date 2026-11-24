@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/filtered_in_closed_throwing",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24d8eac6b1531674af1001a2a487a0c3dc3f0bb7ab2a8e08819b0fde72c2c664"
+}

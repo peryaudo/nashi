@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexSet/index_range_generic_partial_up_to",
+  "records": [
+    {
+      "key": "upTo3",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "through3",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "gap",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97620cfa6a99993e3209dfe5901e3bb22744faaf944f4c2c501af91380348336"
+}

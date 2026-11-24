@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/contains_member",
+  "records": [
+    {
+      "key": "member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gap",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "743bedb00f3f662a9cdb3b38cec679e06041e5ffd774ae8bbc2e2a6147728328"
+}

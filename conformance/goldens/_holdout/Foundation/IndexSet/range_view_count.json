@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/range_view_count",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f572d62ca357d41443e7d2a8fcb50ec013add576bc85d5e66ba1353edd6cd720"
+}

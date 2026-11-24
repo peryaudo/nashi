@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/remove_closed_basic",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [1, 9, 13]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65a5ba14f8cedb7999ae705539e60ca9f6dab7f1847f4fc1a76de16c3497760c"
+}

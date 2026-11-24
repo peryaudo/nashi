@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/subscript_single_member",
+  "records": [
+    {
+      "key": "element",
+      "kind": "value",
+      "value": 77
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55c56ecaf459b29c0839655eded0ff857cba5d8e7861f7df289dc7a2e92f1829"
+}

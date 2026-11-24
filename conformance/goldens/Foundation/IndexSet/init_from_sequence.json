@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/init_from_sequence",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [2, 5, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b739c49677037f14647def452d512528b77e306c5bc2cfb15d9692826473936d"
+}

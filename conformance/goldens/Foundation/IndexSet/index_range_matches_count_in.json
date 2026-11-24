@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/index_range_matches_count_in",
+  "records": [
+    {
+      "key": "sliceCount",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "countIn",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b46a9e6d2e28ce167ba44c77cef953a30ddf4b000384cf7dc8b72189102c695"
+}

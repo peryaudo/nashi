@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/index_before_after_round_trip",
+  "records": [
+    {
+      "key": "backAtStart",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "forwardAgain",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4eb4d23da7a133f7aa9d2906b7b54111ebab86a6d8c7eaf491c6d7e941728df6"
+}
