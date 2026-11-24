@@ -250,6 +250,14 @@ Descriptions
 - Dates before the Gregorian calendar was introduced (proleptic Gregorian or Julian), years of
   five digits, and dates beyond `distantPast` and `distantFuture`: `description_before_gregorian`,
   `description_five_digit_year`, `description_beyond_distant`, `description_huge`.
+- If old dates are written in the Julian calendar, the instant at which the text changes
+  calendars. [desc] names no date. `description_gregorian_cutover` records the second before and
+  the first second of 15 October 1582 (proleptic Gregorian), which read 4 and 15 October under a
+  switch there, 14 and 15 October under no switch, and 4 and 5 October under a later one;
+  `description_after_cutover` records dates in 1700, 1752 (inside the days a switch in
+  September 1752 would skip), and 1900, which a later switch would write in the Julian calendar.
+- How a year before year 0 is written (a minus sign, the width of the digits, or an era
+  counted backwards): `description_negative_year`, with years of one, three, and four digits.
 - NaN and the infinities: `description_nan`, `description_infinite`.
 - Whether `description` follows the default time zone or is always in UTC:
   `description_ignores_default_time_zone`.
@@ -300,6 +308,10 @@ Coding (no member pages; [enc] and [dec] say only that the default strategy leav
   reference date under one reading and twice the offset under the other): `decode_json_number`,
   `decode_json_integer`, `decode_json_negative`, `decode_json_exponent`, `decode_json_property`.
 - Which error a string and a null give: `decode_json_string_mismatch`, `decode_json_null`.
+- Whether a JSON value of another kind is refused or read as a number: a boolean, which a
+  decoder that reads numbers loosely takes as 0 or 1: `decode_json_bool_mismatch`; a string
+  holding a number: `decode_json_numeric_string_mismatch`; an object and an array where the
+  number is expected: `decode_json_object_mismatch`, `decode_json_array_mismatch`.
 - Whether a decoded date equals the encoded one, for fractions too: `decode_round_trip`.
 
 ## Not probed
@@ -316,7 +328,7 @@ Coding (no member pages; [enc] and [dec] say only that the default strategy leav
 
 ## Probes
 
-301 probes: 241 public and 60 holdout (19.9%). Every entry of `api-docs` has one compile probe
+308 probes: 248 public and 60 holdout (19.5%). Every entry of `api-docs` has one compile probe
 (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`), 46 in all, each
 public. Every member, operator, and conformance other than those under "Not probed" has at
 least three public behavior probes (normal, boundary, interaction with another API).
