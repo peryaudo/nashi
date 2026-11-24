@@ -852,10 +852,10 @@ class WorkflowExitStatusTest(unittest.TestCase):
         cleared = self.relayed_revert(REVERT_COMMAND, shard)
         self.assertEqual(cleared["exitStatus"], 0, cleared.get("detail"))
         self.assertEqual(self.git(shard, "diff", "--stat", "main", "HEAD"), "", "nothing of either unit is left in the shard")
-        # The other unit was built on this unit's unmerged line, so a judge fails it; no stray commit refuses it.
+        # The other unit was built on this unit's unmerged line, so it cannot be replayed and is not judged; no stray commit refuses it.
         judged = self.relayed_merge(merge % "M1/unit-2", shard)
-        self.assertEqual((judged["exitStatus"], judged["status"], judged["judged"]), (1, "sendback", True))
-        self.assertEqual(judged["reason"], "the unit's commits do not apply to main on their own (conflict, or they depend on another unit's unmerged work)")
+        self.assertEqual((judged["exitStatus"], judged["status"], judged["judged"]), (1, "lost", False))
+        self.assertIn("the unit's commits do not apply to main on their own", judged["reason"])
 
     def test_uncommitted_changes_in_the_way_of_the_revert_stop_it_until_they_are_gone(self):
         root, shard = self.repository("dirty")

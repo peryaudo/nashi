@@ -218,7 +218,10 @@ def attempt(root, wt, item, reviewers, area, baseline=False):
     pick = git(mq, "cherry-pick", "--allow-empty", "--keep-redundant-commits", *commits, check=False)
     if pick.returncode != 0:
         git(mq, "cherry-pick", "--abort", check=False)
-        return sendback("the unit's commits do not apply to main on their own (conflict, or they depend on another unit's unmerged work)",
+        # Not a verdict on the unit: nothing was judged, and the usual cause is another unit of the same
+        # run that touches a shared file and has not merged yet. The commits stay in the shard.
+        return lost("the unit's commits do not apply to main on their own (conflict, or they depend on another unit's unmerged work); "
+                    "ask again after the other units of the run have merged",
                         (pick.stdout + pick.stderr)[-2000:])
     files = [f for f in git(mq, "diff", "--name-only", "--no-renames", "-z", "main", "HEAD").stdout.split("\0") if f]
     critical = critical_files(root, files)
