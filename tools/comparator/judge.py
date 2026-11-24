@@ -10,6 +10,7 @@ import hashlib
 import json
 import os
 import re
+import stat
 import tempfile
 
 import compare
@@ -24,11 +25,23 @@ RESULT_DIRS = {PUBLIC: (), HOLDOUT: ("_holdout",)}
 QUARANTINE_FILE = ("conformance", "quarantine.txt")
 STATUS_FILE = ("conformance", "STATUS.json")
 DEFAULT_RESULTS = (".build", "conform", "results")
+# The versions of the conventions tools/comparator/README.md states ("Versions").
+LAYOUT_VERSION = 1
+STATUS_VERSION = 1
+SUFFIX = ".swift"
+# \Z, never $: a name that ends in a newline is not a component.
 COMPONENT = r"[A-Za-z0-9_]+"
-PROBE_ID = re.compile(r"^%s(/%s){2}$" % (COMPONENT, COMPONENT))
-FILTER = re.compile(r"^%s(/%s){0,2}$" % (COMPONENT, COMPONENT))
-AREA = re.compile(r"^%s/%s$" % (COMPONENT, COMPONENT))
+LEADING = r"[A-Za-z][A-Za-z0-9_]*"
+PROBE_ID = re.compile(r"%s/%s/%s\Z" % (LEADING, LEADING, COMPONENT))
+FILTER = re.compile(r"%s(/%s(/%s)?)?\Z" % (LEADING, LEADING, COMPONENT))
+AREA = re.compile(r"%s/%s\Z" % (LEADING, LEADING))
 SHA256 = re.compile(r"[0-9a-f]{64}")
+# The names the comparator reads in each directory; another spelling of one is an error.
+FIXED_NAMES = {
+    ("conformance",): ("probes", "holdout", "goldens", "quarantine.txt", "PASSING.txt", "STATUS.json"),
+    ("conformance", "goldens"): ("_holdout",),
+    ("conformance", "goldens", "_holdout"): ("PASSING.txt",),
+}
 OVERFIT_POINTS = 10
 # No document or list the comparator reads comes near this size; a larger file is not read.
 MAX_FILE_BYTES = 16 * 1024 * 1024
@@ -56,15 +69,48 @@ def where(kind, parts, is_file):
     its area, because the names of holdout probes describe what is withheld (§7.4)."""
     if kind == PUBLIC:
         return "/".join(PROBE_DIRS[kind] + tuple(parts))
-    named = [p for p in (parts[:-1] if is_file else parts)[:2] if re.match("^%s$" % COMPONENT, p)]
+    named = [p for p in (parts[:-1] if is_file else parts)[:2] if re.fullmatch(COMPONENT, p)]
     return "a path of the holdout%s" % (" under " + "/".join(named) if named else "")
+
+
+def kind_of(mode):
+    """What a file-system entry is, for a diagnostic."""
+    for test, name in ((stat.S_ISLNK, "a symbolic link"), (stat.S_ISDIR, "a directory"), (stat.S_ISREG, "a regular file"),
+                       (stat.S_ISFIFO, "a FIFO"), (stat.S_ISSOCK, "a socket")):
+        if test(mode):
+            return name
+    return "a device"
+
+
+def check_layout(root):
+    """The directories the comparator reads and writes in must be real ones, and no entry beside
+    a name it reads may be another spelling of that name: which of the two is meant cannot be
+    told, and the oracle's file system cannot hold both."""
+    for parts in sorted(FIXED_NAMES):
+        path, label = os.path.join(root, *parts), "/".join(parts)
+        try:
+            mode = os.lstat(path).st_mode
+        except FileNotFoundError:
+            if len(parts) == 1:
+                raise ConformError("%s has no conformance directory" % root)
+            break
+        if stat.S_ISLNK(mode):
+            raise ConformError("%s is a symbolic link; the conformance tree is made of real directories" % label)
+        if not stat.S_ISDIR(mode):
+            raise ConformError(("%s has no conformance directory" % root) if len(parts) == 1 else "%s is not a directory" % label)
+        expected = {name.casefold(): name for name in FIXED_NAMES[parts]}
+        for name in sorted(os.listdir(path)):
+            if name.casefold() in expected and name != expected[name.casefold()]:
+                raise ConformError("%s/%s differs only in case from %s, the name the comparator reads" % (label, name, expected[name.casefold()]))
 
 
 def discover(root, kind, required=True):
     """Sorted probe ids of one set: the paths of its .swift files without the extension. Names
-    starting with "." (editor locks, caches) are skipped, as tools/gen-registry skips them. A set
-    without probes is an empty directory; a directory that is missing is an error, as it is for
-    tools/gen-registry, unless `required` is false, and one that cannot be walked always is."""
+    starting with "." (editor locks, caches) are skipped, as tools/gen-registry skips them, and
+    so is an entry that is neither a directory nor named .swift; neither is opened. Everything
+    else that is not a regular file at <Module>/<Area>/<name>.swift is an error. A set without
+    probes is an empty directory; a directory that is missing is an error unless `required` is
+    false, and one that cannot be walked always is."""
     top = os.path.join(root, *PROBE_DIRS[kind])
     label = "/".join(PROBE_DIRS[kind])
     ids = []
@@ -76,23 +122,42 @@ def discover(root, kind, required=True):
         raise ConformError("%s is not a directory" % label)
 
     def scan(directory, parts):
+        shown = where(kind, parts, False) if parts else label
         try:
-            entries = sorted(os.scandir(directory), key=lambda entry: entry.name)
+            with os.scandir(directory) as found:
+                entries = sorted((entry for entry in found if not entry.name.startswith(".")), key=lambda entry: entry.name)
         except OSError as error:
-            raise ConformError("%s cannot be read: %s" % (where(kind, parts, False) if parts else label, error.strerror))
+            raise ConformError("%s cannot be read: %s" % (shown, error.strerror))
+        spellings = {}
         for entry in entries:
-            if entry.name.startswith("."):
-                continue
+            spellings.setdefault(entry.name.casefold(), []).append(entry)
+        for entry in entries:
             here = parts + [entry.name]
-            if entry.is_symlink():
+            try:
+                link, is_directory, regular = entry.is_symlink(), entry.is_dir(follow_symlinks=False), entry.is_file(follow_symlinks=False)
+            except OSError as error:
+                raise ConformError("%s cannot be examined: %s" % (where(kind, here, False), error.strerror))
+            if link:
                 raise ConformError("%s is a symbolic link; probes are files of the tree itself" % where(kind, here, False))
-            if entry.is_dir(follow_symlinks=False):
+            named_swift = entry.name.lower().endswith(SUFFIX)
+            if not is_directory and not named_swift:
+                continue
+            if len(spellings[entry.name.casefold()]) > 1:
+                raise ConformError("%s holds names that differ only in case%s; the oracle's file system cannot hold them together"
+                                   % (shown, " (%s)" % ", ".join(e.name for e in spellings[entry.name.casefold()]) if kind == PUBLIC else ""))
+            if is_directory:
+                if named_swift:
+                    raise ConformError("%s is a directory; probes are regular files" % where(kind, here, True))
                 scan(entry.path, here)
-            elif entry.name.endswith(".swift"):
-                probe_id = "/".join(here)[:-len(".swift")]
-                if not PROBE_ID.match(probe_id) or probe_id.startswith("_holdout/"):
-                    raise ConformError("%s is not at <Module>/<Area>/<name>.swift with a usable name" % where(kind, here, True))
-                ids.append(probe_id)
+                continue
+            if not entry.name.endswith(SUFFIX):
+                raise ConformError("%s does not spell the extension of a probe as .swift" % where(kind, here, True))
+            probe_id = "/".join(here)[:-len(SUFFIX)]
+            if not PROBE_ID.match(probe_id) or probe_id.startswith("_holdout/"):
+                raise ConformError("%s is not at <Module>/<Area>/<name>.swift with a usable name" % where(kind, here, True))
+            if not regular:
+                raise ConformError("%s is not a regular file" % where(kind, here, True))
+            ids.append(probe_id)
 
     try:
         scan(top, [])
@@ -106,14 +171,15 @@ def read_id_list(root, parts, secret=False):
     line; blank lines and # comments are skipped. Returns None if the file does not exist. A list
     that cannot be read, a word that is not a probe id, and an id listed twice are errors; the
     diagnostics of a `secret` list (the holdout's) give the line and never the word."""
-    path, label = os.path.join(root, *parts), "/".join(parts)
-    if not os.path.lexists(path):
-        return None
+    label = "/".join(parts)
     ids = set()
     try:
-        lines = read_text(path).split("\n")
+        text = read_text(root, parts)
     except (OSError, ValueError) as error:
         raise ConformError("%s cannot be read: %s" % (label, getattr(error, "strerror", None) or error))
+    if text is None:
+        return None
+    lines = text.split("\n")
     for number, line in enumerate(lines, 1):
         words = line.split("#", 1)[0].split()
         if not words:
@@ -127,53 +193,79 @@ def read_id_list(root, parts, secret=False):
     return ids
 
 
-def read_text(path):
-    """The UTF-8 text of a file of at most MAX_FILE_BYTES; anything else is an OSError or a ValueError."""
-    with open(path, "rb") as f:
-        data = f.read(MAX_FILE_BYTES + 1)
-    if len(data) > MAX_FILE_BYTES:
+def read_bytes(base, parts):
+    """The bytes of the regular file at `parts` below `base`, or None if nothing is there.
+
+    Every directory on the way must be a real directory and the entry itself a regular file of
+    at most MAX_FILE_BYTES: a symbolic link (dangling or not), a directory, a FIFO, a socket, or
+    a device in either place is a ValueError and is never opened, followed, or waited for."""
+    path = base
+    for index, part in enumerate(parts):
+        path = os.path.join(path, part)
+        try:
+            mode = os.lstat(path).st_mode
+        except FileNotFoundError:
+            return None
+        if index < len(parts) - 1:
+            if not stat.S_ISDIR(mode):
+                raise ValueError("a directory on the way to it is %s" % kind_of(mode))
+        elif not stat.S_ISREG(mode):
+            raise ValueError("it is %s, not a regular file" % kind_of(mode))
+    # Without O_NONBLOCK a FIFO that took the file's place after the lstat would block here.
+    handle = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
+    with os.fdopen(handle, "rb") as f:
+        status = os.fstat(f.fileno())
+        if not stat.S_ISREG(status.st_mode):
+            raise ValueError("it is %s, not a regular file" % kind_of(status.st_mode))
+        data = b"" if status.st_size > MAX_FILE_BYTES else f.read(MAX_FILE_BYTES + 1)
+    if status.st_size > MAX_FILE_BYTES or len(data) > MAX_FILE_BYTES:
         raise ValueError("it is larger than %d bytes" % MAX_FILE_BYTES)
+    return data
+
+
+def read_text(base, parts):
+    """The UTF-8 text of the file `read_bytes` reads, or None if nothing is there."""
+    data = read_bytes(base, parts)
+    if data is None:
+        return None
     try:
         return data.decode("utf-8")
     except UnicodeDecodeError:
         raise ValueError("it is not UTF-8 text")
 
 
-def load_json(path):
-    return compare.loads(read_text(path))
+ABSENT = object()
 
 
-def sha256_of(path):
-    digest = hashlib.sha256()
-    with open(path, "rb") as f:
-        for block in iter(lambda: f.read(1 << 20), b""):
-            digest.update(block)
-    return digest.hexdigest()
-
-
-def read_document(path, probe_id, source_hash, side):
-    """A golden or a Linux result as (document, None), or (None, why it is unusable). Both must
-    name their probe, state the schema, and carry the hash of the probe source they were produced
-    from; `stale` tells a document of another version of the source from a malformed one."""
+def load_document(base, parts, side):
+    """A golden or a Linux result as (document, None), (ABSENT, None) if there is none, or
+    (None, why it cannot be read). A document may itself be null."""
     try:
-        document = load_json(path)
+        text = read_text(base, parts)
+        return (ABSENT, None) if text is None else (compare.loads(text), None)
     except (OSError, ValueError, RecursionError) as error:
-        return None, ("unreadable", "the %s cannot be read: %s" % (side, getattr(error, "strerror", None) or error))
+        return None, "the %s cannot be read: %s" % (side, getattr(error, "strerror", None) or error)
+
+
+def check_document(document, probe_id, source_hash, side):
+    """None, or why a document that was read is unusable. Both a golden and a result must name
+    their probe, state the schema, and carry the hash of the probe source they were produced
+    from; `stale` tells a document of another version of the source from a malformed one."""
     if type(document) is not dict:
-        return None, ("malformed", "malformed %s: the document must be an object" % side)
+        return "malformed", "malformed %s: the document must be an object" % side
     if document.get("probe") != probe_id:
-        return None, ("malformed", "malformed %s: it must name its probe, and it names %s" % (side, compare.show(document.get("probe"))))
+        return "malformed", "malformed %s: it must name its probe, and it names %s" % (side, compare.show(document.get("probe")))
     try:
         compare.check_schema(document, side)
     except compare.Malformed as error:
-        return None, ("malformed", "malformed %s" % error)
+        return "malformed", "malformed %s" % error
     if type(document.get("source_sha256")) is not str:
-        return None, ("malformed", "malformed %s: it does not say which probe source it was produced from (\"source_sha256\")" % side)
+        return "malformed", "malformed %s: it does not say which probe source it was produced from (\"source_sha256\")" % side
     if not SHA256.fullmatch(document["source_sha256"]):
-        return None, ("malformed", "malformed %s: \"source_sha256\" is not 64 lowercase hexadecimal digits" % side)
+        return "malformed", "malformed %s: \"source_sha256\" is not 64 lowercase hexadecimal digits" % side
     if document["source_sha256"] != source_hash:
-        return None, ("stale", "the %s was produced from a different version of the probe source" % side)
-    return document, None
+        return "stale", "the %s was produced from a different version of the probe source" % side
+    return None
 
 
 def judge_probe(root, kind, probe_id, quarantine, results_dir):
@@ -182,15 +274,20 @@ def judge_probe(root, kind, probe_id, quarantine, results_dir):
     A malformed golden or result is FAIL before the result's status is looked at."""
     if probe_id in quarantine:
         return QUARANTINED, []
-    source = os.path.join(root, *PROBE_DIRS[kind], probe_id + ".swift")
-    golden_path = os.path.join(root, *GOLDEN_DIRS[kind], probe_id + ".json")
-    if not os.path.lexists(golden_path):
+    name = tuple(probe_id.split("/"))
+    golden, unreadable = load_document(root, GOLDEN_DIRS[kind] + name[:2] + (name[2] + ".json",), "golden")
+    if golden is ABSENT:
         return NO_GOLDEN, []
     try:
-        source_hash = sha256_of(source)
-    except OSError as error:
-        return FAIL, ["the probe source cannot be read: %s" % error.strerror]
-    golden, problem = read_document(golden_path, probe_id, source_hash, "golden")
+        source = read_bytes(root, PROBE_DIRS[kind] + name[:2] + (name[2] + SUFFIX,))
+    except (OSError, ValueError) as error:
+        return FAIL, ["the probe source cannot be read: %s" % (getattr(error, "strerror", None) or error)]
+    if source is None:
+        return FAIL, ["the probe source cannot be read: it is gone"]
+    if unreadable:
+        return FAIL, [unreadable]
+    source_hash = hashlib.sha256(source).hexdigest()
+    problem = check_document(golden, probe_id, source_hash, "golden")
     if problem:
         return (NO_GOLDEN, [problem[1] + "; it needs an oracle run"]) if problem[0] == "stale" else (FAIL, [problem[1]])
     if golden.get("status", "ok") != "ok":
@@ -199,10 +296,12 @@ def judge_probe(root, kind, probe_id, quarantine, results_dir):
         compare.golden_records(golden)
     except compare.Malformed as error:
         return FAIL, ["malformed %s" % error]
-    result_path = os.path.join(results_dir, *RESULT_DIRS[kind], probe_id + ".json")
-    if not os.path.lexists(result_path):
+    actual, unreadable = load_document(results_dir, RESULT_DIRS[kind] + name[:2] + (name[2] + ".json",), "Linux result")
+    if unreadable:
+        return FAIL, [unreadable]
+    if actual is ABSENT:
         return FAIL, ["there is no Linux result for this probe"]
-    actual, problem = read_document(result_path, probe_id, source_hash, "Linux result")
+    problem = check_document(actual, probe_id, source_hash, "Linux result")
     if problem:
         return FAIL, [problem[1]]
     status = actual.get("status", "ok")
@@ -270,8 +369,7 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
         raise ConformError("the gate judges one area including its holdout: --gate --holdout --filter <Module>/<Area>")
     if mode == "ratchet" and prefix is not None:
         raise ConformError("the ratchet is checked over every listed probe; it takes no filter")
-    if not os.path.isdir(os.path.join(root, "conformance")):
-        raise ConformError("%s has no conformance directory" % root)
+    check_layout(root)
     if results_dir is not None and not os.path.isdir(results_dir):
         raise ConformError("the results directory %s does not exist" % results_dir)
     results_dir = results_dir or os.path.join(root, *DEFAULT_RESULTS)
@@ -283,6 +381,12 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
     both = sorted(set(probes[PUBLIC]) & set(probes[HOLDOUT]))
     if both:
         raise ConformError("probe ids exist in both the public set and the holdout, in: %s" % ", ".join(sorted({area_of(i) for i in both})))
+    spelled = {}
+    for probe_id in probes[PUBLIC] + probes[HOLDOUT]:
+        spelled.setdefault(probe_id.casefold(), set()).add(probe_id)
+    twins = sorted({area_of(probe_id).casefold() for ids in spelled.values() if len(ids) > 1 for probe_id in ids})
+    if twins:
+        raise ConformError("probe ids of the public set and the holdout differ only in case, in: %s" % ", ".join(twins))
     listed = {}
     for kind in (PUBLIC, HOLDOUT):
         listed[kind] = read_id_list(root, PASSING_FILES[kind], secret=kind == HOLDOUT)
@@ -359,7 +463,7 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
 def write_atomically(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     try:
-        if read_text(path) == text:
+        if read_text(os.path.dirname(path), (os.path.basename(path),)) == text:
             return
     except (OSError, ValueError):
         pass
@@ -408,13 +512,14 @@ def is_counts(value):
 def read_status(root):
     """The counts of STATUS.json as area -> {set: counts}, or None if there is no STATUS.json.
     A file that is not exactly what `render_status` writes for those counts is an error."""
-    path, label = os.path.join(root, *STATUS_FILE), "/".join(STATUS_FILE)
-    if not os.path.lexists(path):
-        return None
+    label = "/".join(STATUS_FILE)
     try:
-        document = compare.loads(read_text(path))
+        text = read_text(root, STATUS_FILE)
+        document = None if text is None else compare.loads(text)
     except (OSError, ValueError, RecursionError) as error:
         raise ConformError("%s cannot be read: %s" % (label, getattr(error, "strerror", None) or error))
+    if text is None:
+        return None
     areas = {}
     modules = document.get("modules") if type(document) is dict else None
     usable = type(modules) is dict

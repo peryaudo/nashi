@@ -4,12 +4,34 @@
 `tools/conform` judges what the probes recorded on Linux against the goldens recorded by the oracle
 (PROMPT.md §7.3, §7.4, §2.3.4; PROMPT_AMENDMENTS items 1 and 14). The rules are in `compare.py`, the
 judging in `judge.py`, and the tests in `test_*.py` (`tools/conform --selftest`; `--ratchet`, and so
-`make check`, runs them before it trusts a verdict). The tests run with their address space capped
+`make check`, runs them before it trusts a verdict): `test_compare.py` for the rules,
+`test_conform.py` for the judging, `test_entries.py` for the kinds of file-system entry, and
+`test_contract.py` for the text of this file. The tests run with their address space capped
 at 2 GiB, so a test that allocates without limit fails alone (RULEBOOK R47).
 
-This file is the contract for whatever writes the documents the comparator reads: ProbeKit
-(`conformance/ProbeKit/README.md` describes the document it writes), the oracle run, and the Linux
-probe runner.
+This file is the contract for whatever shares a format or a convention with the comparator
+(RULEBOOK R51): ProbeKit, the oracle run, and the Linux probe runner for the result document;
+`tools/gen-registry` for what a probe file is; the oracle run for the line format of
+`quarantine.txt`; `tools/readme-status` for `STATUS.json`. Each of them cites this file, and the
+comparator's own tests (`test_contract.py`) hold the comparator to the text of this file, not to
+what another tool does.
+
+## Versions
+
+Each convention has a number, which rises with every incompatible change of its section here, in
+the same unit of work as the code that follows it.
+
+| Convention | Sections | Version |
+|---|---|---|
+| Result document | "Documents", "Record kinds", "Text measurement", "Snapshots" | `schema` 1 |
+| Probe files and lists | "Where things are", "A tree that cannot be judged", "Entries that are not regular files" | `layout` 1 |
+| Counts | "STATUS.json" | `status` 1 |
+
+`schema` is written in every result document. `layout` and `status` are written nowhere but here
+and in `judge.py`; a tree and a `STATUS.json` are always of the current version. `layout` 1 is the
+first numbered statement of that convention: it adds the rules on letter case, on the first
+character of a module and an area, and on entries that are not regular files to what was written
+here before it had a number.
 
 ## Where things are
 
@@ -23,22 +45,41 @@ probe runner.
 | Passing probes | `conformance/PASSING.txt`, holdout `conformance/goldens/_holdout/PASSING.txt`: sorted ids, same format |
 | Counts | `conformance/STATUS.json` |
 
-An id has exactly three components of letters, digits, and `_` (as `tools/gen-registry` requires)
-and belongs to one set only. Files and directories whose names start with `.` are not probes and are
-skipped, as `tools/gen-registry` skips them. The holdout list of passing probes
+An id has exactly three components of letters, digits, and `_` (ASCII only; a module and an area
+start with a letter) and belongs to one set only. Files and directories whose names start with `.`
+are not probes and are skipped, wherever they are in a probe tree and whatever kind of entry they
+are; nothing below a skipped directory is looked at. An entry of a probe tree that is neither a
+directory nor named `.swift` (in any letter case) is not a probe either: it is passed over and
+never opened. The holdout list of passing probes
 is kept beside the holdout goldens so that the names of holdout probes stay out of the files
 implementers read; `STATUS.json` holds counts only.
+
+Every name is matched exactly as it is spelled. A golden, a result, a list, or `STATUS.json` is
+looked up by its one path and nothing else in its directory is read, so a document whose name
+differs from that path, be it only in letter case (`<name>.JSON`), is not there: the probe is
+`NO_GOLDEN` or has no result.
 
 ## A tree that cannot be judged
 
 Nothing is judged, nothing is written, and the exit code is 2 when:
 
 - there is no `conformance` directory, or `conformance/probes` or `conformance/holdout` is missing
-  (a set without probes is an empty directory, as for `tools/gen-registry`), is not a directory, or
+  (a set without probes is an empty directory), is not a directory, or
   holds a symbolic link, a directory that cannot be read, or a `.swift` file that is not at
   `<Module>/<Area>/<name>.swift`. Only `--ratchet` runs without the two directories: a listed probe
   it cannot find violates the ratchet;
-- an id exists in both sets;
+- a probe tree holds a directory whose name ends in `.swift`, a `.swift` name that is not a regular
+  file (a FIFO, a socket, a device; it is not opened), a name that ends in `.swift` in another
+  letter case (`.SWIFT`, `.Swift`), or a directory or `.swift` name that differs only in letter
+  case from another entry of its directory, whatever kind that entry is: the oracle builds on a
+  file system that cannot hold both;
+- an id exists in both sets, or an id of one set differs only in letter case from an id of the other;
+- `conformance`, `conformance/goldens`, or `conformance/goldens/_holdout` is a symbolic link or,
+  being there, not a directory; or one of them holds an entry that differs only in letter case
+  from a name the comparator reads there (`probes`, `holdout`, `goldens`, `quarantine.txt`,
+  `PASSING.txt`, `STATUS.json`; `_holdout`; the holdout's `PASSING.txt`);
+- `quarantine.txt`, a list of passing probes, or `STATUS.json` is there and is not a regular file
+  (next section);
 - `quarantine.txt` or a list of passing probes cannot be read, has a first word that is not a probe
   id, or lists an id twice. A missing `quarantine.txt` excuses no probe;
 - `STATUS.json` is not exactly what the comparator writes, or it exists and a list of passing probes
@@ -46,7 +87,29 @@ Nothing is judged, nothing is written, and the exit code is 2 when:
   listed;
 - the filter is not `<Module>[/<Area>[/<name>]]`, or the `--results` directory does not exist.
 
-No file larger than 16 MiB is read; such a document is unreadable, such a list is an error.
+No file larger than 16 MiB is read; such a document is unreadable, such a list is an error, and
+such a probe source fails its probe.
+
+A diagnostic names a holdout path only down to its area, and prints a character of a file name
+that is not printable (a newline, an escape) spelled out, on one line.
+
+## Entries that are not regular files
+
+Where the comparator expects a file it reads a regular file and nothing else. A symbolic link
+(dangling or not, wherever it points), a directory, a FIFO, a socket, and a device are never
+opened, followed, or waited for, and so is a file below a directory of the tree that is a symbolic
+link. What it then does depends on what the entry stands for:
+
+| Entry | Outcome |
+|---|---|
+| A probe source (`.swift` below a probe tree) | the tree cannot be judged, exit code 2 |
+| A golden, or a directory on the way to it below `conformance/goldens` | that probe is `FAIL` (not `NO_GOLDEN`: something is there, and it is not a golden) |
+| A Linux result, or a directory on the way to it below the results directory | that probe is `FAIL` |
+| `quarantine.txt`, a list of passing probes, `STATUS.json` | the tree cannot be judged, exit code 2, and nothing is written through it |
+
+The results directory itself is the one place a symbolic link may stand: `--results` and
+`.build/conform/results` name a location, and what they resolve to must be a directory. Everything
+below it follows the table.
 
 ## Documents
 
@@ -56,14 +119,16 @@ A golden and a Linux result are both the result document ProbeKit writes:
 {
   "probe": "Combine/Operators/map_basic",
   "schema": 1,
-  "source_sha256": "<64 hexadecimal digits>",
+  "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
   "records": [
     {"key": "values", "kind": "value", "value": [2, 4, 6]},
-    {"key": "tree", "kind": "snapshot", "value": {"class": "UIView", "...": "..."}}
+    {"key": "tree", "kind": "snapshot", "value": {"class": "UIView", "frame": [0.0, 0.0, 320.0, 480.0]}}
   ],
   "screenshots": []
 }
 ```
+
+(`source_sha256` stands for the hash of the probe source here, and a node has more members.)
 
 The host that runs a probe may add:
 
@@ -169,9 +234,39 @@ even then); `FAIL` (the run did not finish, or there is a difference); `PASS`.
 never named and their differences never printed, in reports and in diagnostics alike; only counts
 and area names are.
 
+## STATUS.json
+
 `STATUS.json` holds, per module and area, the counts of each set. `total` and the counts of a module
 are the public probes, which is what `tools/readme-status` shows; the holdout is counted apart in
-`holdout_total` and in each module's `holdout`.
+`holdout_total` and in each module's `holdout`. Counts are an object with `total` and one member
+per result in lowercase; an area has `public`, `holdout`, or both, and a set without probes in an
+area has no member. The file is written with one space of indentation, keys sorted, and a final
+newline. After a run with `--holdout` over a tree with one passing public probe and one passing
+holdout probe in `Combine/Operators`:
+
+```json
+{
+ "holdout_total": {"fail": 0, "no_golden": 0, "pass": 1, "quarantined": 0, "total": 1, "trap": 0},
+ "modules": {
+  "Combine": {
+   "areas": {
+    "Operators": {
+     "holdout": {"fail": 0, "no_golden": 0, "pass": 1, "quarantined": 0, "total": 1, "trap": 0},
+     "public": {"fail": 0, "no_golden": 0, "pass": 1, "quarantined": 0, "total": 1, "trap": 0}
+    }
+   },
+   "fail": 0,
+   "holdout": {"fail": 0, "no_golden": 0, "pass": 1, "quarantined": 0, "total": 1, "trap": 0},
+   "no_golden": 0,
+   "pass": 1,
+   "quarantined": 0,
+   "total": 1,
+   "trap": 0
+  }
+ },
+ "total": {"fail": 0, "no_golden": 0, "pass": 1, "quarantined": 0, "total": 1, "trap": 0}
+}
+```
 
 Exit codes: 0 everything judged passes, 1 something does not, 2 the request or the tree is unusable.
 
