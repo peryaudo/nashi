@@ -1,7 +1,7 @@
 export const meta = {
   name: 'burndown',
   description: 'Failing probes grouped by root cause: identify the cause, fix, adversarial review, judge',
-  whenToUse: 'When make check is broken or probes fail. args: {milestone, shardDir, groups: [{id, module, area, probes, hint, critical, reviewers}]}; area is the conformance filter that must pass, omitted when only make check is at stake. Result statuses: merged; sendback (judged and failed: reverted, counts as a failure); lost (an agent gave no usable answer: not judged, the item stays queued); refused (harness/merge-request refused the unit without judging it: its commits stay in the shard, it is not a failure and never recorded as merged, and running the workflow again does not clear it: follow harness/CYCLE.md step 7).',
+  whenToUse: 'When make check is broken or probes fail. args: {milestone, shardDir, groups: [{id, module, area, probes, hint, critical, reviewers}]}; area is the conformance filter that must pass, omitted when only make check is at stake. A result that reached the fixer carries outOfScope: the must-fix findings whose file lies outside the unit, reported and left unfixed (queue each as its own item). Result statuses: merged; sendback (judged and failed: reverted, counts as a failure); lost (an agent gave no usable answer, or the implementer left no commit for the reviewers to read: not judged, the item stays queued); refused (harness/merge-request refused the unit without judging it: its commits stay in the shard, it is not a failure and never recorded as merged, and running the workflow again does not clear it: follow harness/CYCLE.md step 7).',
   phases: [{ title: 'Implement' }, { title: 'Review' }, { title: 'Fix' }, { title: 'Judge' }],
 }
 
@@ -60,8 +60,13 @@ const VERDICT = {
     fixed: { type: 'integer' },
     declined: { type: 'array', items: { type: 'object', properties: { problem: { type: 'string' }, why: { type: 'string' } }, required: ['problem', 'why'] } },
     secondReviewerNewDefects: { type: 'integer', description: 'real must-fix defects that reviewer 2 reported and reviewer 1 did not' },
+    outOfScope: {
+      type: 'array',
+      description: 'must-fix findings left unfixed because their file lies outside the unit; never dropped, never counted in fixed',
+      items: { type: 'object', properties: { file: { type: 'string' }, problem: { type: 'string' }, needed: { type: 'string' } }, required: ['file', 'problem'] },
+    },
   },
-  required: ['fixed', 'declined', 'secondReviewerNewDefects'],
+  required: ['fixed', 'declined', 'secondReviewerNewDefects', 'outOfScope'],
 }
 // The fields harness/merge-request --json prints, relayed by a helper; printedJson tells whether it
 // printed a result at all.
@@ -99,10 +104,45 @@ function unmerged(merge) {
   return merge.detail ? { reason, detail: merge.detail } : { reason }
 }
 const DONE = { type: 'object', properties: { ok: { type: 'boolean' }, detail: { type: 'string' } }, required: ['ok'] }
+// What `harness/item diff <unit> | wc -c` printed, relayed by a helper.
+const DIFF = {
+  type: 'object',
+  properties: {
+    counted: { type: 'boolean', description: 'true only when the last line the command printed on standard output is one non-negative integer' },
+    diffBytes: { type: 'integer' },
+    detail: { type: 'string' },
+  },
+  required: ['counted', 'diffBytes'],
+}
+
+// Reviewers are given harness/item diff and nothing else, so a unit without one is stopped before
+// review: null when there is a diff to review, otherwise the stage and the reason of a lost unit
+// (PROMPT_AMENDMENTS item 17). Only a positive byte count that the command itself printed lets the
+// unit through.
+async function nothingToReview(unit, done, critical) {
+  if (done.committed !== true) {
+    return { stage: 'implement', reason: 'the implementer reported that it committed nothing, so there is no diff to review', detail: done.summary }
+  }
+  const check = await agent(
+    `${read('PROMPT.md §4.5')}
+cd ${args.shardDir} and run: harness/item diff ${unit} | wc -c. If the last line it printed on standard output is one non-negative integer, set counted to true and diffBytes to that integer; otherwise set counted to false and diffBytes to 0. Put anything else it printed (harness/item says so when the unit has no commits) in detail. Do not edit anything, do not commit, and do not retry.`,
+    { label: `diff ${unit}`, phase: 'Review', schema: DIFF, ...helperFor(critical) })
+  const stage = 'commit-check'
+  if (!check) return { stage, reason: 'the helper that measures harness/item diff gave no answer' }
+  const detail = check.detail ? { detail: check.detail } : {}
+  if (check.counted !== true || !Number.isInteger(check.diffBytes) || check.diffBytes < 0) {
+    return { stage, reason: `harness/item diff ${unit} | wc -c printed no byte count`, ...detail }
+  }
+  if (check.diffBytes === 0) {
+    return { stage, reason: `harness/item diff ${unit} is empty: no unmerged commit of the shard carries the trailer "Item: ${unit}"`, ...detail }
+  }
+  return null
+}
 
 // Adversarial review of the unit's own commits (headcount per PROMPT.md 4.4.2), adjudication when
 // two reviewers disagree, then the fix. Returns {findings, verdict}, or null when an agent was lost.
-async function reviewAndFix(unit, what, critical, reviewerCount, judgeCommand) {
+// scope says which files the unit covers; the fixer reports a must-fix finding outside it.
+async function reviewAndFix(unit, what, scope, critical, reviewerCount, judgeCommand) {
   const diff = `cd ${args.shardDir} && harness/item diff ${unit}`
   const reviewers = reviewerCount === 2 ? [1, 2] : [1]
   const reviews = (await parallel(reviewers.map(n => () =>
@@ -122,7 +162,7 @@ Two reviewers disagree about the change for ${what} (diff: ${diff}). Reviewer 1:
   }
   const verdict = await agent(
     `${read('PROMPT.md §2.3 and §7.4')}${where(unit)}
-Apply the review findings for ${what}: ${JSON.stringify(findings)}. Fix every must-fix finding, or say why it is not a defect. ${reviews.length === 2 ? `Reviewer 1 had reported: ${JSON.stringify(reviews[0].filter(f => f.mustFix).map(f => f.problem))}. For secondReviewerNewDefects, count the real defects among the findings above that reviewer 1 had not reported.` : 'Report 0 for secondReviewerNewDefects.'} Then run ${judgeCommand} and commit.`,
+Apply the review findings for ${what}: ${JSON.stringify(findings)}. Fix every must-fix finding, or say why it is not a defect. This unit covers ${scope}. When a must-fix finding names a file outside that, do not edit the file and do not skip the finding silently: list it under outOfScope with its file, its problem, and the change that file needs. Such a finding does not count in fixed, and declined is only for findings that are not defects; report an empty outOfScope when there is none. ${reviews.length === 2 ? `Reviewer 1 had reported: ${JSON.stringify(reviews[0].filter(f => f.mustFix).map(f => f.problem))}. For secondReviewerNewDefects, count the real defects among the findings above that reviewer 1 had not reported.` : 'Report 0 for secondReviewerNewDefects.'} Then run ${judgeCommand} and commit.`,
     { label: `fix ${unit}`, phase: 'Fix', schema: VERDICT, ...fixerFor(critical) })
   return verdict ? { findings, verdict } : null
 }
@@ -171,9 +211,12 @@ const results = await pipeline(args.groups, async group => {
 The following fail and are believed to share one root cause (group ${group.id}): ${JSON.stringify(group.probes || [])}. Hint: ${group.hint || 'none'}. Identify the root cause first and state it. Then fix the implementation, never the probes or goldens, and never by special-casing the failing inputs. Do not read conformance/holdout/; for holdout failures you are told only the area name. Commit.`,
     { label: `fix ${group.id}`, phase: 'Implement', schema: WORK, ...implementerFor(group.critical) })
   if (!done) return { ...base, status: 'lost', stage: 'implement' }
-  const reviewed = await reviewAndFix(group.id, `the failure group ${group.id}`, group.critical, group.reviewers, judgeCommand)
+  const nothing = await nothingToReview(group.id, done, group.critical)
+  if (nothing) return { ...base, status: 'lost', rootCause: done.rootCause, ...nothing }
+  const scope = `the module ${group.module} and the files the commits of this unit already touch`
+  const reviewed = await reviewAndFix(group.id, `the failure group ${group.id}`, scope, group.critical, group.reviewers, judgeCommand)
   if (!reviewed) return { ...base, status: 'lost', stage: 'review' }
-  return finish(group.id, { ...base, rootCause: done.rootCause, findings: reviewed.findings, secondReviewerNewDefects: reviewed.verdict.secondReviewerNewDefects }, group.critical, group.reviewers, group.area || null)
+  return finish(group.id, { ...base, rootCause: done.rootCause, findings: reviewed.findings, secondReviewerNewDefects: reviewed.verdict.secondReviewerNewDefects, outOfScope: reviewed.verdict.outOfScope }, group.critical, group.reviewers, group.area || null)
 })
 
 return results.map((r, i) => r || { id: args.groups[i].id, status: 'lost', stage: 'unknown' })
