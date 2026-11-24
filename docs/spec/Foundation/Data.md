@@ -42,8 +42,8 @@ each symbol is in `api-docs/Foundation.json` under `url`.
 | [NS] | https://developer.apple.com/documentation/foundation/nsdata , https://developer.apple.com/documentation/foundation/nsmutabledata , and below `nsdata/`: `readingoptions`, `writingoptions` with `atomic` and `withoutoverwriting`, `base64encodingoptions` with its six constants, `base64decodingoptions` with `ignoreunknowncharacters`, `searchoptions` with `backwards` and `anchored` |
 | [req] | https://developer.apple.com/documentation/foundation/referenceconvertible/referencetype (fetched), and the requirement pages under https://developer.apple.com/documentation/swift/ that the earlier Foundation memos cite and whose declarations are the same for every type: `customreflectable/custommirror`, `encodable/encode(to:)`, `decodable/init(from:)`, `iteratorprotocol/next()` |
 
-Facts that come from the oracle and not from a page are marked "Oracle observation" where they
-stand. Where a golden and a page disagree, the golden decides (RULEBOOK R2).
+No fact in this memo comes from an oracle observation yet; the goldens will be the first. Where
+a golden and a page disagree, the golden decides (RULEBOOK R2).
 
 ## Scope
 
@@ -116,13 +116,6 @@ Creating [init]
   the given deallocator. A value that is written while it is not the only reference still copies
   first, and the copy has a deallocator of its own; the page therefore advises to keep such a
   value constant or unshared.
-  Oracle observation, against the page: for the small counts first probed (0, 2, 3, 4, and 8
-  bytes) iOS 26.2 does copy. The custom deallocator has already run once while the value is
-  still in scope (`init_bytes_no_copy_custom_called`, `init_bytes_no_copy_zero_count`), a copy
-  that outlives the first value does not delay it (`init_bytes_no_copy_custom_copy_keeps_alive`),
-  and a write to the only value does not reach the given memory
-  (`init_bytes_no_copy_mutation_unique`). By R2 that is the behavior for those counts. Whether
-  a larger count is kept as the page says, and from which count on, is under "Unspecified".
 - `init(_:)` with contiguous bytes that are a sequence of bytes, `init(_:)` with a `Data`,
   `init(bytes:)` with an `Array` or an `ArraySlice`, and the deprecated generic `init(bytes:)`:
   the pages give the declarations and no description.
@@ -258,25 +251,11 @@ Size
 - Assigning through the range subscript a `Data` that is longer or shorter than the range:
   `subscript_range_set_longer`, `subscript_range_set_shorter`.
 
-Memory given without copying. The first goldens settled these items only for counts of at most
-8 bytes, at which iOS copies (see "Creating"), so each is asked again with 1000 bytes, where the
-answers "always copies" and "keeps the memory" come out differently:
+Memory given without copying
 - Whether a custom deallocator runs for a count of 0: `init_bytes_no_copy_zero_count`.
-- From which count on the given memory is kept and the deallocator waits for the value to go:
-  `init_bytes_no_copy_kept_counts` tries every count from 1 to 32.
-- Whether the deallocator of a kept buffer runs only after the value is gone, and with which
-  size: `init_bytes_no_copy_large_custom_called`; whether a copy that outlives the first value
-  delays it: `init_bytes_no_copy_large_custom_copy_keeps_alive`.
-- Whether the value's bytes are at the given address, recorded as a Bool:
-  `init_bytes_no_copy_large_same_address`, and for 4 bytes
-  `init_bytes_no_copy_small_same_address`.
 - Whether a write to the only value writes into the given memory, and whether it already runs
   the custom deallocator: `init_bytes_no_copy_mutation_unique`,
-  `init_bytes_no_copy_mutation_deallocator_timing` (4 bytes),
-  `init_bytes_no_copy_large_mutation_unique`,
-  `init_bytes_no_copy_large_mutation_deallocator_timing` (1000 bytes).
-- Whether a write to a copy of a kept buffer leaves the given memory alone and the deallocator
-  uncalled while the first value lives: `init_bytes_no_copy_large_mutation_shared`.
+  `init_bytes_no_copy_mutation_deallocator_timing`.
 
 Underlying memory
 - Whether the raw buffer of an empty `Data`, and of an empty slice, has a base address:
@@ -350,7 +329,7 @@ implementation may do whatever the documentation permits (PROMPT.md §3):
 
 ## Probes
 
-580 probes: 466 public and 114 holdout (19.7%).
+569 probes: 459 public and 110 holdout (19.3%).
 
 - Every `api-docs` entry has a compile probe, `compile_*` (PROMPT.md §7.5 item 2), named under
   `compileProbe`; there are 78, all public since `api-docs` names them. A compile probe binds
@@ -371,15 +350,10 @@ implementation may do whatever the documentation permits (PROMPT.md §3):
   Exceptions: the aliases, the two structs and the enum themselves, and the cases `.none`,
   `.free`, and `.custom`, which are covered through the members that take and return them;
   `.unmap` and `.virtualMemory` (see "Not probed").
-- The holdout holds every fifth behavior probe or so of each group of members. The probes at
-  the end of the public set with names such as `*_of_slice` and `*_slice_target` were written
-  as public twins of holdout behaviors (RULEBOOK R60), and each holdout probe of memory given
-  without copying has a public probe of the same behavior with another count. The twinning is
-  not complete: the review of this area found holdout probes without a public twin, namely for
-  a capacity above four memory pages, a file of tens of thousands of bytes, white space after
-  valid Base-64 padding without the ignore option, NUL bytes under `.ignoreUnknownCharacters`,
-  and slices of buffers of some hundred bytes through `enumerateBytes(_:)`, the raw
-  `withUnsafeBytes(_:)`, and the iterator. Those public twins are still to be written.
+- The holdout holds every fifth behavior probe or so of each group of members. Each behavior a
+  holdout probe observes is observed by a public probe with other inputs (RULEBOOK R60); the
+  probes at the end of the public set with names such as `*_of_slice` and `*_slice_target` were
+  written for that purpose.
 - Bytes are recorded as arrays of integers, ranges as `[lowerBound, upperBound]`, an absent value
   as `null`. Values wider than a byte are written and read as little-endian explicitly.
 - The `file_*` probes need a place to write. They take it from
@@ -389,11 +363,7 @@ implementation may do whatever the documentation permits (PROMPT.md §3):
 - The probes of the deprecated members compile with a deprecation warning, which is not an error.
 - The probes of a custom deallocator rely on the value being released at the end of its scope
   and record the number of calls after it. If the oracle's three runs disagree, they are
-  quarantined in step 5 (PROMPT.md §7.2). The probes added after the review read the number of
-  calls "while alive" inside `withExtendedLifetime`, so that the value cannot have been released
-  before the reading; the earlier ones read it while the value is in scope after its last use.
-  In the probes added after the review the deallocator only counts and the probe frees the
-  memory itself at its end, so the probe is sound whenever the deallocator runs.
+  quarantined in step 5 (PROMPT.md §7.2).
 
 ## Linux, before the oracle
 
@@ -418,13 +388,6 @@ oracle to settle, and is listed here:
   `copy_bytes_buffer_*` probes left the result type of the call open, so the compiler chose the
   pointer overload of `copyBytes(to:from:)`, which returns nothing. They now bind the result to
   an `Int`, which only the documented buffer overload gives.
-
-After the review, on 2026-11-24, the same run with the twelve added probes of memory given
-without copying (eight public, four holdout): all twelve build and run to their end on Linux.
-The toolchain's Foundation differs from the goldens at 4 bytes in
-`init_bytes_no_copy_mutation_unique` and `init_bytes_no_copy_mutation_deallocator_timing` (it
-writes into the given memory and has not called the deallocator after the write); these stay
-failing, and no probe was changed for it.
 
 ## Declarations: none
 

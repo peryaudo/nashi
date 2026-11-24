@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Interaction, 4 bytes given without copying: whether a copy that outlives the first value
-// delays the custom deallocator.
+// Interaction: a copy that outlives the first value keeps the custom deallocator from running.
 import Foundation
 import ProbeKit
 
