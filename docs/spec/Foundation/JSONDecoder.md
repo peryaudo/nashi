@@ -1,0 +1,512 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Foundation/JSONDecoder
+
+Spec memo for the class `JSONDecoder` and its four nested strategy enumerations (PROMPT.md §7.6
+step 2). Every statement is an own-words summary of the cited page; nothing is quoted.
+"Unspecified" marks what the pages do not say; each such item names the public probes that ask
+the oracle. Probe names are relative to `conformance/probes/Foundation/JSONDecoder/`.
+
+## Sources
+
+Fetched 2026-11-24 from developer.apple.com, one page at a time, 1.5 seconds apart. `J/` stands
+for `https://developer.apple.com/documentation/foundation/jsondecoder/`.
+
+| Tag | Page |
+|---|---|
+| [J] | https://developer.apple.com/documentation/foundation/jsondecoder |
+| [init] | J/init() |
+| [decode] | J/decode(_:from:) |
+| [decP] | J/decode(_:from:configuration:)-22lge |
+| [decV] | J/decode(_:from:configuration:)-xsq1 |
+| [keyP] | J/keydecodingstrategy-swift.property |
+| [keyE] | J/keydecodingstrategy-swift.enum |
+| [keyDef] | J/keydecodingstrategy-swift.enum/usedefaultkeys |
+| [keySnake] | J/keydecodingstrategy-swift.enum/convertfromsnakecase |
+| [keyCus] | J/keydecodingstrategy-swift.enum/custom(_:) |
+| [info] | J/userinfo |
+| [J5] | J/allowsjson5 |
+| [TLD] | J/assumestopleveldictionary |
+| [dateP] | J/datedecodingstrategy-swift.property |
+| [dateE] | J/datedecodingstrategy-swift.enum |
+| [dateDef] | J/datedecodingstrategy-swift.enum/deferredtodate |
+| [dateISO] | J/datedecodingstrategy-swift.enum/iso8601 |
+| [dateFmt] | J/datedecodingstrategy-swift.enum/formatted(_:) |
+| [dateCus] | J/datedecodingstrategy-swift.enum/custom(_:) |
+| [dateMs] | J/datedecodingstrategy-swift.enum/millisecondssince1970 |
+| [dateSec] | J/datedecodingstrategy-swift.enum/secondssince1970 |
+| [dataP] | J/datadecodingstrategy-swift.property |
+| [dataE] | J/datadecodingstrategy-swift.enum |
+| [data64] | J/datadecodingstrategy-swift.enum/base64 |
+| [dataCus] | J/datadecodingstrategy-swift.enum/custom(_:) |
+| [dataDef] | J/datadecodingstrategy-swift.enum/deferredtodata |
+| [floatP] | J/nonconformingfloatdecodingstrategy-swift.property |
+| [floatE] | J/nonconformingfloatdecodingstrategy-swift.enum |
+| [floatConv] | J/nonconformingfloatdecodingstrategy-swift.enum/convertfromstring(positiveinfinity:negativeinfinity:nan:) |
+| [floatThrow] | J/nonconformingfloatdecodingstrategy-swift.enum/throw |
+| [DE] | https://developer.apple.com/documentation/swift/decodingerror and its pages `datacorrupted(_:)`, `keynotfound(_:_:)`, `typemismatch(_:_:)`, `valuenotfound(_:_:)`, `context` |
+| [DWC] | https://developer.apple.com/documentation/foundation/decodablewithconfiguration |
+| [DCP] | https://developer.apple.com/documentation/foundation/decodingconfigurationproviding |
+| [DF] | https://developer.apple.com/documentation/foundation/dateformatter |
+| [CUK] | https://developer.apple.com/documentation/swift/codinguserinfokey |
+| [TLDec] | https://developer.apple.com/documentation/combine/topleveldecoder |
+| [EDC] | https://developer.apple.com/documentation/foundation/encoding-and-decoding-custom-types |
+| [UJ] | https://developer.apple.com/documentation/foundation/using-json-with-custom-types |
+
+## Scope
+
+In this area, 35 entries of `api-docs/Foundation.json` with `"area": "Foundation/JSONDecoder"`:
+the class, its `Sendable` conformance, `init()`, `decode(_:from:)`, the two
+`decode(_:from:configuration:)` overloads, the seven properties (`keyDecodingStrategy`,
+`dateDecodingStrategy`, `dataDecodingStrategy`, `nonConformingFloatDecodingStrategy`,
+`userInfo`, `allowsJSON5`, `assumesTopLevelDictionary`), and the four enumerations
+`KeyDecodingStrategy`, `DateDecodingStrategy`, `DataDecodingStrategy`,
+`NonConformingFloatDecodingStrategy`, each with its `Sendable` conformance and its cases
+(3, 6, 3, and 2).
+
+Not in this area, and absent from `api-docs` until their own areas add them:
+
+- The conformances to `TopLevelDecoder` [TLDec] and `NetworkDecoder` that [J] lists: they
+  belong to Combine and Network, modules a probe of this area does not import. `Copyable`,
+  `Escapable`, and `SendableMetatype`, which [J] lists for every type, have no member and no
+  probe.
+- `DateFormatter` [DF], which `formatted(_:)` takes: an area of its own
+  (`Foundation/DateFormatter`). The probes here use a formatter only with a fixed pattern, the
+  `en_US_POSIX` locale, the Gregorian calendar, and a named time zone, so a difference in
+  `DateFormatter` shows up here too.
+- `DecodingError` [DE], `Decoder` and its three containers, `CodingKey`, `CodingUserInfoKey`
+  [CUK], `DecodableWithConfiguration` [DWC], `DecodingConfigurationProviding` [DCP], and the
+  `Decodable` conformances of `Date`, `Data`, `URL`, `UUID`, and `Decimal`: the Swift standard
+  library and other Foundation areas. The probes use them as inputs and as the means of seeing
+  what the decoder did.
+- `JSONEncoder` and `JSONSerialization`: areas of their own. No probe here encodes.
+
+## Documented behavior
+
+Type and initializer [J], [init]
+- A class whose instances turn JSON data into values of `Decodable` types. Available from
+  iOS 8.0; nothing in the area is deprecated. It is `Sendable`.
+- `init()` gives a decoder with the default settings and strategies; [init] calls it reusable.
+- The defaults the pages name: key strategy `useDefaultKeys` [keyDef], date strategy
+  `deferredToDate` [dateP], data strategy `base64` [dataP], non-conforming float strategy
+  `throw` [floatP].
+
+`decode(_:from:)` [decode], [DE], [EDC], [UJ]
+- Generic over a `Decodable` type; takes the type and a `Data`; returns a value of the type or
+  throws.
+- Data that is not valid JSON throws `DecodingError.dataCorrupted`. A value inside the JSON that
+  cannot be decoded throws "the corresponding error".
+- The four error cases [DE]: `dataCorrupted` (the data is corrupted or invalid), `keyNotFound`
+  (a keyed container was asked for a key it does not hold; carries the key), `typeMismatch`
+  (what was found does not match the type asked for; carries the type), `valueNotFound` (a
+  non-optional value was expected and null was found; carries the type). Each carries a context
+  with a coding path, a debug description, and an optional underlying error.
+- A synthesized conformance uses the property names, or the raw values of a nested `CodingKeys`
+  enumeration, as keys [EDC]. An optional property may be missing from the object ([J] shows one
+  in its type; [UJ] uses the same type).
+- A top-level array of objects decodes to an array type [UJ]. Keys the type does not ask for can
+  be left unread [UJ].
+
+`decode(_:from:configuration:)` [decP], [decV], [DWC], [DCP]
+- Two overloads from iOS 17.0, both for a `DecodableWithConfiguration` type: one takes the
+  configuration value itself, the other the type of a `DecodingConfigurationProviding` whose
+  configuration type is the same. Neither page has any text.
+- [DWC]: the protocol is for types that can be decoded only with an additional configuration
+  value; its requirement is `init(from:configuration:)`. [DCP]: a conforming type supplies the
+  configuration through a static property.
+
+`keyDecodingStrategy` [keyP], [keyE], [keyDef], [keySnake], [keyCus]
+- Decides how the keys of the JSON are matched with the coding keys of the type.
+- `useDefaultKeys`: keys are left as they are; the default.
+- `convertFromSnakeCase`: each JSON key is converted to camel case before matching. The page
+  gives the steps: the word after each underscore is capitalized, underscores that are not at
+  the very beginning or end are removed, and the words are joined. Word boundaries come from the
+  uppercase and lowercase letter character sets and capitalization uses the system locale. A key
+  that has no underscore is unchanged. Acronyms are not recognized: a lower-case acronym after
+  an underscore gets only its first letter capitalized. The page's three examples are a
+  four-word snake key, an already-camel key, and a two-word key ending in an acronym.
+- `custom`: a `@Sendable` function from the coding path (an array of coding keys) to a coding
+  key. It runs once for each key of the value being decoded and receives the keys that lead to
+  the value currently being decoded; the page's example uses the last element as the JSON key at
+  hand and returns the key the type should see.
+- [keyE] notes that strategies other than the default may cost time, since they inspect every
+  key.
+
+`userInfo` [info], [CUK]
+- A dictionary from `CodingUserInfoKey` to `any Sendable`, readable and writable, for passing
+  context into decoding. Nothing more is said.
+
+`allowsJSON5` [J5]
+- A Boolean, from iOS 15.0. When true the decoder accepts JSON5, which the page describes as a
+  superset of JSON that adds: strings in single or double quotes, strings that span lines,
+  line and block comments, and more number forms (hexadecimal, a leading or trailing decimal
+  point, an explicit plus sign, positive and negative infinity, and NaN).
+
+`assumesTopLevelDictionary` [TLD]
+- A Boolean, from iOS 15.0. When true the top level of the data is taken as a dictionary even
+  without the enclosing braces. The page presents it as an addition to JSON5 used together with
+  `allowsJSON5` for attribute lists inside Markdown.
+- Braces, when used, must be matched: both or neither.
+
+`dateDecodingStrategy` [dateP], [dateE] and cases
+- `deferredToDate` [dateDef]: use the format `Date` itself decodes; the default.
+- `secondsSince1970` [dateSec], `millisecondsSince1970` [dateMs]: a number of seconds or
+  milliseconds since midnight UTC on 1 January 1970.
+- `iso8601` [dateISO]: a string in the ISO 8601 format; from iOS 10.0.
+- `formatted(_:)` [dateFmt]: a string read with the given `DateFormatter`.
+- `custom(_:)` [dateCus]: a `@Sendable` throwing function from a `Decoder` to a `Date`.
+
+`dataDecodingStrategy` [dataP], [dataE] and cases
+- `base64` [data64]: a Base64 string; the default.
+- `deferredToData` [dataDef]: the format `Data` itself uses.
+- `custom(_:)` [dataCus]: a `@Sendable` throwing function from a `Decoder` to a `Data`.
+
+`nonConformingFloatDecodingStrategy` [floatP], [floatE] and cases
+- Concerns the IEEE 754 exceptional values (the infinities and NaN), which JSON cannot write.
+- `throw` [floatThrow]: meeting one is an error; the default.
+- `convertFromString(positiveInfinity:negativeInfinity:nan:)` [floatConv]: three strings that
+  stand for the three values.
+
+## Unspecified: confirm with a probe
+
+Each item is followed by the public probes that record it. Unless a probe says otherwise it
+records one value under `outcome`: what was decoded, or the case of the `DecodingError`, the key
+or type the case carries, and the coding path of its context as the `stringValue` of each key.
+
+Initializer and properties
+- Whether a new decoder has an empty `userInfo`, and JSON5 and the top-level assumption off:
+  `init_default_userInfo`, `init_default_allowsJSON5`, `init_default_assumesTopLevelDictionary`.
+  (The four strategy defaults are documented; `init_default_keyDecodingStrategy`,
+  `init_default_dateDecodingStrategy`, `init_default_dataDecodingStrategy`,
+  `init_default_nonConformingFloatDecodingStrategy` record them.)
+- Whether two decoders share settings: `init_instances_independent`.
+- What "reusable" covers: a decode after a failed one, and different types in turn:
+  `init_reusable_after_error`, `init_reusable_two_types`.
+- Whether a strategy that was set reads back as the same case, with its payload:
+  `key_strategy_set_get_useDefaultKeys`, `key_strategy_set_get_convertFromSnakeCase`,
+  `date_strategy_set_get_deferredToDate`, `date_strategy_set_get_secondsSince1970`,
+  `date_strategy_set_get_iso8601`, `date_strategy_set_get_formatted`,
+  `date_strategy_set_get_custom`, `date_formatted_payload_is_same_formatter`,
+  `data_strategy_set_get_deferredToData`, `data_strategy_set_get_custom`,
+  `float_strategy_set_get_throw`, `float_strategy_set_get_convert`, `json5_set_get`,
+  `topLevel_set_get`, `userInfo_set_get`.
+- Whether a setting changed between two decodes takes effect on the second:
+  `key_strategy_changes_between_decodes`, `userInfo_change_between_decodes`, `json5_off_after_on`.
+
+What counts as valid JSON (with `allowsJSON5` false)
+- Which error empty or blank data gives: `decode_empty_data`, `decode_whitespace_only`.
+- Whether a scalar or null may be the whole document: `decode_top_level_int`,
+  `decode_top_level_string`, `decode_top_level_null_optional`,
+  `decode_top_level_null_nonoptional`.
+- Truncated input, a trailing comma, and text after the value: `decode_truncated_object`,
+  `decode_trailing_comma_array`, `decode_trailing_garbage`, `decode_two_top_level_values`,
+  `decode_nul_byte_after_value`.
+- Each JSON5 form while JSON5 is off: `decode_single_quotes`, `decode_unquoted_key`,
+  `decode_line_comment`, `decode_leading_zero`, `decode_plus_sign`, `decode_hex_number`,
+  `decode_leading_decimal_point`, `decode_nan_token`, `decode_infinity_token`,
+  `decode_uppercase_literal`.
+- Control characters, unknown escapes, and bytes that are not UTF-8 inside a string:
+  `decode_raw_newline_in_string`, `decode_invalid_escape`, `decode_invalid_utf8`.
+- Whitespace around tokens: `decode_whitespace_around`.
+- Which text encodings are accepted, with and without a byte-order mark: `decode_utf8_bom`,
+  `decode_utf16_little_endian_bom`, `decode_utf16_little_endian_no_bom`,
+  `decode_utf32_little_endian_bom`.
+- What the context of the `dataCorrupted` error holds (an empty coding path, an underlying
+  error or none) and its debug description: `decode_invalid_json_underlying_error`,
+  `decode_invalid_json_debug_description`.
+- A key that occurs twice in one object: `decode_duplicate_keys`,
+  `decode_duplicate_keys_dictionary`.
+- Size: `decode_large_array`.
+
+Strings
+- The standard escapes, `\u` escapes, surrogate pairs, and lone surrogates:
+  `decode_string_escapes`, `decode_string_unicode_escape`, `decode_string_surrogate_pair`,
+  `decode_string_lone_high_surrogate`, `decode_string_lone_low_surrogate`,
+  `decode_string_escaped_nul`.
+- Whether strings and keys are normalized: `decode_string_not_normalized`,
+  `decode_string_key_not_normalized`.
+- Whether a number converts to a string: `decode_string_from_number`.
+
+Numbers
+- An integer type asked of a number with a fraction, a whole fraction, an exponent, or a
+  quoted number: `decode_int_from_fraction`, `decode_int_from_whole_fraction`,
+  `decode_int_from_exponent`, `decode_int_from_string`, `decode_int_negative_zero`,
+  `decode_int_from_large_whole_double`.
+- A number outside the range of the integer type, and the error it gives: `decode_int8_overflow`,
+  `decode_uint_negative`, `decode_int64_bounds`, `decode_int64_overflow`, `decode_uint64_max`.
+- How a `Double` is read (correct rounding, the extremes, overflow, underflow, negative zero,
+  integers too large for 64 bits): `decode_double_basic`, `decode_double_extremes`,
+  `decode_double_overflow`, `decode_double_underflow`, `decode_double_negative_zero`,
+  `decode_double_many_digits`, `decode_double_from_large_integer`.
+- `Float`: rounding from the decimal text or through `Double`, and overflow:
+  `decode_float_basic`, `decode_float_overflow`.
+- `Decimal`: whether the digits of the text are kept: `decode_decimal_fraction`,
+  `decode_decimal_many_digits`.
+- Whether numbers, Booleans, and strings convert into one another: `decode_bool_from_number`,
+  `decode_bool_from_string`, `decode_number_from_bool`, `decode_double_from_string`.
+
+Errors for a value that does not fit ("the corresponding error")
+- A missing key: the case, the key, and the path, at the top, nested, inside an array, and with
+  a renamed coding key: `decode_missing_key`, `decode_missing_key_nested_path`,
+  `decode_missing_key_in_array_path`, `decode_missing_key_custom_raw_value`.
+- A value of the wrong JSON kind: the case, the type it names, and the path, the keys of array
+  elements included: `decode_type_mismatch_string_for_int`,
+  `decode_type_mismatch_array_index_path`, `decode_type_mismatch_object_for_array`,
+  `decode_type_mismatch_array_for_object`, `decode_type_mismatch_scalar_for_object`,
+  `decode_type_mismatch_object_for_string`, `decode_optional_wrong_type`.
+- Null where a value is required, and where it is allowed: `decode_null_for_nonoptional`,
+  `decode_null_in_array`, `decode_null_in_optional_array`, `decode_null_for_array`,
+  `decode_null_for_struct`, `decode_optional_null`, `decode_optional_of_optional`.
+- The debug descriptions: `decode_missing_key_debug_description`,
+  `decode_type_mismatch_debug_description`, `decode_value_not_found_debug_description`.
+- Whether an error thrown by a type's own `init(from:)` comes out unchanged:
+  `decode_error_from_type_passes_through`.
+
+Other types and shapes
+- Dictionaries: string keys, integer keys and which spellings of an integer are accepted, keys
+  of another type: `decode_dictionary_string_int`, `decode_dictionary_int_keys`,
+  `decode_dictionary_int_key_not_number`, `decode_dictionary_int_key_forms`,
+  `decode_dictionary_enum_keys`.
+- Raw-value enumerations with an unknown raw value: `decode_enum_raw_string`,
+  `decode_enum_raw_string_unknown`.
+- `URL` and `UUID` from strings: `decode_url_string`, `decode_url_empty_string`,
+  `decode_url_from_number`, `decode_uuid_string`, `decode_uuid_invalid_string`.
+- Empty containers and a type without members: `decode_empty_array`,
+  `decode_empty_object_to_struct_without_members`.
+
+What the `Decoder` handed to a type reports
+- `allKeys` of a keyed container, for a key type that takes any string, one with a fixed set of
+  cases, and whether integer-like keys are offered: `container_keyed_all_keys`,
+  `container_keyed_all_keys_typed_enum`.
+- `contains`, `decodeNil`, and `decodeIfPresent` for a present, null, and missing key:
+  `container_keyed_contains_and_decodeNil`, `container_keyed_decodeNil_missing_key`,
+  `container_keyed_decodeIfPresent`.
+- Asking for the wrong kind of container: `container_keyed_on_array`,
+  `container_unkeyed_on_object`, `container_nested_keyed_wrong_type`,
+  `container_single_value_on_object`, `container_single_value_null`.
+- The unkeyed container's `count`, `currentIndex`, and `isAtEnd`; reading past the end; whether a
+  failed decode or `decodeNil` moves the index: `container_unkeyed_count_and_end`,
+  `container_unkeyed_past_end`, `container_unkeyed_failed_decode_keeps_index`,
+  `container_unkeyed_decodeNil_advances`.
+- Nested containers: `container_nested_keyed`.
+- `codingPath` inside nested values, and the string and integer values of the key that stands
+  for an array index: `container_coding_path`, `container_coding_path_index_key`.
+- `superDecoder()`: the key it reads and what it does when the key is missing:
+  `container_super_decoder_default_key`, `container_super_decoder_missing_key`,
+  `container_class_inheritance`.
+
+`keyDecodingStrategy`
+- Whether the default leaves a snake-case key unmatched: `key_default_keeps_snake_keys`,
+  `key_useDefaultKeys_explicit`.
+- The conversion itself, seen as the keys the container lists. The documented examples and the
+  cases the steps leave open (leading and trailing underscores, repeated underscores, a key of
+  underscores only, the empty key, capitals already in the key, digits, letters outside ASCII,
+  separators other than the underscore): `key_snake_basic`, `key_snake_keys_seen`,
+  `key_snake_leading_underscore`, `key_snake_trailing_underscore`,
+  `key_snake_repeated_underscore`, `key_snake_only_underscores`, `key_snake_empty_key`,
+  `key_snake_uppercase_words`, `key_snake_digits`, `key_snake_non_ascii`,
+  `key_snake_other_separators`.
+- Whether a key already in camel case still matches: `key_snake_camel_key_still_matches`.
+- Two JSON keys that convert to the same key: which value is kept, and whether the order in the
+  text decides: `key_snake_collision_snake_first`, `key_snake_collision_camel_first`.
+- A coding key whose raw value is itself snake case: `key_snake_explicit_snake_coding_key`.
+- Whether the conversion applies at every depth, and to the keys of a decoded `Dictionary`:
+  `key_snake_nested_levels`, `key_snake_dictionary_keys`, `key_snake_values_untouched`.
+- Which key and path an error reports under the strategy, and its description:
+  `key_snake_missing_key_error`, `key_snake_type_mismatch_path`,
+  `key_snake_missing_key_debug_description`.
+- `custom`: the result for a simple mapping and for the identity: `key_custom_basic`,
+  `key_custom_identity`.
+- `custom`: the paths the function receives (the distinct ones, sorted), inside objects and
+  arrays, and whether the earlier elements of a path are the JSON keys or the converted ones:
+  `key_custom_paths_received`, `key_custom_paths_in_array`,
+  `key_custom_parent_path_is_converted`.
+- `custom`: how often it runs ("once for each key"), for keys the type never asks for, and when
+  no keyed container is involved: `key_custom_call_count`,
+  `key_custom_not_called_without_keyed_container`.
+- `custom`: several JSON keys mapped to one key; dictionary keys; a returned key with an integer
+  value; the error when no key matches: `key_custom_collision`, `key_custom_dictionary_keys`,
+  `key_custom_int_key_result`, `key_custom_missing_key_error`.
+
+`dateDecodingStrategy`
+- `deferredToDate`: which number `Date` reads and what a string gives:
+  `date_default_number_is_reference_interval`, `date_default_string_mismatch`,
+  `date_deferred_explicit`.
+- Seconds and milliseconds: fractions, negative numbers, and a quoted number or null in place of
+  the number: `date_seconds_basic`, `date_seconds_fraction`, `date_seconds_negative`,
+  `date_seconds_string_mismatch`, `date_seconds_null_optional`, `date_seconds_null_nonoptional`,
+  `date_milliseconds_basic`, `date_milliseconds_fraction`, `date_milliseconds_string_mismatch`.
+- `iso8601`: which forms of the standard are accepted (a numeric offset, fractional seconds, no
+  zone, a date alone, lower-case designators, a space for the `T`, the form without separators,
+  a day that does not exist, a leap second, surrounding spaces), and the error otherwise:
+  `date_iso8601_basic`, `date_iso8601_offset`, `date_iso8601_fractional_seconds`,
+  `date_iso8601_no_zone`, `date_iso8601_date_only`, `date_iso8601_lowercase_designators`,
+  `date_iso8601_space_separator`, `date_iso8601_basic_format_without_separators`,
+  `date_iso8601_invalid_day`, `date_iso8601_leap_second`, `date_iso8601_surrounding_space`,
+  `date_iso8601_number_mismatch`, `date_iso8601_error_path`,
+  `date_iso8601_invalid_debug_description`.
+- `formatted`: the formatter's time zone, a string the pattern does not match or matches only
+  at its start, an empty string, a number, null, and the error: `date_formatted_basic`,
+  `date_formatted_time_zone_of_formatter`, `date_formatted_mismatch`,
+  `date_formatted_partial_match`, `date_formatted_number_mismatch`,
+  `date_formatted_null_optional`, `date_formatted_invalid_debug_description`.
+- `formatted`: whether the decoder keeps the formatter object or a copy of its settings:
+  `date_formatted_formatter_changed_after_assignment`,
+  `date_formatted_payload_is_same_formatter`.
+- `custom`: what the decoder it receives can read (a single value, an object), its coding path,
+  how often it runs, whether it runs for null, and what happens to an error it throws itself or
+  that a container inside it throws: `date_custom_basic`, `date_custom_reads_object`,
+  `date_custom_coding_path`, `date_custom_call_count`, `date_custom_null_optional`,
+  `date_custom_null_nonoptional`, `date_custom_throws_own_error`, `date_custom_inner_mismatch`.
+- Where a strategy applies: every `Date` at any depth, a `Date` that is the whole document, one
+  decoded by hand from a container or through `superDecoder()`, but possibly not one a type
+  makes by calling `Date.init(from:)` itself, and never a `Double`:
+  `date_strategy_applies_in_struct_and_collections`, `date_strategy_top_level`,
+  `date_strategy_in_manual_container_decode`, `date_strategy_through_super_decoder`,
+  `date_strategy_bypassed_by_direct_init`, `date_strategy_not_applied_to_double`.
+
+`dataDecodingStrategy`
+- `base64`: the empty string, characters outside the alphabet, missing or excess padding, the
+  URL-safe alphabet, whitespace inside the text, a value that is not a string, and the error:
+  `data_default_base64`, `data_base64_explicit`, `data_base64_empty_string`,
+  `data_base64_invalid_character`, `data_base64_missing_padding`, `data_base64_url_alphabet`,
+  `data_base64_embedded_newline`, `data_base64_embedded_space`, `data_base64_excess_padding`,
+  `data_base64_number_mismatch`, `data_base64_array_mismatch`, `data_base64_null_optional`,
+  `data_base64_top_level`, `data_base64_error_path`, `data_base64_invalid_debug_description`.
+- `deferredToData`: the format (an array of byte values) and its edges: `data_deferred_array`,
+  `data_deferred_empty_array`, `data_deferred_string_mismatch`, `data_deferred_out_of_range`,
+  `data_deferred_fraction`, `data_deferred_null_element`.
+- `custom`: as for dates: `data_custom_basic`, `data_custom_throws_own_error`,
+  `data_custom_inner_mismatch`, `data_custom_coding_path`, `data_custom_null_optional`,
+  `data_custom_call_count`.
+- Where the strategy applies: `data_strategy_applies_in_struct_and_collections`,
+  `data_strategy_bypassed_by_direct_init`, `data_strategy_not_applied_to_byte_array`.
+
+`nonConformingFloatDecodingStrategy`
+- `throw`: which error a string in place of a number gives: `float_default_string_mismatch`,
+  `float_throw_explicit`.
+- `convertFromString`: the three values for `Double` and `Float`, whether matching is exact in
+  case, what another string or a quoted number gives, and whether ordinary numbers still decode:
+  `float_convert_basic`, `float_convert_float_type`, `float_convert_case_sensitive`,
+  `float_convert_unlisted_string`, `float_convert_numeric_string`,
+  `float_convert_numbers_still_decode`.
+- Which value wins when two or three of the strings are equal, and whether the empty string can
+  be one of them: `float_convert_same_strings`, `float_convert_nan_and_negative_same`,
+  `float_convert_empty_string_name`.
+- Where it applies: optionals and properties; not strings; integer types, `Decimal`, and a
+  `Date` read as seconds: `float_convert_in_struct_and_optional`,
+  `float_convert_string_property_untouched`, `float_convert_int_type_mismatch`,
+  `float_convert_decimal_type`, `float_convert_date_seconds`.
+- Which NaN comes out: `float_convert_nan_sign_and_payload`.
+
+`userInfo`
+- Whether what was set is what a type's `init(from:)` sees through `Decoder.userInfo`, at any
+  depth and inside a custom date function, and what an unset key gives:
+  `userInfo_visible_to_type`, `userInfo_absent_key`, `userInfo_visible_in_nested_values`,
+  `userInfo_visible_in_date_custom`, `userInfo_count_seen_by_type`.
+
+`allowsJSON5`
+- Each listed form, and the edges the list leaves open: an escaped quote inside a single-quoted
+  string, a raw line break inside a string against a continued line, comments that are not
+  closed: `json5_single_quoted_strings`, `json5_escaped_single_quote`, `json5_multiline_string`,
+  `json5_raw_newline_in_string`, `json5_line_comment`, `json5_block_comment`,
+  `json5_unterminated_block_comment`.
+- Numbers: hexadecimal into integer and floating-point types, a leading or trailing decimal
+  point (and whether `5.` is an integer), a plus sign, a leading zero, and infinity and NaN
+  with the default float strategy and into an integer type: `json5_hex_integer`,
+  `json5_hex_as_double`, `json5_leading_decimal_point`, `json5_trailing_decimal_point`,
+  `json5_trailing_decimal_point_as_int`, `json5_plus_sign`, `json5_leading_zero`,
+  `json5_infinity_and_nan`, `json5_nan_as_int`, `json5_nan_string_still_mismatch`.
+- Parts of JSON5 the page does not list: unquoted keys, trailing commas, the extra escapes, the
+  extra whitespace characters, an unquoted string as a value: `json5_unquoted_keys`,
+  `json5_unquoted_key_starting_with_digit`, `json5_unquoted_string_value`,
+  `json5_trailing_comma_array`, `json5_trailing_comma_object`, `json5_lone_comma`,
+  `json5_double_trailing_comma`, `json5_hex_escape`, `json5_escape_of_ordinary_letter`,
+  `json5_extra_escapes`, `json5_extra_whitespace`.
+- Whether standard JSON and its errors are unchanged, a scalar document, repeated keys in the
+  three spellings, the key strategy on unquoted keys, and the error context:
+  `json5_standard_json_unchanged`, `json5_still_rejects_truncated`, `json5_top_level_scalar`,
+  `json5_duplicate_keys`, `json5_unquoted_keys_with_snake_strategy`,
+  `json5_invalid_underlying_error`.
+
+`assumesTopLevelDictionary`
+- With JSON5: members without braces, with braces, with one brace only (the documented error),
+  a single member, a trailing comma, nested values, surrounding whitespace and comments:
+  `topLevel_json5_bare_members`, `topLevel_json5_with_braces`,
+  `topLevel_json5_unmatched_open_brace`, `topLevel_json5_unmatched_close_brace`,
+  `topLevel_json5_single_member`, `topLevel_json5_trailing_comma`,
+  `topLevel_json5_nested_values`, `topLevel_json5_surrounding_whitespace_and_comment`.
+- Without JSON5, which the page does not cover: `topLevel_standard_bare_members`,
+  `topLevel_standard_unquoted_key_rejected`.
+- Empty or blank data, and empty braces: `topLevel_empty_data`, `topLevel_empty_data_json5`,
+  `topLevel_whitespace_only`, `topLevel_empty_braces`.
+- A document that is an array or a scalar: `topLevel_array_input`, `topLevel_scalar_input`,
+  `topLevel_string_input`.
+- Whether only the top level is assumed, whether the option needs to be on, and whether it
+  turns JSON5 on: `topLevel_inner_value_not_assumed`, `topLevel_off_rejects_bare_members`,
+  `topLevel_off_json5_rejects_bare_members`, `topLevel_does_not_change_allowsJSON5`,
+  `topLevel_with_snake_strategy`.
+
+`decode(_:from:configuration:)` (both pages are empty)
+- That the configuration reaches `init(from:configuration:)`, as a value and from a provider:
+  `configuration_value_basic`, `configuration_provider_basic`.
+- That the errors are those of `decode(_:from:)`: `configuration_value_invalid_json`,
+  `configuration_provider_invalid_json`, `configuration_value_missing_key`,
+  `configuration_value_type_mismatch`, `configuration_value_wrong_top_level`,
+  `configuration_value_empty_data`, `configuration_value_error_from_type`.
+- That the decoder's strategies and `userInfo` apply, and that the top-level coding path is
+  empty: `configuration_value_uses_strategies`, `configuration_provider_uses_strategies`,
+  `configuration_value_sees_userInfo`, `configuration_provider_sees_userInfo`.
+- Passing the configuration on to nested values through a container:
+  `configuration_value_nested_through_container`, `configuration_value_nested_keyed`.
+
+## Not probed
+
+A probe that ends the process gets no golden (PROMPT.md §7.2), and a probe may not depend on
+defaults of the machine (PROMPT.md §7.1), so these stay open; the implementation may do whatever
+the documentation permits (PROMPT.md §3):
+
+- How deeply arrays and objects may be nested before decoding fails or the process ends.
+- Using one decoder from several threads at once, which `Sendable` permits.
+- Changing a setting from inside a `custom` function while a decode is running.
+- `formatted(_:)` with a formatter left at its default locale, calendar, or time zone.
+- The text of the underlying error of a `dataCorrupted` context; only whether there is one is
+  recorded.
+
+## Probes
+
+501 probes: 399 public and 102 holdout (20.4%). Each of the 35 entries has one compile probe
+(`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). `init()`, the
+three `decode` methods, the seven properties, and the fourteen cases each have at least three
+behavior probes (normal, boundary, interaction); the class entry, the four enumeration entries,
+and the five `Sendable` conformances have only their compile probe, since their behavior is
+that of their members. The holdout repeats the groups above with other inputs and observes
+nothing the public set does not.
+
+How the probes are written:
+
+- A compile probe of a property binds a `ReferenceWritableKeyPath` from `JSONDecoder` to the
+  documented type, which only a settable property of a class of that type accepts. A compile
+  probe of a method or of a case with a payload binds it to a variable of the documented
+  function type; one of a case without a payload matches a value against it. A compile probe
+  records one value because a probe that records nothing stops the run.
+- Types to decode are declared inside the probe function, since all probes are compiled into
+  one module.
+- An error is recorded as the name of its `DecodingError` case, the key or the type the case
+  carries, and the coding path; any other error as the name of its type. The debug description
+  of a context is recorded only by the probes named `*_debug_description`.
+- A value that depends on the order of a dictionary or on the order of calls is sorted before
+  it is recorded. `Double` values whose last digits matter are recorded as the text Swift
+  prints for them, because a recorded number is rounded to six decimal places.
+- A `custom` function is `@Sendable`, so a probe that counts its calls writes to a small class
+  declared in the probe.
+
+No probe depends on the clock, the file system, or the default locale or time zone: every
+`DateFormatter` is given the `en_US_POSIX` locale, the Gregorian calendar, and a named time
+zone, and dates are recorded as seconds since 1970 or since the reference date.
+
+## Declarations
+
+`Package.swift` has no `Foundation` target, so this is a baseline area (PROMPT_AMENDMENTS
+item 24, ADR-0018): nothing under `Sources/` declares this API, the probes judge the toolchain's
+Foundation on Linux, and the oracle's build of the compile probes decides whether the entries of
+`api-docs` are right.

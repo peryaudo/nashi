@@ -12377,6 +12377,636 @@
       "url": "https://developer.apple.com/documentation/foundation/numberformatter/roundingmode-swift.enum/init(rawvalue:)",
       "area": "Foundation/NumberFormatter",
       "compileProbe": "Foundation/NumberFormatter/compile_init_RoundingMode_rawValue"
+    },
+    {
+      "name": "JSONDecoder",
+      "kind": "class",
+      "declaration": "class JSONDecoder",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_type"
+    },
+    {
+      "name": "JSONDecoder:Sendable",
+      "kind": "conformance",
+      "declaration": "extension JSONDecoder : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_conforms_sendable"
+    },
+    {
+      "name": "JSONDecoder.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/init()",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_init"
+    },
+    {
+      "name": "JSONDecoder.decode(_:from:)",
+      "kind": "method",
+      "declaration": "func decode<T>(_ type: T.Type, from data: Data) throws -> T where T : Decodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/decode(_:from:)",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_decode"
+    },
+    {
+      "name": "JSONDecoder.decode(_:from:configuration:)",
+      "kind": "method",
+      "declaration": "func decode<T, C>(_ type: T.Type, from data: Data, configuration: C.Type) throws -> T where T : DecodableWithConfiguration, C : DecodingConfigurationProviding, T.DecodingConfiguration == C.DecodingConfiguration",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/decode(_:from:configuration:)-22lge",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_decode_configuration_provider"
+    },
+    {
+      "name": "JSONDecoder.decode(_:from:configuration:)",
+      "kind": "method",
+      "declaration": "func decode<T>(_ type: T.Type, from data: Data, configuration: T.DecodingConfiguration) throws -> T where T : DecodableWithConfiguration",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/decode(_:from:configuration:)-xsq1",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_decode_configuration"
+    },
+    {
+      "name": "JSONDecoder.keyDecodingStrategy",
+      "kind": "property",
+      "declaration": "var keyDecodingStrategy: JSONDecoder.KeyDecodingStrategy { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/keydecodingstrategy-swift.property",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_keyDecodingStrategy"
+    },
+    {
+      "name": "JSONDecoder.KeyDecodingStrategy",
+      "kind": "enum",
+      "declaration": "enum KeyDecodingStrategy",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/keydecodingstrategy-swift.enum",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_type_KeyDecodingStrategy"
+    },
+    {
+      "name": "JSONDecoder.KeyDecodingStrategy:Sendable",
+      "kind": "conformance",
+      "declaration": "extension JSONDecoder.KeyDecodingStrategy : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/keydecodingstrategy-swift.enum",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_conforms_sendable_KeyDecodingStrategy"
+    },
+    {
+      "name": "JSONDecoder.KeyDecodingStrategy.useDefaultKeys",
+      "kind": "case",
+      "declaration": "case useDefaultKeys",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/keydecodingstrategy-swift.enum/usedefaultkeys",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_case_KeyDecodingStrategy_useDefaultKeys"
+    },
+    {
+      "name": "JSONDecoder.KeyDecodingStrategy.convertFromSnakeCase",
+      "kind": "case",
+      "declaration": "case convertFromSnakeCase",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/keydecodingstrategy-swift.enum/convertfromsnakecase",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_case_KeyDecodingStrategy_convertFromSnakeCase"
+    },
+    {
+      "name": "JSONDecoder.KeyDecodingStrategy.custom(_:)",
+      "kind": "case",
+      "declaration": "@preconcurrency case custom(@Sendable ([any CodingKey]) -> any CodingKey)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/keydecodingstrategy-swift.enum/custom(_:)",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_case_KeyDecodingStrategy_custom"
+    },
+    {
+      "name": "JSONDecoder.userInfo",
+      "kind": "property",
+      "declaration": "@preconcurrency var userInfo: [CodingUserInfoKey : any Sendable] { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/userinfo",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_userInfo"
+    },
+    {
+      "name": "JSONDecoder.allowsJSON5",
+      "kind": "property",
+      "declaration": "var allowsJSON5: Bool { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/allowsjson5",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_allowsJSON5"
+    },
+    {
+      "name": "JSONDecoder.assumesTopLevelDictionary",
+      "kind": "property",
+      "declaration": "var assumesTopLevelDictionary: Bool { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/assumestopleveldictionary",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_assumesTopLevelDictionary"
+    },
+    {
+      "name": "JSONDecoder.dateDecodingStrategy",
+      "kind": "property",
+      "declaration": "var dateDecodingStrategy: JSONDecoder.DateDecodingStrategy { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/datedecodingstrategy-swift.property",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_dateDecodingStrategy"
+    },
+    {
+      "name": "JSONDecoder.DateDecodingStrategy",
+      "kind": "enum",
+      "declaration": "enum DateDecodingStrategy",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/datedecodingstrategy-swift.enum",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_type_DateDecodingStrategy"
+    },
+    {
+      "name": "JSONDecoder.DateDecodingStrategy:Sendable",
+      "kind": "conformance",
+      "declaration": "extension JSONDecoder.DateDecodingStrategy : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/datedecodingstrategy-swift.enum",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_conforms_sendable_DateDecodingStrategy"
+    },
+    {
+      "name": "JSONDecoder.DateDecodingStrategy.deferredToDate",
+      "kind": "case",
+      "declaration": "case deferredToDate",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/datedecodingstrategy-swift.enum/deferredtodate",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_case_DateDecodingStrategy_deferredToDate"
+    },
+    {
+      "name": "JSONDecoder.DateDecodingStrategy.iso8601",
+      "kind": "case",
+      "declaration": "case iso8601",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/datedecodingstrategy-swift.enum/iso8601",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_case_DateDecodingStrategy_iso8601"
+    },
+    {
+      "name": "JSONDecoder.DateDecodingStrategy.formatted(_:)",
+      "kind": "case",
+      "declaration": "case formatted(DateFormatter)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/datedecodingstrategy-swift.enum/formatted(_:)",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_case_DateDecodingStrategy_formatted"
+    },
+    {
+      "name": "JSONDecoder.DateDecodingStrategy.custom(_:)",
+      "kind": "case",
+      "declaration": "@preconcurrency case custom(@Sendable (any Decoder) throws -> Date)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/datedecodingstrategy-swift.enum/custom(_:)",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_case_DateDecodingStrategy_custom"
+    },
+    {
+      "name": "JSONDecoder.DateDecodingStrategy.millisecondsSince1970",
+      "kind": "case",
+      "declaration": "case millisecondsSince1970",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/datedecodingstrategy-swift.enum/millisecondssince1970",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_case_DateDecodingStrategy_millisecondsSince1970"
+    },
+    {
+      "name": "JSONDecoder.DateDecodingStrategy.secondsSince1970",
+      "kind": "case",
+      "declaration": "case secondsSince1970",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/datedecodingstrategy-swift.enum/secondssince1970",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_case_DateDecodingStrategy_secondsSince1970"
+    },
+    {
+      "name": "JSONDecoder.dataDecodingStrategy",
+      "kind": "property",
+      "declaration": "var dataDecodingStrategy: JSONDecoder.DataDecodingStrategy { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/datadecodingstrategy-swift.property",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_dataDecodingStrategy"
+    },
+    {
+      "name": "JSONDecoder.DataDecodingStrategy",
+      "kind": "enum",
+      "declaration": "enum DataDecodingStrategy",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/datadecodingstrategy-swift.enum",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_type_DataDecodingStrategy"
+    },
+    {
+      "name": "JSONDecoder.DataDecodingStrategy:Sendable",
+      "kind": "conformance",
+      "declaration": "extension JSONDecoder.DataDecodingStrategy : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/datadecodingstrategy-swift.enum",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_conforms_sendable_DataDecodingStrategy"
+    },
+    {
+      "name": "JSONDecoder.DataDecodingStrategy.base64",
+      "kind": "case",
+      "declaration": "case base64",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/datadecodingstrategy-swift.enum/base64",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_case_DataDecodingStrategy_base64"
+    },
+    {
+      "name": "JSONDecoder.DataDecodingStrategy.custom(_:)",
+      "kind": "case",
+      "declaration": "@preconcurrency case custom(@Sendable (any Decoder) throws -> Data)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/datadecodingstrategy-swift.enum/custom(_:)",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_case_DataDecodingStrategy_custom"
+    },
+    {
+      "name": "JSONDecoder.DataDecodingStrategy.deferredToData",
+      "kind": "case",
+      "declaration": "case deferredToData",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/datadecodingstrategy-swift.enum/deferredtodata",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_case_DataDecodingStrategy_deferredToData"
+    },
+    {
+      "name": "JSONDecoder.nonConformingFloatDecodingStrategy",
+      "kind": "property",
+      "declaration": "var nonConformingFloatDecodingStrategy: JSONDecoder.NonConformingFloatDecodingStrategy { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/nonconformingfloatdecodingstrategy-swift.property",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_nonConformingFloatDecodingStrategy"
+    },
+    {
+      "name": "JSONDecoder.NonConformingFloatDecodingStrategy",
+      "kind": "enum",
+      "declaration": "enum NonConformingFloatDecodingStrategy",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/nonconformingfloatdecodingstrategy-swift.enum",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_type_NonConformingFloatDecodingStrategy"
+    },
+    {
+      "name": "JSONDecoder.NonConformingFloatDecodingStrategy:Sendable",
+      "kind": "conformance",
+      "declaration": "extension JSONDecoder.NonConformingFloatDecodingStrategy : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/nonconformingfloatdecodingstrategy-swift.enum",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_conforms_sendable_NonConformingFloatDecodingStrategy"
+    },
+    {
+      "name": "JSONDecoder.NonConformingFloatDecodingStrategy.convertFromString(positiveInfinity:negativeInfinity:nan:)",
+      "kind": "case",
+      "declaration": "case convertFromString(positiveInfinity: String, negativeInfinity: String, nan: String)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/nonconformingfloatdecodingstrategy-swift.enum/convertfromstring(positiveinfinity:negativeinfinity:nan:)",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_case_NonConformingFloatDecodingStrategy_convertFromString"
+    },
+    {
+      "name": "JSONDecoder.NonConformingFloatDecodingStrategy.throw",
+      "kind": "case",
+      "declaration": "case `throw`",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsondecoder/nonconformingfloatdecodingstrategy-swift.enum/throw",
+      "area": "Foundation/JSONDecoder",
+      "compileProbe": "Foundation/JSONDecoder/compile_case_NonConformingFloatDecodingStrategy_throw"
     }
   ]
 }
