@@ -1,9 +1,25 @@
 {
+ "Foundation/IndexSet": {
+  "fails": 1,
+  "moved": 0
+ },
+ "Foundation/Measurement": {
+  "fails": 0,
+  "moved": 0
+ },
+ "Foundation/URLComponents": {
+  "fails": 1,
+  "moved": 0
+ },
  "M1/OracleHost": {
   "fails": 0,
   "moved": 0
  },
  "M1/ProbeKit": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M1/api-usage": {
   "fails": 0,
   "moved": 0
  },
@@ -27,7 +43,15 @@
   "fails": 0,
   "moved": 0
  },
+ "M1/item-revert-empty": {
+  "fails": 0,
+  "moved": 0
+ },
  "M1/item-trailer-block": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M1/judge-verification": {
   "fails": 0,
   "moved": 0
  },

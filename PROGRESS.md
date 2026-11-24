@@ -3,31 +3,33 @@
 Current milestone: M1 (judges and oracle infrastructure)
 Completed milestones: M0
 Last preflight: 2026-11-24
-Last updated: 2026-11-24 (cycle 10)
+Last updated: 2026-11-24 (cycle 11)
 
 ## In progress
 
-- No workflow is running. `shard-0` holds, unmerged and not yet reviewed, the spec memos, api-docs,
-  probes and goldens of `Foundation/IndexSet`, `Foundation/URLComponents` and `Foundation/Measurement`
-  (trailers `Item: Foundation/<area>`), and, uncommitted, `tools/api-usage/` (never built). The 20
-  target-app clones (1.9 GB, gitignored) exist only under `shard-0/apps/`.
+- No workflow is running. `shard-0` holds no unmerged unit; untracked there are only the comparator's
+  `conformance/STATUS.json` and the two `PASSING.txt` files. The 20 target-app clones (1.9 GB,
+  gitignored) exist only under `shard-0/apps/`.
 
 ## Next three things
 
-1. `area-loop` on the three trial areas with `baseline: true` (as `tools/next-work` prints it,
-   PROMPT_AMENDMENTS item 24): it continues from the commits in the shard, reviews the probes, and
-   merges through the baseline gate. This is the first run of that path: read its findings before
-   rolling out. List the returned `failingPublicProbes` (14 expected: IndexSet 10, URLComponents 3,
-   Measurement 1) in `docs/known-gaps.md` and add an M4 backlog line for them.
-2. `M1/api-usage` (paths now include `Package.swift` and `Makefile`; continue from the uncommitted
-   sources in the shard), then the next baseline areas (`Foundation/String`, `Data`, `Date`, ...)
-   toward the 300 probes, then `M1/judge-verification`.
-3. One rework slot per run, in this order: `M1/item-revert-empty` (until it merges, after a
-   `sendback` check `git status` in the shard; never leave a plain `git revert` commit without an
-   `Item:` trailer in the shard: the merge queue refuses every unit on the same files, as it did
-   `M1/baseline-gate` in cycle 10), `M1/implementer-commit-mark`, `M1/r2-exists-status`,
-   `M1/judge-hardening`. `rule-amend` last ran in cycle 8: allowed from cycle 11, only for a kind
-   that names one behavior (`retry-state` and `unverified-relay` are below 5).
+1. M1 completion check (CYCLE.md step 9). Holding on main: judge verification (a), (b) with 11 kinds
+   of broken implementation, (c) (`make check` prints the `VERIFY` lines); `area-loop` trialled on 3
+   areas; 638 public and 157 holdout value-type Foundation probes (623 public pass on Linux);
+   target-app clones; `tools/api-usage` and `docs/api-usage.md`. Not yet: the probes cover only
+   `IndexSet`, `URLComponents`, `Measurement`, while §9.1 names `String`, `Data`, `Date`, `Calendar`,
+   the Formatters, `JSONEncoder`, `URL`; and the ratchet on main lists 0 probes. So run first
+   `task-loop` on `M1/ratchet-on-main` and `area-loop` on the next baseline areas (`Foundation/String`,
+   `Data`, `Date`; a replay conflict on `api-docs/Foundation.json` now comes back `refused`, not
+   reverted: make the merge request again once the sibling has merged, ADR-0020). When those merge,
+   decide completion, write the record, and decompose M2.
+2. Trial findings to act on before the wider rollout (§4.6): in all three areas the public probes did
+   not cover what the holdout tests (`holdout-coverage`, 4), probes did not observe what the memo
+   assigns them (`probe-does-not-check-memo`, 4, plus `probe-does-not-observe`, 2), unspecified items
+   had no probe (4), and one baseline unit wrote a file under `Sources/`. None is at 5 under one
+   kind name yet; `rule-amend` is allowed (last ran in cycle 8) once one is.
+3. Rework, one slot in three: `M1/implementer-commit-mark`, `M1/r2-exists-status`,
+   `M1/judge-hardening`.
 
 ## How to resume
 
@@ -38,6 +40,16 @@ kill the `nashi-supervisor` window.
 
 ## Recently completed
 
+- 2026-11-24 (cycle 11): two workflow runs, six units merged, `make check` passes on main.
+  `area-loop` trial on the three baseline areas (34 findings, 2 must-fix, both fixed):
+  `Foundation/Measurement` merged; `Foundation/IndexSet` and `Foundation/URLComponents` were sent
+  back unjudged on a replay conflict over the shared `api-docs/Foundation.json` and reverted; the
+  supervisor restored them under their trailers and merged them through the baseline gate, and
+  changed the merge queue to answer such a conflict as lost (ADR-0020, `08631c8`). 15 public
+  probes fail on Linux (IndexSet 11, URLComponents 3, Measurement 1): listed in
+  `docs/known-gaps.md`, queued under `## M4`. `task-loop`: `M1/api-usage` (8 findings, 1 must-fix;
+  ADR-0019, `docs/api-usage.md`), `M1/judge-verification` (8, 1; verification (a), (b), (c) runs
+  in `make check`), `M1/item-revert-empty` (6, 1). Queued: `M1/ratchet-on-main`.
 - 2026-11-24 (cycle 10): three workflow runs. `area-loop` trial on `Foundation/IndexSet`,
   `URLComponents`, `Measurement`: spec, probes and goldens written (604 of 618 public probes pass
   on Linux), all three `lost` at the implement stage because nothing under `Sources/` reaches a
