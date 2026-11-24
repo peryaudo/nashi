@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-// A custom deallocator is called once the buffer is gone, with the size it was given.
+// 8 bytes given without copying: how often the custom deallocator has been called while the
+// value is in scope and after it is gone, and with which size.
 import Foundation
 import ProbeKit
 
