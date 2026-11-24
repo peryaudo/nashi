@@ -3,6 +3,8 @@
 # Work on the commits of one unit of work inside a shard. A unit's commits are those whose message
 # has the trailer "Item: <id>" (or, in commits older than the template, whose subject ends with
 # "(item: <id>)") and that are not yet on main.
+# git reads trailers only from the last paragraph of a message, so "Item: <id>" followed by a blank
+# line and another trailer is not one; harness/git-hooks/commit-msg rejects such a message.
 # Usage (inside a shard worktree):
 #   harness/item commits <id>   list the unit's commits, oldest first
 #   harness/item diff <id>      show them as patches (what the reviewers read)
@@ -14,14 +16,27 @@ if [ -z "$cmd" ] || [ -z "$id" ]; then
   echo "usage: harness/item commits|diff|revert <id>" >&2
   exit 2
 fi
+if [[ ! "$id" =~ ^[A-Za-z0-9_./+-]+$ ]]; then
+  echo "item: a unit id may contain only letters, digits, and _ . / + -" >&2
+  exit 2
+fi
 tag="(item: $id)"
 # A commit replayed onto main by the merge queue keeps its author date and subject; those are skipped.
 on_main="$(git log --no-merges -n 5000 --format='%at %s' main)"
 commits=()
-while IFS=$'\x1f' read -r sha at trailers subject; do
-  [[ "$subject" == *"$tag" || ",$trailers," == *",$id,"* ]] || continue
+while IFS=$'\x1f' read -r -d '' sha at trailers subject; do
+  sha="${sha#$'\n'}"
+  # A commit belongs to the one unit it names (the same rule as unit_of in harness/merge-request):
+  # a message with two Item trailers, or with a trailer and a different tag, names none.
+  legacy=""
+  [[ "$subject" =~ \(item:\ ([^\)]*)\)$ ]] && legacy="${BASH_REMATCH[1]}"
+  if [ -z "$trailers" ]; then unit="$legacy"
+  elif [ -z "$legacy" ] || [ "$legacy" = "$trailers" ]; then unit="$trailers"
+  else unit=""
+  fi
+  [ "$unit" = "$id" ] || continue
   grep -qxF -- "$at $subject" <<< "$on_main" || commits+=("$sha")
-done < <(git log --reverse --no-merges --format='%H%x1f%at%x1f%(trailers:key=Item,valueonly,separator=%x2C)%x1f%s' main..HEAD)
+done < <(git log --reverse --no-merges --format='%H%x1f%at%x1f%(trailers:key=Item,valueonly,unfold,separator=%x2C)%x1f%s%x00' main..HEAD)
 
 case "$cmd" in
   commits)
