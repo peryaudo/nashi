@@ -44,8 +44,28 @@ struct SnapshotText: Equatable, Sendable {
     var pointSize: Double?
 }
 
+/// A color of a view as far as public API tells it.
+enum SnapshotColor: Equatable, Sendable {
+    /// The view has no such color.
+    case absent
+    /// `[r, g, b, a]`.
+    case rgba([Double])
+    /// The view has a color that has no RGBA components, such as a pattern.
+    case unconvertible
+
+    static let unconvertibleName = "<unconvertible>"
+
+    var json: JSONValue {
+        switch self {
+        case .absent: return .null
+        case .rgba(let components): return numbers(components)
+        case .unconvertible: return .string(SnapshotColor.unconvertibleName)
+        }
+    }
+}
+
 /// One node of a view hierarchy as observed through public API, before the class name is checked
-/// against the documented classes. Rectangles are `[x, y, width, height]`, colors `[r, g, b, a]`.
+/// against the documented classes. Rectangles are `[x, y, width, height]`.
 struct SnapshotNode: Equatable, Sendable {
     var className: String
     var frame: [Double]
@@ -54,8 +74,8 @@ struct SnapshotNode: Equatable, Sendable {
     var rootFrame: [Double]
     var isHidden: Bool
     var alpha: Double
-    var backgroundColor: [Double]?
-    var tintColor: [Double]?
+    var backgroundColor: SnapshotColor
+    var tintColor: SnapshotColor
     var text: SnapshotText?
     var layer: SnapshotLayer
     /// Present when the view is itself an accessibility element.
@@ -75,8 +95,8 @@ struct SnapshotNode: Equatable, Sendable {
             "rootFrame": numbers(rootFrame),
             "isHidden": .bool(isHidden),
             "alpha": .number(alpha),
-            "backgroundColor": backgroundColor.map(numbers) ?? .null,
-            "tintColor": tintColor.map(numbers) ?? .null,
+            "backgroundColor": backgroundColor.json,
+            "tintColor": tintColor.json,
             "layer": layer.json,
             "children": .array(children.map { $0.json(publicClassNames: publicClassNames) }),
         ]
@@ -103,7 +123,19 @@ private func numbers(_ values: [Double]) -> JSONValue {
 }
 
 extension Recorder {
-    func recordSnapshot(_ key: String, root: SnapshotNode) {
-        append(key: key, kind: "snapshot", value: root.json(publicClassNames: publicClassNames))
+    /// Records a snapshot. Without the list of documented classes every node would be written as
+    /// `"<private>"`, which the comparator does not compare, so that is an error of the host.
+    func recordSnapshot(_ key: String, root: SnapshotNode) throws {
+        if publicClassNames.isEmpty {
+            throw ProbeKitError("snapshot(\"\(key)\"): the recorder was given no public class names, so no node could be compared")
+        }
+        try append(key: key, kind: "snapshot", value: root.json(publicClassNames: publicClassNames))
+    }
+
+    /// The size a snapshot gives its root view must be finite and not negative.
+    static func check(snapshotSize width: Double, _ height: Double, key: String) throws {
+        guard width.isFinite, height.isFinite, width >= 0, height >= 0 else {
+            throw ProbeKitError("snapshot(\"\(key)\"): the size must be finite and not negative, not \(width) x \(height)")
+        }
     }
 }

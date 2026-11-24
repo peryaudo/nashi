@@ -5,11 +5,23 @@ import XCTest
 @testable import ProbeKit
 
 final class RecorderTests: XCTestCase {
+    private let png = Data([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00])
+
+    private func records(_ r: Recorder, file: StaticString = #filePath, line: UInt = #line) throws -> [JSONValue] {
+        guard case .object(let document) = try r.document(), case .array(let records)? = document["records"] else {
+            XCTFail("unexpected document", file: file, line: line)
+            return []
+        }
+        return records
+    }
+
     func testResultDocument() throws {
         let r = Recorder(probeID: "Combine/Operators/map_basic")
         r.record("values", [2, 4, 6])
         r.record("ratio", 1.0 / 3.0)
         r.record("nothing", nil)
+        r.record("frame", CGRect(x: 1, y: 2, width: 3, height: 4.5), as: .geometry)
+        r.record("limits", [Double.infinity, -Double.infinity, Double.nan])
         let expected = """
             {
               "probe": "Combine/Operators/map_basic",
@@ -28,6 +40,16 @@ final class RecorderTests: XCTestCase {
                   "key": "nothing",
                   "kind": "value",
                   "value": null
+                },
+                {
+                  "key": "frame",
+                  "kind": "geometry",
+                  "value": [1.0, 2.0, 3.0, 4.5]
+                },
+                {
+                  "key": "limits",
+                  "kind": "value",
+                  "value": [{"$nonFinite": "+Infinity"}, {"$nonFinite": "-Infinity"}, {"$nonFinite": "NaN"}]
                 }
               ],
               "schema": 1,
@@ -38,19 +60,18 @@ final class RecorderTests: XCTestCase {
         XCTAssertEqual(r.resultJSON(), expected)
         let parsed = try JSONSerialization.jsonObject(with: Data(r.resultJSON().utf8)) as? [String: Any]
         XCTAssertEqual(parsed?["probe"] as? String, "Combine/Operators/map_basic")
-        XCTAssertEqual((parsed?["records"] as? [[String: Any]])?.count, 3)
+        XCTAssertEqual(parsed?["schema"] as? Int, 1)
+        XCTAssertEqual((parsed?["records"] as? [[String: Any]])?.count, 5)
     }
 
-    func testRecordsKeepTheirOrder() {
-        let r = Recorder(probeID: "p")
+    func testRecordsKeepTheirOrder() throws {
+        let r = Recorder(probeID: "M/A/p")
         for key in ["z", "a", "m", "b"] {
             r.record(key, key)
         }
-        guard case .object(let document) = r.result, case .array(let records)? = document["records"] else {
-            return XCTFail("unexpected document")
-        }
-        XCTAssertEqual(records.first, .object(["key": .string("z"), "kind": .string("value"), "value": .string("z")]))
-        XCTAssertEqual(records.compactMap { record -> JSONValue? in
+        let recorded = try records(r)
+        XCTAssertEqual(recorded.first, .object(["key": .string("z"), "kind": .string("value"), "value": .string("z")]))
+        XCTAssertEqual(recorded.compactMap { record -> JSONValue? in
             if case .object(let members) = record { return members["key"] }
             return nil
         }, [.string("z"), .string("a"), .string("m"), .string("b")])
@@ -58,7 +79,7 @@ final class RecorderTests: XCTestCase {
 
     func testTwoRunsGiveTheSameBytes() {
         func run() -> String {
-            let r = Recorder(probeID: "p")
+            let r = Recorder(probeID: "M/A/p")
             r.record("d", ["b": 0.1 + 0.2, "a": 1e-9, "c": -2.5])
             r.record("s", "é\n")
             return r.resultJSON()
@@ -66,126 +87,231 @@ final class RecorderTests: XCTestCase {
         XCTAssertEqual(run(), run())
         XCTAssertTrue(run().contains("\"a\": 0.0,"))
         XCTAssertTrue(run().contains("\"b\": 0.3,"))
+        XCTAssertTrue(run().hasSuffix("}\n"))
     }
 
-    func testScreenshotsAreListedApartFromRecords() {
-        let r = Recorder(probeID: "p")
+    func testRecordKinds() throws {
+        let r = Recorder(probeID: "M/A/p")
+        r.record("plain", 1)
+        r.record("position", CGPoint(x: 1, y: 2), as: .geometry)
+        r.record("fill", [1, 0, 0.5, 1], as: .color)
+        r.record("pixels", ["inside": [1.0, 0.0, 0.0, 1.0], "outside": [0, 0, 0, 0]], as: .sample)
+        let kinds = try records(r).compactMap { record -> JSONValue? in
+            if case .object(let members) = record { return members["kind"] }
+            return nil
+        }
+        XCTAssertEqual(kinds, [.string("value"), .string("geometry"), .string("color"), .string("sample")])
+    }
+
+    /// A kind with a tolerance needs numbers, and sampled components are 0...1: bytes, negative
+    /// values, and non-finite values would never compare within 2/255.
+    func testAValueThatDoesNotFitItsKindIsRejected() throws {
+        let r = Recorder(probeID: "M/A/p")
+        assertFails("record(\"g\"): a geometry record must contain a number") { try r.checkedRecord("g", "wide", as: .geometry) }
+        assertFails("record(\"c\"): a color record must contain a number") { try r.checkedRecord("c", nil, as: .color) }
+        assertFails("record(\"s\"): a sample record must contain a number") { try r.checkedRecord("s", [String](), as: .sample) }
+        assertFails("must lie in 0...1, not 255.0") { try r.checkedRecord("s", [255, 0, 0, 255], as: .sample) }
+        assertFails("must lie in 0...1, not -0.5") { try r.checkedRecord("s", [0.5, -0.5], as: .sample) }
+        assertFails("must lie in 0...1, not nan") { try r.checkedRecord("s", [0.5, Double.nan], as: .sample) }
+        assertFails("must lie in 0...1, not inf") { try r.checkedRecord("s", [Double.infinity], as: .sample) }
+        assertFails("must lie in 0...1, not 1.5") { try r.checkedRecord("s", ["deep": [[1.5]]], as: .sample) }
+        // A rejected record leaves nothing behind, and its key stays free.
+        assertFails("recorded nothing") { _ = try r.document() }
+        try r.checkedRecord("s", [0, 1, 0.5], as: .sample)
+        // A geometry may be infinite, as the null rectangle is; it is then compared exactly.
+        try r.checkedRecord("g", [Double.infinity, 0], as: .geometry)
+        XCTAssertEqual(try records(r).count, 2)
+    }
+
+    func testTextMeasurement() throws {
+        let r = Recorder(probeID: "CoreText/Lines/wrap")
+        r.record("fit", text: TextMeasurement(
+            lines: [.init(location: 0, length: 5, width: 40.25, height: 12), .init(location: 5, length: 3, width: 24.1234567, height: 12)],
+            width: 40.25, height: 24))
+        r.record("empty", text: TextMeasurement(lines: [], width: 0, height: 0))
+        let expected = """
+            {
+              "probe": "CoreText/Lines/wrap",
+              "records": [
+                {
+                  "key": "fit",
+                  "kind": "text",
+                  "value": {
+                    "height": 24.0,
+                    "lines": [
+                      {
+                        "height": 12.0,
+                        "range": [0, 5],
+                        "width": 40.25
+                      },
+                      {
+                        "height": 12.0,
+                        "range": [5, 3],
+                        "width": 24.123457
+                      }
+                    ],
+                    "width": 40.25
+                  }
+                },
+                {
+                  "key": "empty",
+                  "kind": "text",
+                  "value": {
+                    "height": 0.0,
+                    "lines": [],
+                    "width": 0.0
+                  }
+                }
+              ],
+              "schema": 1,
+              "screenshots": []
+            }
+
+            """
+        XCTAssertEqual(r.resultJSON(), expected)
+    }
+
+    func testATextMeasurementWithAnImpossibleMemberIsRejected() {
+        let r = Recorder(probeID: "M/A/p")
+        func measurement(width: Double = 1, height: Double = 1, location: Int = 0, length: Int = 1, lineWidth: Double = 1, lineHeight: Double = 1) -> TextMeasurement {
+            TextMeasurement(lines: [.init(location: location, length: length, width: lineWidth, height: lineHeight)], width: width, height: height)
+        }
+        assertFails("record(\"t\"): the width of a text measurement must be a finite number of at least zero, not nan") {
+            try r.checkedRecord("t", text: measurement(width: .nan))
+        }
+        assertFails("the height of a text measurement") { try r.checkedRecord("t", text: measurement(height: .infinity)) }
+        assertFails("the width of a text measurement") { try r.checkedRecord("t", text: measurement(width: -1)) }
+        assertFails("the width of line 0") { try r.checkedRecord("t", text: measurement(lineWidth: -.infinity)) }
+        assertFails("the height of line 0") { try r.checkedRecord("t", text: measurement(lineHeight: .nan)) }
+        assertFails("the range of line 0") { try r.checkedRecord("t", text: measurement(location: -1)) }
+        assertFails("the range of line 0") { try r.checkedRecord("t", text: measurement(length: -1)) }
+        assertFails("recorded nothing") { _ = try r.document() }
+    }
+
+    func testProbeIDsMustBeModuleAreaName() {
+        for id in ["Combine/Operators/map_basic", "A/B/c", "UIKit/UIView_2/frame_1"] {
+            XCTAssertNoThrow(try Recorder.check(probeID: id), id)
+        }
+        for id in ["", "p", "A/B", "A/B/c/d", "A//c", "/B/c", "A/B/", "A/B/c.swift", "A/B/c d", "A/../c", "A/B/é", "A/B/c\n", "A\\B\\c"] {
+            assertFails("is not <Module>/<Area>/<name>") { try Recorder.check(probeID: id) }
+        }
+    }
+
+    func testKeysMustBeNonEmptyAndUnique() throws {
+        let r = Recorder(probeID: "M/A/p")
+        try r.checkedRecord("same", 1)
+        assertFails("the key \"same\" was recorded twice") { try r.checkedRecord("same", 1) }
+        assertFails("the key \"same\" was recorded twice") { try r.checkedRecord("same", [0.5], as: .color) }
+        assertFails("the key \"same\" was recorded twice") { try r.checkedRecord("same", text: TextMeasurement(lines: [], width: 0, height: 0)) }
+        assertFails("the key \"same\" was recorded twice") { try r.appendScreenshot(key: "same", png: png) }
+        assertFails("a key must not be empty") { try r.checkedRecord("", 1) }
+        assertFails("a key must not be empty") { try r.checkedRecord("", text: TextMeasurement(lines: [], width: 0, height: 0)) }
+        XCTAssertEqual(try records(r).count, 1)
+        XCTAssertTrue(r.screenshots.isEmpty)
+    }
+
+    func testAValueThatIsNotJSONIsRejected() {
+        let r = Recorder(probeID: "M/A/p")
+        assertFails("record(\"bad\"): the value at $[1], of type Date, cannot be made into JSON") {
+            try r.checkedRecord("bad", [1, Date(timeIntervalSinceReferenceDate: 0)] as [Any])
+        }
+        assertFails("recorded nothing") { _ = try r.document() }
+    }
+
+    func testAProbeThatRecordedNothingHasNoDocument() throws {
+        let r = Recorder(probeID: "M/A/p")
+        assertFails("the probe M/A/p recorded nothing") { _ = try r.document() }
+        // A screenshot is not a record: it is never compared.
+        try r.appendScreenshot(key: "shot", png: png)
+        assertFails("the probe M/A/p recorded nothing") { _ = try r.document() }
+    }
+
+    func testScreenshotsAreListedApartFromRecords() throws {
+        let r = Recorder(probeID: "M/A/p")
         r.record("value", 1)
-        r.appendScreenshot(key: "after-tap_1.final", png: Data([0x89, 0x50]))
-        guard case .object(let document) = r.result, case .array(let records)? = document["records"] else {
+        try r.appendScreenshot(key: "after-tap_1.final", png: png)
+        guard case .object(let document) = try r.document() else {
             return XCTFail("unexpected document")
         }
-        XCTAssertEqual(records.count, 1)
+        XCTAssertEqual(try records(r).count, 1)
         XCTAssertEqual(document["screenshots"], .array([.string("after-tap_1.final")]))
         XCTAssertEqual(r.screenshots.map { $0.key }, ["after-tap_1.final"])
-        XCTAssertEqual(r.screenshots.first?.png, Data([0x89, 0x50]))
+        XCTAssertEqual(r.screenshots.first?.png, png)
     }
 
-    func testRecordingFromSeveralThreadsLosesNothing() {
-        let r = Recorder(probeID: "p")
+    func testScreenshotKeysAreFileNames() throws {
+        let r = Recorder(probeID: "M/A/p")
+        for key in ["../escape", "a/b", "a b", ".hidden", "..", "é", "a\\b", "a\0b", "a:b"] {
+            assertFails("a screenshot key becomes a file name") { try r.appendScreenshot(key: key, png: png) }
+        }
+        assertFails("a key must not be empty") { try r.appendScreenshot(key: "", png: png) }
+        try r.appendScreenshot(key: "Shot", png: png)
+        assertFails("another screenshot has this name, apart from letter case") { try r.appendScreenshot(key: "shot", png: png) }
+        assertFails("another screenshot has this name, apart from letter case") { try r.appendScreenshot(key: "SHOT", png: png) }
+        XCTAssertEqual(r.screenshots.map { $0.key }, ["Shot"])
+        // A key refused as a screenshot is still free for a record.
+        try r.checkedRecord("shot", 1)
+    }
+
+    func testAScreenshotThatIsNotAPNGIsRejected() {
+        let r = Recorder(probeID: "M/A/p")
+        assertFails("screenshot(\"s\"): the image is not a PNG (0 bytes)") { try r.appendScreenshot(key: "s", png: Data()) }
+        assertFails("the image is not a PNG (2 bytes)") { try r.appendScreenshot(key: "s", png: Data([0x89, 0x50])) }
+        assertFails("the image is not a PNG") { try r.appendScreenshot(key: "s", png: Data("GIF89a-not-a-png".utf8)) }
+        XCTAssertTrue(r.screenshots.isEmpty)
+    }
+
+    func testRecordingFromSeveralThreadsLosesNothing() throws {
+        let r = Recorder(probeID: "M/A/p")
         DispatchQueue.concurrentPerform(iterations: 200) { index in
             r.record("k\(index)", index)
         }
-        guard case .object(let document) = r.result, case .array(let records)? = document["records"] else {
-            return XCTFail("unexpected document")
-        }
-        XCTAssertEqual(records.count, 200)
+        XCTAssertEqual(try records(r).count, 200)
     }
 
-    // Misuse must stop the probe, not produce a document.
+    // The public entry points stop the probe; a misuse never becomes a document.
 
     func testRecordingAKeyTwiceStopsTheProbe() throws {
-        try assertStops("the key \"same\" was recorded twice") {
-            let r = Recorder(probeID: "p")
+        try assertStops("the key \"same\" was recorded twice", in: self) {
+            let r = Recorder(probeID: "M/A/p")
             r.record("same", 1)
             r.record("same", 2)
         }
     }
 
-    func testAScreenshotKeyCollidingWithARecordStopsTheProbe() throws {
-        try assertStops("the key \"same\" was recorded twice") {
-            let r = Recorder(probeID: "p")
-            r.record("same", 1)
-            r.appendScreenshot(key: "same", png: Data())
+    func testRecordingAValueThatIsNotJSONStopsTheProbe() throws {
+        try assertStops("record(\"bad\"): the value at $, of type Date, cannot be made into JSON", in: self) {
+            Recorder(probeID: "M/A/p").record("bad", Date(timeIntervalSinceReferenceDate: 0))
         }
     }
 
-    func testAnEmptyKeyStopsTheProbe() throws {
-        try assertStops("a key must not be empty") {
-            Recorder(probeID: "p").record("", 1)
+    func testAMalformedProbeIDStopsTheRun() throws {
+        try assertStops("the probe ID \"map_basic\" is not <Module>/<Area>/<name>", in: self) {
+            _ = Recorder(probeID: "map_basic")
         }
     }
 
-    func testAValueThatIsNotJSONStopsTheProbe() throws {
-        try assertStops("record(\"bad\"): the value at $[1], of type Date, cannot be made into JSON") {
-            Recorder(probeID: "p").record("bad", [1, Date(timeIntervalSinceReferenceDate: 0)] as [Any])
-        }
-    }
-
-    func testAScreenshotKeyThatIsNotAFileNameStopsTheProbe() throws {
-        try assertStops("a screenshot key becomes a file name") {
-            Recorder(probeID: "p").appendScreenshot(key: "../escape", png: Data())
-        }
-    }
-
-    func testAVirtualClockGoingBackStopsTheProbe() throws {
-        try assertStops("the clock cannot go back") {
-            VirtualClock().advance(by: -1)
+    func testAskingForTheDocumentOfAProbeThatRecordedNothingStopsTheRun() throws {
+        try assertStops("the probe M/A/p recorded nothing", in: self) {
+            _ = Recorder(probeID: "M/A/p").resultJSON()
         }
     }
 
     func testANonFiniteAdvanceStopsTheProbe() throws {
-        try assertStops("is not a representable time") {
-            VirtualClock().advance(by: .nan)
-        }
-    }
-
-    func testANonFiniteRunLoopTimeoutStopsTheProbe() throws {
-        try assertStops("a timeout of nan seconds is not a finite time") {
-            ProbeRunLoop.run(until: { false }, timeout: .nan)
-        }
-    }
-
-    func testAnInfiniteRunLoopTimeoutStopsTheProbe() throws {
-        try assertStops("a timeout of inf seconds is not a finite time") {
-            ProbeRunLoop.run(until: { false }, timeout: .infinity)
+        try assertStops("an advance of nan seconds is not a representable time", in: self) {
+            Recorder(probeID: "M/A/p").clock.advance(by: .nan)
         }
     }
 
     func testANonFiniteRunLoopDurationStopsTheProbe() throws {
-        try assertStops("a duration of nan seconds is not a finite time") {
+        try assertStops("a duration must be 0...1.0 seconds, not nan", in: self) {
             ProbeRunLoop.run(for: .nan)
         }
     }
 
     func testANegativeNumberOfRunLoopPassesStopsTheProbe() throws {
-        try assertStops("the number of passes cannot be negative (-1)") {
+        try assertStops("the number of passes must be 0...10000, not -1", in: self) {
             ProbeRunLoop.turn(-1)
         }
     }
-}
-
-/// Runs the calling test again in a child process in which `body` executes, and checks that the
-/// child is killed by a signal after printing `message`.
-func assertStops(_ message: String, test: String = #function, file: StaticString = #filePath, line: UInt = #line, _ body: () -> Void) throws {
-    let name = String(test.prefix { $0 != "(" })
-    if ProcessInfo.processInfo.environment["PROBEKIT_TEST_TRAP_CHILD"] == name {
-        body()
-        return
-    }
-    let child = Process()
-    child.executableURL = URL(fileURLWithPath: CommandLine.arguments[0])
-    child.arguments = ["ProbeKitTests.RecorderTests/\(name)"]
-    var environment = ProcessInfo.processInfo.environment
-    environment["PROBEKIT_TEST_TRAP_CHILD"] = name
-    child.environment = environment
-    let pipe = Pipe()
-    child.standardError = pipe
-    child.standardOutput = FileHandle.nullDevice
-    try child.run()
-    let output = String(decoding: pipe.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
-    child.waitUntilExit()
-    XCTAssertEqual(child.terminationReason, .uncaughtSignal, "the child was not stopped; stderr: \(output)", file: file, line: line)
-    XCTAssertTrue(output.contains("ProbeKit: "), "stderr was: \(output)", file: file, line: line)
-    XCTAssertTrue(output.contains(message), "stderr was: \(output)", file: file, line: line)
 }
