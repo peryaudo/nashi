@@ -53,7 +53,7 @@ its process id.
    hash, the place of each golden; a golden must be the probe's result document. A probe that
    fails this is `error`.
 5. Uploads every screenshot the report lists with `tools/r2 put`, unless `tools/r2 exists` says
-   the key is there, to `shots/mac/<oracle_env_sha256>/<probe id>/<source_sha256>/<key>.png`. The
+   the key is there (status 0; a status other than 0 or 1 is a `screenshot_error`), to `shots/mac/<oracle_env_sha256>/<probe id>/<source_sha256>/<key>.png`. The
    image exists on Linux only inside the archive and, while it is uploaded, as one file; both are
    below `oracle/cache/` and are removed when the job ends, however it ends.
 6. Appends the quarantine lines to the worktree's `conformance/quarantine.txt`, then writes the
@@ -68,6 +68,12 @@ Results are cached by probe id, the SHA-256 of the probe source, and the SHA-256
 `quarantined`, `build_error`, `crash`, and `timeout` are cached; `error` is not, and neither is a
 probe with a screenshot that could not be uploaded, so that asking again captures it again. A
 cached result is written into the worktree that asks exactly as a new one is.
+
+Before an entry that lists screenshots is used, `tools/r2 exists` is asked for each key. When one
+is no longer in the bucket (objects expire after 30 days, §7.8), the entry is not used: the probe
+runs again, its screenshots are captured and uploaded again, and the new outcome replaces the
+entry. When `tools/r2 exists` ends with a status other than 0 or 1, the cached outcome is used and
+the probe gets a `screenshot_error`, which makes the job's status 4.
 
 An entry is `oracle/cache/results/<key>.json`, for a holdout probe
 `oracle/cache/conformance/goldens/_holdout/<key>.json`, where `<key>` is the SHA-256 of the JSON
@@ -102,8 +108,18 @@ golden in git does not change with them either.
 `null`; `probes` is sorted by id and is empty when the job stopped before the probes were read.
 `status` and `detail` are those of the report of `oracle/run.sh`. `golden` is there only for the
 status `golden` and is relative to the worktree. `screenshots` are keys in the bucket.
-`screenshot_error` is there when a screenshot of the probe is not in the bucket, and says why.
+`screenshot_error` is there when a screenshot of the probe is not in the bucket, or cannot be
+asked for there, and says why; `screenshots` then lists only the keys known to be in the bucket.
 `cached` is true when the probe was not run for this job.
+
+A job that names at least one holdout probe has its result, in the form above, in
+`oracle/results/conformance/holdout/<id>.json`, a place the hooks keep implementers from reading
+(PROMPT.md §7.4): the ids of holdout probes, and the diagnostics and logs that quote their
+sources, are nowhere else. `oracle/results/<id>.json`, which `harness/oracle-request` prints, then
+has `ok`, `exit`, `result`, `id`, `kind`, and `oracle_env_sha256` of that result, an empty
+`probes`, the path of the full result as `holdout_result`, and as `error` either `null` or a
+sentence that points there. A job that stops before its probes are looked up names none, and its
+result is not moved.
 
 ## Exit statuses
 
@@ -116,7 +132,7 @@ The `exit` of the result and the exit status of `harness/oracle-request <probe-i
 | 2 | the request or the worktree cannot be used (a bad id, an id twice, an id no probe or both sets have, a worktree of another repository, an entry that is not a file where one is needed); nothing was run |
 | 3 | `ORACLE_ENV.json` and the Mac disagree (PROMPT.md §7.2 item 6, then §3) |
 | 4 | the run itself failed, a probe is `error`, or a screenshot could not be uploaded |
-| 5 | `harness/oracle-request` could not do its work (not a status of a result) |
+| 5 | `harness/oracle-request` could not do its work, or the daemon it started ended with a failure while no daemon holds the lock; the job is then taken off the queue, and the message carries the end of `harness/state/oracle-daemon.log` (not a status of a result) |
 | 6 | no result in time: the Mac is unreachable or busy, and the job stays queued (not a status of a result) |
 
 ## Not here yet

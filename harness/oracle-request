@@ -9,10 +9,13 @@ Prints the result JSON. The probes are those of the worktree this script is in, 
 are written into it. There is one queue and one daemon for all worktrees, those of the root
 worktree. Exit codes (oracle/README.md, "Exit statuses"): 0 ok; for probes 1 a probe has no
 golden, 2 the request cannot be used, 3 ORACLE_ENV.json and the Mac disagree, 4 the run itself
-failed; 1 a ping or env job failed; 5 this script could not do its work; 6 still queued (the Mac
-is unreachable; the job stays in oracle/queue/ and runs when it returns).
+failed; 1 a ping or env job failed; 5 this script could not do its work, or the daemon it started
+ended with a failure while no daemon runs (the job is then taken off the queue); 6 still queued
+(the Mac is unreachable; the job stays in oracle/queue/ and runs when it returns). The result of
+a job that names a holdout probe only says in `holdout_result` where the full result is.
 """
 import argparse
+import fcntl
 import json
 import math
 import os
@@ -43,6 +46,24 @@ def seconds(text):
     return value
 
 
+def daemon_runs(state):
+    """Whether a daemon holds the lock that only a running daemon holds."""
+    with open(os.path.join(state, "oracle.lock"), "a+") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return True
+    return False
+
+
+def log_end(path):
+    try:
+        with open(path, "rb") as f:
+            return f.read()[-1000:].decode("utf-8", "replace").strip()
+    except OSError as error:
+        return "(%s cannot be read: %s)" % (path, type(error).__name__)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--kind", choices=["ping", "env", "run"], default="run")
@@ -71,18 +92,30 @@ def main():
         json.dump(job, f)
     os.rename(tmp, os.path.join(queue, job_id + ".json"))
     # env.sh gives the daemon the credentials and what tools/r2 needs to upload (PROMPT_AMENDMENTS item 19).
-    start = ". '%s/harness/env.sh' && exec '%s'" % (root, daemon)
+    start = ["bash", "-c", '. "$1" && exec "$2"', "oracle-daemon", os.path.join(root, "harness", "env.sh"), daemon]
+    log_path = os.path.join(state, "oracle-daemon.log")
+    started = []
 
     def spawn():
-        # Starting is idempotent: a second daemon exits at once when the lock is held.
-        with open(os.path.join(state, "oracle-daemon.log"), "a") as log:
-            subprocess.Popen(["bash", "-c", start], cwd=root, stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True)
+        # Starting is idempotent: a second daemon exits at once, with status 0, when the lock is held.
+        with open(log_path, "a") as log:
+            started.append(subprocess.Popen(start, cwd=root, stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True))
 
     spawn()
     last_spawn = time.monotonic()
     result_path = os.path.join(results, job_id + ".json")
     deadline = time.monotonic() + args.timeout
     while not os.path.exists(result_path):
+        failed = [process.returncode for process in started if process.poll() not in (None, 0)]
+        started[:] = [process for process in started if process.returncode is None]
+        if failed and not daemon_runs(state) and not os.path.exists(result_path):
+            # Not an outage of the Mac: nothing will answer the job, so it does not stay queued.
+            try:
+                os.remove(os.path.join(queue, job_id + ".json"))
+            except FileNotFoundError:
+                pass
+            raise RuntimeError("the oracle daemon ended with status %d and none is running; the job was taken off the queue. "
+                               "The end of %s:\n%s" % (failed[0], log_path, log_end(log_path)))
         if time.monotonic() > deadline:
             keep = args.kind == "run"  # probe runs stay queued for when the Mac returns (PROMPT.md §3)
             if not keep:
