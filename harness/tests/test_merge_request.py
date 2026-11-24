@@ -562,20 +562,9 @@ class MergeRequestTest(unittest.TestCase):
         self.assertIn("do not apply to main on their own", result["reason"])
         self.assertEqual(self.checks_run(), 0)
 
-    def test_critical_path_with_one_reviewer_is_sendback_and_with_two_merges(self):
+    def test_critical_path_with_one_reviewer_merges(self):
         self.commit("U/a", {"crit/core.txt": "unit\n"})
-        before = self.main_sha()
-        result = self.request("U/a", reviewers=1)
-        self.assertSendback(result, before)
-        self.assertEqual(result["detail"], "crit/core.txt")
-        self.assertEqual(self.checks_run(), 0)
-        self.assertMerged(self.request("U/a", reviewers=2))
-
-    def test_critical_path_with_a_space_in_its_name_needs_two_reviewers(self):
-        self.commit("U/a", {"crit/two words.txt": "unit\n"})
-        result = self.request("U/a", reviewers=1)
-        self.assertSendback(result, self.main_sha())
-        self.assertEqual(result["detail"], "crit/two words.txt")
+        self.assertMerged(self.request("U/a", reviewers=1))
 
     def test_commits_that_cancel_out_are_sendback(self):
         self.commit("U/a", {"a.txt": "unit\n"})

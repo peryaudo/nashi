@@ -147,3 +147,11 @@ ADR-0002 is reserved for the means of realization adopted in M2 (PROMPT.md §9.1
 - Decision: PROMPT_AMENDMENTS item 22. Regeneration needs a concrete defect named by a finding; no second regeneration in a milestone unless a judge is wrong; `rule-amend` at most once in three cycles and not for catch-all kinds; non-must-fix out-of-scope findings go to `docs/known-gaps.md`; document corrections are made by the supervisor directly; completion-path items fill the slots first and rework takes at most one slot in three.
 - Rationale: §4.4 wants the process fixed when a failure recurs, not unbounded rework of code that passes its judges; the judges themselves are verified once, by the M1 item `judge-verification`, against the oracle, which is a better check than further review rounds. §9's plateau and completion rules presuppose that milestones advance.
 - Rejected alternatives: dropping the second reviewer on critical paths (§4.4.2 requires it); disabling `rule-amend` (the rule comes from §4.3).
+
+## ADR-0017 — One reviewer at most
+
+- Date: 2026-11-24 (instruction from the human in the supervising session)
+- Situation: §4.4.2 gives two reviewers to critical paths, trials, and sent-back units. In M1 nearly every unit is on a critical path (`tools/**`, `harness/**`, the oracle), so every unit had two Fable reviewers; they produced 307 findings in eight cycles and fed the loop described in ADR-0016.
+- Decision: PROMPT_AMENDMENTS item 23: one reviewer everywhere. `tools/next-work` returns 1; the merge queue's refusal of single-reviewed critical units is removed; adjudication and review-yield sampling fall away. `PROMPT.md` is not edited.
+- Rationale: the human's instruction. The judges (`make check`, the conformance gate with holdout, the ratchet) remain the deciding check for every merge; review was the secondary one.
+- Follow-up after cycle 9 (its units edit these files): remove the hard-coded second reviewer in `.claude/workflows/rule-amend.js` and `fuzz-loop.js`, and the two-reviewer wording in `harness/CYCLE.md`.
