@@ -74,6 +74,19 @@ size, and modification time, which is what the build goes by) and of every probe
 change makes the next run try all of them again. A list that cannot be read is ignored, said so,
 and written again.
 
+The compiler stops at the first sources it cannot compile, so one failed build names some of the
+probes that do not compile and not all of them, and how many it names depends on how its jobs
+were scheduled (on main, 29 such probes among 3,452 took 14 failed builds in one run and more
+than 16 in another). The runner therefore builds again for as long as a failed build leaves out
+a probe that was staged, which is at most once for every probe, and has no other limit on the
+number of builds; it writes `excluded.json` after every failed build, so a run that is stopped
+keeps what it found.
+
+The tests of the judges never build or run the repository's probes: `tools/conform` runs them
+with `NASHI_CONFORM_SELFTEST` set, and a runner that was given no stand-in for
+`harness/build-request` then stops with exit code 3 before it touches a file. `make check`
+builds and runs the probes once, for the ratchet and the verification of the judges together.
+
 Every build of the package compiles what lies in the stage, so the stage holds probes only while
 a run builds and runs them: `harness/build-request` and `make check` otherwise build
 `Stage.swift` alone, and a probe that has stopped compiling is `build_error` in the next run and

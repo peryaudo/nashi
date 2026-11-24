@@ -870,22 +870,117 @@ class ExitCodeAndOutput(Case):
             command.subprocess.run = real
         self.assertIs(calls[0]["preexec_fn"], command.limit_memory)
 
-    def test_the_ratchet_of_the_real_tree_trusts_no_verdict_while_the_tests_fail(self):
+    def test_the_tests_never_build_or_run_the_probes_of_the_tree(self):
+        """Each of the three test runs is told that it is under test, which is what makes the
+        runner refuse the build daemon (conformance/ProbeKit/Linux/README.md)."""
         command = self.command()
-        judged = []
-        saved = judge.run, sys.argv, sys.stdout, sys.stderr
-        judge.run = lambda *args, **options: judged.append(options["mode"]) or judge.Report()
-        sys.argv = ["conform", "--ratchet", "--json"]
-        sys.stdout = sys.stderr = open(os.devnull, "w")
+        calls = []
+        real = command.subprocess.run
+        command.subprocess.run = lambda argv, **options: calls.append((argv, options)) or subprocess.CompletedProcess(argv, 0)
         try:
-            for outcome, expected, runs in ((1, 1, []), (5, 1, []), (0, 0, ["ratchet"])):
-                command.selftest = lambda: outcome
-                del judged[:]
-                self.assertEqual(command.main(), expected)
-                self.assertEqual(judged, runs)
+            self.assertEqual(command.selftest(), 0)
         finally:
-            sys.stdout.close()
-            judge.run, sys.argv, sys.stdout, sys.stderr = saved
+            command.subprocess.run = real
+        self.assertEqual(command.runner.SELFTEST, "NASHI_CONFORM_SELFTEST")
+        self.assertEqual([options["env"].get("NASHI_CONFORM_SELFTEST") for _, options in calls], ["1", "1", "1"])
+        self.assertEqual(calls[0][0][calls[0][0].index("-s") + 1], HERE)
+        self.assertEqual(calls[1][0][calls[1][0].index("-s") + 1], os.path.dirname(command.runner.__file__))
+
+    def ratchet_of_the_real_tree(self, selftest, stop=None):
+        """`tools/conform --ratchet --json` as `make check` runs it on the tree it belongs to,
+        with the tests, the runner, the judge, and the verification replaced by stand-ins that
+        note what they were asked. Returns the exit status, both outputs, and the notes."""
+        import contextlib
+        import io
+        command = self.command()
+        calls = []
+        repository = os.path.dirname(os.path.dirname(HERE))
+
+        class Session:
+            results = os.path.join(self.directory.name, "results of the run")
+
+            def close(self):
+                calls.append(("close",))
+
+        class Runner:
+            def __init__(self, *arguments, **options):
+                calls.append(("runner", arguments, options))
+
+            def run(self, **options):
+                calls.append(("run", options))
+                if stop is not None:
+                    raise command.runner.Stop(*stop)
+                return Session()
+
+        class Verification:
+            def ok(self):
+                return True
+
+            def as_json(self):
+                return {"ok": True}
+
+        def judging(root, **options):
+            calls.append(("judge", root, options["mode"], options["results_dir"]))
+            return judge.Report()
+
+        def verifying(root, results, strict):
+            calls.append(("verify", root, results, strict))
+            return Verification()
+
+        def testing():
+            calls.append(("selftest",))
+            return selftest
+
+        saved = judge.run, command.runner.Runner, command.verify.run, sys.argv
+        judge.run, command.runner.Runner, command.verify.run, command.selftest = judging, Runner, verifying, testing
+        sys.argv = ["conform", "--ratchet", "--json"]
+        out, errors = io.StringIO(), io.StringIO()
+        try:
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(errors):
+                status = command.main()
+        finally:
+            judge.run, command.runner.Runner, command.verify.run, sys.argv = saved
+        self.assertEqual(repository, os.path.dirname(os.path.dirname(os.path.abspath(CONFORM))))
+        return status, out.getvalue(), errors.getvalue(), calls, repository, Session.results
+
+    def test_the_ratchet_of_the_real_tree_trusts_no_verdict_while_the_tests_fail(self):
+        for outcome in (1, 5):
+            status, out, errors, calls, _, _ = self.ratchet_of_the_real_tree(outcome)
+            self.assertEqual(status, 1, errors)
+            # Nothing was built, run, judged, or verified.
+            self.assertEqual(calls, [("selftest",)])
+            self.assertEqual(out, "")
+            self.assertEqual(errors, "conform: the comparator's own tests fail, so its verdicts cannot be trusted\n")
+        status, out, errors, calls, repository, results = self.ratchet_of_the_real_tree(0)
+        self.assertEqual((status, errors), (0, ""))
+        self.assertEqual([call for call in calls if call[0] == "judge"], [("judge", repository, "ratchet", results)])
+        self.assertEqual(json.loads(out)["ok"], True)
+
+    def test_the_ratchet_of_the_real_tree_builds_and_runs_the_probes_once(self):
+        """`make check` pays for one build and one run of every probe: after the tests, through
+        the real gateway, for the ratchet and the verification of the judges together."""
+        status, out, errors, calls, repository, results = self.ratchet_of_the_real_tree(0)
+        self.assertEqual((status, errors), (0, ""))
+        self.assertEqual(calls, [
+            ("selftest",),
+            # No stand-in is handed over: this is the runner that asks harness/build-request.
+            ("runner", (repository,), {}),
+            ("run", {"prefix": None, "kinds": (judge.PUBLIC, judge.HOLDOUT), "timeout": 10.0}),
+            ("judge", repository, "ratchet", results),
+            ("verify", repository, results, False),
+            ("close",),
+        ])
+        document = json.loads(out)
+        self.assertEqual((document["ok"], document["mode"], document["verification"]), (True, "ratchet", {"ok": True}))
+
+    def test_a_run_of_the_real_tree_that_stops_says_why_and_judges_nothing(self):
+        """Exit code 3 is a verdict on no probe, and the reason the runner gave is on standard
+        error: with it thrown away, a failure of `make check` could not be told from a failing
+        probe or named (R54)."""
+        reason = "the build daemon did not answer"
+        status, out, errors, calls, repository, _ = self.ratchet_of_the_real_tree(0, stop=(3, reason))
+        self.assertEqual((status, out, errors), (3, "", "conform: %s\n" % reason))
+        self.assertEqual([call[0] for call in calls], ["selftest", "runner", "run"])
 
 
 class Holdout(Case):

@@ -40,7 +40,8 @@ lint:
 	done; bash -n harness/env.sh
 
 # `make check` is the gate of the merge queue. From M1 on it also runs the pass-count ratchet
-# (tools/conform --ratchet) once the comparator exists.
+# (tools/conform --ratchet) once the comparator exists. That one command is the only step that
+# builds and runs the probes of the tree, and it does so once: its own tests use stand-ins.
 check: lint test
 	@if [ -x tools/conform ]; then tools/conform --ratchet; fi
 	@echo "make check: ok"
