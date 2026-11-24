@@ -1,0 +1,561 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Foundation/Calendar
+
+Spec memo for the value type `Calendar` and its nested enumerations (PROMPT.md §7.6 step 2).
+Every statement is an own-words summary of the cited page; nothing is quoted. "Unspecified" marks
+what the pages do not say; each such item names the public probes that ask the oracle. Probe
+names are relative to `conformance/probes/Foundation/Calendar/`.
+
+## Sources
+
+Fetched 2026-11-24 from developer.apple.com, one page at a time. `B` stands for
+`https://developer.apple.com/documentation/foundation/calendar`.
+
+| Tag | Page |
+|---|---|
+| [C] | B |
+| [Id] | B/identifier-swift.enum and its 27 case pages B/identifier-swift.enum/`<case>` |
+| [Co] | B/component and its 19 case pages B/component/`<case>` |
+| [MP] | B/matchingpolicy and its 4 case pages |
+| [RP] | B/repeatedtimepolicy and its 2 case pages |
+| [SD] | B/searchdirection and its 2 case pages |
+| [init] | B/init(identifier:) |
+| [cur] | B/current, B/autoupdatingcurrent |
+| [id] | B/identifier-swift.property |
+| [loc] | B/locale |
+| [tz] | B/timezone |
+| [fw] | B/firstweekday |
+| [md] | B/minimumdaysinfirstweek |
+| [sym] | B/amsymbol, B/pmsymbol, B/weekdaysymbols, B/shortweekdaysymbols, B/veryshortweekdaysymbols, B/standaloneweekdaysymbols, B/shortstandaloneweekdaysymbols, B/veryshortstandaloneweekdaysymbols, B/monthsymbols, B/shortmonthsymbols, B/veryshortmonthsymbols, B/standalonemonthsymbols, B/shortstandalonemonthsymbols, B/veryshortstandalonemonthsymbols, B/quartersymbols, B/shortquartersymbols, B/standalonequartersymbols, B/shortstandalonequartersymbols, B/erasymbols, B/longerasymbols |
+| [min] | B/minimumrange(of:) |
+| [max] | B/maximumrange(of:) |
+| [rng] | B/range(of:in:for:) |
+| [ord] | B/ordinality(of:in:for:) |
+| [di] | B/dateinterval(of:for:) |
+| [di2] | B/dateinterval(of:start:interval:for:) |
+| [addc] | B/date(byadding:to:wrappingcomponents:) |
+| [addv] | B/date(byadding:value:to:wrappingcomponents:) |
+| [from] | B/date(from:) |
+| [dc] | B/datecomponents(_:from:) |
+| [dcin] | B/datecomponents(in:from:) |
+| [dcd] | B/datecomponents(_:from:to:)-2kcg (two dates) |
+| [dcc] | B/datecomponents(_:from:to:)-5g20t (two `DateComponents`) |
+| [comp] | B/component(_:from:) |
+| [sod] | B/startofday(for:) |
+| [cmp] | B/compare(_:to:togranularity:) |
+| [eq] | B/isdate(_:equalto:togranularity:) |
+| [sd] | B/isdate(_:insamedayas:) |
+| [rel] | B/isdateintoday(_:), B/isdateinyesterday(_:), B/isdateintomorrow(_:) |
+| [we] | B/isdateinweekend(_:) |
+| [wi] | B/dateintervalofweekend(containing:) |
+| [wi2] | B/dateintervalofweekend(containing:start:interval:) |
+| [nw] | B/nextweekend(startingafter:direction:) |
+| [nw2] | B/nextweekend(startingafter:start:interval:direction:) |
+| [enum] | B/enumeratedates(startingafter:matching:matchingpolicy:repeatedtimepolicy:direction:using:) |
+| [next] | B/nextdate(after:matching:matchingpolicy:repeatedtimepolicy:direction:) |
+| [set] | B/date(bysetting:value:of:) |
+| [seth] | B/date(bysettinghour:minute:second:of:matchingpolicy:repeatedtimepolicy:direction:) |
+| [mat] | B/date(_:matchescomponents:) |
+| [sqc] | B/dates(byadding:startingat:in:wrappingcomponents:) |
+| [sqv] | B/dates(byadding:value:startingat:in:wrappingcomponents:) |
+| [sqm] | B/dates(bymatching:startingat:in:matchingpolicy:repeatedtimepolicy:direction:) |
+| [NSC] | https://developer.apple.com/documentation/foundation/nscalendar (declaration and availability only) |
+| [DC] | https://developer.apple.com/documentation/foundation/datecomponents (member list only) |
+| [DI] | https://developer.apple.com/documentation/foundation/dateinterval (member list only) |
+
+## Scope
+
+In this area, 154 entries of `api-docs/Foundation.json` with `"area": "Foundation/Calendar"`:
+
+- the struct `Calendar` and its 61 members [C]: the initializer, the two type properties, 25
+  instance properties, and 34 methods;
+- the five nested enumerations with their 54 cases: `Identifier` (27), `Component` (19),
+  `MatchingPolicy` (4), `RepeatedTimePolicy` (2), `SearchDirection` (2);
+- the conformances the type pages list: for `Calendar`, `Equatable`, `Hashable`, `Encodable`,
+  `Decodable`, `CustomStringConvertible`, `CustomDebugStringConvertible`, `CustomReflectable`,
+  `Sendable`, `ReferenceConvertible`; for `Identifier`, `Equatable`, `Hashable`, `Encodable`,
+  `Decodable`, `CustomDebugStringConvertible`, `Sendable`; for `MatchingPolicy` and
+  `RepeatedTimePolicy`, `Equatable`, `Hashable`, `Encodable`, `Decodable`, `Sendable`; for
+  `Component` and `SearchDirection`, `Equatable`, `Hashable`, `Sendable`;
+- `NSCalendar` [NSC] as kind `class`, by type only (`membersTranscribed: false`), because
+  `Calendar.ReferenceType` names it.
+
+Not in this area, and absent from `api-docs` until their own areas add them:
+
+- `Calendar.RecurrenceRule` and `Calendar.CalendarDayChangedMessage` [C]: areas of their own.
+- The members of `NSCalendar`, and bridging with `as`, which needs the Objective-C layer (M4).
+- `DateComponents`, `DateInterval`, `Date`, `TimeZone`, `Locale`: the probes use them as inputs
+  and to read results (the memberwise initializer and the fields of `DateComponents` that [DC]
+  lists, `start` and `duration` of `DateInterval` [DI], `timeIntervalSinceReferenceDate`,
+  `TimeZone(identifier:)`, `Locale(identifier:)`), so a difference in those types shows up here
+  too.
+- `Copyable`, `Escapable`, and `SendableMetatype`, which the type pages also list: every struct
+  and enum has them and no declaration states them.
+- The conformances have no member pages under [C]; only the conformance is documented. Their
+  members are the requirements of those protocols, and all their behavior is "Unspecified" below.
+
+## Documented behavior
+
+Type [C]
+- A calendar relates calendar units (eras, years, months, weeks, days, ...) to absolute points
+  in time and offers calculation and comparison of dates. Available from iOS 8.0; nothing in the
+  area is deprecated. Later additions: `dateInterval(of:for:)`,
+  `dateIntervalOfWeekend(containing:)`, `nextWeekend(startingAfter:direction:)` iOS 10.0;
+  `Component.isLeapMonth` iOS 17.0; `Component.dayOfYear` and the three `dates(...)` methods
+  iOS 18.0; `Component.isRepeatedDay` and eleven `Identifier` cases (`bangla`, `dangi`,
+  `gujarati`, `kannada`, `malayalam`, `marathi`, `odia`, `tamil`, `telugu`, `vietnamese`,
+  `vikram`) iOS 26.0.
+
+`init(identifier:)`, `identifier` [init], [id], [Id]
+- The initializer makes a calendar of the given kind; `identifier` is read-only and gives it back.
+- [Id] names sixteen long-standing systems. Notes on single cases: Gregorian is the common civil
+  calendar; `islamicTabular` is computed arithmetically from the astronomical epoch;
+  `islamicUmmAlQura` follows the astronomical calculation used in Saudi Arabia. The eleven
+  iOS 26 cases have no description.
+
+`current`, `autoupdatingCurrent` [cur]
+- `current` is the user's calendar as it is when read and does not follow later changes of the
+  settings. `autoupdatingCurrent` follows them until it is mutated. An autoupdating calendar
+  compares equal only to another autoupdating calendar.
+
+`locale`, `timeZone`, `firstWeekday`, `minimumDaysInFirstWeek` [loc], [tz], [fw], [md]
+- All four are read-write. `locale` is optional, and a calendar made with the initializer has no
+  locale ([sym], note on every symbol page).
+- `firstWeekday` is one-based with 1 meaning Sunday in the Gregorian and ISO 8601 calendars; its
+  default depends on calendar and locale, and an app may assign it.
+- `minimumDaysInFirstWeek` is described only as the minimum number of days in the first week.
+
+Symbols [sym]
+- Twenty read-only properties give names localized to the calendar's `locale`: AM and PM;
+  weekdays and months in full, short, and very short forms, each also as a stand-alone form;
+  quarters in full and short forms, each also stand-alone; eras in short and long forms.
+- Stand-alone forms are for use on their own (a header); the others are for use inside a date.
+- For English and the Gregorian calendar the pages give: AM/PM; Sunday first among seven
+  weekdays (full, three-letter, one-letter); January first among twelve months (full,
+  three-letter, one-letter); "1st quarter".."4th quarter" and Q1..Q4; BC/AD and their long names.
+
+`minimumRange(of:)`, `maximumRange(of:)` [min], [max]
+- The smallest and the largest range of values a component can take in this calendar, as a
+  half-open `Range<Int>`, or nil when it cannot be computed. For the Gregorian day the minimum
+  range covers 1 through 28 and the maximum 1 through 31.
+
+`range(of:in:for:)`, `ordinality(of:in:for:)` [rng], [ord]
+- `range` gives the values a smaller component takes within the larger component that contains
+  the date (days of that month, for example). `ordinality` gives the one-based position of the
+  smaller component within the larger one at that date.
+- Both give nil when the larger component is not logically larger than the smaller one, or the
+  pair makes no sense or is undefined.
+- Ordinality is usually not the decomposed value: a time in the first hour of a day has hour
+  ordinality 1 within the day. Week-of-month ordinality is 0 for days before the first week of
+  the month.
+
+`dateInterval(of:for:)`, `dateInterval(of:start:interval:for:)` [di], [di2]
+- The start and length of the component that contains the date. The first form gives an optional
+  `DateInterval`; the second writes start and length through two `inout` arguments and tells by
+  its result whether they could be computed.
+
+`date(byAdding:to:wrappingComponents:)`, `date(byAdding:value:to:wrappingComponents:)` [addc], [addv]
+- Add a set of component amounts, or an amount of one component, to a date; nil when no date can
+  be computed. `wrappingComponents` defaults to false; when true a component that overflows
+  wraps around within its range and does not carry into larger components.
+
+`date(from:)` [from]
+- Finds the date the components describe; nil when none matches.
+
+`dateComponents(_:from:)`, `dateComponents(in:from:)`, `component(_:from:)` [dc], [dcin], [comp]
+- `dateComponents(_:from:)` gives the requested components of a date in the calendar's time
+  zone. `dateComponents(in:from:)` gives all components as seen in the given time zone, which
+  replaces the calendar's own for that call. `component(_:from:)` gives one component's value.
+
+`dateComponents(_:from:to:)` [dcd], [dcc]
+- The difference between two points, expressed in the requested components.
+- In the `DateComponents` form, a field that is missing but needed to fix a date takes its base
+  value (day 1, time 0); a `timeZone` set on either operand is used for that operand; a
+  `calendar` set on it replaces the receiver for that operand; when both are set the time zone
+  wins over the calendar's. Missing years or years before the calendar's start are discouraged.
+
+`startOfDay(for:)` [sod]
+- The first moment of the date's day. With two midnights it is the first; with none it is the
+  first moment that exists.
+
+`compare(_:to:toGranularity:)`, `isDate(_:equalTo:toGranularity:)`, `isDate(_:inSameDayAs:)` [cmp], [eq], [sd]
+- Two dates are the same at a granularity when they agree in that component and in every larger
+  one; otherwise `compare` gives ascending or descending. `inSameDayAs` is the day case.
+
+`isDateInToday(_:)`, `isDateInYesterday(_:)`, `isDateInTomorrow(_:)` [rel]
+- Whether the date lies in the current day, the one before, or the one after, by this calendar.
+
+`isDateInWeekend(_:)`, `dateIntervalOfWeekend(containing:)` and its `inout` form, `nextWeekend(startingAfter:direction:)` and its `inout` form [we], [wi], [wi2], [nw], [nw2]
+- Weekends are defined by calendar and locale, and need not begin or end at a day boundary.
+- `dateIntervalOfWeekend` gives the weekend that contains the date, or nil (`false` in the
+  `inout` form) when the date is not in a weekend.
+- `nextWeekend` gives the first weekend that starts strictly after the date, or with `.backward`
+  the last one strictly before it; nil (`false`) when the calendar and locale have no weekend.
+  `direction` defaults to `.forward`.
+
+`enumerateDates(...)`, `nextDate(...)`, `dates(byMatching:...)` [enum], [next], [sqm], [MP], [RP], [SD]
+- Search from a date for dates that match the given components. `matchingPolicy` has no default
+  in `enumerateDates` and `nextDate` and defaults to `.nextTime` in `dates(byMatching:)`;
+  `repeatedTimePolicy` defaults to `.first` and `direction` to `.forward` everywhere.
+- A result never is the start date itself: between the start and a result lies at least one date
+  that does not match, or the start does not match.
+- A backward search finds the same matches a forward search would: unspecified smaller
+  components are at their start (minute 27 gives second 0 in both directions; an hour match
+  gives minute 0, not 59), and "first" of a repeated time is first in forward time order.
+- Results have whole seconds unless `nanosecond` was given, which is then kept as closely as a
+  floating-point date allows.
+- When the wanted time does not exist (a daylight-saving gap, a short month): `.nextTime` gives
+  the next instant that exists (no 2:37 gives 3:00); `.nextTimePreservingSmallerComponents`
+  moves the missing component forward and keeps the smaller ones (3:37);
+  `.previousTimePreservingSmallerComponents` moves it backward (1:37); `.strict` keeps searching
+  for an exact match as far as needed, within implementation limits (the next real February 29
+  and never March 1).
+- When the wanted time occurs twice, `.first` or `.last` picks the occurrence.
+- `enumerateDates` calls the block with the date, a flag telling whether the match is exact, and
+  an `inout` stop flag; setting it ends the enumeration. With `.strict` and no possible match the
+  block gets nil and the enumeration ends. `nextDate` gives one result or nil and follows the
+  same rules. `dates(byMatching:)` gives a sequence that ends instead of yielding nil.
+
+`date(bySetting:value:of:)` [set]
+- Sets one component and tries to keep the smaller ones. Larger or coupled components may change.
+  When the component already has the value the result may be the given date. When the time does
+  not exist the next one that does is returned. The page calls the exact behavior
+  implementation-defined: the result is looked for within the next larger component (a weekday is
+  looked for within the week of the date, forward or backward).
+
+`date(bySettingHour:minute:second:of:matchingPolicy:repeatedTimePolicy:direction:)` [seth]
+- A date on the same day with the given time of day, which may lie before the given date; when
+  that time does not exist, the next one that does, possibly on another day. Defaults:
+  `.nextTime`, `.first`, `.forward`.
+
+`date(_:matchesComponents:)` [mat]
+- True when the date has every component the argument sets. Suggested for checking whether a
+  search result is an exact match.
+
+`dates(byAdding:startingAt:in:wrappingComponents:)`, `dates(byAdding:value:startingAt:in:wrappingComponents:)` [sqc], [sqv]
+- A sequence made by adding the components, or `value` (default 1, may be negative) of one
+  component, to the start again and again. With a range the sequence ends at the first result
+  outside it; the start need not lie in the range, but when the first result lies outside, the
+  sequence is empty. The result type is opaque: a `Sendable` sequence of `Date`.
+
+## Unspecified: confirm with a probe
+
+Each item is followed by the public probes that record it. `<id>` stands for each of the 27
+identifiers and `<c>` for each component case except `calendar` and `timeZone`.
+
+Identifiers and the enumerations
+- What each identifier's calendar reports for one fixed instant, and its month and day ranges
+  there (the eleven iOS 26 cases have no description at all): `identifier_<id>_round_trip`,
+  `identifier_<id>_components`, `identifier_<id>_ranges`.
+- The text of `Identifier.debugDescription`: `identifier_debug_description_common`,
+  `identifier_debug_description_islamic`, `identifier_debug_description_reflecting`.
+- The coded form of `Identifier`, `MatchingPolicy`, and `RepeatedTimePolicy`, and the error for
+  a value that is unknown or of the wrong type: `identifier_encode_json_common`,
+  `identifier_encode_json_islamic`, `identifier_encode_decode_round_trip`,
+  `identifier_decode_unknown_string`, `identifier_decode_unknown_number`,
+  `identifier_decode_nested_array`, `MatchingPolicy_encode_json`,
+  `MatchingPolicy_encode_decode_round_trip`, `MatchingPolicy_decode_unknown_number`,
+  `MatchingPolicy_decode_string`, `RepeatedTimePolicy_encode_json`,
+  `RepeatedTimePolicy_encode_decode_round_trip`, `RepeatedTimePolicy_decode_unknown_number`,
+  `RepeatedTimePolicy_decode_string`.
+- Equality and hashing of the five enumerations: `identifier_hash_set_dedup`,
+  `identifier_dictionary_key`, `identifier_gregorian_iso8601_differ`,
+  `MatchingPolicy_hash_set_dedup`, `RepeatedTimePolicy_hash_set_dedup`,
+  `SearchDirection_equality`, `SearchDirection_hash_set_dedup`, `SearchDirection_dictionary_key`,
+  `Component_equality`, `Component_hash_set_dedup`, `Component_dictionary_key`.
+
+Components
+- The value of every component for a mid-year instant and for an instant at a week-year
+  boundary, and what adding one of it does (the quarter is called largely unimplemented [Co];
+  `isLeapMonth`, `isRepeatedDay`, `dayOfYear` have no description): `component_<c>_value`,
+  `component_<c>_boundary`, `component_<c>_add_one`.
+- What requesting `.calendar` and `.timeZone` puts into the result, and whether they are set
+  when not requested: `component_calendar_requested`, `component_calendar_not_requested`,
+  `component_calendar_date_round_trip`, `component_timeZone_requested`,
+  `component_timeZone_not_requested`, `component_timeZone_only`.
+- Fields that were not requested, an empty request, every unit at once:
+  `dateComponents_from_unrequested_are_nil`, `dateComponents_from_empty_set`,
+  `dateComponents_from_every_unit`, `dateComponents_from_is_leap_month_requested_gregorian`.
+- Fractions of a second, dates before the common era, in the days the Gregorian reform skipped,
+  and far away: `dateComponents_from_nanosecond_half`, `component_nanosecond_fraction`,
+  `dateComponents_from_before_common_era`, `dateComponents_from_before_gregorian_reform`,
+  `dateComponents_from_distant_future`.
+- A repeated hour seen from both of its occurrences: `dateComponents_from_repeated_hour_first`,
+  `dateComponents_from_repeated_hour_second`.
+- Which fields `dateComponents(in:from:)` fills, and whether the result carries the zone and a
+  calendar with that zone: `dateComponents_in_every_field`,
+  `dateComponents_in_result_carries_zone_and_calendar`, `dateComponents_in_date_round_trip`,
+  `dateComponents_in_receiver_zone_unchanged`.
+
+Settings
+- The identifier after other settings change, and with a locale that names another calendar:
+  `identifier_kept_after_mutation`,
+  `identifier_kept_after_locale_with_japanese_calendar_keyword`.
+- Assigning nil to `locale`; whether assigning a locale resets a `firstWeekday` or
+  `minimumDaysInFirstWeek` assigned before: `locale_set_nil`, `locale_set_after_first_weekday`,
+  `locale_set_after_minimum_days`.
+- The default `firstWeekday` and `minimumDaysInFirstWeek` per locale and for ISO 8601:
+  `firstWeekday_locale_en_US`, `firstWeekday_locale_en_GB`, `firstWeekday_locale_ar_SA`,
+  `firstWeekday_iso8601`, `minimumDaysInFirstWeek_locale_en_US`,
+  `minimumDaysInFirstWeek_locale_en_GB`, `minimumDaysInFirstWeek_locale_de_DE`,
+  `minimumDaysInFirstWeek_iso8601`.
+- Values outside 1...7: `firstWeekday_set_out_of_range`,
+  `minimumDaysInFirstWeek_set_out_of_range`.
+- What the two week settings change (week intervals, week numbers, the week-numbering year,
+  week of month) and what they leave alone: `firstWeekday_changes_week_interval`,
+  `firstWeekday_changes_week_of_year`, `firstWeekday_does_not_change_weekday`,
+  `minimumDaysInFirstWeek_changes_week_of_year`, `minimumDaysInFirstWeek_changes_week_of_month`,
+  `weekdaySymbols_independent_of_firstWeekday`, `isDateInWeekend_independent_of_firstWeekday`.
+- Value semantics of every setting: `locale_copy_independent`, `timeZone_copy_independent`,
+  `firstWeekday_copy_independent`, `minimumDaysInFirstWeek_copy_independent`,
+  `copy_keeps_all_settings`.
+- `current` and `autoupdatingCurrent`, as far as the answer does not depend on the user's
+  settings: `autoupdatingCurrent_equals_itself`, `autoupdatingCurrent_not_equal_to_current`,
+  `autoupdatingCurrent_mutated_copy`, `current_equals_itself`,
+  `current_mutated_copy_keeps_assignment`.
+
+Symbols
+- The symbols for locales other than English, where the pages give no values:
+  `<property>_en_US`, `<property>_fr_FR`, `<property>_ja_JP` for each of the twenty properties.
+- Whether stand-alone forms differ from the in-date forms where the language distinguishes them:
+  `symbols_standalone_differ_from_format`.
+- Month and era lists of calendars with other month and era counts:
+  `monthSymbols_hebrew_calendar`, `monthSymbols_islamic_calendar`,
+  `eraSymbols_japanese_calendar`, `eraSymbols_buddhist_calendar`.
+
+Ranges, ordinality, intervals
+- The ranges of every component, of `.calendar`, `.timeZone`, `.isLeapMonth`, and of calendars
+  with leap months and many eras: the eight `minimumRange_*` and eight `maximumRange_*` probes.
+- Which pairs `range` and `ordinality` call invalid, and what the same unit on both sides gives:
+  `range_month_in_day_is_invalid`, `range_day_in_day_same_unit`, `range_calendar_in_year`,
+  `ordinality_month_in_day_is_invalid`, `ordinality_day_in_day_same_unit`,
+  `ordinality_calendar_in_year`.
+- Hours of a day with a daylight-saving gap: `range_hour_in_day_spring_forward`,
+  `ordinality_hour_in_day_after_spring_forward`.
+- Week and quarter pairs, weekday ordinals, eras: `range_weekOfYear_in_month`,
+  `range_day_in_weekOfMonth_at_month_start`, `range_day_in_quarter`, `range_month_in_quarter`,
+  `range_day_in_era`, `range_year_in_era`, `range_weekdayOrdinal_in_month`,
+  `ordinality_day_in_quarter`, `ordinality_quarter_in_year`, `ordinality_day_in_era`,
+  `ordinality_weekdayOrdinal_in_month`, `ordinality_nanosecond_in_second`.
+- The week-of-month ordinality 0 that [ord] mentions, and when it appears:
+  `ordinality_weekOfMonth_in_month_before_first_week`,
+  `ordinality_weekOfMonth_in_month_first_week`.
+- The interval of each component, including those that are not spans of time, and days and hours
+  at daylight-saving changes: `dateInterval_weekday`, `dateInterval_weekdayOrdinal`,
+  `dateInterval_quarter`, `dateInterval_era`, `dateInterval_nanosecond`,
+  `dateInterval_calendar_unit`, `dateInterval_timeZone_unit`, `dateInterval_dayOfYear`,
+  `dateInterval_yearForWeekOfYear`, `dateInterval_day_spring_forward`,
+  `dateInterval_day_fall_back`, `dateInterval_hour_repeated_first`.
+- Whether the `inout` forms leave their arguments alone when they fail:
+  `dateInterval_inout_calendar_unit_leaves_arguments`,
+  `dateIntervalOfWeekend_inout_weekday_leaves_arguments`.
+
+Arithmetic
+- A day of month the target month lacks; the order in which several components are applied;
+  February 29 plus a year: `date_byAdding_components_month_end_clamps`,
+  `date_byAdding_components_month_and_day_order`,
+  `date_byAdding_components_negative_month_and_day`, `date_byAdding_components_year_from_leap_day`,
+  `date_byAdding_value_negative_months_clamp`, `date_byAdding_value_twelve_months`.
+- Days against hours across a daylight-saving change, and a sum that lands in the gap:
+  `date_byAdding_components_day_across_spring_forward`,
+  `date_byAdding_components_hours_across_spring_forward`, `date_byAdding_components_day_into_gap`,
+  `date_byAdding_value_day_across_spring_forward`,
+  `date_byAdding_value_seconds_across_spring_forward`, `date_byAdding_value_hour_across_fall_back`.
+- What wrapping does per component: `date_byAdding_components_day_wrapping`,
+  `date_byAdding_components_month_wrapping`, `date_byAdding_components_hour_wrapping`,
+  `date_byAdding_value_day_wrapping`, `date_byAdding_value_weekday_wrapping`,
+  `date_byAdding_value_month_wrapping_negative`.
+- Empty components, zero, components that are no amounts, a time zone inside the components,
+  very large amounts: `date_byAdding_components_empty_components`, `date_byAdding_value_zero`,
+  `date_byAdding_components_weekday`, `date_byAdding_components_weekday_ordinal`,
+  `date_byAdding_components_era`, `date_byAdding_components_quarter`,
+  `date_byAdding_value_calendar_unit`, `date_byAdding_value_time_zone_unit`,
+  `date_byAdding_components_components_with_other_time_zone`,
+  `date_byAdding_components_large_day_count`, `date_byAdding_value_huge_year`.
+- `date(from:)` with missing, empty, zero, negative, or overflowing fields:
+  `date_from_year_only`, `date_from_missing_year`, `date_from_empty`, `date_from_month_overflow`,
+  `date_from_day_overflow`, `date_from_day_zero`, `date_from_month_zero`,
+  `date_from_negative_hour`, `date_from_minute_overflow`, `date_from_year_zero`.
+- `date(from:)` with a time zone or another calendar inside the components, week-based fields,
+  conflicting fields, a time in a gap, a repeated time, eras, a leap month, a quarter, a day of
+  year: `date_from_components_time_zone_overrides`, `date_from_components_calendar_is_other`,
+  `date_from_week_based`, `date_from_weekday_ordinal`, `date_from_weekday_conflicts_with_day`,
+  `date_from_time_in_spring_gap`, `date_from_time_repeated_at_fall_back`,
+  `date_from_era_zero_gregorian`, `date_from_era_japanese`, `date_from_chinese_leap_month`,
+  `date_from_quarter_only`, `date_from_day_of_year`.
+- How a difference is split among the requested components, its sign, and its behavior at month
+  ends and daylight-saving changes: `dateComponents_between_dates_months_and_days`,
+  `dateComponents_between_dates_negative`, `dateComponents_between_dates_months_from_month_end`,
+  `dateComponents_between_dates_days_across_spring_forward`,
+  `dateComponents_between_dates_hours_across_spring_forward`,
+  `dateComponents_between_dates_weeks_and_days`,
+  `dateComponents_between_dates_week_of_month_and_weekday`,
+  `dateComponents_between_dates_nanoseconds`, `dateComponents_between_dates_era_and_quarter`,
+  `dateComponents_between_dates_add_back`, `dateComponents_between_dates_unrequested_are_nil`.
+- The `DateComponents` form with a missing year, empty operands, and the zone and calendar rules
+  of [dcc]: `dateComponents_between_components_missing_fields_take_base_values`,
+  `dateComponents_between_components_missing_year`,
+  `dateComponents_between_components_empty_components`,
+  `dateComponents_between_components_own_time_zones`,
+  `dateComponents_between_components_one_time_zone_only`,
+  `dateComponents_between_components_own_calendar`,
+  `dateComponents_between_components_calendar_and_time_zone_both_set`.
+
+Days and comparison
+- Days without a midnight and with two: `startOfDay_no_midnight`, `startOfDay_two_midnights`,
+  `startOfDay_spring_forward_day`, `startOfDay_matches_day_interval`.
+- Granularities that are not nested spans (`weekday`, `weekOfMonth`, `calendar`, `quarter`,
+  `dayOfYear`), sub-second granularity, the two occurrences of a repeated hour, weeks across a
+  new year: `compare_same_weekday_other_week_by_weekday`, `compare_by_weekOfMonth`,
+  `compare_by_calendar_unit`, `compare_same_quarter_by_quarter`, `compare_by_dayOfYear`,
+  `compare_subsecond_by_second`, `compare_subsecond_by_nanosecond`,
+  `compare_repeated_hour_by_hour`, `compare_week_across_new_year_by_weekOfYear`, and the
+  `isDate_equalTo_*` probes of the same names.
+- Whether "same month" needs the same year: `compare_same_month_number_other_year_by_month`,
+  `isDate_inSameDayAs_same_day_number_other_month`.
+- `isDateInToday`, `isDateInYesterday`, `isDateInTomorrow` for dates the clock cannot reach:
+  the `*_distant_past`, `*_distant_future`, `*_reference_date` probes of each.
+
+Weekends
+- Which days are the weekend per locale, and its exact bounds: the fifteen public
+  `isDateInWeekend_*` probes, `dateIntervalOfWeekend_saturday`,
+  `dateIntervalOfWeekend_at_exact_start`, `dateIntervalOfWeekend_at_exact_end`,
+  `dateIntervalOfWeekend_friday_he_IL`, `dateIntervalOfWeekend_sunday_en_IN`,
+  `dateIntervalOfWeekend_friday_ar_SA`, `dateIntervalOfWeekend_spring_forward_weekend`.
+- "Strictly after" and "strictly before" at the bounds and from inside a weekend:
+  `nextWeekend_from_inside_weekend`, `nextWeekend_from_exact_weekend_start`,
+  `nextWeekend_from_last_second_before_weekend`, `nextWeekend_backward_from_inside_weekend`,
+  `nextWeekend_backward_from_exact_weekend_end`.
+
+Searching
+- A start that already matches, or lies inside the matching span: `nextDate_start_already_matches`,
+  `nextDate_start_inside_matching_hour`, `nextDate_backward_start_already_matches`,
+  `enumerateDates_start_matches_is_skipped`, `dates_byMatching_start_already_matches`.
+- Each matching policy at a daylight-saving gap, forward and backward, and at a short month:
+  `nextDate_gap_nextTime`, `nextDate_gap_nextTimePreservingSmallerComponents`,
+  `nextDate_gap_previousTimePreservingSmallerComponents`, `nextDate_gap_strict`,
+  `nextDate_gap_backward_nextTimePreservingSmallerComponents`,
+  `nextDate_gap_backward_previousTimePreservingSmallerComponents`, `nextDate_day_31_next_time`,
+  `nextDate_day_31_strict`, `nextDate_february_29_next_time`, `nextDate_february_29_strict`,
+  `nextDate_february_29_previous_preserving`, `nextDate_february_29_next_preserving`,
+  `enumerateDates_day_31_next_time`, `enumerateDates_day_31_strict`,
+  `enumerateDates_day_31_previous_preserving`, `enumerateDates_day_31_next_preserving`.
+- The exact-match flag for adjusted results: `enumerateDates_february_29_next_time_exact_flags`,
+  `enumerateDates_daily_across_gap_next_time`.
+- Each repeated-time policy in both directions, and a start between the two occurrences:
+  `nextDate_repeated_default`, `nextDate_repeated_first`, `nextDate_repeated_last`,
+  `nextDate_repeated_backward_first`, `nextDate_repeated_backward_last`,
+  `nextDate_repeated_start_between_occurrences`, `enumerateDates_daily_across_repeat_first`,
+  `enumerateDates_daily_across_repeat_last`.
+- A search that cannot succeed, a year already past, what follows the only match:
+  `nextDate_february_30_strict`, `nextDate_year_in_past_strict`,
+  `enumerateDates_impossible_strict_passes_nil`, `enumerateDates_year_in_past`,
+  `enumerateDates_never_stopping_block_on_single_match`, `dates_byMatching_impossible_strict_is_empty`.
+- Nanoseconds in the request and a fraction in the start: `nextDate_nanosecond_requested`,
+  `nextDate_start_fraction_dropped`, `enumerateDates_nanosecond_requested`,
+  `dates_byMatching_nanosecond_requested`.
+- Components that carry a time zone, a leap-month flag, a day of year, an era, or week fields:
+  `nextDate_components_with_time_zone`, `nextDate_chinese_leap_month`, `nextDate_day_of_year`,
+  `nextDate_era_and_year`, `nextDate_week_of_year`, `nextDate_weekday_ordinal`.
+- `date(bySetting:value:of:)`, which [set] calls implementation-defined: direction of the move
+  for each component, a value the component already has, values out of range, a day the month
+  lacks, an hour in a gap, components that are no settable amount: the twenty-two public
+  `date_bySetting_*` probes.
+- `date(bySettingHour:...)`: times out of range, a time in a gap or repeated under each policy,
+  the meaning of `direction`, a fraction in the given date: the nineteen public
+  `date_bySettingHour_*` probes.
+- `date(_:matchesComponents:)` with no component set, a fraction of a second, a time zone or a
+  calendar inside the components, a value out of range: `date_matchesComponents_empty_components`,
+  `date_matchesComponents_nanosecond_zero_against_fraction`,
+  `date_matchesComponents_second_ignores_fraction`, `date_matchesComponents_components_time_zone`,
+  `date_matchesComponents_components_calendar_is_other`,
+  `date_matchesComponents_out_of_range_value`, `date_matchesComponents_is_leap_month_false`.
+
+Sequences
+- Whether the start itself is an element, and whether each step adds to the previous result or
+  to the start (a month end tells them apart): `dates_byAdding_components_daily_first_three`,
+  `dates_byAdding_components_month_end_does_not_drift`,
+  `dates_byAdding_value_month_end_does_not_drift`, `dates_byAdding_value_year_from_leap_day`.
+- The range's bounds, a start before, just before, and after the range:
+  `dates_byAdding_components_range_ends_sequence`,
+  `dates_byAdding_components_range_upper_bound_is_excluded`,
+  `dates_byAdding_components_start_before_range`,
+  `dates_byAdding_components_start_just_before_range`, `dates_byAdding_value_start_after_range`,
+  `dates_byAdding_value_negative_value_leaves_range`, `dates_byMatching_range_ends_sequence`,
+  `dates_byMatching_first_result_outside_range`.
+- Nothing to add: `dates_byAdding_components_empty_components`, `dates_byAdding_value_zero_value`,
+  `dates_byAdding_value_calendar_unit`.
+- Iterating one sequence twice: `dates_byAdding_value_can_be_iterated_twice`.
+
+Conformances of `Calendar` (no member pages)
+- What equality compares: `equal_same_settings`, `equal_different_time_zone`,
+  `equal_different_locale`, `equal_different_first_weekday`, `equal_different_minimum_days`,
+  `equal_first_weekday_set_to_default`, `equal_locale_nil_versus_set`,
+  `equal_gregorian_iso8601`, `equal_utc_versus_gmt_identifier`, `equal_copy`.
+- Whether equal calendars hash alike: `hash_equal_same_settings`, `hash_set_dedup`,
+  `hash_dictionary_key`, `hash_equal_after_same_mutations`. Only equality of hash values is
+  recorded, never a hash value.
+- The text of `description` and `debugDescription`: `description_gregorian`,
+  `description_interpolation`, `description_changes_with_identifier`,
+  `debugDescription_gregorian`, `debugDescription_versus_description`,
+  `debugDescription_reflecting`.
+- The mirror's children and display style: `mirror_child_labels`, `mirror_child_values`,
+  `mirror_display_style`. For a child the probe records its label, the kind of its value, and
+  its integer value, never a type name or an object description.
+- The coded form and what a decoder needs: `encode_json_gregorian`,
+  `encode_json_custom_week_settings`, `encode_json_nil_locale`, `decode_round_trip`,
+  `decode_round_trip_custom_week_settings`, `decode_empty_object`, `decode_wrong_shape`,
+  `decode_identifier_only`.
+
+## Not probed
+
+- The contents of `current` and `autoupdatingCurrent`, and true answers of `isDateInToday`,
+  `isDateInYesterday`, `isDateInTomorrow`: they depend on the user's settings and on the clock
+  (PROMPT.md §7.1), and the type has no way to inject either.
+- Everything a calendar without a locale answers for symbols, the first weekday, the minimum
+  days of the first week, and weekends: the pages say only that no locale is set, and a probe
+  could not tell a fixed fallback from the device's locale. Every probe that reads such a value
+  assigns a locale first; `locale_set_nil` and `encode_json_nil_locale` record only that nil is
+  kept and how it is coded.
+- The time zone of a calendar that was never given one (the device's).
+- `component(_:from:)` for `.calendar` and `.timeZone`, whose result type `Int` has no value for
+  them, and `enumerateDates` with empty components: no outcome is documented and a probe that
+  ends the process gets no golden (PROMPT.md §7.2).
+- How far a `.strict` search goes before it gives up, beyond the two cases above.
+- Bridging to and from `NSCalendar`.
+
+## Probes
+
+1145 probes: 937 public and 208 holdout (18.2%).
+
+- 129 compile probes (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names each under
+  `compileProbe`): one per type, case, and member, and one per type for its conformances. A
+  method is bound to a variable of its full function type, with every defaulted parameter
+  spelled out; a read-write property to a `WritableKeyPath`; a read-only property to a `KeyPath`
+  whose probe records that it is not writable. The three `dates(...)` methods return an opaque
+  type, so their probes pass the result to a function that requires a `Sendable` sequence of
+  `Date`. `compile_class_NSCalendar` also records that `Calendar.ReferenceType` is `NSCalendar`.
+  A compile probe records one value because a probe that records nothing stops the run.
+- Every member and every case has at least three public behavior probes (normal, boundary,
+  interaction). Defaulted parameters are left out in at least one behavior probe of each method
+  that has them, since a function type cannot show a default.
+- The holdout repeats the public groups with other inputs (other identifiers, locales, time
+  zones, dates, components, and coded shapes) and observes no behavior that the public set does
+  not.
+
+Conventions: every probe names its calendar, time zone, and locale explicitly. Instants are
+written as seconds since the reference date with the UTC time in a comment, and recorded the
+same way; a `DateInterval` is recorded as start and duration, a range as lower and upper bound,
+`DateComponents` field by field. Daylight-saving cases use America/New_York in 2025 (gap on
+March 9, repeat on November 2) and Europe/Paris in 2025; the day without a midnight is
+2018-11-04 in America/Sao_Paulo and the day with two is 2025-11-02 in America/Havana. No probe
+depends on the file system or the network; the only reads of the clock are the
+`isDateInToday`, `isDateInYesterday`, and `isDateInTomorrow` probes, whose dates the clock
+cannot reach, and the `current` and `autoupdatingCurrent` probes, which record nothing the
+user's settings decide.
+
+## Declarations
+
+`Package.swift` has no `Foundation` target, so this is a baseline area (PROMPT_AMENDMENTS
+item 24, ADR-0018): nothing under `Sources/` declares this API, and the probes judge the
+toolchain's Foundation on Linux against the oracle's goldens.
