@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/commonPrefix_none",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "883cc7c1a6bec619655193dd04fc00cb74bfdb3512e1b333106d68f4cfc80291"
+}

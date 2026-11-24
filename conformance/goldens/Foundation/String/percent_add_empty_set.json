@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/percent_add_empty_set",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "%61%5A%30%2D%7E%20"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0dc2e272ef35f21b58a7c88978977071eae293f830e92eef3e731e69afa9ebc8"
+}

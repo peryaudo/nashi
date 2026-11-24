@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/padding_start_index",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "abc212121"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a05e4aaf6903fe8a265aea3a66af7c845f8e2fd7543614e031b0071471864cd6"
+}

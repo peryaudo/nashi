@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/precomposedCanonical_hangul",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["d55c"]
+    },
+    {
+      "key": "leadVowel",
+      "kind": "value",
+      "value": ["ac00"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad636bd09220bc3037df94e97272bc7c40c2616b81be1e3a7bd7a9f0f67f8841"
+}

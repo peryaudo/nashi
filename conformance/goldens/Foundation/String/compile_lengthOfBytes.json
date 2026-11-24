@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_lengthOfBytes",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5972b1eb44a7d582d70d9ab11b779bd9d87768aa6bdaf6a5d583ce49ed1eb6f"
+}

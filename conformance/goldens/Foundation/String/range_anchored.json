@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/range_anchored",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [0, 6]
+    },
+    {
+      "key": "laterOnly",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45375d002a04cc33ab13a3e93acb2da7054652c55fa1832e2ccf1c8e5b103bb4"
+}

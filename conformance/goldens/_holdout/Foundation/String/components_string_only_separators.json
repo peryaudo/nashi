@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/components_string_only_separators",
+  "records": [
+    {
+      "key": "parts",
+      "kind": "value",
+      "value": ["", "", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf20e19a67cb3677b9360acd205c1b988463d1949c9a13c497b55a6de8061bcc"
+}

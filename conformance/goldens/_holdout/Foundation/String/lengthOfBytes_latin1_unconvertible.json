@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/lengthOfBytes_latin1_unconvertible",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4329e037325b45efb0ae8ff768d2297d29d10df5e27eb9fa01542e826c11c4d"
+}

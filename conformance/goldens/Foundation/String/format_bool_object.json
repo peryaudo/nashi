@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/format_bool_object",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "1 1.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d61e6dafe6ed40bb554aed9720c4b3e287b2f069981eaf93a321b8322b1601b7"
+}

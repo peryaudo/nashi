@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/range_locale_turkish",
+  "records": [
+    {
+      "key": "noLocale",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "turkish",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "english",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c22e207947fcd80589e383f7233751d5cdc161b23319768a738883e33e52e5e"
+}

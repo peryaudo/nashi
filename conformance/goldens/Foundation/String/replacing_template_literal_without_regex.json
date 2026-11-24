@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/replacing_template_literal_without_regex",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "a$0\\1c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afb3e102f3e6ce9e365774c3c0c579a7998be15ead4a68d9bf6cbb7adc96045c"
+}

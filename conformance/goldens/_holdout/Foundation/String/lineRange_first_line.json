@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/lineRange_first_line",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fca1a4bfc803775ad90f64417d11ed84de2a8aeda36114799cee98e0e3b25852"
+}

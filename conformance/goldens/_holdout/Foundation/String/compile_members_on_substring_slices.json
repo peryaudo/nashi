@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_members_on_substring_slices",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07935f3d33f2af6839b23f9a9aefda01336ef549708d92269039bdd19a95fddb"
+}

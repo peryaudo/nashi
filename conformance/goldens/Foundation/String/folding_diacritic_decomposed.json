@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/folding_diacritic_decomposed",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["65", "61"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8b52a6549ecfcd19afd9d77a5c6ca65a7d186f6fa5364af7e0a926309f0e746"
+}

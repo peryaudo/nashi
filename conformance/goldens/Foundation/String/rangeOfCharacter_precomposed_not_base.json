@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_precomposed_not_base",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d04d53d18073f8cf4431185881c23bcc35690d3504038d459e75f5d54aba5dfd"
+}

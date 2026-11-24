@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/lineRange_spanning",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24184598929d6ab425f284f3f5f70489b0bf10a11aba9737461b17ca11872fad"
+}

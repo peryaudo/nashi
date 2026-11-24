@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/format_integer",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "3 items"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac10f3e4b95d31037f1d0833f73db7f0acd375a9fcf11fb1aabec25655456a67"
+}

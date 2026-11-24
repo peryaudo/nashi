@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/capitalized_empty",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "feadb8dfde1d11e392a3a210024e829665757dc72d310fb6816a347172328671"
+}

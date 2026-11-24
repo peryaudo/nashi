@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/paragraphRange_middle",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [3, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0e61890591e4784cf88d52a43e9f452fccd6976e97baa96cda7eb27317def33"
+}

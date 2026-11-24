@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/String/enumerateLines_trailing_newline",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": [
+        ["61", "62"],
+        ["63", "64"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d400227bc14fd15b46ee9827c5979d2df212a0ca6c76d5b3a78aeb420825672e"
+}

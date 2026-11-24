@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/String/components_string_partial_grapheme",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "parts",
+      "kind": "value",
+      "value": [
+        ["61", "65", "301", "62"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d75c1efa730edc00e76b3e86685364a4d24686353b7fab7a547c95209d6bdccd"
+}

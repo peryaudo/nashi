@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/data_ascii_unconvertible",
+  "records": [
+    {
+      "key": "strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "explicitFalse",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d149bdb16b0ad2a6eb342830ccebcc73af539cb767021c053f29d0d625bb88c1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/percent_add_cjk",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "%E6%97%A5%E6%9C%AC"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7c537d0d66c2506c8bb1755c223dbcbf3ca1d6ea1fdcd19d33b5c8af558ac0f"
+}

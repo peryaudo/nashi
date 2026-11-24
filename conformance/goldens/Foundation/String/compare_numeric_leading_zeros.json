@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/compare_numeric_leading_zeros",
+  "records": [
+    {
+      "key": "zeros",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "embedded",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "moreZeros",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e42c8d540d8591fd575ce0f487bbcc855e1a925d24a35739fb44cd90cef6a920"
+}

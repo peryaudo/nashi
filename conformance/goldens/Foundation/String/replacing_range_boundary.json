@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/replacing_range_boundary",
+  "records": [
+    {
+      "key": "cutsMatch",
+      "kind": "value",
+      "value": "#abc"
+    },
+    {
+      "key": "emptyRange",
+      "kind": "value",
+      "value": "abcabc"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6def156ec53f60c52dd0ac3343977df8000d549a4c30ca327e8bcec68b502b89"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/transform_reverse_of_one_way",
+  "records": [
+    {
+      "key": "stripDiacritics",
+      "kind": "value",
+      "value": ["63", "61", "66", "65"]
+    },
+    {
+      "key": "stripCombiningMarks",
+      "kind": "value",
+      "value": ["e9"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fba1979faa3b8b65c572ed5e40b6e5a6574a1e28c68c54f42bbdfc3309aa4e3f"
+}

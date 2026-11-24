@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/precomposedCanonical_vietnamese",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["1ec7"]
+    },
+    {
+      "key": "otherOrder",
+      "kind": "value",
+      "value": ["1ec7"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d003a0c41637c76ab67e410142a571b07d8477e4daa5ed659006175bf5120989"
+}

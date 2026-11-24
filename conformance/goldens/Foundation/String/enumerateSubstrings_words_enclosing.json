@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/String/enumerateSubstrings_words_enclosing",
+  "records": [
+    {
+      "key": "substrings",
+      "kind": "value",
+      "value": ["hi", "there"]
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [2, 4],
+        [7, 12]
+      ]
+    },
+    {
+      "key": "enclosing",
+      "kind": "value",
+      "value": [
+        [0, 7],
+        [7, 15]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d5a6b348733e4fe35d71b0c3591ee8722c161a199b7b72e4db63ca46a452891"
+}

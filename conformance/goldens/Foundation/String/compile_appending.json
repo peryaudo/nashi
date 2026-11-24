@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_appending",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1619de3c057e31148f575ded7a7abcfa4064778a2eb5be778cb014cf119507f8"
+}

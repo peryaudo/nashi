@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/format_width_and_flags",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "[   42][42   ][00042][+42][ 42]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae22ec4c30946b544d95c4cef1f0e3865e793547bdc6130ee2529fbc163e525c"
+}

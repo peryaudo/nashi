@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/transform_unknown_identifier",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92ecf9d3ddf11724720d5774e7b8ef9ebc0bf94e72ab2419ee54f299b5734b84"
+}

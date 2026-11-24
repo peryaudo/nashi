@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/data_substring",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [195, 169, 33]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a381bd88a2d42834c5be906805e891899bf5e7fb8cd5a9ac077336eabc294052"
+}

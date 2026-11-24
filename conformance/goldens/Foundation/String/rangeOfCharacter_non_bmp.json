@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_non_bmp",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "otherEmoji",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d4d1485806ba0a60317cb5658020e5ed43404e04ed411ec6c730125c4851c93"
+}

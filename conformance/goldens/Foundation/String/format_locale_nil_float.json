@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/format_locale_nil_float",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "3.14"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30b0cdbe6e3580065acc8dc53e9c48b76e4bc36d5119ce0d2189e9859bbf699f"
+}

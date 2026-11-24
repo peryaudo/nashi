@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/maximumLengthOfBytes_bounds_length",
+  "records": [
+    {
+      "key": "utf8",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51733e87dcd16a4e8c9d13ee4af00d255ae2442e110f043f0dfe7ab0db119cbd"
+}

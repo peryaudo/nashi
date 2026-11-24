@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/percent_add_percent_sign",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "100%2525%20%25zz"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e361976361de534b055bf2db51468aade185af5e7bb7f07a226acd19b53117fa"
+}

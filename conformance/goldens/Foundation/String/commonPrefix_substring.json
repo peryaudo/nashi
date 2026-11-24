@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/commonPrefix_substring",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "prefix_"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e53c0ae1cc3b4b71e19a2b14b181057357e0ae2dfebfc4da0eae2c4204723f5"
+}

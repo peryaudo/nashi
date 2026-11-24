@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_paragraphRange",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9234d6033a1093387a3874c6d0cef6ff874de2e3ae226eb1a869d04e4f01d4ed"
+}

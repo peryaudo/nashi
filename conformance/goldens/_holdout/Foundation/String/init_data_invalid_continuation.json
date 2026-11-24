@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/init_data_invalid_continuation",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4f7b9b46aa1cbfe60a972c9459433e16a0971338cc77453a69e9526da077738"
+}

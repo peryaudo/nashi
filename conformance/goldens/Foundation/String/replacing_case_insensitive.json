@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/replacing_case_insensitive",
+  "records": [
+    {
+      "key": "sensitive",
+      "kind": "value",
+      "value": "Cat dog CAT"
+    },
+    {
+      "key": "insensitive",
+      "kind": "value",
+      "value": "dog dog dog"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d55d5045f9a30099b41a73a4c03ea9b3ffcb33bb57396d930354da6f7962f16a"
+}

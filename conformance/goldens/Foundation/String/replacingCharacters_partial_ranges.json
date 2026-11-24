@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/replacingCharacters_partial_ranges",
+  "records": [
+    {
+      "key": "upTo",
+      "kind": "value",
+      "value": "Xcd"
+    },
+    {
+      "key": "from",
+      "kind": "value",
+      "value": "abX"
+    },
+    {
+      "key": "through",
+      "kind": "value",
+      "value": "Xd"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2c0e92830e140a5c322c2c10253ef0d414890c9c76d7c18853c29836fb84c60"
+}

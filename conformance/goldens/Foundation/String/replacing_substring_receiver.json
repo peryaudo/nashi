@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/replacing_substring_receiver",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "b|b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87fc6ca34892b09d6689c403ad1e367e48d94b22ef3ed64653365f9f87147146"
+}

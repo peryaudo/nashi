@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/enumerateSubstrings_closed_range",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["ab", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8271b7c77a19c2d68f1c8232bc213e0c66d5a949aab2b709a4255ac25754cc74"
+}

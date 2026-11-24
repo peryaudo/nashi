@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/percent_add_letters_only_set",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "ab%2Dcd%C3%B1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcd781b7c3ad7e1279224ee8cf7ddb385cba929c98c253e2fcf811fd597886af"
+}

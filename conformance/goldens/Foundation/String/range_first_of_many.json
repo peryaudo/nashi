@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/range_first_of_many",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [1, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04a1dc70b485b7051d9c920cf2198a9c88d5a638d55bb8cf95b1aad7be85c9ed"
+}

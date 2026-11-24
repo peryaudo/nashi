@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_maximumLengthOfBytes",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9304c115b41cbe147f5698221db7bacdf5d7bf1f59e7107c51d426348b9b5d40"
+}

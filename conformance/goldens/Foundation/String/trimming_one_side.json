@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/trimming_one_side",
+  "records": [
+    {
+      "key": "leading",
+      "kind": "value",
+      "value": "hi"
+    },
+    {
+      "key": "trailing",
+      "kind": "value",
+      "value": "hi"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "348ef452fa500595f95ef6f8688093033dbbb6810cf79460d0da5eaefc04db0a"
+}

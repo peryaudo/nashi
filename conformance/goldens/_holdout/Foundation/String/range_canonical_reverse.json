@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/range_canonical_reverse",
+  "records": [
+    {
+      "key": "standard",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "literal",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "926d2ce6d099842d4bb9e1f41a176670c7660c6911f8efb03a0a9cf31031dc89"
+}

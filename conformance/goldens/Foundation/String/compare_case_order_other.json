@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/compare_case_order_other",
+  "records": [
+    {
+      "key": "lowerVsUpperSame",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upperVsLowerEarlier",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "spaceVsLetter",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3de4b7a2b4a68f530d1f2f6d5eb378befa2533b5f8318dec9e2bc42a26956205"
+}

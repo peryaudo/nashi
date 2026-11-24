@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/appending_both_empty",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "isEmpty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "382e74f564a9315ee04f62078d7edf071425918dc90ace555d4c878d20df74b3"
+}

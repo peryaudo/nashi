@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/decomposedCanonical_hangul",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["1112", "1161", "11ab", "1100", "1173", "11af"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f758a6ab4c60b094196657513b3f6097a55ffa127f4d41ac2848930f9b7c66c"
+}

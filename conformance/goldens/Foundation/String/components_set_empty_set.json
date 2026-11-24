@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/components_set_empty_set",
+  "records": [
+    {
+      "key": "parts",
+      "kind": "value",
+      "value": ["a,b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5be2b2e8ec52c371f7c3a2a3dbb6f598402e97974d564f79fbb57431e0211559"
+}

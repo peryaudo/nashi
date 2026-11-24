@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_option_typealiases_interchange",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15d39635fe409273b7b17d569284d17438517d6766384a4e1da0b6d6f66c9e9c"
+}

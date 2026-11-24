@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/folding_empty",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49973ad0029e868f6d95b0712d3ba1a5a2d6a6d912e98686559e3019cf20a5a5"
+}

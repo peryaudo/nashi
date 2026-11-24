@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/enumerateLines_unicode_terminators",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": [
+        ["61"],
+        ["62"],
+        ["63"],
+        ["64"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e53b1f1a78ea734c8e3ecb12926c149b762f2e799f7687f8d1231ecda835721"
+}

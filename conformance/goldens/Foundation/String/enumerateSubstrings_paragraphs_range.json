@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/String/enumerateSubstrings_paragraphs_range",
+  "records": [
+    {
+      "key": "substrings",
+      "kind": "value",
+      "value": ["bb", "cc"]
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [3, 5],
+        [6, 8]
+      ]
+    },
+    {
+      "key": "enclosing",
+      "kind": "value",
+      "value": [
+        [3, 6],
+        [6, 9]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83edb292c7a18b5a7b77e2f9f799d971bd2019ec9ac0951810ce8c314233f192"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_replacingOccurrences",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4bebf2ac4e9822762d6e06da79c5ad60227b0f8fe09c79683b0a553f9af131ff"
+}

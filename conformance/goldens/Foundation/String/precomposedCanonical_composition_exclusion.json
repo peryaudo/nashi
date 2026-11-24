@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/precomposedCanonical_composition_exclusion",
+  "records": [
+    {
+      "key": "devanagari",
+      "kind": "value",
+      "value": ["915", "93c"]
+    },
+    {
+      "key": "pair",
+      "kind": "value",
+      "value": ["915", "93c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ae4320141d433d058f9762100e6e402e164812114e922a9220067d399518081"
+}

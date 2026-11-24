@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_enumerateSubstrings",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "011da481c4b2ffac1472e207c38d2804c316c8ff2716c821e44852cb3f07d2a7"
+}

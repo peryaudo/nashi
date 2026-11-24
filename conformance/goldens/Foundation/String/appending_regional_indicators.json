@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/appending_regional_indicators",
+  "records": [
+    {
+      "key": "characterCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "utf16Count",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "789d3aeacca5aba9562004f282809e232d7a27da8850bee7b0f78aec3b0336ff"
+}

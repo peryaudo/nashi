@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/format_hex_octal",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "ff FF 10 0xff 010"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06245076ce675572251bc5a929fd73be83e888aa781400e2dbb40707df9d877f"
+}

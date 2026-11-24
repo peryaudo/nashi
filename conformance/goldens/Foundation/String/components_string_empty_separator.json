@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/components_string_empty_separator",
+  "records": [
+    {
+      "key": "parts",
+      "kind": "value",
+      "value": ["abc"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e43844c9dfc07932c60f8d5dfb1b53976329f910c6a1cfbba24883efaa79575"
+}

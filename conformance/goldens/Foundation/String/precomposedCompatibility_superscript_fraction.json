@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/precomposedCompatibility_superscript_fraction",
+  "records": [
+    {
+      "key": "superscript",
+      "kind": "value",
+      "value": ["78", "32"]
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": ["31", "2044", "32"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43026c3011eb2c3ee14a4b08557bd8d512bc06b8886821e4022ef447e22b3291"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/normalization_substring",
+  "records": [
+    {
+      "key": "decomposedCanonical",
+      "kind": "value",
+      "value": ["65", "301", "fb01"]
+    },
+    {
+      "key": "precomposedCanonical",
+      "kind": "value",
+      "value": ["e9", "fb01"]
+    },
+    {
+      "key": "decomposedCompatibility",
+      "kind": "value",
+      "value": ["65", "301", "66", "69"]
+    },
+    {
+      "key": "precomposedCompatibility",
+      "kind": "value",
+      "value": ["e9", "66", "69"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c74d83f2d0435a1edf3298f38c20625b3a29dcf2e9addea59ed45d28692f63e"
+}

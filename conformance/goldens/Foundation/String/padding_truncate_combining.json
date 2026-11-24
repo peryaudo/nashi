@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/padding_truncate_combining",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["65"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22561ec1a7115228323ddf293314d30396b4c2bdd490926f1596719c9d03b966"
+}

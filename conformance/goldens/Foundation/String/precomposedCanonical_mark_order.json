@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/precomposedCanonical_mark_order",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["1ea1", "301"]
+    },
+    {
+      "key": "reordered",
+      "kind": "value",
+      "value": ["1ea1", "301"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5a63992aace28a98d24fe7d21ab0ae1e30a643aa56455ee9ceb79ec2574da38"
+}

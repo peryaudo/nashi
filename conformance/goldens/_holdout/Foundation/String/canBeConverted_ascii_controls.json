@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/canBeConverted_ascii_controls",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "527fe2c1a67c4609ff1c2c6b875ed09cbe3046d84587d59cbe9ffa2a05a15bdb"
+}

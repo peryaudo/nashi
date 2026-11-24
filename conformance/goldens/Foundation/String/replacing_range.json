@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/replacing_range",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "aXb-c-d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1df8939f5bc9e4e2159422dc7339bb971d5137b03d306a3c0598615eebee0d77"
+}

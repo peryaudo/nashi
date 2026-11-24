@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/replacingCharacters_basic",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "howdy world"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7926b3fdc266f6323147209622b8369634fbb2b84ec683f7d2337e674a65decf"
+}

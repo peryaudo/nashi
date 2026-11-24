@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/paragraphRange_end_index",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [3, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "191f196d8a4ba4c66711e6581a8a3e0e35835c59463d53004d63b6c0dd00da63"
+}

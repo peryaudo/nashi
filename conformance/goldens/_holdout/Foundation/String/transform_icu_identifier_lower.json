@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/transform_icu_identifier_lower",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "mixed case"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f112060c37102869c43a9d8bbcdf36fa7cab3434ca9e576d42620bb6a4cbfbb1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/percent_remove_single_pass",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "%41"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "086a4232645537db3351482c9d394838f353f4061869718028bd3d520f126ff7"
+}

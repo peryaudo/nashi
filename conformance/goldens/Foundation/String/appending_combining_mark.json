@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/appending_combining_mark",
+  "records": [
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": ["65", "301"]
+    },
+    {
+      "key": "characterCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "equalsPrecomposed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef189d03da634a5ec8e337dc3d5e3dac561cd33f4565c2c70191e556d74f887f"
+}

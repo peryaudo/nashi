@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/format_long_integers",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "9223372036854775807 -9223372036854775808 18446744073709551615"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18c3c269be83c4d7569e06b6bf2e0e3284a855003259b5845b2f559c87dea432"
+}

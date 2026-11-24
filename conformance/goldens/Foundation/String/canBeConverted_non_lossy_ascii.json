@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/canBeConverted_non_lossy_ascii",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad283be856eb9d398cf301abcec85f0b8f517b95d2c5102d6c80bf0ca5e50359"
+}

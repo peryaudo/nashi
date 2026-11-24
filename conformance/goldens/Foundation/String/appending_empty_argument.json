@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/appending_empty_argument",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "abc"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b33ab3a74519695802aef8ee4d4fd2c4deebf33d66ec0e96415b853730cf4da"
+}

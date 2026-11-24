@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/folding_diacritic_phrase",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "creme brulee"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55d080f7983995200914a2f0f40a615a9b900bffef26b5d5518ea046368e67f8"
+}

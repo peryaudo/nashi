@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/maximumLengthOfBytes_single_byte",
+  "records": [
+    {
+      "key": "ascii",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "latin1",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "314d512b711bcea97d9804b36fdaa2bdfcd3c2e0ffd391324d55a84c2786647b"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/String/capitalized_punctuation",
+  "records": [
+    {
+      "key": "apostrophe",
+      "kind": "value",
+      "value": "It's O'neil"
+    },
+    {
+      "key": "hyphen",
+      "kind": "value",
+      "value": "Well-Known"
+    },
+    {
+      "key": "period",
+      "kind": "value",
+      "value": "A.B Example.Com"
+    },
+    {
+      "key": "underscore",
+      "kind": "value",
+      "value": "Foo_Bar"
+    },
+    {
+      "key": "slash",
+      "kind": "value",
+      "value": "Either/Or"
+    },
+    {
+      "key": "parenthesis",
+      "kind": "value",
+      "value": "(Inside) [Bracket]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c11eb899f7e6f0c66a47a296ee6288b2e6fb0f2003bc4489974e1df44ecfe73"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/components_string_leading",
+  "records": [
+    {
+      "key": "parts",
+      "kind": "value",
+      "value": ["", "x", "y"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9785dab257ca7e902153ff46c5ee8c006d0c51e60f0a3dd963c6b760e4913eeb"
+}

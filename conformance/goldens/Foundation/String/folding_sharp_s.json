@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/folding_sharp_s",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["73", "74", "72", "61", "73", "73", "65"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "634be7b7e03449c46174aced08bbc820bb7b1a754ce927a2c1d64cda9c0a9ef6"
+}

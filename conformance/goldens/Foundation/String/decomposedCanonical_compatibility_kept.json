@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/decomposedCanonical_compatibility_kept",
+  "records": [
+    {
+      "key": "ligature",
+      "kind": "value",
+      "value": ["fb01"]
+    },
+    {
+      "key": "fullwidth",
+      "kind": "value",
+      "value": ["ff21"]
+    },
+    {
+      "key": "superscript",
+      "kind": "value",
+      "value": ["b2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68d78b7bede9bc20f76748e744f165e2c5fd739a99f0daacf0d12d5906f64136"
+}

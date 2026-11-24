@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/components_string_odd_overlap",
+  "records": [
+    {
+      "key": "parts",
+      "kind": "value",
+      "value": ["", "ba"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b71b1e7a01a28af8239e50ca82e4f6d720e120d6b2bc1d3d8874ef8b3e64763b"
+}

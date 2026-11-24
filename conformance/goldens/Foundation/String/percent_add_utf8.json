@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/percent_add_utf8",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "caf%C3%A9%20%E4%B8%AD"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cffbfac4dd110b76c35da40d63c0c1ef6a549bacddc061849e3a0e2fb306ee55"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_lineRange",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d5e77ae7c350d9c9fa27bc08f8e2fb2979ffed7257747c01e0378f2d464bcde"
+}
