@@ -10,7 +10,7 @@ final class JSONValueTests: XCTestCase {
             (0, "0.0"), (-0.0, "0.0"), (1, "1.0"), (-1, "-1.0"), (0.1 + 0.2, "0.3"),
             (1.0000004, "1.0"), (1.0000006, "1.000001"), (-1.0000006, "-1.000001"),
             (0.0000004, "0.0"), (-0.0000004, "0.0"), (0.00000051, "0.000001"), (-0.00000051, "-0.000001"),
-            (0.000001, "0.000001"), (1e-7, "0.0"), (5e-324, "0.0"),
+            (0.000001, "0.000001"), (1e-7, "0.0"), (5e-324, "0.0"), (-5e-324, "0.0"),
             (1.9999999, "2.0"), (-1.9999999, "-2.0"), (0.9999996, "1.0"),
             (123456.789, "123456.789"), (3.14159265358979, "3.141593"), (2.5, "2.5"), (100, "100.0"),
             (0.05, "0.05"), (10.000001, "10.000001"), (1e15 + 0.5, "1000000000000000.5"),
@@ -29,6 +29,15 @@ final class JSONValueTests: XCTestCase {
         XCTAssertEqual(JSONValue.rounded6(1e300), 1e300)
         XCTAssertTrue(JSONValue.rounded6(.nan).isNaN)
         XCTAssertEqual(JSONValue.rounded6(-0.0000004).sign, .plus)
+        // Decided on the exact value, like the text: these doubles lie just below and exactly on a half.
+        XCTAssertEqual(JSONValue.rounded6(0.1234565), 0.123456)
+        XCTAssertEqual(JSONValue.rounded6(0.0078125), 0.007813)
+        XCTAssertEqual(JSONValue.rounded6(-0.0078125), -0.007813)
+        XCTAssertEqual(JSONValue.rounded6(.infinity), .infinity)
+        XCTAssertEqual(JSONValue.rounded6(-.infinity), -.infinity)
+        XCTAssertEqual(JSONValue.rounded6(9007199254740992), 9007199254740992)
+        XCTAssertEqual(JSONValue.rounded6(.greatestFiniteMagnitude), .greatestFiniteMagnitude)
+        XCTAssertEqual(JSONValue.rounded6(5e-324), 0)
     }
 
     /// Over many magnitudes: the text is a plain decimal with at most 6 fractional digits, and it
@@ -53,6 +62,170 @@ final class JSONValueTests: XCTestCase {
             XCTAssertFalse(parts[0].count > 1 && parts[0].hasPrefix("0"), text)
             let parsed = try XCTUnwrap(Double(text), text)
             XCTAssertLessThanOrEqual(abs(parsed - value), 0.5000001e-6 + value.ulp, "\(value) was written as \(text)")
+            XCTAssertEqual(JSONValue.rounded6(value), parsed, "for \(value)")
+        }
+    }
+
+    /// The rounding is of the value the double holds, half away from zero, and not of a product
+    /// that was itself rounded.
+    func testRoundingDecidesOnTheExactValue() {
+        let cases: [(Double, String)] = [
+            (0.1234565, "0.123456"),  // the double is just below the half
+            (0.0000005, "0.0"),  // likewise
+            (0.0078125, "0.007813"), (-0.0078125, "-0.007813"),  // 7812.5 millionths exactly
+            (0.0234375, "0.023438"), (1.5078125, "1.507813"),
+        ]
+        for (value, expected) in cases {
+            XCTAssertEqual(JSONValue.number(value).serialized(), expected, "for \(value)")
+        }
+    }
+
+    /// `value`, which is normal, positive, and below 2^40, in millionths rounded half up, computed
+    /// with integers only.
+    private func exactMillionths(_ value: Double) -> UInt64 {
+        let significand = value.significandBitPattern | (UInt64(1) << 52)
+        let exponent = Int(value.exponent) - 52
+        if exponent >= 0 {
+            return (significand << UInt64(exponent)) * 1_000_000
+        }
+        let shift = -exponent
+        let product = significand.multipliedFullWidth(by: 1_000_000)
+        if shift >= 128 { return 0 }
+        let quotient: UInt64
+        let roundsUp: Bool
+        if shift < 64 {
+            let count = UInt64(shift)
+            quotient = (product.high << (64 - count)) | (product.low >> count)
+            roundsUp = (product.low & ((UInt64(1) << count) - 1)) >= (UInt64(1) << (count - 1))
+        } else if shift == 64 {
+            quotient = product.high
+            roundsUp = product.low >= (UInt64(1) << 63)
+        } else {
+            let count = UInt64(shift - 64)
+            quotient = product.high >> count
+            roundsUp = (product.high & ((UInt64(1) << count) - 1)) >= (UInt64(1) << (count - 1))
+        }
+        return quotient + (roundsUp ? 1 : 0)
+    }
+
+    func testRoundingAgreesWithIntegerArithmetic() throws {
+        var state: UInt64 = 0x9E37_79B9_7F4A_7C15
+        func next() -> UInt64 {
+            state = state &* 6364136223846793005 &+ 1442695040888963407
+            return state >> 11
+        }
+        var values: [Double] = [0.1234565, 0.0000005, 0.0078125, 0.9999995, 0.9999996, 1e-9, 1099511627775.9999]
+        for _ in 0..<10000 {
+            // Doubles next to a half-millionth, where a rounded product decides wrongly.
+            values.append((Double(next() % 2_000_000_000) + 0.5) / 1_000_000)
+            // Doubles of many magnitudes.
+            values.append(Double(next()) / Double(1 << 53) * pow(10, Double(next() % 18) - 8))
+        }
+        for value in values where value.isNormal && value < 1_099_511_627_776 {
+            let expected = exactMillionths(value)
+            for signed in [value, -value] {
+                let parts = try XCTUnwrap(JSONValue.decimalParts(signed), "\(signed)")
+                XCTAssertEqual(parts.whole * 1_000_000 + parts.millionths, expected, "for \(signed)")
+                XCTAssertLessThan(parts.millionths, 1_000_000, "for \(signed)")
+                XCTAssertEqual(parts.negative, signed < 0 && expected != 0, "for \(signed)")
+            }
+        }
+    }
+
+    /// Over many magnitudes: the text is a plain decimal with one to six fractional digits.
+    func testNumberTextIsAPlainDecimal() throws {
+        var state: UInt64 = 0x1234_5678_9ABC_DEF1
+        func next() -> UInt64 {
+            state = state &* 6364136223846793005 &+ 1442695040888963407
+            return state >> 11
+        }
+        for index in 0..<5000 {
+            let unit = Double(next()) / Double(1 << 53)
+            let value = (index % 2 == 0 ? 1 : -1) * unit * pow(10, Double(next() % 23) - 9)
+            let text = JSONValue.number(value).serialized()
+            let digits = text.drop { $0 == "-" }
+            let parts = digits.split(separator: ".", omittingEmptySubsequences: false)
+            XCTAssertEqual(parts.count, 2, text)
+            guard parts.count == 2 else { continue }
+            XCTAssertTrue(!parts[0].isEmpty && parts[0].allSatisfy { "0123456789".contains($0) }, text)
+            XCTAssertTrue((1...6).contains(parts[1].count) && parts[1].allSatisfy { "0123456789".contains($0) }, text)
+            XCTAssertFalse(parts[0].count > 1 && parts[0].hasPrefix("0"), text)
+            XCTAssertFalse(parts[1].count > 1 && parts[1].hasSuffix("0"), text)
+            XCTAssertFalse(text == "-0.0", "\(value)")
+        }
+    }
+
+    func testNumbersWithoutAFractionalPartKeepTheirValue() throws {
+        let cases: [(Double, String)] = [
+            (4503599627370496.5, "4503599627370496.5"),
+            (9007199254740991, "9007199254740991.0"),
+            (9007199254740992, "9007199254740992.0"), (-9007199254740992, "-9007199254740992.0"),
+            (1e16, "1e+16"), (1e300, "1e+300"), (-1e300, "-1e+300"),
+            (.greatestFiniteMagnitude, "1.7976931348623157e+308"),
+        ]
+        for (value, expected) in cases {
+            let text = JSONValue.number(value).serialized()
+            XCTAssertEqual(text, expected, "for \(value)")
+            let parsed = try JSONSerialization.jsonObject(with: Data("[\(text)]".utf8)) as? [Any]
+            XCTAssertEqual(parsed?.map { jsonNumber($0) }, [value])
+        }
+    }
+
+    /// JSON has no non-finite numbers. They are written as the strings that the comparator's
+    /// contract names for them (tools/comparator/README.md, "Documents"), and never as the
+    /// literals `NaN` and `Infinity`, which make a document unreadable.
+    func testNonFiniteNumbers() throws {
+        XCTAssertEqual(JSONValue.number(.nan).serialized(), "\"NaN\"")
+        XCTAssertEqual(JSONValue.number(-.nan).serialized(), "\"NaN\"")
+        XCTAssertEqual(JSONValue.number(.signalingNaN).serialized(), "\"NaN\"")
+        XCTAssertEqual(JSONValue.number(.infinity).serialized(), "\"+Infinity\"")
+        XCTAssertEqual(JSONValue.number(-.infinity).serialized(), "\"-Infinity\"")
+        XCTAssertEqual(try JSONValue.converting(Float.infinity).serialized(), "\"+Infinity\"")
+        XCTAssertEqual(try JSONValue.converting(-Float.infinity).serialized(), "\"-Infinity\"")
+        XCTAssertEqual(try JSONValue.converting(CGFloat.nan).serialized(), "\"NaN\"")
+        XCTAssertEqual(try JSONValue.converting(NSNumber(value: Double.nan)).serialized(), "\"NaN\"")
+
+        for pretty in [false, true] {
+            let text = JSONValue.object(["n": .array([.number(.nan), .number(-.infinity), .number(1)])]).serialized(pretty: pretty)
+            let parsed = try JSONSerialization.jsonObject(with: Data(text.utf8)) as? [String: [Any]]
+            XCTAssertEqual(parsed?["n"]?[0] as? String, "NaN", text)
+            XCTAssertEqual(parsed?["n"]?[1] as? String, "-Infinity", text)
+            XCTAssertEqual(parsed?["n"]?.count, 3, text)
+        }
+        XCTAssertEqual(JSONValue.array([.number(.nan), .number(1)]).serialized(pretty: true), "[\"NaN\", 1.0]")
+    }
+
+    /// What the comparator's contract says of the numbers ProbeKit writes (tools/comparator/README.md,
+    /// "Documents"): an integer has no fractional part and no exponent; a floating-point number
+    /// has one or the other, so the two never read as the same type; no number is spelled with
+    /// more than 64 characters or with an exponent beyond 400.
+    func testNumbersAreSpelledAsTheComparatorContractRequires() throws {
+        let integers: [JSONValue] = [.integer(0), .integer(-1), .integer(.min), .integer(.max), .unsignedInteger(.max)]
+        for value in integers {
+            let text = value.serialized()
+            XCTAssertTrue(text.allSatisfy { "-0123456789".contains($0) }, text)
+            XCTAssertLessThanOrEqual(text.count, 64, text)
+        }
+        let doubles: [Double] = [
+            0, -0.0, 1, -1, 0.5, 1e-7, 5e-324, 2.2250738585072014e-308, 123456.789, 9007199254740991, 9007199254740992,
+            1e16, 1e17, 1.5e17, 1e21, 1e22, 1e100, 1e300, -1e300, .greatestFiniteMagnitude, -.greatestFiniteMagnitude,
+        ]
+        for value in doubles {
+            let text = JSONValue.number(value).serialized()
+            XCTAssertTrue(text.contains(".") || text.contains("e"), "\(text) would be read as an integer")
+            XCTAssertTrue(text.allSatisfy { "-+.e0123456789".contains($0) }, text)
+            XCTAssertLessThanOrEqual(text.count, 64, text)
+            if let mark = text.firstIndex(of: "e") {
+                let exponent = try XCTUnwrap(Int(text[text.index(after: mark)...]), text)
+                XCTAssertLessThanOrEqual(abs(exponent), 400, text)
+            }
+            let parsed = try JSONSerialization.jsonObject(with: Data("[\(text)]".utf8)) as? [Any]
+            XCTAssertEqual(parsed?.count, 1, text)
+            if value.magnitude < 9007199254740992 {
+                XCTAssertEqual(jsonNumber(parsed?.first), JSONValue.rounded6(value), text)
+            } else {
+                XCTAssertEqual(jsonNumber(parsed?.first), value, text)
+            }
         }
     }
 
@@ -63,6 +236,7 @@ final class JSONValueTests: XCTestCase {
         XCTAssertEqual(JSONValue.integer(1).serialized(), "1")
         XCTAssertEqual(JSONValue.number(1).serialized(), "1.0")
         XCTAssertEqual(JSONValue.integer(.min).serialized(), "-9223372036854775808")
+        XCTAssertEqual(JSONValue.integer(.max).serialized(), "9223372036854775807")
         XCTAssertEqual(JSONValue.unsignedInteger(.max).serialized(), "18446744073709551615")
     }
 
@@ -125,7 +299,11 @@ final class JSONValueTests: XCTestCase {
         XCTAssertEqual(try JSONValue.converting(UInt(7)), .integer(7))
         XCTAssertEqual(try JSONValue.converting(UInt64(Int64.max)), .integer(.max))
         XCTAssertEqual(try JSONValue.converting(UInt64(Int64.max) + 1), .unsignedInteger(9223372036854775808))
+        XCTAssertEqual(try JSONValue.converting(UInt64.max), .unsignedInteger(.max))
         XCTAssertEqual(try JSONValue.converting(JSONValue.array([.null])), .array([.null]))
+        let made = JSONValue.object(["a": .array([.number(0.5), .integer(1)]), "s": .string("x")])
+        XCTAssertEqual(try JSONValue.converting(made), made)
+        XCTAssertEqual(try JSONValue.converting([made, made]), .array([made, made]))
         XCTAssertEqual(try JSONValue.converting(CGPoint(x: 1, y: 2)), .array([.number(1), .number(2)]))
         XCTAssertEqual(try JSONValue.converting(CGSize(width: 3, height: 4)), .array([.number(3), .number(4)]))
         XCTAssertEqual(try JSONValue.converting(CGRect(x: 1, y: 2, width: 3, height: 4)), .array([.number(1), .number(2), .number(3), .number(4)]))
@@ -184,15 +362,137 @@ final class JSONValueTests: XCTestCase {
                 return error as? JSONConversionError
             }
         }
+        let closure: () -> Int = { 1 }
         XCTAssertEqual(failure(Custom())?.path, "$")
         XCTAssertNotNil(failure(Choice.a))
         XCTAssertNotNil(failure((1, 2)))
         XCTAssertNotNil(failure(Set([1])))
         XCTAssertNotNil(failure([1: "a"]))
         XCTAssertNotNil(failure(Date(timeIntervalSinceReferenceDate: 0)))
-        XCTAssertNotNil(failure({ 1 }))
+        XCTAssertNotNil(failure(closure))
+        XCTAssertNotNil(failure(1...3))
         XCTAssertEqual(failure(["a": [1, Custom()] as [Any]])?.path, "$.a[1]")
         XCTAssertEqual(failure([[0], [Custom()]] as [[Any]])?.path, "$[1][0]")
         XCTAssertTrue(failure(Custom())?.description.contains("Custom") ?? false)
+        XCTAssertTrue(failure(Set([1]))?.description.contains("no defined order") ?? false)
+    }
+
+    /// A key stated twice is an error and never a silent choice of one of the values. Whether
+    /// `KeyValuePairs` is accepted at all is left to how it reflects; if it is, it is an object.
+    func testAKeyStatedTwiceIsRejected() {
+        let pairs: KeyValuePairs<String, Int> = ["a": 1, "b": 2, "a": 3]
+        XCTAssertThrowsError(try JSONValue.converting(pairs))
+        let distinct: KeyValuePairs<String, Int> = ["a": 1, "b": 2]
+        if let converted = try? JSONValue.converting(distinct) {
+            XCTAssertEqual(converted, .object(["a": .integer(1), "b": .integer(2)]))
+            assertFails("the key \"a\" occurs twice") {
+                _ = try JSONValue.converting(pairs)
+            }
+        }
+    }
+
+    /// `levels` arrays inside one another around `innermost`, which is itself an array or stands
+    /// for one, so the value has `levels + 1` levels.
+    private func arrays(_ levels: Int, around innermost: Any) -> Any {
+        var value = innermost
+        for _ in 0..<levels {
+            value = [value]
+        }
+        return value
+    }
+
+    func testNestingIsLimited() throws {
+        let limit = JSONValue.maximumDepth
+        XCTAssertNoThrow(try JSONValue.converting(arrays(limit - 1, around: [1])))
+        assertFails("nested more than 64 levels deep") {
+            _ = try JSONValue.converting(self.arrays(limit, around: [1]))
+        }
+        var dictionary: Any = 1
+        for _ in 0..<(limit + 1) {
+            dictionary = ["k": dictionary]
+        }
+        assertFails("nested more than 64 levels deep") {
+            _ = try JSONValue.converting(dictionary)
+        }
+    }
+
+    /// The limit counts the containers, so what the innermost one holds makes no difference:
+    /// nothing, only nil, or a number.
+    func testNestingIsLimitedWhateverTheInnermostContainerHolds() throws {
+        let limit = JSONValue.maximumDepth
+        let nothing: Int? = nil
+        var objects: Any = NSArray()
+        var objectsAtTheLimit: Any = NSArray()
+        var dictionaries: Any = [String: Int]()
+        var dictionariesAtTheLimit: Any = [String: Int]()
+        for level in 0..<limit {
+            objects = NSArray(array: [objects])
+            dictionaries = ["k": dictionaries]
+            if level < limit - 1 {
+                objectsAtTheLimit = NSArray(array: [objectsAtTheLimit])
+                dictionariesAtTheLimit = ["k": dictionariesAtTheLimit]
+            }
+        }
+        let innermost: [Any] = [
+            [Any](), [nothing], [String: Int](), ["k": nothing], NSArray(), NSDictionary(),
+            CGPoint(x: 1, y: 2), CGSize(width: 1, height: 2), CGRect(x: 1, y: 2, width: 3, height: 4),
+        ]
+        for value in innermost {
+            XCTAssertNoThrow(try JSONValue.converting(arrays(limit - 1, around: value)), "\(type(of: value))")
+            assertFails("nested more than 64 levels deep") {
+                _ = try JSONValue.converting(self.arrays(limit, around: value))
+            }
+        }
+        XCTAssertNoThrow(try JSONValue.converting(objectsAtTheLimit))
+        XCTAssertNoThrow(try JSONValue.converting(dictionariesAtTheLimit))
+        assertFails("nested more than 64 levels deep") { _ = try JSONValue.converting(objects) }
+        assertFails("nested more than 64 levels deep") { _ = try JSONValue.converting(dictionaries) }
+        // An optional around a container is not a level.
+        let wrapped: [Int]?? = [1]
+        XCTAssertNoThrow(try JSONValue.converting(arrays(limit - 1, around: wrapped as Any)))
+        assertFails("nested more than 64 levels deep") {
+            _ = try JSONValue.converting(self.arrays(limit, around: wrapped as Any))
+        }
+    }
+
+    /// A value that already is a `JSONValue` is held to the same limit, alone and inside other
+    /// containers.
+    func testNestingIsLimitedForAValueThatIsAlreadyJSON() throws {
+        let limit = JSONValue.maximumDepth
+        func made(_ levels: Int, around innermost: JSONValue) -> JSONValue {
+            var value = innermost
+            for _ in 0..<levels {
+                value = .array([value])
+            }
+            return value
+        }
+        for innermost in [JSONValue.array([]), .object([:]), .object(["k": .null])] {
+            XCTAssertEqual(try JSONValue.converting(made(limit - 1, around: innermost)), made(limit - 1, around: innermost))
+            assertFails("nested more than 64 levels deep") {
+                _ = try JSONValue.converting(made(limit, around: innermost))
+            }
+        }
+        var objects = JSONValue.object([:])
+        for _ in 0..<limit {
+            objects = .object(["k": objects])
+        }
+        assertFails("the value at $.k.k") { _ = try JSONValue.converting(objects) }
+        // Half outside, half already converted: the levels add up.
+        XCTAssertNoThrow(try JSONValue.converting(arrays(limit / 2, around: made(limit / 2 - 1, around: .array([])))))
+        assertFails("nested more than 64 levels deep") {
+            _ = try JSONValue.converting(self.arrays(limit / 2, around: made(limit / 2, around: .array([]))))
+        }
+    }
+
+    /// The same limit on the path a probe takes.
+    func testARecordNestedTooDeeplyIsRejected() throws {
+        let r = Recorder(probeID: "M/A/p")
+        assertFails("record(\"deep\"): the value at $") {
+            try r.checkedRecord("deep", self.arrays(JSONValue.maximumDepth, around: [Any]()))
+        }
+        assertFails("nested more than 64 levels deep") {
+            try r.checkedRecord("deep", self.arrays(JSONValue.maximumDepth, around: [Any]()))
+        }
+        try r.checkedRecord("deep", arrays(JSONValue.maximumDepth - 1, around: [Any]()))
     }
 }
