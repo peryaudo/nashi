@@ -12,5 +12,7 @@ let package = Package(
         .testTarget(name: "NashiRuntimeTests", dependencies: ["NashiRuntime"]),
         .target(name: "ProbeKit", path: "conformance/ProbeKit/Sources"),
         .testTarget(name: "ProbeKitTests", dependencies: ["ProbeKit"], path: "conformance/ProbeKit/Tests"),
+        .target(name: "OracleHostCore", dependencies: ["ProbeKit"], path: "oracle/OracleHost/Sources/Core"),
+        .testTarget(name: "OracleHostCoreTests", dependencies: ["OracleHostCore", "ProbeKit"], path: "oracle/OracleHost/Tests"),
     ]
 )

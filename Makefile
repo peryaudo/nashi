@@ -7,7 +7,7 @@ build:
 
 # The suites named here must be seen passing in the build log: a test target that dropped out of
 # Package.swift would otherwise go unnoticed, as ProbeKit's did.
-TEST_SUITES = UnimplementedTests JSONValueTests ProbeRunLoopTests RecorderTests RegistryTests SnapshotTests VirtualClockTests
+TEST_SUITES = UnimplementedTests JSONValueTests ProbeRunLoopTests RecorderTests RegistryTests SnapshotTests VirtualClockTests HostPlanTests HostRunTests
 
 test:
 	@out=$$(harness/build-request --test); status=$$?; printf '%s\n' "$$out"; [ $$status -eq 0 ] || exit $$status; \
@@ -28,6 +28,7 @@ lint:
 	tools/readme-check
 	python3 harness/tests/test_merge_request.py
 	python3 harness/tests/test_workflow_merge.py
+	python3 oracle/OracleHost/pytests/test_run.py
 	@for f in tools/* harness/* .claude/hooks/*; do \
 		[ -f "$$f" ] || continue; \
 		if head -1 "$$f" | grep -q '^#!' && [ ! -x "$$f" ]; then echo "lint: $$f has a shebang but is not executable"; exit 1; fi; \
