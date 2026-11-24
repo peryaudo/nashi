@@ -12,7 +12,8 @@ import re
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-CITATION = re.compile(r"`harness/CYCLE\.md`\s+steps?\s+(\d+)")
+# A citation and all the numbers it lists: "step 7", "steps 7 and 5", "steps 5, 6 and 7", "step 7-9".
+CITATION = re.compile(r"`harness/CYCLE\.md`\s+steps?\s+(\d+(?:(?:\s*(?:,|-|\u2013|\band\b|\bor\b|\bto\b|\bthrough\b))+\s*\d+)*)")
 # What the step R53 cites must contain: the status, the way to submit again, and the bound.
 REFUSAL_PROCEDURE = ("harness/merge-request --json", "last three merge-log lines", "stop retrying")
 
@@ -48,12 +49,17 @@ def rule(rulebook, name):
     return lines[0]
 
 
+def cited_steps(text):
+    """Every step number the citations in the text name, in order, as strings."""
+    return [number for listed in CITATION.findall(text) for number in re.findall(r"\d+", listed)]
+
+
 def problems(rulebook, cycle):
     """What is wrong with the rulebook's citations of cycle steps; empty when nothing is."""
     known = steps(cycle)
     wrong = ["RULEBOOK.md cites harness/CYCLE.md step %s, which does not exist" % number
-             for number in CITATION.findall(rulebook) if int(number) not in known]
-    cited = CITATION.findall(rule(rulebook, "R53"))
+             for number in cited_steps(rulebook) if int(number) not in known]
+    cited = cited_steps(rule(rulebook, "R53"))
     target = refusal_step(cycle)
     if cited != [str(target)]:
         wrong.append("R53 cites harness/CYCLE.md step(s) %r for a merge-request refusal; that procedure is step %d"
@@ -72,10 +78,10 @@ class RulebookCycleStepTest(unittest.TestCase):
     def test_r53_cites_a_step_for_the_refusal_it_names(self):
         r53 = rule(self.rulebook, "R53")
         self.assertIn("a refusal by `harness/merge-request`", r53)
-        self.assertEqual(len(CITATION.findall(r53)), 1)
+        self.assertEqual(len(cited_steps(r53)), 1)
 
     def test_the_cited_step_holds_the_procedure_and_the_bound(self):
-        number = int(CITATION.findall(rule(self.rulebook, "R53"))[0])
+        number = int(cited_steps(rule(self.rulebook, "R53"))[0])
         entry = re.search(r"(?ms)^   - `refused` .*?(?=^   - )", steps(self.cycle)[number])
         self.assertIsNotNone(entry)
         text = " ".join(entry.group(0).split())
@@ -103,10 +109,35 @@ class RulebookCycleStepTest(unittest.TestCase):
     def test_r53_without_a_citation_or_with_two_is_reported(self):
         r53 = rule(self.rulebook, "R53")
         target = refusal_step(self.cycle)
+        other = 1 if target != 1 else 2
+        expected = "R53 cites harness/CYCLE.md step(s) %%r for a merge-request refusal; that procedure is step %d" % target
         none = self.rulebook.replace(r53, CITATION.sub("the cycle procedure", r53))
-        self.assertEqual(len(problems(none, self.cycle)), 1)
-        two = self.rulebook.replace(r53, r53 + " See also `harness/CYCLE.md` step %d." % (1 if target != 1 else 2))
-        self.assertEqual(len(problems(two, self.cycle)), 1)
+        self.assertNotEqual(none, self.rulebook)
+        self.assertEqual(problems(none, self.cycle), [expected % []])
+        two = self.rulebook.replace(r53, r53 + " See also `harness/CYCLE.md` step %d." % other)
+        self.assertEqual(problems(two, self.cycle), [expected % [str(target), str(other)]])
+
+    def test_r53_citing_the_refusal_step_among_several_is_reported(self):
+        r53 = rule(self.rulebook, "R53")
+        target = refusal_step(self.cycle)
+        other = 1 if target != 1 else 2
+        missing = len(steps(self.cycle)) + 1
+        expected = "R53 cites harness/CYCLE.md step(s) %%r for a merge-request refusal; that procedure is step %d" % target
+        absent = "RULEBOOK.md cites harness/CYCLE.md step %d, which does not exist" % missing
+        cases = [
+            ("steps %d and %d" % (target, other), [target, other], []),
+            ("steps %d and %d" % (other, target), [other, target], []),
+            ("steps %d, %d and %d" % (target, other, target), [target, other, target], []),
+            ("steps %d or %d" % (target, other), [target, other], []),
+            ("steps %d and %d" % (target, missing), [target, missing], [absent]),
+            ("step %d-%d" % (target, missing), [target, missing], [absent]),
+            ("steps %d to %d" % (target, missing), [target, missing], [absent]),
+        ]
+        for wording, numbers, before in cases:
+            plural = self.rulebook.replace(r53, CITATION.sub("`harness/CYCLE.md` " + wording, r53))
+            self.assertNotEqual(plural, self.rulebook, wording)
+            self.assertIn("`harness/CYCLE.md` " + wording + " (", plural, wording)
+            self.assertEqual(problems(plural, self.cycle), before + [expected % [str(n) for n in numbers]], wording)
 
     def test_renumbered_steps_move_the_target(self):
         target = refusal_step(self.cycle)
