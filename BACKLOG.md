@@ -31,18 +31,19 @@ Only the section of the current milestone is read. Order is priority.
 - [ ] task M1/target-apps paths=tools/clone-apps -- clone the 20 TARGET_APPS at pinned commits into apps/<name>/src (gitignored), record the commits in apps/PINS.json (§9.2)
 - [ ] task M1/api-usage paths=tools/api-usage -- tally imports and member references with swift-syntax; per-app counts of @objc, #selector, #if os(iOS), ObjC sources; write docs/api-usage.md (§9.1 M1)
 - [ ] task M1/judge-hardening paths=tools/lint-integrity,tools/license-check,harness/build-daemon,harness/oracle-daemon -- lint-integrity: public init/subscript/operator/extension members against api-docs, a check for silent stubs (§2.3.2), block comments in the excuse check; license-check: .package(name:url:), .package(path:), linked libraries, license file versus declared license; tests for each
-- [ ] area Foundation/IndexSet trial -- value-type Foundation probes, part of the M1 set of 300; trial run of area-loop on 3 small areas (§4.6, §9.1 M1)
-- [ ] area Foundation/URLComponents trial
-- [ ] area Foundation/Measurement trial
-- [ ] area Foundation/String
-- [ ] area Foundation/Data
-- [ ] area Foundation/Date
-- [ ] area Foundation/Calendar
-- [ ] area Foundation/DateFormatter
-- [ ] area Foundation/NumberFormatter
-- [ ] area Foundation/JSONEncoder
-- [ ] area Foundation/JSONDecoder
-- [ ] area Foundation/URL
-- [ ] area Foundation/ISO8601DateFormatter
-- [ ] area Foundation/PropertyListEncoder
+- [ ] task M1/baseline-gate paths=tools/conform,tools/comparator/**,tools/next-work,harness/merge-request,.claude/workflows/area-loop.js,harness/tests/** -- ADR-0018, PROMPT_AMENDMENTS item 24: `tools/conform --gate --holdout --baseline --filter <area>` (exit 0 only with at least one public and one holdout probe, a golden and a Linux result for every non-quarantined probe, pass rates within 10 points, ratchet holding; FAIL and TRAP allowed and written to STATUS.json, never to PASSING.txt; refused when Package.swift has a target named as the area's module); `harness/merge-request --baseline` passes it on; `tools/next-work` returns `baseline: true` for a BACKLOG line with the flag `baseline`; `area-loop` for such an item runs no implementer, gives the reviewer the spec and probe commits, lets the fixer apply only findings a spec author may apply (probes are fixed by a spec-author role and sent to the oracle again, never by the fixer), merges with `--baseline`, and returns the failing public probe ids in its result; a retried item whose spec and golden commits are already in the shard continues from them instead of writing them again; tests for each
+- [ ] area Foundation/IndexSet trial baseline -- value-type Foundation probes, part of the M1 set of 300; trial run of area-loop on 3 small areas (§4.6, §9.1 M1)
+- [ ] area Foundation/URLComponents trial baseline
+- [ ] area Foundation/Measurement trial baseline
+- [ ] area Foundation/String baseline
+- [ ] area Foundation/Data baseline
+- [ ] area Foundation/Date baseline
+- [ ] area Foundation/Calendar baseline
+- [ ] area Foundation/DateFormatter baseline
+- [ ] area Foundation/NumberFormatter baseline
+- [ ] area Foundation/JSONEncoder baseline
+- [ ] area Foundation/JSONDecoder baseline
+- [ ] area Foundation/URL baseline
+- [ ] area Foundation/ISO8601DateFormatter baseline
+- [ ] area Foundation/PropertyListEncoder baseline
 - [ ] task M1/judge-verification paths=tools/conform,conformance/** -- prove the judges: all probes agree over 3 Mac runs, 10 deliberately broken implementations are each detected as FAIL, a deliberately broken probe is detected as a ratchet violation (§9.1 M1)
