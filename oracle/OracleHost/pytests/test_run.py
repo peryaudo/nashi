@@ -1,0 +1,770 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Tests of oracle/run.sh (PROMPT.md §7.2) against stand-ins for the Mac's tools.
+
+Every test starts the real oracle/run.sh on a tree of its own, with fake_tools.py standing in
+for xcrun, xcodebuild, sw_vers, and codesign. What is expected is what
+oracle/OracleHost/README.md and tools/comparator/README.md say, not what run.py does.
+"""
+import copy
+import hashlib
+import json
+import os
+import plistlib
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+RUN = os.path.join(REPO, "oracle", "run.sh")
+
+RUNTIME = "com.apple.CoreSimulator.SimRuntime.iOS-26-2"
+DEVICE_TYPE = "com.apple.CoreSimulator.SimDeviceType.iPhone-17"
+DEVICE_NAME = "Nashi-Oracle-iPhone-17"
+REGULAR = b"regular font bytes"
+BOLD = b"bold font bytes"
+PIN = {
+    "pinned_on": "2026-11-23",
+    "xcode": {"version": "26.3", "build": "17C529"},
+    "macos": {"version": "15.7.4", "build": "24G517"},
+    "oracle_swift": "6.2.4",
+    "runtime": {"name": "iOS 26.2", "version": "26.2", "build": "23C54", "identifier": RUNTIME},
+    "device": {"name": "iPhone 17", "identifier": DEVICE_TYPE, "simulator_name": DEVICE_NAME},
+    "locale": "en_US_POSIX",
+    "timezone": "UTC",
+    "linux_swift": "6.4.3",
+    "test_fonts": {
+        "family": "Test",
+        "regular": {"file": "conformance/fonts/Test-Regular.ttf", "sha256": hashlib.sha256(REGULAR).hexdigest()},
+        "bold": {"file": "conformance/fonts/Test-Bold.ttf", "sha256": hashlib.sha256(BOLD).hexdigest()},
+    },
+}
+MACHINE = {
+    "xcodebuild": "Xcode 26.3\nBuild version 17C529",
+    "macos_version": "15.7.4",
+    "macos_build": "24G517",
+    "swift": "swift-driver version: 1.127 Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0",
+    "runtimes": [
+        {"identifier": "com.apple.CoreSimulator.SimRuntime.iOS-18-6", "name": "iOS 18.6", "version": "18.6", "buildversion": "22G86", "isAvailable": True},
+        {"identifier": RUNTIME, "name": "iOS 26.2", "version": "26.2", "buildversion": "23C54", "isAvailable": True},
+    ],
+    "devicetypes": [
+        {"identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro", "name": "iPhone 17 Pro"},
+        {"identifier": DEVICE_TYPE, "name": "iPhone 17"},
+    ],
+    "devices": {RUNTIME: [{"udid": "OTHER-1", "name": "iPhone 17", "state": "Shutdown", "isAvailable": True, "deviceTypeIdentifier": DEVICE_TYPE}]},
+}
+DEDICATED = {"udid": "DEDICATED-1", "name": DEVICE_NAME, "state": "Shutdown", "isAvailable": True, "deviceTypeIdentifier": DEVICE_TYPE}
+STATUSES = {"golden", "quarantined", "build_error", "crash", "timeout", "error"}
+HELD = "hold" + "out"
+
+
+def document(identifier, digest, value, keys=()):
+    """The result document the stand-in host writes, as tools/comparator/README.md describes it."""
+    return (json.dumps({"probe": identifier, "schema": 1, "source_sha256": digest, "screenshots": list(keys),
+                        "records": [{"key": "v", "kind": "value", "value": value}]}, indent=2, sort_keys=True) + "\n").encode()
+
+
+class OracleRunCase(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="nashi-oracle-test-")
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.root = os.path.join(self.tmp, "root")
+        self.out = os.path.join(self.tmp, "out")
+        self.work = os.path.join(self.tmp, "work")
+        self.state = os.path.join(self.tmp, "state")
+        self.bin = os.path.join(self.tmp, "bin")
+        for directory in (self.out, self.state, self.bin, os.path.join(self.root, "tools"), os.path.join(self.root, "oracle"),
+                          os.path.join(self.root, "api-docs"), os.path.join(self.root, "conformance", "probes"),
+                          os.path.join(self.root, "conformance", HELD), os.path.join(self.root, "conformance", "fonts"),
+                          os.path.join(self.root, "conformance", "ProbeKit", "Sources")):
+            os.makedirs(directory)
+        shutil.copy(os.path.join(REPO, "tools", "gen-registry"), os.path.join(self.root, "tools", "gen-registry"))
+        self.write("conformance/ProbeKit/Sources/Recorder.swift", b"// ProbeKit\n")
+        self.write("conformance/fonts/Test-Regular.ttf", REGULAR)
+        self.write("conformance/fonts/Test-Bold.ttf", BOLD)
+        self.write("api-docs/UIKit.json", json.dumps({"symbols": [
+            {"name": "UIView", "kind": "class"}, {"name": "UIView.frame", "kind": "property"}, {"name": "UILabel", "kind": "class"},
+            {"name": "CGRect", "kind": "struct"}]}).encode())
+        self.pin = copy.deepcopy(PIN)
+        self.machine = copy.deepcopy(MACHINE)
+        self.sources = {}
+        for name in ("xcrun", "xcodebuild", "sw_vers", "codesign"):
+            path = os.path.join(self.bin, name)
+            with open(path, "w") as f:
+                f.write("#!/bin/sh\nexec '%s' '%s' %s \"$@\"\n" % (sys.executable, os.path.join(HERE, "fake_tools.py"), name))
+            os.chmod(path, 0o755)
+
+    def write(self, relative, data):
+        path = os.path.join(self.root, relative)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "wb") as f:
+            f.write(data)
+
+    def probe(self, identifier, held=False):
+        source = ("import ProbeKit\nfunc probe_%s(_ r: Recorder) { r.record(\"v\", 1) }\n" % identifier.replace("/", "_")).encode()
+        self.write("conformance/%s/%s.swift" % (HELD if held else "probes", identifier), source)
+        self.sources[identifier] = hashlib.sha256(source).hexdigest()
+        return identifier
+
+    def run_oracle(self, *arguments, write_pin=True):
+        if write_pin:
+            self.write("oracle/ORACLE_ENV.json", json.dumps(self.pin, indent=2).encode())
+        with open(os.path.join(self.state, "machine.json"), "w") as f:
+            json.dump(self.machine, f)
+        environment = dict(os.environ)
+        environment["PATH"] = self.bin + os.pathsep + environment["PATH"]
+        environment["FAKE_ORACLE"] = self.state
+        environment.pop("SIMCTL_CHILD_TZ", None)
+        done = subprocess.run([RUN, "--root", self.root, "--out", self.out, "--work", self.work] + list(arguments),
+                              stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=environment, timeout=120)
+        self.stderr = done.stderr.decode()
+        try:
+            self.report = json.loads(done.stdout.decode())
+        except ValueError:
+            self.fail("no report on standard output (status %d): %r\n%s" % (done.returncode, done.stdout[:500], self.stderr))
+        self.assertEqual(self.report["report"], 1)
+        self.assertEqual(self.report["exit"], done.returncode)
+        self.assertEqual([p["id"] for p in self.report["probes"]], sorted(p["id"] for p in self.report["probes"]))
+        for entry in self.report["probes"]:
+            self.assertIn(entry["status"], STATUSES)
+            self.assertEqual("golden" in entry, entry["status"] == "golden")
+        if os.path.isdir(self.work):
+            with open(os.path.join(self.work, "report.json")) as f:
+                self.assertEqual(json.load(f), self.report)
+        return done.returncode
+
+    def entry(self, identifier):
+        found = [p for p in self.report["probes"] if p["id"] == identifier]
+        self.assertEqual(len(found), 1, self.report)
+        return found[0]
+
+    def statuses(self):
+        return {p["id"]: p["status"] for p in self.report["probes"]}
+
+    def calls(self, *prefix):
+        try:
+            with open(os.path.join(self.state, "calls.jsonl")) as f:
+                calls = [json.loads(line) for line in f]
+        except FileNotFoundError:
+            return []
+        return [c for c in calls if [c["tool"]] + c["args"][:len(prefix) - 1] == list(prefix)]
+
+    def launches(self):
+        return self.calls("xcrun", "simctl", "launch")
+
+    def builds(self):
+        return self.calls("xcrun", "--sdk", "iphonesimulator", "swiftc")
+
+    def written(self):
+        """Every file below --out, as relative paths."""
+        found = []
+        for base, _, files in os.walk(self.out):
+            found.extend(os.path.relpath(os.path.join(base, name), self.out) for name in files)
+        return sorted(found)
+
+    def golden(self, identifier, held=False):
+        return os.path.join("conformance", "goldens", "_" + HELD if held else "", identifier + ".json")
+
+    def quarantine_lines(self):
+        with open(os.path.join(self.out, "conformance", "quarantine.txt")) as f:
+            return f.read().splitlines()
+
+    def reset(self):
+        """A machine and an output tree on which nothing has run yet."""
+        for path in (self.out, self.state):
+            shutil.rmtree(path)
+            os.makedirs(path)
+
+    def assert_nothing_ran(self):
+        self.assertEqual(self.builds(), [])
+        self.assertEqual(self.calls("xcrun", "simctl", "create"), [])
+        self.assertEqual(self.calls("xcrun", "simctl", "install"), [])
+        self.assertEqual(self.launches(), [])
+        self.assertEqual(self.written(), [])
+
+
+class Goldens(OracleRunCase):
+    def test_three_agreeing_runs_make_goldens_in_both_sets(self):
+        a = self.probe("Foundation/Data/count")
+        b = self.probe("Foundation/Data/kept", held=True)
+        self.probe("Foundation/Data/not_asked")
+        status = self.run_oracle(b, a)
+        self.assertEqual(status, 0, self.stderr)
+        self.assertEqual(self.statuses(), {a: "golden", b: "golden"})
+        self.assertEqual(self.written(), sorted([self.golden(a), self.golden(b, held=True)]))
+        for identifier, held in ((a, False), (b, True)):
+            with open(os.path.join(self.out, self.golden(identifier, held)), "rb") as f:
+                self.assertEqual(f.read(), document(identifier, self.sources[identifier], 1))
+            entry = self.entry(identifier)
+            self.assertEqual(entry["golden"], self.golden(identifier, held))
+            self.assertEqual(entry["holdout"], held)
+            self.assertEqual(entry["source_sha256"], self.sources[identifier])
+        with open(os.path.join(self.root, "oracle", "ORACLE_ENV.json"), "rb") as f:
+            self.assertEqual(self.report["oracle_env_sha256"], hashlib.sha256(f.read()).hexdigest())
+        self.assertIsNone(self.report["error"])
+        self.assertEqual(len(self.launches()), 3)
+        with open(os.path.join(self.state, "counts.json")) as f:
+            self.assertEqual(json.load(f), {a: 3, b: 3})
+
+    def test_the_host_is_launched_in_the_pinned_locale_and_time_zone(self):
+        a = self.probe("Foundation/Data/count")
+        self.assertEqual(self.run_oracle(a), 0, self.stderr)
+        for call in self.launches():
+            arguments = call["args"]
+            self.assertEqual(arguments[arguments.index("-AppleLocale") + 1], "en_US_POSIX")
+            self.assertEqual(arguments[arguments.index("-AppleLanguages") + 1], "(en)")
+            self.assertEqual(call["tz"], "UTC")
+            self.assertEqual(arguments[4:6], ["FAKE-0000-0002", "dev.nashi.OracleHost"])
+
+    def test_the_app_is_built_for_the_pinned_runtime_with_fonts_and_class_names(self):
+        a = self.probe("Foundation/Data/count")
+        self.assertEqual(self.run_oracle(a), 0, self.stderr)
+        builds = self.builds()
+        self.assertEqual(len(builds), 2)
+        for call in builds:
+            target = call["args"][call["args"].index("-target") + 1]
+            self.assertRegex(target, r"\A(arm64|x86_64)-apple-ios26\.2-simulator\Z")
+            self.assertEqual(call["args"][call["args"].index("-swift-version") + 1], "6")
+        self.assertIn(os.path.join(self.root, "conformance", "ProbeKit", "Sources", "Recorder.swift"), builds[0]["args"])
+        sources = [a for a in builds[1]["args"] if a.endswith(".swift")]
+        self.assertEqual(sorted(os.path.basename(s) for s in sources), ["HostRun.swift", "RegisteredProbes.swift", "count.swift", "main.swift"])
+        installed = os.path.join(self.state, "installed")
+        with open(os.path.join(installed, "Info.plist"), "rb") as f:
+            info = plistlib.load(f)
+        self.assertEqual(info["CFBundleExecutable"], "OracleHost")
+        self.assertEqual(info["MinimumOSVersion"], "26.2")
+        self.assertEqual(info["UIAppFonts"], ["Test-Regular.ttf", "Test-Bold.ttf"])
+        with open(os.path.join(installed, "Test-Bold.ttf"), "rb") as f:
+            self.assertEqual(f.read(), BOLD)
+        with open(os.path.join(installed, "public-classes.txt")) as f:
+            self.assertEqual(f.read(), "UILabel\nUIView\n")
+        self.assertEqual(len(self.calls("codesign")), 1)
+
+    def test_the_staged_source_is_the_source_that_was_hashed(self):
+        a = self.probe("Foundation/Data/count")
+        self.assertEqual(self.run_oracle(a), 0, self.stderr)
+        with open(os.path.join(self.work, "stage", "conformance", "probes", a + ".swift"), "rb") as f:
+            self.assertEqual(hashlib.sha256(f.read()).hexdigest(), self.sources[a])
+        with open(os.path.join(self.out, self.golden(a))) as f:
+            self.assertEqual(json.load(f)["source_sha256"], self.sources[a])
+
+    def test_ids_come_from_the_file_too(self):
+        a = self.probe("Foundation/Data/count")
+        b = self.probe("Foundation/Data/other")
+        listed = os.path.join(self.tmp, "ids.txt")
+        with open(listed, "w") as f:
+            f.write("%s\n\n" % b)
+        self.assertEqual(self.run_oracle("--ids-file", listed, a), 0, self.stderr)
+        self.assertEqual(self.statuses(), {a: "golden", b: "golden"})
+
+    def test_a_golden_replaces_the_one_of_an_earlier_run(self):
+        a = self.probe("Foundation/Data/count")
+        path = os.path.join(self.out, self.golden(a))
+        os.makedirs(os.path.dirname(path))
+        with open(path, "w") as f:
+            f.write("old")
+        self.assertEqual(self.run_oracle(a), 0, self.stderr)
+        with open(path, "rb") as f:
+            self.assertEqual(f.read(), document(a, self.sources[a], 1))
+        self.assertEqual(os.listdir(os.path.dirname(path)), ["count.json"])
+
+    def test_screenshots_stay_out_of_the_tree_of_goldens(self):
+        a = self.probe("UIKit/View/shot")
+        self.machine["probes"] = {a: {"screenshots": ["whole", "part.1"]}}
+        self.assertEqual(self.run_oracle(a), 0, self.stderr)
+        self.assertEqual(self.entry(a)["screenshots"], ["shots/UIKit/View/shot/whole.png", "shots/UIKit/View/shot/part.1.png"])
+        with open(os.path.join(self.work, "shots", "UIKit", "View", "shot", "whole.png"), "rb") as f:
+            self.assertEqual(f.read(), b"\x89PNG\r\n\x1a\nwhole run 1")
+        self.assertEqual(self.written(), [self.golden(a)])
+        with open(os.path.join(self.out, self.golden(a)), "rb") as f:
+            self.assertEqual(f.read(), document(a, self.sources[a], 1, ["whole", "part.1"]))
+
+
+class Quarantine(OracleRunCase):
+    def test_a_run_that_differs_quarantines_and_makes_no_golden(self):
+        for values in ([1, 1, 2], [1, 2, 1], [2, 1, 1], [1, 1.0, 1]):
+            with self.subTest(values=values):
+                self.reset()
+                a = self.probe("Foundation/Data/flaky")
+                b = self.probe("Foundation/Data/steady")
+                self.machine["probes"] = {a: {"values": values}}
+                self.assertEqual(self.run_oracle(a, b), 1, self.stderr)
+                self.assertEqual(self.statuses(), {a: "quarantined", b: "golden"})
+                self.assertEqual(self.written(), sorted([self.golden(b), "conformance/quarantine.txt"]))
+                self.assertEqual(self.quarantine_lines(), ["Foundation/Data/flaky oracle: 3 runs did not agree"])
+
+    def test_the_line_is_appended_once_and_after_what_is_there(self):
+        a = self.probe("Foundation/Data/flaky")
+        b = self.probe("Foundation/Data/listed")
+        self.machine["probes"] = {a: {"values": [1, 2, 3]}, b: {"values": [1, 2, 3]}}
+        os.makedirs(os.path.join(self.out, "conformance"))
+        with open(os.path.join(self.out, "conformance", "quarantine.txt"), "w") as f:
+            f.write("# kept\nFoundation/Data/listed an earlier note")
+        self.assertEqual(self.run_oracle(a, b), 1, self.stderr)
+        expected = ["# kept", "Foundation/Data/listed an earlier note", "Foundation/Data/flaky oracle: 3 runs did not agree"]
+        self.assertEqual(self.quarantine_lines(), expected)
+        self.assertEqual(self.statuses(), {a: "quarantined", b: "quarantined"})
+        os.remove(os.path.join(self.state, "counts.json"))  # the stand-in's count of runs, so that the runs differ again
+        self.assertEqual(self.run_oracle(a, b), 1, self.stderr)
+        self.assertEqual(self.quarantine_lines(), expected)
+
+    def test_a_quarantine_list_that_is_not_a_regular_file_stops_before_any_golden(self):
+        def link(path):
+            os.symlink(os.path.join(self.tmp, "elsewhere.txt"), path)
+
+        def twin(path):
+            with open(os.path.join(os.path.dirname(path), "Quarantine.TXT"), "w") as f:
+                f.write("")
+
+        for make in (link, os.mkfifo, os.mkdir, twin):
+            with self.subTest(entry=make.__name__):
+                self.reset()
+                a = self.probe("Foundation/Data/flaky")
+                b = self.probe("Foundation/Data/steady")
+                self.machine["probes"] = {a: {"values": [1, 2, 3]}}
+                os.makedirs(os.path.join(self.out, "conformance"))
+                path = os.path.join(self.out, "conformance", "quarantine.txt")
+                make(path)
+                self.assertEqual(self.run_oracle(a, b), 4, self.stderr)
+                self.assertIn("quarantine", self.report["error"])
+                self.assertFalse(os.path.exists(os.path.join(self.out, "conformance", "goldens")))
+                self.assertFalse(os.path.exists(os.path.join(self.tmp, "elsewhere.txt")))
+                self.assertNotIn("golden", self.statuses().values())
+
+
+class ProbesThatFail(OracleRunCase):
+    def test_a_crash_gets_no_golden_and_its_log_and_spares_the_others(self):
+        for run in (1, 2, 3):
+            with self.subTest(run=run):
+                self.reset()
+                a = self.probe("Foundation/Data/a_first")
+                b = self.probe("Foundation/Data/b_crash")
+                c = self.probe("Foundation/Data/c_last")
+                self.machine["probes"] = {b: {"crash_on": [run]}}
+                self.assertEqual(self.run_oracle(a, b, c), 1, self.stderr)
+                self.assertEqual(self.statuses(), {a: "golden", b: "crash", c: "golden"})
+                self.assertEqual(self.written(), sorted([self.golden(a), self.golden(c)]))
+                detail = self.entry(b)["detail"]
+                self.assertIn("ProbeKit: boom in Foundation/Data/b_crash", detail)
+                self.assertTrue(detail.startswith("OracleHost: start Foundation/Data/b_crash"), detail)
+                self.assertNotIn("a_first", detail)
+                # One more launch for the probes after the crash; the crashed probe is not run again.
+                self.assertEqual(len(self.launches()), 4)
+                with open(os.path.join(self.state, "counts.json")) as f:
+                    self.assertEqual(json.load(f), {a: 3, b: run, c: 3})
+
+    def test_a_timeout_gets_no_golden(self):
+        a = self.probe("Foundation/Data/a_slow")
+        b = self.probe("Foundation/Data/b_fine")
+        self.machine["probes"] = {a: {"timeout_on": [2]}}
+        self.assertEqual(self.run_oracle("--timeout", "2.5", a, b), 1, self.stderr)
+        self.assertEqual(self.statuses(), {a: "timeout", b: "golden"})
+        self.assertIn("2.5 seconds", self.entry(a)["detail"])
+        self.assertEqual(self.written(), [self.golden(b)])
+        with open(os.path.join(self.state, "container", "Documents", "oracle", "plan.json")) as f:
+            plan = json.load(f)
+        self.assertEqual(plan["plan"], 1)
+        self.assertEqual(plan["timeout_seconds"], 2.5)
+        self.assertEqual((plan["locale"], plan["timezone"]), ("en_US_POSIX", "UTC"))
+        self.assertRegex(plan["run"], r"\A[A-Za-z0-9_-]+\Z")
+        self.assertEqual(plan["probes"], [{"id": b, "source_sha256": self.sources[b]}])
+
+    def test_a_done_line_that_was_not_finished_is_not_a_result(self):
+        a = self.probe("Foundation/Data/cut")
+        self.machine["probes"] = {a: {"unfinished_done_on": [3]}}
+        self.assertEqual(self.run_oracle(a), 1, self.stderr)
+        self.assertEqual(self.statuses(), {a: "crash"})
+        self.assertEqual(self.written(), [])
+
+    def test_a_host_that_dies_between_probes_is_launched_again(self):
+        a = self.probe("Foundation/Data/a_first")
+        b = self.probe("Foundation/Data/b_last")
+        self.machine["probes"] = {a: {"die_after_on": [1]}}
+        self.assertEqual(self.run_oracle(a, b), 0, self.stderr)
+        self.assertEqual(len(self.launches()), 4)
+
+    def test_a_build_error_goes_back_with_its_diagnostics(self):
+        a = self.probe("Foundation/Data/a_wrong")
+        b = self.probe("Foundation/Data/b_right")
+        c = self.probe("Foundation/Data/c_untyped", held=True)
+        self.machine["build_errors"] = {a: "cannot find 'y' in scope"}
+        self.machine["table_errors"] = {c: "cannot convert value of type '(Recorder) async -> ()'"}
+        self.machine["warnings"] = {b: "variable was never used"}
+        self.assertEqual(self.run_oracle(a, b, c), 1, self.stderr)
+        self.assertEqual(self.statuses(), {a: "build_error", b: "golden", c: "build_error"})
+        detail = self.entry(a)["detail"]
+        self.assertIn("a_wrong.swift:3:9: error: cannot find 'y' in scope", detail)
+        self.assertIn("note: declared here", detail)
+        self.assertIn("let x = y", detail)
+        self.assertNotIn("c_untyped", detail)
+        self.assertIn("RegisteredProbes.swift", self.entry(c)["detail"])
+        self.assertIn("cannot convert value", self.entry(c)["detail"])
+        self.assertEqual(self.written(), [self.golden(b)])
+        # ProbeKit once, the host with all three, the host again with the one that compiles.
+        builds = self.builds()
+        self.assertEqual(len(builds), 3)
+        last = [os.path.basename(a) for a in builds[2]["args"] if "/stage/conformance/" in a]
+        self.assertEqual(last, ["b_right.swift"])
+        with open(os.path.join(self.work, "stage", "RegisteredProbes.swift")) as f:
+            table = f.read()
+        self.assertIn("probe_Foundation_Data_b_right", table)
+        self.assertNotIn("a_wrong", table)
+        self.assertNotIn("c_untyped", table)
+        with open(os.path.join(self.state, "counts.json")) as f:
+            self.assertEqual(json.load(f), {b: 3})
+
+    def test_when_no_probe_builds_nothing_is_launched(self):
+        a = self.probe("Foundation/Data/a_wrong")
+        self.machine["build_errors"] = {a: "cannot find 'y' in scope"}
+        self.assertEqual(self.run_oracle(a), 1, self.stderr)
+        self.assertEqual(self.statuses(), {a: "build_error"})
+        self.assertEqual(self.launches(), [])
+        self.assertEqual(self.calls("xcrun", "simctl", "create"), [])
+
+    def test_an_error_that_is_about_no_probe_ends_the_run(self):
+        a = self.probe("Foundation/Data/count")
+        for key in ("host_error", "probekit_error"):
+            with self.subTest(key=key):
+                self.machine = copy.deepcopy(MACHINE)
+                self.machine[key] = "cannot find type 'Recorder' in scope"
+                self.assertEqual(self.run_oracle(a), 4, self.stderr)
+                self.assertIn("cannot find type 'Recorder'", self.report["error"])
+                self.assertEqual(self.statuses(), {a: "error"})
+                self.assertEqual(self.launches(), [])
+                self.assertEqual(self.written(), [])
+
+    def test_a_document_that_is_not_the_probes_result_is_an_error(self):
+        wrong = {
+            "another probe": {"replace": ["Foundation/Data/odd", "Foundation/Data/other"]},
+            "another schema": {"replace": ['"schema": 1', '"schema": 2']},
+            "a boolean schema": {"replace": ['"schema": 1', '"schema": true']},
+            "another source": {"replace": ['"source_sha256": "', '"source_sha256": "0']},
+            "no records": {"raw": '{"probe": "Foundation/Data/odd", "schema": 1, "records": []}\n'},
+            "a key twice": {"replace": ['"schema": 1', '"schema": 1, "schema": 1']},
+            "not JSON": {"raw": "{\n"},
+            "NaN": {"replace": ['"value": 1', '"value": NaN']},
+            "not an object": {"raw": "[]\n"},
+            "no final newline": {"raw": '{"probe": "Foundation/Data/odd"}'},
+            "a trap": {"replace": ['"schema": 1', '"schema": 1, "status": "trap"']},
+            "a screenshot path": {"replace": ['"screenshots": []', '"screenshots": ["../x"]']},
+            "no document": {"no_result": True},
+            "a link": {"result_is_link": True},
+            "a screenshot that was not written": {"screenshots": ["a", "b"], "screenshots_unwritten": ["b"]},
+            "no row in the table": {"missing": True},
+        }
+        for name, behavior in wrong.items():
+            with self.subTest(document=name):
+                self.reset()
+                a = self.probe("Foundation/Data/odd")
+                b = self.probe("Foundation/Data/sound")
+                self.machine["probes"] = {a: behavior}
+                self.assertEqual(self.run_oracle(a, b), 4, self.stderr)
+                self.assertEqual(self.statuses(), {a: "error", b: "golden"})
+                self.assertNotEqual(self.entry(a)["detail"], "")
+                self.assertEqual(self.written(), [self.golden(b)])
+
+    def test_something_in_the_way_of_a_golden_is_not_written_through(self):
+        a = "Foundation/Data/blocked"
+        elsewhere = os.path.join(self.tmp, "elsewhere")
+        goldens = os.path.join(self.out, "conformance", "goldens")
+
+        def file_is_link():
+            os.makedirs(os.path.join(goldens, "Foundation", "Data"))
+            os.symlink(os.path.join(elsewhere, "file.json"), os.path.join(goldens, "Foundation", "Data", "blocked.json"))
+
+        def file_is_directory():
+            os.makedirs(os.path.join(goldens, "Foundation", "Data", "blocked.json"))
+
+        def file_is_fifo():
+            os.makedirs(os.path.join(goldens, "Foundation", "Data"))
+            os.mkfifo(os.path.join(goldens, "Foundation", "Data", "blocked.json"))
+
+        def file_in_another_case():
+            os.makedirs(os.path.join(goldens, "Foundation", "Data"))
+            with open(os.path.join(goldens, "Foundation", "Data", "Blocked.JSON"), "w") as f:
+                f.write("kept")
+
+        def area_is_link():
+            os.makedirs(os.path.join(goldens, "Foundation"))
+            os.symlink(elsewhere, os.path.join(goldens, "Foundation", "Data"))
+
+        def module_in_another_case():
+            os.makedirs(os.path.join(goldens, "foundation"))
+
+        def module_is_file():
+            os.makedirs(goldens)
+            with open(os.path.join(goldens, "Foundation"), "w") as f:
+                f.write("kept")
+
+        def goldens_is_link():
+            os.makedirs(os.path.join(self.out, "conformance"))
+            os.symlink(elsewhere, goldens)
+
+        for make in (file_is_link, file_is_directory, file_is_fifo, file_in_another_case, area_is_link, module_in_another_case,
+                     module_is_file, goldens_is_link):
+            with self.subTest(entry=make.__name__):
+                self.reset()
+                shutil.rmtree(elsewhere, True)
+                os.makedirs(elsewhere)
+                self.probe(a)
+                make()
+                before = self.written()
+                self.assertEqual(self.run_oracle(a), 4, self.stderr)
+                self.assertEqual(self.statuses(), {a: "error"})
+                self.assertIn("golden cannot be written", self.entry(a)["detail"])
+                self.assertEqual(os.listdir(elsewhere), [])
+                self.assertEqual(self.written(), before)
+
+
+class Environment(OracleRunCase):
+    def test_any_disagreement_with_the_pin_stops_before_anything_is_built(self):
+        def other_device_type(m):
+            m["devices"][RUNTIME].append(dict(DEDICATED, deviceTypeIdentifier="com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro"))
+
+        def other_runtime(m):
+            m["devices"]["com.apple.CoreSimulator.SimRuntime.iOS-18-6"] = [dict(DEDICATED)]
+
+        def two_devices(m):
+            m["devices"][RUNTIME].extend([dict(DEDICATED), dict(DEDICATED, udid="DEDICATED-2")])
+
+        changes = {
+            "Xcode version": lambda m: m.update(xcodebuild="Xcode 26.4\nBuild version 17C529"),
+            "Xcode build": lambda m: m.update(xcodebuild="Xcode 26.3\nBuild version 17C530"),
+            "Xcode unreadable": lambda m: m.update(xcodebuild="xcode-select: error: no developer tools"),
+            "macOS version": lambda m: m.update(macos_version="15.7.5"),
+            "macOS build": lambda m: m.update(macos_build="24G518"),
+            "Swift version": lambda m: m.update(swift=m["swift"].replace("6.2.4 ", "6.2.5 ")),
+            "runtime missing": lambda m: m["runtimes"].pop(1),
+            "runtime twice": lambda m: m["runtimes"].append(dict(m["runtimes"][1])),
+            "runtime build": lambda m: m["runtimes"][1].update(buildversion="23C55"),
+            "runtime version": lambda m: m["runtimes"][1].update(version="26.2.1"),
+            "runtime name": lambda m: m["runtimes"][1].update(name="iOS 26.2 beta"),
+            "runtime unavailable": lambda m: m["runtimes"][1].update(isAvailable=False),
+            "device type missing": lambda m: m["devicetypes"].pop(1),
+            "device type name": lambda m: m["devicetypes"][1].update(name="iPhone 17e"),
+            "device of another type": other_device_type,
+            "device on another runtime": other_runtime,
+            "two dedicated devices": two_devices,
+            "device unavailable": lambda m: m["devices"][RUNTIME].append(dict(DEDICATED, isAvailable=False)),
+            "runtimes not JSON": lambda m: m.update(list_garbage="runtimes"),
+            "devices not JSON": lambda m: m.update(list_garbage="devices"),
+            "no sw_vers": lambda m: m.update(absent_tools=["sw_vers"]),
+            "no xcodebuild": lambda m: m.update(absent_tools=["xcodebuild"]),
+        }
+        a = self.probe("Foundation/Data/count")
+        for name, change in changes.items():
+            with self.subTest(change=name):
+                self.reset()
+                self.machine = copy.deepcopy(MACHINE)
+                change(self.machine)
+                self.assertEqual(self.run_oracle(a), 3, self.stderr)
+                self.assertTrue(self.report["error"])
+                self.assertEqual(self.report["probes"], [])
+                self.assert_nothing_ran()
+
+    def test_a_changed_pin_or_font_stops_too(self):
+        a = self.probe("Foundation/Data/count")
+        self.pin["oracle_swift"] = "6.2.3"
+        self.assertEqual(self.run_oracle(a), 3)
+        self.assertIn("the Swift version is 6.2.4, pinned is 6.2.3", self.report["error"])
+        self.assert_nothing_ran()
+        self.pin = copy.deepcopy(PIN)
+        self.write("conformance/fonts/Test-Bold.ttf", BOLD + b"!")
+        self.assertEqual(self.run_oracle(a), 3)
+        self.assertIn("Test-Bold.ttf", self.report["error"])
+        self.assert_nothing_ran()
+        os.remove(os.path.join(self.root, "conformance", "fonts", "Test-Bold.ttf"))
+        self.assertEqual(self.run_oracle(a), 3)
+        self.assert_nothing_ran()
+
+    def test_a_host_in_another_locale_or_time_zone_stops_without_a_golden(self):
+        a = self.probe("Foundation/Data/count")
+        for key, value in (("host_locale", "en_US"), ("host_timezone", "GMT")):
+            with self.subTest(key=key):
+                self.reset()
+                self.machine = copy.deepcopy(MACHINE)
+                self.machine[key] = value
+                self.assertEqual(self.run_oracle(a), 3, self.stderr)
+                self.assertIn(value, self.report["error"])
+                self.assertEqual(self.statuses(), {a: "error"})
+                self.assertEqual(len(self.launches()), 1)
+                self.assertEqual(self.written(), [])
+
+    def test_an_unusable_pin_is_refused(self):
+        a = self.probe("Foundation/Data/count")
+
+        def without(*keys):
+            pin = copy.deepcopy(PIN)
+            target = pin
+            for key in keys[:-1]:
+                target = target[key]
+            del target[keys[-1]]
+            return json.dumps(pin).encode()
+
+        texts = {
+            "not JSON": b"{",
+            "an array": b"[]",
+            "key twice": json.dumps(PIN).encode().replace(b'"locale"', b'"timezone": "UTC", "locale"'),
+            "no runtime build": without("runtime", "build"),
+            "no simulator name": without("device", "simulator_name"),
+            "no locale": without("locale"),
+            "no font digest": without("test_fonts", "bold", "sha256"),
+            "a number": json.dumps(dict(PIN, oracle_swift=6.2)).encode(),
+            "font outside": json.dumps(dict(PIN, test_fonts=dict(PIN["test_fonts"], bold={"file": "../x.ttf", "sha256": "0"}))).encode(),
+            "version": json.dumps(dict(PIN, runtime=dict(PIN["runtime"], version="26.2 -Xfrontend"))).encode(),
+        }
+        for name, text in texts.items():
+            with self.subTest(pin=name):
+                self.write("oracle/ORACLE_ENV.json", text)
+                self.assertEqual(self.run_oracle(a, write_pin=False), 2, self.stderr)
+                self.assert_nothing_ran()
+        path = os.path.join(self.root, "oracle", "ORACLE_ENV.json")
+        for make in (lambda: os.symlink(os.path.join(self.tmp, "pin.json"), path), lambda: os.mkfifo(path), lambda: os.mkdir(path), lambda: None):
+            os.remove(path) if os.path.lexists(path) and not os.path.isdir(path) else None
+            with open(os.path.join(self.tmp, "pin.json"), "w") as f:
+                json.dump(PIN, f)
+            make()
+            self.assertEqual(self.run_oracle(a, write_pin=False), 2, self.stderr)
+            self.assert_nothing_ran()
+            if os.path.isdir(path):
+                os.rmdir(path)
+
+
+class Device(OracleRunCase):
+    def test_the_dedicated_device_is_created_only_when_absent(self):
+        a = self.probe("Foundation/Data/count")
+        self.assertEqual(self.run_oracle(a), 0, self.stderr)
+        created = self.calls("xcrun", "simctl", "create")
+        self.assertEqual([c["args"][2:] for c in created], [[DEVICE_NAME, DEVICE_TYPE, RUNTIME]])
+        self.assertEqual([c["args"][2:] for c in self.calls("xcrun", "simctl", "bootstatus")], [["FAKE-0000-0002", "-b"]])
+
+    def test_an_existing_dedicated_device_is_booted_and_used(self):
+        a = self.probe("Foundation/Data/count")
+        self.machine["devices"][RUNTIME].append(dict(DEDICATED))
+        self.assertEqual(self.run_oracle(a), 0, self.stderr)
+        self.assertEqual(self.calls("xcrun", "simctl", "create"), [])
+        self.assertEqual([c["args"][2:] for c in self.calls("xcrun", "simctl", "bootstatus")], [["DEDICATED-1", "-b"]])
+        self.assertEqual({c["args"][4] for c in self.launches()}, {"DEDICATED-1"})
+        self.assertEqual([c["args"][2] for c in self.calls("xcrun", "simctl", "install")], ["DEDICATED-1"])
+
+    def test_a_simulator_that_refuses_ends_the_run(self):
+        a = self.probe("Foundation/Data/count")
+        for command in ("create", "bootstatus", "install", "get_app_container"):
+            with self.subTest(command=command):
+                self.reset()
+                self.machine = copy.deepcopy(MACHINE)
+                self.machine["simctl_fails"] = command
+                self.assertEqual(self.run_oracle(a), 4, self.stderr)
+                self.assertIn("the simulator refused", self.report["error"])
+                self.assertEqual(self.statuses(), {a: "error"})
+                self.assertEqual(self.written(), [])
+        self.machine = copy.deepcopy(MACHINE)
+        self.machine["container_answer"] = "relative/path"
+        self.assertEqual(self.run_oracle(a), 4, self.stderr)
+        self.machine = copy.deepcopy(MACHINE)
+        self.machine["codesign_fails"] = True
+        self.assertEqual(self.run_oracle(a), 4, self.stderr)
+        self.assertEqual(self.launches(), [])
+
+    def test_a_host_that_does_not_follow_the_journal_ends_the_run(self):
+        a = self.probe("Foundation/Data/count")
+        cases = [{"host": "silent"}, {"host": "other_token"}, {"host": "no_progress"}, {"host": "line_after_end"},
+                 {"probes": {a: {"garbage_after": True}}}, {"probes": {a: {"out_of_order": True}}}]
+        for case in cases:
+            with self.subTest(case=case):
+                self.reset()
+                self.machine = copy.deepcopy(MACHINE)
+                self.machine.update(case)
+                self.assertEqual(self.run_oracle(a), 4, self.stderr)
+                self.assertEqual(self.statuses(), {a: "error"})
+                self.assertEqual(self.written(), [])
+
+    def test_output_of_an_earlier_launch_is_not_read(self):
+        a = self.probe("Foundation/Data/count")
+        self.assertEqual(self.run_oracle(a), 0, self.stderr)
+        shutil.rmtree(self.out)
+        os.makedirs(self.out)
+        self.machine["host"] = "silent"
+        self.assertEqual(self.run_oracle(a), 4, self.stderr)
+        self.assertEqual(self.written(), [])
+
+
+class Requests(OracleRunCase):
+    def test_a_request_that_cannot_be_used_runs_nothing(self):
+        a = self.probe("Foundation/Data/count")
+        requests = [
+            [], [a, a], ["Foundation/Data"], ["Foundation/Data/count.swift"], ["../Data/count"], ["Foundation/Data/absent"],
+            ["foundation/data/count"], ["1Foundation/Data/count"], ["Foundation/Data/count\n"], ["--no-such-option", a],
+            ["--timeout", "0", a], ["--timeout", "-1", a], ["--timeout", "nan", a], ["--timeout", "inf", a],
+            ["--timeout", "601", a], ["--timeout", "1e999", a], ["--timeout", "soon", a],
+            ["--ids-file", os.path.join(self.tmp, "absent.txt")], ["--ids-file", self.tmp],
+        ]
+        for request in requests:
+            with self.subTest(request=request):
+                self.assertEqual(self.run_oracle(*request), 2, self.stderr)
+                self.assertTrue(self.report["error"])
+                self.assert_nothing_ran()
+
+    def test_a_probe_tree_that_gen_registry_refuses_runs_nothing(self):
+        a = self.probe("Foundation/Data/count")
+        os.symlink("count.swift", os.path.join(self.root, "conformance", "probes", "Foundation", "Data", "linked.swift"))
+        self.assertEqual(self.run_oracle(a), 2, self.stderr)
+        self.assertIn("gen-registry", self.report["error"])
+        self.assert_nothing_ran()
+
+    def test_an_api_list_that_cannot_be_read_ends_the_run(self):
+        a = self.probe("Foundation/Data/count")
+        self.write("api-docs/Foundation.json", b'{"symbols": [{"name": "NSObject"}]}')
+        self.assertEqual(self.run_oracle(a), 2, self.stderr)
+        self.assertEqual(self.launches(), [])
+        self.assertEqual(self.written(), [])
+
+
+class Contract(unittest.TestCase):
+    """The parts of README.md that the code and the tests above stand on."""
+
+    def setUp(self):
+        with open(os.path.join(os.path.dirname(HERE), "README.md")) as f:
+            self.readme = f.read()
+        with open(os.path.join(os.path.dirname(HERE), "run.py")) as f:
+            self.program = f.read()
+
+    def test_the_versions_are_the_documented_ones(self):
+        self.assertIn("| `report` 1 |", self.readme)
+        self.assertIn("| `plan` 1 |", self.readme)
+        self.assertRegex(self.program, r"(?m)^REPORT_VERSION = 1$")
+        self.assertRegex(self.program, r"(?m)^PLAN_VERSION = 1$")
+        with open(os.path.join(os.path.dirname(HERE), "Sources", "Core", "HostRun.swift")) as f:
+            self.assertRegex(f.read(), r"static let version = 1\n")
+
+    def test_the_statuses_and_exit_statuses_are_documented(self):
+        table = self.readme.split("| `status` |")[1]
+        self.assertEqual(set(re.findall(r"(?m)^\| `([a-z_]+)` \|", table.split("\n## ")[0])), STATUSES)
+        found = re.search(r"(?m)^STATUSES = \((.*)\)$", self.program)
+        self.assertEqual(set(re.findall(r'"([a-z_]+)"', found.group(1))), STATUSES)
+        exits = self.readme.split("## Exit statuses")[1].split("\n## ")[0]
+        self.assertEqual(re.findall(r"(?m)^\| (\d) \|", exits), ["0", "1", "2", "3", "4"])
+
+    def test_the_journal_words_are_documented(self):
+        journal = self.readme.split("## Journal")[1].split("\n## ")[0]
+        self.assertEqual(set(re.findall(r"(?m)^\| `([a-z]+)", journal)), {"begin", "env", "stop", "start", "done", "timeout", "missing", "end"})
+
+    def test_the_quarantine_line_is_one_the_comparator_reads(self):
+        with open(os.path.join(REPO, "tools", "comparator", "README.md")) as f:
+            self.assertIn("one probe id as the first word of a line, anything after it is a note", f.read())
+        self.assertIn("`<id> oracle: 3 runs did not agree`", self.readme)
+
+    def test_run_sh_is_a_script_bash_accepts(self):
+        self.assertTrue(os.access(RUN, os.X_OK))
+        self.assertEqual(subprocess.run(["bash", "-n", RUN]).returncode, 0)
+        with open(RUN) as f:
+            self.assertIn("SPDX-License-Identifier: Apache-2.0", f.read())
+
+
+if __name__ == "__main__":
+    unittest.main()
