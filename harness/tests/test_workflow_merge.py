@@ -119,8 +119,8 @@ CASES = {
                      "promotedToClaudeMd": [], "committed": True}]], False),
 }
 
-# The reviewer count each case's arguments give; rule-amend always has two.
-REVIEWERS = {"task-loop": 2, "area-loop": 1, "burndown": 1, "compile-fix": 2, "rule-amend": 2}
+# The reviewer count each case's arguments give; rule-amend always has one.
+REVIEWERS = {"task-loop": 2, "area-loop": 1, "burndown": 1, "compile-fix": 2, "rule-amend": 1}
 
 
 
@@ -157,7 +157,7 @@ MERGE_COMMANDS = {
     "area-loop": 'harness/merge-request --item M1/unit --reviewers 1 --area M1/unit --json; echo "exit=$?"',
     "burndown": 'harness/merge-request --item M1/unit --reviewers 1 --area UIKit/Area --json; echo "exit=$?"',
     "compile-fix": 'harness/merge-request --item M1/unit --reviewers 2 --json; echo "exit=$?"',
-    "rule-amend": 'harness/merge-request --item M1/unit --reviewers 2 --json; echo "exit=$?"',
+    "rule-amend": 'harness/merge-request --item M1/unit --reviewers 1 --json; echo "exit=$?"',
 }
 REVERT_COMMAND = 'harness/item revert M1/unit; echo "exit=$?"'
 MERGE_LOG_HINT = "the last line of harness/state/merge-log.jsonl for this item"
