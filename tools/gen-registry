@@ -83,6 +83,9 @@ a probe that dropped out of the table would never be judged:
 Passed over, and never opened: names that start with `.`, and entries that are neither
 directories nor named .swift, whatever kind they are. Diagnostics name paths only, never file
 contents. A wrong command line exits with status 2.
+
+A failure of this tool that is none of the above is reported as `gen-registry: internal error
+(<type of the error>)` with exit status 3, so that it is never read as a verdict on the tree.
 """
 import argparse
 import json
@@ -405,6 +408,15 @@ def main(argv):
     return 0
 
 
+def run(argv):
+    """main, with every failure it did not foresee reported under a status of its own."""
+    try:
+        return main(argv)
+    except Exception as error:  # the top level: a failure of this tool is no verdict on the tree
+        complain("internal error (%s)" % type(error).__name__)
+        return 3
+
+
 class SelfTest(unittest.TestCase):
     SECRET = "SECRET_BODY_MARKER"
     TOOL = os.path.abspath(__file__)
@@ -426,8 +438,8 @@ class SelfTest(unittest.TestCase):
         self.assertEqual(len(errors), 1, errors)
         self.assertIn(fragment, errors[0])
         result = self.run_tool("--format", "json")
-        self.assertEqual((result.returncode, result.stdout), (1, ""))
-        self.assertNotIn("Traceback", result.stderr)
+        self.assertEqual((result.returncode, result.stdout, result.stderr),
+                         (1, "", "gen-registry: %s\n" % one_line(errors[0])))
         return probes
 
     def put(self, path, body=None):
@@ -455,6 +467,12 @@ class SelfTest(unittest.TestCase):
         # The time limit turns a run blocked on a FIFO into a failure of the one test.
         return subprocess.run([sys.executable, self.TOOL, "--root", self.root] + list(arguments),
                               text=True, capture_output=True, stdin=subprocess.DEVNULL, timeout=120)
+
+    def table(self, *arguments):
+        """What the tool prints when it succeeds."""
+        result = self.run_tool(*arguments)
+        self.assertEqual((result.returncode, result.stderr), (0, ""))
+        return result.stdout
 
     @staticmethod
     def document(*path):
@@ -499,7 +517,7 @@ class SelfTest(unittest.TestCase):
         self.put("conformance/holdout/M/A/h.swift")
         self.put("conformance/probes/.hidden/M/A/x.swift")
         self.put("conformance/holdout/M/A/.x.swift")
-        listed = json.loads(self.run_tool("--format", "json").stdout)["probes"]
+        listed = json.loads(self.table("--format", "json"))["probes"]
         self.assertEqual([(p["id"], p["path"], p["holdout"]) for p in listed],
                          [("M/A/h", "conformance/holdout/M/A/h.swift", True),
                           ("M/A/n", "conformance/probes/M/A/n.swift", False)])
@@ -514,7 +532,7 @@ class SelfTest(unittest.TestCase):
         self.assertIn("`func registeredProbes() -> [RegisteredProbe]`", __doc__)
         self.assertIn("`RegisteredProbe.requireTableFormat(%d)`" % TABLE_FORMAT, __doc__)
         self.put("conformance/probes/A/B/c.swift")
-        swift = self.run_tool().stdout
+        swift = self.table()
         self.assertEqual(swift.splitlines().count("// Table format: %d" % TABLE_FORMAT), 1)
         for line in ("import ProbeKit", "func registeredProbes() -> [RegisteredProbe] {",
                      "    RegisteredProbe.requireTableFormat(%d)" % TABLE_FORMAT):
@@ -522,7 +540,7 @@ class SelfTest(unittest.TestCase):
         # The types are ProbeKit's: a second declaration in the table would shadow them.
         for word in ("struct", "typealias", "class", "enum", "extension"):
             self.assertNotIn(word, swift.split())
-        table = json.loads(self.run_tool("--format", "json").stdout)
+        table = json.loads(self.table("--format", "json"))
         self.assertEqual(sorted(table), ["probes", "schema"])
         self.assertEqual(table["schema"], TABLE_FORMAT)
         self.assertEqual(sorted(table["probes"][0]), ["function", "holdout", "id", "path"])
@@ -692,20 +710,36 @@ class SelfTest(unittest.TestCase):
 
     def test_make_check_runs_the_check_over_the_real_tree(self):
         with open(os.path.join(ROOT, "Makefile"), encoding="utf-8") as f:
-            lines = f.read().splitlines()
-        self.assertEqual(lines.count("\ttools/gen-registry --check"), 1)
-        # The line is a step of `lint`, and `check` depends on `lint`.
-        recipes = {}
-        for line in lines:
-            if line.startswith("\t"):
-                recipes[target].append(line)
-            elif re.match(r"[a-z-]+:", line):
-                target, _, needs = line.partition(":")
-                recipes[target] = []
-                if target == "check":
-                    self.assertIn("lint", needs.split())
-        self.assertIn("\ttools/gen-registry --check", recipes["lint"])
-        self.assertIn("check", recipes)
+            self.assertEqual(f.read().splitlines().count("\ttools/gen-registry --check"), 1)
+        # What make itself says it would run for `check`, in order: the self-test, then the real tree.
+        environment = {k: v for k, v in os.environ.items() if k not in ("MAKEFLAGS", "MFLAGS", "MAKELEVEL")}
+        planned = subprocess.run(["make", "--no-print-directory", "-n", "-C", ROOT, "check"], text=True,
+                                 capture_output=True, stdin=subprocess.DEVNULL, timeout=120, env=environment)
+        self.assertEqual((planned.returncode, planned.stderr), (0, ""))
+        commands = [line.split() for line in planned.stdout.splitlines() if "gen-registry" in line]
+        self.assertEqual(commands, [["tools/gen-registry", "--self-test"], ["tools/gen-registry", "--check"]])
+
+    def test_a_failure_this_tool_did_not_foresee_has_its_own_status(self):
+        self.put("conformance/probes/A/B/c.swift")
+        # The real entry point, with the listing of directories broken underneath it.
+        code = ("import os, runpy, sys\n"
+                "def broken(*arguments, **keywords):\n"
+                "    raise RuntimeError('%s')\n"
+                "os.scandir = broken\n"
+                "sys.argv = sys.argv[1:]\n"
+                "runpy.run_path(sys.argv[0], run_name='__main__')\n" % self.SECRET)
+        output = os.path.join(self.root, "Registry.swift")
+        for arguments in (("--check",), (), ("--format", "json"), ("--output", output)):
+            with self.subTest(arguments=arguments):
+                result = subprocess.run([sys.executable, "-c", code, self.TOOL, "--root", self.root, *arguments],
+                                        text=True, capture_output=True, stdin=subprocess.DEVNULL, timeout=120)
+                self.assertEqual((result.returncode, result.stdout, result.stderr),
+                                 (3, "", "gen-registry: internal error (RuntimeError)\n"))
+        self.assertFalse(os.path.exists(output))
+        # A wrong command line keeps its own status under the same entry point.
+        with unittest.mock.patch("sys.stderr"), self.assertRaises(SystemExit) as stopped:
+            run(["--format", "yaml"])
+        self.assertEqual(stopped.exception.code, 2)
 
     # Paths.
 
@@ -871,8 +905,9 @@ class SelfTest(unittest.TestCase):
     def test_names_differing_only_in_case_are_errors(self):
         self.put("conformance/probes/Combine/Operators/Map.swift")
         self.put("conformance/holdout/Combine/operators/map.swift")
-        self.bad("same function name")
-        self.only_error("same function name")
+        self.only_error("conformance/probes/Combine/Operators/Map.swift, "
+                        "conformance/holdout/Combine/operators/map.swift: these paths give the same function name "
+                        "probe_Combine_Operators_Map (§7.1)")
 
     def test_entries_of_one_directory_differing_only_in_case_are_errors(self):
         self.put("conformance/probes/Combine/Operators/a.swift")
@@ -968,10 +1003,20 @@ class SelfTest(unittest.TestCase):
         with unittest.mock.patch("os.scandir", scandir):
             probes, errors = collect(self.root)
         self.assertEqual(errors, ["conformance/probes/A/Z: cannot be listed (PermissionError)"])
-        if os.geteuid() != 0:
-            os.chmod(blocked, 0)
-            self.addCleanup(os.chmod, blocked, 0o700)
-            self.only_error("conformance/probes/A/Z: cannot be listed (PermissionError)")
+        self.assertEqual([p.id for p in probes], ["A/B/c"])
+
+    def needs_permissions(self):
+        if os.geteuid() == 0:
+            self.skipTest("the superuser is refused no file, so this cannot be seen; the self-test counts it as failed")
+
+    def test_directory_without_permission_is_an_error(self):
+        self.needs_permissions()
+        self.put("conformance/probes/A/B/c.swift")
+        self.put("conformance/probes/A/Z/c.swift")
+        blocked = os.path.join(self.root, "conformance/probes/A/Z")
+        os.chmod(blocked, 0)
+        self.addCleanup(os.chmod, blocked, 0o700)
+        self.only_error("conformance/probes/A/Z: cannot be listed (PermissionError)")
 
     def test_symbolic_links_are_errors(self):
         cases = (("conformance/probes/A/B", True), ("conformance/probes/L", True), ("conformance/holdout", True),
@@ -987,7 +1032,8 @@ class SelfTest(unittest.TestCase):
                     os.rmdir(os.path.join(self.root, link))
                 os.makedirs(os.path.dirname(os.path.join(self.root, link)), exist_ok=True)
                 os.symlink(target, os.path.join(self.root, link))
-                self.only_error(link + ": ")
+                self.only_error(link + (": not a directory" if link == "conformance/holdout" else
+                                        ": a symbolic link; probes are regular files in real directories"))
 
     def test_extension_in_another_case_is_an_error(self):
         self.put("conformance/probes/A/B/c.SWIFT", "func probe_A_B_c(_ r: Recorder) {}\n")
@@ -1005,8 +1051,12 @@ class SelfTest(unittest.TestCase):
         os.mkfifo(os.path.join(self.root, "conformance/probes/A/B/c.swift"))
         self.only_error("conformance/probes/A/B/c.swift: not a regular file")
         os.mkfifo(os.path.join(self.root, "conformance/holdout/pipe.swift"))
-        self.assertEqual(len(collect(self.root)[1]), 2)
-        self.assertEqual(self.run_tool().returncode, 1)
+        both = ["conformance/holdout/pipe.swift: a probe must be at conformance/holdout/<Module>/<Area>/<name>.swift "
+                "(§6.4)", "conformance/probes/A/B/c.swift: not a regular file"]
+        self.assertEqual(collect(self.root)[1], both)
+        result = self.run_tool()
+        self.assertEqual((result.returncode, result.stdout, result.stderr),
+                         (1, "", "".join("gen-registry: %s\n" % error for error in both)))
 
     def test_fifo_that_replaces_a_listed_source_does_not_block(self):
         self.put("conformance/probes/A/B/c.swift")
@@ -1065,9 +1115,12 @@ class SelfTest(unittest.TestCase):
 
         with unittest.mock.patch("os.open", refuse):
             self.assertEqual(collect(self.root)[1], ["conformance/probes/A/B/c.swift: unreadable (PermissionError)"])
-        if os.geteuid() != 0:
-            os.chmod(os.path.join(self.root, "conformance/probes/A/B/c.swift"), 0)
-            self.only_error("conformance/probes/A/B/c.swift: unreadable (PermissionError)")
+
+    def test_source_without_permission_is_an_error(self):
+        self.needs_permissions()
+        self.put("conformance/probes/A/B/c.swift")
+        os.chmod(os.path.join(self.root, "conformance/probes/A/B/c.swift"), 0)
+        self.only_error("conformance/probes/A/B/c.swift: unreadable (PermissionError)")
 
     def test_source_size_is_bounded(self):
         full = os.path.join(self.root, "conformance/probes/A/B/c.swift")
@@ -1099,13 +1152,13 @@ class SelfTest(unittest.TestCase):
             os.umask(mask)
         self.put("blocker", "x")
         result = self.run_tool("--output", os.path.join(self.root, "blocker", "Registry.swift"))
-        self.assertEqual((result.returncode, result.stdout), (1, ""))
-        self.assertTrue(result.stderr.startswith("gen-registry: cannot write the table"), result.stderr)
-        self.assertNotIn("Traceback", result.stderr)
+        self.assertEqual((result.returncode, result.stdout, result.stderr),
+                         (1, "", "gen-registry: cannot write the table to the --output path (NotADirectoryError)\n"))
         os.mkdir(os.path.join(self.root, "taken"))
         os.mkdir(os.path.join(self.root, "taken", "Registry.swift"))
         result = self.run_tool("--output", os.path.join(self.root, "taken", "Registry.swift"))
-        self.assertEqual(result.returncode, 1)
+        self.assertEqual((result.returncode, result.stdout, result.stderr),
+                         (1, "", "gen-registry: cannot write the table: the --output path is not a regular file\n"))
         self.assertEqual(os.listdir(os.path.join(self.root, "taken")), ["Registry.swift"])
 
     def test_output_that_is_not_a_regular_file_is_an_error_and_is_not_opened(self):
@@ -1177,15 +1230,17 @@ class SelfTest(unittest.TestCase):
     def test_public_only_leaves_the_holdout_out_but_still_checks_it(self):
         self.put("conformance/probes/Combine/Operators/map_basic.swift")
         self.put("conformance/holdout/Combine/Operators/map_empty.swift")
-        result = self.run_tool("--public-only")
-        self.assertEqual(result.returncode, 0)
-        self.assertIn("probe_Combine_Operators_map_basic", result.stdout)
-        self.assertNotIn("map_empty", result.stdout)
-        listed = json.loads(self.run_tool("--public-only", "--format", "json").stdout)
+        public = self.table("--public-only")
+        self.assertIn("run: probe_Combine_Operators_map_basic))", public)
+        self.assertNotIn("map_empty", public)
+        self.assertIn("run: probe_Combine_Operators_map_empty))", self.table())
+        listed = json.loads(self.table("--public-only", "--format", "json"))
         self.assertEqual([p["id"] for p in listed["probes"]], ["Combine/Operators/map_basic"])
         self.put("conformance/holdout/Combine/broken.swift", "import Combine\n")
         result = self.run_tool("--public-only")
-        self.assertEqual((result.returncode, result.stdout), (1, ""))
+        self.assertEqual((result.returncode, result.stdout, result.stderr),
+                         (1, "", "gen-registry: conformance/holdout/Combine/broken.swift: a probe must be at "
+                          "conformance/holdout/<Module>/<Area>/<name>.swift (§6.4)\n"))
 
     def test_command_fails_and_writes_nothing_on_an_error(self):
         self.put("conformance/probes/Combine/Operators/map_basic.swift")
@@ -1198,7 +1253,8 @@ class SelfTest(unittest.TestCase):
                          "conformance/holdout/<Module>/<Area>/<name>.swift (§6.4)\n")
         self.assertNotIn(self.SECRET, result.stderr)
         self.assertFalse(os.path.exists(output))
-        self.assertEqual(self.run_tool().stdout, "")
+        result = self.run_tool()
+        self.assertEqual((result.returncode, result.stdout), (1, ""))
 
     def test_every_error_is_reported_and_an_existing_table_is_kept(self):
         self.put("conformance/probes/A/B/c.swift")
@@ -1268,14 +1324,20 @@ class SelfTest(unittest.TestCase):
 
     def test_wrong_command_lines_are_errors(self):
         self.put("conformance/probes/A/B/c.swift")
-        for arguments in (("--output", ""), ("--output",), ("--format", "yaml"), ("--out", "x"), ("--public",),
-                          ("extra",), ("--root",), ("--root", "")):
+        for arguments, message in ((("--output", ""), "--output needs the path of a file\n"),
+                                   (("--output",), "argument --output: expected one argument\n"),
+                                   (("--format", "yaml"), "argument --format: invalid choice: 'yaml'"),
+                                   (("--out", "x"), "unrecognized arguments: --out x\n"),
+                                   (("--public",), "unrecognized arguments: --public\n"),
+                                   (("extra",), "unrecognized arguments: extra\n"),
+                                   (("--root",), "argument --root: expected one argument\n"),
+                                   (("--root", ""), "--root needs the path of a directory\n")):
             with self.subTest(arguments=arguments):
                 result = subprocess.run([sys.executable, self.TOOL, "--root", self.root, *arguments],
                                         text=True, capture_output=True, cwd=self.root, timeout=120)
                 self.assertEqual((result.returncode, result.stdout), (2, ""))
-                self.assertIn("gen-registry: error:", result.stderr)
-                self.assertNotIn("Traceback", result.stderr)
+                self.assertTrue(result.stderr.startswith("gen-registry: error: " + message), result.stderr)
+                self.assertEqual(result.stderr.count("\n"), 1)
         self.assertEqual(os.listdir(self.root), ["conformance"])
         for arguments in (["--self-test", "--public-only"], ["--self-test", "--self-test"], ["--root", self.root, "--self-test"]):
             with self.subTest(arguments=arguments):
@@ -1287,4 +1349,4 @@ class SelfTest(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    sys.exit(run(sys.argv[1:]))
