@@ -57,3 +57,4 @@ parentheses is where the rule comes from.
 - R40. Keep a unit's commits independent of other unmerged units, because the merge queue replays only the unit's own commits onto main (§4.5).
 - R41. Write probe and ProbeKit source in the Swift 6.2 language so that Xcode's compiler and the Linux toolchain both accept it (ADR-0003).
 - R42. Let `harness/merge-request` and `harness/cycle-done` push `main` to `origin/main` after every merge and cycle, and never push any other way, branch, or remote (PROMPT_AMENDMENTS item 18).
+- R43. Reach a patent-royalty codec (HEVC/HEIC and the like) only through an optional, system-installed shared library found with `pkg-config`, never vendored, never required, and still under an allowlisted or dynamically linked LGPL license; trap with `nashiUnimplemented` when the library is absent (PROMPT_AMENDMENTS item 20).
