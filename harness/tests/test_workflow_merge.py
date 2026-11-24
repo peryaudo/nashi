@@ -781,11 +781,12 @@ class WorkflowExitStatusTest(unittest.TestCase):
                 self.assert_says_what_clears_it(failed, result["revertProblem"])
                 self.assertIn(stopped_at, result["revertProblem"])
 
-        # "as things are it stops at the same commit every time, after first reverting the reverts it already made"
+        # "as things are it stops at the same commit every time": and the revert it already made is
+        # neither reverted nor made again (RULEBOOK R53, a retry never repeats finished work).
         again = self.relayed_revert(REVERT_COMMAND, shard)
         self.assertEqual(again["exitStatus"], 1)
         self.assertIn(stopped_at, again["detail"])
-        self.assertEqual((count(), "a.txt" in files(), "b.txt" in files()), (6, True, False))
+        self.assertEqual((count(), "a.txt" in files(), "b.txt" in files()), (4, True, False))
         self.assertEqual(self.git(shard, "status", "--porcelain", "--untracked-files=no"), "")
 
         # "first undo in the shard what is in the way of the commit it names ... and then run it once more"
@@ -798,9 +799,11 @@ class WorkflowExitStatusTest(unittest.TestCase):
                 result, _ = self.launch(name, [["merge ", SENDBACK], ["revert ", cleared]])
                 self.assertIs(result["reverted"], True)
 
-        # "after a revert that had succeeded it reverts that revert and makes it again, which leaves the same files"
+        # After a revert that had succeeded, running it again "leaves the same files", and makes no commit.
+        done = self.git(shard, "rev-parse", "HEAD")
         repeated = self.relayed_revert(REVERT_COMMAND, shard)
         self.assertEqual(repeated["exitStatus"], 0, repeated.get("detail"))
+        self.assertEqual(self.git(shard, "rev-parse", "HEAD"), done)
         self.assertEqual(self.git(shard, "diff", "--stat", "main", "HEAD"), "")
         self.assertEqual(self.git(shard, "status", "--porcelain", "--untracked-files=no"), "")
 

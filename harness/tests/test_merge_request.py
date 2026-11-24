@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Tests of harness/merge-request, run by `make check`, which also runs test_commit_msg.py and
-test_next_work.py through this file.
+"""Tests of harness/merge-request, run by `make check`, which also runs test_commit_msg.py,
+test_next_work.py, and test_item_revert.py through this file.
 
 Each test builds a throwaway repository with a root worktree on main and a shard worktree on
 shard-0, and runs the real script in the shard. The repository's `make check` fails when a file
@@ -747,6 +747,9 @@ def load_tests(loader, tests, pattern):
     tests.addTests(loader.loadTestsFromModule(test_commit_msg))
     # tools/next-work says which areas the --baseline of this queue is asked for.
     tests.addTests(loader.loadTestsFromModule(test_next_work))
+    # harness/item revert undoes in the shard the unit this queue sent back.
+    import test_item_revert
+    tests.addTests(loader.loadTestsFromModule(test_item_revert))
     return tests
 
 

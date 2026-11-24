@@ -15,6 +15,16 @@
 #   harness/item commits <id>   list the unit's commits, oldest first
 #   harness/item diff <id>      show them as patches (what the reviewers read)
 #   harness/item revert <id>    undo them with revert commits, so the unit does not leak into others
+#
+# revert makes one commit "Revert: <subject>" per commit it undoes, newest first, with the unit's
+# trailer and the line "This reverts commit <sha> of the unit <id>". It may run again on a unit it has
+# already reverted in part or in full: a "Revert:" commit of the unit is never itself reverted, a
+# commit that such a commit names is already undone and is left alone, and a commit whose revert would
+# change nothing is skipped and reported. Each revert is worked out without touching the index or the
+# working tree and then taken by a fast-forward, so a revert that cannot be made leaves the commits
+# made so far and nothing in progress.
+# Exit status of revert: 0 when nothing of the unit is left to undo; 1 with "could not revert" when
+# the commit it names cannot be undone as the shard stands; 3 when git itself failed.
 set -euo pipefail
 cmd="${1:-}"
 id="${2:-}"
@@ -30,6 +40,8 @@ tag="(item: $id)"
 # A commit replayed onto main by the merge queue keeps its author date and subject; those are skipped.
 on_main="$(git log --no-merges -n 5000 --format='%at %s' main)"
 commits=()
+# The unit's own "Revert:" commits, whether or not main has them.
+reverts=()
 while IFS= read -r -d '' sha && IFS= read -r -d '' at && IFS= read -r -d '' trailers && IFS= read -r -d '' subject; do
   sha="${sha#$'\n'}"
   legacy=""
@@ -39,6 +51,7 @@ while IFS= read -r -d '' sha && IFS= read -r -d '' at && IFS= read -r -d '' trai
   else unit=""
   fi
   [ "$unit" = "$id" ] || continue
+  [[ "$subject" == "Revert: "* ]] && reverts+=("$sha")
   grep -qxF -- "$at $subject" <<< "$on_main" || commits+=("$sha")
 done < <(git log --reverse --no-merges --format='%H%x00%at%x00%(trailers:key=Item,valueonly,unfold,separator=%x2C)%x00%s%x00' main..HEAD)
 
@@ -54,19 +67,53 @@ case "$cmd" in
     git show --stat --patch --format='commit %h%n%s%n' "${commits[@]}"
     ;;
   revert)
-    # Newest first. A revert commit carries the unit's trailer so that it stays part of the unit.
+    declare -A revert_commit=() undone=()
+    for sha in "${reverts[@]}"; do
+      revert_commit[$sha]=1
+      if [[ ! "$(git log -1 --format=%b "$sha")" =~ (^|$'\n')This\ reverts\ commit\ ([0-9a-f]{40,64})\  ]]; then
+        echo "item: could not revert $id: its commit $sha is a \"Revert:\" commit that names no commit; the shard needs attention" >&2
+        exit 1
+      fi
+      undone[${BASH_REMATCH[2]}]=1
+    done
+    made=0
     for (( i=${#commits[@]}-1; i>=0; i-- )); do
       sha="${commits[$i]}"
+      [ -z "${revert_commit[$sha]:-}" ] && [ -z "${undone[$sha]:-}" ] || continue
       subject="$(git log -1 --format=%s "$sha")"
-      if ! git revert --no-edit --no-commit "$sha"; then
-        git revert --abort || true
+      # What reverting the commit on top of HEAD gives, as a tree: status 0 clean, 1 conflict.
+      status=0
+      merged="$(git merge-tree --write-tree --merge-base="$sha" HEAD "$sha^")" || status=$?
+      if [ "$status" -eq 1 ]; then
+        tail -n +2 <<< "$merged" >&2
+        echo "item: could not revert $sha cleanly; the shard needs attention" >&2
+        exit 1
+      elif [ "$status" -ne 0 ]; then
+        echo "item: git merge-tree failed with status $status on $sha" >&2
+        exit 3
+      fi
+      tree="${merged%%$'\n'*}"
+      if ! head_tree="$(git rev-parse --verify -q 'HEAD^{tree}')"; then
+        echo "item: git rev-parse failed on HEAD" >&2
+        exit 3
+      fi
+      if [ "$tree" = "$head_tree" ]; then
+        echo "item: skipped $sha: reverting it changes nothing"
+        continue
+      fi
+      short="${subject% "$tag"}"
+      if ! new="$(git commit-tree "$tree" -p HEAD -m "Revert: ${short:0:60}" -m "This reverts commit $sha of the unit $id, which did not pass its judges." -m "Item: $id")"; then
+        echo "item: git commit-tree failed on the revert of $sha" >&2
+        exit 3
+      fi
+      # Uncommitted changes to the files of the revert stop the fast-forward before it changes anything.
+      if ! git merge -q --ff-only "$new"; then
         echo "item: could not revert $sha cleanly; the shard needs attention" >&2
         exit 1
       fi
-      short="${subject% "$tag"}"
-      git commit -q -m "Revert: ${short:0:60}" -m "This reverts commit $sha of the unit $id, which did not pass its judges." -m "Item: $id"
+      made=$((made + 1))
     done
-    echo "item: reverted ${#commits[@]} commits of $id"
+    echo "item: reverted $made commits of $id"
     ;;
   *)
     echo "usage: harness/item commits|diff|revert <id>" >&2
