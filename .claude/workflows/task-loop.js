@@ -104,37 +104,65 @@ function unmerged(merge) {
   return merge.detail ? { reason, detail: merge.detail } : { reason }
 }
 const DONE = { type: 'object', properties: { ok: { type: 'boolean' }, detail: { type: 'string' } }, required: ['ok'] }
-// What `harness/item diff <unit> | wc -c` printed, relayed by a helper.
-const DIFF = {
+// What `harness/item commits <unit>` printed, relayed by a helper together with the command's own
+// exit status, so that a failure of harness/item is never read as a unit without commits.
+const COMMITS = {
   type: 'object',
   properties: {
-    counted: { type: 'boolean', description: 'true only when the last line the command printed on standard output is one non-negative integer' },
-    diffBytes: { type: 'integer' },
+    exitStatus: { type: 'integer', description: 'the number after "exit=" on the last line printed; -1 when there is no such line' },
+    commits: { type: 'array', items: { type: 'string' }, description: 'the non-empty lines harness/item printed on standard output, exactly as printed, in order' },
     detail: { type: 'string' },
   },
-  required: ['counted', 'diffBytes'],
+  required: ['exitStatus', 'commits'],
+}
+
+// The unmerged commits of the shard that carry the unit's trailer: {commits, detail}, or {problem}
+// with the reason of a lost unit when the list could not be had. when names the moment for the label.
+async function commitsOf(unit, when, phase, critical) {
+  const command = `harness/item commits ${unit}; echo "exit=$?"`
+  const listed = await agent(
+    `${read('PROMPT.md §4.5')}
+cd ${args.shardDir} and run: ${command}. Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line. Set commits to the non-empty lines printed before that line on standard output, each exactly as printed and in order; an empty list when there are none. Put anything it printed on standard error in detail. Do not edit anything, do not commit, and do not retry.`,
+    { label: `commits ${when} ${unit}`, phase, schema: COMMITS, ...helperFor(critical) })
+  if (!listed) return { problem: { reason: `the helper that runs harness/item commits ${unit} (${when}) gave no answer` } }
+  const detail = typeof listed.detail === 'string' && listed.detail ? { detail: listed.detail } : {}
+  if (listed.exitStatus !== 0) {
+    return { problem: { reason: `harness/item commits ${unit} (${when}) did not exit with status 0 (relayed: ${JSON.stringify(listed.exitStatus)}), so the commits of the unit are not known`, ...detail } }
+  }
+  const names = listed.commits
+  if (!Array.isArray(names) || names.some(name => typeof name !== 'string' || !/^[0-9a-f]{40}$/.test(name)) || new Set(names).size !== names.length) {
+    return { problem: { reason: `harness/item commits ${unit} (${when}) was relayed as something other than a list of distinct commit names`, ...detail } }
+  }
+  return { commits: names, ...detail }
 }
 
 // Reviewers are given harness/item diff and nothing else, so a unit without one is stopped before
 // review: null when there is a diff to review, otherwise the stage and the reason of a lost unit
-// (PROMPT_AMENDMENTS item 17). Only a positive byte count that the command itself printed lets the
-// unit through.
-async function nothingToReview(unit, done, critical) {
-  if (done.committed !== true) {
-    return { stage: 'implement', reason: 'the implementer reported that it committed nothing, so there is no diff to review', detail: done.summary }
+// (PROMPT_AMENDMENTS item 17). before is the unit's commits listed before the implementer ran. A
+// reported commit counts only when the list holds one that before lacks, because other stages and
+// earlier runs commit under the same trailer. An implementer with nothing to commit is not stopped
+// when earlierWork says the commits the unit already held are an implementer's (left by a run that
+// was lost or refused after its implementer): the reviewers then read those.
+async function nothingToReview(unit, done, before, earlierWork, critical) {
+  const reported = done.committed === true
+  if (!reported) {
+    const left = 'whatever it wrote is still uncommitted in the shard'
+    if (before.length === 0) {
+      return { stage: 'implement', reason: `the implementer reported that it committed nothing and the unit held no commit before it ran, so there is no diff to review; ${left}`, detail: done.summary }
+    }
+    if (!earlierWork) {
+      return { stage: 'implement', reason: `the implementer reported that it committed nothing; the ${before.length} commits the unit held before it ran include those of the spec and oracle stages, which carry the same trailer, so they do not show an implementation to review; ${left}`, detail: done.summary }
+    }
   }
-  const check = await agent(
-    `${read('PROMPT.md §4.5')}
-cd ${args.shardDir} and run: harness/item diff ${unit} | wc -c. If the last line it printed on standard output is one non-negative integer, set counted to true and diffBytes to that integer; otherwise set counted to false and diffBytes to 0. Put anything else it printed (harness/item says so when the unit has no commits) in detail. Do not edit anything, do not commit, and do not retry.`,
-    { label: `diff ${unit}`, phase: 'Review', schema: DIFF, ...helperFor(critical) })
+  const after = await commitsOf(unit, 'after', 'Review', critical)
   const stage = 'commit-check'
-  if (!check) return { stage, reason: 'the helper that measures harness/item diff gave no answer' }
-  const detail = check.detail ? { detail: check.detail } : {}
-  if (check.counted !== true || !Number.isInteger(check.diffBytes) || check.diffBytes < 0) {
-    return { stage, reason: `harness/item diff ${unit} | wc -c printed no byte count`, ...detail }
+  if (after.problem) return { stage, ...after.problem }
+  const detail = after.detail ? { detail: after.detail } : {}
+  if (after.commits.length === 0) {
+    return { stage, reason: `harness/item diff ${unit} is empty: harness/item commits lists no unmerged commit of the shard with the trailer "Item: ${unit}"`, ...detail }
   }
-  if (check.diffBytes === 0) {
-    return { stage, reason: `harness/item diff ${unit} is empty: no unmerged commit of the shard carries the trailer "Item: ${unit}"`, ...detail }
+  if (reported && !after.commits.some(name => !before.includes(name))) {
+    return { stage, reason: `the implementer reported a commit, but harness/item commits ${unit} lists none that was not there before it ran, so the diff holds nothing of this implementer`, ...detail }
   }
   return null
 }
@@ -205,15 +233,17 @@ async function finish(unit, base, critical, reviewerCount, area) {
 
 const results = await pipeline(args.items, async item => {
   const base = { id: item.id, module: item.module, reviewers: item.reviewers }
+  const before = await commitsOf(item.id, 'before', 'Implement', item.critical)
+  if (before.problem) return { ...base, status: 'lost', stage: 'commit-check', ...before.problem }
   const done = await agent(
     `${read('PROMPT.md §2.3' + (item.critical ? ' and §4.4.2' : ''))}${where(item.id)}
 Carry out the task ${item.id}: ${item.description}. The files it may touch: ${(item.paths || []).join(', ') || 'as the task requires'}. Find the governing requirements in PROMPT.md (search it for the names involved) and satisfy them. Write tests that would fail if the work were wrong, wire them into make check, and make sure make check passes. Commit.`,
     { label: `impl ${item.id}`, phase: 'Implement', schema: WORK, ...implementerFor(item.critical) })
   if (!done) return { ...base, status: 'lost', stage: 'implement' }
-  const nothing = await nothingToReview(item.id, done, item.critical)
+  const nothing = await nothingToReview(item.id, done, before.commits, true, item.critical)
   if (nothing) return { ...base, status: 'lost', ...nothing }
   const scope = (item.paths || []).length > 0
-    ? `the paths of the task (${item.paths.join(', ')}) and the tests of that work`
+    ? `the paths of the task (${item.paths.join(', ')}), the tests of that work, and the files the commits of this unit already touch`
     : 'the files the commits of this unit already touch'
   const reviewed = await reviewAndFix(item.id, `the task ${item.id}: ${item.description}`, scope, item.critical, item.reviewers, 'make check')
   if (!reviewed) return { ...base, status: 'lost', stage: 'review' }
