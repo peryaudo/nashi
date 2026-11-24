@@ -4627,6 +4627,2779 @@
       "area": "Foundation/Date",
       "compileProbe": "Foundation/Date/compile_class_nsdate",
       "membersTranscribed": false
+    },
+    {
+      "name": "Calendar",
+      "kind": "struct",
+      "declaration": "struct Calendar",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_type_Calendar"
+    },
+    {
+      "name": "Calendar.Identifier",
+      "kind": "enum",
+      "declaration": "enum Identifier",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_type_Identifier"
+    },
+    {
+      "name": "Calendar.Identifier.buddhist",
+      "kind": "case",
+      "declaration": "case buddhist",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum/buddhist",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Identifier_buddhist"
+    },
+    {
+      "name": "Calendar.Identifier.chinese",
+      "kind": "case",
+      "declaration": "case chinese",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum/chinese",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Identifier_chinese"
+    },
+    {
+      "name": "Calendar.Identifier.coptic",
+      "kind": "case",
+      "declaration": "case coptic",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum/coptic",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Identifier_coptic"
+    },
+    {
+      "name": "Calendar.Identifier.ethiopicAmeteAlem",
+      "kind": "case",
+      "declaration": "case ethiopicAmeteAlem",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum/ethiopicametealem",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Identifier_ethiopicAmeteAlem"
+    },
+    {
+      "name": "Calendar.Identifier.ethiopicAmeteMihret",
+      "kind": "case",
+      "declaration": "case ethiopicAmeteMihret",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum/ethiopicametemihret",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Identifier_ethiopicAmeteMihret"
+    },
+    {
+      "name": "Calendar.Identifier.gregorian",
+      "kind": "case",
+      "declaration": "case gregorian",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum/gregorian",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Identifier_gregorian"
+    },
+    {
+      "name": "Calendar.Identifier.hebrew",
+      "kind": "case",
+      "declaration": "case hebrew",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum/hebrew",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Identifier_hebrew"
+    },
+    {
+      "name": "Calendar.Identifier.indian",
+      "kind": "case",
+      "declaration": "case indian",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum/indian",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Identifier_indian"
+    },
+    {
+      "name": "Calendar.Identifier.islamic",
+      "kind": "case",
+      "declaration": "case islamic",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum/islamic",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Identifier_islamic"
+    },
+    {
+      "name": "Calendar.Identifier.islamicCivil",
+      "kind": "case",
+      "declaration": "case islamicCivil",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum/islamiccivil",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Identifier_islamicCivil"
+    },
+    {
+      "name": "Calendar.Identifier.islamicTabular",
+      "kind": "case",
+      "declaration": "case islamicTabular",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum/islamictabular",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Identifier_islamicTabular"
+    },
+    {
+      "name": "Calendar.Identifier.islamicUmmAlQura",
+      "kind": "case",
+      "declaration": "case islamicUmmAlQura",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum/islamicummalqura",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Identifier_islamicUmmAlQura"
+    },
+    {
+      "name": "Calendar.Identifier.iso8601",
+      "kind": "case",
+      "declaration": "case iso8601",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum/iso8601",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Identifier_iso8601"
+    },
+    {
+      "name": "Calendar.Identifier.japanese",
+      "kind": "case",
+      "declaration": "case japanese",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum/japanese",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Identifier_japanese"
+    },
+    {
+      "name": "Calendar.Identifier.persian",
+      "kind": "case",
+      "declaration": "case persian",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum/persian",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Identifier_persian"
+    },
+    {
+      "name": "Calendar.Identifier.republicOfChina",
+      "kind": "case",
+      "declaration": "case republicOfChina",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum/republicofchina",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Identifier_republicOfChina"
+    },
+    {
+      "name": "Calendar.Identifier.bangla",
+      "kind": "case",
+      "declaration": "case bangla",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum/bangla",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Identifier_bangla"
+    },
+    {
+      "name": "Calendar.Identifier.dangi",
+      "kind": "case",
+      "declaration": "case dangi",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum/dangi",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Identifier_dangi"
+    },
+    {
+      "name": "Calendar.Identifier.gujarati",
+      "kind": "case",
+      "declaration": "case gujarati",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum/gujarati",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Identifier_gujarati"
+    },
+    {
+      "name": "Calendar.Identifier.kannada",
+      "kind": "case",
+      "declaration": "case kannada",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum/kannada",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Identifier_kannada"
+    },
+    {
+      "name": "Calendar.Identifier.malayalam",
+      "kind": "case",
+      "declaration": "case malayalam",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum/malayalam",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Identifier_malayalam"
+    },
+    {
+      "name": "Calendar.Identifier.marathi",
+      "kind": "case",
+      "declaration": "case marathi",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum/marathi",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Identifier_marathi"
+    },
+    {
+      "name": "Calendar.Identifier.odia",
+      "kind": "case",
+      "declaration": "case odia",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum/odia",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Identifier_odia"
+    },
+    {
+      "name": "Calendar.Identifier.tamil",
+      "kind": "case",
+      "declaration": "case tamil",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum/tamil",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Identifier_tamil"
+    },
+    {
+      "name": "Calendar.Identifier.telugu",
+      "kind": "case",
+      "declaration": "case telugu",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum/telugu",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Identifier_telugu"
+    },
+    {
+      "name": "Calendar.Identifier.vietnamese",
+      "kind": "case",
+      "declaration": "case vietnamese",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum/vietnamese",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Identifier_vietnamese"
+    },
+    {
+      "name": "Calendar.Identifier.vikram",
+      "kind": "case",
+      "declaration": "case vikram",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum/vikram",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Identifier_vikram"
+    },
+    {
+      "name": "Calendar.Identifier:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension Calendar.Identifier : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_Identifier"
+    },
+    {
+      "name": "Calendar.Identifier:Decodable",
+      "kind": "conformance",
+      "declaration": "extension Calendar.Identifier : Decodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_Identifier"
+    },
+    {
+      "name": "Calendar.Identifier:Encodable",
+      "kind": "conformance",
+      "declaration": "extension Calendar.Identifier : Encodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_Identifier"
+    },
+    {
+      "name": "Calendar.Identifier:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Calendar.Identifier : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_Identifier"
+    },
+    {
+      "name": "Calendar.Identifier:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Calendar.Identifier : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_Identifier"
+    },
+    {
+      "name": "Calendar.Identifier:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Calendar.Identifier : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.enum",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_Identifier"
+    },
+    {
+      "name": "Calendar.Component",
+      "kind": "enum",
+      "declaration": "enum Component",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/component",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_type_Component"
+    },
+    {
+      "name": "Calendar.Component.era",
+      "kind": "case",
+      "declaration": "case era",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/component/era",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Component_era"
+    },
+    {
+      "name": "Calendar.Component.year",
+      "kind": "case",
+      "declaration": "case year",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/component/year",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Component_year"
+    },
+    {
+      "name": "Calendar.Component.yearForWeekOfYear",
+      "kind": "case",
+      "declaration": "case yearForWeekOfYear",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/component/yearforweekofyear",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Component_yearForWeekOfYear"
+    },
+    {
+      "name": "Calendar.Component.quarter",
+      "kind": "case",
+      "declaration": "case quarter",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/component/quarter",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Component_quarter"
+    },
+    {
+      "name": "Calendar.Component.month",
+      "kind": "case",
+      "declaration": "case month",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/component/month",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Component_month"
+    },
+    {
+      "name": "Calendar.Component.weekOfYear",
+      "kind": "case",
+      "declaration": "case weekOfYear",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/component/weekofyear",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Component_weekOfYear"
+    },
+    {
+      "name": "Calendar.Component.weekOfMonth",
+      "kind": "case",
+      "declaration": "case weekOfMonth",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/component/weekofmonth",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Component_weekOfMonth"
+    },
+    {
+      "name": "Calendar.Component.weekday",
+      "kind": "case",
+      "declaration": "case weekday",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/component/weekday",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Component_weekday"
+    },
+    {
+      "name": "Calendar.Component.weekdayOrdinal",
+      "kind": "case",
+      "declaration": "case weekdayOrdinal",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/component/weekdayordinal",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Component_weekdayOrdinal"
+    },
+    {
+      "name": "Calendar.Component.day",
+      "kind": "case",
+      "declaration": "case day",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/component/day",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Component_day"
+    },
+    {
+      "name": "Calendar.Component.hour",
+      "kind": "case",
+      "declaration": "case hour",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/component/hour",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Component_hour"
+    },
+    {
+      "name": "Calendar.Component.minute",
+      "kind": "case",
+      "declaration": "case minute",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/component/minute",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Component_minute"
+    },
+    {
+      "name": "Calendar.Component.second",
+      "kind": "case",
+      "declaration": "case second",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/component/second",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Component_second"
+    },
+    {
+      "name": "Calendar.Component.nanosecond",
+      "kind": "case",
+      "declaration": "case nanosecond",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/component/nanosecond",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Component_nanosecond"
+    },
+    {
+      "name": "Calendar.Component.calendar",
+      "kind": "case",
+      "declaration": "case calendar",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/component/calendar",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Component_calendar"
+    },
+    {
+      "name": "Calendar.Component.timeZone",
+      "kind": "case",
+      "declaration": "case timeZone",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/component/timezone",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Component_timeZone"
+    },
+    {
+      "name": "Calendar.Component.dayOfYear",
+      "kind": "case",
+      "declaration": "case dayOfYear",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "1.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/component/dayofyear",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Component_dayOfYear"
+    },
+    {
+      "name": "Calendar.Component.isLeapMonth",
+      "kind": "case",
+      "declaration": "case isLeapMonth",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/component/isleapmonth",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Component_isLeapMonth"
+    },
+    {
+      "name": "Calendar.Component.isRepeatedDay",
+      "kind": "case",
+      "declaration": "case isRepeatedDay",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/component/isrepeatedday",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_Component_isRepeatedDay"
+    },
+    {
+      "name": "Calendar.Component:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Calendar.Component : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/component",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_Component"
+    },
+    {
+      "name": "Calendar.Component:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Calendar.Component : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/component",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_Component"
+    },
+    {
+      "name": "Calendar.Component:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Calendar.Component : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/component",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_Component"
+    },
+    {
+      "name": "Calendar.MatchingPolicy",
+      "kind": "enum",
+      "declaration": "enum MatchingPolicy",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/matchingpolicy",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_type_MatchingPolicy"
+    },
+    {
+      "name": "Calendar.MatchingPolicy.nextTime",
+      "kind": "case",
+      "declaration": "case nextTime",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/matchingpolicy/nexttime",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_MatchingPolicy_nextTime"
+    },
+    {
+      "name": "Calendar.MatchingPolicy.nextTimePreservingSmallerComponents",
+      "kind": "case",
+      "declaration": "case nextTimePreservingSmallerComponents",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/matchingpolicy/nexttimepreservingsmallercomponents",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_MatchingPolicy_nextTimePreservingSmallerComponents"
+    },
+    {
+      "name": "Calendar.MatchingPolicy.previousTimePreservingSmallerComponents",
+      "kind": "case",
+      "declaration": "case previousTimePreservingSmallerComponents",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/matchingpolicy/previoustimepreservingsmallercomponents",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_MatchingPolicy_previousTimePreservingSmallerComponents"
+    },
+    {
+      "name": "Calendar.MatchingPolicy.strict",
+      "kind": "case",
+      "declaration": "case strict",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/matchingpolicy/strict",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_MatchingPolicy_strict"
+    },
+    {
+      "name": "Calendar.MatchingPolicy:Decodable",
+      "kind": "conformance",
+      "declaration": "extension Calendar.MatchingPolicy : Decodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/matchingpolicy",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_MatchingPolicy"
+    },
+    {
+      "name": "Calendar.MatchingPolicy:Encodable",
+      "kind": "conformance",
+      "declaration": "extension Calendar.MatchingPolicy : Encodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/matchingpolicy",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_MatchingPolicy"
+    },
+    {
+      "name": "Calendar.MatchingPolicy:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Calendar.MatchingPolicy : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/matchingpolicy",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_MatchingPolicy"
+    },
+    {
+      "name": "Calendar.MatchingPolicy:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Calendar.MatchingPolicy : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/matchingpolicy",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_MatchingPolicy"
+    },
+    {
+      "name": "Calendar.MatchingPolicy:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Calendar.MatchingPolicy : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/matchingpolicy",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_MatchingPolicy"
+    },
+    {
+      "name": "Calendar.RepeatedTimePolicy",
+      "kind": "enum",
+      "declaration": "enum RepeatedTimePolicy",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/repeatedtimepolicy",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_type_RepeatedTimePolicy"
+    },
+    {
+      "name": "Calendar.RepeatedTimePolicy.first",
+      "kind": "case",
+      "declaration": "case first",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/repeatedtimepolicy/first",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_RepeatedTimePolicy_first"
+    },
+    {
+      "name": "Calendar.RepeatedTimePolicy.last",
+      "kind": "case",
+      "declaration": "case last",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/repeatedtimepolicy/last",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_RepeatedTimePolicy_last"
+    },
+    {
+      "name": "Calendar.RepeatedTimePolicy:Decodable",
+      "kind": "conformance",
+      "declaration": "extension Calendar.RepeatedTimePolicy : Decodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/repeatedtimepolicy",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_RepeatedTimePolicy"
+    },
+    {
+      "name": "Calendar.RepeatedTimePolicy:Encodable",
+      "kind": "conformance",
+      "declaration": "extension Calendar.RepeatedTimePolicy : Encodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/repeatedtimepolicy",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_RepeatedTimePolicy"
+    },
+    {
+      "name": "Calendar.RepeatedTimePolicy:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Calendar.RepeatedTimePolicy : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/repeatedtimepolicy",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_RepeatedTimePolicy"
+    },
+    {
+      "name": "Calendar.RepeatedTimePolicy:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Calendar.RepeatedTimePolicy : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/repeatedtimepolicy",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_RepeatedTimePolicy"
+    },
+    {
+      "name": "Calendar.RepeatedTimePolicy:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Calendar.RepeatedTimePolicy : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/repeatedtimepolicy",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_RepeatedTimePolicy"
+    },
+    {
+      "name": "Calendar.SearchDirection",
+      "kind": "enum",
+      "declaration": "enum SearchDirection",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/searchdirection",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_type_SearchDirection"
+    },
+    {
+      "name": "Calendar.SearchDirection.backward",
+      "kind": "case",
+      "declaration": "case backward",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/searchdirection/backward",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_SearchDirection_backward"
+    },
+    {
+      "name": "Calendar.SearchDirection.forward",
+      "kind": "case",
+      "declaration": "case forward",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/searchdirection/forward",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_case_SearchDirection_forward"
+    },
+    {
+      "name": "Calendar.SearchDirection:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Calendar.SearchDirection : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/searchdirection",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_SearchDirection"
+    },
+    {
+      "name": "Calendar.SearchDirection:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Calendar.SearchDirection : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/searchdirection",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_SearchDirection"
+    },
+    {
+      "name": "Calendar.SearchDirection:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Calendar.SearchDirection : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/searchdirection",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_SearchDirection"
+    },
+    {
+      "name": "Calendar:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension Calendar : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_Calendar"
+    },
+    {
+      "name": "Calendar:CustomReflectable",
+      "kind": "conformance",
+      "declaration": "extension Calendar : CustomReflectable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_Calendar"
+    },
+    {
+      "name": "Calendar:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension Calendar : CustomStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_Calendar"
+    },
+    {
+      "name": "Calendar:Decodable",
+      "kind": "conformance",
+      "declaration": "extension Calendar : Decodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_Calendar"
+    },
+    {
+      "name": "Calendar:Encodable",
+      "kind": "conformance",
+      "declaration": "extension Calendar : Encodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_Calendar"
+    },
+    {
+      "name": "Calendar:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Calendar : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_Calendar"
+    },
+    {
+      "name": "Calendar:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Calendar : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_Calendar"
+    },
+    {
+      "name": "Calendar:ReferenceConvertible",
+      "kind": "conformance",
+      "declaration": "extension Calendar : ReferenceConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_Calendar"
+    },
+    {
+      "name": "Calendar:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Calendar : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conformances_Calendar"
+    },
+    {
+      "name": "NSCalendar",
+      "kind": "class",
+      "declaration": "class NSCalendar",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_class_NSCalendar",
+      "membersTranscribed": false
+    },
+    {
+      "name": "Calendar.init(identifier:)",
+      "kind": "init",
+      "declaration": "init(identifier: Calendar.Identifier)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/init(identifier:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_init_identifier"
+    },
+    {
+      "name": "Calendar.current",
+      "kind": "property",
+      "declaration": "static var current: Calendar { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/current",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_current"
+    },
+    {
+      "name": "Calendar.autoupdatingCurrent",
+      "kind": "property",
+      "declaration": "static var autoupdatingCurrent: Calendar { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/autoupdatingcurrent",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_autoupdatingCurrent"
+    },
+    {
+      "name": "Calendar.identifier",
+      "kind": "property",
+      "declaration": "var identifier: Calendar.Identifier { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/identifier-swift.property",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_identifier"
+    },
+    {
+      "name": "Calendar.locale",
+      "kind": "property",
+      "declaration": "var locale: Locale? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/locale",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_locale"
+    },
+    {
+      "name": "Calendar.timeZone",
+      "kind": "property",
+      "declaration": "var timeZone: TimeZone { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/timezone",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_timeZone"
+    },
+    {
+      "name": "Calendar.firstWeekday",
+      "kind": "property",
+      "declaration": "var firstWeekday: Int { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/firstweekday",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_firstWeekday"
+    },
+    {
+      "name": "Calendar.minimumDaysInFirstWeek",
+      "kind": "property",
+      "declaration": "var minimumDaysInFirstWeek: Int { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/minimumdaysinfirstweek",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_minimumDaysInFirstWeek"
+    },
+    {
+      "name": "Calendar.amSymbol",
+      "kind": "property",
+      "declaration": "var amSymbol: String { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/amsymbol",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_amSymbol"
+    },
+    {
+      "name": "Calendar.pmSymbol",
+      "kind": "property",
+      "declaration": "var pmSymbol: String { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/pmsymbol",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_pmSymbol"
+    },
+    {
+      "name": "Calendar.weekdaySymbols",
+      "kind": "property",
+      "declaration": "var weekdaySymbols: [String] { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/weekdaysymbols",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_weekdaySymbols"
+    },
+    {
+      "name": "Calendar.shortWeekdaySymbols",
+      "kind": "property",
+      "declaration": "var shortWeekdaySymbols: [String] { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/shortweekdaysymbols",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_shortWeekdaySymbols"
+    },
+    {
+      "name": "Calendar.veryShortWeekdaySymbols",
+      "kind": "property",
+      "declaration": "var veryShortWeekdaySymbols: [String] { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/veryshortweekdaysymbols",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_veryShortWeekdaySymbols"
+    },
+    {
+      "name": "Calendar.standaloneWeekdaySymbols",
+      "kind": "property",
+      "declaration": "var standaloneWeekdaySymbols: [String] { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/standaloneweekdaysymbols",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_standaloneWeekdaySymbols"
+    },
+    {
+      "name": "Calendar.shortStandaloneWeekdaySymbols",
+      "kind": "property",
+      "declaration": "var shortStandaloneWeekdaySymbols: [String] { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/shortstandaloneweekdaysymbols",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_shortStandaloneWeekdaySymbols"
+    },
+    {
+      "name": "Calendar.veryShortStandaloneWeekdaySymbols",
+      "kind": "property",
+      "declaration": "var veryShortStandaloneWeekdaySymbols: [String] { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/veryshortstandaloneweekdaysymbols",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_veryShortStandaloneWeekdaySymbols"
+    },
+    {
+      "name": "Calendar.monthSymbols",
+      "kind": "property",
+      "declaration": "var monthSymbols: [String] { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/monthsymbols",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_monthSymbols"
+    },
+    {
+      "name": "Calendar.shortMonthSymbols",
+      "kind": "property",
+      "declaration": "var shortMonthSymbols: [String] { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/shortmonthsymbols",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_shortMonthSymbols"
+    },
+    {
+      "name": "Calendar.veryShortMonthSymbols",
+      "kind": "property",
+      "declaration": "var veryShortMonthSymbols: [String] { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/veryshortmonthsymbols",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_veryShortMonthSymbols"
+    },
+    {
+      "name": "Calendar.standaloneMonthSymbols",
+      "kind": "property",
+      "declaration": "var standaloneMonthSymbols: [String] { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/standalonemonthsymbols",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_standaloneMonthSymbols"
+    },
+    {
+      "name": "Calendar.shortStandaloneMonthSymbols",
+      "kind": "property",
+      "declaration": "var shortStandaloneMonthSymbols: [String] { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/shortstandalonemonthsymbols",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_shortStandaloneMonthSymbols"
+    },
+    {
+      "name": "Calendar.veryShortStandaloneMonthSymbols",
+      "kind": "property",
+      "declaration": "var veryShortStandaloneMonthSymbols: [String] { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/veryshortstandalonemonthsymbols",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_veryShortStandaloneMonthSymbols"
+    },
+    {
+      "name": "Calendar.quarterSymbols",
+      "kind": "property",
+      "declaration": "var quarterSymbols: [String] { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/quartersymbols",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_quarterSymbols"
+    },
+    {
+      "name": "Calendar.shortQuarterSymbols",
+      "kind": "property",
+      "declaration": "var shortQuarterSymbols: [String] { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/shortquartersymbols",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_shortQuarterSymbols"
+    },
+    {
+      "name": "Calendar.standaloneQuarterSymbols",
+      "kind": "property",
+      "declaration": "var standaloneQuarterSymbols: [String] { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/standalonequartersymbols",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_standaloneQuarterSymbols"
+    },
+    {
+      "name": "Calendar.shortStandaloneQuarterSymbols",
+      "kind": "property",
+      "declaration": "var shortStandaloneQuarterSymbols: [String] { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/shortstandalonequartersymbols",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_shortStandaloneQuarterSymbols"
+    },
+    {
+      "name": "Calendar.eraSymbols",
+      "kind": "property",
+      "declaration": "var eraSymbols: [String] { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/erasymbols",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_eraSymbols"
+    },
+    {
+      "name": "Calendar.longEraSymbols",
+      "kind": "property",
+      "declaration": "var longEraSymbols: [String] { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/longerasymbols",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_longEraSymbols"
+    },
+    {
+      "name": "Calendar.minimumRange(of:)",
+      "kind": "method",
+      "declaration": "func minimumRange(of component: Calendar.Component) -> Range<Int>?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/minimumrange(of:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_minimumRange"
+    },
+    {
+      "name": "Calendar.maximumRange(of:)",
+      "kind": "method",
+      "declaration": "func maximumRange(of component: Calendar.Component) -> Range<Int>?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/maximumrange(of:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_maximumRange"
+    },
+    {
+      "name": "Calendar.range(of:in:for:)",
+      "kind": "method",
+      "declaration": "func range(of smaller: Calendar.Component, in larger: Calendar.Component, for date: Date) -> Range<Int>?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/range(of:in:for:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_range"
+    },
+    {
+      "name": "Calendar.ordinality(of:in:for:)",
+      "kind": "method",
+      "declaration": "func ordinality(of smaller: Calendar.Component, in larger: Calendar.Component, for date: Date) -> Int?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/ordinality(of:in:for:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_ordinality"
+    },
+    {
+      "name": "Calendar.dateInterval(of:for:)",
+      "kind": "method",
+      "declaration": "func dateInterval(of component: Calendar.Component, for date: Date) -> DateInterval?",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/dateinterval(of:for:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_dateInterval"
+    },
+    {
+      "name": "Calendar.dateInterval(of:start:interval:for:)",
+      "kind": "method",
+      "declaration": "func dateInterval(of component: Calendar.Component, start: inout Date, interval: inout TimeInterval, for date: Date) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/dateinterval(of:start:interval:for:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_dateInterval_inout"
+    },
+    {
+      "name": "Calendar.date(byAdding:to:wrappingComponents:)",
+      "kind": "method",
+      "declaration": "func date(byAdding components: DateComponents, to date: Date, wrappingComponents: Bool = false) -> Date?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/date(byadding:to:wrappingcomponents:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_date_byAdding_components"
+    },
+    {
+      "name": "Calendar.date(byAdding:value:to:wrappingComponents:)",
+      "kind": "method",
+      "declaration": "func date(byAdding component: Calendar.Component, value: Int, to date: Date, wrappingComponents: Bool = false) -> Date?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/date(byadding:value:to:wrappingcomponents:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_date_byAdding_value"
+    },
+    {
+      "name": "Calendar.date(from:)",
+      "kind": "method",
+      "declaration": "func date(from components: DateComponents) -> Date?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/date(from:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_date_from"
+    },
+    {
+      "name": "Calendar.dateComponents(_:from:)",
+      "kind": "method",
+      "declaration": "func dateComponents(_ components: Set<Calendar.Component>, from date: Date) -> DateComponents",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/datecomponents(_:from:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_dateComponents_from"
+    },
+    {
+      "name": "Calendar.dateComponents(in:from:)",
+      "kind": "method",
+      "declaration": "func dateComponents(in timeZone: TimeZone, from date: Date) -> DateComponents",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/datecomponents(in:from:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_dateComponents_in"
+    },
+    {
+      "name": "Calendar.dateComponents(_:from:to:)",
+      "kind": "method",
+      "declaration": "func dateComponents(_ components: Set<Calendar.Component>, from start: Date, to end: Date) -> DateComponents",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/datecomponents(_:from:to:)-2kcg",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_dateComponents_from_to_dates"
+    },
+    {
+      "name": "Calendar.dateComponents(_:from:to:)",
+      "kind": "method",
+      "declaration": "func dateComponents(_ components: Set<Calendar.Component>, from start: DateComponents, to end: DateComponents) -> DateComponents",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/datecomponents(_:from:to:)-5g20t",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_dateComponents_from_to_components"
+    },
+    {
+      "name": "Calendar.component(_:from:)",
+      "kind": "method",
+      "declaration": "func component(_ component: Calendar.Component, from date: Date) -> Int",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/component(_:from:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_component"
+    },
+    {
+      "name": "Calendar.startOfDay(for:)",
+      "kind": "method",
+      "declaration": "func startOfDay(for date: Date) -> Date",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/startofday(for:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_startOfDay"
+    },
+    {
+      "name": "Calendar.compare(_:to:toGranularity:)",
+      "kind": "method",
+      "declaration": "func compare(_ date1: Date, to date2: Date, toGranularity component: Calendar.Component) -> ComparisonResult",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/compare(_:to:togranularity:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_compare"
+    },
+    {
+      "name": "Calendar.isDate(_:equalTo:toGranularity:)",
+      "kind": "method",
+      "declaration": "func isDate(_ date1: Date, equalTo date2: Date, toGranularity component: Calendar.Component) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/isdate(_:equalto:togranularity:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_isDate_equalTo"
+    },
+    {
+      "name": "Calendar.isDate(_:inSameDayAs:)",
+      "kind": "method",
+      "declaration": "func isDate(_ date1: Date, inSameDayAs date2: Date) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/isdate(_:insamedayas:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_isDate_inSameDayAs"
+    },
+    {
+      "name": "Calendar.isDateInToday(_:)",
+      "kind": "method",
+      "declaration": "func isDateInToday(_ date: Date) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/isdateintoday(_:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_isDateInToday"
+    },
+    {
+      "name": "Calendar.isDateInYesterday(_:)",
+      "kind": "method",
+      "declaration": "func isDateInYesterday(_ date: Date) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/isdateinyesterday(_:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_isDateInYesterday"
+    },
+    {
+      "name": "Calendar.isDateInTomorrow(_:)",
+      "kind": "method",
+      "declaration": "func isDateInTomorrow(_ date: Date) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/isdateintomorrow(_:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_isDateInTomorrow"
+    },
+    {
+      "name": "Calendar.isDateInWeekend(_:)",
+      "kind": "method",
+      "declaration": "func isDateInWeekend(_ date: Date) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/isdateinweekend(_:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_isDateInWeekend"
+    },
+    {
+      "name": "Calendar.dateIntervalOfWeekend(containing:)",
+      "kind": "method",
+      "declaration": "func dateIntervalOfWeekend(containing date: Date) -> DateInterval?",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/dateintervalofweekend(containing:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_dateIntervalOfWeekend"
+    },
+    {
+      "name": "Calendar.dateIntervalOfWeekend(containing:start:interval:)",
+      "kind": "method",
+      "declaration": "func dateIntervalOfWeekend(containing date: Date, start: inout Date, interval: inout TimeInterval) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/dateintervalofweekend(containing:start:interval:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_dateIntervalOfWeekend_inout"
+    },
+    {
+      "name": "Calendar.nextWeekend(startingAfter:direction:)",
+      "kind": "method",
+      "declaration": "func nextWeekend(startingAfter date: Date, direction: Calendar.SearchDirection = .forward) -> DateInterval?",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "10.0",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/nextweekend(startingafter:direction:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_nextWeekend"
+    },
+    {
+      "name": "Calendar.nextWeekend(startingAfter:start:interval:direction:)",
+      "kind": "method",
+      "declaration": "func nextWeekend(startingAfter date: Date, start: inout Date, interval: inout TimeInterval, direction: Calendar.SearchDirection = .forward) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/nextweekend(startingafter:start:interval:direction:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_nextWeekend_inout"
+    },
+    {
+      "name": "Calendar.enumerateDates(startingAfter:matching:matchingPolicy:repeatedTimePolicy:direction:using:)",
+      "kind": "method",
+      "declaration": "func enumerateDates(startingAfter start: Date, matching components: DateComponents, matchingPolicy: Calendar.MatchingPolicy, repeatedTimePolicy: Calendar.RepeatedTimePolicy = .first, direction: Calendar.SearchDirection = .forward, using block: (Date?, Bool, inout Bool) -> Void)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/enumeratedates(startingafter:matching:matchingpolicy:repeatedtimepolicy:direction:using:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_enumerateDates"
+    },
+    {
+      "name": "Calendar.nextDate(after:matching:matchingPolicy:repeatedTimePolicy:direction:)",
+      "kind": "method",
+      "declaration": "func nextDate(after date: Date, matching components: DateComponents, matchingPolicy: Calendar.MatchingPolicy, repeatedTimePolicy: Calendar.RepeatedTimePolicy = .first, direction: Calendar.SearchDirection = .forward) -> Date?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/nextdate(after:matching:matchingpolicy:repeatedtimepolicy:direction:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_nextDate"
+    },
+    {
+      "name": "Calendar.date(bySetting:value:of:)",
+      "kind": "method",
+      "declaration": "func date(bySetting component: Calendar.Component, value: Int, of date: Date) -> Date?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/date(bysetting:value:of:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_date_bySetting"
+    },
+    {
+      "name": "Calendar.date(bySettingHour:minute:second:of:matchingPolicy:repeatedTimePolicy:direction:)",
+      "kind": "method",
+      "declaration": "func date(bySettingHour hour: Int, minute: Int, second: Int, of date: Date, matchingPolicy: Calendar.MatchingPolicy = .nextTime, repeatedTimePolicy: Calendar.RepeatedTimePolicy = .first, direction: Calendar.SearchDirection = .forward) -> Date?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/date(bysettinghour:minute:second:of:matchingpolicy:repeatedtimepolicy:direction:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_date_bySettingHour"
+    },
+    {
+      "name": "Calendar.date(_:matchesComponents:)",
+      "kind": "method",
+      "declaration": "func date(_ date: Date, matchesComponents components: DateComponents) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/date(_:matchescomponents:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_date_matchesComponents"
+    },
+    {
+      "name": "Calendar.dates(byAdding:startingAt:in:wrappingComponents:)",
+      "kind": "method",
+      "declaration": "func dates(byAdding components: DateComponents, startingAt start: Date, in range: Range<Date>? = nil, wrappingComponents: Bool = false) -> some Sendable & Sequence<Date>",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "1.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/dates(byadding:startingat:in:wrappingcomponents:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_dates_byAdding_components"
+    },
+    {
+      "name": "Calendar.dates(byAdding:value:startingAt:in:wrappingComponents:)",
+      "kind": "method",
+      "declaration": "func dates(byAdding component: Calendar.Component, value: Int = 1, startingAt start: Date, in range: Range<Date>? = nil, wrappingComponents: Bool = false) -> some Sendable & Sequence<Date>",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "1.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/dates(byadding:value:startingat:in:wrappingcomponents:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_dates_byAdding_value"
+    },
+    {
+      "name": "Calendar.dates(byMatching:startingAt:in:matchingPolicy:repeatedTimePolicy:direction:)",
+      "kind": "method",
+      "declaration": "func dates(byMatching components: DateComponents, startingAt start: Date, in range: Range<Date>? = nil, matchingPolicy: Calendar.MatchingPolicy = .nextTime, repeatedTimePolicy: Calendar.RepeatedTimePolicy = .first, direction: Calendar.SearchDirection = .forward) -> some Sendable & Sequence<Date>",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "1.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/calendar/dates(bymatching:startingat:in:matchingpolicy:repeatedtimepolicy:direction:)",
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_dates_byMatching"
     }
   ]
 }
