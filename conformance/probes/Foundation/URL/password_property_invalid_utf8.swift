@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+func probe_Foundation_URL_password_property_invalid_utf8(_ r: Recorder) {
+    guard let u = URL(string: "http://u:%FFp@example.com/") else {
+        r.record("parsed", false)
+        return
+    }
+    r.record("value", u.password)
+}

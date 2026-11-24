@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+func probe_Foundation_URL_append_queryItems_to_existing_query_other(_ r: Recorder) {
+    guard let u = URL(string: "https://example.org/x?a=b&c=d") else {
+        r.record("parsed", false)
+        return
+    }
+    var v = u
+    v.append(queryItems: [URLQueryItem(name: "e", value: "f")])
+    r.record("absoluteString", v.absoluteString)
+}

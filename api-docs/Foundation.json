@@ -13854,6 +13854,1676 @@
       "url": "https://developer.apple.com/documentation/foundation/jsonencoder/nonconformingfloatencodingstrategy-swift.enum/throw",
       "area": "Foundation/JSONEncoder",
       "compileProbe": "Foundation/JSONEncoder/compile_NonConformingFloatEncodingStrategy_throw"
+    },
+    {
+      "name": "URL",
+      "kind": "struct",
+      "declaration": "struct URL",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_type_URL"
+    },
+    {
+      "name": "URL:Sendable",
+      "kind": "conformance",
+      "declaration": "extension URL : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_URL_conformances"
+    },
+    {
+      "name": "URL:Equatable",
+      "kind": "conformance",
+      "declaration": "extension URL : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_URL_conformances"
+    },
+    {
+      "name": "URL:Hashable",
+      "kind": "conformance",
+      "declaration": "extension URL : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_URL_conformances"
+    },
+    {
+      "name": "URL:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension URL : CustomStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_URL_conformances"
+    },
+    {
+      "name": "URL:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension URL : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_URL_conformances"
+    },
+    {
+      "name": "URL:Decodable",
+      "kind": "conformance",
+      "declaration": "extension URL : Decodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_URL_conformances"
+    },
+    {
+      "name": "URL:Encodable",
+      "kind": "conformance",
+      "declaration": "extension URL : Encodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_URL_conformances"
+    },
+    {
+      "name": "URL:ReferenceConvertible",
+      "kind": "conformance",
+      "declaration": "extension URL : ReferenceConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_URL_reference_type"
+    },
+    {
+      "name": "URL.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "requirementOf": "CustomStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customstringconvertible/description",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_URL_conformances"
+    },
+    {
+      "name": "URL.debugDescription",
+      "kind": "property",
+      "declaration": "var debugDescription: String { get }",
+      "requirementOf": "CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customdebugstringconvertible/debugdescription",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_URL_conformances"
+    },
+    {
+      "name": "URL.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_URL_conformances"
+    },
+    {
+      "name": "URL.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: URL, rhs: URL) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_URL_conformances"
+    },
+    {
+      "name": "URL.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_URL_conformances"
+    },
+    {
+      "name": "URL.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_URL_conformances"
+    },
+    {
+      "name": "URL.ReferenceType",
+      "kind": "typealias",
+      "declaration": "typealias ReferenceType = NSURL",
+      "requirementOf": "ReferenceConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/referenceconvertible/referencetype",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_URL_reference_type"
+    },
+    {
+      "name": "URL.init(string:)",
+      "kind": "init",
+      "declaration": "init?(string: String)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/init(string:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_init_string"
+    },
+    {
+      "name": "URL.init(string:encodingInvalidCharacters:)",
+      "kind": "init",
+      "declaration": "init?(string: String, encodingInvalidCharacters: Bool)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/init(string:encodinginvalidcharacters:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_init_string_encodingInvalidCharacters"
+    },
+    {
+      "name": "URL.init(string:relativeTo:)",
+      "kind": "init",
+      "declaration": "init?(string: String, relativeTo url: URL?)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/init(string:relativeto:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_init_string_relativeTo"
+    },
+    {
+      "name": "URL.init(filePath:directoryHint:relativeTo:)",
+      "kind": "init",
+      "declaration": "init(filePath path: String, directoryHint: URL.DirectoryHint = .inferFromPath, relativeTo base: URL? = nil)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/init(filepath:directoryhint:relativeto:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_init_filePath_directoryHint_relativeTo"
+    },
+    {
+      "name": "URL.init(fileURLWithPath:)",
+      "kind": "init",
+      "declaration": "init(fileURLWithPath path: String)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/url/init(fileurlwithpath:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_init_fileURLWithPath"
+    },
+    {
+      "name": "URL.init(fileURLWithPath:isDirectory:)",
+      "kind": "init",
+      "declaration": "init(fileURLWithPath path: String, isDirectory: Bool)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/url/init(fileurlwithpath:isdirectory:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_init_fileURLWithPath_isDirectory"
+    },
+    {
+      "name": "URL.init(fileURLWithPath:relativeTo:)",
+      "kind": "init",
+      "declaration": "init(fileURLWithPath path: String, relativeTo base: URL?)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/url/init(fileurlwithpath:relativeto:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_init_fileURLWithPath_relativeTo"
+    },
+    {
+      "name": "URL.init(fileURLWithPath:isDirectory:relativeTo:)",
+      "kind": "init",
+      "declaration": "init(fileURLWithPath path: String, isDirectory: Bool, relativeTo base: URL?)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/url/init(fileurlwithpath:isdirectory:relativeto:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_init_fileURLWithPath_isDirectory_relativeTo"
+    },
+    {
+      "name": "URL.init(fileURLWithFileSystemRepresentation:isDirectory:relativeTo:)",
+      "kind": "init",
+      "declaration": "init(fileURLWithFileSystemRepresentation path: UnsafePointer<Int8>, isDirectory: Bool, relativeTo base: URL?)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/init(fileurlwithfilesystemrepresentation:isdirectory:relativeto:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_init_fileURLWithFileSystemRepresentation"
+    },
+    {
+      "name": "URL.init(dataRepresentation:relativeTo:isAbsolute:)",
+      "kind": "init",
+      "declaration": "init?(dataRepresentation: Data, relativeTo base: URL?, isAbsolute: Bool = false)",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "9.0",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/init(datarepresentation:relativeto:isabsolute:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_init_dataRepresentation"
+    },
+    {
+      "name": "URL.fragment(percentEncoded:)",
+      "kind": "method",
+      "declaration": "func fragment(percentEncoded: Bool = true) -> String?",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/fragment(percentencoded:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_fragment_percentEncoded"
+    },
+    {
+      "name": "URL.fragment",
+      "kind": "property",
+      "declaration": "var fragment: String? { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/url/fragment",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_fragment"
+    },
+    {
+      "name": "URL.host(percentEncoded:)",
+      "kind": "method",
+      "declaration": "func host(percentEncoded: Bool = true) -> String?",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/host(percentencoded:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_host_percentEncoded"
+    },
+    {
+      "name": "URL.host",
+      "kind": "property",
+      "declaration": "var host: String? { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/url/host",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_host"
+    },
+    {
+      "name": "URL.lastPathComponent",
+      "kind": "property",
+      "declaration": "var lastPathComponent: String { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/lastpathcomponent",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_lastPathComponent"
+    },
+    {
+      "name": "URL.path(percentEncoded:)",
+      "kind": "method",
+      "declaration": "func path(percentEncoded: Bool = true) -> String",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/path(percentencoded:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_path_percentEncoded"
+    },
+    {
+      "name": "URL.path",
+      "kind": "property",
+      "declaration": "var path: String { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/url/path",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_path"
+    },
+    {
+      "name": "URL.password(percentEncoded:)",
+      "kind": "method",
+      "declaration": "func password(percentEncoded: Bool = true) -> String?",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/password(percentencoded:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_password_percentEncoded"
+    },
+    {
+      "name": "URL.password",
+      "kind": "property",
+      "declaration": "var password: String? { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/url/password",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_password"
+    },
+    {
+      "name": "URL.pathComponents",
+      "kind": "property",
+      "declaration": "var pathComponents: [String] { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/pathcomponents",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_pathComponents"
+    },
+    {
+      "name": "URL.pathExtension",
+      "kind": "property",
+      "declaration": "var pathExtension: String { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/pathextension",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_pathExtension"
+    },
+    {
+      "name": "URL.port",
+      "kind": "property",
+      "declaration": "var port: Int? { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/port",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_port"
+    },
+    {
+      "name": "URL.query(percentEncoded:)",
+      "kind": "method",
+      "declaration": "func query(percentEncoded: Bool = true) -> String?",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/query(percentencoded:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_query_percentEncoded"
+    },
+    {
+      "name": "URL.query",
+      "kind": "property",
+      "declaration": "var query: String? { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/url/query",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_query"
+    },
+    {
+      "name": "URL.scheme",
+      "kind": "property",
+      "declaration": "var scheme: String? { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/scheme",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_scheme"
+    },
+    {
+      "name": "URL.user(percentEncoded:)",
+      "kind": "method",
+      "declaration": "func user(percentEncoded: Bool = true) -> String?",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/user(percentencoded:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_user_percentEncoded"
+    },
+    {
+      "name": "URL.user",
+      "kind": "property",
+      "declaration": "var user: String? { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/url/user",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_user"
+    },
+    {
+      "name": "URL.baseURL",
+      "kind": "property",
+      "declaration": "var baseURL: URL? { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/baseurl",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_baseURL"
+    },
+    {
+      "name": "URL.absoluteString",
+      "kind": "property",
+      "declaration": "var absoluteString: String { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/absolutestring",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_absoluteString"
+    },
+    {
+      "name": "URL.absoluteURL",
+      "kind": "property",
+      "declaration": "var absoluteURL: URL { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/absoluteurl",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_absoluteURL"
+    },
+    {
+      "name": "URL.relativePath",
+      "kind": "property",
+      "declaration": "var relativePath: String { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/relativepath",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_relativePath"
+    },
+    {
+      "name": "URL.relativeString",
+      "kind": "property",
+      "declaration": "var relativeString: String { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/relativestring",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_relativeString"
+    },
+    {
+      "name": "URL.standardized",
+      "kind": "property",
+      "declaration": "var standardized: URL { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/standardized",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_standardized"
+    },
+    {
+      "name": "URL.standardizedFileURL",
+      "kind": "property",
+      "declaration": "var standardizedFileURL: URL { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/standardizedfileurl",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_standardizedFileURL"
+    },
+    {
+      "name": "URL.dataRepresentation",
+      "kind": "property",
+      "declaration": "var dataRepresentation: Data { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "9.0",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/datarepresentation",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_dataRepresentation"
+    },
+    {
+      "name": "URL.isFileURL",
+      "kind": "property",
+      "declaration": "var isFileURL: Bool { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/isfileurl",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_isFileURL"
+    },
+    {
+      "name": "URL.hasDirectoryPath",
+      "kind": "property",
+      "declaration": "var hasDirectoryPath: Bool { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "9.0",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/hasdirectorypath",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_hasDirectoryPath"
+    },
+    {
+      "name": "URL.withUnsafeFileSystemRepresentation(_:)",
+      "kind": "method",
+      "declaration": "func withUnsafeFileSystemRepresentation<ResultType>(_ block: (UnsafePointer<Int8>?) throws -> ResultType) rethrows -> ResultType",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/withunsafefilesystemrepresentation(_:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_withUnsafeFileSystemRepresentation"
+    },
+    {
+      "name": "URL.resolveSymlinksInPath()",
+      "kind": "method",
+      "declaration": "mutating func resolveSymlinksInPath()",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/resolvesymlinksinpath()",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_resolveSymlinksInPath"
+    },
+    {
+      "name": "URL.resolvingSymlinksInPath()",
+      "kind": "method",
+      "declaration": "func resolvingSymlinksInPath() -> URL",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/resolvingsymlinksinpath()",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_resolvingSymlinksInPath"
+    },
+    {
+      "name": "URL.standardize()",
+      "kind": "method",
+      "declaration": "mutating func standardize()",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/standardize()",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_standardize"
+    },
+    {
+      "name": "URL.append(path:directoryHint:)",
+      "kind": "method",
+      "declaration": "mutating func append<S>(path: S, directoryHint: URL.DirectoryHint = .inferFromPath)",
+      "where": "S : StringProtocol",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/append(path:directoryhint:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_append_path_directoryHint"
+    },
+    {
+      "name": "URL.append(component:directoryHint:)",
+      "kind": "method",
+      "declaration": "mutating func append<S>(component: S, directoryHint: URL.DirectoryHint = .inferFromPath)",
+      "where": "S : StringProtocol",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/append(component:directoryhint:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_append_component_directoryHint"
+    },
+    {
+      "name": "URL.append(components:directoryHint:)",
+      "kind": "method",
+      "declaration": "mutating func append<S>(components: S..., directoryHint: URL.DirectoryHint = .inferFromPath)",
+      "where": "S : StringProtocol",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/append(components:directoryhint:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_append_components_directoryHint"
+    },
+    {
+      "name": "URL.appending(path:directoryHint:)",
+      "kind": "method",
+      "declaration": "func appending<S>(path: S, directoryHint: URL.DirectoryHint = .inferFromPath) -> URL",
+      "where": "S : StringProtocol",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/appending(path:directoryhint:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_appending_path_directoryHint"
+    },
+    {
+      "name": "URL.appending(component:directoryHint:)",
+      "kind": "method",
+      "declaration": "func appending<S>(component: S, directoryHint: URL.DirectoryHint = .inferFromPath) -> URL",
+      "where": "S : StringProtocol",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/appending(component:directoryhint:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_appending_component_directoryHint"
+    },
+    {
+      "name": "URL.appending(components:directoryHint:)",
+      "kind": "method",
+      "declaration": "func appending<S>(components: S..., directoryHint: URL.DirectoryHint = .inferFromPath) -> URL",
+      "where": "S : StringProtocol",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/appending(components:directoryhint:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_appending_components_directoryHint"
+    },
+    {
+      "name": "URL.appendPathComponent(_:)",
+      "kind": "method",
+      "declaration": "mutating func appendPathComponent(_ pathComponent: String)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/url/appendpathcomponent(_:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_appendPathComponent"
+    },
+    {
+      "name": "URL.appendPathComponent(_:isDirectory:)",
+      "kind": "method",
+      "declaration": "mutating func appendPathComponent(_ pathComponent: String, isDirectory: Bool)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/url/appendpathcomponent(_:isdirectory:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_appendPathComponent_isDirectory"
+    },
+    {
+      "name": "URL.appendingPathComponent(_:)",
+      "kind": "method",
+      "declaration": "func appendingPathComponent(_ pathComponent: String) -> URL",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/url/appendingpathcomponent(_:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_appendingPathComponent"
+    },
+    {
+      "name": "URL.appendingPathComponent(_:isDirectory:)",
+      "kind": "method",
+      "declaration": "func appendingPathComponent(_ pathComponent: String, isDirectory: Bool) -> URL",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/url/appendingpathcomponent(_:isdirectory:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_appendingPathComponent_isDirectory"
+    },
+    {
+      "name": "URL.appendPathExtension(_:)",
+      "kind": "method",
+      "declaration": "mutating func appendPathExtension(_ pathExtension: String)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/appendpathextension(_:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_appendPathExtension"
+    },
+    {
+      "name": "URL.appendingPathExtension(_:)",
+      "kind": "method",
+      "declaration": "func appendingPathExtension(_ pathExtension: String) -> URL",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/appendingpathextension(_:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_appendingPathExtension"
+    },
+    {
+      "name": "URL.append(queryItems:)",
+      "kind": "method",
+      "declaration": "mutating func append(queryItems: [URLQueryItem])",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/append(queryitems:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_append_queryItems"
+    },
+    {
+      "name": "URL.appending(queryItems:)",
+      "kind": "method",
+      "declaration": "func appending(queryItems: [URLQueryItem]) -> URL",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/appending(queryitems:)",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_appending_queryItems"
+    },
+    {
+      "name": "URL.deleteLastPathComponent()",
+      "kind": "method",
+      "declaration": "mutating func deleteLastPathComponent()",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/deletelastpathcomponent()",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_deleteLastPathComponent"
+    },
+    {
+      "name": "URL.deletingLastPathComponent()",
+      "kind": "method",
+      "declaration": "func deletingLastPathComponent() -> URL",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/deletinglastpathcomponent()",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_deletingLastPathComponent"
+    },
+    {
+      "name": "URL.deletePathExtension()",
+      "kind": "method",
+      "declaration": "mutating func deletePathExtension()",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/deletepathextension()",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_deletePathExtension"
+    },
+    {
+      "name": "URL.deletingPathExtension()",
+      "kind": "method",
+      "declaration": "func deletingPathExtension() -> URL",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/deletingpathextension()",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_deletingPathExtension"
+    },
+    {
+      "name": "URL.customPlaygroundQuickLook",
+      "kind": "property",
+      "declaration": "var customPlaygroundQuickLook: PlaygroundQuickLook { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/foundation/url/customplaygroundquicklook",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_customPlaygroundQuickLook"
+    },
+    {
+      "name": "URL.DirectoryHint",
+      "kind": "enum",
+      "declaration": "enum DirectoryHint",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/directoryhint",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_type_DirectoryHint"
+    },
+    {
+      "name": "URL.DirectoryHint:Sendable",
+      "kind": "conformance",
+      "declaration": "extension URL.DirectoryHint : Sendable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/directoryhint",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_DirectoryHint_conformances"
+    },
+    {
+      "name": "URL.DirectoryHint:Equatable",
+      "kind": "conformance",
+      "declaration": "extension URL.DirectoryHint : Equatable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/directoryhint",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_DirectoryHint_conformances"
+    },
+    {
+      "name": "URL.DirectoryHint:Hashable",
+      "kind": "conformance",
+      "declaration": "extension URL.DirectoryHint : Hashable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/directoryhint",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_DirectoryHint_conformances"
+    },
+    {
+      "name": "URL.DirectoryHint.isDirectory",
+      "kind": "case",
+      "declaration": "case isDirectory",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/directoryhint/isdirectory",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_DirectoryHint_isDirectory"
+    },
+    {
+      "name": "URL.DirectoryHint.notDirectory",
+      "kind": "case",
+      "declaration": "case notDirectory",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/directoryhint/notdirectory",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_DirectoryHint_notDirectory"
+    },
+    {
+      "name": "URL.DirectoryHint.checkFileSystem",
+      "kind": "case",
+      "declaration": "case checkFileSystem",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/directoryhint/checkfilesystem",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_DirectoryHint_checkFileSystem"
+    },
+    {
+      "name": "URL.DirectoryHint.inferFromPath",
+      "kind": "case",
+      "declaration": "case inferFromPath",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/directoryhint/inferfrompath",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_DirectoryHint_inferFromPath"
+    },
+    {
+      "name": "NSURL",
+      "kind": "class",
+      "declaration": "class NSURL",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurl",
+      "area": "Foundation/URL",
+      "compileProbe": "Foundation/URL/compile_URL_reference_type",
+      "membersTranscribed": false
     }
   ]
 }

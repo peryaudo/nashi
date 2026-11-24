@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+func probe_Foundation_URL_init_filePath_not_directory(_ r: Recorder) {
+    let u = URL(filePath: "/nashi/dir/file.txt", directoryHint: .notDirectory)
+    r.record("absoluteString", u.absoluteString)
+}
