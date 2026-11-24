@@ -1,7 +1,7 @@
 export const meta = {
   name: 'rule-amend',
   description: 'Turn review findings that recurred five or more times into one-sentence RULEBOOK rules, reviewed by two reviewers',
-  whenToUse: 'When harness/review-findings.jsonl holds a kind of finding five or more times. args: {milestone, shardDir, id, findingsLog}; id names this run, e.g. rule-amend-7. Result statuses: merged; sendback (judged and failed: reverted, counts as a failure); lost (an agent gave no usable answer: not judged, the item stays queued); no-change (no finding needed a rule: nothing was committed); refused (harness/merge-request refused the unit without judging it: its commits stay in the shard, it is not a failure and never recorded as merged, and running the workflow again does not clear it: follow harness/CYCLE.md step 7).',
+  whenToUse: 'When harness/review-findings.jsonl holds a kind of finding five or more times. args: {milestone, shardDir, id, findingsLog}; id names this run, e.g. rule-amend-7. Result statuses: merged; sendback (judged and failed, counts as a failure, and reverted: when the result has reverted false, harness/item revert did not succeed and revertProblem says what to run in the shard before the item runs again); lost (an agent gave no usable answer: not judged, the item stays queued); no-change (no finding needed a rule: nothing was committed); refused (harness/merge-request refused the unit without judging it: its commits stay in the shard, it is not a failure and never recorded as merged, and running the workflow again does not clear it: follow harness/CYCLE.md step 7).',
   phases: [{ title: 'Amend' }, { title: 'Review' }, { title: 'Finalize' }, { title: 'Judge' }],
 }
 
@@ -28,11 +28,12 @@ const FINDINGS = {
   },
   required: ['findings'],
 }
-// The fields harness/merge-request --json prints, relayed by a helper; printedJson tells whether it
-// printed a result at all.
+// What a helper relays of harness/merge-request --json: the command's own exit status, whether it
+// printed a result at all, and the fields of that result.
 const MERGE = {
   type: 'object',
   properties: {
+    exitStatus: { type: 'integer', description: 'the number after "exit=" on the last line printed; -1 when there is no such line' },
     printedJson: { type: 'boolean', description: 'false when harness/merge-request printed no JSON object (it crashed, was killed, or rejected its arguments)' },
     merged: { type: 'boolean' },
     status: { type: 'string', enum: ['merged', 'sendback', 'lost'] },
@@ -40,36 +41,65 @@ const MERGE = {
     reason: { type: 'string' },
     detail: { type: 'string' },
   },
-  required: ['printedJson', 'merged', 'status', 'judged', 'reason'],
+  required: ['exitStatus', 'printedJson', 'merged', 'status', 'judged', 'reason'],
 }
+const mergeCommand = (unit, reviewerCount, area) => `harness/merge-request --item ${unit} --reviewers ${reviewerCount}${area ? ` --area ${area}` : ''} --json; echo "exit=$?"`
+const mergePrompt = command => `cd ${args.shardDir} and run: ${command}. Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line. If it printed a JSON object before that line, set printedJson to true and report merged, status, judged, reason, and detail exactly as that JSON printed them, changing and judging nothing. If it printed no JSON object, set printedJson to false, merged and judged to false, status to lost, and reason to what it printed instead. Do not edit anything and do not retry.`
 // What harness/merge-request puts in front of every reason of a result no judge decided.
 const NOT_JUDGED = 'not judged (lost): '
-const refusal = merge => merge.status === 'lost' && merge.merged === false && merge.judged === false && merge.reason.startsWith(NOT_JUDGED)
-// Only a printed result that agrees with itself counts. merged and sendback are the judges' verdicts;
-// refused is merge-request's own refusal to judge; anything else is a helper that relayed nothing
-// usable, which is lost (PROMPT_AMENDMENTS item 17). No field of the report other than the three
-// that merge-request prints decides the outcome.
+const refusal = merge => merge.status === 'lost' && merge.merged === false && merge.judged === false && typeof merge.reason === 'string' && merge.reason.startsWith(NOT_JUDGED)
+// Only a printed result that agrees with itself and with the exit status of the command counts
+// (harness/merge-request exits with 0 when it merged and with 1 when it did not). merged and
+// sendback are the judges' verdicts; refused is merge-request's own refusal to judge; anything else
+// is a failure of the machinery or a helper that relayed nothing usable, which is lost
+// (PROMPT_AMENDMENTS item 17). Only what merge-request printed and exited with decides the outcome.
 function outcomeOf(merge) {
   if (!merge || merge.printedJson !== true) return 'lost'
-  if (merge.status === 'merged' && merge.merged === true && merge.judged === true) return 'merged'
-  if (merge.status === 'sendback' && merge.merged === false && merge.judged === true) return 'sendback'
-  if (refusal(merge)) return 'refused'
+  if (merge.status === 'merged' && merge.merged === true && merge.judged === true && merge.exitStatus === 0) return 'merged'
+  if (merge.status === 'sendback' && merge.merged === false && merge.judged === true && merge.exitStatus === 1) return 'sendback'
+  if (refusal(merge) && merge.exitStatus === 1) return 'refused'
   return 'lost'
 }
+// The reason of a unit that is refused or lost at the merge stage. A lost one may still have been
+// decided by the merge queue, which the reason says how to find out before the unit runs again.
 function unmerged(merge) {
-  if (!merge) return { reason: 'the merge helper gave no answer' }
+  const decided = '; the last line of harness/state/merge-log.jsonl for this item, if this run wrote one, holds what the merge queue decided'
+  if (!merge) return { reason: `the merge helper gave no answer${decided}` }
+  const exit = `exit status ${JSON.stringify(merge.exitStatus)}`
   let reason = merge.reason
-  if (merge.printedJson !== true) reason = `harness/merge-request printed no result: ${merge.reason}`
-  else if (!refusal(merge)) reason = `the merge helper's report contradicts itself (merged ${merge.merged}, status ${merge.status}, judged ${merge.judged}): ${merge.reason}`
+  if (merge.printedJson !== true) reason = `harness/merge-request printed no result (${exit}): ${merge.reason}${decided}`
+  else if (outcomeOf(merge) !== 'refused') reason = `the merge helper's report contradicts itself (merged ${merge.merged}, status ${merge.status}, judged ${merge.judged}, ${exit}): ${merge.reason}${decided}`
   return merge.detail ? { reason, detail: merge.detail } : { reason }
 }
-const DONE = { type: 'object', properties: { ok: { type: 'boolean' } }, required: ['ok'] }
+// What a helper relays of harness/item revert: the command's own exit status and what it printed.
+const REVERT = {
+  type: 'object',
+  properties: {
+    exitStatus: { type: 'integer', description: 'the number after "exit=" on the last line printed; -1 when there is no such line' },
+    detail: { type: 'string' },
+  },
+  required: ['exitStatus'],
+}
+const revertPrompt = unit => `cd ${args.shardDir} and run: harness/item revert ${unit}; echo "exit=$?". Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line, and put everything else it printed in detail. Do not use any other git command, do not edit anything, and do not retry.`
+// {reverted: true}, or {reverted: false, revertProblem} when the revert is not known to have
+// succeeded: the unit's commits may then still be in the shard, where a later run of the same id
+// would take them for its own.
+function revertOutcome(unit, answer) {
+  const clear = `run harness/item revert ${unit} in the shard before the item runs again`
+  if (!answer) return { reverted: false, revertProblem: `the helper that runs harness/item revert ${unit} gave no answer, so the unit's commits may still be in the shard; ${clear}` }
+  if (answer.exitStatus !== 0) {
+    const printed = typeof answer.detail === 'string' && answer.detail ? `: ${answer.detail}` : ''
+    return { reverted: false, revertProblem: `harness/item revert ${unit} did not exit with status 0 (relayed: ${JSON.stringify(answer.exitStatus)}), so the unit's commits may still be in the shard; ${clear}${printed}` }
+  }
+  return { reverted: true }
+}
 const unit = args.id
 const preface = `First read \`CLAUDE.md\`, then read the designated sections: PROMPT.md §2, §4.4 and §8.3. Also read \`PROMPT_AMENDMENTS.md\` and \`RULEBOOK.md\`.\n`
 const where = `Work only inside the shard worktree ${args.shardDir} (cd there first). Commit RULEBOOK.md (and CLAUDE.md if changed) by explicit path. Write every commit message in the form of harness/commit-template.txt: a subject "[${args.milestone}][process] <summary>" of at most 72 characters, a blank line, a description of what changed and why wrapped at 72 columns, a blank line, and the trailer "Item: ${unit}"; pass it with \`git commit -F - -- <paths> <<'EOF'\`. The commit-msg hook rejects anything else.\n`
-const revert = () => agent(
-  `${preface}cd ${args.shardDir} and run: harness/item revert ${unit}. Report whether it succeeded. Do not use any other git command.`,
-  { label: 'revert rules', phase: 'Judge', schema: DONE, ...ROLES.helperCritical })
+// What revertOutcome says of the revert, for the result of the unit.
+const revert = async () => revertOutcome(unit, await agent(
+  `${preface}${revertPrompt(unit)}`,
+  { label: 'revert rules', phase: 'Judge', schema: REVERT, ...ROLES.helperCritical }))
 
 phase('Amend')
 const amended = await agent(
@@ -87,8 +117,8 @@ const reviews = await parallel([1, 2].map(n => () =>
 Review the change to RULEBOOK.md and CLAUDE.md, obtained with: cd ${args.shardDir} && harness/item diff ${unit}. Assume it is wrong: look for a rule that contradicts or loosens PROMPT.md §2, a rule longer than one sentence, a rule that duplicates an existing one, and any change to the constraint lines of CLAUDE.md. Do not fix anything.`,
     { label: `review${n} rules`, phase: 'Review', schema: FINDINGS, ...ROLES.reviewer })))
 if (reviews.length !== 2 || reviews.some(r => !r)) {
-  await revert()
-  return { id: unit, status: 'lost', stage: 'review' }
+  const undone = await revert()
+  return { id: unit, status: 'lost', stage: 'review', ...undone }
 }
 const mustFix = reviews.flatMap(r => r.findings).filter(f => f.mustFix)
 
@@ -100,19 +130,19 @@ if (mustFix.length > 0) {
 Reviewers found these problems in your committed change to RULEBOOK.md and CLAUDE.md (item ${unit}): ${JSON.stringify(mustFix)}. Fix every one, withdrawing a rule that cannot be fixed. Run make check; it must pass. Commit, and report the final rules and the deliverables to regenerate.`,
     { label: 'finalize rules', phase: 'Finalize', schema: AMEND, ...ROLES.ruleAmend })
   if (!final) {
-    await revert()
-    return { id: unit, status: 'lost', stage: 'finalize' }
+    const undone = await revert()
+    return { id: unit, status: 'lost', stage: 'finalize', ...undone }
   }
 }
 
 phase('Judge')
 const merge = await agent(
-  `${preface}cd ${args.shardDir} and run: harness/merge-request --item ${unit} --reviewers 2 --json. If it printed a JSON object, set printedJson to true and report merged, status, judged, reason, and detail exactly as that JSON printed them, changing and judging nothing. If it printed no JSON object, set printedJson to false, merged and judged to false, status to lost, and reason to what it printed instead. Do not edit anything and do not retry.`,
+  `${preface}${mergePrompt(mergeCommand(unit, 2, null))}`,
   { label: 'merge rules', phase: 'Judge', schema: MERGE, ...ROLES.helperCritical })
 const outcome = outcomeOf(merge)
 if (outcome === 'sendback') {
-  await revert()
-  return { id: unit, status: 'sendback', reason: merge.reason, detail: merge.detail }
+  const undone = await revert()
+  return { id: unit, status: 'sendback', reason: merge.reason, detail: merge.detail, ...undone }
 }
 // The rules are still committed in the shard when the unit was refused or the helper was lost, so the
 // result keeps what a later merge of them would need.
