@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/currencyGroupingSeparator_custom_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "$1'234'567.50"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 1234567.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afab3dfde956f8423b3267ff0406696ec16093f7e70fbd7cf081d18501180e87"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/alwaysShowsDecimalSeparator_percent",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "25.%"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "780feaaf98f21f015fe7da6db3f5c88879e2e8dbc958d4c95e2c093204502390"
+}

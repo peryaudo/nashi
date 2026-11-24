@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/style_currency_fr_FR",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "-1 234,57 €"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2ecd8175da48e4b95720ab6f8ab93c276e5d87f90466447d1dcec0981b32084"
+}

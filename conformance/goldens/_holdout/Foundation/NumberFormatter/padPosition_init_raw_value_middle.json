@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/padPosition_init_raw_value_middle",
+  "records": [
+    {
+      "key": "afterPrefixRoundTrip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "twelve",
+      "kind": "value",
+      "value": 12
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68107ac71817ad120aa64c7806722ed74c17b77d064ddcb40661ed5f27617b9c"
+}

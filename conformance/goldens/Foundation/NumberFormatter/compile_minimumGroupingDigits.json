@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_minimumGroupingDigits",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee0db27c5d54045d2a2b75afc7a92f31641347cd26647e0d095dd78fe6326877"
+}

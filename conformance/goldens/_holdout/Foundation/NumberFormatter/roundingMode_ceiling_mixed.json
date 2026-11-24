@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/roundingMode_ceiling_mixed",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["3.3", "4.8", "-3.2", "7.1", "-7.9"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e66b609c3927e840e0e6773ce97ba09fc84a3058f2d147deade378b8337e0b78"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_case_RoundingMode_floor",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f904ebf679dd6163bd099a976f6e606c5bac2ba67a3cd486b7d555d03c9195f"
+}

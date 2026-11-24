@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/roundingMode_floor_fraction_digits",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["0.12", "0.37", "-0.63", "1.23", "1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "defdc2b7d820e9bd9431256d789915aa1becc5ce215c1611690cd73d020b4f7e"
+}

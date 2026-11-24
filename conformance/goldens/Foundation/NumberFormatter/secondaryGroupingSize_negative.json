@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/secondaryGroupingSize_negative",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "61,242,378.46"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ece4bd85a82beb1d9ff11a320e48a73f614c47ede1e450388e2617b6c0816e2"
+}

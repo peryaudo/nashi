@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/number_from_repeated_decimal_separator",
+  "records": [
+    {
+      "key": "two",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "leadingTwo",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "leadingOne",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "trailingOne",
+      "kind": "value",
+      "value": 5.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5fad01796ac62458d962ac8344d111767eb2f240996e21e723f0afec59a582f"
+}

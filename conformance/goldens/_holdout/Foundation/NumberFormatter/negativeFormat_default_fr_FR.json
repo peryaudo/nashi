@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/negativeFormat_default_fr_FR",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "#,##0.###"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20086f6c886ccc2d8e42636c4c105af6b4035810a1645ba05120f193602fc3f0"
+}

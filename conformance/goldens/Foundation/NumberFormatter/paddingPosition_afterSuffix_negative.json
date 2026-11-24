@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/paddingPosition_afterSuffix_negative",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "-42.5*****"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41ac417e29b3cc282f1b02ef44e68c2877a40cfd359f85ccd3c41a4d68226cd2"
+}

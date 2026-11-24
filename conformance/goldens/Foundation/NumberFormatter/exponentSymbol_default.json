@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/exponentSymbol_default",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "E"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3c96986fecca3df00fff47c320cb4b2515ab771fa62a35ce657885d5cd25976"
+}

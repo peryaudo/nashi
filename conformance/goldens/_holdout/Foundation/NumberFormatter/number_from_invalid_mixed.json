@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/number_from_invalid_mixed",
+  "records": [
+    {
+      "key": "word",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "trailingSymbol",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "twoPoints",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "onlyPoint",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "564ef3ea4f159dc19f9c72a12aab84473dd3d031e3b1fd80c2f6cb83ce822902"
+}

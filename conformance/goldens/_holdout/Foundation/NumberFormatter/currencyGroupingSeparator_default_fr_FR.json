@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/currencyGroupingSeparator_default_fr_FR",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": " "
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "165e68035cf34c60f357a2b7cbd28584b51f54f16fc58cc8fe16c0929e7ace22"
+}

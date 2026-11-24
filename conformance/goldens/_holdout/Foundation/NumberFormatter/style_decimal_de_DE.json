@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/style_decimal_de_DE",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "9.876,543"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e442e364edd026e577ecad8d92d10a2b13ac8a211368d74d2e16e4351578946b"
+}

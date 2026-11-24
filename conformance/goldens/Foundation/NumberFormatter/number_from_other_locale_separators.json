@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/number_from_other_locale_separators",
+  "records": [
+    {
+      "key": "native",
+      "kind": "value",
+      "value": 1234.5
+    },
+    {
+      "key": "english",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3318b5c6445e653c91d36afd1188614c0103d3b215a824a77d4077013b0fdf2f"
+}

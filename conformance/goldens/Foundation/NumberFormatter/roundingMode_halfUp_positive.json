@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/roundingMode_halfUp_positive",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["1", "2", "3", "2", "3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "436b0d0a55f11d9196691997bdc5eaad845a95f960e2bc085b2f7a8a100e0f95"
+}

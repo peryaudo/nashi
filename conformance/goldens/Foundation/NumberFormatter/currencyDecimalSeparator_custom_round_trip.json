@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/currencyDecimalSeparator_custom_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "$1,234;50"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 1234.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5075c59714dafbcd96bbd73df1947dc4fed89d191b8f8cc4ce099085b1e0d80"
+}

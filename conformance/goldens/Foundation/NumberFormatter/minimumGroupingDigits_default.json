@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/minimumGroupingDigits_default",
+  "records": [
+    {
+      "key": "unconfigured",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "053d97c0a2e149671ace41d4565efa5dfb86c71122875f3ef53c43a8406d410a"
+}

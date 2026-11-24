@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/exponentSymbol_set_nil",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "E"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1.2345E4"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b56d6ac08fbf57f9eb36c2bb49cc4525664281341fba86763f38d6670a54eee"
+}

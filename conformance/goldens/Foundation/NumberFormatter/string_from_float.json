@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/string_from_float",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "0.1000000015"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75e153135890e1801464b61fa5de81a4854829b7e7f299e2a569ca7106ecad96"
+}

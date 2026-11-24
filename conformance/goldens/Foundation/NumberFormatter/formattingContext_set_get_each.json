@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/formattingContext_set_get_each",
+  "records": [
+    {
+      "key": "readsBack",
+      "kind": "value",
+      "value": [true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "087d69e64251ba8a0bab723759f7e5ae0fc1f9c29270e781faf664d37b022327"
+}

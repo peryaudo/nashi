@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/style_raw_values",
+  "records": [
+    {
+      "key": "rawValues",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 8, 9, 10]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a26b9713a183fba286f635072ffce5f4867bb680692aad7477b4e70d33f3dbe"
+}

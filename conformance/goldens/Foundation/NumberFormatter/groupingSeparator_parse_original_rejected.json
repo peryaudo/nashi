@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/groupingSeparator_parse_original_rejected",
+  "records": [
+    {
+      "key": "custom",
+      "kind": "value",
+      "value": 1234.0
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": 1234.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "474222f57bf093614d84113e6e3c5a05b7e87371be51945e0bc013efc44065ce"
+}

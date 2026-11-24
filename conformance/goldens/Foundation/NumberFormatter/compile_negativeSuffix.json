@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_negativeSuffix",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "816f28ae5d31fb016b977b187b64dc269ac8c2620c3aaf08ffb491dcc1b36127"
+}

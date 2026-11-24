@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/generatesDecimalNumbers_false_precision",
+  "records": [
+    {
+      "key": "isDecimalNumber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": 1.2345678901234567e+19
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83db7649a40a51f0cc36b3adc81bb929125dcae1a20c98009ca7e615691c27bc"
+}

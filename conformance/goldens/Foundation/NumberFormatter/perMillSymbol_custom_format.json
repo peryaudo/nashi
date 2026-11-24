@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/perMillSymbol_custom_format",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "pm"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "25pm"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28e897dd229838a6f3e2abcee8bb09090dab9cae270550e8b877e3fc001d7a9c"
+}

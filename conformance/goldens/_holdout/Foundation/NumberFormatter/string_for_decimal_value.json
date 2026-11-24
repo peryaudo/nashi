@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/string_for_decimal_value",
+  "records": [
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": "9,876.25"
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2c8c00881759185920505d0d49b10be3b1ff4464c99379aaa6b4daa06b0470c"
+}

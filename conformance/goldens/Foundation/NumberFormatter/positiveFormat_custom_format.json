@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/positiveFormat_custom_format",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "#,##0.00 'units'"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1,234.50 units"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "750e099c52399625b786e3c1966c21f612e148881019ce8fd93a0433032a043e"
+}

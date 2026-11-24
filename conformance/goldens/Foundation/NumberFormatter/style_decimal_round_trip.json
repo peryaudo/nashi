@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/style_decimal_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1,234.568"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 1234.568
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f50c10fa08223139db84cebf6782ac2312b6f902e2fe26fd57eca696917f8626"
+}

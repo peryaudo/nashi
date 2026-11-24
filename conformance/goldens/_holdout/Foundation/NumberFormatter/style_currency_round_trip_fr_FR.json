@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/style_currency_round_trip_fr_FR",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "2 468,50 €"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 2468.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e5e2d33b8687c9db310b03a83f59724b6df8db0f8e7dd4c05a1f461c5c8cb9b"
+}

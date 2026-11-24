@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/nilSymbol_default",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "375afcefd704aa786ee44df49ee1cb386e3f514543a98afed235630749edd9a0"
+}

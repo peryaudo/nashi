@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/multiplier_default",
+  "records": [
+    {
+      "key": "unconfigured",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "787c3147f0d8a88626f239c26f26ad8799db5d92009251ac2fb410d8bef7a186"
+}

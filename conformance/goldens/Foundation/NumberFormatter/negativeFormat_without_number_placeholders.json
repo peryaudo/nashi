@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/negativeFormat_without_number_placeholders",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "'neg'"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "neg5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d26083258040163046b9c82bee4f42011ca5f55704f25522e26a3f031d9ad1c"
+}

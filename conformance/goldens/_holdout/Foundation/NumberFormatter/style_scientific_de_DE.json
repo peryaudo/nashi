@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/style_scientific_de_DE",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "9,8765E-4"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7fde68804f2187e5b69615afd261f633b5f1c173ced9b9d18af70d32c8561720"
+}

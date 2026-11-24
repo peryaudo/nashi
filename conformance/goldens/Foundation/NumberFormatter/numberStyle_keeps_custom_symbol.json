@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/numberStyle_keeps_custom_symbol",
+  "records": [
+    {
+      "key": "decimalSeparator",
+      "kind": "value",
+      "value": ";"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "2;5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b38bf33eb07f4abc00de6e1259b0d971df684f3f570976b0bf64b762a35edeeb"
+}

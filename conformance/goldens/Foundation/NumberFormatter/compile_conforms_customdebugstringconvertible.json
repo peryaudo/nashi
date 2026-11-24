@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_conforms_customdebugstringconvertible",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a2f0e3a53d9c5507191857f9c0863f60ea043dc6de77b24bfb21124f7ec3558"
+}

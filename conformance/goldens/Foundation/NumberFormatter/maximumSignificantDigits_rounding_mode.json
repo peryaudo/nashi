@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/maximumSignificantDigits_rounding_mode",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["1200", "1300"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1b4116bf438c652ca7e90546028287709e9f2776bf995ec52d985828a9be235"
+}

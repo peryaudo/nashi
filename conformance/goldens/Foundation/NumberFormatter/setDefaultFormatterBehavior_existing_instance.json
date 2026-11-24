@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/setDefaultFormatterBehavior_existing_instance",
+  "records": [
+    {
+      "key": "instanceUnchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36b19115467ba72bf776a950c42231d31726631a19e125a12c5774f583b5fd81"
+}

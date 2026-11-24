@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/minimum_default",
+  "records": [
+    {
+      "key": "unconfiguredIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decimalIsNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2745653ccb12fa1c1672c00d781ae385700fd1462668e010a6f2a5572db20387"
+}

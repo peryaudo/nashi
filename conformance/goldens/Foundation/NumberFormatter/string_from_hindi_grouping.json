@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/string_from_hindi_grouping",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1,23,45,678.9"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5532be0d714f0c6f5e17388c75ae6d2db258b744acdfdfeb9dbcf5aa331420e"
+}

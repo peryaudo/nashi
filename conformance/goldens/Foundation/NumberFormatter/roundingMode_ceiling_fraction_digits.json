@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/roundingMode_ceiling_fraction_digits",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["0.13", "0.38", "-0.62", "1.24", "1.01"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe2346614b6a0582bf6c269a143926bd8ca1161b749848393c1800de7cb7ab97"
+}

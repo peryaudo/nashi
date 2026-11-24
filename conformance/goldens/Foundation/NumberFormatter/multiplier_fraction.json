@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/multiplier_fraction",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "4"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c2c9b656707ab92e492c9cb8c707d8013b0db1df940c0c5269b7f060cea635c"
+}

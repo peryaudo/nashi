@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/textAttributesForNegativeValues_set_get",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["color", "weight"]
+    },
+    {
+      "key": "color",
+      "kind": "value",
+      "value": "red"
+    },
+    {
+      "key": "weight",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "462d91ae504bf3712c8e7c7f831d1b72ec40f2a93be79712f5df5c2a65c7def8"
+}

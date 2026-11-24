@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/roundingIncrement_zero",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1.13"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9660965ff9df18b6048b6b59b076b29f418d869ae8a2b0dfa8de15b431708c8e"
+}

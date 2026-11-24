@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/groupingSeparator_custom_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1_234_567.25"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 1234567.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eda7629b8f9ba347b56212e83c67c48ad0a1e36d9b6343480bfa76534b821b85"
+}

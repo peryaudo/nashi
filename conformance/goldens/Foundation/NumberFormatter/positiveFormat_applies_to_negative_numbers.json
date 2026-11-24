@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/positiveFormat_applies_to_negative_numbers",
+  "records": [
+    {
+      "key": "negativeFormat",
+      "kind": "value",
+      "value": "0.000 'pos'"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "-1.500 pos"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63ec01d95107fd5f56f63e8b91ebb901d855a80e763c1be69d7192495123a818"
+}

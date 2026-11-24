@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/nilSymbol_string_for_nil_percent",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "n/a"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "n/a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddbcf716d4ba0fb8aef9f791e018a591cffc887507c0fcf49df40a8719ecff7a"
+}

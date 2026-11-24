@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/exponentSymbol_kept_after_locale_change",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "x10^"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2aea51292202b2677f96d03defc606881bb301bc80c66c8bc40be3a03562f4a"
+}

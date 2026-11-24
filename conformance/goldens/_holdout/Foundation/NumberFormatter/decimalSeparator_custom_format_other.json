@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalSeparator_custom_format_other",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "::"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "0::125"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da080e374a6366adf313b656e86e56482d3d46b3885d3a535c6721340f06c711"
+}

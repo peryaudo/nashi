@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/style_ordinal_de_DE",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "21."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c582a5c9bd5c2ba196564f51d1d284494acefbb663221bb2b555cdf261b0eaf"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_case_Style_currencyPlural",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6283eef0d2d11c981c616fbbca45f1e0381b079863cded2bc13fa1b40d02f27"
+}

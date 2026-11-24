@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/zeroSymbol_custom_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "-"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e16b59189d9986cd5fb97a2aa53109079cac6d4d102013c54188caab13150495"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_nilSymbol",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98fcbdeb0010c90d6748bb5a6882897f3efcb54a9ce00c2f046a9903cc7dd014"
+}

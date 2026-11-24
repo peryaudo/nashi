@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_minusSign",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20c921dcab48cc70ff15072710ff78dc60a7b27b2c0b7bb66090d831904237f6"
+}

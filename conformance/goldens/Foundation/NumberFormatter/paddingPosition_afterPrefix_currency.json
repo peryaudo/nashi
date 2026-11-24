@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/paddingPosition_afterPrefix_currency",
+  "records": [
+    {
+      "key": "isSet",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "$******42.50"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7b91b20b29350430bc8642ce65dbac83fcbfe37bffcd91fde20d85b93db8414"
+}

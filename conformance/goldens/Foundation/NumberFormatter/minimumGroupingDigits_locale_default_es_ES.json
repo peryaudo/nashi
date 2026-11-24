@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/minimumGroupingDigits_locale_default_es_ES",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["1234", "12.345"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1bdb3f860dad4a77c650c0938dccba790eb68e28c7b4992f1ecb331600f9de1d"
+}

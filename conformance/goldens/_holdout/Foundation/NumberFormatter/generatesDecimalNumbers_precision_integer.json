@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/generatesDecimalNumbers_precision_integer",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "98765432109876540000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b84bf65b374a5008a43dc6d96e99886012f04d267770f17904c28e382a8b1c96"
+}

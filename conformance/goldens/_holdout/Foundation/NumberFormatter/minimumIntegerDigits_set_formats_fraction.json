@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/minimumIntegerDigits_set_formats_fraction",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["004.5", "-000.75", "98765"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc60f9955af13a7f17224fb130f61d331cb9cbb970f7ac7f3ca5847c0923c68b"
+}

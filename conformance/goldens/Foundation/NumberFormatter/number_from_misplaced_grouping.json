@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/number_from_misplaced_grouping",
+  "records": [
+    {
+      "key": "short",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "long",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterDecimal",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f48ed4f8b8749c7b1b74af418539fee86b5153d93aac57a5fe1d8f5495a8a70c"
+}

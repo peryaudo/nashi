@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/getObjectValue_empty_range",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "threw"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [2, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d8207ab825e1e68a9dca0f89454a5e0f53a9dcce115869ac6f65e3e92ffbd60"
+}

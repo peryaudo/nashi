@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/positivePrefix_kept_after_locale_change",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "<"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8afba9b66a000e143c1679463065870ba67517c4eec154d3abcf9068940223a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/positiveInfinitySymbol_default_fr_FR",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "+∞"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04f591ab0c565da6addba5004b24e24246693ddf1d7ce5f23de7bab131d8ac3e"
+}

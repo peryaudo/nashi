@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/percentSymbol_decimal_style_unaffected",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "0.25"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac251108719009b6eabb16cca5f5845d63fbfadd40b76da111bced0ffad5e768"
+}

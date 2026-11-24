@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/maximumIntegerDigits_set_formats_two",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["68.5", "-79", "7"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acbdd839ac8525d0a81b2e7d9a8faf1321facac04d9015a6e788630c06be5731"
+}

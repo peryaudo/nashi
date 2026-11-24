@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/number_from_percent",
+  "records": [
+    {
+      "key": "withSymbol",
+      "kind": "value",
+      "value": 0.25
+    },
+    {
+      "key": "withoutSymbol",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "858da30a4fe928a5ac587a2a6b212718287a132295c1837795789301552bb3a5"
+}

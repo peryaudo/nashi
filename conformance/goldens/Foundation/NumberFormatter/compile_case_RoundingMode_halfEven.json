@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_case_RoundingMode_halfEven",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "144f510451f10a96677177abdaa13f64238956fffeeaec8a9f69bff43a675d9a"
+}

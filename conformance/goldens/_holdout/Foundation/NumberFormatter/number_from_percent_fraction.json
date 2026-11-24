@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/number_from_percent_fraction",
+  "records": [
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 0.125
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": -0.4
+    },
+    {
+      "key": "spaced",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7993c8080463752b68cdb6b810ff10f895e8844d5370e0ed2be229a7e988fc39"
+}

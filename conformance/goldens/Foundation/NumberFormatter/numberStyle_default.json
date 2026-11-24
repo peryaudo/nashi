@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/numberStyle_default",
+  "records": [
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "isNone",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0bfe8e4a8e8b525cf5d8d60965e25bd69dcf5d40669dc680eadd3af24a943ef"
+}

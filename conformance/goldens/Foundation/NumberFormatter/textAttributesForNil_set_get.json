@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/textAttributesForNil_set_get",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["color", "weight"]
+    },
+    {
+      "key": "color",
+      "kind": "value",
+      "value": "red"
+    },
+    {
+      "key": "weight",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2dd56ac2eaa1bd66ce1003d8420f10c1ad89085069200847667337837d1a1d1"
+}

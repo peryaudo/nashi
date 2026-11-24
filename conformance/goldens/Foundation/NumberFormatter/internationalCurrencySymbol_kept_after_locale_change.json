@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/internationalCurrencySymbol_kept_after_locale_change",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "XTS"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "796bcda244e21a4ad08224fd324c25243cf3549f4d3c0d7f857d3ae9e1c7b36d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/string_from_nan",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3acb9472ab230027638e3e7ab26b4fe5229e8ea955ba7fe18ca7ef3b2dfb5a07"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/getObjectValue_matches_number_from",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33bfe7b8c228b0c155823b87761769e838efdaac86504ce222712ddb6b811265"
+}

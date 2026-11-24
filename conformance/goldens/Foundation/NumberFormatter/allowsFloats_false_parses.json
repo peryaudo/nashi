@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/allowsFloats_false_parses",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "integer",
+      "kind": "value",
+      "value": 15.0
+    },
+    {
+      "key": "zeroFraction",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e29308ee53d577b3c1b81c273f3777202d75013ecc9dd26978c4198776b01c5"
+}

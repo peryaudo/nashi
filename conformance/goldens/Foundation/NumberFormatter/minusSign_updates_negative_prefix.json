@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/minusSign_updates_negative_prefix",
+  "records": [
+    {
+      "key": "negativePrefix",
+      "kind": "value",
+      "value": "~"
+    },
+    {
+      "key": "negativeFormat",
+      "kind": "value",
+      "value": "#,##0.###"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "937410e99fdbad28a1f9dc6937ee8226fbea97d0ba1a0314fe20ddf0ed789c60"
+}

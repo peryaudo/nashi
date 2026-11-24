@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_maximum",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecf4983b5c4c16849ae0e7d715b34a7f7f87000d4e40ee7c8b56254edbe9e002"
+}

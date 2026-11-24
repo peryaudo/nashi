@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_roundingIncrement",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d16dd46cb71c7519e8fae994c32ca932817504b82518cac1fc84e144c613bd58"
+}

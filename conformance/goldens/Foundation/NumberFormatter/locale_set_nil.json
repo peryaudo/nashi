@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/locale_set_nil",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameAsCurrent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fc4da4750f62a6267036465a275560b2fc7458f8cebbc0b223ee661fe1edd8a"
+}

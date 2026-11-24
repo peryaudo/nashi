@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/textAttributesForZero_default",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8574b6256212ab77e00f2b5f603213f835d21d74e12e6ca423fd277ad5503cc2"
+}

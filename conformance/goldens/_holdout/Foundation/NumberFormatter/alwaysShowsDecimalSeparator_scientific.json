@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/alwaysShowsDecimalSeparator_scientific",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1.E3"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "119eada1dfb33a8c9f4c035041d5bbb37ed96d0de625ae43f039024ae9a9c088"
+}

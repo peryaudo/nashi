@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/minimumGroupingDigits_locale_default_pl_PL",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["4321", "54 321"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34903704e48e332fff9725bbf01e15f34006396157f718b16d8b083989f43bf1"
+}

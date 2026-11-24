@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/multiplier_set_parses",
+  "records": [
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 1.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfc9b224ae0cc3630e886d1ba9f61a19cdcbd9059ae35c12bf0d88ec714aed2b"
+}

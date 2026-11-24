@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NumberFormatter/style_scientific_digit_defaults",
+  "records": [
+    {
+      "key": "minimumIntegerDigits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "maximumIntegerDigits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "minimumFractionDigits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "maximumFractionDigits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "usesGroupingSeparator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "groupingSize",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c092f00abe1343ea4e844f695ecea0d1d385e362faf524edc7611d69e4337876"
+}

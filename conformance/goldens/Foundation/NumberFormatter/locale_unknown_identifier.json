@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/locale_unknown_identifier",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "xx_YY"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1234.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5928b9de4a902aef37d1d3fc13d599ae83bd75045f77e2cd730d3424b8450a8e"
+}

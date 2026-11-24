@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_textAttributesForNotANumber",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35770c8bb6adb5fa42b2f846ba2871867657091e5d119fb89430ba833d8964fd"
+}

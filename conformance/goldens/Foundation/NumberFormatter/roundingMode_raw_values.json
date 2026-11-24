@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/roundingMode_raw_values",
+  "records": [
+    {
+      "key": "rawValues",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d761bf903f06aa412f6d2bc1a9630b6501b78965e3552895010e508420df2d8"
+}

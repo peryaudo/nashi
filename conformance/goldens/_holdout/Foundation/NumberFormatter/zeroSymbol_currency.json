@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/zeroSymbol_currency",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": "free"
+    },
+    {
+      "key": "cent",
+      "kind": "value",
+      "value": "$0.01"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7bffc1d2d85dd314532a1fe1116a09977a53a174b08ee34a7a524aece7853c31"
+}

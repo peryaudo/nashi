@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/style_percent_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "12%"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 0.12
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7e9f6cf0939e753579b0c3876e74a11525edb347af7d8735b309e6becee5eec"
+}

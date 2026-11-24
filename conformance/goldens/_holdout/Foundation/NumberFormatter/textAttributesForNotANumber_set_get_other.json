@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/textAttributesForNotANumber_set_get_other",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["style"]
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "bold"
+    },
+    {
+      "key": "countAfterStyleChange",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c38e172422f84c220f60234f195853386330e0cc4479cf994881f5274ba4ec52"
+}

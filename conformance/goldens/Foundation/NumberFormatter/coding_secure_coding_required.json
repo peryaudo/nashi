@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/coding_secure_coding_required",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "threw"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9d774022c357dd714613f0bdecea132a13fcc4c7c498e0dfcd311077c72d5d2"
+}

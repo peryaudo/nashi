@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/minimumIntegerDigits_with_grouping",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "0,000,042"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95620122d11716f520db2976610e511ca080f5f61d9c5f24065498ab98114b8b"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/notANumberSymbol_set_nil",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ba70be50252451e2be91967fa80448d4754abfad2d5ab6fbf7961bebb1bcdaf"
+}

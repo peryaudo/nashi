@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/positiveFormat_kept_after_locale_change",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "#,##0.00 'units'"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07f96565a5adb8cd2e2ba8296b86ed7009ccdf3c6620d9ae2ec3ea5cf8b744c9"
+}

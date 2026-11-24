@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/textAttributesForNegativeInfinity_set_nil_and_empty",
+  "records": [
+    {
+      "key": "emptyIsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "emptyCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nilIsNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43eb3288991b31fa6e6550c53b63a9a2170d1be39dbe59546d82d429e995bc70"
+}

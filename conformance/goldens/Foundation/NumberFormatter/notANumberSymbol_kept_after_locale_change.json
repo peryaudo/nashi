@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/notANumberSymbol_kept_after_locale_change",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "not-a-number"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "940ba6b634635de7d2d45fcfa9750bf0d2d749460c7c69c23ccf32c24a570ca1"
+}

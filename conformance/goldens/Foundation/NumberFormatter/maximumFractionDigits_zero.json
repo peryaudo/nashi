@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/maximumFractionDigits_zero",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["0", "2", "2", "-0", "1,234"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49c824a9cef9d207be0db3005fee57850f24057092a2f41c94fa02b869eedacf"
+}

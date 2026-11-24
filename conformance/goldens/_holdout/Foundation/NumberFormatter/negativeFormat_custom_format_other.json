@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/negativeFormat_custom_format_other",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "#0.0 'below'"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "7.25 below"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8327fc5fcf66cbe3a2c52e51be1684353a910ae2c1e5b3a2118d89e6c83f186b"
+}

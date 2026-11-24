@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/perMillSymbol_kept_after_locale_change",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "pm"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7de17f00d280802dc3da12a805f9c4c750549b22143e8126885299f4451021c"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/exponentSymbol_custom_format_other",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "e"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1.2e-4"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8f9a5aac50855a631f587eb5bf92cf48580df7b76b8464385e66227728f71f9"
+}

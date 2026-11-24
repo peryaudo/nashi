@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/numberStyle_resets_fraction_digits",
+  "records": [
+    {
+      "key": "maximumFractionDigits",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1.23457"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "563b7f2ca8b30623a85b917bb47c2fa7702b1ec93f965fbcdedbce938d19a683"
+}

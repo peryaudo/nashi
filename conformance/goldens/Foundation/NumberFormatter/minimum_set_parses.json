@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/minimum_set_parses",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": 15.0
+    },
+    {
+      "key": "outside",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b3cc88af40395916915e1049d59eebc15b3a517ca9f922973acf9db4828455e"
+}

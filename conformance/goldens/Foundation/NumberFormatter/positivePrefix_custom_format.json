@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/positivePrefix_custom_format",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "<"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "<42.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1f97452fbb0c027c694f0426e1ff014513ec100b580cdfd397241872f1012d3"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_currencyGroupingSeparator",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "097db51c6ff92bd910e1d3efaa1477160f4a0fbfaa0923251e4c86bf1666038e"
+}

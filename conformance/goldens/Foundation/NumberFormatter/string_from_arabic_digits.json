@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/string_from_arabic_digits",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "١٬٢٣٤٫٥"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce5b5bbe705652f4f46a9b4438b55671a6bc6db5125dd7c6e44b736f69fb754c"
+}

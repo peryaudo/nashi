@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/isLenient_grouping",
+  "records": [
+    {
+      "key": "misplaced",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "spaceGroup",
+      "kind": "value",
+      "value": 1234.0
+    },
+    {
+      "key": "letters",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2640080c5bb9cf7ed4c8f199587af7b087f6fa389880b6f24ffaf62d39782b1c"
+}

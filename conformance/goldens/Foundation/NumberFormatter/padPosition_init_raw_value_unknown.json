@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/padPosition_init_raw_value_unknown",
+  "records": [
+    {
+      "key": "four",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "large",
+      "kind": "value",
+      "value": 99
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "301d779b073dcd8a04185dd0526bd67936a7c1e1f31af3484a18dabad65c8c67"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/roundingIncrement_integer",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["1,250", "1,300", "0", "0", "-1,250"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e5020d6b1b8fa2dbc73a456c7bd4af64b21d91f36099450b792d2ff20314c58"
+}

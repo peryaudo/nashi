@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/usesGroupingSeparator_true_without_style",
+  "records": [
+    {
+      "key": "groupingSize",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "groupingSeparator",
+      "kind": "value",
+      "value": ","
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1,234,567"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c88f2c088f7f164a5fca23badc4d56b5a968271d87a993b6860f57f24590217"
+}

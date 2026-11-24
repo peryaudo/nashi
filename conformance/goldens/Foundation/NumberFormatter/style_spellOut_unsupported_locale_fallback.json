@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/style_spellOut_unsupported_locale_fallback",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "twenty-one"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fee86f3ed32458fb5bfcdd42a041e2b98a1e336cdf94da8b0f0ac9e1f573e85"
+}

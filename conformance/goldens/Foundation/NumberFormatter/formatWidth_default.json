@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/formatWidth_default",
+  "records": [
+    {
+      "key": "unconfigured",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ac7d40786e7c449029aeae412618cc3e69c234d88d04364171219a366dd8143"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_conforms_sendablemetatype",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7a63a88c294aacf5ee19f88ea9f5c51bb40ff46cb7a61ce9e0c73fc1acd6d23"
+}

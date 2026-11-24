@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/textAttributesForPositiveInfinity_set_get",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["color", "weight"]
+    },
+    {
+      "key": "color",
+      "kind": "value",
+      "value": "red"
+    },
+    {
+      "key": "weight",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "090622c5537fa334159171d10675639702db99e7438768eab8cad687feb058bf"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/zeroSymbol_nonzero_unaffected",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["1", "-1", "0.5"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b399100b7cd8c9324dd14aeb5d85bec3d122af99ea94569fdb72bd14d9d1b5c"
+}

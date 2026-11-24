@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/alwaysShowsDecimalSeparator_parse",
+  "records": [
+    {
+      "key": "withSeparator",
+      "kind": "value",
+      "value": 42.0
+    },
+    {
+      "key": "without",
+      "kind": "value",
+      "value": 42.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0b5803938365f4552aa19809735c387aa4d2b591d91eca97a00e241804e71a1"
+}

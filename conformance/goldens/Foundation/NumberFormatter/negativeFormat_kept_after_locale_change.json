@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/negativeFormat_kept_after_locale_change",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "(#,##0.00)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65785e41a406f5c21acc317ccad36169273e603a00aaf7e3e1e2a38e9d49c28a"
+}

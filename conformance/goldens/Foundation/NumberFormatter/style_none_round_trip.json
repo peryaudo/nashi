@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/style_none_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1235"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 1235.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7adc7ed1780229acfdbee336c0a564ce80287527ff15bea15f1f6669d2ed5f7"
+}

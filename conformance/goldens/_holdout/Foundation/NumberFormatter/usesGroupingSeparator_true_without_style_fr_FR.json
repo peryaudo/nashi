@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/usesGroupingSeparator_true_without_style_fr_FR",
+  "records": [
+    {
+      "key": "groupingSize",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "7 654 321"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c132ba3eeb914adc3deb79f1f12e0a4c2f4fe5a0b2b7ac7aac59302dc7fe54a"
+}

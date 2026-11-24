@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/string_from_integer_widths_unsigned",
+  "records": [
+    {
+      "key": "uint8",
+      "kind": "value",
+      "value": "255"
+    },
+    {
+      "key": "int32Min",
+      "kind": "value",
+      "value": "-2,147,483,648"
+    },
+    {
+      "key": "uint32Max",
+      "kind": "value",
+      "value": "4,294,967,295"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42c2945e5b100de2651f81bc1cddcf33b59a24a564186418853ebacfd4171ded"
+}

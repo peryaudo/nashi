@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/negativeInfinitySymbol_empty",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "431f45e33e54542c55763870c739bf677733212b1e7783079832beb98bd3a5bc"
+}

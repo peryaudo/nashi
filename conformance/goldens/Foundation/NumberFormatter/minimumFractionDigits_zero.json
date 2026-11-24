@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/minimumFractionDigits_zero",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["$5", "$5.5", "$5.25"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe43b1e8fc74358d3efe22d2c2fb5322e1186e899a9c8705cff32f19e4f97b90"
+}

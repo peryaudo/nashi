@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_formattingContext",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a722360fc9beee75cd8a9836290bad3eae4dab5c57be51afeb610c40d800644"
+}

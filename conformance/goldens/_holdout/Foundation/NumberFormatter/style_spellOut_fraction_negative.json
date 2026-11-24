@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/style_spellOut_fraction_negative",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "minus twenty point two five"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd58952596d5c565f4fc05689af105a38e4144a5e822030f5030c9556147445e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/roundingIncrement_integer_five",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["10", "15", "20", "-0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6c68eff731f655161f3f1e4980401195933da7fbed67fd6ac718cc75c63a4ce"
+}

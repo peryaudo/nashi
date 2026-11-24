@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/roundingMode_up_positive",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["1", "2", "3", "3", "3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4ffcdcea61a6b845aa93babcf887babac503d45e07b311aab078fa156a50d0e"
+}

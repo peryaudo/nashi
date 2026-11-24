@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/zeroSymbol_parse",
+  "records": [
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "digit",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6581e5ae51e9a102d46af967337a7a3deb40ba8232a8c370bd1854495b73462"
+}

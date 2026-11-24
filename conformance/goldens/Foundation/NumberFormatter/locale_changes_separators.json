@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/locale_changes_separators",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["1.234.567,891", "1,234,567.891"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b46291406b53dd38c21523bc82d4a93eca28bb9a4a8a6d754af16bdb8364d33"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/roundingMode_down_negative",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["-0", "-1", "-2", "-2", "-2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0055a8fb99d8332f082125192d64c5663d787043ac9c1611203fcb7b9329a41b"
+}

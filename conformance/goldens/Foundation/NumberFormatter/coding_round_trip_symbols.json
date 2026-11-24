@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/coding_round_trip_symbols",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "de_DE"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "(1_234_567,5)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cc9649d32bd0e5b9e0be67ed3b91416fca9f220f627857acc1d2366e21311d4"
+}

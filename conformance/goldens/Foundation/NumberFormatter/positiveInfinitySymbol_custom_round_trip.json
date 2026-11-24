@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/positiveInfinitySymbol_custom_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": "+Infinity"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f44ddf531f3649b244681a30969a87f9ab2c2df34807948130f7c88e8b871da3"
+}

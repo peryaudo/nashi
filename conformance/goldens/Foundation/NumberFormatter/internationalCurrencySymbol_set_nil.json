@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/internationalCurrencySymbol_set_nil",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "USD"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "USD 99.50"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b42c6d936cadec7af66f345ef6a0002ae636ee5a9db3a9d23a926d9b082b6463"
+}

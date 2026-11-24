@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_positivePrefix",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32be5bb981167602c4166efd768df0a37a2fbe3fe2a0329d1117bd8a4a1cfdb7"
+}

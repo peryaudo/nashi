@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/generatesDecimalNumbers_true_parses_percent",
+  "records": [
+    {
+      "key": "isDecimalNumber",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "0.33"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4d981aed988e10a44e27646c05dc4e49fb5de12a10d1eb263e5a9b0fbc3001a"
+}

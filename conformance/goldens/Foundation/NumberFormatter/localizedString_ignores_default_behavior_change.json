@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/localizedString_ignores_default_behavior_change",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e29368b693fddd2a27ef495ef934599b56c43c6139122085b0b76b8257141ae"
+}

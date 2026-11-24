@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/multiplier_negative",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": -2.0
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "-25"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d47ad0b77f44ae6fe6990bd2c363e0fd71e1aab8d803b4eb548cdef5362b0fb2"
+}

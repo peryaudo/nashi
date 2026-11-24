@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/negativeFormat_parse_brackets",
+  "records": [
+    {
+      "key": "bracketed",
+      "kind": "value",
+      "value": -250.5
+    },
+    {
+      "key": "minus",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "082a79d70f14c530a05526b1b27ec42a84ad52d3103a146639c8b751e0da22ff"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/currencyCode_set_nil",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "USD"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "USD 1,234.50"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c035c707d98891ae68023d80ba05d0d1a219493b084a537e4470822c1da30902"
+}

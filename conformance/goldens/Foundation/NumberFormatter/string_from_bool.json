@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/string_from_bool",
+  "records": [
+    {
+      "key": "true",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "false",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb2ff21a0eb38e5c90cfe1b566862de3677fc6b0d7767ff8a59c323c34298cdf"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/number_from_spaces_tabs",
+  "records": [
+    {
+      "key": "leadingTwo",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "tab",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "newline",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "noBreakSpace",
+      "kind": "value",
+      "value": 17.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc64239fb514f61c8ffdef8f6eb8970a943a58f272ba8290c62cb6df3aa3f907"
+}

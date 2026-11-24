@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_currencyDecimalSeparator",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c17cfdc06067c64c04c804e2fc3bd492303af018d57f7fd280b1bcc2f0f79249"
+}

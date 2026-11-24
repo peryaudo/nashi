@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/negativePrefix_custom_format",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "("
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "(42.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac4e3146e8e671a728b35588ae0107003e5b2f2d018dbed59f4d932fad4b780d"
+}

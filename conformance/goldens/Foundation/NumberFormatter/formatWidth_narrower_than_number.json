@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/formatWidth_narrower_than_number",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1,234,567"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20dfcb91ca0ecb037f3690bc526f47c7fe7cc35c2a69ec99a5e4b7535d362713"
+}

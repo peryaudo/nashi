@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/style_currencyISOCode_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "USD 1,234.57"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 1234.57
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "903f6d257c820821f772aa174d19a5f3a4706530df0821a66d87737a25325eb1"
+}

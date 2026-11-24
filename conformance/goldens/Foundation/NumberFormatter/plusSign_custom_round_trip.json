@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/plusSign_custom_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "plus42"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 42.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33bec17fe33ef27bf6b40b80875ffc3ebc5f1a09d0869a348cdeca0488a28514"
+}

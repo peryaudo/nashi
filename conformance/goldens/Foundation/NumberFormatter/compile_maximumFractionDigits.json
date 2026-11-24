@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_maximumFractionDigits",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ef59079d0676cac781691953caed2b166b8247cc9d743d5dcc29b3ca0da1bc6"
+}

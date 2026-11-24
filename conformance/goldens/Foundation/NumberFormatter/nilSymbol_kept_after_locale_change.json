@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/nilSymbol_kept_after_locale_change",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4429da00880ae5add9714a7454f995558a6265d0ffcac57e764124e9b3f6cc43"
+}

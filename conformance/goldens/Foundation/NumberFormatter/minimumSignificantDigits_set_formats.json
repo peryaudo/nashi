@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/minimumSignificantDigits_set_formats",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["123.0", "123.45", "1.230", "0.0001230", "-5.000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53baf4d87aed528c5c6af4739f9f6e9369d8744ef0b254b8d11f5298819b7513"
+}

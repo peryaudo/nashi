@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/formattingContext_spellOut_sentence_start",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["One hundred twenty-three", "one hundred twenty-three"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b71b698cb20508bc1d20b02b33943bc72977dc374e29d200712bb268cc4fbf71"
+}

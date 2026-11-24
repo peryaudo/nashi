@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NumberFormatter/positiveFormat_changes_digit_properties_integer",
+  "records": [
+    {
+      "key": "minimumIntegerDigits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "minimumFractionDigits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "maximumFractionDigits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "usesGroupingSeparator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "08"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fba17fb57387413520f051e995e70eab1d9108a212978762319714b4cc212e95"
+}

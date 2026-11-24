@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/minimumGroupingDigits_one_in_es_ES",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1.234"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "132c2f8cbea2ffe4cdfeb56eaafa5e29a60b73095becc991704239c05df9562a"
+}

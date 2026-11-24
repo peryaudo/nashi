@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/maximum_with_multiplier",
+  "records": [
+    {
+      "key": "half",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "tenth",
+      "kind": "value",
+      "value": 0.1
+    },
+    {
+      "key": "sixty",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "862f62e551748641b42fa68e618ae4247cea2f6aa46ffa23a4c843f1eeb926e2"
+}

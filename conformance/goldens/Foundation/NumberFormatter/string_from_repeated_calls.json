@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/string_from_repeated_calls",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["1,234.5", "1,234", "1,234.5"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ddae1d50abaf55812ebb2b194c20124615bd29abca2082635091742df5d80e4"
+}

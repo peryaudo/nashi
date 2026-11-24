@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/roundingMode_halfDown_mixed",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["3.2", "4.7", "-3.2", "7", "-8"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ff4d3cc9e37a13950548a52425af1f597805e5d480f7bc7f8db16a0a83ce28b"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/defaultFormatterBehavior_twice",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isDefaultCase",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48ff8c9984f51fbbd450a743370eeddc6ca00257f58ee2c759551d4e42702556"
+}

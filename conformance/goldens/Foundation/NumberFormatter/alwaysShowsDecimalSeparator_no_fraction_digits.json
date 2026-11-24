@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/alwaysShowsDecimalSeparator_no_fraction_digits",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "43."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff297b0570a6905c45f190048e5f2fe42fd2857d6600068cebaf8e33d443dee5"
+}

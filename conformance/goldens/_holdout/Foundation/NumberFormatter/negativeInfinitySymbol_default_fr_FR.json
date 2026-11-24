@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/negativeInfinitySymbol_default_fr_FR",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "-∞"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0b5ba453f72ff55685e004525d485a763429ce998a3bb6b4f2de1f3530d3c75"
+}

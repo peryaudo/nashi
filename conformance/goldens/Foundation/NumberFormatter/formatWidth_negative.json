@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/formatWidth_negative",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": -5
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "42"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "658136fd7d7e6acfeda6092a5feeec6091615c8ab9311fcc3e8f5d468e395d9d"
+}

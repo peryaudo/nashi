@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/minimumIntegerDigits_zero",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": [".5", "0", "-.25"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e2f2554731b688bab3a869ce593503a02dc3a360351909172fe1cbcacdd125e"
+}

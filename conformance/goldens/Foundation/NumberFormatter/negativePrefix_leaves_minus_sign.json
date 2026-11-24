@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/negativePrefix_leaves_minus_sign",
+  "records": [
+    {
+      "key": "minusSign",
+      "kind": "value",
+      "value": "-"
+    },
+    {
+      "key": "negativeFormat",
+      "kind": "value",
+      "value": "(#,##0.###"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "830317ea190f4b4b8d63e67ee87fc708d1705fc804a4b200a32bc3138cced8a5"
+}

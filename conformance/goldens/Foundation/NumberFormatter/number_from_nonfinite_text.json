@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/number_from_nonfinite_text",
+  "records": [
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "positiveInfinity",
+      "kind": "value",
+      "value": "+Infinity"
+    },
+    {
+      "key": "bareInfinity",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "negativeInfinity",
+      "kind": "value",
+      "value": "-Infinity"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe18f6e08dbdf4d08408959c0c4131f15ecf91d4b7c6d9974201aaf77ecf8c9a"
+}

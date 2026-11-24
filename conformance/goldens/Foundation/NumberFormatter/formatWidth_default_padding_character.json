@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/formatWidth_default_padding_character",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "    42"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d803a8e0eeb13c1537af571d58f964ab3e4f7ceb196865f48e42227eb1be2ea"
+}

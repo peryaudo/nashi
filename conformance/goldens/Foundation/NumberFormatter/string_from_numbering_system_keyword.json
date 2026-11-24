@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/string_from_numbering_system_keyword",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "١٬٢٣٤٫٥"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "314763816ded07aba6cb81d0be0799456d688e968500f595577aff0946abc1a7"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/behavior_init_raw_value_assigned",
+  "records": [
+    {
+      "key": "is10_4",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "557fb862cb9ee863b30c2e1dbffa06c3d5a517800ea571ace33812053dd7aca5"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/maximumIntegerDigits_below_minimum_one",
+  "records": [
+    {
+      "key": "minimum",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "maximum",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "6"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14c8df2ff9a0e6ebddf1f3ee67f02429e352d950f6c2314a2c7d06040bf29815"
+}

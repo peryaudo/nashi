@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_init_PadPosition_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa54f572c6bf1420b19c21df242941144d4a13e292fa9b50c8f2ecc682dd8c2c"
+}

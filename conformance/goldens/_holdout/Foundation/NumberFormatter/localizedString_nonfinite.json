@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/localizedString_nonfinite",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7be2f996e3f78bb7a4ec8825be8f4720e721df273fd0db9b41a42ab26a77c60"
+}

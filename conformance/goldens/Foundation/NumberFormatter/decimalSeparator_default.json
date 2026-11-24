@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalSeparator_default",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92f05e466bb57137cff5923e4175979c5b1f5d359eb51ed2a52324299aa5354b"
+}

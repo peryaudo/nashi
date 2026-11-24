@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/string_for_non_number",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7288a05912f2f0dd23dbab43dcaec8a703bd28a3e149148ece96a1f0fbd17f7e"
+}

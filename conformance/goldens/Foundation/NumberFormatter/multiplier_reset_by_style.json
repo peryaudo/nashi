@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/multiplier_reset_by_style",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": 1000.0
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1,500"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e5a40aaf4ff9a76b1105079983859fd39bce3551ad5b8284c0b08a8a0f3b07a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/maximumIntegerDigits_default",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 42
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cda70700063cb038ee99374f363501fd0af754822b1a7099cdb3baee5619345"
+}

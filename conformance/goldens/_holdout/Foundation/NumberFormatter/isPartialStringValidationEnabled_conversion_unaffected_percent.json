@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/isPartialStringValidationEnabled_conversion_unaffected_percent",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "50%"
+    },
+    {
+      "key": "partial",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dab4a97a8f6c53c8ffad8c9eedb1cf825d302483256579182322db3eb469bc80"
+}

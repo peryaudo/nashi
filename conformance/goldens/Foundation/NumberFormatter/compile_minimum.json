@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_minimum",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6ad95b4e64b9d27e32ea8f7b186f3c0a5a4fca444012c796711f48d9656ecd4"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/currencySymbol_custom_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "Fr. 1,234.50"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 1234.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e7c7212f04f36a0b02ebb285f767d557d67fce1056eee87c44e74cef3d4d5fe"
+}

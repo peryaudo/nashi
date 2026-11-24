@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/minusSign_kept_after_locale_change",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "~"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74231d2c151fc152ce9cae94e2565b5a8c1365aaf2c7858ca89b368e29129578"
+}

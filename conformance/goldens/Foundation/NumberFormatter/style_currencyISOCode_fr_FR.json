@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/style_currencyISOCode_fr_FR",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "-1 234,57 EUR"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c861d849b2e49f59ea6d6efa595ed8245b99ccf8b23daa80a0350d581a3442d4"
+}

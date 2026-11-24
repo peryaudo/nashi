@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/minimumGroupingDigits_negative",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1,234"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86e244705766b668ba4456369396a8cad4b18104f708126aed6f0be2847a17f6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_usesSignificantDigits",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16fc9f307d2244abbd85d415b2bb07d71deba9a20822a23bc7eac0b356114b8e"
+}

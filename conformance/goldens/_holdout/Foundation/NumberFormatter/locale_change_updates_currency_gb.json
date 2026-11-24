@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/locale_change_updates_currency_gb",
+  "records": [
+    {
+      "key": "codes",
+      "kind": "value",
+      "value": ["EUR", "GBP"]
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "£99.50"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d7f954dc023cfcdb604a50324b8be26449108b2114d5a5f8982554f95323d2a"
+}

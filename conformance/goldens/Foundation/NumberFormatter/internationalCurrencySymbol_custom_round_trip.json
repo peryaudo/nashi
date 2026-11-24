@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/internationalCurrencySymbol_custom_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "XTS 99.50"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 99.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbbc710b3c242e89bd71a0a7c156cf6c27fb5c58cee708af5b4493fae1e7af1f"
+}

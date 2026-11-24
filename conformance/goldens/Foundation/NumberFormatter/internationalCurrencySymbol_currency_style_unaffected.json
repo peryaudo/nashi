@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/internationalCurrencySymbol_currency_style_unaffected",
+  "records": [
+    {
+      "key": "currencyCode",
+      "kind": "value",
+      "value": "USD"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "$12.50"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eaa1339969c617d812ddbd0b00d47b866112a7bac09cc03957fe341cb1fe5ab9"
+}

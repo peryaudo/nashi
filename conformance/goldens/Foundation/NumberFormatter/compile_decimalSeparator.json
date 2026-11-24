@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_decimalSeparator",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25c93eaeaacd8fac4dd0cc14aa367de9215090c654eabe811e8523c912c5e374"
+}

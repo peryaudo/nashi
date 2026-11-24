@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/currencyCode_kept_after_locale_change",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "EUR"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50bac10f58d43ccf2d5527530f5cd912e35c94a54014bf56725fe2193bd5d528"
+}

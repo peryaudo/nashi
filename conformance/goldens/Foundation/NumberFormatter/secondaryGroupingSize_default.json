@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/secondaryGroupingSize_default",
+  "records": [
+    {
+      "key": "unconfigured",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9246a4eb8f432b56011b00859b6a894e26bcd60a97ad0c36c3015d9a735297cf"
+}

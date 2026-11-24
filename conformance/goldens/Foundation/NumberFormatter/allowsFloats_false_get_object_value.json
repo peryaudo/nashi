@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/allowsFloats_false_get_object_value",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "returned"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e559d52c558f29b005861c3237899207b85815cce54ea7266d8d3fa27ff5e11d"
+}

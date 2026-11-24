@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/plusSign_default_fr_FR",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "+"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "138ea0174b65af834e680d1588a8aeb1f85084ec1784a335667de46bbd130f90"
+}

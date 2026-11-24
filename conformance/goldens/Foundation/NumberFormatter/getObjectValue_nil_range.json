@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/getObjectValue_nil_range",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "returned"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 1234.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f20d782e1f4952612892050e75ab89b846af28dc9a3f77fe77f241831872a8a"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/number_from_large",
+  "records": [
+    {
+      "key": "int64Max",
+      "kind": "value",
+      "value": "9223372036854775807"
+    },
+    {
+      "key": "beyondInt64",
+      "kind": "value",
+      "value": 9.223372036854776e+18
+    },
+    {
+      "key": "huge",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e512740f94c7d9013d93eb4ef78d6e27ecb737893383b7a5c482291bfc4e4172"
+}

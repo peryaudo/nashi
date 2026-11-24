@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/number_from_exponent_negative",
+  "records": [
+    {
+      "key": "negativeExponent",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "signedMantissa",
+      "kind": "value",
+      "value": -25.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddcae4e7677f013da1f01ec044a74dfaf6cd9b0ac6256ee905fee50b8ead6577"
+}

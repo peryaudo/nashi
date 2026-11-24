@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/currencySymbol_leaves_currency_code",
+  "records": [
+    {
+      "key": "currencyCode",
+      "kind": "value",
+      "value": "USD"
+    },
+    {
+      "key": "internationalCurrencySymbol",
+      "kind": "value",
+      "value": "USD"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21d9d5e1ce1a6c3852d4b11930db57ed551b39eb44d20b601df3cb2a0281ce60"
+}

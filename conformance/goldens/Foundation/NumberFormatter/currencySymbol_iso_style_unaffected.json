@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/currencySymbol_iso_style_unaffected",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "USD 12.50"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3b74038df14f238f81c1ee876c00db547697d0b0dfbc807abbdbd4609c349bd"
+}

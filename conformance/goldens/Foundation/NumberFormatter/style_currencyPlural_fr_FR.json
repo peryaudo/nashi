@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/style_currencyPlural_fr_FR",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1,00 euro"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c509e09e8a32c6b648c25a3a409dbffd09e0072e4570ffd6de322390d529970"
+}

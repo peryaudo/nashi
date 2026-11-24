@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/roundingIncrement_finer_than_fraction_digits",
+  "records": [
+    {
+      "key": "maximumFractionDigits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1.2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e42a2892cf4485d62fa4e27c922af743e33f5e57dbde428ab21f1eb02417665"
+}

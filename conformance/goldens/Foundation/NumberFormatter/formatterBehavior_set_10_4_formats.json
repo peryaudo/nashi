@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/formatterBehavior_set_10_4_formats",
+  "records": [
+    {
+      "key": "is10_4",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1,234.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31b87d73d05feba04f444b5f986f34f55a9fa7c6279ccac7f9e1376f4e268faf"
+}

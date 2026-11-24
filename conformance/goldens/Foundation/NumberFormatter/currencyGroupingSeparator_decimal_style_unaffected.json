@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/currencyGroupingSeparator_decimal_style_unaffected",
+  "records": [
+    {
+      "key": "groupingSeparator",
+      "kind": "value",
+      "value": ","
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1,234,567.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f649a87b8bb101ab8b4c81d52ad0e0d7104edb6d15039103fba3bcf2048952d1"
+}

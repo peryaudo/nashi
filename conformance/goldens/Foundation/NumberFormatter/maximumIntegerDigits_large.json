@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/maximumIntegerDigits_large",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": 400
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 301
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0308e7a858d04b9763ef3ad1fa0f54300067c10254fd62500386410232562db"
+}

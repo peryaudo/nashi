@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/copy_keeps_configuration",
+  "records": [
+    {
+      "key": "isNumberFormatter",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "maximumFractionDigits",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "<1,234.568"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb9893c65d764b2a0015f6dce0d9361ca35b187bff847830e8e7efa43acd8e40"
+}

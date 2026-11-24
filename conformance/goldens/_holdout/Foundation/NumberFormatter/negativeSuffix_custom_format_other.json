@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/negativeSuffix_custom_format_other",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": " CR"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "-7 CR"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a0b5c3faae2331f71424ff59e742146a9e1cce36630e1893846685a2fe97de6"
+}

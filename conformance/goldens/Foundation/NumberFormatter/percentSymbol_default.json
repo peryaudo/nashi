@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/percentSymbol_default",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "%"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d08001cb4935c1c4e8ba575eb48579148dc362cb5466848d90811a3f8874568f"
+}

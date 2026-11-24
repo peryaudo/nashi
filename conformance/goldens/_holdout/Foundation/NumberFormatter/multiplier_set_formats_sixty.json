@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/multiplier_set_formats_sixty",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": 60.0
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "150"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 2.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "536f6460fffd2caefe93774fc0f1cb793c7658b31f19130ceb55072484f709f6"
+}

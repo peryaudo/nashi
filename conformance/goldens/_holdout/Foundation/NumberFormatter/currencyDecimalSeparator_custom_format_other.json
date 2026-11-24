@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/currencyDecimalSeparator_custom_format_other",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": ","
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "$0,75"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee81861ffe7a9d067812d963d3aacb8be888eefb76fc202294e866df0f072c34"
+}

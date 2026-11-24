@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/minimum_with_multiplier_fifth",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": 0.2
+    },
+    {
+      "key": "below",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "above",
+      "kind": "value",
+      "value": 0.21
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a527ec2e694aa58dcd859c84f5b6d7ebb265dfde703a8774fe8c6ba5e0ae028"
+}

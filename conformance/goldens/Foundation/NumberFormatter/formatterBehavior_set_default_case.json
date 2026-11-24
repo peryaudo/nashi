@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/formatterBehavior_set_default_case",
+  "records": [
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 1040
+    },
+    {
+      "key": "isDefault",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "962791dd37e2864434967826526cee76c1fd13c68f2b99ccb4baabd9608951b6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_currencyCode",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1bd0b64756ee4969be0b7e39fd7ec8957f3aec8785c074fb6f7864b904a734f3"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/maximumSignificantDigits_set_formats_two",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["99000", "0.046", "3.1", "-100"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fac72103f51a646ee82612e5b41944e39ecb1719f3aaf5a61efe86ca0a104e1"
+}

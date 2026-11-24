@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/number_from_exponent",
+  "records": [
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": 1000.0
+    },
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": 1000.0
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 150.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8ee5e147ed978d4df3899d7c02506e0ffc1d91d1c84e50822de06a52309d4c3"
+}

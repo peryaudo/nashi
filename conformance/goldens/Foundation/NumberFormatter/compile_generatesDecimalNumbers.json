@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_generatesDecimalNumbers",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0804493b8ebcef9c4be8e18488ce94bbc3c57c649f1ba74eb7f22d8510532277"
+}

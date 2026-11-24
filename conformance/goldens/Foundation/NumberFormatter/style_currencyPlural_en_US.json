@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/style_currencyPlural_en_US",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1,234.57 US dollars"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33f1956d8199ef7fb235a479a1b4416ad8f73e9a86e37be0b444806a947ca781"
+}

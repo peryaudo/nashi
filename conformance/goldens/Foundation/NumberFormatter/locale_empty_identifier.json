@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/locale_empty_identifier",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "¤ 1,234.50"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e2dacbeb0b24eb9fab2a68d3a592e9b338abc89abe9b91d6ab1390cc8402117"
+}

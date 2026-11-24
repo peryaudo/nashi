@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/allowsFloats_true_again",
+  "records": [
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 1.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c2708668f78dd4e69a2792e417f0d5b4af7f4ea68000a1a73c1ecd531fd1737"
+}

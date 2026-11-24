@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/currencyCode_default_fr_FR",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "EUR"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae4779756bb5b35743eee0ce93acd6e43b5d42eabe01df4a195681177a9bcc41"
+}

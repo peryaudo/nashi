@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/style_spellOut_fraction",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "one thousand two hundred thirty-four point five six seven eight"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "345c064cd80b46e4838d7ebbfd3987c8277d576e03bff123a205c957171049b9"
+}

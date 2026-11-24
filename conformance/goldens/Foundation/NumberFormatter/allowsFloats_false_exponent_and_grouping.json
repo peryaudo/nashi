@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/allowsFloats_false_exponent_and_grouping",
+  "records": [
+    {
+      "key": "exponent",
+      "kind": "value",
+      "value": 20.0
+    },
+    {
+      "key": "negativeExponent",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "grouped",
+      "kind": "value",
+      "value": 2000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9da5ade5a92b370c7733268bb7e5742b32b43b6071ed0dac8fe5d2ea24560099"
+}

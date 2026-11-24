@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/usesGroupingSeparator_false_formats_currency",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "$7654321.25"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7a4dd0c5e52b22fe32399017e310058d7734e32697fefe8b0dbc982eaca06ab"
+}

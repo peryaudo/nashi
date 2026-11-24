@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/behavior_raw_values",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "behavior10_4",
+      "kind": "value",
+      "value": 1040
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db2a149b135743568a39324bcb233ebe180008388b7d3a365ddda81c9cade410"
+}

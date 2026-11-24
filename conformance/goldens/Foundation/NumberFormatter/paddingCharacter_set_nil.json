@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/paddingCharacter_set_nil",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": " "
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "      42"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38e1b115b8f69d94a56bcdaa74f6c8f036b089747688be3c972fdd68ee3874ae"
+}

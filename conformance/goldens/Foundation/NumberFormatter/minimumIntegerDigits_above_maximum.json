@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/minimumIntegerDigits_above_maximum",
+  "records": [
+    {
+      "key": "minimum",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "maximum",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "2345"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f58d7be678540f93cd19b0d0211ae192e415dcc055a78e06ab6913813ddab87"
+}

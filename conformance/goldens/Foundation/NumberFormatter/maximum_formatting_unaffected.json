@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/maximum_formatting_unaffected",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": "5"
+    },
+    {
+      "key": "outside",
+      "kind": "value",
+      "value": "15"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b125ec5a9f8cb2b4d02b039b4d4511cf73e10ab8fa7d04eb9efed31e73ae3141"
+}

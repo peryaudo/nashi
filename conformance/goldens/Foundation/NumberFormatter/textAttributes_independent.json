@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/textAttributes_independent",
+  "records": [
+    {
+      "key": "positiveIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zeroIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e9c38105cbc91f5cf34beec7087eedf4f8029bf01882ab881bc88cb972cbffe"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/zeroSymbol_kept_after_locale_change",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "-"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "888e28f0797824bfe3744a16584e435930ec4fc652555ccfdef54a5d1b268be2"
+}

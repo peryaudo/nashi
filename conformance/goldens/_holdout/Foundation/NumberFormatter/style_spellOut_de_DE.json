@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/style_spellOut_de_DE",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "sieben­und­vierzig"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82b88e13d57998518549d46c1abb338c7f1537ed040b708eff275c84f3ca3258"
+}

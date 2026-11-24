@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/minimumFractionDigits_parse_unaffected",
+  "records": [
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 2.5
+    },
+    {
+      "key": "integer",
+      "kind": "value",
+      "value": 2.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9159e77b362870129dd59093dd1b5d21bde3682aec33ddb57a7bea48317e9feb"
+}

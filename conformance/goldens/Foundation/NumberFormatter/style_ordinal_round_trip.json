@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/style_ordinal_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "3rd"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 3.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e9f20273fa27b53e4b5f6768e1e460113eb9603c55a896a7c2b0612b920e3a3"
+}

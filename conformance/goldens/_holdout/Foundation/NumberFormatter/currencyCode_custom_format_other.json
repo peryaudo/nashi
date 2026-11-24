@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/currencyCode_custom_format_other",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "JPY"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "JPY 1,234"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e1000a24afe85f3bb44b54a7ff0a9e9465e3f3357b57ea7454d2d0941d1454e"
+}

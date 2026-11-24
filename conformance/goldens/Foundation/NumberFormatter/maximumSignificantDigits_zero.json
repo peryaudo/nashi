@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/maximumSignificantDigits_zero",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "100"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7709494580e35ba423f0939b1d00fc90b2acc2043fe3d962b70e46c6dce14d31"
+}

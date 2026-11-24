@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/multiplier_percent_pattern",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 100.0
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "50%"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d19940ccc8f22255db041abe9d848b0988a1376f94211dd2a61e508de9410ff"
+}

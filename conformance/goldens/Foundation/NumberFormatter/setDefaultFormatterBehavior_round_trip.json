@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/setDefaultFormatterBehavior_round_trip",
+  "records": [
+    {
+      "key": "is10_4",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9398a4e4f12331134315bf67eed9814416aaf1b7f6d7dca19ce59a8a171754f"
+}

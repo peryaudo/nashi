@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/positiveFormat_percent_pattern",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "25.6%"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 0.256
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89d563455aa0a40d4ae1dc1c53d750b03621c5e2fd53dc2593fd0a4278f41983"
+}

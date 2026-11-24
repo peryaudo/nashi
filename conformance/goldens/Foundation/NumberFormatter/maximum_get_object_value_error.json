@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/maximum_get_object_value_error",
+  "records": [
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f2380f358bb07b57fdcaf30c6c04cda2f51c31ef16872653eef368822d84722"
+}

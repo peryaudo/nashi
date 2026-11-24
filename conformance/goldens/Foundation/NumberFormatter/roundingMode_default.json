@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/roundingMode_default",
+  "records": [
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "isHalfEven",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e91faa57f927c735aa20584822ac935e519a4460254416f5c965e7056d514cf1"
+}

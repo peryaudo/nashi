@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/secondaryGroupingSize_primary_changed_after",
+  "records": [
+    {
+      "key": "secondaryGroupingSize",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "12,34,56,7890"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7de1b62bca226ca8999e427b1b9244012c02394fbbefb77065a19f43b0aa84c5"
+}

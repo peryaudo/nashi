@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/currencySymbol_kept_after_locale_change",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "Fr."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5498665a00b40ff546c6f6e3685cdb1728b7373c7d81337eb770babb8b2a2b9f"
+}

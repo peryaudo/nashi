@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/negativeFormat_updates_affixes",
+  "records": [
+    {
+      "key": "negativePrefix",
+      "kind": "value",
+      "value": "<"
+    },
+    {
+      "key": "negativeSuffix",
+      "kind": "value",
+      "value": ">"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad04d0ab4dd7329bf5cf0a7057b56e2a1a1d17ce96c5f120f054487bf6a7459f"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/number_from_spaces",
+  "records": [
+    {
+      "key": "leading",
+      "kind": "value",
+      "value": 5.0
+    },
+    {
+      "key": "trailing",
+      "kind": "value",
+      "value": 5.0
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": 5.0
+    },
+    {
+      "key": "inner",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59492a0c6aa1b4d1313bda72eb9f5cd956d82a4612ed1b3abfdece4f2697927d"
+}

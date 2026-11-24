@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/minimum_set_parses_other_bound",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": -10.0
+    },
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": -3.0
+    },
+    {
+      "key": "outside",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7575ed24d395aa5c25f9c7aefbcafdb8536610f59a39003f838eb78f8fe8eb2"
+}

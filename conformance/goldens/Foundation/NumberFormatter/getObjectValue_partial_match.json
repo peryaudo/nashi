@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/getObjectValue_partial_match",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "returned"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 123.0
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31124ad78acdda103e0f1b5049eaaca39109c3abfec371283a9618f7d6dd4743"
+}

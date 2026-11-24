@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/string_from_nonfinite_percent",
+  "records": [
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "positive",
+      "kind": "value",
+      "value": "+∞"
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": "-∞"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12dc947d9b3fa7b31a8d8cefd7a20d162662092c54eaa3f8cbe0c8651838ba4c"
+}

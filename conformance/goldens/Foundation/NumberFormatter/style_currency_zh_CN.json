@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/style_currency_zh_CN",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "¥1,234.57"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffd63b8d7dbce83d2ab3a9fc71bae4e198bb1d915bed31d4311fc7d00e6f5270"
+}

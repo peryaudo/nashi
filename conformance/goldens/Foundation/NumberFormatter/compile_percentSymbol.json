@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_percentSymbol",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77c34d032c23d983c38bfac029f92603c0254e09b8306a64b67a26fd911752b1"
+}

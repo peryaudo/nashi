@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/percentSymbol_custom_format_other",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": " per cent"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "50 per cent"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "457d3dac740dccd0a945be64a299a24a3146597605191bc8c94a697bc45faebc"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/number_from_scientific_style",
+  "records": [
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": 1500.0
+    },
+    {
+      "key": "negativeExponent",
+      "kind": "value",
+      "value": 0.025
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": 42.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4218ad8964a335f3411be050f4c2ac034fc2c507e935b723d1dd4e81b5769459"
+}

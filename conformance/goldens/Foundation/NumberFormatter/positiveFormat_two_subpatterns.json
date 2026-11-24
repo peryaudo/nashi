@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/positiveFormat_two_subpatterns",
+  "records": [
+    {
+      "key": "positiveFormat",
+      "kind": "value",
+      "value": "#,##0.00;(#,##0.00)"
+    },
+    {
+      "key": "negativeFormat",
+      "kind": "value",
+      "value": "(#,##0.00)"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "(1,234.50)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "612880668a0fca8511f129fffabf48db2f83e8366e94cd5ecc995447702be6a9"
+}

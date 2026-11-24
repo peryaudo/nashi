@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/minusSign_set_nil",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "-"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "-42.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42e74c5654b82ddd88ea792b837b15ce45e05cef0295a77584336480e396aed2"
+}

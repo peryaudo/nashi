@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/isLenient_true_parses",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "withoutSymbol",
+      "kind": "value",
+      "value": 1234.5
+    },
+    {
+      "key": "spaced",
+      "kind": "value",
+      "value": 1234.5
+    },
+    {
+      "key": "trailingLetters",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fd5fdc604ca5e0d036bddce3c5910333a168a299883468748904b5264d66d15"
+}

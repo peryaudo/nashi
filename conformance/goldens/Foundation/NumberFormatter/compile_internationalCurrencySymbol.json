@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_internationalCurrencySymbol",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcf4a78f46ae5876a725109d6280cd389d5e78d9e44ea4998e3a7d0ac40e5767"
+}

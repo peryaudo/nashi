@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/minimumFractionDigits_above_maximum",
+  "records": [
+    {
+      "key": "minimum",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "maximum",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1.1235"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65494fdf8965f190ec994e1d1a77917429c3318e7b79fca0c08045b27a451318"
+}

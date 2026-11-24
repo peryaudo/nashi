@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/usesSignificantDigits_default",
+  "records": [
+    {
+      "key": "unconfigured",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scientific",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4db701ccf69618654e28bb78b3b8fd3fee67e7ac484d41368ccc8088d1434ffa"
+}

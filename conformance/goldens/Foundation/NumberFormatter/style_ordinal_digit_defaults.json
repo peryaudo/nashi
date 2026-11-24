@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NumberFormatter/style_ordinal_digit_defaults",
+  "records": [
+    {
+      "key": "minimumIntegerDigits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "maximumIntegerDigits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "minimumFractionDigits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "maximumFractionDigits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "usesGroupingSeparator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "groupingSize",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f19b881b73e5c4e7c894cc42506495f80aa933664d8930e4170b70386157052b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/paddingPosition_beforePrefix_custom_affixes",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "....<7.5>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71228b8d741e33c804e74e40906a1e6173d3cc1b09b3fb2a33db6fe5141b77c7"
+}

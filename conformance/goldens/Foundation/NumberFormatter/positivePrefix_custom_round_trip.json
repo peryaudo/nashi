@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/positivePrefix_custom_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "<42.5"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 42.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "107ab91e80ccd89d64e7aa7a06ec076a6069b511fb0e1ee830fd6470ab449549"
+}

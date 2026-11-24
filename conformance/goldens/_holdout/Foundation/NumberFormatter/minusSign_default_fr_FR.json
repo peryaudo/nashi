@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/minusSign_default_fr_FR",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "-"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65e75fe84e6b5eb21e62daf1e8399d460f37e345d18de5063a7c54182df33545"
+}

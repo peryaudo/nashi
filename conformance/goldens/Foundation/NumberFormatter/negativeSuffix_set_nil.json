@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/negativeSuffix_set_nil",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "-42.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "714e42a2ac0d0b82447502c10a7f0fdf6c5211cc083069e5708363b5b83e508d"
+}

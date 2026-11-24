@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/usesSignificantDigits_ignores_fraction_digits_currency",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "$1,234.5"
+    },
+    {
+      "key": "small",
+      "kind": "value",
+      "value": "$0.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50be135c252580bef9082ea14ccbdfe1b50c62cf91b68a8e29628d32d636b1ec"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/perMillSymbol_custom_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "25pm"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 0.025
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d4c0f73469ae823b8f40c1f15c855c8d823fe832da3b10dad45f96f7caf9c17"
+}

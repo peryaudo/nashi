@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/notANumberSymbol_custom_format_other",
+  "records": [
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": "?"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "?"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9cf6b52c5ebd1fdd64f93bc3992a56fcc2277f6a541ec8ac165d799f28e16029"
+}

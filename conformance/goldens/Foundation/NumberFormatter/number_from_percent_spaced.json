@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/number_from_percent_spaced",
+  "records": [
+    {
+      "key": "spaced",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": -0.25
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 0.025
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f435b9c30d2614abd61df9a56efa64f2228cdaaa3795a567a43c5553fe29281e"
+}

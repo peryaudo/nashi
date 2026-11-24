@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalSeparator_parse_original_rejected_colon",
+  "records": [
+    {
+      "key": "custom",
+      "kind": "value",
+      "value": 7.25
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eaac78566ef1c7a53ab64db58918f7aabbb2b14678066380bf394fa3b7230a0e"
+}

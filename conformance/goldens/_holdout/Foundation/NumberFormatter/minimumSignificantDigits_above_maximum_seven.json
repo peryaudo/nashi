@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/minimumSignificantDigits_above_maximum_seven",
+  "records": [
+    {
+      "key": "minimum",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "maximum",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "3.141590"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5bc60c2e21260574bfe30bda3796f756ce7e38a2386c20ed2412fa04e1c22687"
+}

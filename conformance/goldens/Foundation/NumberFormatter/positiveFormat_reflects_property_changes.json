@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/positiveFormat_reflects_property_changes",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "'+'#,##0.00#"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c7eca6bea23454174c7c87fbd009b7b1f1a9c71f08f0bb127831b11fdf866da"
+}

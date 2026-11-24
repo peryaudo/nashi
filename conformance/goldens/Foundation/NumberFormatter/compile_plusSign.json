@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_plusSign",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4767d58e47a573a370058c22149f36b434199e3553b5959294bc59e770e52cdb"
+}

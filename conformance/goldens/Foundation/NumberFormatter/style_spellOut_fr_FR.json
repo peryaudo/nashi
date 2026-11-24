@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/style_spellOut_fr_FR",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "moins cent vingt-trois"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eac33930b3f218b8e72815c3aa51a25e9bbd23877b826f424c99c09d23086763"
+}

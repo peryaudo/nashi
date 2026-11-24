@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/string_from_unconfigured_half",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["0", "2", "2", "1000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c87a851ef2ab93a9c737470ddc7780b9a8b22d8faa9f7e2c5213350412ae799"
+}
