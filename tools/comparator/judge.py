@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Judging probes (PROMPT.md §7.3, §7.4, §2.3.4; PROMPT_AMENDMENTS items 1 and 14).
+"""Judging probes (PROMPT.md §7.3, §7.4, §2.3.4; PROMPT_AMENDMENTS items 1, 14, and 24).
 
 Finds the probes, classifies each as PASS / FAIL / NO_GOLDEN / QUARANTINED / TRAP, keeps
 conformance/STATUS.json and the lists of passing probes, and evaluates the ratchet and the
@@ -11,7 +11,9 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import stat
+import subprocess
 import tempfile
 
 import compare
@@ -305,48 +307,123 @@ def judge_probe(root, kind, probe_id, quarantine, results_dir):
     """Returns (result, details) for one probe. The order of the checks is the definition of the
     five results: quarantine first, then the golden, then the Linux result, then the comparison.
     A malformed golden or result is FAIL before the result's status is looked at."""
+    return examine(root, kind, probe_id, quarantine, results_dir)[:2]
+
+
+def examine(root, kind, probe_id, quarantine, results_dir):
+    """(result, details, observed) for one probe, decided as `judge_probe` says. `observed` is
+    true when the verdict rests on a golden of this version of the probe source and on a Linux
+    result of it, both well-formed: the run on Linux was seen, whether it finished, trapped, did
+    not build, or differed. It is false when either document is missing or unusable, and for a
+    quarantined probe."""
     if probe_id in quarantine:
-        return QUARANTINED, []
+        return QUARANTINED, [], False
     name = tuple(probe_id.split("/"))
     document = name[:2] + (name[2] + ".json",)
     golden, unreadable = load_document(root, GOLDEN_DIRS[kind], document, "golden", secret=kind == HOLDOUT)
     if golden is ABSENT:
-        return NO_GOLDEN, []
+        return NO_GOLDEN, [], False
     try:
         source = read_bytes(root, PROBE_DIRS[kind] + name[:2] + (name[2] + SUFFIX,))
     except (OSError, ValueError) as error:
-        return FAIL, ["the probe source cannot be read: %s" % (getattr(error, "strerror", None) or error)]
+        return FAIL, ["the probe source cannot be read: %s" % (getattr(error, "strerror", None) or error)], False
     if source is None:
-        return FAIL, ["the probe source cannot be read: it is gone"]
+        return FAIL, ["the probe source cannot be read: it is gone"], False
     if unreadable:
-        return FAIL, [unreadable]
+        return FAIL, [unreadable], False
     source_hash = hashlib.sha256(source).hexdigest()
     problem = check_document(golden, probe_id, source_hash, "golden")
     if problem:
-        return (NO_GOLDEN, [problem[1] + "; it needs an oracle run"]) if problem[0] == "stale" else (FAIL, [problem[1]])
+        return (NO_GOLDEN, [problem[1] + "; it needs an oracle run"], False) if problem[0] == "stale" else (FAIL, [problem[1]], False)
     if golden.get("status", "ok") != "ok":
-        return FAIL, ["malformed golden: its status is %s; goldens exist only for clean runs" % compare.show(golden.get("status"))]
+        return FAIL, ["malformed golden: its status is %s; goldens exist only for clean runs" % compare.show(golden.get("status"))], False
     try:
         compare.golden_records(golden)
     except compare.Malformed as error:
-        return FAIL, ["malformed %s" % error]
+        return FAIL, ["malformed %s" % error], False
     actual, unreadable = load_document(results_dir, (), RESULT_DIRS[kind] + document, "Linux result", secret=kind == HOLDOUT)
     if unreadable:
-        return FAIL, [unreadable]
+        return FAIL, [unreadable], False
     if actual is ABSENT:
-        return FAIL, ["there is no Linux result for this probe"]
+        return FAIL, ["there is no Linux result for this probe"], False
     problem = check_document(actual, probe_id, source_hash, "Linux result")
     if problem:
-        return FAIL, [problem[1]]
+        return FAIL, [problem[1]], False
     status = actual.get("status", "ok")
     if status == "trap":
         if type(actual.get("trap")) is not str or not actual["trap"]:
-            return FAIL, ["malformed Linux result: a trap must name the unimplemented API in \"trap\""]
-        return TRAP, ["unimplemented: %s" % compare.show(actual["trap"])]
+            return FAIL, ["malformed Linux result: a trap must name the unimplemented API in \"trap\""], False
+        return TRAP, ["unimplemented: %s" % compare.show(actual["trap"])], True
     if status != "ok":
-        return FAIL, ["the probe did not finish on Linux: status %s %s" % (compare.show(status), compare.show(actual.get("detail", "")))]
+        return FAIL, ["the probe did not finish on Linux: status %s %s" % (compare.show(status), compare.show(actual.get("detail", "")))], True
     differences = compare.compare_documents(golden, actual, system_font=probe_id.split("/")[1] == "SystemFont")
-    return (FAIL, differences) if differences else (PASS, [])
+    return (FAIL, differences, True) if differences else (PASS, [], True)
+
+
+PACKAGE_FILE = "Package.swift"
+PACKAGE_TIMEOUT = 300
+
+
+def swift_command():
+    """The `swift` of PATH, or the pinned toolchain harness/env.sh would put there."""
+    found = shutil.which("swift")
+    if found:
+        return found
+    repository = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    try:
+        with open(os.path.join(repository, "toolchain", "SWIFT_VERSION"), encoding="utf-8") as f:
+            version = f.read().strip()
+    except (OSError, ValueError):
+        version = ""
+    home = os.environ.get("NASHI_TOOLCHAIN_DIR") or os.path.join(os.path.expanduser("~"), ".local", "toolchains")
+    pinned = os.path.join(home, "swift-%s-RELEASE-ubuntu24.04-%s" % (version, os.uname().machine), "usr", "bin", "swift")
+    if version and os.access(pinned, os.X_OK):
+        return pinned
+    raise ConformError("swift is neither on PATH nor at the pinned toolchain, so the targets of %s cannot be read" % PACKAGE_FILE)
+
+
+def package_targets(root):
+    """The names of the targets `root`/Package.swift declares, as SwiftPM itself reads the
+    manifest (`swift package dump-package`); the text of the manifest is never scanned (RULEBOOK
+    R50). A manifest that is missing, is not a regular file, or that SwiftPM refuses is an error."""
+    try:
+        present = read_bytes(root, (PACKAGE_FILE,)) is not None
+    except (OSError, ValueError) as error:
+        raise ConformError("%s cannot be read: %s" % (PACKAGE_FILE, getattr(error, "strerror", None) or error))
+    if not present:
+        raise ConformError("there is no %s, so it cannot be told whether a module has a target of its own" % PACKAGE_FILE)
+    with tempfile.TemporaryDirectory(prefix="conform-package-") as scratch:
+        try:
+            proc = subprocess.run([swift_command(), "package", "--package-path", root, "--scratch-path", scratch, "dump-package"],
+                                  stdin=subprocess.DEVNULL, capture_output=True, timeout=PACKAGE_TIMEOUT)
+        except subprocess.TimeoutExpired:
+            raise ConformError("swift package dump-package did not answer within %d seconds" % PACKAGE_TIMEOUT)
+        except OSError as error:
+            raise ConformError("swift package dump-package could not be run: %s" % error.strerror)
+    if proc.returncode != 0:
+        said = proc.stderr.decode("utf-8", "replace").strip().splitlines()
+        raise ConformError("swift package dump-package failed on %s with status %d%s"
+                           % (PACKAGE_FILE, proc.returncode, ": " + said[-1] if said else ""))
+    try:
+        targets = json.loads(proc.stdout.decode("utf-8"))["targets"]
+        names = [target["name"] for target in targets]
+    except (ValueError, KeyError, TypeError):
+        names = None
+    if names is None or type(targets) is not list or not all(type(name) is str and name for name in names):
+        raise ConformError("swift package dump-package printed no list of named targets for %s" % PACKAGE_FILE)
+    return set(names)
+
+
+def check_baseline(root, prefix):
+    """PROMPT_AMENDMENTS item 24: an area is a baseline area only while its module has no target
+    in Package.swift. Raises ConformError for any other request."""
+    prefix = prefix[:-1] if prefix is not None and prefix.endswith("/") else prefix
+    if prefix is None or not AREA.match(prefix):
+        raise ConformError("the baseline gate judges one area including its holdout: --gate --holdout --baseline --filter <Module>/<Area>")
+    module = prefix.split("/")[0]
+    if module in package_targets(root):
+        raise ConformError("--baseline is refused: %s has a target named %s, so %s is judged by the gate without --baseline "
+                           "(PROMPT_AMENDMENTS item 24)" % (PACKAGE_FILE, module, prefix))
 
 
 def empty_counts():
@@ -385,16 +462,21 @@ class Report:
         self.gate = []               # reasons the gate is closed
         self.listed = 0              # size of the lists the ratchet was checked against
         self.problems = []           # anything else that makes the run fail
+        self.baseline = False        # the gate of a baseline area (PROMPT_AMENDMENTS item 24)
 
     def ok(self):
-        not_passing = [e for e in self.entries if e["result"] not in (PASS, QUARANTINED)]
+        # A baseline gate lets FAIL and TRAP through; what it does not let through is in `gate`.
+        not_passing = [] if self.baseline else [e for e in self.entries if e["result"] not in (PASS, QUARANTINED)]
         return not (not_passing or self.ratchet or self.overfit or self.gate or self.problems)
 
 
-def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=True):
+def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=True, baseline=False):
     """Judge the probes under `prefix`. mode is "plain", "ratchet" (only the listed probes, all of
-    them) or "gate" (PROMPT_AMENDMENTS item 14). Only a plain run writes STATUS.json and the lists
-    of passing probes; the judging modes leave the tree untouched."""
+    them) or "gate" (PROMPT_AMENDMENTS item 14; with `baseline`, the gate of item 24 for an area
+    whose module has no target in Package.swift). Only a plain run writes STATUS.json and the
+    lists of passing probes; the judging modes leave the tree untouched."""
+    if baseline is not False and (baseline is not True or mode != "gate"):
+        raise ConformError("--baseline belongs to the gate only: --gate --holdout --baseline --filter <Module>/<Area>")
     if prefix is not None:
         prefix = prefix[:-1] if prefix.endswith("/") else prefix
         if not FILTER.match(prefix):
@@ -403,6 +485,8 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
         raise ConformError("the gate judges one area including its holdout: --gate --holdout --filter <Module>/<Area>")
     if mode == "ratchet" and prefix is not None:
         raise ConformError("the ratchet is checked over every listed probe; it takes no filter")
+    if baseline:
+        check_baseline(root, prefix)
     check_layout(root)
     if results_dir is not None and not os.path.isdir(results_dir):
         raise ConformError("the results directory %s does not exist" % results_dir)
@@ -431,6 +515,7 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
             listed[kind] = set()
     sets = [PUBLIC, HOLDOUT] if holdout or mode == "ratchet" else [PUBLIC]
     report = Report()
+    report.baseline = baseline
     report.listed = sum(len(listed[kind]) for kind in sets)
     verdicts = {}
 
@@ -481,9 +566,20 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
                 report.gate.append("%s: there is no %s probe" % (prefix, name))
             elif judged(counts) == 0:
                 report.gate.append("%s: no %s probe was judged; all of them are quarantined" % (prefix, name))
-        not_passing = judged(public) - public["pass"], judged(held) - held["pass"]
-        if not_passing[0] or not_passing[1]:
-            report.gate.append("%s: %d public and %d holdout probes do not pass" % (prefix, not_passing[0], not_passing[1]))
+        if baseline:
+            # Item 24: FAIL and TRAP pass the gate as what they are, but only when both a golden
+            # and a Linux result of the probe were there to be compared.
+            unobserved = lambda e: not examine(root, e["set"], e["id"], quarantine, results_dir)[2]
+            for wanted, lack in ((NO_GOLDEN, "have no golden (NO_GOLDEN); they need an oracle run"),
+                                 (FAIL, "have a golden or a Linux result that is missing or unusable")):
+                lacking = [sum(1 for e in report.entries if e["set"] == kind and e["result"] == wanted and unobserved(e))
+                           for kind in (PUBLIC, HOLDOUT)]
+                if lacking[0] or lacking[1]:
+                    report.gate.append("%s: %d public and %d holdout probes %s" % (prefix, lacking[0], lacking[1], lack))
+        else:
+            not_passing = judged(public) - public["pass"], judged(held) - held["pass"]
+            if not_passing[0] or not_passing[1]:
+                report.gate.append("%s: %d public and %d holdout probes do not pass" % (prefix, not_passing[0], not_passing[1]))
         if prefix in report.overfit:
             report.gate.append("%s: the public and holdout pass rates differ by more than %d points" % (prefix, OVERFIT_POINTS))
         if report.ratchet:

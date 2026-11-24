@@ -2,11 +2,11 @@
 # The comparator
 
 `tools/conform` judges what the probes recorded on Linux against the goldens recorded by the oracle
-(PROMPT.md §7.3, §7.4, §2.3.4; PROMPT_AMENDMENTS items 1 and 14). The rules are in `compare.py`, the
+(PROMPT.md §7.3, §7.4, §2.3.4; PROMPT_AMENDMENTS items 1, 14, and 24). The rules are in `compare.py`, the
 judging in `judge.py`, and the tests in `test_*.py` (`tools/conform --selftest`; `--ratchet`, and so
 `make check`, runs them before it trusts a verdict): `test_compare.py` for the rules,
-`test_conform.py` for the judging, `test_entries.py` for the kinds of file-system entry, and
-`test_contract.py` for the text of this file. The tests run with their address space capped
+`test_conform.py` for the judging, `test_entries.py` for the kinds of file-system entry,
+`test_baseline.py` for the gate of a baseline area, and `test_contract.py` for the text of this file. The tests run with their address space capped
 at 2 GiB, so a test that allocates without limit fails alone (RULEBOOK R47).
 
 This file is the contract for whatever shares a format or a convention with the comparator
@@ -242,6 +242,21 @@ even then); `FAIL` (the run did not finish, or there is a difference); `PASS`.
   one public and one holdout probe, every non-quarantined probe of it passes, its pass rates are
   within 10 points, and the ratchet holds over the whole tree. A set whose probes are all
   quarantined verifies nothing and has no pass rate to compare, so it closes the gate too.
+- **`--gate --holdout --baseline --filter <Module>/<Area>`** (PROMPT_AMENDMENTS item 24): the gate
+  of an area whose module has no target in `Package.swift`, so that nothing under `Sources/` can
+  change what its probes observe. It differs from the gate above in one condition: instead of
+  "every non-quarantined probe passes", every non-quarantined probe must have a golden and a
+  Linux result. `FAIL` and `TRAP` do not close it when both documents are there, are well-formed,
+  and are of this version of the probe source (a run that did not build, crashed, or timed out
+  has such a result); `NO_GOLDEN` closes it, and so does a `FAIL` that stands for a golden or a
+  Linux result that is missing or unusable. The probe in each set, the 10 points, the ratchet,
+  and the set that is all quarantined are as above. The request is refused with exit code 2, before
+  anything is built or judged, when `Package.swift` has a target of any kind named `<Module>`,
+  when there is no `Package.swift` or it is not a regular file, or when its targets cannot be
+  read. They are read by `swift package dump-package`, never from the text of the manifest.
+  `--baseline` without `--gate --holdout` is refused too. A probe that fails behind an open
+  baseline gate is not made to pass by it: a plain run records it in `STATUS.json` as `fail` or
+  `trap` and leaves it out of the lists of passing probes, and the ratchet holds the ones listed.
 
 `--ratchet` and `--gate` write nothing, so the merge queue's worktree stays clean. Holdout probes are
 never named and their differences never printed, in reports and in diagnostics alike; only counts

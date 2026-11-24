@@ -13,6 +13,10 @@ Usage:
       passing must still pass. Writes nothing.
   tools/conform --gate --holdout --filter <Module>/<Area>
       The merge gate (PROMPT_AMENDMENTS item 14). Writes nothing.
+  tools/conform --gate --holdout --baseline --filter <Module>/<Area>
+      The merge gate of a baseline area (PROMPT_AMENDMENTS item 24): FAIL and TRAP do not close
+      it, a probe without a golden or without a Linux result does. Refused with exit code 2 when
+      Package.swift has a target named <Module>. Writes nothing.
   tools/conform --selftest
       Run the comparator's own tests and those of the Linux probe runner.
 
@@ -86,6 +90,7 @@ def as_json(report, mode):
         },
         "overfit": report.overfit,
         "gate": report.gate,
+        "baseline": report.baseline,
         "problems": report.problems,
     }
 
@@ -113,7 +118,7 @@ def print_report(report, mode, verbose):
     if mode == "gate":
         for reason in report.gate:
             print("GATE %s" % reason)
-        print("conform: gate %s" % ("open" if report.ok() else "closed"))
+        print("conform: %sgate %s" % ("baseline " if report.baseline else "", "open" if report.ok() else "closed"))
     elif mode == "ratchet":
         print("conform: ratchet %s (%d probes listed)" % ("ok" if report.ok() else "violated", report.listed))
     else:
@@ -147,6 +152,7 @@ def main():
     parser.add_argument("--holdout", action="store_true")
     parser.add_argument("--ratchet", action="store_true")
     parser.add_argument("--gate", action="store_true")
+    parser.add_argument("--baseline", action="store_true", help="with --gate: the gate of PROMPT_AMENDMENTS item 24")
     parser.add_argument("--selftest", action="store_true")
     parser.add_argument("--results", help="directory of Linux result documents (default: .build/conform/results)")
     parser.add_argument("--root", help="judge another tree; the comparator's own tests use this")
@@ -167,11 +173,16 @@ def main():
     results = args.results and os.path.abspath(args.results)
     session = refused = None
     try:
+        if args.baseline:
+            # Refused before anything is built: the request, not a probe, is what is wrong.
+            if mode != "gate" or not args.holdout:
+                raise judge.ConformError("--baseline belongs to the gate only: --gate --holdout --baseline --filter <Module>/<Area>")
+            judge.check_baseline(root, args.filter)
         if args.root is None and args.results is None:
             session, refused = run_probes(root, args, mode)
             results = session and session.results
-        report = judge.run(root, prefix=args.filter, holdout=args.holdout, results_dir=results,
-                           mode=mode, write=not args.no_write and args.results is None and refused is None)
+        report = judge.run(root, prefix=args.filter, holdout=args.holdout, results_dir=results, mode=mode, baseline=args.baseline,
+                           write=not args.no_write and args.results is None and refused is None)
     except judge.ConformError as error:
         print("conform: %s" % one_line(error), file=sys.stderr)
         return 2
