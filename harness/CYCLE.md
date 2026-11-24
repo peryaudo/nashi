@@ -48,9 +48,14 @@ workflows (their roles fix the models); never use built-in agent types.
      until `harness/item revert <id>` has exited with status 0 in the shard. Follow the result's
      `revertProblem`: where it says so, run the command once; when the command exits with status 1
      and prints `could not revert`, running it again stops at the same commit, so first undo in the
-     shard what blocks the commit it names (`git revert` a later commit of another unit on the same
-     lines; have uncommitted changes to the same files committed by their unit) and then run it
-     again. If it has not exited with status 0 by the end of the cycle, write the id and the
+     shard what blocks the commit it names and then run it again. A later commit of another unit
+     on the same lines is undone with `harness/item revert <id of that unit>`, once no run of that
+     unit is in flight, and never with a plain `git revert`: such a commit carries no `Item:`
+     trailer, and `harness/merge-request` then refuses every unit whose commits touch its paths,
+     this item's next run among them. The other unit was built on this unit's unmerged lines
+     (RULEBOOK R40), and its work is now out of the shard as well: it is not submitted, nothing is
+     recorded for it, and its item stays queued like a `lost` one. Uncommitted changes to the same
+     files are committed by their unit first. If it has not exited with status 0 by the end of the cycle, write the id and the
      `revertProblem` under in-progress work in `PROGRESS.md`, so that the next cycle clears it
      before it launches the item.
    - `lost` or `waiting-for-oracle`: record nothing; the item stays queued. If the cause was a usage

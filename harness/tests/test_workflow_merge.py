@@ -798,6 +798,59 @@ class WorkflowExitStatusTest(unittest.TestCase):
         self.assertEqual(self.git(shard, "diff", "--stat", "main", "HEAD"), "")
         self.assertEqual(self.git(shard, "status", "--porcelain", "--untracked-files=no"), "")
 
+    def test_step_7_clears_another_units_commit_in_the_way_without_leaving_a_stray_commit(self):
+        with open(os.path.join(ROOT, "harness", "CYCLE.md")) as f:
+            step = re.search(r"(?ms)^7\. .*?(?=^8\. )", f.read()).group(0)
+        entry = " ".join(re.search(r"(?ms)^   - `sendback`.*?(?=^   - )", step).group(0).split())
+        advised = ("A later commit of another unit on the same lines is undone with `harness/item revert <id of that unit>`, "
+                   "once no run of that unit is in flight, and never with a plain `git revert`: such a commit carries no `Item:` trailer, "
+                   "and `harness/merge-request` then refuses every unit whose commits touch its paths")
+        self.assertEqual(entry.count(advised), 1)
+        self.assertEqual(entry.count("its work is now out of the shard as well: it is not submitted, nothing is recorded for it, "
+                                     "and its item stays queued like a `lost` one"), 1)
+        self.assertEqual(" ".join(step.split()).count("`git revert`"), 1, "step 7 names a plain git revert only to rule it out")
+
+        other_revert = REVERT_COMMAND.replace("M1/unit", "M1/unit-2")
+        merge = 'harness/merge-request --item %s --reviewers 1 --json; echo "exit=$?"'
+        stray = MERGE_REQUEST.lost("the shard has unmerged commits without a readable trailer \"Item: <id>\" on paths this unit's commits touch, "
+                                   "and the unit would reach main without them; revert each with git revert and commit the change again "
+                                   "with the trailer in the last paragraph of the message")["reason"]
+
+        def blocked(name):
+            root, shard = self.repository(name)
+            self.commit(shard, "a.txt", "one\n", "[M1][x] This unit\n\nBody.\n\nItem: M1/unit")
+            self.commit(shard, "a.txt", "two\n", "[M1][x] Another unit on the same line\n\nBody.\n\nItem: M1/unit-2")
+            failed = self.relayed_revert(REVERT_COMMAND, shard)
+            self.assertEqual(failed["exitStatus"], 1)
+            self.assertIn("could not revert", failed["detail"])
+            return shard
+
+        # What the entry rules out: the plain revert clears the way, and then stands in the way of both units.
+        shard = blocked("plain")
+        self.git(shard, "revert", "--no-edit", "HEAD")
+        plain = self.git(shard, "rev-parse", "HEAD").strip()
+        self.assertEqual(self.relayed_revert(REVERT_COMMAND, shard)["exitStatus"], 0)
+        for unit in ("M1/unit", "M1/unit-2"):
+            with self.subTest(unit=unit):
+                refused = self.relayed_merge(merge % unit, shard)
+                self.assertEqual((refused["exitStatus"], refused["status"], refused["judged"]), (1, "lost", False))
+                self.assertEqual(refused["reason"], stray)
+                self.assertEqual(refused["detail"], '%s Revert "[M1][x] Another unit on the same line": a.txt' % plain[:12])
+
+        # What the entry says: the revert of the other unit carries that unit's trailer, and no request is refused for it.
+        shard = blocked("by-unit")
+        undone = self.relayed_revert(other_revert, shard)
+        self.assertEqual(undone["exitStatus"], 0, undone.get("detail"))
+        self.assertIn("item: reverted 1 commits of M1/unit-2", undone["detail"])
+        self.assertEqual(self.git(shard, "log", "-1", "--format=%(trailers:key=Item,valueonly)").strip(), "M1/unit-2")
+        cleared = self.relayed_revert(REVERT_COMMAND, shard)
+        self.assertEqual(cleared["exitStatus"], 0, cleared.get("detail"))
+        self.assertEqual(self.git(shard, "diff", "--stat", "main", "HEAD"), "", "nothing of either unit is left in the shard")
+        # The other unit was built on this unit's unmerged line, so a judge fails it; no stray commit refuses it.
+        judged = self.relayed_merge(merge % "M1/unit-2", shard)
+        self.assertEqual((judged["exitStatus"], judged["status"], judged["judged"]), (1, "sendback", True))
+        self.assertEqual(judged["reason"], "the unit's commits do not apply to main on their own (conflict, or they depend on another unit's unmerged work)")
+
     def test_uncommitted_changes_in_the_way_of_the_revert_stop_it_until_they_are_gone(self):
         root, shard = self.repository("dirty")
         self.commit(shard, "a.txt", "one\n", "[M1][x] This unit\n\nBody.\n\nItem: M1/unit")
