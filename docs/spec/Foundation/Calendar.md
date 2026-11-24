@@ -67,7 +67,7 @@ Fetched 2026-11-24 from developer.apple.com, one page at a time. `B` stands for
 
 In this area, 154 entries of `api-docs/Foundation.json` with `"area": "Foundation/Calendar"`:
 
-- the struct `Calendar` and its 61 members [C]: the initializer, the two type properties, 25
+- the struct `Calendar` and its 62 members [C]: the initializer, the two type properties, 25
   instance properties, and 34 methods;
 - the five nested enumerations with their 54 cases: `Identifier` (27), `Component` (19),
   `MatchingPolicy` (4), `RepeatedTimePolicy` (2), `SearchDirection` (2);
@@ -293,7 +293,11 @@ Settings
   `identifier_kept_after_locale_with_japanese_calendar_keyword`.
 - Assigning nil to `locale`; whether assigning a locale resets a `firstWeekday` or
   `minimumDaysInFirstWeek` assigned before: `locale_set_nil`, `locale_set_after_first_weekday`,
-  `locale_set_after_minimum_days`.
+  `locale_set_after_minimum_days`. Observed: assigning nil to a calendar that has a locale
+  keeps that locale, so `locale` still reads as non-nil afterwards (oracle observation, job
+  001795520620882-b82ffcb8, `locale_set_nil`). `encode_json_nil_locale` and
+  `equal_locale_nil_versus_set` therefore observe a calendar that still has the en_US locale,
+  not one without a locale.
 - The default `firstWeekday` and `minimumDaysInFirstWeek` per locale and for ISO 8601:
   `firstWeekday_locale_en_US`, `firstWeekday_locale_en_GB`, `firstWeekday_locale_ar_SA`,
   `firstWeekday_iso8601`, `minimumDaysInFirstWeek_locale_en_US`,
@@ -502,6 +506,8 @@ Conformances of `Calendar` (no member pages)
   `equal_different_locale`, `equal_different_first_weekday`, `equal_different_minimum_days`,
   `equal_first_weekday_set_to_default`, `equal_locale_nil_versus_set`,
   `equal_gregorian_iso8601`, `equal_utc_versus_gmt_identifier`, `equal_copy`.
+  `equal_locale_nil_versus_set` compares two en_US calendars, since assigning nil keeps the
+  locale (see Settings).
 - Whether equal calendars hash alike: `hash_equal_same_settings`, `hash_set_dedup`,
   `hash_dictionary_key`, `hash_equal_after_same_mutations`. Only equality of hash values is
   recorded, never a hash value.
@@ -515,7 +521,8 @@ Conformances of `Calendar` (no member pages)
 - The coded form and what a decoder needs: `encode_json_gregorian`,
   `encode_json_custom_week_settings`, `encode_json_nil_locale`, `decode_round_trip`,
   `decode_round_trip_custom_week_settings`, `decode_empty_object`, `decode_wrong_shape`,
-  `decode_identifier_only`.
+  `decode_identifier_only`. `encode_json_nil_locale` codes the en_US locale, since assigning nil
+  keeps it (see Settings).
 
 ## Not probed
 
@@ -525,8 +532,9 @@ Conformances of `Calendar` (no member pages)
 - Everything a calendar without a locale answers for symbols, the first weekday, the minimum
   days of the first week, and weekends: the pages say only that no locale is set, and a probe
   could not tell a fixed fallback from the device's locale. Every probe that reads such a value
-  assigns a locale first; `locale_set_nil` and `encode_json_nil_locale` record only that nil is
-  kept and how it is coded.
+  assigns a locale first. Assigning nil does not remove a locale (see Settings), so no probe
+  reaches a calendar without a locale by that route, and none observes how such a calendar is
+  coded or compared.
 - The time zone of a calendar that was never given one (the device's).
 - `component(_:from:)` for `.calendar` and `.timeZone`, whose result type `Int` has no value for
   them, and `enumerateDates` with empty components: no outcome is documented and a probe that
@@ -564,7 +572,10 @@ Conformances of `Calendar` (no member pages)
   `firstWeekday_set_negative_after_valid` now observe them with other inputs. No file-by-file
   proof exists that nothing else is observed only in the holdout.
 
-Conventions: every probe names its calendar, time zone, and locale explicitly. Instants are
+Conventions: every probe names its calendar; every probe that reads a value the time zone or
+locale decides names them explicitly (the `identifier_*_round_trip` and `init_identifier_basic`
+probes read only `identifier`, and the `current` and `autoupdatingCurrent` probes use the
+device's calendar). Instants are
 written as seconds since the reference date with the UTC time in a comment, and recorded the
 same way; a `DateInterval` is recorded as start and duration, a range as lower and upper bound,
 `DateComponents` field by field. Daylight-saving cases use America/New_York in 2025 (gap on
