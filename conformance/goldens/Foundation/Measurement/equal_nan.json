@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/equal_nan",
+  "records": [
+    {
+      "key": "sameUnit",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mixedUnits",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3248210db82193e44d725fd1e1c2d96c96b47e0443eb54c3d20e4aba24123775"
+}

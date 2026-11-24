@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/equal_mixed_inexact",
+  "records": [
+    {
+      "key": "nearly",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tenthOfKilometer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "thirtyCentimeters",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f49e780deb5a29c9f5948938c4ad010b313750ca3a581ab5b31be61cb5c60737"
+}

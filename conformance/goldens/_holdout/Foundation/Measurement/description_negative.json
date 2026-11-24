@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/description_negative",
+  "records": [
+    {
+      "key": "temperature",
+      "kind": "value",
+      "value": "-40.0 °C"
+    },
+    {
+      "key": "custom",
+      "kind": "value",
+      "value": "-0.125 token"
+    },
+    {
+      "key": "interpolated",
+      "kind": "value",
+      "value": "1e+16 s"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b49ac16113a08858bd1007316a123e36ccfde4fc45c4408a1dc8b6508cf6c58"
+}

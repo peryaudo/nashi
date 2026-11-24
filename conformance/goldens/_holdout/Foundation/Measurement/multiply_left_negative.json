@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/multiply_left_negative",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": -10.0
+    },
+    {
+      "key": "unitIdentical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "989aa2668b986c42631924944e44f3d178884abee12200644f71fa2ac20c16ff"
+}

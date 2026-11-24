@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/divide_scalar_fraction",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 0.125
+    },
+    {
+      "key": "unitIdentical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c71b1dd9c3b680760c5eb243918aff0f6077360040013a2a34a3242f32014e5e"
+}

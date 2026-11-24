@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/encode_json_temperature",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"unit\":{\"converter\":{\"coefficient\":1,\"constant\":273.15},\"symbol\":\"°C\"},\"value\":20}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "294a239050ad35a1bca33b8912901eee42b270c6b8b7dbbf71258c6b84938110"
+}

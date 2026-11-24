@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_class_unit",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55b96b0ee963e43c3285f56b2a9bfe254426d6483f620d93099d0a79f69426a6"
+}

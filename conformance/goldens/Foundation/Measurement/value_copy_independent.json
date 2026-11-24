@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/value_copy_independent",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": 4.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1736b49fc2bd4d8df22a4eb3363b367580006d718dd6f7be5519c37892221bc"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/decode_json_dimension",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "km"
+    },
+    {
+      "key": "meters",
+      "kind": "value",
+      "value": 3000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1716a7d01be3bd9b07d1bc7fbac020b4236f1ffb0ec5b4af2f0be29d7a391f2d"
+}

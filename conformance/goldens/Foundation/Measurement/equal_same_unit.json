@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/equal_same_unit",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "different",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f752451b6714e78c467cb9ecdc2312d0819a1f21dae63f47477433731903b0cc"
+}

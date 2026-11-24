@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/add_dimension_equal_custom_units",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "smoot"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c19fc50a3075455fbdc0f566ac38e1578ad10b3639ad5d22d4138a5da270fbfb"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/decode_round_trip",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 98.6
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "°F"
+    },
+    {
+      "key": "equalsOriginal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed1b07ba16aee8272003149e14abfcc0ecd0f3baf03d5dd85f44c0809e1679a7"
+}

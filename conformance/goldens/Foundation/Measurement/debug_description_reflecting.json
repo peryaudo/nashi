@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/debug_description_reflecting",
+  "records": [
+    {
+      "key": "reflecting",
+      "kind": "value",
+      "value": "2.5 kg"
+    },
+    {
+      "key": "inArray",
+      "kind": "value",
+      "value": "[2.5 kg]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38d1e5b149f1a402a7b1c66c3e020c5dd4231788ead79f366d36cc793b123851"
+}

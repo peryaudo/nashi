@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/equal_different_dimensions",
+  "records": [
+    {
+      "key": "lengthFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "massFirst",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5239c120869617c51fb7e17d0befe5ba418260040298aa52e454cc8aa322105a"
+}

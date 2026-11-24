@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/hash_non_dimension",
+  "records": [
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80c18f4588c4389a8638686f8fbb901b354ed1f41eb65c16e1c59360d0dc3417"
+}

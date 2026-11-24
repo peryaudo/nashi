@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/add_dimension_same_unit",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 3.5
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "km"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9acd6ec921deb2eb86eed82418e89fededb6d4805def5c5c0d65cd7d768e2280"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/multiply_left_then_convert",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 3000.0
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cacc556068592e98a8e90a346a758a344f4deb1e0274ee2f5f8944aa9e29e111"
+}

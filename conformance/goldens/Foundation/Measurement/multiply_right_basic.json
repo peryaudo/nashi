@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/multiply_right_basic",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 7.5
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "km"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75c3433ddb4cc437c60ccb930450a7d9a1709bf9bcfc0d2e7df0d1271f17b82f"
+}

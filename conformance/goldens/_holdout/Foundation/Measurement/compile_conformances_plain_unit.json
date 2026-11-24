@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_conformances_plain_unit",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a19a7f7be58aed5d4945453813098534c9557c9d40b559fc63a1e9ea52bdbfbc"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/add_dimension_temperature",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 303.15
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "K"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8bb36fae633c680592fcc7ab1b2767535c15e406ba9232701efcbdcdb9df6b6"
+}

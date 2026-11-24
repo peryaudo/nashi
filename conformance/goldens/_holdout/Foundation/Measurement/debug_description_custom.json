@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/debug_description_custom",
+  "records": [
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "-1.5 token"
+    },
+    {
+      "key": "optional",
+      "kind": "value",
+      "value": "Optional(-1.5 token)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f31a6a9a7ac2d248645bd412e00d7977498d372aa48b1acc9b73addc5fed9cfe"
+}

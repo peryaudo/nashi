@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/less_mixed_temperature",
+  "records": [
+    {
+      "key": "kelvinLess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "celsiusLess",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "celsiusGreaterOrEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b11ace97acef220ac2460f3c4afa432379d11e945965ec6daabfa38d3ea7fbf9"
+}

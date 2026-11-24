@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/value_set",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 7.25
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "mi"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67ef73b78da6700aab8e4cb5d5c96a9169faa59c7d73aad52fac8cfbc96f2a62"
+}

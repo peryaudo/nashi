@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/init_nonfinite",
+  "records": [
+    {
+      "key": "nanIsNaN",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": "-Infinity"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a583a4be3c756af384cd237999d7ede02f25b99890add5325d0f2588c42543c0"
+}

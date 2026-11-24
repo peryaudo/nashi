@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/convert_copy_independent",
+  "records": [
+    {
+      "key": "originalValue",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "originalSymbol",
+      "kind": "value",
+      "value": "km"
+    },
+    {
+      "key": "copyValue",
+      "kind": "value",
+      "value": 3000.0
+    },
+    {
+      "key": "copySymbol",
+      "kind": "value",
+      "value": "m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "842ea8b8e5cda8717f9d7c7cfd12f6eeee3c9c222cee6426628552d1327f9e3b"
+}

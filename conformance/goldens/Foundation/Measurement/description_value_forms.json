@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Measurement/description_value_forms",
+  "records": [
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": "0.1 m"
+    },
+    {
+      "key": "large",
+      "kind": "value",
+      "value": "1e+21 m"
+    },
+    {
+      "key": "small",
+      "kind": "value",
+      "value": "1.5e-07 m"
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": "nan m"
+    },
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": "-inf m"
+    },
+    {
+      "key": "negativeZero",
+      "kind": "value",
+      "value": "-0.0 m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f02d24051b05503963ab6ca2506cf42fa127e54608fc73985baa9c05d5f3666"
+}

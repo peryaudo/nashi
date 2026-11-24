@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/debug_description_nonfinite",
+  "records": [
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": "nan m"
+    },
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": "inf m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79ad8009f091423da9a2acf2f43966894cbfd618d785688acbf5a3b7b6222d7a"
+}

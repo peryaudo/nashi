@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/less_equal_values",
+  "records": [
+    {
+      "key": "metersLess",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kilometersLess",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameLess",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af517242b4f3c561c659c1b931bd62f0e45b45798c3f41d1a495663e08141926"
+}

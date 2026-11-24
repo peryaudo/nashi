@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/equal_same_value_other_unit",
+  "records": [
+    {
+      "key": "sameDimension",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "otherDimension",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2b532236ca38b32bdce07eeb447e1dde27a6a756621afc98be83674b01b09aa"
+}

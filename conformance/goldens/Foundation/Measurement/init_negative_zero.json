@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/init_negative_zero",
+  "records": [
+    {
+      "key": "isZero",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "signIsMinus",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95b0dfacaec38cb923259195b6abaa1d15d67fb2f859600e8882e483e0c125e5"
+}

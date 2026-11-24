@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_class_dimension",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e52204c88af50abc1b821216aef2863c7bd298767709103f5df728be35a1f8de"
+}

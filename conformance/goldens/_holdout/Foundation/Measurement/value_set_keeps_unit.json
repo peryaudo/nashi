@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/value_set_keeps_unit",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": -3.0
+    },
+    {
+      "key": "sameUnit",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8add90c102239bd94ecf7418ecb2ea23745a8e66e1a1534732626020b2f6d8f"
+}

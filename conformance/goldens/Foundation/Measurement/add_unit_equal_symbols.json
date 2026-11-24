@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/add_unit_equal_symbols",
+  "records": [
+    {
+      "key": "unitsEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "unitIsLeft",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00ee56ac86c4a0b572d95fbce732987727dce904a8c95f6bde4ac5a38f48f321"
+}

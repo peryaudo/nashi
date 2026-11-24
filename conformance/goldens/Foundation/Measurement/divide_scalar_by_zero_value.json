@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/divide_scalar_by_zero_value",
+  "records": [
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": "+Infinity"
+    },
+    {
+      "key": "isNaN",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f178745f7abb6b61667282975d054068bf020201beb960658e69b3de3626d62f"
+}

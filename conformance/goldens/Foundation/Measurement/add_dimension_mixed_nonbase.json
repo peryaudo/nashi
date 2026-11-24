@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/add_dimension_mixed_nonbase",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1002.5
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f91d3810fd9e2c562351c1df59b93ba32b82eefee00a49db7c19f1104bcaa27"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/compile_conforms_reference_convertible",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "referenceTypeIsNSMeasurement",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fb2aabac55208716c7459d32d3860fd0e2e4f23d8cdba28147ca72b1b06f3cf"
+}

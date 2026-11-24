@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/unit_same_instance",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2551555d973dfebb7f0f7a32fb0b60a13fd3f2b8af267d64ebf61a3910a1979f"
+}

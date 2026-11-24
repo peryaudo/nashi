@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/hash_equal_mixed_units",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38b41ec8a0b89951fa0d47fe9291fa8a18eb22f24c7261e1a1f7695a1b1e89c5"
+}

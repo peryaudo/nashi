@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/add_unit_reduce",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 6.5
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "widget"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ff6fa7282f3fa4f980c204656ab6a1c59019f2266b489cfe5874c3607783b6a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/mirror_child_labels",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["value", "unit"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ef3149f755da3169414ac63044355a67daf1903ad5f0a1be9fb6eb196f573b2"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/add_unit_infinities",
+  "records": [
+    {
+      "key": "isNaN",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "overflow",
+      "kind": "value",
+      "value": "+Infinity"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6d00496daf53e1dd5b4ad26e1e321c6962eb796761ca59e9bdc47229608fcc7"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/decode_other_dimension_type",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "km"
+    },
+    {
+      "key": "kilograms",
+      "kind": "value",
+      "value": 1000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ceb56ed7a587c067c023f8372a224fef7efdc178789d0c660e88cb33974a96c9"
+}

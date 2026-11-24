@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/converted_round_trip",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 26.2
+    },
+    {
+      "key": "exactlyEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f8c405e3c89b8b53f04efab174c1b6d01c69fbd0a4fe1275a0adc90258ddc24"
+}

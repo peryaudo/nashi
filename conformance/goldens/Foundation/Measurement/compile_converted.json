@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_converted",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9fca9a6245706bcba06e2b33577c9d84706bcb03fa7ce1dc1dfeedb3272cb9a"
+}

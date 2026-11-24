@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/subtract_unit_self",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "signIsMinus",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "887537f61fe6d04af9a9e26bfe0ba41d035ce1755963c012584c5659c1c00a46"
+}

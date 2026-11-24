@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/equal_negative_zero",
+  "records": [
+    {
+      "key": "sameUnit",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mixedUnits",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64d226e390aa4816a4af44a5e865caf0b2d4c2b054453cec6e0c53df5368601c"
+}

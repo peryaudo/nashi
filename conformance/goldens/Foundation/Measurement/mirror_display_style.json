@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/mirror_display_style",
+  "records": [
+    {
+      "key": "isStruct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasStyle",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subjectIsMeasurement",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79c8abfac1cb05c50c1bb0f729d134bfb3fdbf165cdd0c89e3ab6038fb3ce1e5"
+}

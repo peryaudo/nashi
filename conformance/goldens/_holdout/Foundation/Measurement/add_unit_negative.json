@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/add_unit_negative",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": -5.25
+    },
+    {
+      "key": "unitIdentical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98edb9890ddec2c5844a86fa51f3c27b19b8bb413ff958732a0e0c571437ea0e"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/unit_empty_symbol",
+  "records": [
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71f4814ee5df3d0a35ab9cfdf128f2cb0cca1c1d047da20131f106caddeadd80"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_multiply_scalar_right",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33d24f57c50502f55d4f359395b0eb819811fac687356cbae531302d1198ba54"
+}

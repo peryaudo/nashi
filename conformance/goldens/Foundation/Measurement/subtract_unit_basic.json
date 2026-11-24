@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/subtract_unit_basic",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 3.5
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "widget"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfcc8c1a2efc1949312682923054f50fb194138e63a8ec3e53dfc0a82ff0e5cd"
+}

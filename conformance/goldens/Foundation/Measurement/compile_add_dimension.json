@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_add_dimension",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88ee1aa953f81ee720c55a966c694c2119a67ccbf64df6d83d382d78c9ec4330"
+}

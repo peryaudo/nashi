@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/multiply_left_nonfinite",
+  "records": [
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": "+Infinity"
+    },
+    {
+      "key": "isNaN",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2decd6e1a9590292bf3a69a07bc7b4bb591847d36670e80f7d3613f41e9eed39"
+}

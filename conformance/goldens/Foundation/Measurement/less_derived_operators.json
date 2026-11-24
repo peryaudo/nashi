@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/less_derived_operators",
+  "records": [
+    {
+      "key": "greater",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lessOrEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "greaterOrEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "selfLessOrEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5baa2a524af6de71f36487f4edb7a8e5bab77a0593fabf3d4f07d2471f258571"
+}

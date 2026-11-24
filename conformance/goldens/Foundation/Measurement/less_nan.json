@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/less_nan",
+  "records": [
+    {
+      "key": "nanLessOne",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "oneLessNan",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nanLessFar",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "farLessNan",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "977fa7c47e46e35f642e0c898a6bd3f94e10c877668318a1617cced3ffa3f22c"
+}

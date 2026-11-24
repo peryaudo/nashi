@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/init_basic",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 5.0
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "km"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c658f7fc50d6808901bb0f7eaf2702ae09aa014b51b8a16610bec7659ea715ba"
+}

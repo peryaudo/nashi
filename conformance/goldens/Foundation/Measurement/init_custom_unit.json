@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/init_custom_unit",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 12.5
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "widget"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ae2d961f58710f0bb3dff0c024a1a4bba60a8a9ff2787459392cb2175b47342"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/encode_json_unit",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"unit\":{\"symbol\":\"widget\"},\"value\":3}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1e08d6d696b16ff529a381be09fdaa2e4b6312aaef7e1438ff00916844d809e"
+}

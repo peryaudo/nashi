@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_class_unitduration",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4eae211a7c9c01a5ea349ec864cb54bb9b7cb6b2d10a691ebe10172ac58c2e3"
+}
