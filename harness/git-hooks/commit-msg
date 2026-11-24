@@ -12,6 +12,9 @@ select a unit's commits by what git reads, so every "Item:" line must be one tha
 `git interpret-trailers --parse` returns: "Item: <id>", a blank line, then "Co-Authored-By: ..." names
 no unit, and is rejected (ADR-0015).
 
+The message is read as git reads it: a line ends at LF only (a lone CR does not end one), and only
+space, tab, CR, and LF are blank.
+
 Merges, reverts, and replays (cherry-pick) made by git or the harness are not checked.
 """
 import os
@@ -31,20 +34,28 @@ ITEM_LINE = re.compile(r"^\s*item\s*:", re.I)
 ITEM_TRAILER = re.compile(r"Item: [A-Za-z0-9_./+-]+")
 
 
-def item_trailers(text):
-    """The Item trailers git reads from a message, as "Item: <value>" lines; None when git cannot say."""
-    proc = subprocess.run(["git", "interpret-trailers", "--parse", "--no-divider"], input=text, capture_output=True, text=True)
+BLANK = " \t\r\n"
+
+
+def decode(data):
+    return data.decode("utf-8", "replace")
+
+
+def item_trailers(data):
+    """The Item trailers git reads from the bytes of a message, as "Item: <value>" lines; None when git cannot say."""
+    proc = subprocess.run(["git", "interpret-trailers", "--parse", "--no-divider"], input=data, capture_output=True)
     if proc.returncode != 0:
         return None
-    return [l for l in proc.stdout.splitlines() if ITEM_LINE.match(l)]
+    return [l for l in decode(proc.stdout).split("\n") if ITEM_LINE.match(l)]
 
 
 def main():
-    with open(sys.argv[1], encoding="utf-8", errors="replace") as f:
+    with open(sys.argv[1], "rb") as f:
         raw = f.read()
-    lines = [l for l in raw.split("\n") if not l.startswith("#")]
-    while lines and not lines[-1].strip():
-        lines.pop()
+    kept = [l for l in raw.split(b"\n") if not l.startswith(b"#")]
+    while kept and not kept[-1].strip(BLANK.encode()):
+        kept.pop()
+    lines = [decode(l) for l in kept]
     if not lines:
         return 0
     git_dir = git("rev-parse", "--git-dir")
@@ -62,10 +73,10 @@ def main():
         errors.append("the subject must not end with a period")
     if re.search(r"\(item: [^)]*\)\s*$", subject):
         errors.append('the unit goes in the trailer "Item: <id>", not in the subject')
-    if len(lines) < 3 or lines[1].strip():
+    if len(lines) < 3 or lines[1].strip(BLANK):
         errors.append("the second line must be blank and a description must follow it")
     trailer = re.compile(r"^[A-Z][A-Za-z-]*: \S")
-    body = [l for l in lines[2:] if l.strip() and not trailer.match(l)]
+    body = [l for l in lines[2:] if l.strip(BLANK) and not trailer.match(l)]
     if not body:
         errors.append("the description is missing: say what changed and why")
     for l in lines[2:]:
@@ -74,7 +85,7 @@ def main():
             break
     items = [l for l in lines[2:] if ITEM_LINE.match(l)]
     # git keeps or drops comment lines depending on how the message was given, so both forms are asked.
-    for text in (raw, "\n".join(lines) + "\n"):
+    for text in (raw, b"\n".join(kept) + b"\n"):
         read = item_trailers(text)
         if read is None:
             errors.append("git interpret-trailers could not read the message, so its trailers are not known")

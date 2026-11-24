@@ -394,6 +394,29 @@ class MergeRequestTest(unittest.TestCase):
         self.assertLost(result, self.main_sha())
         self.assertIn("no commits", result["reason"])
 
+    def test_separator_character_in_a_subject_blocks_no_unit(self):
+        # A subject may hold any byte but NUL; the commit stays in its unit and other units are judged.
+        sep = self.commit_as("[M1][x] Sep \x1f here\n\nBody.\n\nItem: U/sep\n", {"b.txt": "sep\n"})
+        legacy = self.commit_as("[M1][x] Old \x1f form (item: U/sep)\n\nBody.\n", {"b.txt": "sep two\n"})
+        self.commit_as(UNIT_A, {"a.txt": "unit\n"})
+        self.assertEqual(self.listed("U/sep"), [sep, legacy])
+        self.assertMerged(self.request("U/a"))
+        self.assertEqual(self.on_main("b.txt"), "base\n")
+        result = self.request("U/sep")
+        self.assertMerged(result)
+        self.assertEqual(result["commits"], 2)
+        self.assertEqual(self.on_main("b.txt"), "sep two\n")
+
+    def test_separator_character_in_an_item_value_names_no_unit(self):
+        self.commit_as(UNIT_A, {"a.txt": "unit\n"})
+        strays = []
+        for count, value in enumerate(["U/a\x1fU/b", "U/a\x1f", "\x1fU/a", "U/a\rU/b"]):
+            with self.subTest(value=value):
+                strays.append((self.commit_as("[M1][x] Stray %d\n\nBody.\n\nItem: %s\n" % (count, value), {"a.txt": "stray %d\n" % count}), ["a.txt"]))
+                self.assertEqual(len(self.listed("U/a")), 1)
+                self.assertEqual(self.listed("U/b"), [])
+                self.assertRefusedForCommits(self.request("U/a"), self.main_sha(), strays)
+
     def test_readable_forms_are_replayed_and_agree_with_harness_item(self):
         self.commit_as(UNIT_A, {"a.txt": "one\n"})
         self.commit_as("[M1][x] Two\n\nBody.\n\n" + CO + "\nItem: U/a\n", {"a.txt": "two\n"})

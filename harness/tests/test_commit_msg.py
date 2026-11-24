@@ -53,6 +53,14 @@ REJECTED = {
     "an indented Item line": (HEAD + CO + "\n Item: U/a\n", "Item"),
     "the tag in the subject": ("[M1][x] Change (item: U/a)\n\nWhat changed and why.\n\nItem: U/a\n", "not in the subject"),
     "the block followed by prose": (HEAD + "Item: U/a\n\nAnd a closing remark.\n", OUTSIDE),
+    # git ends a line at LF only, so a lone CR leaves one trailer whose value is no unit id.
+    "a lone CR between Item and Co-Authored-By": (HEAD + "Item: U/a\r" + CO + "\n", "on one line"),
+    "a lone CR after the id": (HEAD + "Item: U/a\rmore\n", "on one line"),
+    "a lone CR before Item": (HEAD + CO + "\rItem: U/a\n", "exactly one"),
+    "a lone CR between the description and Item": ("[M1][x] Change one thing\n\nWhat changed and why.\rItem: U/a\n", "exactly one"),
+    "CR CR in place of the blank line before Co-Authored-By": (HEAD + "Item: U/a\r\r" + CO + "\n", "on one line"),
+    "a form feed line after the block": (HEAD + "Item: U/a\n\x0c\n", "trailers go last"),
+    "a separator character in the id": (HEAD + "Item: U/a\x1fU/b\n", "on one line"),
 }
 
 
@@ -92,7 +100,8 @@ class CommitMsgTest(unittest.TestCase):
             f.write("x\n")
         self.git(top, "add", "--", name)
         proc = subprocess.run(["git", "-C", top, "commit", "-q"] + list(extra) + ["-F", "-", "--", name],
-                              input=message, env=self.env, capture_output=True, text=True)
+                              input=message.encode(), env=self.env, capture_output=True)
+        proc.stderr = proc.stderr.decode("utf-8", "replace")
         if proc.returncode != 0:
             self.git(top, "rm", "-q", "--cached", "--", name)
             os.remove(os.path.join(top, name))
@@ -136,7 +145,8 @@ class CommitMsgTest(unittest.TestCase):
         # Every arrangement of these paragraphs: the hook may reject any of them, but one it accepts
         # must name U/a to harness/item. A paragraph of comment lines is kept by `git commit -F`.
         blocks = ["Item: U/a", CO, "Item: U/a\n" + CO, CO + "\nItem: U/a", "Plain prose.", "# a comment",
-                  "Reviewed-by: R <r@example.invalid>", "Item: U/a\nPlain prose.", "Signed-off-by: S <s@example.invalid>\nprose\nItem: U/a"]
+                  "Reviewed-by: R <r@example.invalid>", "Item: U/a\nPlain prose.", "Signed-off-by: S <s@example.invalid>\nprose\nItem: U/a",
+                  "Item: U/a\r" + CO, CO + "\rItem: U/a", "Item: U/a\r", "\rItem: U/a", "Item: U/a\r\n" + CO, "Item: U/a\x1f"]
         accepted = 0
         for first in blocks:
             for second in [None] + blocks:
@@ -150,6 +160,18 @@ class CommitMsgTest(unittest.TestCase):
                     else:
                         self.assertEqual(self.listed("U/a"), before)
         self.assertGreaterEqual(accepted, 4)
+
+    def test_lone_cr_message_is_one_harness_item_does_not_list(self):
+        # Without the hook git stores one trailer whose value runs past the CR, and no unit holds the commit.
+        message = REJECTED["a lone CR between Item and Co-Authored-By"][0]
+        proc = self.try_commit(self.shard, message, extra=["--no-verify"])
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(self.listed("U/a"), [])
+
+    def test_separator_character_in_the_subject_is_accepted_and_listed(self):
+        proc = self.try_commit(self.shard, "[M1][x] Sep \x1f here\n\nWhat changed and why.\n\nItem: U/a\n")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(self.listed("U/a"), [self.head(self.shard)])
 
     def test_root_worktree_needs_no_item_but_rejects_one_git_does_not_read(self):
         self.assertEqual(self.try_commit(self.root, HEAD.rstrip("\n") + "\n").returncode, 0)
