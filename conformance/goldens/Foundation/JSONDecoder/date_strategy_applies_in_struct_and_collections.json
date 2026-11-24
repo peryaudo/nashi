@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_strategy_applies_in_struct_and_collections",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [60.0, 120.0, 180.0, 240.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d9edfef0ccd61d1437eb8ed47ab2f7a1719d40b4ae6cd880cc5740934cf8e13"
+}

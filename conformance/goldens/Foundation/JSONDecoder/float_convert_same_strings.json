@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/float_convert_same_strings",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["+Infinity"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8fb2f6f902fd02b5f1337b81fdf3a303a4536ceae9fdcd44e74a53474075268"
+}

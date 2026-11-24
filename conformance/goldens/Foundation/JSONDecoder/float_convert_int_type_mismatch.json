@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/float_convert_int_type_mismatch",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch Int [Index 0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26298a1ae3f25aab9c10bc4c5745223f2b27dc9d98ecf7c0245a2d96af21032e"
+}

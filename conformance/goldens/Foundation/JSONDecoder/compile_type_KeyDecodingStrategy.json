@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/compile_type_KeyDecodingStrategy",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3864b41f9075aeefa3aefd517482641cbb2a6a2205cb0d08501c74a3b607f79e"
+}

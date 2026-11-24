@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/JSONDecoder/data_default_base64",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [
+        [1, 2, 3],
+        [255, 239]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9cc15fb1e3f8565bc066f2a30ed21ace8a4deaa7407d7ef778daaa867cb253b0"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_null_for_nonoptional_int",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "valueNotFound Int [count]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a4c4105ef331f9544c64545faa50956e945891e7ff749aa8fd77e6c06dbf755"
+}

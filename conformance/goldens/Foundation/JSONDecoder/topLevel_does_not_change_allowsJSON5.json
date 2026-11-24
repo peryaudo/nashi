@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/topLevel_does_not_change_allowsJSON5",
+  "records": [
+    {
+      "key": "allowsJSON5",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc565a3b2798b5c28cd4ab2476d078763cfa981a4a80e83d882cb5b84d5c41e6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_type_mismatch_string_for_int",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch Int [count]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6f2eeb96d112857ed12bf446d65ec287a263a3d3260d5e32fc947f9845a65e0"
+}

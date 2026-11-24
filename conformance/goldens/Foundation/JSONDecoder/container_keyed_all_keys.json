@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/container_keyed_all_keys",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["", "7", "a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0173c28ef794a4e97ced418a56f651b3fbb13178111b8021c6e6a13b42214f90"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/container_nested_keyed_wrong_type",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch Dictionary<String, Any> [info]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1350ecba5b01463044bca10b165f4f35101bc6218ec2b31b49d3ed6fa955853c"
+}

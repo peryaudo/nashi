@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/configuration_value_wrong_top_level",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch Dictionary<String, Any> []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87daaaa02b9d659773e86b9cdc8e141a55343eac1d178753b6e58a308cdb37ad"
+}

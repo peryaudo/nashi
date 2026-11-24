@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_strategy_in_manual_container_decode",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": 60.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72bcd163c437dc81ce9445917a5492781be811b8340583c608c92e14155fe554"
+}

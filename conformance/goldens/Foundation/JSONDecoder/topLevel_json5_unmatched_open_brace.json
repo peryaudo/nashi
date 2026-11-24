@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/topLevel_json5_unmatched_open_brace",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa19e993aee839acd347483167565ccfc91749078e96b977da501ffdea6a5bd1"
+}

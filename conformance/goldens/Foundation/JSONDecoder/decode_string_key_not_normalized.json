@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_string_key_not_normalized",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [
+        [101, 769]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "825e696204d969ee612fe540a856a9664c2a6e813879322cecc12c039177710d"
+}

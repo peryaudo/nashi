@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_seconds_bool_mismatch",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch Double [Index 0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e3d518ddd0210dc425c9642718a15fd4e760a5648b350e765e2de070dc94e9e"
+}

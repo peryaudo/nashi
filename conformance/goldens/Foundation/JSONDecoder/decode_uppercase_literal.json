@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_uppercase_literal",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94b0541d20f10a5a7812b68b11c8cddcacd71b6cf95c2b7b36f92e9bac7b69e7"
+}

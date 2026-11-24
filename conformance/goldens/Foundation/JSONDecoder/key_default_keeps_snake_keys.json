@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_default_keeps_snake_keys",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "keyNotFound userId []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7eb8cdfaf61d90def937be65f36991ba566f652a665d5441b8a7ff7b2aba2fb"
+}

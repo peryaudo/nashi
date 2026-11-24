@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_formatter_changed_after_assignment",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted [Index 0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "612f27cd08f422b784d5f745daa290882a5d9f592d44694e6751478c810bbdda"
+}

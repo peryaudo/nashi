@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/float_throw_explicit",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch Double [Index 0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b95f92d4460e521b5fa176dde51f0f0a907ae80891dabf2d335fbd2e6ad1703"
+}

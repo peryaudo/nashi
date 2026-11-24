@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_deferred_explicit",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e33b68d7f8cd0f38589bcb0bbf4ebfbe271fe9da7656b6e381d00701bbb2d672"
+}

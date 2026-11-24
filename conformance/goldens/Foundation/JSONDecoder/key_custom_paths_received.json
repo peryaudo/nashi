@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_custom_paths_received",
+  "records": [
+    {
+      "key": "paths",
+      "kind": "value",
+      "value": ["a", "b", "b/z"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3254bad83634709b02e8037f60fb26780986501bdd9d620d043b64c63accf325"
+}

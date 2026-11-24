@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_strategy_set_get_custom",
+  "records": [
+    {
+      "key": "strategy",
+      "kind": "value",
+      "value": "custom"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "300f30488804e0fd27fad8a3c89d4985429a0c43fe2e292b4592b64c3d551151"
+}

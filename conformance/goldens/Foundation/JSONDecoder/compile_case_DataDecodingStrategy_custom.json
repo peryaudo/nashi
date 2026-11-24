@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/compile_case_DataDecodingStrategy_custom",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af53e6cca463dfd11f1595cab9f9964cc769f8a5affe473ba1d63b823822e0ec"
+}

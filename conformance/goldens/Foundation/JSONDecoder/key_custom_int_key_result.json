@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_custom_int_key_result",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["3 -1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5dcbf8cda35a53d6c37707383b4b1f42d9cfd474bb682399d0e5b969e3ee5548"
+}

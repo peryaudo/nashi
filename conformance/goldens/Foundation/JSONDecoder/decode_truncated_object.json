@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_truncated_object",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c158fe97e16307da1d99ddd6760eb3783ca144d91481c857b9387a0260685b6"
+}

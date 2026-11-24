@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_snake_type_mismatch_path",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch Int [userId]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57ad5faffdf28ca765576d5d14f82eeaa5427cd90f3023a62351ae8c2659e45c"
+}

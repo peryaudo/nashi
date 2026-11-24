@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_custom_throws_own_error",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "other error Refusal"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21d9438617561d17b3ee87a1c0083d940766c7f08b44fbc05e726b58742755e0"
+}

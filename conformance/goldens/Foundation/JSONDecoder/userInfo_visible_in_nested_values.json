@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/userInfo_visible_in_nested_values",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "deep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f98d61212a1cc71813b8704d48043c9eb2efdef1cb486b1dd323603745aef2b"
+}

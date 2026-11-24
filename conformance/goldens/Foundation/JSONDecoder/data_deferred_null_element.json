@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/data_deferred_null_element",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "valueNotFound UInt8 [Index 0/Index 1]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "042dab82a14177325b273d4c94d419d785dc925f5adc30e6630d1d6ad4c860a8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_strategy_set_get_formatted",
+  "records": [
+    {
+      "key": "strategy",
+      "kind": "value",
+      "value": "formatted"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa74317a7ad25ad3bd3191d9777d4170eb09a4d09ec845758e4520b79c8ae6ff"
+}

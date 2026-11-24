@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_snake_missing_key_error",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "keyNotFound displayName []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0533df948e3f8354d4df6cccf3309f6c7119414df637ebce4cc5bb9da148bd0"
+}

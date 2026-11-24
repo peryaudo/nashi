@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_deferred_explicit_fraction",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [0.125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e55ec2c4bd1db54bd54818ee5f488ae5ddf10ae96a202a3c25a097883dc81466"
+}

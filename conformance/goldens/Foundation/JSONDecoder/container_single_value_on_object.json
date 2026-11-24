@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/container_single_value_on_object",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "not nil 2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a812fdca44ddab635a877ac544a1bc8cd0734aab2ff16378440ea9f83fb4b24"
+}

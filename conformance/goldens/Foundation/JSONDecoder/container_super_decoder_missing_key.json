@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/container_super_decoder_missing_key",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02669e5e4486fc0f12d1550c76bd76eb1ba463ce3f67d6e431562fdbea947b62"
+}

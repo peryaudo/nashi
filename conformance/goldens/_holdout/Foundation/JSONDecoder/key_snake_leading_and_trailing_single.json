@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_snake_leading_and_trailing_single",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["__bC__", "_a_"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8c3c6fdbf3c9d5ef2f0e2fcf5aa062f760e0cbef2ae6ec87afbe231a13874c4"
+}

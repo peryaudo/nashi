@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_extra_escapes",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93b0dd8bf8af5dcb526fa3da24916a100041ec255efa58ccb4cedccc5a768b89"
+}

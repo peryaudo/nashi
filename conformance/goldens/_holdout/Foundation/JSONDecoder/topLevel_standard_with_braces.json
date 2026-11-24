@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/topLevel_standard_with_braces",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["factor=10"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e54c83974d107d330bd2090c2d917c077fdd2d07ddccb94132dd087137ba3ba6"
+}

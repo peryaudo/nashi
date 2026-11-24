@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/float_convert_top_level",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90cb133a88639de349de26095fc357beacd3bdfaf45019ed55365aeb9222c850"
+}

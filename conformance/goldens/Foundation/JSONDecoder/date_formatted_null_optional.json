@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_null_optional",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [-1.0, 946684800.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6ea18c18ba32d80001d5af63ba9b7fbec5557293a960361f6a57e8673438eff"
+}

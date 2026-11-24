@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/JSONDecoder/data_deferred_array",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [
+        [1, 2, 255]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "081284991aa8169bdd57291b8d73a4389d93b849c7f79b8aaf7c8e242eb7f1c5"
+}

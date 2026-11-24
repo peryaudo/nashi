@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_double_from_string",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch Double [Index 0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43a5e4023b0569991db869ee58ddc350c81b8e911f4a11d338e77e7616702889"
+}

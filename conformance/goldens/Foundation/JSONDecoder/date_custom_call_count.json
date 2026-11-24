@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_custom_call_count",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fa177cbc835dbc0c70fbee5db2995d6f80ae0a75ef7267a18ac1c60d80dd4bf"
+}

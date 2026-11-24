@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_missing_key_debug_description",
+  "records": [
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "No value associated with key CodingKeys(stringValue: \"count\", intValue: nil) (\"count\")."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60ae078262bd973fa55e8ff25e6cdc8aff6c4730df84e58cb95cb45f9251c835"
+}

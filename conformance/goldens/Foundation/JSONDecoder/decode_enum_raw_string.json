@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_enum_raw_string",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["east", "west"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "511952101e02765b652fdcc41e06e6b82481f389b68506048f0b07b18bad5a72"
+}

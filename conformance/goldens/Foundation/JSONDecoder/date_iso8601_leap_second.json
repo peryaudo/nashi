@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_iso8601_leap_second",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [1483228800.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb42cfe77cd142da649c5cc336b17b5a4c97f8cdb8e026bff675cea0aba08722"
+}

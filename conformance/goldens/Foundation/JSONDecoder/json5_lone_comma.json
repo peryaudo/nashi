@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_lone_comma",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2f136880919b9bb7d686cf792239399820939560c14fe9a4ea73eaa61ce5935"
+}

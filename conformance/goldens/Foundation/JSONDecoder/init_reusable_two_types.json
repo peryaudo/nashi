@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/JSONDecoder/init_reusable_two_types",
+  "records": [
+    {
+      "key": "numbers",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": {
+        "a": "b"
+      }
+    },
+    {
+      "key": "numbers again",
+      "kind": "value",
+      "value": [6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a93efa983b45319e68332ac4fb43bb64ed1461201d96cb0da1e9afabd88a20af"
+}

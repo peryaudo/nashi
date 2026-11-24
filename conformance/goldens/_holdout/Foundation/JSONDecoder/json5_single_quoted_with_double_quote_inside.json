@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_single_quoted_with_double_quote_inside",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["say \"hi\"", "it's"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bfa7286b6f5e60cfa018a511812c9a5993c64b6455db7dfe39ed0660229d963"
+}

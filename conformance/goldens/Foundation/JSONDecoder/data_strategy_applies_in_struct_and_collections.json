@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONDecoder/data_strategy_applies_in_struct_and_collections",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [
+        [1],
+        [2],
+        [3],
+        [4]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c766e57f21901905e2f24536f44fb28fb175c97cdbaba8645259563d9fd9f886"
+}

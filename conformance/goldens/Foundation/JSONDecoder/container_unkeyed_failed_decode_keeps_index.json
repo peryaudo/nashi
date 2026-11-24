@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/container_unkeyed_failed_decode_keeps_index",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["number -1", "index 0", "text a", "index 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f3b91d3832bf1caccdaa9e942e79462f9d50faed75dd0399d472e8c2861c74b"
+}

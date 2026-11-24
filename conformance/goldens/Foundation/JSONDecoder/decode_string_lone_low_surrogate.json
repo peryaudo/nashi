@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_string_lone_low_surrogate",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af666b315e81c9ef17c3734995695f9490d46b9468c6f568127e7da19d445bba"
+}

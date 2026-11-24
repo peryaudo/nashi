@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/float_default_infinity_string_mismatch",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch Float [Index 0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a52b5e61e531f4fe700fabbbf7f43e666f87dde717c050d9cda1185684953101"
+}

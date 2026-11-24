@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/init_default_userInfo",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87d48d21cc60c189c5b96b9db294a07f43eb9785467a696df5b08df8a928e0d9"
+}

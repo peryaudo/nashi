@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_multiline_string",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [
+        [111, 110, 101, 10, 116, 119, 111]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0e56dba52fda21b59f1971243c28eca87d7f44ace029dd2ffd1d87e9e6e77ee"
+}

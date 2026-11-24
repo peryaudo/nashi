@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/float_strategy_set_get_throw",
+  "records": [
+    {
+      "key": "strategy",
+      "kind": "value",
+      "value": "throw"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab97737e6877d1081ba5834b5eddcea8556fcea3f0de78bd84143ff0ce233a49"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/compile_case_KeyDecodingStrategy_convertFromSnakeCase",
+  "records": [
+    {
+      "key": "matched",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5bc195bc126c6daba0f516dcc4b2f745ab0572d18e1c241a94606cda3e19784"
+}

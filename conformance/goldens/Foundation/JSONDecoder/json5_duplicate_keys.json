@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_duplicate_keys",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4306d5314b3909e2d770128800baf7463d8e6d4ebdcde9cf52d79c825972b2b6"
+}

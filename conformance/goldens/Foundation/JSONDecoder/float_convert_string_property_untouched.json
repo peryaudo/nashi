@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/float_convert_string_property_untouched",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["inf"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d58c5517108626ef712f0b6a658316086b326c8b7bbad6820a9135f64ea97d9c"
+}

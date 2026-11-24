@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_mismatch",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted [Index 0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "683e7fd9c2c1dd15c7d2757b05e7f770ffb6287a8d15bcd630e59e4b162f26e9"
+}

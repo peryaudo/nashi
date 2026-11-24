@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_snake_nested_dictionary_keys",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["outer_key", "inner_key"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56785e574705bf2ad690cf690f7f46244c020bf823ec8014e35368df2c5b6ab5"
+}

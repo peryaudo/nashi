@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/userInfo_replace_whole_dictionary",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30ce1ca140b9c3fdae862080343b29f5728cc6a97070e1ecdc09e1c26edda0cc"
+}

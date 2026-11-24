@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_dictionary_string_int",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["one=1", "three=3", "two=2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a30d142d54f670b47bc3645c36187a6a53e7ce9b2b03c4cfa1c7863b69ce0da6"
+}

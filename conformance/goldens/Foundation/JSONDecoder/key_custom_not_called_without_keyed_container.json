@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_custom_not_called_without_keyed_container",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4416b4f0bdb7b8ce324bf0ae2f9897c5dd09bc39d62c0c800bbd6766bc1e4ad3"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_url_string",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["https://example.com/a?b=c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d49d280390c8b72b221482e4483f89c6c7a09a4019316f460861fb552cbdd4d"
+}

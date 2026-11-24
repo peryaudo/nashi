@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/configuration_provider_other_amount",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": 33
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63dbe99875e66accc8b8ebeba9e221c988dc30b539504f3d34395a92f6a1a31c"
+}

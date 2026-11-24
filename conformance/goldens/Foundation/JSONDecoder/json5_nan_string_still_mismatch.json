@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_nan_string_still_mismatch",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch Double [Index 0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27199dc028ec479954e0376d9bc8e9d3a8d5c2548ee5bb5c9e21abe78d1d5ef8"
+}

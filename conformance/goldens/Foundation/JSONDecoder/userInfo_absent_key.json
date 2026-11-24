@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/userInfo_absent_key",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "<none>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efba9b5245f648bfa96bdaa5be0749a753f3480b477f73a0aab6608e89ea53de"
+}

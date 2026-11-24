@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_custom_parent_path_is_converted",
+  "records": [
+    {
+      "key": "paths",
+      "kind": "value",
+      "value": ["B/z", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65488381fad99f962e0ce7347c9a3c3c955d57cf8b4c55d0565f6ae56ace9f71"
+}

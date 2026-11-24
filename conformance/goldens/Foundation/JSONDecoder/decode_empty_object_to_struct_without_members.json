@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_empty_object_to_struct_without_members",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "decoded"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cc9bda378348b6169a3b94df4d08353e562d7799565a054bb89ebee541f8770"
+}

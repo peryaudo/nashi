@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_snake_other_separators",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["dotted.keyName", "kebab-case-key", "spaced keyName"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b1b57fdc10a3ef437918c684e700755021b90f9c0449b9047d8809354085de6"
+}

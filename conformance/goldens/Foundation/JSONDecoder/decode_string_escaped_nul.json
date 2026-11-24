@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_string_escaped_nul",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [
+        [97, 0, 98]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abe9ce6a82b2d35b77e38c608ed5ba3da1166a6950161641cff00f3fe4437786"
+}

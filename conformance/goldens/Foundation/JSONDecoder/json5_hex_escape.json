@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_hex_escape",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["Az"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9547778eff32dc3de39587623cd31a47ddbce4f9a96be4f2e8855453df872a89"
+}

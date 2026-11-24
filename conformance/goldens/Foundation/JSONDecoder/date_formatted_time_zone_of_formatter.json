@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_time_zone_of_formatter",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [1709177640.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00bf53e4196f02b5e547ec89dfd935ce39f67bec1eda346fe95c8f696b6a41ff"
+}

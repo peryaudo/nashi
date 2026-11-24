@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_invalid_json_debug_description",
+  "records": [
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "The given data was not valid JSON."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5de3c014d196e5c2676306bcab0b95574d3f74b68659f79880beaab69ff201f2"
+}

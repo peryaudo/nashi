@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_nan_token",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ddadd34674713a6ea90e8dddf014d34b34f34f71a95d0f2ee6039ea286c9678"
+}

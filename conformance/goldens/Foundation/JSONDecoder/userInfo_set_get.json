@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONDecoder/userInfo_set_get",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e84c8a191255862b8b238443b5197ef8ea9d066963b31eb9601055e3276876f9"
+}

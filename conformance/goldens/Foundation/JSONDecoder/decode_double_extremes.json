@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_double_extremes",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["1.7976931348623157e+308", "5e-324", "2.2250738585072014e-308"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7db865f6a1fe183e2ef66f486b3878e982ab836a81015354c977d9baeaf929db"
+}

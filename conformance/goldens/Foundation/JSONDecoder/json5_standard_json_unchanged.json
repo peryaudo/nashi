@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_standard_json_unchanged",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["n", "2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd3e7a1364b8620b47f983de32984b49f49c692e5648bc94309aa7a5191a8327"
+}

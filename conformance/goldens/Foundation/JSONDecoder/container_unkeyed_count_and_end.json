@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/container_unkeyed_count_and_end",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["count 2", "index 0", "end false", "index 1", "end true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a668598ea5010389271e63702960d93d106793977939ca5f202d13dcca73d55"
+}

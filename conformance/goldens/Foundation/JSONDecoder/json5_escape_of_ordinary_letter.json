@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_escape_of_ordinary_letter",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00cc1b0f969e24801d74e293d46c153a53866b21c9593ce528b3a12ec77d3a3a"
+}

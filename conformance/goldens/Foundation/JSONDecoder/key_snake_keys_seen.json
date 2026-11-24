@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_snake_keys_seen",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["baseUri", "feeFiFoFum", "feeFiFoFum2", "plain"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93bee850cbeac8808bada8c43c7c87122c78d28b7e75e7d8339a4680644ba3ba"
+}

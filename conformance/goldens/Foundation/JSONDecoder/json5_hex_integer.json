@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_hex_integer",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [16, 255, -1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "739681571c14b67dec2dd875e8f48645ca8373c0316228489d3ce2f1d30cdd2d"
+}

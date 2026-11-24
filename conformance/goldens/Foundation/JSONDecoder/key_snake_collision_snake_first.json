@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_snake_collision_snake_first",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["userId=2", "user_id=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60675ecd7eada2a78117ced43c0161fd2c601a32230889b1e33fbd4f80d269d1"
+}

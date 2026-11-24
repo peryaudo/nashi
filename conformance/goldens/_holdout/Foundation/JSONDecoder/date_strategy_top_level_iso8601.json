@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_strategy_top_level_iso8601",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": 946684800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37b3869b310fb7b1a518926cd8f57c6a1dc082bcf471352de339e2426f6533a1"
+}

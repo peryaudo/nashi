@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_dictionary_int_key_forms",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch Int [ 3]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f95c0d721f06d642a8fc1e0851437a9a7dc15da2f7c68f6a757de3b64348e9e9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_snake_camel_key_still_matches",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["2", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f240db17c5601fbff89eee4bd740406bf44985bda0015d19ba6353b9a094ef9c"
+}

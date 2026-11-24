@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/container_keyed_all_keys_typed_enum",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["alpha", "beta"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdec2db254c9a26fd4f31dea85cb58cc09e62375666bb06aace100835b678422"
+}

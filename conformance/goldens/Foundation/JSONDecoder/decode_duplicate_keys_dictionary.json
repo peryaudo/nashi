@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_duplicate_keys_dictionary",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["k=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a455df902e4598960299c48655f1825722a9c9730089aee5377f8eb3b36d01a"
+}

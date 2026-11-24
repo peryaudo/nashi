@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_nan_as_int",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "018c833b936fb55d305d5eb5c323679df4af98267a2792e2ad9faaf82b0f4873"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_enum_raw_int_unknown",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted [Index 1]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "edc40914868eb465a1db12fde6c5a47b23b4a1bbb6ae16912eda0b3a23c7cd38"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_optional_missing_key",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["a", "<nil>"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64e14ace5769ba45dd41b932ad15c211744f82ca52dc6542c7142f55aedacdec"
+}

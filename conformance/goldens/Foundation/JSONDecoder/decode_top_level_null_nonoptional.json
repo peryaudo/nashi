@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_top_level_null_nonoptional",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "valueNotFound Int []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08ad8c36a58ce3cfd920470054c7037e4ca8c3b93ac86d6798aff342678dc226"
+}

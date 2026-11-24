@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_uint64_max",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["18446744073709551615"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd8a12927a875bba1afa9cb5468b9183d6b24471c965c65751a6d79551c6136f"
+}

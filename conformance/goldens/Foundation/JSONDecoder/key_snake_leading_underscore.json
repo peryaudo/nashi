@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_snake_leading_underscore",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["__doubleLead", "_privateValue", "_x"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b86c86021495f9c50215936a21a9b895b4cc3749d489c07a12732edf77dd6b44"
+}

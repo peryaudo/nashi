@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_still_rejects_truncated",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98b0ebd5b652a0cd482e22ead881088bee77a5dde38bf5a81934d2b880d1bd09"
+}

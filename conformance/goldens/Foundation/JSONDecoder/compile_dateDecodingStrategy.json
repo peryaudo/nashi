@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/compile_dateDecodingStrategy",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e2ed395a06be75d2ba88f7afe78d74aa23922f421a62d0c4ee611bafa0b22ad"
+}

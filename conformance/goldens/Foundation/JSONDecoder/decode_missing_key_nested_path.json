@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_missing_key_nested_path",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "keyNotFound name [inner]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74aad3a3d6a3fb0a32f34908937ed8a289208f1c1013d042ff95c2860f9a25ec"
+}

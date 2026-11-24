@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/compile_conforms_sendable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40bf15b8ae97b460b3dd1bb4ef8aee1cafcdeaba0d4216b9dcb0b1d48f61d823"
+}

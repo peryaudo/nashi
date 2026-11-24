@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_invalid_debug_description",
+  "records": [
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "Date string does not match format expected by formatter."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "456d984058168e7384f6b8f723235272fbf05ca507e6ceb2539088fc2737ee19"
+}

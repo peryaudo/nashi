@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_int_from_whole_fraction",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b6838a9a868fc1c3e2395820ee6d2995c411c6f9c3f109f8521be741a0c345b"
+}

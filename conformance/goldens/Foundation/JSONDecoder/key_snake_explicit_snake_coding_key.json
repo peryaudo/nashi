@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_snake_explicit_snake_coding_key",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "keyNotFound user_id []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "051d69d0f5ba70ec6f522cb4afef287b916af5dfde28f0694eb59dfcf382d8eb"
+}

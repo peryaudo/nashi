@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_payload_is_same_formatter",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70a1afdbe6b32d2e478b3c48f9766e4bbb3935c6923fbb146b09490a6f3d085d"
+}

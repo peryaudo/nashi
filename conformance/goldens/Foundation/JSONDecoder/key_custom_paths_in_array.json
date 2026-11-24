@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_custom_paths_in_array",
+  "records": [
+    {
+      "key": "paths",
+      "kind": "value",
+      "value": ["list", "list/Index 0/z", "list/Index 1/z"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31ada6aa8840f9e80e8b8eac8a228c7f5b29edfdf81f3e98eb7aa252fc7b9f6a"
+}

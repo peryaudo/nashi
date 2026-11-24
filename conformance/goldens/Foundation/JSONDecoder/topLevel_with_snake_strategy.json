@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/topLevel_with_snake_strategy",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["user_id=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7cc8826d7e701e0938f23ebe913400a649aef7447763a4cc41062546fbfbb09"
+}

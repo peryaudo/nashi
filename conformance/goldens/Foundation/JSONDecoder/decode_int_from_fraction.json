@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_int_from_fraction",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a4ad8107febbd9aae99711159da67a7f00e2d456a56fb10bbed87ff50beae60"
+}

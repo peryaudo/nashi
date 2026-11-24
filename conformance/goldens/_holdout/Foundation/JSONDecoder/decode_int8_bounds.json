@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_int8_bounds",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [-128, 127]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e99a519568247870abdd202d272487989847257033dd09d0169ec545cad05d3"
+}

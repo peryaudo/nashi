@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_type_mismatch_debug_description",
+  "records": [
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "Expected to decode Int but found a string instead."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d3d2106cd88b6aec6dc01ce306128ccb95551c3ecca1f206f28c6f6c53ccdf1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_snake_uppercase_words",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["baseUri", "mixedCaseKey", "userId"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55a011a59141677fdee36839c3a89bf36905489195a0b228469eb4a0ff4ffc2e"
+}

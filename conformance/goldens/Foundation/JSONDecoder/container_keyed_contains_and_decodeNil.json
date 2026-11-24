@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/container_keyed_contains_and_decodeNil",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [true, true, false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "baa3cd20dee8d40cd6d36515e9f049b0ce356902f6a2a48ca71e1ef1fd818102"
+}

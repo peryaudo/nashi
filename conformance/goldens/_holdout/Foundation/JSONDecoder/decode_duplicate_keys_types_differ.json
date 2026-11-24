@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_duplicate_keys_types_differ",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch Int [count]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3246e04db2465d69e4e275325547064cfc60d6196bb2acd52d220e708ae796bf"
+}

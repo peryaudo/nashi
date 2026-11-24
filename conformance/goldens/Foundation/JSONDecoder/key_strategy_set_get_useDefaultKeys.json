@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_strategy_set_get_useDefaultKeys",
+  "records": [
+    {
+      "key": "strategy",
+      "kind": "value",
+      "value": "useDefaultKeys"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9665b940cd8daf68a513836c8d79aeb06b75ed39b035e06fa8c4dcee92b8c92a"
+}

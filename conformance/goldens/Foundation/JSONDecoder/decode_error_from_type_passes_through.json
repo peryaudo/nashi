@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_error_from_type_passes_through",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "other error Refusal"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9299cd51ba851706ce6e1723c1aee34e72f788a9a6df9f09c651bfb0506382b5"
+}

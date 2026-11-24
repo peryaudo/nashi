@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_infinity_and_nan",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["+Infinity", "-Infinity", "NaN", "+Infinity"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fa77aba25d0225a09d48d1fc3be5155f6b8a7cefc80d5ce30a895ddd53c17e0"
+}

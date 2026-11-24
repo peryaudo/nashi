@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_utf8_bom",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4b943a9cfda31178f54de40c295f2d1875e16d45ea0316c2a24ed047e1ad997"
+}

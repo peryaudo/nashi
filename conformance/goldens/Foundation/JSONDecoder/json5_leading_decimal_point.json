@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_leading_decimal_point",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [0.5, -0.25]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3f5231a58345df8becc8ead31f8d9909f53207a31ec7bd4b4c7642a2db0a14e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_snake_basic",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["1", "a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "551b712514d8d791859b2911e00b2b5c80796146cd736a36463d8213845f78bd"
+}

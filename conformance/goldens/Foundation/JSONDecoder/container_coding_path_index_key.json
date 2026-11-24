@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/JSONDecoder/container_coding_path_index_key",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [
+        ["Index 0 0"],
+        ["Index 1 1"],
+        ["Index 2 2"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3006445fefafae624b657e85b5a5c204b126aa5401bdbe3a8bdf4fb5e22ef3b"
+}

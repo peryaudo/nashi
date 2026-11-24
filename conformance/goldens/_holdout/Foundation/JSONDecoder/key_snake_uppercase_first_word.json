@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_snake_uppercase_first_word",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["idOfItem", "userName"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e2723d38256860542417be171e330143a768d29d8dcc34ff5979da36489a8ae"
+}

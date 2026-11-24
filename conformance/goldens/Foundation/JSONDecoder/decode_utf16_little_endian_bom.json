@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_utf16_little_endian_bom",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcaa93b2f37abbfae5ec63e48b206859f3b159a2bdff8461391a6e75c0a53400"
+}

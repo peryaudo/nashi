@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/configuration_value_basic",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": 20
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d20d26f6ae87c908b30a63393bbac7109cfc58631ba6ae33d1c5848c6c054d84"
+}

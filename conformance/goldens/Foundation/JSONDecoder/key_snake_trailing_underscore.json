@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_snake_trailing_underscore",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["_bothEnds_", "twoWords__", "value_"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3909f01cfeb1b74c61bbcc5ac09a070db98a32627542ef919cabdb05811ea9e"
+}

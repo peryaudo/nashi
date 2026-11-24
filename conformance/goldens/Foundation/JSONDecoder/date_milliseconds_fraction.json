@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_milliseconds_fraction",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [1.5, 0.0005, 1700000000.123]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27b9f75d74968f4607f9caba6e2c1d0065b6f8a277f32668331b041cc78be29a"
+}

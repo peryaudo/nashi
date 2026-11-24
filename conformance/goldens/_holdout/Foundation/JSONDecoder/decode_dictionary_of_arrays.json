@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_dictionary_of_arrays",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["even=[2]", "odd=[1, 3]"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10718e3a4fa1f4d9cb44fdb766b1e31c43ed6fee963a26ceeb095efcf78c6895"
+}

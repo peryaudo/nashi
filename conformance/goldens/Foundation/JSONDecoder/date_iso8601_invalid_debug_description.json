@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_iso8601_invalid_debug_description",
+  "records": [
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "Expected date string to be ISO8601-formatted."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b726e461807d19199ec5ff191b9cc8799d1d5c94f2f7f3ad7e08525f66f6b6a3"
+}

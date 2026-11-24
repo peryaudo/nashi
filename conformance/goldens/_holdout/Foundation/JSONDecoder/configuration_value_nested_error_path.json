@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/configuration_value_nested_error_path",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "keyNotFound amount [part]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26f87c792891495bdf3148dfb05035003c5c3d58355bbe4698d32508beadd369"
+}

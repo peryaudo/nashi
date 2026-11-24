@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/init_default_nonConformingFloatDecodingStrategy",
+  "records": [
+    {
+      "key": "strategy",
+      "kind": "value",
+      "value": "throw"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db3ed8ef30667a5d551384a0c083b115631900db2dc59a906f69832f80313c78"
+}

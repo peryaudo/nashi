@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/userInfo_visible_to_type_int_value",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": 12
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b505905a2e4cc7792e5a46b6d383eb16e7528508aee1697b1fcea877ca24859a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONDecoder/init_instances_independent",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83556a84815b2272a7b30646d63ca4ae44c8e0f4d78fe2d19a934e92bf2597a6"
+}

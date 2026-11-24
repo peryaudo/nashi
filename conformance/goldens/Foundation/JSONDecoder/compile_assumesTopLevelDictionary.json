@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/compile_assumesTopLevelDictionary",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1520ff8bd5c18442e32943e82747984bbec1463c51899c375ccd454f2f23b5d"
+}

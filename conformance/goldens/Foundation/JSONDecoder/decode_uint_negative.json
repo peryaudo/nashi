@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_uint_negative",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bee226d2a8426ea8a38d11586cdb744fd4add9a95514c8a4a7b31cc5c3a0940"
+}

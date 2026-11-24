@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_float_basic",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["0.1", "16777216.0", "1.5"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6fdb71ef284a161ebde8327ca4680041193266eaf390749ff3d27972467e80e2"
+}

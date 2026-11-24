@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_snake_digits",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["2Fast", "item2Name", "v10"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e103ac1bb98bb146e39c914c618cc9f14896389974a27fa957ed6505823bae1"
+}
