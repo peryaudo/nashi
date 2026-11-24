@@ -7,7 +7,7 @@ func probe_Foundation_JSONDecoder_date_formatted_payload_is_same_formatter(_ r: 
     let decoder = JSONDecoder()
     decoder.dateDecodingStrategy = .formatted(formatter)
     var same = false
-    if case .formatted(let stored) = decoder.dateDecodingStrategy {
+    if case JSONDecoder.DateDecodingStrategy.formatted(let stored) = decoder.dateDecodingStrategy {
         same = stored === formatter
     }
     r.record("same", same)
