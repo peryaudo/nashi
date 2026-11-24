@@ -23,6 +23,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import traceback
 
 REPORT_VERSION = 1
 PLAN_VERSION = 1
@@ -42,6 +43,7 @@ APP_NAME = "OracleHost"
 QUARANTINE_NOTE = "oracle: %d runs did not agree" % RUNS
 PROBE_ID = re.compile(r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*/[A-Za-z0-9_]+\Z")
 DIAGNOSTIC = re.compile(r"(?P<path>/[^:\n]*):(?P<line>\d+):(?P<column>\d+): (?P<kind>error|warning|note): ")
+UNPLACED_ERROR = re.compile(r"(<unknown>:0: )?error: ")
 MAX_FILE = 16 * 1024 * 1024
 MAX_TEXT = 16000
 MAX_TIMEOUT = 600.0
@@ -213,14 +215,25 @@ def environment_differences(root, pin):
     differences = []
 
     def same(what, actual, pinned):
-        if actual is not None and actual != pinned:
+        if actual != pinned:
             differences.append("%s is %s, pinned is %s" % (what, actual, pinned))
 
-    same("the Xcode version", observe(["xcodebuild", "-version"], r"(?m)^Xcode (\S+)$", "the Xcode version", differences), pin["xcode"]["version"])
-    same("the Xcode build", observe(["xcodebuild", "-version"], r"(?m)^Build version (\S+)$", "the Xcode build", differences), pin["xcode"]["build"])
-    same("the macOS version", observe(["sw_vers", "-productVersion"], r"\A(\S+)\s*\Z", "the macOS version", differences), pin["macos"]["version"])
-    same("the macOS build", observe(["sw_vers", "-buildVersion"], r"\A(\S+)\s*\Z", "the macOS build", differences), pin["macos"]["build"])
-    same("the Swift version", observe(["xcrun", "swiftc", "--version"], r"Apple Swift version (\S+)", "the Swift version", differences), pin["oracle_swift"])
+    def observed(what, argv, pattern, pinned):
+        actual = observe(argv, pattern, what, differences)
+        if actual is not None:  # observe() has recorded what cannot be observed
+            same(what, actual, pinned)
+
+    def stated(what, entry, key, pinned):
+        if not isinstance(entry.get(key), str):
+            differences.append("%s cannot be observed: simctl states no string \"%s\" for %s" % (what, key, entry.get("identifier")))
+        else:
+            same(what, entry[key], pinned)
+
+    observed("the Xcode version", ["xcodebuild", "-version"], r"(?m)^Xcode (\S+)$", pin["xcode"]["version"])
+    observed("the Xcode build", ["xcodebuild", "-version"], r"(?m)^Build version (\S+)$", pin["xcode"]["build"])
+    observed("the macOS version", ["sw_vers", "-productVersion"], r"\A(\S+)\s*\Z", pin["macos"]["version"])
+    observed("the macOS build", ["sw_vers", "-buildVersion"], r"\A(\S+)\s*\Z", pin["macos"]["build"])
+    observed("the Swift version", ["xcrun", "swiftc", "--version"], r"Apple Swift version (\S+)", pin["oracle_swift"])
 
     runtimes = simctl_list("runtimes", differences)
     if runtimes is not None:
@@ -228,9 +241,9 @@ def environment_differences(root, pin):
         if len(matching) != 1:
             differences.append("%d installed runtimes have the pinned identifier %s" % (len(matching), pin["runtime"]["identifier"]))
         else:
-            same("the runtime's name", matching[0].get("name"), pin["runtime"]["name"])
-            same("the runtime's version", matching[0].get("version"), pin["runtime"]["version"])
-            same("the runtime's build", matching[0].get("buildversion"), pin["runtime"]["build"])
+            stated("the runtime's name", matching[0], "name", pin["runtime"]["name"])
+            stated("the runtime's version", matching[0], "version", pin["runtime"]["version"])
+            stated("the runtime's build", matching[0], "buildversion", pin["runtime"]["build"])
             if matching[0].get("isAvailable") is not True:
                 differences.append("the pinned runtime is not available")
     types = simctl_list("devicetypes", differences)
@@ -239,7 +252,7 @@ def environment_differences(root, pin):
         if len(matching) != 1:
             differences.append("%d device types have the pinned identifier %s" % (len(matching), pin["device"]["identifier"]))
         else:
-            same("the device type's name", matching[0].get("name"), pin["device"]["name"])
+            stated("the device type's name", matching[0], "name", pin["device"]["name"])
     devices = simctl_list("devices", differences)
     if devices is not None:
         differences.extend(device_differences(pin, devices))
@@ -367,6 +380,8 @@ def blame(log, stage, table_path, probes):
             if header.group("kind") == "note" and blocks:
                 owner = blocks[-1][0]  # a note belongs to the diagnostic it follows
             blocks.append([owner, header.group("kind"), [line]])
+        elif UNPLACED_ERROR.match(line):
+            blocks.append([None, "error", [line]])
         elif blocks:
             blocks[-1][2].append(line)
     blamed = {}
@@ -389,6 +404,8 @@ def public_class_names(root):
         files = sorted(name for name in os.listdir(directory) if name.endswith(".json") and not name.startswith("."))
     except OSError as error:
         raise Stop(EXIT_UNUSABLE, "api-docs cannot be listed (%s)" % type(error).__name__)
+    if not files:
+        raise Stop(EXIT_UNUSABLE, "api-docs holds no <Module>.json, so no class is known to have a documentation page")
     for name in files:
         try:
             document = strict_json(read_regular(os.path.join(directory, name), "the API list"), "api-docs/" + name)
@@ -401,6 +418,8 @@ def public_class_names(root):
             raise Stop(EXIT_UNUSABLE, "api-docs/%s is not a list of symbols with name and kind" % name)
         except ValueError as error:
             raise Stop(EXIT_UNUSABLE, str(error))
+    if not names:
+        raise Stop(EXIT_UNUSABLE, "api-docs lists no symbol of kind class in %s" % ", ".join(files))
     return sorted(names)
 
 
@@ -444,6 +463,8 @@ def build(root, work, pin, python, probes, log):
         if status == 0:
             return app
         blamed, stray = blame(output, stage, table_path, remaining)
+        if stray:
+            raise Stop(EXIT_FAILED, "OracleHost does not build, and an error is about no probe:\n%s" % shorten(output))
         if not blamed:
             raise Stop(EXIT_FAILED, "OracleHost does not build, and no diagnostic is about a probe:\n%s" % shorten(output))
         for probe in remaining:
@@ -453,16 +474,20 @@ def build(root, work, pin, python, probes, log):
     raise Stop(EXIT_FAILED, "OracleHost still does not build after %d rounds of leaving probes out" % BUILD_ROUNDS)
 
 
-def bundle(root, pin, app):
+def bundle(root, pin, app, classes):
     """Completes the bundle around the executable: Info.plist, the test fonts, the class names."""
     fonts = []
     for face in ("regular", "bold"):
         name = os.path.basename(pin["test_fonts"][face]["file"])
+        try:
+            body = read_regular(os.path.join(root, pin["test_fonts"][face]["file"]), "the test font")
+        except ValueError as error:
+            raise Stop(EXIT_FAILED, str(error))
         with open(os.path.join(app, name), "wb") as f:
-            f.write(read_regular(os.path.join(root, pin["test_fonts"][face]["file"]), "the test font"))
+            f.write(body)
         fonts.append(name)
     with open(os.path.join(app, "public-classes.txt"), "w", encoding="utf-8") as f:
-        f.write("".join(name + "\n" for name in public_class_names(root)))
+        f.write("".join(name + "\n" for name in classes))
     with open(os.path.join(app, "Info.plist"), "wb") as f:
         plistlib.dump({
             "CFBundleIdentifier": BUNDLE_ID,
@@ -575,6 +600,9 @@ class Runner:
         out = os.path.join(self.directory, "out")
         if os.path.islink(self.directory) or os.path.islink(out):
             raise Stop(EXIT_FAILED, "%s holds a symbolic link where the host's directory belongs" % self.directory)
+        for path in (self.directory, out):
+            if os.path.lexists(path) and not os.path.isdir(path):
+                raise Stop(EXIT_FAILED, "%s is in the way and is not a directory" % path)
         os.makedirs(self.directory, exist_ok=True)
         if os.path.lexists(out):
             shutil.rmtree(out)
@@ -779,6 +807,8 @@ def parse_arguments(argv):
     for what, path in (("--root", args.root), ("--out", args.out)):
         if not os.path.isdir(path):
             raise Stop(EXIT_UNUSABLE, "%s %s is not a directory" % (what, path))
+    if os.path.lexists(args.work) and not os.path.isdir(args.work):
+        raise Stop(EXIT_UNUSABLE, "--work %s is not a directory" % args.work)
     return args
 
 
@@ -794,6 +824,7 @@ def execute(args, probes_out):
     unknown = [identifier for identifier in ids if identifier not in rows]
     if unknown:
         raise Stop(EXIT_UNUSABLE, "no probe of the tree has the id %s" % ", ".join(unknown))
+    classes = public_class_names(args.root)
     for identifier in ids:
         try:
             source = read_regular(os.path.join(args.root, rows[identifier]["path"]), "the probe source")
@@ -814,7 +845,7 @@ def execute(args, probes_out):
 
     app = build(args.root, args.work, pin, python, probes, log)
     if app is not None:
-        bundle(args.root, pin, app)
+        bundle(args.root, pin, app, classes)
         udid, container = prepare_device(pin, app)
         runner = Runner(pin, args.work, udid, container, args.timeout, log)
         for run in range(1, RUNS + 1):
@@ -862,8 +893,12 @@ def main(argv):
         status = stop.status
         report["error"] = stop.message
         sys.stderr.write("oracle/run.sh: %s\n" % stop.message)
-        for probe in probes:
-            probe.settle("error", "the run stopped before this probe was decided")
+    except Exception as error:  # nothing may end the run without a report and a status of the table
+        status = EXIT_FAILED
+        report["error"] = "the run failed: %s: %s" % (type(error).__name__, error)
+        sys.stderr.write("oracle/run.sh: %s\n%s" % (report["error"], traceback.format_exc()))
+    for probe in probes:
+        probe.settle("error", "the run stopped before this probe was decided")
     for probe in probes:
         entry = {"id": probe.id, "holdout": probe.holdout, "source_sha256": probe.digest, "status": probe.status,
                  "detail": probe.detail, "screenshots": probe.screenshots}
@@ -873,8 +908,15 @@ def main(argv):
     report["exit"] = status
     text = json.dumps(report, indent=1, sort_keys=True) + "\n"
     if work is not None and os.path.isdir(work):
-        with open(os.path.join(work, "report.json"), "w", encoding="utf-8") as f:
-            f.write(text)
+        try:
+            with open(os.path.join(work, "report.json"), "w", encoding="utf-8") as f:
+                f.write(text)
+        except OSError as error:
+            unwritten = "%s cannot be written (%s)" % (os.path.join(work, "report.json"), type(error).__name__)
+            sys.stderr.write("oracle/run.sh: %s\n" % unwritten)
+            report["error"] = unwritten if report["error"] is None else "%s\n%s" % (report["error"], unwritten)
+            report["exit"] = status = EXIT_FAILED
+            text = json.dumps(report, indent=1, sort_keys=True) + "\n"
     sys.stdout.write(text)
     return status
 

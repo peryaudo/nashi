@@ -49,17 +49,22 @@ oracle/run.sh [--root <dir>] [--out <dir>] [--work <dir>] [--timeout <seconds>]
 
 1. Reads `ORACLE_ENV.json` and compares it with the machine: Xcode version and build, macOS version
    and build, Swift version, the pinned runtime (identifier, name, version, build, available), the
-   pinned device type, the SHA-256 of both test fonts, and, if a device of the dedicated name
+   pinned device type (identifier, name), the SHA-256 of both test fonts, and, if a device of the dedicated name
    exists, that it is the only one, is of the pinned type, and runs the pinned runtime. Any
-   disagreement, and anything that cannot be observed, stops the run with status 3 before anything
-   is built. The locale and time zone are checked when the host starts (see "Journal").
-2. Takes the table of the whole tree from `tools/gen-registry`, copies the sources of the probes
+   disagreement, and anything that cannot be observed (a tool that gives no answer, a runtime or
+   device type for which `simctl` states no name, version, or build), stops the run with status 3
+   before anything is built. The locale and time zone are checked when the host starts (see "Journal").
+2. Takes the table of the whole tree from `tools/gen-registry` and the names of the classes that
+   have a documentation page from `api-docs/*.json`; an `api-docs/` without such a file, or with
+   no symbol of kind `class` in any of them, is a tree that cannot be used (status 2). Copies the sources of the probes
    asked for to `<work>/stage`, and has `tools/gen-registry` write the table of that stage. The
    bytes copied are the bytes hashed for `source_sha256`.
 3. Builds ProbeKit as a module and the app from `Sources/`, the table, and the staged probes, with
    `xcrun --sdk iphonesimulator swiftc`. When the build fails, every probe that has an error
    diagnostic in its source or in its row of the table is `build_error` with those diagnostics, and
-   the app is built again without them. A failed build with no error about a probe ends the run.
+   the app is built again without them. A failed build with an error that is about no probe (in
+   the host, in ProbeKit, or with no place in a source at all) ends the run with status 4, and no
+   probe of that build is `build_error`, whatever else the compiler said.
 4. Creates the dedicated device if no device has its name, boots it, installs the app.
 5. Runs the probes three times, each run a new process. A launch runs the probes in id order; a
    probe that ends the host (`crash`, `timeout`) takes no other probe with it: the host is launched
@@ -73,13 +78,18 @@ oracle/run.sh [--root <dir>] [--out <dir>] [--work <dir>] [--timeout <seconds>]
 |---|---|
 | 0 | every probe asked for has a golden from this run |
 | 1 | the run finished, and at least one probe has no golden (`quarantined`, `build_error`, `crash`, `timeout`) |
-| 2 | the request or the tree cannot be used; nothing was run |
+| 2 | the request or the tree cannot be used (`--root`, `--out`, or `--work` is something other than a directory, a bad id, an unusable `ORACLE_ENV.json` or `api-docs/`); nothing was run |
 | 3 | `ORACLE_ENV.json` and the environment disagree; nothing was written (PROMPT.md §7.2 item 6, then §3) |
-| 4 | the run itself failed (the host does not build, the simulator refused, something is in the way of a file to write), or a probe is `error` |
+| 4 | the run itself failed (the host does not build, the simulator refused, something is in the way of a file to write, any other failure of the file system or of the program itself), or a probe is `error` |
+
+No other status is a status of the run: a failure nobody foresaw is status 4 with a report whose
+`error` names it, never a status of this table that means something else.
 
 ## Report
 
-Printed on standard output and written to `<work>/report.json`, whatever the exit status:
+Printed on standard output and written to `<work>/report.json`, whatever the exit status. When
+`report.json` cannot be written, the report on standard output says so in `error` and the status
+is 4:
 
 ```json
 {

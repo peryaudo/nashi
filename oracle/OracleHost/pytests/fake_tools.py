@@ -79,6 +79,8 @@ def compile_swift(machine, args):
                     sys.stderr.write("%s:2:1: warning: %s\n" % (path, machine["warnings"][identifier]))
     if machine.get("host_error"):
         errors.append("%s:5:1: error: %s" % (entry[0], machine["host_error"]))
+    if machine.get("unplaced_error"):
+        errors.append(machine["unplaced_error"])
     if errors:
         fail("\n".join(errors))
     with open(output, "w") as f:
@@ -111,6 +113,9 @@ def host(machine, args):
         sys.stderr.write("OracleHost: %s\n" % text)
 
     line("begin " + (plan["run"] if mode != "other_token" else "r0-l0-stale"))
+    if machine.get("host_blocks_shots"):  # not the host's doing: something takes a name the run needs while the host runs
+        with open(machine["host_blocks_shots"], "w") as f:
+            f.write("in the way")
     locale = machine.get("host_locale", option(args, "-AppleLocale") or "en_US")
     zone = machine.get("host_timezone", os.environ.get("SIMCTL_CHILD_TZ") or "America/Los_Angeles")
     line("env " + json.dumps({"locale": locale, "locale_expected": plan["locale"], "timezone": zone, "timezone_expected": plan["timezone"]}))

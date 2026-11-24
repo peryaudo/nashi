@@ -111,7 +111,7 @@ class OracleRunCase(unittest.TestCase):
         self.sources[identifier] = hashlib.sha256(source).hexdigest()
         return identifier
 
-    def run_oracle(self, *arguments, write_pin=True):
+    def run_oracle(self, *arguments, write_pin=True, work=None, report_file=True):
         if write_pin:
             self.write("oracle/ORACLE_ENV.json", json.dumps(self.pin, indent=2).encode())
         with open(os.path.join(self.state, "machine.json"), "w") as f:
@@ -120,7 +120,7 @@ class OracleRunCase(unittest.TestCase):
         environment["PATH"] = self.bin + os.pathsep + environment["PATH"]
         environment["FAKE_ORACLE"] = self.state
         environment.pop("SIMCTL_CHILD_TZ", None)
-        done = subprocess.run([RUN, "--root", self.root, "--out", self.out, "--work", self.work] + list(arguments),
+        done = subprocess.run([RUN, "--root", self.root, "--out", self.out, "--work", work or self.work] + list(arguments),
                               stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=environment, timeout=120)
         self.stderr = done.stderr.decode()
         try:
@@ -133,7 +133,7 @@ class OracleRunCase(unittest.TestCase):
         for entry in self.report["probes"]:
             self.assertIn(entry["status"], STATUSES)
             self.assertEqual("golden" in entry, entry["status"] == "golden")
-        if os.path.isdir(self.work):
+        if report_file and os.path.isdir(self.work):
             with open(os.path.join(self.work, "report.json")) as f:
                 self.assertEqual(json.load(f), self.report)
         return done.returncode
@@ -438,6 +438,27 @@ class ProbesThatFail(OracleRunCase):
                 self.assertEqual(self.launches(), [])
                 self.assertEqual(self.written(), [])
 
+    def test_an_error_about_no_probe_ends_the_run_whatever_is_said_of_probes(self):
+        unplaced = ["<unknown>:0: error: no such module 'ProbeKit'", "error: unable to load standard library for target"]
+        for key, value in [("host_error", "no such module 'ProbeKit'")] + [("unplaced_error", line) for line in unplaced]:
+            for asked in (1, 2):
+                with self.subTest(key=key, value=value, asked=asked):
+                    self.reset()
+                    self.machine = copy.deepcopy(MACHINE)
+                    a = self.probe("Foundation/Data/a_blamed")
+                    b = self.probe("Foundation/Data/b_other")
+                    self.machine["build_errors"] = {a: "no such module 'ProbeKit'"}
+                    self.machine[key] = value
+                    ids = [a, b][:asked]
+                    self.assertEqual(self.run_oracle(*ids), 4, self.stderr)
+                    self.assertIn("about no probe", self.report["error"])
+                    self.assertIn(value, self.report["error"])
+                    self.assertEqual(self.statuses(), {identifier: "error" for identifier in ids})
+                    # One build of ProbeKit and one of the host: nothing is built again without the probe.
+                    self.assertEqual(len(self.builds()), 2)
+                    self.assertEqual(self.launches(), [])
+                    self.assertEqual(self.written(), [])
+
     def test_a_document_that_is_not_the_probes_result_is_an_error(self):
         wrong = {
             "another probe": {"replace": ["Foundation/Data/odd", "Foundation/Data/other"]},
@@ -567,6 +588,25 @@ class Environment(OracleRunCase):
                 self.assertEqual(self.report["probes"], [])
                 self.assert_nothing_ran()
 
+    def test_what_simctl_does_not_state_stops_before_anything_is_built(self):
+        a = self.probe("Foundation/Data/count")
+        fields = [("runtimes", key, what) for key, what in (("name", "name"), ("version", "version"), ("buildversion", "build"))]
+        fields.append(("devicetypes", "name", "name"))
+        for kind, key, what in fields:
+            for value in ("absent", None, 26.2, ["23C54"]):
+                with self.subTest(kind=kind, key=key, value=value):
+                    self.reset()
+                    self.machine = copy.deepcopy(MACHINE)
+                    if value == "absent":
+                        del self.machine[kind][1][key]
+                    else:
+                        self.machine[kind][1][key] = value
+                    self.assertEqual(self.run_oracle(a), 3, self.stderr)
+                    self.assertIn("%s cannot be observed" % what, self.report["error"])
+                    self.assertIn('"%s"' % key, self.report["error"])
+                    self.assertEqual(self.report["probes"], [])
+                    self.assert_nothing_ran()
+
     def test_a_changed_pin_or_font_stops_too(self):
         a = self.probe("Foundation/Data/count")
         self.pin["oracle_swift"] = "6.2.3"
@@ -694,6 +734,70 @@ class Device(OracleRunCase):
         self.assertEqual(self.written(), [])
 
 
+class Failures(OracleRunCase):
+    """README "Exit statuses": a failure of the file system is status 4 with a report, never a status that means a finished run."""
+
+    def container(self, *names):
+        return os.path.join(self.state, "container", "Documents", "oracle", *names)
+
+    def test_a_work_path_that_is_not_a_directory_is_refused(self):
+        a = self.probe("Foundation/Data/count")
+        taken = os.path.join(self.tmp, "taken")
+        for make in (lambda: open(taken, "w").close(), lambda: os.mkfifo(taken), lambda: os.symlink(os.path.join(self.tmp, "nowhere"), taken)):
+            with self.subTest():
+                make()
+                self.assertEqual(self.run_oracle(a, work=taken), 2, self.stderr)
+                self.assertIn(taken, self.report["error"])
+                self.assert_nothing_ran()
+                os.remove(taken)
+
+    def test_something_in_the_way_in_the_container_ends_the_run_with_a_report(self):
+        a = self.probe("Foundation/Data/count")
+
+        def out_is_file():
+            os.makedirs(self.container())
+            with open(self.container("out"), "w") as f:
+                f.write("left")
+
+        def out_is_fifo():
+            os.makedirs(self.container())
+            os.mkfifo(self.container("out"))
+
+        def directory_is_file():
+            os.makedirs(os.path.dirname(self.container()))
+            with open(self.container(), "w") as f:
+                f.write("left")
+
+        def plan_is_directory():
+            os.makedirs(self.container("plan.json"))
+
+        for make in (out_is_file, out_is_fifo, directory_is_file, plan_is_directory):
+            with self.subTest(entry=make.__name__):
+                self.reset()
+                make()
+                self.assertEqual(self.run_oracle(a), 4, self.stderr)
+                self.assertIn(self.container(), self.report["error"])
+                self.assertEqual(self.statuses(), {a: "error"})
+                self.assertEqual(self.launches(), [])
+                self.assertEqual(self.written(), [])
+
+    def test_a_report_file_that_cannot_be_written_is_status_4_with_the_report_printed(self):
+        a = self.probe("Foundation/Data/count")
+        os.makedirs(os.path.join(self.work, "report.json"))
+        self.assertEqual(self.run_oracle(a, report_file=False), 4, self.stderr)
+        self.assertIn("report.json", self.report["error"])
+        self.assertEqual(self.statuses(), {a: "golden"})
+
+    def test_a_screenshot_that_cannot_be_kept_ends_the_run_with_a_report(self):
+        a = self.probe("UIKit/View/shot")
+        self.machine["probes"] = {a: {"screenshots": ["whole"]}}
+        self.machine["host_blocks_shots"] = os.path.join(self.work, "shots", "UIKit")
+        self.assertEqual(self.run_oracle(a), 4, self.stderr)
+        self.assertIn("the run failed", self.report["error"])
+        self.assertEqual(self.statuses(), {a: "error"})
+        self.assertEqual(self.written(), [])
+
+
 class Requests(OracleRunCase):
     def test_a_request_that_cannot_be_used_runs_nothing(self):
         a = self.probe("Foundation/Data/count")
@@ -723,6 +827,37 @@ class Requests(OracleRunCase):
         self.assertEqual(self.run_oracle(a), 2, self.stderr)
         self.assertEqual(self.launches(), [])
         self.assertEqual(self.written(), [])
+
+    def test_api_docs_that_name_no_class_run_nothing(self):
+        a = self.probe("Foundation/Data/count")
+
+        def no_file():
+            os.remove(os.path.join(self.root, "api-docs", "UIKit.json"))
+
+        def no_directory():
+            shutil.rmtree(os.path.join(self.root, "api-docs"))
+
+        def no_class():
+            self.write("api-docs/UIKit.json", json.dumps({"symbols": [{"name": "CGRect", "kind": "struct"}]}).encode())
+
+        def no_symbol():
+            self.write("api-docs/UIKit.json", b'{"symbols": []}')
+
+        def other_names_only():
+            no_file()
+            self.write("api-docs/UIKit.txt", b"UIView\n")
+            self.write("api-docs/.hidden.json", json.dumps({"symbols": [{"name": "UIView", "kind": "class"}]}).encode())
+
+        for make in (no_file, no_directory, no_class, no_symbol, other_names_only):
+            with self.subTest(tree=make.__name__):
+                shutil.rmtree(os.path.join(self.root, "api-docs"), True)
+                os.makedirs(os.path.join(self.root, "api-docs"))
+                self.write("api-docs/UIKit.json", json.dumps({"symbols": [{"name": "UIView", "kind": "class"}]}).encode())
+                make()
+                self.assertEqual(self.run_oracle(a), 2, self.stderr)
+                self.assertIn("api-docs", self.report["error"])
+                self.assertEqual(self.report["probes"], [])
+                self.assert_nothing_ran()
 
 
 class Contract(unittest.TestCase):
