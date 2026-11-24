@@ -241,9 +241,7 @@ Pattern letters in `string(from:)` (the standard [DFG] refers to is not a source
 - Year fields of each width, for a four-digit year and the year 9999: `string_from_year_widths`,
   `string_from_year_9999`, and the fixed pattern of `string_from_fixed_format`.
 - Where `YYYY` and `yyyy` part at a new year, and the week and weekday numbers that go with it:
-  `string_from_week_year_at_new_year`, `string_from_week_numbers`. The first formats the Sunday
-  three days before a 1 January, a day whose week-based year is the new year under Sunday-first
-  weeks that need one day and the old year under Monday-first weeks that need four.
+  `string_from_week_year_at_new_year`, `string_from_week_numbers`.
 - Month, standalone month, day, day-of-year, weekday, and quarter fields of each width:
   `string_from_month_widths`, `string_from_standalone_month_widths`, `string_from_day_widths`,
   `string_from_weekday_widths`, `string_from_quarter_widths`.
@@ -319,9 +317,7 @@ Pattern letters in `string(from:)` (the standard [DFG] refers to is not a source
   field: `getObjectValue_subrange_in`, `getObjectValue_subrange_cuts_field`.
 - The error's domain and code, the object after a failure, and the range after a failure:
   `getObjectValue_failure_throws`, `getObjectValue_failure_leaves_object`,
-  `getObjectValue_failure_range`. The second puts a marker object in the out-parameter before
-  the call and records whether it is still there, so that an untouched object and one set to
-  nil are told apart.
+  `getObjectValue_failure_range`.
 - Null pointers for either out-parameter: `getObjectValue_nil_range_pointer`,
   `getObjectValue_nil_object_pointer`.
 
