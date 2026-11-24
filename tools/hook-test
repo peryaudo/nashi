@@ -211,45 +211,125 @@ CASES = [
 
 # The oracle daemon keeps the results and cache entries of holdout probes below holdout-named
 # directories under oracle/ (harness/oracle-daemon); a recursive search rooted at any ancestor of
-# one of them reaches them, by whatever tool and however the directory is spelled.
+# one of them reaches them, by whatever tool, whether the directory is written out, absolute,
+# entered with cd, or left to the shell to expand from a wildcard or a brace.
 ORACLE_HOLDOUT_ANCESTORS = ["oracle", "oracle/results", "oracle/results/conformance", "oracle/cache",
                             "oracle/cache/conformance", "oracle/cache/conformance/goldens"]
-ORACLE_PUBLIC = ["oracle/OracleHost", "oracle/OracleHost/Sources", "oracle/cache/results", "oracle/queue"]
+ORACLE_PUBLIC = ["oracle/OracleHost", "oracle/OracleHost/Sources", "oracle/cache/results"]
+# The jobs of oracle/queue name holdout probes (harness/oracle-request), so the directory is
+# closed to implementers like the holdout itself (RULEBOOK R56).
+ORACLE_CLOSED = ["oracle/queue"]
+
+# The rule that rejects, by the words only its message has.
+READ = "implementers must not read conformance/holdout/"
+SEARCH = "implementers must give searches a path"
+SCOPE = "implementers must scope file commands"
+WORD = "implementers must not read or run the holdout"
+ENTER = "implementers must not enter the holdout"
+PATHSPEC = "explicit pathspecs after"
 
 
-def recursive_searches(directory):
+def recursive_searches(directory, closed=False):
+    by_tool, by_shell = (READ, WORD) if closed else (SEARCH, SCOPE)
     return [
-        (tool("Grep", pattern="map", path=directory), "Grep"),
-        (tool("Glob", pattern="**/*.json", path=directory), "Glob"),
-        (tool("Grep", pattern="map", path=directory + "/"), "Grep with a trailing slash"),
-        (tool("Grep", pattern="map", path=os.path.join(ROOT, ".worktrees", "shard-0", directory)), "Grep by absolute path"),
-        (tool("Grep", pattern="map", path=os.path.join(ROOT, directory)), "Grep in the root worktree"),
-        (bash("grep -rn map " + directory), "grep -r"),
-        (bash("rg map " + directory), "rg"),
-        (bash("find %s -name '*.json'" % directory), "find"),
-        (bash("ls -R " + directory), "ls -R"),
-        (bash("cd %s && rg map" % directory), "rg after cd"),
-        (bash("git grep map -- " + directory), "git grep"),
+        (tool("Grep", pattern="map", path=directory), "Grep", by_tool),
+        (tool("Glob", pattern="**/*.json", path=directory), "Glob", by_tool),
+        (tool("Grep", pattern="map", path=directory + "/"), "Grep with a trailing slash", by_tool),
+        (tool("Grep", pattern="map", path=os.path.join(ROOT, ".worktrees", "shard-0", directory)), "Grep by absolute path below .worktrees", by_tool),
+        (tool("Grep", pattern="map", path=os.path.join(ROOT, directory)), "Grep by absolute path", by_tool),
+        (bash("grep -rn map " + directory), "grep -r", by_shell),
+        (bash("rg map " + directory), "rg", by_shell),
+        (bash("find %s -name '*.json'" % directory), "find", by_shell),
+        (bash("ls -R " + directory), "ls -R", by_shell),
+        (bash("cd %s && rg map" % directory), "rg after cd", ENTER if closed else SCOPE),
+        (bash("git grep map -- " + directory), "git grep", PATHSPEC),
     ]
 
 
+def expanded_searches(directory):
+    """Recursive searches of directory that leave it to the shell to name what is below it, each
+    with the rule that rejects it: a wildcard or brace directly below a directory named
+    conformance is rejected as a word, before the places of the search are looked at."""
+    parent, name = os.path.split(directory)
+    below = WORD if name == "conformance" else SCOPE
+    cases = [(event, how, SCOPE if "after" in how else below) for event, how in [
+        (bash("grep -rn map %s/*" % directory), "grep -r of dir/*"),
+        (bash("rg map %s/*" % directory), "rg of dir/*"),
+        (bash("rg map %s/?*" % directory), "rg of dir/?*"),
+        (bash("rg map %s/[a-z]*" % directory), "rg of dir/[a-z]*"),
+        (bash("rg map %s/{a,b}" % directory), "rg of dir/{a,b}"),
+        (bash("find %s/* -name '*.json'" % directory), "find of dir/*"),
+        (bash("ls -R %s/*" % directory), "ls -R of dir/*"),
+        (bash("cd %s && rg map [a-z]*" % directory), "rg of a wildcard after cd"),
+        (bash("rg -e map %s/*" % directory), "rg -e of dir/*"),
+        (bash("grep -r %s -e map" % directory), "grep -r with the pattern after the directory"),
+    ]]
+    if parent:
+        cases.append((bash("rg map %s/%s*" % (parent, name[:2])), "rg of a wildcard for the directory's own name",
+                      WORD if os.path.basename(parent) == "conformance" else SCOPE))
+    return cases
+
+
 for _directory in ORACLE_HOLDOUT_ANCESTORS:
-    for _event, _how in recursive_searches(_directory):
+    for _event, _how, _reason in recursive_searches(_directory):
         for _role in ("implementer", "implementer-critical"):
-            CASES.append((DENY, _role, _event, "%s searches %s recursively (%s)" % (_role, _directory, _how), "holdout"))
+            CASES.append((DENY, _role, _event, "%s searches %s recursively (%s)" % (_role, _directory, _how), _reason))
+        CASES.append((ALLOW, "fixer", _event, "fixer searches %s recursively (%s)" % (_directory, _how)))
+    for _event, _how, _reason in expanded_searches(_directory):
+        for _role in ("implementer", "implementer-critical"):
+            CASES.append((DENY, _role, _event, "%s searches %s recursively (%s)" % (_role, _directory, _how), _reason))
         CASES.append((ALLOW, "fixer", _event, "fixer searches %s recursively (%s)" % (_directory, _how)))
 for _directory in ORACLE_PUBLIC:
-    for _event, _how in recursive_searches(_directory):
+    for _event, _how, _reason in recursive_searches(_directory):
         CASES.append((ALLOW, "implementer", _event, "implementer searches %s recursively (%s)" % (_directory, _how)))
+    for _event, _how, _reason in expanded_searches(_directory)[:-1]:
+        CASES.append((ALLOW, "implementer", _event, "implementer searches %s recursively (%s)" % (_directory, _how)))
+for _directory in ORACLE_CLOSED:
+    for _event, _how, _reason in recursive_searches(_directory, closed=True):
+        for _role in ("implementer", "implementer-critical"):
+            CASES.append((DENY, _role, _event, "%s searches %s recursively (%s)" % (_role, _directory, _how), _reason))
+        CASES.append((ALLOW, "fixer", _event, "fixer searches %s recursively (%s)" % (_directory, _how)))
 CASES += [
-    (DENY, "implementer", tool("Grep", pattern="map", path="Sources/conformance/goldens"), "implementer greps a nested conformance/goldens", "holdout"),
-    (DENY, "implementer", tool("Read", file_path="oracle/results/conformance/holdout/job.json"), "implementer reads a holdout result", "holdout"),
-    (DENY, "implementer", tool("Read", file_path="oracle/cache/conformance/goldens/_holdout/0a.json"), "implementer reads a holdout cache entry", "holdout"),
+    (DENY, "implementer", tool("Grep", pattern="map", path="Sources/conformance/goldens"), "implementer greps a nested conformance/goldens", SEARCH),
+    (DENY, "implementer", tool("Read", file_path="oracle/results/conformance/holdout/job.json"), "implementer reads a holdout result", READ),
+    (DENY, "implementer", tool("Read", file_path="oracle/cache/conformance/goldens/_holdout/0a.json"), "implementer reads a holdout cache entry", READ),
     (ALLOW, "implementer", tool("Read", file_path="oracle/README.md"), "implementer reads a file of oracle/"),
     (ALLOW, "implementer", tool("Read", file_path="oracle/results/job.json"), "implementer reads a public oracle result"),
     (ALLOW, "implementer", tool("Grep", pattern="map", path="oracle/run.sh"), "implementer greps one file of oracle/"),
     (ALLOW, "implementer", tool("Grep", pattern="map", path="Sources/oracle"), "a directory merely named oracle"),
     (ALLOW, "implementer", tool("Grep", pattern="map", path="oracle/results-old"), "a directory whose name only begins like oracle/results"),
+    # a holdout result or cache entry read directly, with the shell left to find the directory
+    (DENY, "implementer", bash("cat oracle/results/c*/holdout/job.json"), "implementer cats a holdout result through conformance spelled c*", SCOPE),
+    (DENY, "implementer", bash("cat oracle/results/*/holdout/job.json"), "implementer cats a holdout result through */holdout", SCOPE),
+    (DENY, "implementer", bash("cat oracle/results/*/*/*.json"), "implementer cats every result two directories down", SCOPE),
+    (DENY, "implementer", bash("grep map oracle/results/*/*/*.json"), "implementer greps every result two directories down", SCOPE),
+    (DENY, "implementer", bash("ls oracle/results/c*/holdout"), "implementer lists the holdout results through c*", SCOPE),
+    (DENY, "implementer", bash("head -5 oracle/cache/c*/goldens/_h*/0a.json"), "implementer reads a holdout cache entry through wildcards", SCOPE),
+    (DENY, "implementer", bash("ls -R oracle/re*"), "implementer lists oracle/re* recursively", SCOPE),
+    (DENY, "implementer", bash("rg map oracle/{results,cache}"), "implementer searches oracle/{results,cache}", SCOPE),
+    (DENY, "implementer", bash("rg map o*"), "implementer searches o* at the root", SCOPE),
+    (DENY, "implementer", bash("rg map Sources/*/../../oracle/results"), "implementer climbs out of a wildcard with ..", SCOPE),
+    (DENY, "implementer", bash("python3 tools/x.py oracle/results/*"), "implementer hands another program oracle/results/*", WORD),
+    (DENY, "implementer", bash("diff -r oracle/re* /tmp/x"), "implementer hands diff -r a wildcard below oracle/", WORD),
+    (DENY, "implementer", bash("rg map --glob '*.json'"), "implementer search whose only path-like word is a filter", SCOPE),
+    (DENY, "implementer", bash("cd Sources && grep -r -e map ../conformance"), "implementer grep -e of conformance/ from another directory", SCOPE),
+    (DENY, "implementer", tool("Glob", pattern="../results/**/*.json", path="oracle/OracleHost"), "implementer Glob pattern that climbs with ..", READ),
+    (ALLOW, "implementer", bash("cat Sources/Combine/*.swift"), "implementer wildcard below Sources/"),
+    (ALLOW, "implementer", bash("cat oracle/OracleHost/Sources/*/*.swift"), "implementer wildcard below oracle/OracleHost"),
+    (ALLOW, "implementer", bash("find Sources -name '*.swift'"), "implementer find with a name filter"),
+    (ALLOW, "implementer", bash("rg map --glob '*.swift' Sources"), "implementer rg with a file filter and a path"),
+    (ALLOW, "implementer", bash("grep -rn --include '*.swift' map Sources"), "implementer grep with a file filter and a path"),
+    (ALLOW, "implementer", bash("grep -rn '// TODO.*' Sources"), "implementer pattern that looks like a path with a wildcard"),
+    (ALLOW, "implementer", bash("grep -rn -e 'ma*p' Sources"), "implementer grep -e with a path"),
+    (ALLOW, "implementer", bash("sed -n '/[a-z]/p' Sources/Combine/Map.swift"), "implementer sed script that looks like a path with a wildcard"),
+    (ALLOW, "implementer", bash("cd Sources && ls *.swift"), "implementer wildcard in a directory that leads to no holdout"),
+    # the queue
+    (DENY, "implementer", tool("Read", file_path="oracle/queue/000000000000001-0a.json"), "implementer reads a queued job", READ),
+    (DENY, "implementer", bash("cat oracle/queue/000000000000001-0a.json"), "implementer cats a queued job", WORD),
+    (DENY, "implementer", bash("python3 -m json.tool oracle/queue/000000000000001-0a.json"), "implementer hands a queued job to another program", WORD),
+    (DENY, "implementer", bash("cat oracle/q*/*.json"), "implementer cats the queued jobs through a wildcard", SCOPE),
+    (DENY, "implementer", tool("Glob", pattern="oracle/queue/*.json", path="oracle/OracleHost"), "implementer Glob pattern naming the queue", READ),
+    (ALLOW, "fixer", tool("Read", file_path="oracle/queue/000000000000001-0a.json"), "fixer reads a queued job"),
 ]
 
 
