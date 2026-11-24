@@ -58,3 +58,9 @@ parentheses is where the rule comes from.
 - R41. Write probe and ProbeKit source in the Swift 6.2 language so that Xcode's compiler and the Linux toolchain both accept it (ADR-0003).
 - R42. Let `harness/merge-request` and `harness/cycle-done` push `main` to `origin/main` after every merge and cycle, and never push any other way, branch, or remote (PROMPT_AMENDMENTS item 18).
 - R43. Reach a patent-royalty codec (HEVC/HEIC and the like) only through an optional, system-installed shared library found with `pkg-config`, never vendored, never required, and still under an allowlisted or dynamically linked LGPL license; trap with `nashiUnimplemented` when the library is absent (PROMPT_AMENDMENTS item 20).
+
+## Judges and tools
+
+- R44. Make a judge, tool, or ProbeKit helper stop with a diagnostic and a failing result whenever an input is missing, unreadable, malformed, duplicated, or skipped, and never treat it as empty, drop it, or let the check pass (review findings, §4.1).
+- R45. Decide and test what every numeric input does when it is NaN, infinite, or out of range, so that it fails the one probe or call it belongs to instead of hanging, crashing the run, or being written as an ordinary value (review findings, §7.1, §7.3).
+- R46. Keep every promise a doc comment, docstring, README, or PROMPT section makes about a unit true of its code and reachable by a test of the real path, and delete or correct the sentence when the code cannot keep it (review findings, §4.1).
