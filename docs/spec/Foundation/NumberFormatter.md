@@ -425,7 +425,7 @@ Width and padding
   `padPosition_hashable_set`.
 
 Multiplier
-- The default, the value the percent style and percent and per mille patterns give it:
+- The default, and the value the percent style and the percent pattern give it:
   `multiplier_default`, `multiplier_percent_style`, `multiplier_percent_pattern`.
 - Formatting and parsing with it, zero, a negative factor, a fraction, nil, and 1 under the
   percent style: `multiplier_set_formats`, `multiplier_set_parses`, `multiplier_zero`,
