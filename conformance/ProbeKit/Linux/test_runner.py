@@ -1132,9 +1132,17 @@ class Command(unittest.TestCase):
         loader.exec_module(command)
         return command
 
+    def apart(self, tree):
+        """The environment in which git answers for `tree` alone: nothing of the caller's GIT_*
+        variables (git exports GIT_DIR, GIT_INDEX_FILE, and GIT_WORK_TREE to hooks and to
+        `git rebase --exec`, and they outrank -C), no configuration of the user or the system,
+        and no repository above the tree."""
+        env = {name: value for name, value in os.environ.items() if not name.startswith("GIT_")}
+        env.update(HOME=tree.root, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1", GIT_CEILING_DIRECTORIES=os.path.dirname(tree.root))
+        return env
+
     def git(self, tree, *arguments):
-        env = dict(os.environ, HOME=tree.root, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
-        done = subprocess.run(["git", "-C", tree.root] + list(arguments), env=env, text=True, capture_output=True)
+        done = subprocess.run(["git", "-C", tree.root] + list(arguments), env=self.apart(tree), text=True, capture_output=True)
         self.assertEqual(done.returncode, 0, done.stderr)
         return done.stdout
 
@@ -1165,6 +1173,10 @@ class Command(unittest.TestCase):
             self.git(tree, "add", "--", relative)
         if repository:
             self.assertEqual(sorted(self.git(tree, "ls-files", "--", *RECORD).split()), sorted(tracked))
+        # The tree lies in a work tree exactly when the fixture made it one, wherever the
+        # temporary directory is.
+        inside = subprocess.run(["git", "-C", tree.root, "rev-parse", "--is-inside-work-tree"], env=self.apart(tree), text=True, capture_output=True)
+        self.assertEqual((inside.returncode == 0, inside.stdout.strip()), (True, "true") if repository else (False, ""), inside.stderr)
 
         class Stand:
             def __init__(self, root):
@@ -1194,7 +1206,8 @@ class Command(unittest.TestCase):
         sys.argv = ["conform"] + arguments
         errors = io.StringIO()
         try:
-            with contextlib.redirect_stderr(errors), contextlib.redirect_stdout(io.StringIO()):
+            with contextlib.redirect_stderr(errors), contextlib.redirect_stdout(io.StringIO()), \
+                    unittest.mock.patch.dict(os.environ, self.apart(tree), clear=True):
                 status = command.main()
         finally:
             sys.argv = old
@@ -1236,6 +1249,58 @@ class Command(unittest.TestCase):
                     self.assertEqual(calls[3:], [("close",)], told)
                     # Only the run that would have written and did not says that it kept the record.
                     self.assertEqual(errors, KEPT if case[4] and not case[column] else "", told)
+
+    def outer(self):
+        """A repository that is not the fixture's, with one commit and a file of its own."""
+        directory = os.path.realpath(tempfile.mkdtemp(prefix="nashi-outer-"))
+        self.addCleanup(shutil.rmtree, directory, True)
+        env = {name: value for name, value in os.environ.items() if not name.startswith("GIT_")}
+        env.update(HOME=directory, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+
+        def git(*arguments):
+            done = subprocess.run(["git", "-C", directory] + list(arguments), env=env, text=True, capture_output=True)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            return done.stdout
+
+        git("init", "-q")
+        return directory, git
+
+    def test_a_repository_named_by_the_environment_decides_nothing_and_is_left_alone(self):
+        # What git exports to a hook: the fixture's git calls and the command's own must not
+        # act on that repository in place of the tree.
+        directory, git = self.outer()
+        with open(os.path.join(directory, "own"), "w") as f:
+            f.write("own\n")
+        git("add", "--", "own")
+        named = {"GIT_DIR": os.path.join(directory, ".git"), "GIT_INDEX_FILE": os.path.join(directory, ".git", "index"), "GIT_WORK_TREE": directory}
+        for exported in (named, {"GIT_DIR": named["GIT_DIR"]}):
+            with unittest.mock.patch.dict(os.environ, exported):
+                for name in set(named) - set(exported):
+                    os.environ.pop(name, None)
+                for fixture, write in (({}, True), ({"repository": True, "present": RECORD}, True),
+                                       ({"repository": True, "present": RECORD, "tracked": RECORD}, False)):
+                    told = (sorted(exported), fixture)
+                    status, errors, calls, tree = self.call([], "session", **fixture)
+                    self.assertEqual(calls[2], ("judge", tree.path("results"), write, "plain"), told)
+                    self.assertEqual(errors, "" if write else KEPT, told)
+                    self.assertEqual(git("ls-files", "--cached", "--others").split(), ["own"], told)
+                # The variables are the caller's again once the command has returned.
+                self.assertEqual({name: os.environ.get(name) for name in named}, {name: exported.get(name) for name in named})
+
+    def test_a_tree_below_another_repository_is_in_none_unless_the_fixture_makes_it_one(self):
+        # A temporary directory inside a work tree that tracks a record file of its own.
+        directory, git = self.outer()
+        os.makedirs(os.path.join(directory, "conformance"))
+        with open(os.path.join(directory, "conformance", "PASSING.txt"), "w") as f:
+            f.write("")
+        git("add", "--", "conformance/PASSING.txt")
+        with unittest.mock.patch.object(tempfile, "tempdir", directory):
+            status, errors, calls, tree = self.call([], "session")
+            self.assertEqual(os.path.dirname(tree.root), directory)
+            self.assertEqual((calls[2], errors), (("judge", tree.path("results"), True, "plain"), ""))
+            status, errors, calls, tree = self.call([], "session", repository=True, present=RECORD, tracked=RECORD)
+            self.assertEqual((calls[2], errors), (("judge", tree.path("results"), False, "plain"), KEPT))
+        self.assertEqual(git("ls-files", "--cached").split(), ["conformance/PASSING.txt"])
 
     def test_results_from_elsewhere_are_judged_as_they_are(self):
         directory = tempfile.mkdtemp()
