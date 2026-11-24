@@ -20,11 +20,14 @@
 # trailer and the line "This reverts commit <sha> of the unit <id>". It may run again on a unit it has
 # already reverted in part or in full: a "Revert:" commit of the unit is never itself reverted, a
 # commit that such a commit names is already undone and is left alone, and a commit whose revert would
-# change nothing is skipped and reported. Each revert is worked out without touching the index or the
+# change nothing is skipped and reported. A "Revert:" commit that names an earlier "Revert:" commit of
+# the unit (what this tool made before it left them alone) put a change back: the commit it names then
+# undoes nothing, and the commit that one names is reverted anew. Each revert is worked out without touching the index or the
 # working tree and then taken by a fast-forward, so a revert that cannot be made leaves the commits
 # made so far and nothing in progress.
 # Exit status of revert: 0 when nothing of the unit is left to undo; 1 with "could not revert" when
-# the commit it names cannot be undone as the shard stands; 3 when git itself failed.
+# the commit it names cannot be undone as the shard stands, or a "Revert:" commit of the unit cannot
+# be read; 3 when git itself failed.
 set -euo pipefail
 cmd="${1:-}"
 id="${2:-}"
@@ -42,6 +45,7 @@ on_main="$(git log --no-merges -n 5000 --format='%at %s' main)"
 commits=()
 # The unit's own "Revert:" commits, whether or not main has them.
 reverts=()
+declare -A revert_subject=()
 while IFS= read -r -d '' sha && IFS= read -r -d '' at && IFS= read -r -d '' trailers && IFS= read -r -d '' subject; do
   sha="${sha#$'\n'}"
   legacy=""
@@ -51,7 +55,10 @@ while IFS= read -r -d '' sha && IFS= read -r -d '' at && IFS= read -r -d '' trai
   else unit=""
   fi
   [ "$unit" = "$id" ] || continue
-  [[ "$subject" == "Revert: "* ]] && reverts+=("$sha")
+  if [[ "$subject" == "Revert: "* ]]; then
+    reverts+=("$sha")
+    revert_subject[$sha]="$subject"
+  fi
   grep -qxF -- "$at $subject" <<< "$on_main" || commits+=("$sha")
 done < <(git log --reverse --no-merges --format='%H%x00%at%x00%(trailers:key=Item,valueonly,unfold,separator=%x2C)%x00%s%x00' main..HEAD)
 
@@ -67,19 +74,39 @@ case "$cmd" in
     git show --stat --patch --format='commit %h%n%s%n' "${commits[@]}"
     ;;
   revert)
-    declare -A revert_commit=() undone=()
-    for sha in "${reverts[@]}"; do
-      revert_commit[$sha]=1
+    # position: where a "Revert:" commit of the unit stands, oldest first, counted from 1.
+    declare -A position=() names=() cancelled=() undone=()
+    for (( i=0; i<${#reverts[@]}; i++ )); do
+      sha="${reverts[$i]}"
+      position[$sha]=$((i + 1))
       if [[ ! "$(git log -1 --format=%b "$sha")" =~ (^|$'\n')This\ reverts\ commit\ ([0-9a-f]{40,64})\  ]]; then
         echo "item: could not revert $id: its commit $sha is a \"Revert:\" commit that names no commit; the shard needs attention" >&2
         exit 1
       fi
-      undone[${BASH_REMATCH[2]}]=1
+      names[$sha]="${BASH_REMATCH[2]}"
+    done
+    # Newest first: a revert that a later one in force names put nothing out of the unit any more.
+    for (( i=${#reverts[@]}-1; i>=0; i-- )); do
+      sha="${reverts[$i]}"
+      [ -z "${cancelled[$sha]:-}" ] || continue
+      named="${names[$sha]}"
+      if [ -n "${position[$named]:-}" ]; then
+        if [ "${position[$named]}" -gt "$i" ]; then
+          echo "item: could not revert $id: its commit $sha is a \"Revert:\" commit that names $named, which is not before it; the shard needs attention" >&2
+          exit 1
+        fi
+        cancelled[$named]=1
+      elif [[ "${revert_subject[$sha]}" == "Revert: Revert: "* ]]; then
+        echo "item: could not revert $id: its commit $sha reverts a \"Revert:\" commit, $named, that is not one of the unit in the shard; the shard needs attention" >&2
+        exit 1
+      else
+        undone[$named]=1
+      fi
     done
     made=0
     for (( i=${#commits[@]}-1; i>=0; i-- )); do
       sha="${commits[$i]}"
-      [ -z "${revert_commit[$sha]:-}" ] && [ -z "${undone[$sha]:-}" ] || continue
+      [ -z "${position[$sha]:-}" ] && [ -z "${undone[$sha]:-}" ] || continue
       subject="$(git log -1 --format=%s "$sha")"
       # What reverting the commit on top of HEAD gives, as a tree: status 0 clean, 1 conflict.
       status=0

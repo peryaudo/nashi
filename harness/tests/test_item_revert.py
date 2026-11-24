@@ -7,7 +7,8 @@ shard-0, commits units in the shard as workers do, and runs the real script ther
 
 What is tested is what the top of harness/item says of revert, which is what PROMPT_AMENDMENTS.md
 item 13 (a unit that fails is reverted in the shard) and RULEBOOK R53 and R54 ask of it: a second run
-never reverts the unit's own "Revert:" commits and never undoes a commit twice, a commit whose
+never reverts the unit's own "Revert:" commits and never undoes a commit twice, a commit whose revert
+was itself reverted is reverted anew, a commit whose
 revert changes nothing is skipped and reported, and a revert that cannot be made leaves nothing in
 progress and no file of another worker changed.
 """
@@ -222,6 +223,47 @@ class ItemRevertTest(unittest.TestCase):
         self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
         self.assertEqual(proc.stderr.strip(), 'item: could not revert U/a: its commit %s is a "Revert:" commit that names no commit; '
                          "the shard needs attention" % unreadable)
+        self.assertEqual(proc.stdout, "")
+        self.assertEqual(self.state(), state)
+        self.assertNothingInProgress()
+
+    # "Revert:" commits of "Revert:" commits, which this tool made in cycle 9
+
+    SENTENCE = "This reverts commit %s of the unit U/a, which did not pass its judges."
+
+    def test_a_commit_whose_revert_was_itself_reverted_is_reverted_anew(self):
+        first = self.commit("U/a", {"a.txt": "one\n"}, "[M1][x] First")
+        second = self.commit("U/a", {"b.txt": "one\n"}, "[M1][x] Second")
+        undo = self.commit("U/a", {"b.txt": "base\n"}, "Revert: [M1][x] Second", self.SENTENCE % second)
+        back = self.commit("U/a", {"b.txt": "one\n"}, "Revert: Revert: [M1][x] Second", self.SENTENCE % undo)
+        self.assertEqual(self.reverted("U/a", 2), [])
+        self.assertEqual([(subject, body.split()[3]) for _, subject, body, _ in self.since(back)],
+                         [("Revert: [M1][x] First", first), ("Revert: [M1][x] Second", second)])
+        self.assertEqual((self.read("a.txt"), self.read("b.txt")), ("base\n", "base\n"))
+        self.assertSameAsMain()
+        after = self.head()
+        self.assertEqual(self.reverted("U/a", 0), [])
+        self.assertEqual(self.head(), after)
+
+    def test_a_revert_put_back_and_made_a_third_time_is_in_force(self):
+        first = self.commit("U/a", {"a.txt": "one\n"}, "[M1][x] First")
+        undo = self.commit("U/a", {"a.txt": "base\n"}, "Revert: [M1][x] First", self.SENTENCE % first)
+        back = self.commit("U/a", {"a.txt": "one\n"}, "Revert: Revert: [M1][x] First", self.SENTENCE % undo)
+        again = self.commit("U/a", {"a.txt": "base\n"}, "Revert: Revert: Revert: [M1][x] First", self.SENTENCE % back)
+        self.assertEqual(self.reverted("U/a", 0), [])
+        self.assertEqual(self.head(), again)
+        self.assertSameAsMain()
+
+    def test_a_revert_of_a_revert_that_is_not_in_the_shard_stops_the_revert(self):
+        first = self.commit("U/a", {"a.txt": "one\n"}, "[M1][x] First")
+        self.commit("U/a", {"a.txt": "base\n"}, "Revert: [M1][x] First", self.SENTENCE % first)
+        gone = "1" * 40
+        back = self.commit("U/a", {"a.txt": "one\n"}, "Revert: Revert: [M1][x] First", self.SENTENCE % gone)
+        state = self.state()
+        proc = self.revert("U/a")
+        self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
+        self.assertEqual(proc.stderr.strip(), 'item: could not revert U/a: its commit %s reverts a "Revert:" commit, %s, that is not one '
+                         "of the unit in the shard; the shard needs attention" % (back, gone))
         self.assertEqual(proc.stdout, "")
         self.assertEqual(self.state(), state)
         self.assertNothingInProgress()
