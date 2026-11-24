@@ -1,0 +1,5 @@
+# The stage: runner.py copies the probes and their table here for one build and takes them away
+# again (../README.md). Only Stage.swift is kept.
+/*
+!/.gitignore
+!/Stage.swift
