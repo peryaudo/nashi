@@ -1,0 +1,857 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Tests of the oracle daemon's run job (PROMPT.md §4.5, §7.2, §7.8), run by test_run.py.
+
+Every test asks through the real harness/oracle-request of a worktree of a repository of its
+own, which starts the real harness/oracle-daemon of that repository's root worktree. The Mac is
+a directory: a stand-in `ssh` runs the daemon's commands with bash on this machine, where
+fake_tools.py stands in for Xcode's tools, and a stand-in tools/r2 keeps the bucket in a
+directory. What is expected is what oracle/README.md says, not what the daemon does.
+"""
+import base64
+import hashlib
+import importlib.machinery
+import importlib.util
+import json
+import os
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import time
+import unittest
+import unittest.mock
+
+import test_run
+from test_run import HELD, REPO, document
+
+FAKE_SSH = r"""#!/usr/bin/env python3
+import json, os, sys
+state = os.environ["FAKE_ORACLE"]
+args = sys.argv[1:]
+while args and args[0] == "-o":
+    args = args[2:]
+host, command = args[0], args[1]
+with open(os.path.join(state, "ssh.jsonl"), "a") as f:
+    f.write(json.dumps({"host": host, "command": command}) + "\n")
+try:
+    with open(os.path.join(state, "ssh.json")) as f:
+        mode = json.load(f)
+except FileNotFoundError:
+    mode = {}
+if mode.get("unreachable"):
+    sys.stderr.write("ssh: connect to host %s port 22: Connection refused\n" % host)
+    sys.exit(255)
+os.execvp("bash", ["bash", "-c", command])
+"""
+
+FAKE_R2 = r"""#!/usr/bin/env python3
+import json, os, shutil, sys
+state = os.environ["FAKE_ORACLE"]
+args = sys.argv[1:]
+with open(os.path.join(state, "r2.jsonl"), "a") as f:
+    f.write(json.dumps(args) + "\n")
+try:
+    with open(os.path.join(state, "r2.json")) as f:
+        mode = json.load(f)
+except FileNotFoundError:
+    mode = {}
+def stored(key):
+    return os.path.join(state, "bucket", key)
+if len(args) == 2 and args[0] == "exists":
+    sys.exit(0 if os.path.isfile(stored(args[1])) else 1)
+if len(args) == 3 and args[0] == "put":
+    if mode.get("put_fails"):
+        print("r2: refusing to upload: the 30-day lifecycle rule could not be confirmed (HTTP 500)")
+        sys.exit(1)
+    os.makedirs(os.path.dirname(stored(args[2])), exist_ok=True)
+    shutil.copyfile(args[1], stored(args[2]))
+    sys.exit(0)
+sys.exit(2)
+"""
+
+PNG = b"\x89PNG\r\n\x1a\n"
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+class DaemonCase(test_run.OracleRunCase):
+    def setUp(self):
+        super().setUp()
+        self.main = self.root
+        for relative in ("harness/oracle-daemon", "harness/oracle-request", "harness/env.sh", "oracle/run.sh", "oracle/OracleHost/run.py"):
+            os.makedirs(os.path.dirname(os.path.join(self.main, relative)), exist_ok=True)
+            shutil.copy(os.path.join(REPO, relative), os.path.join(self.main, relative))
+        shutil.copytree(os.path.join(REPO, "oracle", "OracleHost", "Sources"), os.path.join(self.main, "oracle", "OracleHost", "Sources"))
+        self.write("toolchain/SWIFT_VERSION", b"6.4.3\n")
+        self.write(".gitignore", b".worktrees/\noracle/results/\noracle/cache/\noracle/queue/\nharness/state/\n")
+        self.write("tools/r2", FAKE_R2.encode())
+        os.chmod(os.path.join(self.main, "tools", "r2"), 0o755)
+        self.write_pin()
+        for tree in ("probes", HELD):  # git keeps no empty directory, and a set without probes is one
+            self.write("conformance/%s/.gitkeep" % tree, b"")
+        with open(os.path.join(self.bin, "ssh"), "w") as f:
+            f.write(FAKE_SSH)
+        os.chmod(os.path.join(self.bin, "ssh"), 0o755)
+        self.mac = os.path.join(self.tmp, "mac")
+        self.environment = dict(os.environ)
+        for name in list(self.environment):
+            if name.startswith("GIT_") or name.startswith("R2_") or name == "SIMCTL_CHILD_TZ":
+                del self.environment[name]
+        os.makedirs(os.path.join(self.tmp, "home"))
+        self.environment.update({"PATH": self.bin + os.pathsep + self.environment["PATH"], "FAKE_ORACLE": self.state,
+                                 "HOME": os.path.join(self.tmp, "home"), "ORACLE_HOST": "fake-mac", "ORACLE_REPO_DIR": self.mac,
+                                 "NASHI_ORACLE_RETRY_SECONDS": "0.3"})
+        self.git(self.main, "init", "-q", "-b", "main")
+        self.git(self.main, "add", "-A")
+        self.git(self.main, "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "core.hooksPath=/dev/null", "commit", "-q", "-m", "base")
+        self.addCleanup(self.stop_daemon)
+        self.root = self.worktree("shard-0")
+
+    def git(self, cwd, *arguments):
+        done = subprocess.run(["git", "-C", cwd] + list(arguments), env=self.environment, capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, "git %s: %s%s" % (" ".join(arguments), done.stdout, done.stderr))
+
+    def worktree(self, name):
+        path = os.path.join(self.main, ".worktrees", name)
+        self.git(self.main, "worktree", "add", "-q", "-b", name, path, "main")
+        return path
+
+    def write_pin(self):
+        self.write("oracle/ORACLE_ENV.json", json.dumps(self.pin, indent=2).encode())
+        with open(os.path.join(self.root, "oracle", "ORACLE_ENV.json"), "rb") as f:
+            return digest(f.read())
+
+    def stop_daemon(self):
+        try:
+            with open(os.path.join(self.main, "harness", "state", "oracle.lock")) as f:
+                pid = int(f.read())
+        except (OSError, ValueError):
+            return
+        try:
+            os.killpg(pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            pass
+
+    def end(self, process):
+        process.kill()
+        process.wait()
+
+    def ask(self, *arguments, worktree=None, timeout=90):
+        with open(os.path.join(self.state, "machine.json"), "w") as f:
+            json.dump(self.machine, f)
+        worktree = worktree or self.root
+        done = subprocess.run([os.path.join(worktree, "harness", "oracle-request"), "--timeout", str(timeout)] + list(arguments),
+                              cwd=worktree, stdin=subprocess.DEVNULL, capture_output=True, env=self.environment, timeout=timeout + 60)
+        self.stderr = done.stderr.decode()
+        try:
+            self.result = json.loads(done.stdout.decode())
+        except ValueError:
+            self.fail("no result on standard output (status %d): %r\n%s%s" % (done.returncode, done.stdout[:500], self.stderr, self.daemon_log()))
+        return done.returncode
+
+    def daemon_log(self):
+        try:
+            with open(os.path.join(self.main, "harness", "state", "oracle-daemon.log")) as f:
+                return f.read()
+        except OSError:
+            return ""
+
+    def probe_entry(self, identifier):
+        found = [p for p in self.result["probes"] if p["id"] == identifier]
+        self.assertEqual(len(found), 1, self.result)
+        return found[0]
+
+    def golden_file(self, identifier, held=False, worktree=None):
+        return os.path.join(worktree or self.root, self.golden(identifier, held))
+
+    def read(self, path):
+        with open(path, "rb") as f:
+            return f.read()
+
+    def lines(self, name):
+        try:
+            with open(os.path.join(self.state, name)) as f:
+                return [json.loads(line) for line in f]
+        except FileNotFoundError:
+            return []
+
+    def sent(self):
+        """How many times a tree was put on the Mac."""
+        return len([c for c in self.lines("ssh.jsonl") if "tar -xf - -C tree" in c["command"]])
+
+    def wait_for(self, condition, what, seconds=60):
+        deadline = time.monotonic() + seconds
+        while not condition():
+            if time.monotonic() > deadline:
+                self.fail("%s did not happen within %ds\n%s" % (what, seconds, self.daemon_log()))
+            time.sleep(0.1)
+
+    def queued(self):
+        return sorted(name for name in os.listdir(os.path.join(self.main, "oracle", "queue")) if name.endswith(".json"))
+
+    def files(self, top, suffix):
+        found = []
+        for base, _, names in os.walk(top):
+            found.extend(os.path.join(base, name) for name in names if name.lower().endswith(suffix))
+        return sorted(found)
+
+    def cache_entry(self, identifier, source, environment, held=False):
+        """The entry's path, by the formula of oracle/README.md ("Cache")."""
+        key = digest(json.dumps([1, identifier, source, environment]).encode())
+        directory = os.path.join("conformance", "goldens", "_" + HELD) if held else "results"
+        return os.path.join(self.main, "oracle", "cache", directory, key + ".json")
+
+    def manual_job(self, job):
+        """Queues a job as written and has the daemon started by a ping; returns the job's result."""
+        queue = os.path.join(self.main, "oracle", "queue")
+        os.makedirs(queue, exist_ok=True)
+        with open(os.path.join(queue, job["id"] + ".json"), "w") as f:
+            json.dump(job, f)
+        self.assertEqual(self.ask("--kind", "ping"), 0, self.stderr)
+        with open(os.path.join(self.main, "oracle", "results", job["id"] + ".json")) as f:
+            return json.load(f)
+
+    def fake_run(self, report, status, script=""):
+        """Replaces the worktree's oracle/run.sh by one that prints this report."""
+        report = dict({"report": 1, "error": None, "exit": status, "oracle_env_sha256": None, "probes": []}, **report)
+        path = os.path.join(self.root, "oracle", "run.sh")
+        with open(path, "w") as f:
+            f.write("#!/bin/bash\n%s\ncat <<'NASHI_EOF'\n%s\nNASHI_EOF\nexit %d\n" % (script, json.dumps(report), status))
+        os.chmod(path, 0o755)
+
+
+class Goldens(DaemonCase):
+    def test_goldens_of_both_sets_are_written_into_the_worktree_that_asked(self):
+        a = self.probe("Foundation/Data/count")
+        b = self.probe("Foundation/Data/kept", held=True)
+        self.probe("Foundation/Data/not_asked")
+        self.assertEqual(self.ask(b, a), 0, self.stderr + self.daemon_log())
+        environment = digest(self.read(os.path.join(self.root, "oracle", "ORACLE_ENV.json")))
+        self.assertEqual(self.result["ok"], True)
+        self.assertEqual(self.result["exit"], 0)
+        self.assertIsNone(self.result["error"])
+        self.assertEqual(self.result["result"], 1)
+        self.assertEqual(self.result["kind"], "run")
+        self.assertEqual(self.result["oracle_env_sha256"], environment)
+        self.assertEqual([p["id"] for p in self.result["probes"]], [a, b])
+        for identifier, held in ((a, False), (b, True)):
+            self.assertEqual(self.read(self.golden_file(identifier, held)), document(identifier, self.sources[identifier], 1))
+            self.assertEqual(self.probe_entry(identifier), {
+                "id": identifier, "holdout": held, "source_sha256": self.sources[identifier], "status": "golden", "detail": "",
+                "cached": False, "screenshots": [], "golden": self.golden(identifier, held)})
+        self.assertEqual(self.files(os.path.join(self.root, "conformance", "goldens"), ".json"),
+                         sorted([self.golden_file(a), self.golden_file(b, True)]))
+        self.assertFalse(os.path.exists(os.path.join(self.main, "conformance", "goldens")))
+        self.assertFalse(os.path.exists(os.path.join(self.root, "conformance", "quarantine.txt")))
+
+    def test_the_mac_gets_the_sources_of_the_worktree_and_keeps_no_golden(self):
+        a = self.probe("Foundation/Data/count")
+        self.assertFalse(os.path.exists(os.path.join(self.main, "conformance", "probes", a + ".swift")))
+        self.assertEqual(self.ask(a), 0, self.stderr + self.daemon_log())
+        self.assertEqual(digest(self.read(os.path.join(self.mac, "tree", "conformance", "probes", a + ".swift"))), self.sources[a])
+        self.assertEqual({c["host"] for c in self.lines("ssh.jsonl")}, {"fake-mac"})
+        self.assertFalse(os.path.exists(os.path.join(self.mac, "out")))
+        self.assertFalse(os.path.exists(os.path.join(self.mac, "work", "shots")))
+
+    def test_there_is_one_queue_and_one_daemon_for_all_worktrees(self):
+        a = self.probe("Foundation/Data/count")
+        other = self.worktree("shard-1")
+        self.assertEqual(self.ask(a), 0, self.stderr + self.daemon_log())
+        with open(os.path.join(self.main, "harness", "state", "oracle.lock")) as f:
+            first = int(f.read())
+        self.assertEqual(self.ask("--kind", "ping", worktree=other), 0, self.stderr)
+        with open(os.path.join(self.main, "harness", "state", "oracle.lock")) as f:
+            self.assertEqual(int(f.read()), first)
+        os.kill(first, 0)
+        self.assertEqual(len(os.listdir(os.path.join(self.main, "oracle", "results"))), 2)
+        for worktree in (self.root, other):
+            self.assertFalse(os.path.exists(os.path.join(worktree, "oracle", "results")))
+            self.assertFalse(os.path.exists(os.path.join(worktree, "harness", "state")))
+            self.assertEqual(os.listdir(os.path.join(worktree, "oracle")).count("queue"), 0)
+
+    def test_a_quarantined_probe_gets_a_line_and_no_golden(self):
+        a = self.probe("Foundation/Data/count")
+        q = self.probe("Foundation/Data/unstable")
+        self.machine["probes"] = {q: {"values": [1, 2, 1]}}
+        self.assertEqual(self.ask(a, q), 1, self.stderr + self.daemon_log())
+        self.assertEqual(self.result["ok"], False)
+        self.assertEqual(self.probe_entry(q)["status"], "quarantined")
+        self.assertNotIn("golden", self.probe_entry(q))
+        self.assertEqual(self.read(os.path.join(self.root, "conformance", "quarantine.txt")).decode(), "%s oracle: 3 runs did not agree\n" % q)
+        self.assertFalse(os.path.lexists(self.golden_file(q)))
+        self.assertEqual(self.read(self.golden_file(a)), document(a, self.sources[a], 1))
+
+    def test_a_build_error_a_crash_and_a_timeout_come_back_with_their_logs(self):
+        b = self.probe("Foundation/Data/wrong_name")
+        c = self.probe("Foundation/Data/crashes")
+        t = self.probe("Foundation/Data/hangs")
+        self.machine["build_errors"] = {b: "cannot find 'y' in scope"}
+        self.machine["probes"] = {c: {"crash_on": [1]}, t: {"timeout_on": [1]}}
+        self.assertEqual(self.ask(b, c, t), 1, self.stderr + self.daemon_log())
+        self.assertEqual({p["id"]: p["status"] for p in self.result["probes"]}, {b: "build_error", c: "crash", t: "timeout"})
+        self.assertIn("cannot find 'y' in scope", self.probe_entry(b)["detail"])
+        self.assertIn("boom in %s" % c, self.probe_entry(c)["detail"])
+        self.assertEqual(self.files(os.path.join(self.root, "conformance"), ".json"), [])
+
+    def test_a_disagreeing_environment_stops_the_job_with_status_3(self):
+        a = self.probe("Foundation/Data/count")
+        self.machine["xcodebuild"] = "Xcode 26.4\nBuild version 17E100"
+        self.assertEqual(self.ask(a), 3, self.stderr + self.daemon_log())
+        self.assertEqual(self.result["exit"], 3)
+        self.assertIn("26.4", self.result["error"])
+        self.assertEqual(self.probe_entry(a)["status"], "error")
+        self.assertFalse(os.path.lexists(self.golden_file(a)))
+        self.assertEqual(self.launches(), [])
+        self.machine = json.loads(json.dumps(test_run.MACHINE))
+        self.assertEqual(self.ask(a), 0, self.stderr + self.daemon_log())
+        self.assertEqual(self.probe_entry(a)["cached"], False)
+        self.assertEqual(len(self.launches()), 3)
+
+
+class Cache(DaemonCase):
+    def test_the_same_source_in_the_same_environment_is_not_run_twice(self):
+        a = self.probe("Foundation/Data/count")
+        b = self.probe("Foundation/Data/kept", held=True)
+        self.assertEqual(self.ask(a, b), 0, self.stderr + self.daemon_log())
+        self.assertEqual((self.sent(), len(self.launches())), (1, 3))
+        os.remove(self.golden_file(a))
+        c = self.probe("Foundation/Data/later")
+        self.assertEqual(self.ask(a, b, c), 0, self.stderr + self.daemon_log())
+        self.assertEqual({p["id"]: p["cached"] for p in self.result["probes"]}, {a: True, b: True, c: False})
+        self.assertEqual(self.probe_entry(a)["golden"], self.golden(a))
+        self.assertEqual(self.read(self.golden_file(a)), document(a, self.sources[a], 1))
+        with open(os.path.join(self.state, "counts.json")) as f:
+            self.assertEqual(json.load(f), {a: 3, b: 3, c: 3})
+        self.assertEqual(self.read(os.path.join(self.mac, "tree", "oracle", "job-ids.txt")).decode(), c + "\n")
+        self.assertEqual(self.ask(a, b, c), 0, self.stderr + self.daemon_log())
+        self.assertEqual((self.sent(), len(self.launches())), (2, 6))
+
+    def test_a_cached_result_is_written_into_another_worktree_that_asks(self):
+        a = self.probe("Foundation/Data/count")
+        q = self.probe("Foundation/Data/unstable")
+        self.machine["probes"] = {q: {"values": [1, 2, 1]}}
+        self.assertEqual(self.ask(a, q), 1, self.stderr + self.daemon_log())
+        other = self.worktree("shard-1")
+        for identifier in (a, q):
+            path = os.path.join(other, "conformance", "probes", identifier + ".swift")
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            shutil.copy(os.path.join(self.root, "conformance", "probes", identifier + ".swift"), path)
+        with open(os.path.join(other, "conformance", "quarantine.txt"), "w") as f:
+            f.write("# kept\n")
+        self.assertEqual(self.ask(q, a, worktree=other), 1, self.stderr + self.daemon_log())
+        self.assertEqual({p["id"]: (p["status"], p["cached"]) for p in self.result["probes"]}, {a: ("golden", True), q: ("quarantined", True)})
+        self.assertEqual(self.read(self.golden_file(a, worktree=other)), document(a, self.sources[a], 1))
+        self.assertEqual(self.read(os.path.join(other, "conformance", "quarantine.txt")).decode(), "# kept\n%s oracle: 3 runs did not agree\n" % q)
+        self.assertEqual((self.sent(), len(self.launches())), (1, 3))
+
+    def test_a_build_error_is_cached_too(self):
+        b = self.probe("Foundation/Data/wrong_name")
+        self.machine["build_errors"] = {b: "cannot find 'y' in scope"}
+        self.assertEqual(self.ask(b), 1, self.stderr + self.daemon_log())
+        builds = len(self.builds())
+        self.assertEqual(self.ask(b), 1, self.stderr + self.daemon_log())
+        self.assertEqual((self.probe_entry(b)["status"], self.probe_entry(b)["cached"]), ("build_error", True))
+        self.assertIn("cannot find 'y' in scope", self.probe_entry(b)["detail"])
+        self.assertEqual((self.sent(), len(self.builds())), (1, builds))
+
+    def test_another_source_or_another_environment_is_run_again(self):
+        a = self.probe("Foundation/Data/count")
+        self.assertEqual(self.ask(a), 0, self.stderr + self.daemon_log())
+        first = self.sources[a]
+        source = self.read(os.path.join(self.root, "conformance", "probes", a + ".swift")) + b"// changed\n"
+        self.write("conformance/probes/%s.swift" % a, source)
+        self.assertEqual(self.ask(a), 0, self.stderr + self.daemon_log())
+        self.assertNotEqual(digest(source), first)
+        self.assertEqual((self.probe_entry(a)["cached"], self.probe_entry(a)["source_sha256"]), (False, digest(source)))
+        self.assertEqual(self.read(self.golden_file(a)), document(a, digest(source), 1))
+        self.assertEqual(len(self.launches()), 6)
+        before = self.result["oracle_env_sha256"]
+        self.pin["pinned_on"] = "2026-12-01"
+        environment = self.write_pin()
+        self.assertNotEqual(environment, before)
+        self.assertEqual(self.ask(a), 0, self.stderr + self.daemon_log())
+        self.assertEqual((self.probe_entry(a)["cached"], self.result["oracle_env_sha256"]), (False, environment))
+        self.assertEqual(len(self.launches()), 9)
+
+    def test_an_entry_is_where_and_what_the_readme_says(self):
+        a = self.probe("Foundation/Data/count")
+        b = self.probe("Foundation/Data/kept", held=True)
+        self.assertEqual(self.ask(a, b), 0, self.stderr + self.daemon_log())
+        environment = self.result["oracle_env_sha256"]
+        paths = [self.cache_entry(a, self.sources[a], environment), self.cache_entry(b, self.sources[b], environment, held=True)]
+        self.assertEqual(self.files(os.path.join(self.main, "oracle", "cache"), ""), sorted(paths))
+        for path, identifier, held in ((paths[0], a, False), (paths[1], b, True)):
+            self.assertEqual(json.loads(self.read(path)), {
+                "cache": 1, "detail": "", "document": document(identifier, self.sources[identifier], 1).decode(), "holdout": held,
+                "id": identifier, "oracle_env_sha256": environment, "screenshots": [], "source_sha256": self.sources[identifier], "status": "golden"})
+
+    def test_an_entry_that_cannot_be_used_fails_its_probe_and_is_not_run_over(self):
+        a = self.probe("Foundation/Data/count")
+        b = self.probe("Foundation/Data/other")
+        self.assertEqual(self.ask(a, b), 0, self.stderr + self.daemon_log())
+        environment = self.result["oracle_env_sha256"]
+        path = self.cache_entry(a, self.sources[a], environment)
+        good = self.read(path)
+        entry = json.loads(good)
+
+        def garbage():
+            with open(path, "w") as f:
+                f.write("{")
+
+        def link():
+            os.symlink(self.cache_entry(b, self.sources[b], environment), path)
+
+        def directory():
+            os.mkdir(path)
+
+        def of_another_probe():
+            shutil.copy(self.cache_entry(b, self.sources[b], environment), path)
+
+        def of_another_document():
+            with open(path, "w") as f:
+                json.dump(dict(entry, document=document(a, "0" * 64, 1).decode()), f)
+
+        def of_a_status_the_cache_does_not_hold():
+            with open(path, "w") as f:
+                json.dump(dict(entry, status="error"), f)
+
+        for spoil in (garbage, link, directory, of_another_probe, of_another_document, of_a_status_the_cache_does_not_hold):
+            with self.subTest(spoil.__name__):
+                os.remove(path)
+                os.remove(self.golden_file(a))
+                spoil()
+                self.assertEqual(self.ask(a), 4, self.stderr + self.daemon_log())
+                self.assertEqual(self.probe_entry(a)["status"], "error")
+                self.assertRegex(self.probe_entry(a)["detail"], r"remove oracle/cache/results/[0-9a-f]{64}\.json to run the probe again")
+                self.assertFalse(os.path.lexists(self.golden_file(a)))
+                self.assertEqual(self.sent(), 1)
+                if os.path.isdir(path) and not os.path.islink(path):
+                    os.rmdir(path)
+                    with open(path, "wb") as f:
+                        f.write(good)
+                with open(self.golden_file(a), "wb") as f:
+                    f.write(b"placeholder for the next round\n")
+        os.remove(path)
+        with open(path, "wb") as f:
+            f.write(good)
+        self.assertEqual(self.ask(a), 0, self.stderr + self.daemon_log())
+        self.assertEqual(self.read(self.golden_file(a)), document(a, self.sources[a], 1))
+
+    def test_a_golden_that_cannot_be_written_is_an_error_and_is_written_when_asked_again(self):
+        a = self.probe("Foundation/Data/count")
+        with open(os.path.join(self.root, "conformance", "goldens"), "w") as f:
+            f.write("in the way\n")
+        self.assertEqual(self.ask(a), 4, self.stderr + self.daemon_log())
+        self.assertEqual(self.probe_entry(a)["status"], "error")
+        self.assertIn("the golden cannot be written", self.probe_entry(a)["detail"])
+        self.assertNotIn("golden", self.probe_entry(a))
+        self.assertEqual(self.read(os.path.join(self.root, "conformance", "goldens")), b"in the way\n")
+        os.remove(os.path.join(self.root, "conformance", "goldens"))
+        # What the Mac observed is kept; only the write into the worktree is done again.
+        self.assertEqual(self.ask(a), 0, self.stderr + self.daemon_log())
+        self.assertEqual(self.probe_entry(a)["cached"], True)
+        self.assertEqual(self.read(self.golden_file(a)), document(a, self.sources[a], 1))
+        self.assertEqual(len(self.launches()), 3)
+
+    def test_no_golden_is_written_when_the_quarantine_list_cannot_be(self):
+        a = self.probe("Foundation/Data/count")
+        q = self.probe("Foundation/Data/unstable")
+        self.machine["probes"] = {q: {"values": [1, 2, 1]}}
+        elsewhere = os.path.join(self.tmp, "elsewhere.txt")
+        with open(elsewhere, "w") as f:
+            f.write("")
+        os.symlink(elsewhere, os.path.join(self.root, "conformance", "quarantine.txt"))
+        self.assertEqual(self.ask(a, q), 4, self.stderr + self.daemon_log())
+        self.assertEqual({p["id"]: p["status"] for p in self.result["probes"]}, {a: "error", q: "error"})
+        self.assertIn("quarantine list cannot be appended to", self.probe_entry(a)["detail"])
+        self.assertFalse(os.path.lexists(self.golden_file(a)))
+        self.assertEqual(self.read(elsewhere), b"")
+
+
+class Screenshots(DaemonCase):
+    def setUp(self):
+        super().setUp()
+        self.a = self.probe("UIKit/UIView/shot")
+        self.machine["probes"] = {self.a: {"screenshots": ["main", "detail.v2"]}}
+
+    def keys(self, environment):
+        return ["shots/mac/%s/%s/%s/%s.png" % (environment, self.a, self.sources[self.a], key) for key in ("main", "detail.v2")]
+
+    def bucket(self, key):
+        return os.path.join(self.state, "bucket", key)
+
+    def images_outside_the_bucket(self):
+        return self.files(self.main, ".png") + self.files(self.mac, ".png") + self.files(os.path.join(self.tmp, "home"), ".png")
+
+    def test_screenshots_go_to_the_bucket_under_the_key_of_the_prompt_and_nowhere_else(self):
+        self.assertEqual(self.ask(self.a), 0, self.stderr + self.daemon_log())
+        keys = self.keys(self.result["oracle_env_sha256"])
+        self.assertEqual(self.probe_entry(self.a)["screenshots"], keys)
+        self.assertEqual(self.read(self.bucket(keys[0])), PNG + b"main run 1")
+        self.assertEqual(self.read(self.bucket(keys[1])), PNG + b"detail.v2 run 1")
+        self.assertEqual(self.files(os.path.join(self.state, "bucket"), ""), sorted(self.bucket(key) for key in keys))
+        self.assertEqual(self.images_outside_the_bucket(), [])
+        self.assertEqual(os.listdir(os.path.join(self.main, "oracle", "cache", "conformance", HELD, "scratch")), [])
+        self.assertEqual(self.read(self.golden_file(self.a)), document(self.a, self.sources[self.a], 1, ["main", "detail.v2"]))
+        self.assertEqual(self.ask(self.a), 0, self.stderr + self.daemon_log())
+        self.assertEqual((self.probe_entry(self.a)["cached"], self.probe_entry(self.a)["screenshots"]), (True, keys))
+        self.assertEqual(len([c for c in self.lines("r2.jsonl") if c[0] == "put"]), 2)
+
+    def test_a_key_that_is_in_the_bucket_is_not_uploaded_again(self):
+        environment = digest(self.read(os.path.join(self.root, "oracle", "ORACLE_ENV.json")))
+        keys = self.keys(environment)
+        os.makedirs(os.path.dirname(self.bucket(keys[0])))
+        with open(self.bucket(keys[0]), "wb") as f:
+            f.write(b"there already")
+        self.assertEqual(self.ask(self.a), 0, self.stderr + self.daemon_log())
+        self.assertEqual(self.read(self.bucket(keys[0])), b"there already")
+        self.assertEqual([c[2] for c in self.lines("r2.jsonl") if c[0] == "put"], [keys[1]])
+        self.assertEqual(self.probe_entry(self.a)["screenshots"], keys)
+
+    def test_a_failed_upload_fails_the_job_keeps_no_image_and_is_captured_again(self):
+        with open(os.path.join(self.state, "r2.json"), "w") as f:
+            json.dump({"put_fails": True}, f)
+        self.assertEqual(self.ask(self.a), 4, self.stderr + self.daemon_log())
+        entry = self.probe_entry(self.a)
+        self.assertEqual((entry["status"], entry["screenshots"]), ("golden", []))
+        self.assertIn("lifecycle rule could not be confirmed", entry["screenshot_error"])
+        self.assertEqual(self.read(self.golden_file(self.a)), document(self.a, self.sources[self.a], 1, ["main", "detail.v2"]))
+        self.assertEqual(self.images_outside_the_bucket(), [])
+        self.assertFalse(os.path.exists(os.path.join(self.state, "bucket")))
+        os.remove(os.path.join(self.state, "r2.json"))
+        self.assertEqual(self.ask(self.a), 0, self.stderr + self.daemon_log())
+        self.assertEqual((self.probe_entry(self.a)["cached"], len(self.launches())), (False, 6))
+        self.assertEqual(self.probe_entry(self.a)["screenshots"], self.keys(self.result["oracle_env_sha256"]))
+        self.assertNotIn("screenshot_error", self.probe_entry(self.a))
+        self.assertEqual(self.images_outside_the_bucket(), [])
+
+
+class Requests(DaemonCase):
+    def assert_refused(self, status, pattern):
+        self.assertEqual(self.result["exit"], status, self.result)
+        self.assertEqual(self.result["ok"], False)
+        self.assertRegex(self.result["error"], pattern)
+        self.assertEqual(self.result["probes"], [])
+        self.assertEqual(self.sent(), 0)
+        self.assertEqual(self.files(os.path.join(self.root, "conformance"), ".json"), [])
+
+    def test_ids_that_cannot_be_used_are_refused_with_status_2(self):
+        a = self.probe("Foundation/Data/count")
+        both = self.probe("Foundation/Data/both")
+        self.probe("Foundation/Data/both", held=True)
+        for ids, pattern in (((a, "Foundation/Data/absent"), r"no probe of the worktree has the id Foundation/Data/absent"),
+                             ((a, "Foundation/count"), r"'Foundation/count' is not a probe id"),
+                             ((a, "Foundation/Data/../count"), r"is not a probe id"),
+                             ((a, a), r"the probe Foundation/Data/count was asked for twice"),
+                             ((both,), r"both sets have a probe with the id Foundation/Data/both")):
+            with self.subTest(ids=ids):
+                self.assertEqual(self.ask(*ids), 2, self.stderr + self.daemon_log())
+                self.assert_refused(2, pattern)
+
+    def test_a_job_of_no_worktree_of_this_repository_is_refused(self):
+        a = self.probe("Foundation/Data/count")
+        elsewhere = os.path.join(self.tmp, "elsewhere")
+        shutil.copytree(self.root, elsewhere, symlinks=True)
+        for number, (job, pattern) in enumerate((
+                ({"probes": [a], "worktree": elsewhere}, r"is not a worktree of this repository"),
+                ({"probes": [a]}, r"does not name the worktree"),
+                ({"probes": [a], "worktree": ".worktrees/shard-0"}, r"does not name the worktree"),
+                ({"probes": [], "worktree": self.root}, r"names no probe"),
+                ({"probes": a, "worktree": self.root}, r"names no probe"),
+                ({"probes": [7], "worktree": self.root}, r"is not a probe id"))):
+            with self.subTest(job=job):
+                self.result = self.manual_job(dict(job, id="000-manual-%d" % number, kind="run"))
+                self.assert_refused(2, pattern)
+                self.assertEqual(self.files(os.path.join(elsewhere, "conformance"), ".json"), [])
+
+    def test_an_entry_that_is_not_a_file_refuses_the_job_before_anything_is_sent(self):
+        a = self.probe("Foundation/Data/count")
+        secret = os.path.join(self.tmp, "secret.swift")
+        with open(secret, "w") as f:
+            f.write("// not of the worktree\n")
+        link = os.path.join(self.root, "conformance", "probes", "Foundation", "Data", "linked.swift")
+        held = os.path.join(self.root, "conformance", HELD, "Foundation", "Data", "hidden_name.swift")
+        fifo = os.path.join(self.root, "api-docs", "Pipe.json")
+        tree = os.path.join(self.root, "conformance", "fonts")
+
+        def font_tree_is_a_link():
+            os.rename(tree, tree + ".real")
+            os.symlink(tree + ".real", tree)
+
+        def undo_font_tree():
+            os.remove(tree)
+            os.rename(tree + ".real", tree)
+
+        os.makedirs(os.path.dirname(held))
+        for make, undo, pattern, absent in (
+                (lambda: os.symlink(secret, link), lambda: os.remove(link), r"conformance/probes/Foundation/Data/linked\.swift is neither a regular file nor a directory", "secret"),
+                (lambda: os.symlink(secret, held), lambda: os.remove(held), r"conformance/%s/Foundation/Data/\.\.\. is neither" % HELD, "hidden_name"),
+                (lambda: os.mkfifo(fifo), lambda: os.remove(fifo), r"api-docs/Pipe\.json is neither", "secret"),
+                (font_tree_is_a_link, undo_font_tree, r"conformance/fonts cannot be read|conformance/fonts is n", "secret"),
+                (lambda: os.remove(os.path.join(self.root, "tools", "gen-registry")), lambda: None, r"tools/gen-registry cannot be read in the worktree", "secret")):
+            with self.subTest(pattern=pattern):
+                make()
+                self.assertEqual(self.ask(a), 2, self.stderr + self.daemon_log())
+                self.assert_refused(2, pattern)
+                self.assertNotIn(absent, self.result["error"])
+                undo()
+
+    def test_a_name_that_starts_with_a_dot_is_not_sent(self):
+        a = self.probe("Foundation/Data/count")
+        self.write("conformance/probes/Foundation/Data/.draft.swift", b"// not a probe\n")
+        os.symlink("/dev/null", os.path.join(self.root, "api-docs", ".link"))
+        self.assertEqual(self.ask(a), 0, self.stderr + self.daemon_log())
+        self.assertEqual(sorted(os.listdir(os.path.join(self.mac, "tree", "conformance", "probes", "Foundation", "Data"))), ["count.swift"])
+        self.assertEqual(sorted(os.listdir(os.path.join(self.mac, "tree", "api-docs"))), ["UIKit.json"])
+
+    def test_a_timeout_that_is_not_a_time_is_a_usage_error(self):
+        a = self.probe("Foundation/Data/count")
+        for value in ("nan", "inf", "0", "-1", "soon"):
+            with self.subTest(value=value):
+                done = subprocess.run([os.path.join(self.root, "harness", "oracle-request"), "--timeout", value, a], cwd=self.root,
+                                      stdin=subprocess.DEVNULL, capture_output=True, env=self.environment, timeout=60)
+                self.assertEqual(done.returncode, 2)
+                self.assertIn(b"not a number of seconds above 0", done.stderr)
+        self.assertFalse(os.path.exists(os.path.join(self.main, "oracle", "queue")))
+
+    def test_a_request_outside_a_repository_fails_with_its_own_status(self):
+        outside = os.path.join(self.tmp, "outside", "harness")
+        os.makedirs(outside)
+        shutil.copy(os.path.join(REPO, "harness", "oracle-request"), outside)
+        done = subprocess.run([os.path.join(outside, "oracle-request"), "--kind", "ping"], cwd=outside, stdin=subprocess.DEVNULL,
+                              capture_output=True, env=self.environment, timeout=60)
+        self.assertEqual(done.returncode, 5)
+        self.assertIn(b"oracle-request: RuntimeError: git rev-parse", done.stderr)
+        self.assertEqual(done.stdout, b"")
+
+
+class TheMac(DaemonCase):
+    def test_while_the_mac_is_unreachable_the_job_stays_queued_and_runs_when_it_returns(self):
+        a = self.probe("Foundation/Data/count")
+        with open(os.path.join(self.state, "ssh.json"), "w") as f:
+            json.dump({"unreachable": True}, f)
+        self.assertEqual(self.ask(a, timeout=3), 6, self.stderr + self.daemon_log())
+        self.assertEqual((self.result["ok"], self.result["queued"]), (False, True))
+        self.assertEqual(self.queued(), [self.result["id"] + ".json"])
+        marker = os.path.join(self.main, "harness", "state", "oracle-unreachable-since")
+        self.assertIn("Connection refused", self.read(marker).decode())
+        self.assertFalse(os.path.lexists(self.golden_file(a)))
+        os.remove(os.path.join(self.state, "ssh.json"))
+        self.wait_for(lambda: not self.queued(), "the queued job")
+        self.assertEqual(self.read(self.golden_file(a)), document(a, self.sources[a], 1))
+        self.assertFalse(os.path.exists(marker))
+        with open(os.path.join(self.main, "oracle", "results", self.result["id"] + ".json")) as f:
+            self.assertEqual(json.load(f)["exit"], 0)
+
+    def test_a_run_that_is_still_going_on_the_mac_makes_the_job_wait(self):
+        a = self.probe("Foundation/Data/count")
+        os.makedirs(self.mac)
+        earlier = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(300)", "tree/oracle/OracleHost/run.py"])
+        self.addCleanup(self.end, earlier)
+        with open(os.path.join(self.mac, "run.pid"), "w") as f:
+            f.write("%d\n" % earlier.pid)
+        self.assertEqual(self.ask(a, timeout=3), 6, self.stderr + self.daemon_log())
+        self.assertEqual(self.sent(), 0)
+        self.assertFalse(os.path.exists(os.path.join(self.main, "harness", "state", "oracle-unreachable-since")))
+        earlier.kill()
+        earlier.wait()
+        self.wait_for(lambda: not self.queued(), "the queued job")
+        self.assertEqual(self.read(self.golden_file(a)), document(a, self.sources[a], 1))
+
+    def test_a_process_id_left_behind_that_is_no_run_does_not_hold_the_job(self):
+        a = self.probe("Foundation/Data/count")
+        os.makedirs(self.mac)
+        other = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(300)"])
+        self.addCleanup(self.end, other)
+        for content in ("%d\n" % other.pid, "not a number\n", "1; touch %s\n" % os.path.join(self.tmp, "injected")):
+            with self.subTest(content=content):
+                with open(os.path.join(self.mac, "run.pid"), "w") as f:
+                    f.write(content)
+                os.path.lexists(self.golden_file(a)) and os.remove(self.golden_file(a))
+                self.assertEqual(self.ask(a), 0, self.stderr + self.daemon_log())
+                self.assertEqual(self.read(self.golden_file(a)), document(a, self.sources[a], 1))
+        self.assertFalse(os.path.exists(os.path.join(self.tmp, "injected")))
+
+    def test_a_report_of_another_source_makes_no_golden(self):
+        a = self.probe("Foundation/Data/count")
+        other = "0" * 64
+        place = "out/" + self.golden(a)
+        self.fake_run({"probes": [{"id": a, "holdout": False, "source_sha256": other, "status": "golden", "detail": "", "screenshots": [], "golden": self.golden(a)}]},
+                      0, "mkdir -p %s && echo %s | base64 -d > %s" % (os.path.dirname(place), base64.b64encode(document(a, other, 1)).decode(), place))
+        self.assertEqual(self.ask(a), 4, self.stderr + self.daemon_log())
+        self.assertEqual(self.probe_entry(a)["status"], "error")
+        self.assertIn("another source", self.probe_entry(a)["detail"])
+        self.assertFalse(os.path.lexists(self.golden_file(a)))
+        self.assertEqual(self.files(os.path.join(self.main, "oracle", "cache"), ""), [])
+
+    def test_a_golden_that_did_not_come_back_or_is_not_the_probes_document_makes_no_golden(self):
+        a = self.probe("Foundation/Data/count")
+        place = "out/" + self.golden(a)
+        entry = {"id": a, "holdout": False, "source_sha256": self.sources[a], "status": "golden", "detail": "", "screenshots": [], "golden": self.golden(a)}
+        for script, report, pattern in (
+                ("", entry, r"the golden did not come back from the Mac"),
+                ("mkdir -p %s && echo '{}' > %s" % (os.path.dirname(place), place), entry, r"the result document is of the probe None"),
+                ("mkdir -p %s && ln -s /etc/hostname %s" % (os.path.dirname(place), place), entry, r"came back as something other than a file"),
+                ("", dict(entry, golden="conformance/goldens/Foundation/Data/other.json"), r"names another place for the golden"),
+                ("", dict(entry, holdout=True), r"another source or another set"),
+                ("", dict(entry, status="build_error", detail="of another source", source_sha256="0" * 64), r"another source or another set"),
+                ("", dict(entry, status="fine"), r"not one the run documents"),
+                ("", dict(entry, status="crash", screenshots=["shots/%s/../../x.png" % a]), r"not shots/<id>/<key>\.png"),
+                ("", dict(entry, id="Foundation/Data/other"), r"does not have the probe")):
+            with self.subTest(pattern=pattern):
+                self.fake_run({"probes": [report]}, 0, script)
+                self.assertEqual(self.ask(a), 4, self.stderr + self.daemon_log())
+                detail = self.probe_entry(a).get("screenshot_error") or self.probe_entry(a)["detail"]
+                self.assertRegex(detail, pattern)
+                self.assertNotIn("golden", self.probe_entry(a))
+                self.assertFalse(os.path.lexists(self.golden_file(a)))
+                self.assertEqual(self.files(os.path.join(self.main, "oracle", "cache"), ""), [])
+
+    def test_a_run_without_a_report_of_its_status_is_a_failed_run(self):
+        a = self.probe("Foundation/Data/count")
+        path = os.path.join(self.root, "oracle", "run.sh")
+        for body, pattern in (("echo 'not a report'; echo 'the reason' >&2; exit 0", r"ended with status 0 and the report of the run is not JSON[^\n]*:\nthe reason"),
+                              ("exit 9", r"ended with status 9"),
+                              ("echo '{\"report\": 1, \"exit\": 0, \"error\": null, \"probes\": []}'; exit 1", r"ended with status 1 and the report of the run is not a report of version 1 with the status of the run"),
+                              ("echo '{\"report\": 2, \"exit\": 0, \"error\": null, \"probes\": []}'; exit 0", r"not a report of version 1")):
+            with self.subTest(body=body):
+                with open(path, "w") as f:
+                    f.write("#!/bin/bash\n%s\n" % body)
+                self.assertEqual(self.ask(a), 4, self.stderr + self.daemon_log())
+                self.assertEqual(self.result["exit"], 4)
+                self.assertRegex(self.result["error"], pattern)
+                self.assertFalse(os.path.lexists(self.golden_file(a)))
+
+    def test_a_report_of_another_environment_or_with_a_probe_twice_is_a_failed_run(self):
+        a = self.probe("Foundation/Data/count")
+        entry = {"id": a, "holdout": False, "source_sha256": self.sources[a], "status": "crash", "detail": "", "screenshots": []}
+        for report, pattern in (({"oracle_env_sha256": "0" * 64, "probes": [entry]}, r"another ORACLE_ENV\.json than the one sent"),
+                                ({"probes": [entry, entry]}, r"a probe twice"),
+                                ({"probes": ["text"]}, r"an entry that is not a probe")):
+            with self.subTest(pattern=pattern):
+                self.fake_run(report, 1)
+                self.assertEqual(self.ask(a), 4, self.stderr + self.daemon_log())
+                self.assertRegex(self.result["error"], pattern)
+                self.assertEqual(self.result["probes"], [])
+                self.assertEqual(self.files(os.path.join(self.main, "oracle", "cache"), ""), [])
+        self.fake_run({"probes": [entry]}, 1)
+        self.assertEqual(self.ask(a), 1, self.stderr + self.daemon_log())
+        self.assertEqual(self.probe_entry(a)["status"], "crash")
+
+    def test_the_ping_still_goes_through_the_one_gateway(self):
+        self.assertEqual(self.ask("--kind", "ping"), 0, self.stderr + self.daemon_log())
+        self.assertEqual(self.result["kind"], "ping")
+        with open(os.path.join(self.state, "ssh.json"), "w") as f:
+            json.dump({"unreachable": True}, f)
+        self.assertEqual(self.ask("--kind", "ping", timeout=2), 6, self.stderr)
+        self.assertEqual((self.result["queued"], self.queued()), (False, []))
+
+
+class Units(unittest.TestCase):
+    """The parts of the daemon that no stand-in Mac can be made to show in a short test."""
+
+    def setUp(self):
+        loader = importlib.machinery.SourceFileLoader("nashi_oracle_daemon", os.path.join(REPO, "harness", "oracle-daemon"))
+        spec = importlib.util.spec_from_loader(loader.name, loader)
+        self.daemon = importlib.util.module_from_spec(spec)
+        loader.exec_module(self.daemon)
+
+    def test_a_run_that_does_not_finish_fails_and_a_silent_mac_is_unreachable(self):
+        expired = subprocess.TimeoutExpired(["ssh"], 5)
+        with unittest.mock.patch.dict(os.environ, {"ORACLE_HOST": "fake-mac", "ORACLE_REPO_DIR": "/nowhere"}), \
+                unittest.mock.patch.object(self.daemon.subprocess, "run", side_effect=expired):
+            with self.assertRaises(self.daemon.Refused) as raised:
+                self.daemon.remote_raw("true", timeout=5, timeout_fails=True)
+            self.assertEqual(raised.exception.status, 4)
+            self.assertIn("did not finish within 5s", str(raised.exception))
+            with self.assertRaises(self.daemon.Unreachable):
+                self.daemon.remote_raw("true", timeout=5)
+        self.assertFalse(issubclass(self.daemon.Refused, self.daemon.Unreachable))
+        self.assertIn("timeout_fails=True", self.source().split("def on_mac")[1].split("REMOTE_RUN")[1].split("\n")[0])
+
+    def source(self):
+        with open(os.path.join(REPO, "harness", "oracle-daemon")) as f:
+            return f.read()
+
+    def test_a_script_cannot_run_outside_the_directory_of_the_mac(self):
+        seen = []
+
+        def run(argv, **keywords):
+            seen.append(argv)
+            return subprocess.CompletedProcess(argv, 0, b"", b"")
+
+        with unittest.mock.patch.dict(os.environ, {"ORACLE_HOST": "fake-mac", "ORACLE_REPO_DIR": "/Users/x/nashi-oracle"}), \
+                unittest.mock.patch.object(self.daemon.subprocess, "run", side_effect=run):
+            self.daemon.remote_raw("a; b")
+        self.assertEqual(seen[0][-2:], ["fake-mac", "mkdir -p /Users/x/nashi-oracle && cd /Users/x/nashi-oracle && { a; b ; }"])
+        for script in (self.daemon.REMOTE_SEND, self.daemon.REMOTE_FETCH):
+            self.assertEqual([found.strip() for found in re.findall(r"rm -rf ([^&]*)", script)], [" ".join(re.findall(r"\./[a-z./]+", script))])
+            self.assertNotIn("$", script)
+
+    def test_the_retry_interval_must_be_a_time(self):
+        for value in ("nan", "inf", "0", "-3", "1e9", "soon"):
+            with self.subTest(value=value), unittest.mock.patch.dict(os.environ, {"NASHI_ORACLE_RETRY_SECONDS": value}):
+                with self.assertRaises(SystemExit) as raised:
+                    self.daemon.retry_seconds()
+                self.assertIn("NASHI_ORACLE_RETRY_SECONDS must be", str(raised.exception.code))
+        with unittest.mock.patch.dict(os.environ, {"NASHI_ORACLE_RETRY_SECONDS": "2.5"}):
+            self.assertEqual(self.daemon.retry_seconds(), 2.5)
+        environment = {k: v for k, v in os.environ.items() if k != "NASHI_ORACLE_RETRY_SECONDS"}
+        with unittest.mock.patch.dict(os.environ, environment, clear=True):
+            self.assertEqual(self.daemon.retry_seconds(), 60)
+
+
+class Contract(unittest.TestCase):
+    def setUp(self):
+        with open(os.path.join(REPO, "oracle", "README.md")) as f:
+            self.readme = f.read()
+        with open(os.path.join(REPO, "harness", "oracle-daemon")) as f:
+            self.daemon = f.read()
+        with open(os.path.join(REPO, "harness", "oracle-request")) as f:
+            self.request = f.read()
+
+    def test_make_check_runs_these_tests(self):
+        with open(os.path.join(REPO, "Makefile")) as f:
+            self.assertRegex(f.read(), r"(?m)^\tpython3 oracle/OracleHost/pytests/test_run\.py$")
+        with open(os.path.join(REPO, "oracle", "OracleHost", "pytests", "test_run.py")) as f:
+            self.assertIn('unittest.main(module=None, argv=[sys.argv[0], "__main__", "test_daemon"])', f.read())
+
+    def test_the_versions_are_those_of_the_readme(self):
+        self.assertIn("| Job and result | \"Job\", \"Result\", \"Exit statuses\" | `result` 1 |", self.readme)
+        self.assertIn("| Cache | \"Cache\" | `cache` 1 |", self.readme)
+        self.assertRegex(self.daemon, r"(?m)^RESULT_VERSION = 1$")
+        self.assertRegex(self.daemon, r"(?m)^CACHE_VERSION = 1$")
+
+    def test_the_exit_statuses_are_documented_and_those_of_the_run(self):
+        table = self.readme.split("## Exit statuses")[1].split("\n## ")[0]
+        self.assertEqual(re.findall(r"(?m)^\| (\d) \|", table), ["0", "1", "2", "3", "4", "5", "6"])
+        self.assertRegex(self.daemon, r"(?m)^EXIT_GOLDENS, EXIT_NO_GOLDEN, EXIT_UNUSABLE, EXIT_ENVIRONMENT, EXIT_FAILED = 0, 1, 2, 3, 4$")
+        self.assertRegex(self.request, r"(?m)^EXIT_REQUEST_FAILED = 5$")
+        self.assertRegex(self.request, r"(?m)^EXIT_QUEUED = 6$")
+        with open(os.path.join(REPO, "oracle", "OracleHost", "README.md")) as f:
+            run = f.read().split("## Exit statuses")[1].split("\n## ")[0]
+        self.assertEqual(re.findall(r"(?m)^\| (\d) \|", run), ["0", "1", "2", "3", "4"])
+
+    def test_the_cached_statuses_are_those_the_readme_names(self):
+        sentence = self.readme.split("## Cache")[1].split("are cached;")[0]
+        found = re.search(r"(?m)^CACHED_STATUSES = \((.*)\)$", self.daemon)
+        self.assertEqual(set(re.findall(r'"([a-z_]+)"', found.group(1))), set(re.findall(r"`([a-z_]+)`", sentence.split("The statuses")[1])))
+
+    def test_what_is_read_from_the_worktree_is_what_the_readme_lists(self):
+        found = re.search(r"(?s)^SYNCED = \((.*?)\)$", self.daemon, re.M)
+        synced = set(re.findall(r'"([^"]+)"', found.group(1)))
+        self.assertEqual(synced, {"oracle/ORACLE_ENV.json", "oracle/run.sh", "oracle/OracleHost/run.py", "oracle/OracleHost/Sources",
+                                  "tools/gen-registry", "api-docs", "conformance/ProbeKit/Sources", "conformance/probes",
+                                  "conformance/" + HELD, "conformance/fonts"})
+        step = self.readme.split("## What the daemon does")[1].split("\n2. ")[0]
+        for name in ("`oracle/ORACLE_ENV.json`", "`oracle/run.sh`", "`oracle/OracleHost/run.py` and `Sources/`", "`tools/gen-registry`",
+                     "`api-docs/`", "`conformance/ProbeKit/Sources/`", "both probe trees", "`conformance/fonts/`"):
+            self.assertIn(name, step)
+
+
+if __name__ == "__main__":
+    unittest.main()
