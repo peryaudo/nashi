@@ -37,7 +37,14 @@ while true; do
     NASHI_ROLE=supervisor claude -p --model "$MODEL" "$prompt" >> "$NASHI_STATE/cycle-$n.log" 2>&1
   else
     window="nashi-cycle-$n"
-    tmux new-window -d -n "$window" -c "$NASHI_ROOT" "NASHI_ROLE=supervisor claude --model $MODEL \"$prompt\""
+    # The session runs in its own memory-capped scope with OOMPolicy=continue: a runaway child
+    # (cycle 3 died when a test allocated 15 GiB) is killed alone and the session lives on.
+    scope=""
+    if systemd-run --user --scope -q -p MemoryMax=1G -p OOMPolicy=continue true 2>/dev/null; then
+      mem_kb=$(awk '/MemTotal/ {print $2}' /proc/meminfo)
+      scope="systemd-run --user --scope -q -p MemoryMax=$((mem_kb * 6 / 10))K -p MemorySwapMax=0 -p OOMPolicy=continue --"
+    fi
+    tmux new-window -d -n "$window" -c "$NASHI_ROOT" "NASHI_ROLE=supervisor $scope claude --model $MODEL \"$prompt\""
     waited=0
     while [ ! -f "$marker" ] && [ "$waited" -lt "$CYCLE_TIMEOUT" ]; do
       tmux list-windows -F '#{window_name}' | grep -qx "$window" || break

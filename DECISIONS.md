@@ -115,3 +115,11 @@ ADR-0002 is reserved for the means of realization adopted in M2 (PROMPT.md §9.1
 - Rationale: Nashi then distributes no patented implementation, only code that calls one if the user installed it, which keeps the Apache-2.0 distribution clean while letting apps that load HEIC work where the deployer has provided the codec.
 - Rejected alternatives: vendoring a codec under `ThirdParty/` (that is bundling); making a codec a required dependency (the build must not depend on it); relaxing the GPL prohibition for codec libraries (not what was asked).
 - `PROMPT.md` itself is not edited (§2.4 item 5); the amendment carries the change.
+
+## ADR-0013 — Cycle 3 was killed by a runaway test; sessions get their own memory scope
+
+- Date: 2026-11-24
+- Situation: Cycle 3 ended without a marker 8 minutes after it started. The kernel log shows a `python3` process in the session's tmux scope at 15 GiB resident (the machine has 15 GiB); the OOM killer took it and systemd then stopped the whole scope, including the supervisor session and its workflow. The shard's uncommitted comparator tests at that moment fed numbers such as `9e999999` and `1e99999999999999999999` to arbitrary-precision arithmetic.
+- Decision: `harness/supervisor` starts each cycle session inside `systemd-run --user --scope` with `MemoryMax` at 60% of RAM, no swap, and `OOMPolicy=continue`, so that the largest process of the session's own group is killed and the session continues. RULEBOOK R47 tells workers to bound test inputs and to run doubtful scripts through `harness/limited`. The lost cycle counts as `lost`, not as a failure of its items (PROMPT_AMENDMENTS item 17); the uncommitted work it left in shard-0 is for the next run of the same items to continue or discard.
+- Rationale: builds were already limited by `harness/limited`; ad-hoc commands of agents were not, and one of them could end a whole cycle.
+- Rejected alternatives: `ulimit -v` on the session (the Node runtime of Claude Code reserves far more address space than it uses); lowering concurrency (the cause was one process, not load).
