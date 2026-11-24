@@ -179,17 +179,8 @@ extension JSONValue {
 }
 
 extension JSONValue {
-    /// How many arrays and dictionaries may lie inside one another in a recorded value, the
-    /// outermost included. A point, size, or rectangle counts as the array it is written as.
+    /// How deeply arrays and dictionaries may be nested in a recorded value.
     static let maximumDepth = 64
-
-    /// Refuses the container `value` when `depth` containers already lie around it, whatever it
-    /// holds.
-    private static func checkNesting(of value: Any, path: String, depth: Int) throws {
-        if depth >= maximumDepth {
-            throw JSONConversionError(path: path, typeName: "\(type(of: value))", hint: "nested more than \(maximumDepth) levels deep")
-        }
-    }
 
     /// Converts a value passed to `Recorder.record`.
     ///
@@ -199,10 +190,13 @@ extension JSONValue {
     /// dictionaries with string keys of any of these, and the Foundation objects
     /// `NSNull`, `NSNumber`, `NSString`, `NSArray`, and `NSDictionary` with string keys.
     /// Everything else is an error, including sets, whose order is not defined, a dictionary that
-    /// holds a key twice or uses the key reserved for non-finite numbers, and more than
-    /// `maximumDepth` arrays and dictionaries inside one another, empty ones included.
+    /// holds a key twice or uses the key reserved for non-finite numbers, and nesting deeper than
+    /// `maximumDepth`.
     static func converting(_ value: Any?, path: String = "$", depth: Int = 0) throws -> JSONValue {
         guard let value = value else { return .null }
+        if depth > maximumDepth {
+            throw JSONConversionError(path: path, typeName: "\(type(of: value))", hint: "nested more than \(maximumDepth) levels deep")
+        }
         if type(of: value) is AnyClass {
             return try convertingObject(value, path: path, depth: depth)
         }
@@ -224,14 +218,9 @@ extension JSONValue {
         case let v as Double: return .number(v)
         case let v as Float: return .number(Double(v))
         case let v as CGFloat: return .number(Double(v))
-        case let v as CGPoint:
-            try checkNesting(of: value, path: path, depth: depth)
-            return .array([.number(Double(v.x)), .number(Double(v.y))])
-        case let v as CGSize:
-            try checkNesting(of: value, path: path, depth: depth)
-            return .array([.number(Double(v.width)), .number(Double(v.height))])
+        case let v as CGPoint: return .array([.number(Double(v.x)), .number(Double(v.y))])
+        case let v as CGSize: return .array([.number(Double(v.width)), .number(Double(v.height))])
         case let v as CGRect:
-            try checkNesting(of: value, path: path, depth: depth)
             return .array([
                 .number(Double(v.origin.x)), .number(Double(v.origin.y)),
                 .number(Double(v.size.width)), .number(Double(v.size.height)),
@@ -243,14 +232,12 @@ extension JSONValue {
         case .optional:
             return try converting(mirror.children.first?.value, path: path, depth: depth)
         case .collection:
-            try checkNesting(of: value, path: path, depth: depth)
             var elements: [JSONValue] = []
             for (index, child) in mirror.children.enumerated() {
                 elements.append(try converting(child.value, path: "\(path)[\(index)]", depth: depth + 1))
             }
             return .array(elements)
         case .dictionary:
-            try checkNesting(of: value, path: path, depth: depth)
             var members: [String: JSONValue] = [:]
             for child in mirror.children {
                 let pair = Mirror(reflecting: child.value).children.map { $0.value }
@@ -299,7 +286,6 @@ extension JSONValue {
         }
         if value is NSString, let string = value as? String { return .string(string) }
         if value is NSArray, let elements = value as? [Any] {
-            try checkNesting(of: value, path: path, depth: depth)
             var out: [JSONValue] = []
             for (index, element) in elements.enumerated() {
                 out.append(try converting(element, path: "\(path)[\(index)]", depth: depth + 1))
@@ -307,7 +293,6 @@ extension JSONValue {
             return .array(out)
         }
         if value is NSDictionary, let pairs = value as? [AnyHashable: Any] {
-            try checkNesting(of: value, path: path, depth: depth)
             var members: [String: JSONValue] = [:]
             for (anyKey, member) in pairs {
                 guard let key = anyKey.base as? String else {
