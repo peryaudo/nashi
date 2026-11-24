@@ -3,27 +3,31 @@
 Current milestone: M1 (judges and oracle infrastructure)
 Completed milestones: M0
 Last preflight: 2026-11-24
-Last updated: 2026-11-24 (cycle 9)
+Last updated: 2026-11-24 (cycle 10)
 
 ## In progress
 
-- No workflow is running. `shard-0` equals main.
+- No workflow is running. `shard-0` holds, unmerged and not yet reviewed, the spec memos, api-docs,
+  probes and goldens of `Foundation/IndexSet`, `Foundation/URLComponents` and `Foundation/Measurement`
+  (trailers `Item: Foundation/<area>`), and, uncommitted, `tools/api-usage/` (never built). The 20
+  target-app clones (1.9 GB, gitignored) exist only under `shard-0/apps/`.
 
 ## Next three things
 
-1. Completion path first (PROMPT_AMENDMENTS item 22(f)): the three `area` trial lines
-   (`Foundation/IndexSet`, `URLComponents`, `Measurement`) through `area-loop` with one reviewer
-   (item 23). The oracle run, the Linux probe runner and the hook for `oracle/` holdout data are all
-   merged, so probes can now run on both sides. `tools/next-work` lists harness items before them:
-   give rework and harness items at most one slot in three and pass the areas explicitly.
-2. `M1/target-apps` and `M1/api-usage` (independent of each other and of the areas), then the
-   remaining areas of the 300 probes and `M1/judge-verification`.
+1. `area-loop` on the three trial areas with `baseline: true` (as `tools/next-work` prints it,
+   PROMPT_AMENDMENTS item 24): it continues from the commits in the shard, reviews the probes, and
+   merges through the baseline gate. This is the first run of that path: read its findings before
+   rolling out. List the returned `failingPublicProbes` (14 expected: IndexSet 10, URLComponents 3,
+   Measurement 1) in `docs/known-gaps.md` and add an M4 backlog line for them.
+2. `M1/api-usage` (paths now include `Package.swift` and `Makefile`; continue from the uncommitted
+   sources in the shard), then the next baseline areas (`Foundation/String`, `Data`, `Date`, ...)
+   toward the 300 probes, then `M1/judge-verification`.
 3. One rework slot per run, in this order: `M1/item-revert-empty` (until it merges, after a
-   `sendback` check `git status` in the shard and that `git diff main` is empty, and finish a stuck
-   revert by hand with `git revert --skip` and `git revert --no-edit <sha>`), `M1/workflows-one-reviewer`
-   and `M1/implementer-commit-mark` (both `.claude/workflows/**`: one after the other),
-   `M1/r2-exists-status`, `M1/judge-hardening`. `rule-amend` last ran in cycle 8: not before cycle 11,
-   and not for catch-all kinds (`holdout-leak` stands at 5 and is answered by R56).
+   `sendback` check `git status` in the shard; never leave a plain `git revert` commit without an
+   `Item:` trailer in the shard: the merge queue refuses every unit on the same files, as it did
+   `M1/baseline-gate` in cycle 10), `M1/implementer-commit-mark`, `M1/r2-exists-status`,
+   `M1/judge-hardening`. `rule-amend` last ran in cycle 8: allowed from cycle 11, only for a kind
+   that names one behavior (`retry-state` and `unverified-relay` are below 5).
 
 ## How to resume
 
@@ -34,6 +38,16 @@ kill the `nashi-supervisor` window.
 
 ## Recently completed
 
+- 2026-11-24 (cycle 10): three workflow runs. `area-loop` trial on `Foundation/IndexSet`,
+  `URLComponents`, `Measurement`: spec, probes and goldens written (604 of 618 public probes pass
+  on Linux), all three `lost` at the implement stage because nothing under `Sources/` reaches a
+  probe that imports the toolchain's Foundation; decided as ADR-0018 and PROMPT_AMENDMENTS item 24
+  (baseline areas). `task-loop`: `M1/target-apps` merged (8 findings, 1 must-fix: mlem's
+  submodule), `M1/api-usage` lost (needs `Package.swift` and `Makefile`; paths widened).
+  `task-loop`: `M1/baseline-gate` (10 findings, 2 must-fix) first refused because two untrailed
+  reverts of cycle 9 lay on its files; the supervisor paired them off in the shard (tree unchanged)
+  and merged it through `harness/merge-request`. `M1/workflows-one-reviewer` ticked: `10d3b28` on
+  main already does it. `make check` passes on main.
 - 2026-11-24 (cycle 9): one `task-loop` run of six units (launched with 2 reviewers before
   PROMPT_AMENDMENTS items 22-23 were written mid-cycle; 104 findings). Merged, `make check` passes
   on main: `M1/linux-probe-runner` (25 findings, 12 must-fix; `tools/conform` builds and runs the

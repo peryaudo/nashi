@@ -23,7 +23,10 @@ workflows (their roles fix the models); never use built-in agent types.
    - `advice: known-gap` — write the gap in `docs/known-gaps.md`, tick the item, redesign dependents.
    - An item that was moved to the end by repeated failure gets a note in `docs/stuck/<id>.md`.
 6. Launch the workflow named by each item, by name, with at most `concurrency.agents` items in flight:
-   - `area-loop`: `{milestone, shardDir, items: [{id, module, critical, reviewers, sampled}]}`
+   - `area-loop`: `{milestone, shardDir, items: [{id, module, critical, reviewers, sampled, baseline}]}`
+     (`baseline` exactly as `tools/next-work` prints it, a boolean: PROMPT_AMENDMENTS item 24. A merged
+     baseline area returns `failingPublicProbes`: list them in `docs/known-gaps.md` and queue them under
+     the milestone that gives the module its target.)
    - `task-loop`: `{milestone, shardDir, items: [{id, module, description, paths, critical, reviewers}]}`
    - `burndown`: `{milestone, shardDir, groups: [{id, module, area, probes, hint, critical, reviewers}]}`
    - `compile-fix`: `{milestone, shardDir, id, critical, reviewers, files: [{file, errors}]}`

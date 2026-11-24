@@ -7,6 +7,10 @@
   "fails": 0,
   "moved": 0
  },
+ "M1/baseline-gate": {
+  "fails": 0,
+  "moved": 0
+ },
  "M1/comparator": {
   "fails": 0,
   "moved": 0
@@ -47,11 +51,19 @@
   "fails": 0,
   "moved": 0
  },
+ "M1/target-apps": {
+  "fails": 0,
+  "moved": 0
+ },
  "M1/workflow-commit-check": {
   "fails": 1,
   "moved": 0
  },
  "M1/workflow-lost-status": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M1/workflows-one-reviewer": {
   "fails": 0,
   "moved": 0
  }
