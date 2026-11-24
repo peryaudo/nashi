@@ -12,7 +12,8 @@ at 2 GiB, so a test that allocates without limit fails alone (RULEBOOK R47).
 This file is the contract for whatever shares a format or a convention with the comparator
 (RULEBOOK R51): ProbeKit, the oracle run, and the Linux probe runner for the result document;
 `tools/gen-registry` for what a probe file is; the oracle run for the line format of
-`quarantine.txt`; `tools/readme-status` for `STATUS.json`. Each of them cites this file, and the
+`quarantine.txt`; `tools/readme-status` for `STATUS.json`. Each of them must cite this file and
+test its own side against it; the
 comparator's own tests (`test_contract.py`) hold the comparator to the text of this file, not to
 what another tool does.
 
@@ -30,8 +31,8 @@ the same unit of work as the code that follows it.
 `schema` is written in every result document. `layout` and `status` are written nowhere but here
 and in `judge.py`; a tree and a `STATUS.json` are always of the current version. `layout` 1 is the
 first numbered statement of that convention: it adds the rules on letter case, on the first
-character of a module and an area, and on entries that are not regular files to what was written
-here before it had a number.
+character of a module and an area, on entries that are not regular files, and on other spellings of a
+golden's or a result's path to what was written here before it had a number.
 
 ## Where things are
 
@@ -50,14 +51,18 @@ start with a letter) and belongs to one set only. Files and directories whose na
 are not probes and are skipped, wherever they are in a probe tree and whatever kind of entry they
 are; nothing below a skipped directory is looked at. An entry of a probe tree that is neither a
 directory nor named `.swift` (in any letter case) is not a probe either: it is passed over and
-never opened. The holdout list of passing probes
+never opened, unless it is a symbolic link, which no probe tree may hold (next section). The holdout list of passing probes
 is kept beside the holdout goldens so that the names of holdout probes stay out of the files
 implementers read; `STATUS.json` holds counts only.
 
 Every name is matched exactly as it is spelled. A golden, a result, a list, or `STATUS.json` is
-looked up by its one path and nothing else in its directory is read, so a document whose name
-differs from that path, be it only in letter case (`<name>.JSON`), is not there: the probe is
-`NO_GOLDEN` or has no result.
+looked up by its one path and no other entry of its directory is opened, so a document under
+another name (`<name>.json.bak`, `.<name>.json`) is not there: the probe is `NO_GOLDEN` or has no
+result. A name that differs from a name on that path only in letter case is not passed over: the
+file system of the oracle cannot hold both, and which of the two is meant cannot be told, so it is
+reported and fails what it belongs to. For a golden or a result that is the probe ("Entries that
+are not regular files");
+for a fixed name it is the tree (next section).
 
 ## A tree that cannot be judged
 
@@ -110,6 +115,12 @@ link. What it then does depends on what the entry stands for:
 The results directory itself is the one place a symbolic link may stand: `--results` and
 `.build/conform/results` name a location, and what they resolve to must be a directory. Everything
 below it follows the table.
+
+A name that differs only in letter case from the file name of a golden or a result, or from a
+directory on the way to it below `conformance/goldens` or the results directory (`<name>.JSON`,
+`<NAME>.json`, `conformance/goldens/<module>`, `<results>/_Holdout`), is such an entry whatever
+kind it is and whether or not the exact name is there too: it is never opened, and every probe
+whose golden or result is looked up through that name is `FAIL`, not `NO_GOLDEN` and not `PASS`.
 
 ## Documents
 
@@ -210,7 +221,9 @@ Elsewhere `rootFrame` is ignored.
 
 Decided in this order: `QUARANTINED` (listed in `quarantine.txt`); `NO_GOLDEN` (no golden, or one
 of another version of the probe source); `FAIL` (the golden or the probe source is unreadable or
-malformed; there is no result, or it is unreadable, malformed, or of another version of the source);
+malformed, or a name on the golden's path has another spelling beside it or in its place, which
+comes before `NO_GOLDEN`; there is no result, or its path has such a spelling, or it is
+unreadable, malformed, or of another version of the source);
 `TRAP` (the result says so; a malformed golden, or a result that is malformed as a trap, is `FAIL`
 even then); `FAIL` (the run did not finish, or there is a difference); `PASS`.
 

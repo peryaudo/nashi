@@ -205,6 +205,29 @@ class WhereThingsAre(Contract):
                                                "the tree cannot be judged, exit code 2, and nothing is written through it"})
         self.assertEqual(len(table), 4)
 
+    def test_another_spelling_of_a_documents_path_fails_its_probe(self):
+        self.stated("A name that differs only in letter case from the file name of a golden or a result, or from a directory on the way to it "
+                    "below `conformance/goldens` or the results directory (`<name>.JSON`, `<NAME>.json`, `conformance/goldens/<module>`, "
+                    "`<results>/_Holdout`), is such an entry whatever kind it is and whether or not the exact name is there too: it is never "
+                    "opened, and every probe whose golden or result is looked up through that name is `FAIL`, not `NO_GOLDEN` and not `PASS`.")
+        self.stated("A name that differs from a name on that path only in letter case is not passed over")
+        self.tree.probe("M/A/p")
+        self.tree.probe("M/A/h", judge.HOLDOUT)
+        self.assertEqual(self.tree.conform("--holdout", "--no-write")[0], 0)
+        public, holdout = judge.PUBLIC, judge.HOLDOUT
+        ways = [(self.tree.golden_path("M/A/p"), "P.json", public), (self.tree.golden_path("M/A/p"), "p.JSON", public),
+                (self.tree.result_path("M/A/p"), "P.json", public), (self.tree.path("conformance", "goldens", "M"), "m", public),
+                (os.path.join(self.tree.results, "_holdout"), "_Holdout", holdout)]
+        for path, spelling, failing in ways:
+            other = os.path.join(os.path.dirname(path), spelling)
+            for make, undo in ((lambda: os.mkdir(other), lambda: os.rmdir(other)), (lambda: os.rename(path, other), lambda: os.rename(other, path))):
+                make()
+                report = judge.run(self.tree.root, holdout=True, write=False)
+                self.assertEqual({entry["set"]: entry["result"] for entry in report.entries},
+                                 {kind: "FAIL" if kind == failing else "PASS" for kind in (public, holdout)}, (path, spelling))
+                undo()
+        self.assertTrue(judge.run(self.tree.root, holdout=True, write=False).ok())
+
 
 class Documents(Contract):
     def judged(self, golden, actual=None, probe_id=EXAMPLE):

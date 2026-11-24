@@ -157,6 +157,13 @@ class ProbeTrees(Entries):
                     os.remove(path)
         self.usable()
 
+    def test_an_extension_that_only_case_folding_makes_swift_is_refused_too(self):
+        path = self.tree.path("conformance", "probes", "M", "A", "other.\u017fwift")
+        self.tree.write(path, "x")
+        self.unusable("does not spell the extension of a probe as .swift")
+        os.remove(path)
+        self.usable()
+
     def test_the_extension_in_another_case_is_refused_whatever_the_entry_is(self):
         for name, make in self.makers():
             with self.subTest(entry=name):
@@ -389,18 +396,109 @@ class Documents(Entries):
     def test_a_document_is_found_only_under_its_exact_name(self):
         for side, absent in (("golden", "NO_GOLDEN"), ("result", "FAIL")):
             path = (self.tree.golden_path if side == "golden" else self.tree.result_path)("M/A/p")
-            for other in (path[:-len(".json")] + ".JSON", os.path.join(os.path.dirname(path), "P.json"), os.path.join(os.path.dirname(path), ".p.json"),
-                          path + ".bak"):
+            for other in (os.path.join(os.path.dirname(path), ".p.json"), path + ".bak"):
                 with self.subTest(side=side, name=os.path.basename(other)):
                     os.rename(path, other)
-                    self.assertEqual(self.result("M/A/p")[0], absent)
+                    result, details = self.result("M/A/p")
+                    self.assertEqual(result, absent)
+                    self.assertEqual(details, [] if side == "golden" else ["there is no Linux result for this probe"])
                     os.rename(other, path)
         self.assertEqual(self.result("M/A/p")[0], "PASS")
+
+    def test_a_document_under_another_letter_case_is_reported_and_fails_its_probe(self):
+        """RULEBOOK R49: neither NO_GOLDEN, which asks for an oracle run, nor a silent miss."""
+        for side, name in (("golden", "golden"), ("result", "Linux result")):
+            path = (self.tree.golden_path if side == "golden" else self.tree.result_path)("M/A/p")
+            for spelling in ("p.JSON", "P.json", "P.JSON"):
+                with self.subTest(side=side, name=spelling):
+                    other = os.path.join(os.path.dirname(path), spelling)
+                    os.rename(path, other)
+                    self.assertEqual(self.result("M/A/p"), ("FAIL", [
+                        "the %s cannot be read: another entry differs from a name on its path only in letter case (%s for p.json)" % (name, spelling)]))
+                    self.assert_only_that_probe_fails(PUBLIC, side, spelling)
+                    os.rename(other, path)
+        self.assertEqual(self.result("M/A/p"), ("PASS", []))
+
+    def test_a_case_twin_beside_a_document_fails_its_probe_and_is_never_opened(self):
+        for kind, probe_id in ((PUBLIC, "M/A/p"), (HOLDOUT, "M/A/" + SECRET)):
+            for side in ("golden", "result"):
+                path = (self.tree.golden_path if side == "golden" else self.tree.result_path)(probe_id, kind)
+                name = os.path.basename(path)
+                twins = [(name[:-len(".json")] + ".JSON", fifo), (name.upper(), fifo), (name.capitalize(), lambda twin: self.tree.write(twin, "{}")),
+                         (name.capitalize(), lambda twin: os.symlink(path, twin)), (name.capitalize(), directory)]
+                for spelling, make in twins:
+                    with self.subTest(set=kind, side=side, name=spelling if kind == PUBLIC else None):
+                        twin = os.path.join(os.path.dirname(path), spelling)
+                        make(twin)
+                        self.assert_only_that_probe_fails(kind, side, spelling)
+                        for args in ALL_MODES:
+                            self.assertNotIn(SECRET.casefold(), run(self.tree, *args)[1].casefold())
+                        if kind == PUBLIC:
+                            self.assertIn("(%s for %s)" % (spelling, name), self.result(probe_id)[1][0])
+                        remove(twin)
+        self.usable()
+
+    def test_another_spelling_of_a_directory_on_the_way_fails_the_probes_below_it(self):
+        ways = [(kind, side, base, parts)
+                for kind in (PUBLIC, HOLDOUT)
+                for side, base in (("golden", self.tree.path(*judge.GOLDEN_DIRS[kind])), ("result", os.path.join(self.tree.results, *judge.RESULT_DIRS[kind])))
+                for parts in (("M",), ("M", "A"))]
+        ways.append((HOLDOUT, "result", self.tree.results, ("_holdout",)))
+        for kind, side, base, parts in ways:
+            real = os.path.join(base, *parts)
+            other = os.path.join(os.path.dirname(real), parts[-1].swapcase())
+            for entry in ("in its place", "beside it as a directory", "beside it as a FIFO"):
+                with self.subTest(set=kind, side=side, parts=parts, entry=entry):
+                    if entry == "in its place":
+                        os.rename(real, other)
+                    else:
+                        (directory if "directory" in entry else fifo)(other)
+                    code, report = self.counts("--holdout")
+                    self.assertEqual(code, 1)
+                    kept = HOLDOUT if kind == PUBLIC else PUBLIC
+                    self.assertEqual(report["areas"]["M/A"][kind], dict(judge.empty_counts(), total=2, fail=2))
+                    self.assertEqual(report["areas"]["M/A"][kept], dict(judge.empty_counts(), total=2, **{"pass": 2}))
+                    if kind == PUBLIC:
+                        self.assertIn("only in letter case (%s for %s)" % (parts[-1].swapcase(), parts[-1]), self.result("M/A/p")[1][0])
+                    self.assertEqual(run(self.tree, *GATE)[0], 1)
+                    if entry == "in its place":
+                        os.rename(other, real)
+                    else:
+                        remove(other)
+        self.usable()
+
+    def test_a_listed_probe_whose_document_got_another_spelling_violates_the_ratchet(self):
+        self.assertEqual(run(self.tree, "--holdout")[0], 0)
+        for kind, probe_id in ((PUBLIC, "M/A/p"), (HOLDOUT, "M/A/" + SECRET)):
+            for side in ("golden", "result"):
+                path = (self.tree.golden_path if side == "golden" else self.tree.result_path)(probe_id, kind)
+                twin = path[:-len(".json")] + ".JSON"
+                for make, undo in ((lambda: self.tree.write(twin, "{}"), lambda: os.remove(twin)), (lambda: os.rename(path, twin), lambda: os.rename(twin, path))):
+                    make()
+                    code, out = run(self.tree, "--ratchet")
+                    self.assertEqual(code, 1, out)
+                    self.assertIn("RATCHET", out)
+                    self.assertNotIn(SECRET, out)
+                    undo()
+        self.assertEqual(run(self.tree, "--ratchet")[0], 0)
+
+    def test_a_directory_whose_names_cannot_be_listed_fails_its_probes(self):
+        if os.geteuid() == 0:
+            self.skipTest("the superuser lists every directory")
+        for base in (self.tree.path("conformance", "goldens", "M", "A"), os.path.join(self.tree.results, "M", "A")):
+            os.chmod(base, 0o300)
+            self.addCleanup(os.chmod, base, 0o755)
+            code, report = self.counts()
+            self.assertEqual((code, report["areas"]["M/A"]["public"]["fail"]), (1, 2))
+            self.assertIn("cannot be read: Permission denied", self.result("M/A/p")[1][0])
+            os.chmod(base, 0o755)
+        self.usable()
 
     def test_other_entries_beside_the_documents_are_never_opened(self):
         for base in (self.tree.path("conformance", "goldens", "M", "A"), os.path.join(self.tree.results, "M", "A")):
             fifo(os.path.join(base, "pipe.json"))
-            fifo(os.path.join(base, "P.json"))
+            fifo(os.path.join(base, "p.json.bak"))
+            fifo(os.path.join(base, ".p.json"))
             os.symlink(os.path.join(self.elsewhere, "nothing"), os.path.join(base, "absent.json"))
         self.usable()
 
