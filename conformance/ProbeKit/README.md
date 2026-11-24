@@ -16,6 +16,9 @@ change of the document changes the contract and raises `schema` there and `Recor
 here in the same unit of work. `Tests/` checks the document against the contract, not against what
 `tools/conform` accepts.
 
+The Linux host that runs the probes, and the runner that builds it through the build daemon and
+writes the result documents, are in `Linux/`; `Linux/README.md` is their contract.
+
 ProbeKit opens, reads, and writes no file and never looks at the file system. The one place where a
 recorded name becomes a file name, on the host's side, is a screenshot key, which is restricted
 below so that the host never has to decide what a hidden name, a path, or two names that differ

@@ -1,0 +1,1127 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Tests of the Linux probe runner (runner.py) against stand-ins for the build daemon's gateway
+and for the built host. The real tools/gen-registry writes the tables, and the comparator's
+judge reads the results, so both contracts are exercised from the runner's side. The real host
+is checked by the runner itself in every run (README.md, "Self-check").
+
+Run by `tools/conform --selftest`, and so by `make check`.
+"""
+import fcntl
+import json
+import os
+import resource
+import shutil
+import stat
+import sys
+import tempfile
+import textwrap
+import unittest
+import unittest.mock
+
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(REPO, "tools", "comparator"))
+import judge  # noqa: E402
+import runner  # noqa: E402
+
+HELD = "holdout"
+SECRET = "withheld_name"
+
+# Stands in for harness/build-request --json. It "compiles" the stage by reading it: a staged
+# source that holds DOES_NOT_COMPILE gets an error, one that holds ROW_ERROR gets an error in its
+# row of the table, and a successful build writes a host that behaves as each source says in a
+# line `// behave: <word>`.
+GATEWAY = r'''#!/usr/bin/env python3
+import json, os, re, sys
+root = os.getcwd()
+stage = os.path.join(root, "conformance", "ProbeKit", "Linux", "Host", "Stage")
+sealed = os.path.join(stage, "conformance", "holdout")
+mode = open(os.path.join(root, "gateway.mode")).read().strip() if os.path.exists(os.path.join(root, "gateway.mode")) else ""
+files = []
+for base, _, names in os.walk(stage):
+    files += [os.path.join(base, name) for name in names]
+with open(os.path.join(root, "gateway.calls"), "a") as f:
+    f.write(json.dumps(sorted(os.path.relpath(path, stage) for path in files)) + "\n")
+if sys.argv[1:] != ["--json"]:
+    sys.exit(9)
+if mode == "no-answer":
+    sys.exit(4)
+if mode == "garbage":
+    print("not json")
+    sys.exit(0)
+table = os.path.join(sealed, "RegisteredProbes.swift")
+rows = open(table).read().splitlines()
+diagnostics, behaviors = [], {}
+for path in sorted(files):
+    if path == table or not path.endswith(".swift") or os.path.basename(path) == "Staged.swift":
+        continue
+    text = open(path).read()
+    relative = os.path.relpath(path, root)
+    function = re.search(r"func (probe_\w+)", text).group(1)
+    row = [index for index, line in enumerate(rows) if "run: %s)" % function in line]
+    if "WARNS" in text:
+        diagnostics.append({"file": relative, "line": 1, "column": 1, "severity": "warning", "message": "unused"})
+    if "DOES_NOT_COMPILE" in text:
+        diagnostics.append({"file": relative, "line": 2, "column": 5, "severity": "error", "message": "cannot find 'missingAPI' in scope"})
+    elif "ROW_ERROR" in text:
+        diagnostics.append({"file": os.path.relpath(table, root), "line": row[0] + 1, "column": 9, "severity": "error", "message": "cannot convert value"})
+    elif row:
+        identifier = re.search(r'id: "([^"]+)"', rows[row[0]]).group(1)
+        behave = re.search(r"// behave: (\S+)", text)
+        behaviors[identifier] = behave.group(1) if behave else "self-" + identifier.split("/")[2]
+if mode == "stray":
+    diagnostics.append({"file": "Sources/Foundation/Thing.swift", "line": 7, "column": 3, "severity": "error", "message": "broken elsewhere"})
+if mode == "stray-in-stage":
+    diagnostics.append({"file": os.path.relpath(os.path.join(sealed, "Staged.swift"), root), "line": 1, "column": 1, "severity": "error", "message": "the stage is broken"})
+failed = mode in ("silent-failure", "no-log") or any(item["severity"] == "error" for item in diagnostics)
+answer = {"id": "x", "build_ok": not failed, "tests_ok": None, "ok": not failed, "diagnostics": diagnostics, "log": "/the/build.log", "tail": ""}
+if mode in ("colored", "colored-fifo") and failed:
+    # What the build daemon answers where the compiler colors its diagnostics: an empty list.
+    log = os.path.join(root, "build.log")
+    if mode == "colored" :
+        with open(log, "w") as f:
+            f.write("$ swift build\n")
+            for item in diagnostics:
+                f.write("%s:%d:%d: \x1b[1;31m%s: \x1b[1;39m%s\x1b[0;0m\n\x1b[0;36m 2 |\x1b[0;0m quoted source\n" % (
+                    os.path.join(root, item["file"]), item["line"], item["column"], item["severity"], item["message"]))
+            f.write("error: fatalError\n")
+    elif not os.path.exists(log):
+        os.mkfifo(log)
+    answer.update(diagnostics=[], log=log)
+if mode == "silent-failure":
+    answer["log"] = os.path.join(root, "link.log")
+    with open(answer["log"], "w") as f:
+        f.write("error: link command failed with exit code 1\n/usr/bin/ld: undefined reference\n")
+if mode == "bad-diagnostic":
+    answer["diagnostics"] = [{"file": 3}]
+if not failed and mode not in ("no-host", "stale-host"):
+    token = re.search(r'token: String\? \{ "([0-9a-f]+)" \}', open(os.path.join(sealed, "Staged.swift")).read()).group(1)
+    host = os.path.join(root, ".build", "debug", "ProbeHost")
+    os.makedirs(os.path.dirname(host), exist_ok=True)
+    with open(host, "w") as f:
+        f.write(open(os.path.join(root, "host.py")).read().replace("@TOKEN@", token).replace("@BEHAVIORS@", json.dumps(behaviors)).replace("@ROOT@", root))
+    os.chmod(host, 0o755)
+print(json.dumps(answer))
+sys.exit(3 if failed or mode == "mismatch" else 0)
+'''
+
+# Stands in for the built host: it speaks the protocol of README.md ("Plan", "Journal",
+# "Output") and ends each probe the way the probe's source asked for.
+HOST = r'''#!/usr/bin/env python3
+import json, os, resource, signal, sys, time
+TOKEN, BEHAVIORS, ROOT = "@TOKEN@", json.loads(r"""@BEHAVIORS@"""), "@ROOT@"
+mode = open(os.path.join(ROOT, "host.mode")).read().strip() if os.path.exists(os.path.join(ROOT, "host.mode")) else ""
+plan, out = sys.argv[1], sys.argv[2]
+lines = open(plan).read().split("\n")
+assert lines[0] == "plan 1" and lines[-1] == "", lines
+fields = dict(line.split(" ", 1) for line in lines[1:-1] if not line.startswith(("probe ", "class ")))
+probes = [line.split(" ")[1:] for line in lines if line.startswith("probe ")]
+with open(os.path.join(ROOT, "host.launches"), "a") as f:
+    f.write(json.dumps({"plan": lines[:-1], "TZ": os.environ.get("TZ"), "LC_ALL": os.environ.get("LC_ALL"), "core": resource.getrlimit(resource.RLIMIT_CORE)[0],
+                        "SWIFT_BACKTRACE": os.environ.get("SWIFT_BACKTRACE"), "cwd": os.listdir(".")}) + "\n")
+if fields["stage"] != TOKEN and mode != "any-stage":
+    sys.stderr.write("ProbeHost: this host was built from another stage\n")
+    sys.exit(64)
+journal = open(os.path.join(out, "journal.txt"), "x")
+
+def note(line):
+    journal.write(line + "\n")
+    journal.flush()
+    sys.stderr.write("ProbeHost: " + line + "\n")
+    sys.stderr.flush()
+
+def die(number):
+    sys.stderr.flush()
+    os.kill(os.getpid(), number)
+    time.sleep(10)
+
+note("begin " + fields["stage"])
+if mode == "no-environment":
+    sys.exit(0)
+note("env en_001 %s" % ("Mars/Olympus" if mode == "stop-environment" else "GMT"))
+if mode == "stop-environment":
+    note("stop environment")
+    sys.exit(65)
+RECORDS = {
+    "ok": [{"key": "k", "kind": "value", "value": 1}],
+    "self-ok": [{"key": "values", "kind": "value", "value": [2, 4, 6]}, {"key": "sum", "kind": "value", "value": 0.3}, {"key": "text", "kind": "value", "value": "nashi"}],
+    "self-environment": [{"key": "locale", "kind": "value", "value": "en_001"}, {"key": "timezone", "kind": "value", "value": "GMT"}],
+    "self-run_loop": [{"key": "finished", "kind": "value", "value": True}, {"key": "ran", "kind": "value", "value": ["perform", "queue"]},
+                      {"key": "main_thread", "kind": "value", "value": True}],
+}
+RECORDS["marker-then-ok"] = RECORDS["wrong-hash"] = RECORDS["die-after"] = RECORDS["has-status"] = RECORDS["ok"]
+if mode == "break-self-ok":
+    RECORDS["self-ok"] = [{"key": "values", "kind": "value", "value": [2, 4, 6]}, {"key": "sum", "kind": "value", "value": 0.3}, {"key": "text", "kind": "value", "value": "other"}]
+if mode == "integer-sum":
+    RECORDS["self-ok"][1]["value"] = 0
+for index, (identifier, digest) in enumerate(probes):
+    behavior = BEHAVIORS.get(identifier)
+    if behavior is None:
+        note("missing " + identifier)
+        continue
+    if behavior == "skip":
+        continue
+    note("start " + identifier)
+    if mode == "break-self-trap" and behavior == "self-trap":
+        behavior = "crash"
+    if behavior in ("trap", "self-trap"):
+        api = "ProbeKitSelfTest.trap(_:with:)" if behavior == "self-trap" else "UIView.convert(_:to:) (a name) "
+        sys.stderr.write("NashiRuntime/Unimplemented.swift:16: Fatal error: nashi: unimplemented API reached: %s (declared at UIKit/UIView.swift:3)\n" % api)
+        die(signal.SIGILL)
+    if behavior == "self-crash":
+        sys.stderr.write("Fatal error: ProbeKitSelfTest: this probe ends the host\n")
+        die(signal.SIGILL)
+    if behavior == "crash":
+        sys.stderr.write("boom in %s\n" % identifier)
+        die(signal.SIGSEGV)
+    if behavior == "exit3":
+        sys.exit(3)
+    if behavior == "exit0":
+        sys.exit(0)
+    if behavior in ("timeout", "self-timeout"):
+        note("timeout " + identifier)
+        os._exit(70)
+    if behavior == "hang":
+        time.sleep(1000)
+    if behavior == "marker-then-ok":
+        sys.stderr.write("nashi: unimplemented API reached: Fake.api() (declared at X.swift:1)\n")
+    if behavior != "no-document":
+        document = {"probe": identifier, "schema": 1, "source_sha256": digest, "records": RECORDS.get(behavior, []), "screenshots": []}
+        if behavior == "wrong-hash":
+            document["source_sha256"] = "0" * 64
+        if behavior == "has-status":
+            document["status"] = "trap"
+        text = "{}\n" if behavior == "bad-document" else json.dumps(document, indent=2, sort_keys=True) + "\n"
+        with open(os.path.join(out, "%d.json" % index), "w") as f:
+            f.write(text)
+    note("done " + identifier)
+    if behavior == "die-after":
+        die(signal.SIGKILL)
+if mode == "no-end":
+    sys.exit(0)
+note("end")
+sys.exit(1 if mode == "end-with-status" else 0)
+'''
+
+
+def probe_source(identifier, behave="ok", extra=""):
+    return "// SPDX-License-Identifier: Apache-2.0\nimport ProbeKit\n// behave: %s\n%s\nfunc probe_%s(_ r: Recorder) {}\n" % (
+        behave, extra, identifier.replace("/", "_"))
+
+
+class Tree:
+    """A repository tree in a temporary directory, with stand-ins for the gateway and the host."""
+
+    def __init__(self, case):
+        self.root = os.path.realpath(tempfile.mkdtemp(prefix="nashi-runner-"))
+        case.addCleanup(shutil.rmtree, self.root, True)
+        self.write("oracle/ORACLE_ENV.json", json.dumps({"locale": "en_US_POSIX", "timezone": "UTC"}))
+        for directory in ("probes", HELD):
+            os.makedirs(self.path("conformance", directory))
+        shutil.copytree(os.path.join(HERE, "SelfProbes"), self.path("conformance", "ProbeKit", "Linux", "SelfProbes"))
+        self.write("gateway", GATEWAY)
+        os.chmod(self.path("gateway"), 0o755)
+        self.write("host.py", HOST)
+        self.runner = self.new_runner()
+
+    def new_runner(self, **options):
+        made = runner.Runner(self.root, gateway=[self.path("gateway")], registry=[sys.executable, "-B", os.path.join(REPO, "tools", "gen-registry")],
+                             limiter=options.pop("limiter", []), **options)
+        made.launch_allowance = 2.0
+        return made
+
+    def path(self, *parts):
+        return os.path.join(self.root, *parts)
+
+    def write(self, relative, text):
+        path = self.path(*relative.split("/"))
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w") as f:
+            f.write(text)
+        return path
+
+    def probe(self, identifier, behave="ok", held=False, extra=""):
+        return self.write("conformance/%s/%s.swift" % (HELD if held else "probes", identifier), probe_source(identifier, behave, extra))
+
+    def mode(self, name, value):
+        self.write(name + ".mode", value)
+
+    def run(self, **options):
+        made = self.new_runner()
+        session = made.run(**options)
+        session.close()
+        return session
+
+    def stop(self, case, status, **options):
+        with case.assertRaises(runner.Stop) as caught:
+            self.run(**options)
+        case.assertEqual(caught.exception.status, status, caught.exception.message)
+        return caught.exception.message
+
+    def result(self, identifier, held=False, public=False):
+        base = self.path(".build", "conform", "results") if public else self.path(".build", "conform", "conformance", "holdout", "results")
+        path = os.path.join(base, *((("_holdout",) if held else ()) + tuple((identifier + ".json").split("/"))))
+        with open(path, "rb") as f:
+            return f.read()
+
+    def document(self, identifier, held=False):
+        return json.loads(self.result(identifier, held))
+
+    def gateway_calls(self):
+        with open(self.path("gateway.calls")) as f:
+            return [json.loads(line) for line in f]
+
+    def launches(self):
+        with open(self.path("host.launches")) as f:
+            return [json.loads(line) for line in f]
+
+    def golden(self, identifier, held=False):
+        """A golden that says what the stand-in host records for an `ok` probe."""
+        with open(self.path("conformance", HELD if held else "probes", *(identifier + ".swift").split("/")), "rb") as f:
+            digest = runner.sha256(f.read())
+        document = {"probe": identifier, "schema": 1, "source_sha256": digest, "records": [{"key": "k", "kind": "value", "value": 1}], "screenshots": []}
+        self.write("conformance/goldens/%s%s.json" % ("_holdout/" if held else "", identifier), json.dumps(document))
+
+    def judged(self, held=False):
+        report = judge.run(self.root, holdout=held, results_dir=self.path(".build", "conform", "conformance", "holdout", "results"), write=False)
+        return {entry["id"]: (entry["result"], entry["details"]) for entry in report.entries}
+
+
+class RunnerCase(unittest.TestCase):
+    def setUp(self):
+        self.tree = Tree(self)
+
+
+class Documents(RunnerCase):
+    def test_a_probe_that_finishes_gets_the_bytes_the_host_wrote_in_both_places(self):
+        self.tree.probe("Mod/Area/fine")
+        session = self.tree.run()
+        self.assertEqual(session.results, self.tree.path(".build", "conform", "conformance", "holdout", "results"))
+        data = self.tree.result("Mod/Area/fine")
+        self.assertEqual(data, self.tree.result("Mod/Area/fine", public=True))
+        document = json.loads(data)
+        with open(self.tree.path("conformance", "probes", "Mod", "Area", "fine.swift"), "rb") as f:
+            self.assertEqual(document["source_sha256"], runner.sha256(f.read()))
+        self.assertEqual(document["probe"], "Mod/Area/fine")
+        self.assertNotIn("status", document)
+        self.assertTrue(data.endswith(b"\n"))
+
+    def test_the_judge_reads_each_outcome_as_the_contract_says(self):
+        outcomes = {"fine": "ok", "traps": "trap", "crashes": "crash", "late": "timeout", "broken": "ok"}
+        for name, behave in outcomes.items():
+            self.tree.probe("Mod/Area/" + name, behave, extra="DOES_NOT_COMPILE" if name == "broken" else "")
+            self.tree.golden("Mod/Area/" + name)
+        self.tree.probe("Mod/Area/new")
+        self.tree.run(timeout=5)
+        judged = self.tree.judged()
+        self.assertEqual(judged["Mod/Area/fine"], ("PASS", []))
+        self.assertEqual(judged["Mod/Area/traps"], ("TRAP", ['unimplemented: "UIView.convert(_:to:) (a name) "']))
+        self.assertEqual(judged["Mod/Area/new"][0], "NO_GOLDEN")
+        for name, status in (("crashes", "crash"), ("late", "timeout"), ("broken", "build_error")):
+            self.assertEqual(judged["Mod/Area/" + name][0], "FAIL")
+            self.assertIn('status "%s"' % status, judged["Mod/Area/" + name][1][0])
+            document = self.tree.document("Mod/Area/" + name)
+            self.assertEqual({key: document[key] for key in ("probe", "schema", "status")}, {"probe": "Mod/Area/" + name, "schema": 1, "status": status})
+            self.assertRegex(document["source_sha256"], r"\A[0-9a-f]{64}\Z")
+
+    def test_a_trap_names_the_api_and_keeps_what_the_host_printed(self):
+        self.tree.probe("Mod/Area/traps", "trap")
+        self.tree.run()
+        document = self.tree.document("Mod/Area/traps")
+        self.assertEqual(document["status"], "trap")
+        self.assertEqual(document["trap"], "UIView.convert(_:to:) (a name) ")
+        self.assertIn("declared at UIKit/UIView.swift:3", document["detail"])
+
+    def test_a_report_of_an_unimplemented_api_by_a_probe_that_finished_is_no_trap(self):
+        self.tree.probe("Mod/Area/prints", "marker-then-ok")
+        self.tree.run()
+        self.assertNotIn("status", self.tree.document("Mod/Area/prints"))
+
+    def test_trap_name(self):
+        line = "A.swift:1: Fatal error: nashi: unimplemented API reached: %s (declared at M/F.swift:9)"
+        self.assertEqual(runner.trap_name("x\n" + line % "A.b(c:)" + "\ny"), "A.b(c:)")
+        self.assertEqual(runner.trap_name(line % "A.b (declared at x) more"), "A.b (declared at x) more")
+        self.assertEqual(runner.trap_name(line % "First.a()" + "\n" + line % "Last.b()"), "Last.b()")
+        self.assertIsNone(runner.trap_name("nashi: unimplemented API reached:  (declared at M/F.swift:9)".replace(":  (", ": (")))
+        self.assertIsNone(runner.trap_name("nashi: unimplemented API reached: A.b()"))
+        self.assertIsNone(runner.trap_name("Fatal error: something else (declared at M/F.swift:9)"))
+        self.assertIsNone(runner.trap_name(""))
+
+    def test_a_crash_keeps_only_what_was_printed_after_the_probe_started(self):
+        self.tree.probe("Mod/Area/a_first", "crash")
+        self.tree.probe("Mod/Area/b_second", "crash")
+        self.tree.run()
+        detail = self.tree.document("Mod/Area/b_second")["detail"]
+        self.assertIn("ended by signal 11", detail)
+        self.assertIn("boom in Mod/Area/b_second", detail)
+        self.assertNotIn("a_first", detail)
+
+    def test_a_long_detail_is_cut_to_its_end(self):
+        probe = runner.Probe("Mod/Area/x", False, "probe_Mod_Area_x", b"")
+        probe.settle("crash", "a" * 10000 + "the end")
+        self.assertLess(len(probe.detail), runner.MAX_DETAIL + 20)
+        self.assertTrue(probe.detail.endswith("the end"))
+
+    def test_a_probe_that_ends_the_host_takes_no_other_probe_with_it(self):
+        behaviors = {"a": "ok", "b": "crash", "c": "ok", "d": "exit3", "e": "exit0", "f": "trap", "g": "timeout", "h": "ok"}
+        for name, behave in behaviors.items():
+            self.tree.probe("Mod/Area/" + name, behave)
+        self.tree.run()
+        statuses = {name: self.tree.document("Mod/Area/" + name).get("status", "ok") for name in behaviors}
+        self.assertEqual(statuses, {"a": "ok", "b": "crash", "c": "ok", "d": "crash", "e": "crash", "f": "trap", "g": "timeout", "h": "ok"})
+        self.assertIn("ended with status 3", self.tree.document("Mod/Area/d")["detail"])
+        self.assertIn("ended with status 0", self.tree.document("Mod/Area/e")["detail"])
+        plans = [[line.split(" ")[1] for line in launch["plan"] if line.startswith("probe Mod/")] for launch in self.tree.launches()]
+        self.assertEqual([plan for plan in plans if plan], [
+            ["Mod/Area/" + n for n in "abcdefgh"], ["Mod/Area/" + n for n in "cdefgh"], ["Mod/Area/" + n for n in "efgh"],
+            ["Mod/Area/" + n for n in "fgh"], ["Mod/Area/" + n for n in "gh"], ["Mod/Area/h"]])
+
+    def test_a_host_that_never_ends_a_probe_is_killed_and_the_probe_is_a_timeout(self):
+        self.tree.probe("Mod/Area/a_hangs", "hang")
+        self.tree.probe("Mod/Area/b_fine")
+        made = self.tree.new_runner()
+        made.launch_allowance = 0.3
+        made.run(timeout=0.2).close()
+        document = self.tree.document("Mod/Area/a_hangs")
+        self.assertEqual(document["status"], "timeout")
+        self.assertIn("was killed", document["detail"])
+        self.assertNotIn("status", self.tree.document("Mod/Area/b_fine"))
+
+    def test_more_probes_than_one_plan_holds_all_run(self):
+        names = ["p%d" % index for index in range(5)]
+        for name in names:
+            self.tree.probe("Mod/Area/" + name)
+        limit = runner.PLAN_PROBES
+        runner.PLAN_PROBES = 2
+        self.addCleanup(setattr, runner, "PLAN_PROBES", limit)
+        self.tree.run()
+        for name in names:
+            self.assertNotIn("status", self.tree.document("Mod/Area/" + name))
+        sizes = [sum(line.startswith("probe Mod/") for line in launch["plan"]) for launch in self.tree.launches()]
+        self.assertEqual([size for size in sizes if size], [2, 2, 1])
+
+    def test_two_probes_of_one_file_name_are_staged_apart_and_both_run(self):
+        self.tree.probe("Mod/One/basic")
+        self.tree.probe("Mod/Two/basic")
+        self.tree.run()
+        staged = self.tree.gateway_calls()[-1]
+        self.assertIn("probes/probe_Mod_One_basic.swift", staged)
+        self.assertIn("probes/probe_Mod_Two_basic.swift", staged)
+        self.assertEqual(len({os.path.basename(path) for path in staged}), len(staged))
+        self.assertNotIn("status", self.tree.document("Mod/One/basic"))
+        self.assertNotIn("status", self.tree.document("Mod/Two/basic"))
+
+
+class Launch(RunnerCase):
+    def test_the_host_gets_the_plan_the_pinned_time_zone_and_a_fixed_environment(self):
+        self.tree.probe("Mod/Area/fine")
+        self.tree.write("api-docs/UIKit.json", json.dumps({"symbols": [{"name": "UIView", "kind": "class"}, {"name": "UIView.frame", "kind": "property"},
+                                                                       {"name": "NSLayoutConstraint.Axis", "kind": "enum"}, {"name": "Outer.Inner", "kind": "class"}]}))
+        self.tree.write("oracle/ORACLE_ENV.json", json.dumps({"timezone": "Asia/Tokyo"}))
+        os.environ["LC_NUMERIC"] = "de_DE"
+        self.addCleanup(os.environ.pop, "LC_NUMERIC")
+        self.tree.run(timeout=2.5)
+        launch = self.tree.launches()[-1]
+        self.assertEqual(launch["plan"][0], "plan 1")
+        self.assertRegex(launch["plan"][1], r"\Astage [0-9a-f]{64}\Z")
+        self.assertEqual(launch["plan"][2:4], ["timeout_ms 2500", "timezone Asia/Tokyo"])
+        self.assertEqual(launch["plan"][4:6], ["class Inner", "class UIView"])
+        self.assertRegex(launch["plan"][6], r"\Aprobe Mod/Area/fine [0-9a-f]{64}\Z")
+        self.assertEqual(len(launch["plan"]), 7)
+        self.assertEqual((launch["TZ"], launch["LC_ALL"], launch["SWIFT_BACKTRACE"], launch["cwd"]), ("Asia/Tokyo", "C", "enable=no", []))
+        self.assertEqual(launch["core"], 1 if resource.getrlimit(resource.RLIMIT_CORE)[1] else 0)
+
+    def test_the_self_check_runs_first_and_its_timeout_probe_alone(self):
+        self.tree.run()
+        plans = [[line.split(" ")[1].split("/")[2] for line in launch["plan"] if line.startswith("probe ")] for launch in self.tree.launches()]
+        self.assertEqual(plans, [["ok"], ["crash", "environment", "ok", "run_loop", "trap"], ["environment", "ok", "run_loop", "trap"], ["timeout"]])
+        self.assertEqual(self.tree.launches()[0]["plan"][1], "stage " + "0" * 64)
+        self.assertNotEqual(self.tree.launches()[1]["plan"][1], "stage " + "0" * 64)
+        self.assertEqual(self.tree.launches()[-1]["plan"][2], "timeout_ms 300")
+
+    def test_the_host_runs_under_the_limiter(self):
+        self.tree.probe("Mod/Area/fine")
+        limiter = self.tree.write("limiter", "#!/bin/sh\necho \"$1\" >> %s\nexec \"$@\"\n" % self.tree.path("limited.calls"))
+        os.chmod(limiter, 0o755)
+        made = self.tree.new_runner(limiter=[limiter])
+        made.run().close()
+        with open(self.tree.path("limited.calls")) as f:
+            self.assertEqual(set(f.read().split()), {self.tree.path(".build", "debug", "ProbeHost")})
+        self.assertEqual(runner.Runner(self.tree.root).limiter, [self.tree.path("harness", "limited")])
+        self.assertEqual(runner.Runner(self.tree.root).gateway, [self.tree.path("harness", "build-request")])
+
+    def test_a_failed_self_check_stops_the_run_and_writes_nothing(self):
+        self.tree.probe("Mod/Area/fine")
+        for mode, name in (("break-self-ok", "ok is ok"), ("break-self-trap", "trap is crash"), ("integer-sum", "ok is ok")):
+            self.tree.mode("host", mode)
+            message = self.tree.stop(self, runner.FAILED)
+            self.assertIn("self-check failed", message)
+            self.assertIn(name, message)
+            self.assertFalse(os.path.exists(self.tree.path(".build", "conform", "results", "Mod")))
+
+    def test_a_host_that_runs_a_plan_of_another_stage_fails_the_self_check(self):
+        self.tree.mode("host", "any-stage")
+        self.assertIn("did not refuse a plan of another stage", self.tree.stop(self, runner.FAILED))
+
+    def test_a_host_of_another_stage_is_refused(self):
+        self.tree.probe("Mod/Area/fine")
+        self.tree.run()
+        self.tree.probe("Mod/Area/added")
+        self.tree.mode("gateway", "stale-host")
+        message = self.tree.stop(self, runner.FAILED)
+        self.assertIn("ended with status 64 before it began the plan", message)
+        self.assertIn("built from another stage", message)
+        self.tree.mode("gateway", "")
+        self.tree.run()
+        self.assertNotIn("status", self.tree.document("Mod/Area/added"))
+
+    def test_a_host_in_another_time_zone_stops_the_run(self):
+        self.tree.probe("Mod/Area/fine")
+        self.tree.mode("host", "stop-environment")
+        message = self.tree.stop(self, runner.FAILED)
+        self.assertIn("cannot run in the time zone UTC", message)
+        self.assertIn("Mars/Olympus", message)
+
+    def test_a_journal_that_does_not_fit_the_plan_stops_the_run(self):
+        self.tree.probe("Mod/Area/fine")
+        for mode, text in (("no-environment", "without reporting its locale and time zone"), ("no-end", "journal does not fit the plan"),
+                           ("end-with-status", "journal does not fit the plan")):
+            self.tree.mode("host", mode)
+            self.assertIn(text, self.tree.stop(self, runner.FAILED), mode)
+        for behave in ("skip", "no-document", "bad-document", "wrong-hash", "has-status", "die-after"):
+            tree = Tree(self)
+            tree.probe("Mod/Area/a_odd", behave)
+            tree.probe("Mod/Area/b_fine")
+            message = tree.stop(self, runner.FAILED)
+            self.assertRegex(message, "journal does not fit the plan|not its result document", behave)
+            self.assertFalse(os.path.exists(tree.path(".build", "conform", "results", "Mod")), behave)
+
+    def test_a_probe_the_host_was_built_without_stops_the_run(self):
+        self.tree.probe("Mod/Area/fine")
+        self.tree.run()
+        host = self.tree.path(".build", "debug", "ProbeHost")
+        with open(host) as f:
+            text = f.read()
+        with open(host, "w") as f:
+            f.write(text.replace('"Mod/Area/fine"', '"Mod/Area/other"'))
+        self.tree.mode("gateway", "stale-host")
+        self.assertIn("was built without Mod/Area/fine", self.tree.stop(self, runner.FAILED))
+
+    def test_the_time_a_probe_may_run_must_be_a_number_in_range(self):
+        for timeout in (float("nan"), float("inf"), -float("inf"), 0, -1, 0.0001, 600.5, 1e300, True, "3", None):
+            message = self.tree.stop(self, runner.UNUSABLE, timeout=timeout)
+            self.assertIn("between 0.001 and 600 seconds", message)
+        self.assertFalse(os.path.exists(self.tree.path("gateway.calls")))
+
+
+class Build(RunnerCase):
+    def test_a_probe_that_does_not_compile_is_left_out_and_the_rest_run(self):
+        self.tree.probe("Mod/Area/broken", extra="DOES_NOT_COMPILE")
+        self.tree.probe("Mod/Area/row", extra="ROW_ERROR")
+        self.tree.probe("Mod/Area/fine", extra="WARNS")
+        self.tree.run()
+        calls = self.tree.gateway_calls()
+        self.assertEqual(len(calls), 2)
+        self.assertIn("probes/probe_Mod_Area_broken.swift", calls[0])
+        self.assertEqual([path for path in calls[1] if "Mod_Area" in path], ["probes/probe_Mod_Area_fine.swift"])
+        broken = self.tree.document("Mod/Area/broken")
+        self.assertEqual(broken["status"], "build_error")
+        self.assertEqual(broken["detail"], "conformance/probes/Mod/Area/broken.swift:2:5: error: cannot find 'missingAPI' in scope")
+        row = self.tree.document("Mod/Area/row")
+        self.assertEqual(row["status"], "build_error")
+        self.assertRegex(row["detail"], r"\Athe registration table:\d+:9: error: cannot convert value\Z")
+        self.assertNotIn("status", self.tree.document("Mod/Area/fine"))
+
+    def test_diagnostics_the_daemon_did_not_list_are_taken_from_its_log_without_their_colors(self):
+        self.tree.probe("Mod/Area/broken", extra="DOES_NOT_COMPILE")
+        self.tree.probe("Mod/Area/row", extra="ROW_ERROR")
+        self.tree.probe("Mod/Area/fine", extra="WARNS")
+        self.tree.mode("gateway", "colored")
+        self.tree.run()
+        self.assertEqual(self.tree.document("Mod/Area/broken")["detail"], "conformance/probes/Mod/Area/broken.swift:2:5: error: cannot find 'missingAPI' in scope")
+        self.assertEqual(self.tree.document("Mod/Area/row")["status"], "build_error")
+        self.assertNotIn("status", self.tree.document("Mod/Area/fine"))
+        tree = Tree(self)
+        tree.probe("Mod/Area/broken", extra="DOES_NOT_COMPILE")
+        tree.mode("gateway", "colored-fifo")
+        self.assertIn("the build failed, and the build log is a FIFO", tree.stop(self, runner.FAILED))
+
+    def test_a_probe_known_not_to_compile_is_not_staged_again_until_something_changes(self):
+        path = self.tree.probe("Mod/Area/broken", extra="DOES_NOT_COMPILE")
+        self.tree.probe("Mod/Area/fine")
+        self.tree.write("Sources/Foundation/Thing.swift", "// one\n")
+        self.tree.run()
+        self.assertEqual(len(self.tree.gateway_calls()), 2)
+        self.tree.run()
+        calls = self.tree.gateway_calls()
+        self.assertEqual(len(calls), 3)
+        self.assertNotIn("probes/probe_Mod_Area_broken.swift", calls[2])
+        self.assertEqual(self.tree.document("Mod/Area/broken")["status"], "build_error")
+        self.assertIn("cannot find 'missingAPI'", self.tree.document("Mod/Area/broken")["detail"])
+        # A change of the package's sources may make it compile: it is tried again.
+        self.tree.write("Sources/Foundation/Thing.swift", "// two, and longer\n")
+        self.tree.run()
+        calls = self.tree.gateway_calls()
+        self.assertEqual(len(calls), 5)
+        self.assertIn("probes/probe_Mod_Area_broken.swift", calls[3])
+        # A change of another probe may too.
+        self.tree.probe("Mod/Area/fine", extra="// edited")
+        self.tree.run()
+        self.assertEqual(len(self.tree.gateway_calls()), 7)
+        # And its own source, which now compiles.
+        with open(path, "w") as f:
+            f.write(probe_source("Mod/Area/broken"))
+        self.tree.run()
+        calls = self.tree.gateway_calls()
+        self.assertEqual(len(calls), 8)
+        self.assertIn("probes/probe_Mod_Area_broken.swift", calls[7])
+        self.assertNotIn("status", self.tree.document("Mod/Area/broken"))
+
+    def test_a_list_of_excluded_probes_that_cannot_be_used_is_ignored_and_replaced(self):
+        self.tree.probe("Mod/Area/broken", extra="DOES_NOT_COMPILE")
+        self.tree.run()
+        cache = self.tree.path(".build", "conform", "conformance", "holdout", "excluded.json")
+        for text in ("{", "[]", json.dumps({"cache": 1, "signature": "x", "probes": {"Mod/Area/broken": 3}}), json.dumps({"cache": 2, "signature": "x", "probes": {}})):
+            with open(cache, "w") as f:
+                f.write(text)
+            before = len(self.tree.gateway_calls())
+            self.tree.run()
+            self.assertEqual(len(self.tree.gateway_calls()), before + 2, text)
+            with open(cache) as f:
+                self.assertEqual(sorted(json.load(f)["probes"]), ["Mod/Area/broken"])
+        os.unlink(cache)
+        os.symlink(self.tree.path("gateway"), cache)
+        self.tree.run()
+        self.assertFalse(os.path.islink(cache))
+        with open(self.tree.path("gateway")) as f:
+            self.assertEqual(f.read(), GATEWAY)
+
+    def test_an_error_outside_the_probes_stops_the_run_and_blames_no_probe(self):
+        self.tree.probe("Mod/Area/broken", extra="DOES_NOT_COMPILE")
+        self.tree.probe("Mod/Area/fine")
+        self.tree.run()
+        self.assertNotIn("status", self.tree.document("Mod/Area/fine"))
+        self.tree.probe("Mod/Area/fine", extra="// edited")
+        self.tree.mode("gateway", "stray")
+        message = self.tree.stop(self, runner.FAILED)
+        self.assertIn("the build fails outside the probes", message)
+        self.assertIn("Sources/Foundation/Thing.swift:7:3: error: broken elsewhere", message)
+        self.assertNotIn("missingAPI", message)
+        # The results of the earlier run are gone: they are not results of this tree.
+        for public in (False, True):
+            with self.assertRaises(FileNotFoundError):
+                self.tree.result("Mod/Area/fine", public=public)
+            with self.assertRaises(FileNotFoundError):
+                self.tree.result("Mod/Area/broken", public=public)
+
+    def test_a_build_that_cannot_be_used_stops_the_run(self):
+        self.tree.probe("Mod/Area/fine")
+        expected = {"no-answer": "the build daemon did not answer", "garbage": "is not JSON", "no-host": "left no host at .build/debug/ProbeHost",
+                    "silent-failure": "without an error the build daemon could place; its log is %s" % self.tree.path("link.log"),
+                    "no-log": "the build failed, and the build log cannot be examined",
+                    "bad-diagnostic": "holds a diagnostic that is not one", "stray-in-stage": "an error in the stage that is about no probe",
+                    "mismatch": "does not fit its answer"}
+        for mode, text in expected.items():
+            self.tree.mode("gateway", mode)
+            self.assertIn(text, self.tree.stop(self, runner.FAILED), mode)
+        made = runner.Runner(self.tree.root, gateway=[self.tree.path("missing")], registry=self.tree.runner.registry, limiter=[])
+        with self.assertRaises(runner.Stop) as caught:
+            made.run()
+        self.assertEqual(caught.exception.status, runner.FAILED)
+        self.assertIn("cannot be run", caught.exception.message)
+
+    def test_a_self_check_probe_that_does_not_build_stops_the_run(self):
+        path = self.tree.path("conformance", "ProbeKit", "Linux", "SelfProbes", "ProbeKitSelfTest", "Host", "ok.swift")
+        with open(path, "a") as f:
+            f.write("// DOES_NOT_COMPILE\n")
+        self.assertIn("the runner's own probes do not build", self.tree.stop(self, runner.FAILED))
+        os.unlink(path)
+        self.assertIn("ok.swift cannot be examined", self.tree.stop(self, runner.FAILED))
+
+    def test_the_stage_follows_the_tree_and_leaves_unchanged_files_alone(self):
+        self.tree.probe("Mod/Area/stays")
+        gone = self.tree.probe("Mod/Area/goes")
+        self.tree.run()
+        stage = self.tree.path("conformance", "ProbeKit", "Linux", "Host", "Stage")
+        kept = os.path.join(stage, "probes", "probe_Mod_Area_stays.swift")
+        before = os.stat(kept)
+        os.unlink(gone)
+        self.tree.write("conformance/ProbeKit/Linux/Host/Stage/probes/junk.swift", "junk")
+        self.tree.write("conformance/ProbeKit/Linux/Host/Stage/other/deep/junk.swift", "junk")
+        os.symlink(self.tree.path("gateway"), os.path.join(stage, "probes", "link.swift"))
+        os.mkdir(os.path.join(stage, "probes", "probe_Mod_Area_new.swift"))
+        self.tree.probe("Mod/Area/new")
+        self.tree.run()
+        after = os.stat(kept)
+        self.assertEqual((before.st_ino, before.st_mtime_ns), (after.st_ino, after.st_mtime_ns))
+        self.assertEqual(sorted(name for name in os.listdir(os.path.join(stage, "probes")) if "Mod_" in name or "junk" in name or "link" in name),
+                         ["probe_Mod_Area_new.swift", "probe_Mod_Area_stays.swift"])
+        self.assertEqual(sorted(os.listdir(stage)), ["conformance", "probes"])
+        self.assertTrue(os.path.isfile(os.path.join(stage, "probes", "probe_Mod_Area_new.swift")))
+        with open(self.tree.path("gateway")) as f:
+            self.assertEqual(f.read(), GATEWAY)
+
+    def test_a_stage_that_is_not_a_directory_of_the_runner_stops_the_run(self):
+        os.makedirs(self.tree.path("conformance", "ProbeKit", "Linux", "Host"))
+        elsewhere = self.tree.path("elsewhere")
+        os.mkdir(elsewhere)
+        os.symlink(elsewhere, self.tree.path("conformance", "ProbeKit", "Linux", "Host", "Stage"))
+        message = self.tree.stop(self, runner.FAILED)
+        self.assertIn("conformance/ProbeKit/Linux/Host/Stage is a symbolic link, where the runner keeps a directory", message)
+        self.assertEqual(os.listdir(elsewhere), [])
+
+
+class Inputs(RunnerCase):
+    def test_an_unusable_pin_stops_the_run(self):
+        pin = self.tree.path("oracle", "ORACLE_ENV.json")
+        for text in ("{", "[]", "{}", json.dumps({"timezone": 3}), json.dumps({"timezone": "a b"}), json.dumps({"timezone": ""}), '{"timezone": "UTC", "timezone": "UTC"}'):
+            with open(pin, "w") as f:
+                f.write(text)
+            self.tree.stop(self, runner.UNUSABLE)
+        os.unlink(pin)
+        self.assertIn("cannot be examined", self.tree.stop(self, runner.UNUSABLE))
+        os.mkfifo(pin)
+        self.assertIn("is a FIFO", self.tree.stop(self, runner.UNUSABLE))
+        os.unlink(pin)
+        other = self.tree.write("pin.json", json.dumps({"timezone": "UTC"}))
+        os.symlink(other, pin)
+        self.assertIn("is a symbolic link", self.tree.stop(self, runner.UNUSABLE))
+        self.assertFalse(os.path.exists(self.tree.path("gateway.calls")))
+
+    def test_an_unusable_api_list_stops_the_run_and_a_missing_one_names_no_class(self):
+        self.tree.probe("Mod/Area/fine")
+        self.tree.run()
+        self.assertEqual([line for line in self.tree.launches()[-1]["plan"] if line.startswith("class ")], [])
+        os.mkdir(self.tree.path("api-docs"))
+        self.tree.write("api-docs/.hidden.json", "{")
+        self.tree.write("api-docs/notes.txt", "{")
+        self.tree.run()
+        for text in ("{", "[]", "{}", json.dumps({"symbols": [{"name": "A"}]}), json.dumps({"symbols": [{"name": 3, "kind": "class"}]}),
+                     json.dumps({"symbols": [{"name": "A B", "kind": "class"}]}), json.dumps({"symbols": [{"name": "A.", "kind": "class"}]})):
+            self.tree.write("api-docs/UIKit.json", text)
+            self.tree.stop(self, runner.UNUSABLE)
+        os.unlink(self.tree.path("api-docs", "UIKit.json"))
+        os.mkfifo(self.tree.path("api-docs", "UIKit.json"))
+        self.assertIn("api-docs/UIKit.json is a FIFO", self.tree.stop(self, runner.UNUSABLE))
+
+    def test_a_tree_tools_gen_registry_refuses_is_refused(self):
+        self.tree.probe("Mod/Area/fine")
+        os.symlink(self.tree.path("gateway"), self.tree.path("conformance", "probes", "Mod", "Area", "link.swift"))
+        with self.assertRaises(runner.TreeRefused) as caught:
+            self.tree.run()
+        self.assertEqual(caught.exception.status, runner.UNUSABLE)
+        self.assertFalse(os.path.exists(self.tree.path("gateway.calls")))
+        made = runner.Runner(self.tree.root, gateway=self.tree.runner.gateway, registry=[sys.executable, "-c", "import sys; sys.exit(3)"], limiter=[])
+        with self.assertRaises(runner.Stop) as caught:
+            made.run()
+        self.assertEqual(caught.exception.status, runner.FAILED)
+        self.assertIn("failed with status 3", caught.exception.message)
+        for table in ({"schema": 3, "probes": []}, {"schema": 2}, {"schema": 2, "probes": [{"id": "a", "function": "probe_a", "path": "x", "holdout": False}]},
+                      {"schema": 2, "probes": [{"id": "A/B/c", "function": "probe_A_B_c", "path": "conformance/probes/A/B/other.swift", "holdout": False}]},
+                      {"schema": 2, "probes": [{"id": "A/B/c", "function": "probe_A_B_c", "path": "conformance/probes/A/B/c.swift", "holdout": 0}]}):
+            made = runner.Runner(self.tree.root, gateway=self.tree.runner.gateway, registry=[sys.executable, "-c", "import sys; open(sys.argv[-1], 'w').write(%r)" % json.dumps(table)], limiter=[])
+            with self.assertRaises(runner.Stop) as caught:
+                made.run()
+            self.assertEqual(caught.exception.status, runner.FAILED, table)
+        made = runner.Runner(self.tree.root, gateway=self.tree.runner.gateway, registry=[sys.executable, "-c", "pass"], limiter=[])
+        with self.assertRaises(runner.Stop) as caught:
+            made.run()
+        self.assertEqual(caught.exception.status, runner.FAILED)
+        self.assertIn("the table of tools/gen-registry cannot be examined", caught.exception.message)
+
+    def test_the_module_of_the_runners_own_probes_is_reserved(self):
+        self.tree.probe("ProbeKitSelfTest/Area/mine")
+        self.assertIn("belongs to the runner's own probes", self.tree.stop(self, runner.UNUSABLE))
+        self.assertFalse(os.path.exists(self.tree.path("gateway.calls")))
+
+
+class Scope(RunnerCase):
+    def test_only_the_probes_asked_for_run_and_other_results_stay(self):
+        for identifier in ("Mod/Area/one", "Mod/Area/two", "Mod/Other/three", "Else/Area/four", "Mod/AreaLonger/five"):
+            self.tree.probe(identifier)
+        self.tree.run()
+        marked = self.tree.path(".build", "conform", "results", "Else", "Area", "four.json")
+        with open(marked, "w") as f:
+            f.write("earlier")
+        for prefix, expected in (("Mod/Area", ["Mod/Area/one", "Mod/Area/two"]), ("Mod/Area/one", ["Mod/Area/one"]), ("Mod", ["Mod/Area/one", "Mod/Area/two", "Mod/AreaLonger/five", "Mod/Other/three"]),
+                                 ("Nothing", [])):
+            os.unlink(self.tree.path("host.launches"))
+            self.tree.run(prefix=prefix)
+            ran = [line.split(" ")[1] for launch in self.tree.launches() for line in launch["plan"] if line.startswith("probe ") and "SelfTest" not in line]
+            self.assertEqual(sorted(ran), expected)
+        with open(marked) as f:
+            self.assertEqual(f.read(), "earlier")
+        # Every probe is built whatever is asked for, so that the build does not change with the filter.
+        self.assertEqual(len([path for path in self.tree.gateway_calls()[-1] if path.startswith("probes/probe_Mod") or path.startswith("probes/probe_Else")]), 5)
+
+    def test_a_run_twice_gives_the_same_results(self):
+        self.tree.probe("Mod/Area/fine")
+        self.tree.probe("Mod/Area/traps", "trap")
+        self.tree.run()
+        first = (self.tree.result("Mod/Area/fine"), self.tree.result("Mod/Area/traps"))
+        self.tree.run()
+        self.assertEqual(first, (self.tree.result("Mod/Area/fine"), self.tree.result("Mod/Area/traps")))
+        self.assertEqual(len(self.tree.gateway_calls()), 2)
+
+    def test_a_result_of_an_earlier_outcome_is_replaced(self):
+        path = self.tree.probe("Mod/Area/changes", "crash")
+        self.tree.run()
+        self.assertEqual(self.tree.document("Mod/Area/changes")["status"], "crash")
+        with open(path, "w") as f:
+            f.write(probe_source("Mod/Area/changes"))
+        self.tree.run()
+        self.assertNotIn("status", self.tree.document("Mod/Area/changes"))
+        self.assertEqual(self.tree.result("Mod/Area/changes"), self.tree.result("Mod/Area/changes", public=True))
+
+    def test_the_lock_is_held_until_the_session_is_closed(self):
+        self.tree.probe("Mod/Area/fine")
+        session = self.tree.new_runner().run()
+        other = os.open(self.tree.path(".build", "conform", "runner.lock"), os.O_RDWR)
+        self.addCleanup(os.close, other)
+        with self.assertRaises(BlockingIOError):
+            fcntl.flock(other, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        session.close()
+        session.close()
+        fcntl.flock(other, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        fcntl.flock(other, fcntl.LOCK_UN)
+        # A run that stops gives the lock back too.
+        self.tree.mode("gateway", "stray")
+        self.tree.stop(self, runner.FAILED)
+        fcntl.flock(other, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+
+class ResultEntries(RunnerCase):
+    """What the runner does with each kind of entry where it keeps a result (RULEBOOK R49)."""
+
+    def setUp(self):
+        RunnerCase.setUp(self)
+        self.tree.probe("Mod/Area/fine")
+        self.tree.run()
+        self.public = self.tree.path(".build", "conform", "results")
+        self.target = self.tree.write("target.txt", "untouched")
+
+    def untouched(self):
+        with open(self.target) as f:
+            self.assertEqual(f.read(), "untouched")
+
+    def test_a_link_or_a_fifo_in_place_of_a_result_is_replaced_and_never_written_through(self):
+        path = os.path.join(self.public, "Mod", "Area", "fine.json")
+        for make in (lambda: os.symlink(self.target, path), lambda: os.symlink(self.tree.path("nowhere"), path), lambda: os.mkfifo(path)):
+            os.unlink(path)
+            make()
+            self.tree.run()
+            self.assertTrue(stat.S_ISREG(os.lstat(path).st_mode))
+            self.assertEqual(self.tree.result("Mod/Area/fine", public=True), self.tree.result("Mod/Area/fine"))
+            self.untouched()
+
+    def test_a_directory_in_place_of_a_result_stops_the_run(self):
+        path = os.path.join(self.public, "Mod", "Area", "fine.json")
+        os.unlink(path)
+        os.mkdir(path)
+        message = self.tree.stop(self, runner.FAILED)
+        self.assertIn(".build/conform/results/Mod/Area/fine.json is a directory, where the runner keeps a file", message)
+
+    def test_a_link_or_a_file_in_place_of_a_directory_stops_the_run(self):
+        area = os.path.join(self.public, "Mod", "Area")
+        shutil.rmtree(area)
+        elsewhere = self.tree.path("elsewhere")
+        os.mkdir(elsewhere)
+        os.symlink(elsewhere, area)
+        message = self.tree.stop(self, runner.FAILED)
+        self.assertIn(".build/conform/results/Mod/Area is a symbolic link, where the runner keeps a directory", message)
+        self.assertEqual(os.listdir(elsewhere), [])
+        os.unlink(area)
+        with open(area, "w") as f:
+            f.write("a file")
+        self.assertIn("is a regular file, where the runner keeps a directory", self.tree.stop(self, runner.FAILED))
+        os.unlink(area)
+        shutil.rmtree(self.public)
+        os.symlink(elsewhere, self.public)
+        self.assertIn(".build/conform/results is a symbolic link", self.tree.stop(self, runner.FAILED))
+        self.assertEqual(os.listdir(elsewhere), [])
+
+    def test_another_spelling_of_a_name_on_the_path_stops_the_run(self):
+        for parts in (("MOD",), ("Mod", "area"), ("Mod", "Area", "Fine.json"), ("Mod", "Area", "fine.JSON")):
+            twin = os.path.join(self.public, *parts)
+            with open(twin, "w") as f:
+                f.write("twin")
+            message = self.tree.stop(self, runner.FAILED)
+            self.assertIn("differs from it only in letter case (%s)" % parts[-1], message)
+            os.unlink(twin)
+        self.tree.run()
+
+
+class Holdout(RunnerCase):
+    """Nothing that names or quotes a holdout probe leaves the sealed directory (RULEBOOK R56)."""
+
+    def setUp(self):
+        RunnerCase.setUp(self)
+        self.tree.probe("Mod/Area/fine")
+        self.kinds = (runner.PUBLIC, runner.HOLDOUT)
+
+    def sealed(self, path):
+        relative = os.path.relpath(path, self.tree.root)
+        return "/conformance/holdout/" in "/" + relative + "/" or "/conformance/goldens/_holdout/" in "/" + relative + "/"
+
+    def assert_nothing_leaked(self, *messages):
+        """No file outside a sealed path, and no message, names the probe or holds its source."""
+        for message in messages:
+            self.assertNotIn(SECRET, message)
+            self.assertNotIn("SECRET_SOURCE", message)
+        for base, directories, files in os.walk(self.tree.root):
+            for name in files + directories:
+                path = os.path.join(base, name)
+                if self.sealed(path) or path == self.tree.path("gateway.calls") or path == self.tree.path("host.launches") or path.startswith(self.tree.path(".build", "debug")):
+                    continue  # the stand-ins' own notes, which the real gateway and host do not keep
+                self.assertNotIn(SECRET, name, path)
+                if name in files and not os.path.islink(path):
+                    with open(path, "rb") as f:
+                        data = f.read()
+                    self.assertNotIn(SECRET.encode(), data, path)
+                    self.assertNotIn(b"SECRET_SOURCE", data, path)
+
+    def test_a_holdout_probe_runs_only_when_asked_for_and_its_result_is_sealed(self):
+        self.tree.probe("Mod/Area/" + SECRET, held=True, extra="// SECRET_SOURCE")
+        self.tree.golden("Mod/Area/" + SECRET, held=True)
+        self.tree.golden("Mod/Area/fine")
+        self.tree.run()
+        with self.assertRaises(FileNotFoundError):
+            self.tree.result("Mod/Area/" + SECRET, held=True)
+        self.assert_nothing_leaked()
+        self.tree.run(kinds=self.kinds)
+        self.assertNotIn("status", self.tree.document("Mod/Area/" + SECRET, held=True))
+        self.assertFalse(os.path.lexists(self.tree.path(".build", "conform", "results", "_holdout")))
+        self.assertEqual(self.tree.judged(held=True), {"Mod/Area/fine": ("PASS", []), "Mod/Area/" + SECRET: ("PASS", [])})
+        self.assert_nothing_leaked()
+        staged = self.tree.gateway_calls()[-1]
+        held = [path for path in staged if path.startswith("conformance/holdout/held_")]
+        self.assertEqual(len(held), 1)
+        self.assertIn("conformance/holdout/RegisteredProbes.swift", staged)
+        self.assertEqual([path for path in staged if SECRET in path], [])
+        self.assertTrue(all(path.startswith(("conformance/holdout/", "probes/")) for path in staged), staged)
+
+    def test_every_outcome_of_a_holdout_probe_is_written_in_full_and_only_there(self):
+        outcomes = {"a": ("trap", ""), "b": ("crash", ""), "c": ("timeout", ""), "d": ("ok", "DOES_NOT_COMPILE"), "e": ("ok", "ROW_ERROR")}
+        for name, (behave, extra) in outcomes.items():
+            self.tree.probe("Mod/Area/%s_%s" % (SECRET, name), behave, held=True, extra="// SECRET_SOURCE " + extra)
+        self.tree.run(kinds=self.kinds)
+        documents = {name: self.tree.document("Mod/Area/%s_%s" % (SECRET, name), held=True) for name in outcomes}
+        self.assertEqual({name: document["status"] for name, document in documents.items()},
+                         {"a": "trap", "b": "crash", "c": "timeout", "d": "build_error", "e": "build_error"})
+        self.assertIn("boom in Mod/Area/%s_b" % SECRET, documents["b"]["detail"])
+        self.assertIn("conformance/holdout/Mod/Area/%s_d.swift:2:5: error: cannot find 'missingAPI' in scope" % SECRET, documents["d"]["detail"])
+        self.assertIn("the registration table", documents["e"]["detail"])
+        self.assertNotIn("status", self.tree.document("Mod/Area/fine"))
+        self.assert_nothing_leaked()
+
+    def test_a_stop_about_a_holdout_probe_names_only_its_area(self):
+        self.tree.probe("Mod/Area/" + SECRET, "bad-document", held=True, extra="// SECRET_SOURCE")
+        message = self.tree.stop(self, runner.FAILED, kinds=self.kinds)
+        self.assertIn("for a holdout probe of Mod/Area something that is not its result document", message)
+        self.assert_nothing_leaked(message)
+        self.tree.probe("Mod/Area/" + SECRET, held=True, extra="// SECRET_SOURCE")
+        self.tree.run(kinds=self.kinds)
+        host = self.tree.path(".build", "debug", "ProbeHost")
+        with open(host) as f:
+            text = f.read()
+        with open(host, "w") as f:
+            f.write(text.replace('"Mod/Area/%s"' % SECRET, '"Mod/Area/other"'))
+        self.tree.mode("gateway", "stale-host")
+        message = self.tree.stop(self, runner.FAILED, kinds=self.kinds)
+        self.assertIn("was built without a holdout probe of Mod/Area", message)
+        self.assertNotIn(SECRET, message)
+
+    def test_an_entry_in_the_way_of_a_holdout_result_is_not_named(self):
+        self.tree.probe("Mod/Area/" + SECRET, held=True, extra="// SECRET_SOURCE")
+        self.tree.run(kinds=self.kinds)
+        base = self.tree.path(".build", "conform", "conformance", "holdout", "results", "_holdout", "Mod", "Area")
+        os.unlink(os.path.join(base, SECRET + ".json"))
+        os.mkdir(os.path.join(base, SECRET + ".json"))
+        message = self.tree.stop(self, runner.FAILED, kinds=self.kinds)
+        self.assertIn("the path of the result of a holdout probe of Mod/Area is a directory", message)
+        self.assertNotIn(SECRET, message)
+        os.rmdir(os.path.join(base, SECRET + ".json"))
+        with open(os.path.join(base, SECRET.upper() + ".json"), "w") as f:
+            f.write("twin")
+        message = self.tree.stop(self, runner.FAILED, kinds=self.kinds)
+        self.assertIn("differs from it only in letter case; remove it", message)
+        self.assertNotIn(SECRET.upper(), message)
+        self.assertNotIn(SECRET, message)
+
+    def test_a_refused_tree_is_reported_without_what_tools_gen_registry_said(self):
+        self.tree.probe("Mod/Area/" + SECRET, held=True)
+        os.symlink(self.tree.path("gateway"), self.tree.path("conformance", HELD, "Mod", "Area", SECRET + "_link.swift"))
+        with self.assertRaises(runner.TreeRefused) as caught:
+            self.tree.run(kinds=self.kinds)
+        self.assertNotIn(SECRET, caught.exception.message)
+        with open(self.tree.path(".build", "conform", "conformance", "holdout", "gen-registry.txt")) as f:
+            self.assertIn("gen-registry", f.read())
+
+
+class Command(unittest.TestCase):
+    """tools/conform runs the runner exactly when the results are its own to make."""
+
+    def command(self):
+        import importlib.machinery
+        import importlib.util
+        loader = importlib.machinery.SourceFileLoader("conform_for_runner", os.path.join(REPO, "tools", "conform"))
+        command = importlib.util.module_from_spec(importlib.util.spec_from_loader("conform_for_runner", loader))
+        loader.exec_module(command)
+        return command
+
+    def call(self, arguments, outcome):
+        """The exit status and standard error of tools/conform with a runner that records how
+        it was called and then does `outcome`, and a judge that records its results directory."""
+        import contextlib
+        import io
+        command = self.command()
+        calls = []
+        tree = Tree(self)
+        tree.probe("Mod/Area/fine")
+
+        class Stand:
+            def __init__(self, root):
+                calls.append(("root", root))
+
+            def run(self, **options):
+                calls.append(("run", options))
+                if isinstance(outcome, BaseException):
+                    raise outcome
+                return outcome
+
+        class Closing(runner.Session):
+            def close(self):
+                calls.append(("close",))
+
+        if outcome == "session":
+            outcome = Closing(tree.path("results"), None)
+            os.mkdir(tree.path("results"))
+        real, real_runner = command.judge.run, command.runner.Runner
+
+        def judging(root, **options):
+            calls.append(("judge", options["results_dir"], options["write"], options["mode"]))
+            return real(tree.root, **dict(options, write=False))
+
+        command.runner.Runner, command.judge.run, command.selftest = Stand, judging, lambda: 0
+        old = sys.argv
+        sys.argv = ["conform"] + arguments
+        errors = io.StringIO()
+        try:
+            with contextlib.redirect_stderr(errors), contextlib.redirect_stdout(io.StringIO()):
+                status = command.main()
+        finally:
+            sys.argv = old
+            command.runner.Runner, command.judge.run = real_runner, real
+        return status, errors.getvalue(), calls, tree
+
+    def test_each_mode_runs_what_it_judges_and_judges_what_was_run(self):
+        both = (runner.PUBLIC, runner.HOLDOUT)
+        cases = (
+            ([], None, (runner.PUBLIC,), "plain", True),
+            (["--filter", "Mod/Area/"], "Mod/Area", (runner.PUBLIC,), "plain", True),
+            (["--filter", "Mod", "--" + HELD, "--no-write", "--timeout", "2"], "Mod", both, "plain", False),
+            (["--ratchet"], None, both, "ratchet", True),
+            (["--gate", "--" + HELD, "--filter", "Mod/Area"], None, both, "gate", True),
+        )
+        for arguments, prefix, kinds, mode, write in cases:
+            status, errors, calls, tree = self.call(arguments, "session")
+            self.assertEqual(calls[0], ("root", REPO), arguments)
+            self.assertEqual(calls[1], ("run", {"prefix": prefix, "kinds": kinds, "timeout": 2.0 if "--timeout" in arguments else 10.0}), arguments)
+            self.assertEqual(calls[2], ("judge", tree.path("results"), write, mode), arguments)
+            self.assertEqual(calls[3:], [("close",)], arguments)
+
+    def test_results_from_elsewhere_are_judged_as_they_are(self):
+        directory = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, directory)
+        for arguments in (["--results", directory], ["--root", directory], ["--root", directory, "--ratchet"]):
+            status, errors, calls, tree = self.call(arguments, "session")
+            self.assertEqual([call[0] for call in calls], ["judge"], arguments)
+
+    def test_a_run_that_stops_judges_nothing_and_has_its_own_status(self):
+        status, errors, calls, tree = self.call(["--ratchet"], runner.Stop(runner.FAILED, "the build daemon did not answer"))
+        self.assertEqual((status, errors), (3, "conform: the build daemon did not answer\n"))
+        self.assertEqual([call[0] for call in calls], ["root", "run"])
+        status, errors, calls, tree = self.call([], runner.Stop(runner.UNUSABLE, "oracle/ORACLE_ENV.json does not name a time zone"))
+        self.assertEqual(status, 2)
+        status, errors, calls, tree = self.call([], OSError(28, "No space left on device"))
+        self.assertEqual((status, errors), (3, "conform: the probe runner failed on a file of its own (OSError: No space left on device)\n"))
+        self.assertEqual([call[0] for call in calls], ["root", "run"])
+
+    def test_a_filter_that_is_none_is_refused_before_anything_is_built(self):
+        status, errors, calls, tree = self.call(["--filter", "a b"], "session")
+        self.assertEqual(status, 2)
+        self.assertIn("is not <Module>[/<Area>[/<name>]]", errors)
+        self.assertEqual([call[0] for call in calls], [])
+
+    def test_a_refused_tree_never_passes_even_when_the_judge_finds_nothing_wrong(self):
+        status, errors, calls, tree = self.call(["--no-write"], runner.TreeRefused("tools/gen-registry refuses the probe tree"))
+        self.assertEqual(status, 2)
+        self.assertEqual(errors, "conform: tools/gen-registry refuses the probe tree\n")
+        self.assertEqual(calls[-1], ("judge", None, False, "plain"))
+
+    def test_the_selftest_runs_the_tests_of_the_comparator_and_of_the_runner(self):
+        command = self.command()
+        calls = []
+        statuses = [0, 0]
+        patch = unittest.mock.patch.object(command.subprocess, "run", lambda argv, **options: calls.append(argv[argv.index("-s") + 1])
+                                           or unittest.mock.Mock(returncode=statuses[len(calls) - 1]))
+        patch.start()
+        self.addCleanup(patch.stop)
+        self.assertEqual(command.selftest(), 0)
+        self.assertEqual(calls, [os.path.join(REPO, "tools", "comparator"), HERE])
+        del calls[:]
+        statuses[1] = 5
+        self.assertEqual(command.selftest(), 5)
+        del calls[:]
+        statuses[0] = 1
+        self.assertEqual(command.selftest(), 1)
+        self.assertEqual(calls, [os.path.join(REPO, "tools", "comparator")])
+
+
+class Text(unittest.TestCase):
+    """README.md is the contract of the runner and the host; these hold the code to its text."""
+
+    def setUp(self):
+        with open(os.path.join(HERE, "README.md")) as f:
+            self.readme = f.read()
+        with open(os.path.join(HERE, "Host", "main.swift")) as f:
+            self.host = f.read()
+
+    def test_the_versions_and_statuses_are_those_of_the_readme(self):
+        self.assertIn("| Host protocol | \"Plan\", \"Journal\", \"Output\", \"Exit statuses of the host\" | `plan` %d |" % runner.PLAN_VERSION, self.readme)
+        self.assertIn("static let version = %d" % runner.PLAN_VERSION, self.host)
+        for name, status in (("ended", 0), ("refused", runner.HOST_REFUSED), ("environment", runner.HOST_ENVIRONMENT), ("timeout", runner.HOST_TIMEOUT), ("runLoopStuck", 71)):
+            self.assertIn("static let %s: Int32 = %d\n" % (name, status), self.host)
+            self.assertRegex(self.readme, r"\n\| %d \| " % status)
+        for status in ("build_error", "crash", "timeout", "trap"):
+            self.assertIn("| `%s` |" % status, self.readme)
+        self.assertIn("`schema` %d" % runner.RESULT_SCHEMA, self.readme)
+        self.assertIn("format %d" % runner.TABLE_FORMAT, self.readme)
+
+    def test_the_comparators_contract_still_says_what_the_runner_relies_on(self):
+        with open(os.path.join(REPO, "tools", "comparator", "README.md")) as f:
+            contract = " ".join(f.read().split())
+        for sentence in ('`"trap"` with `"trap": "<API name>"` when `nashiUnimplemented` stopped the probe on Linux',
+                         "Any other status (a crash, a timeout) is a failure",
+                         "holdout `<results>/_holdout/<id>.json`",
+                         "| Result document | \"Documents\", \"Record kinds\", \"Text measurement\", \"Snapshots\" | `schema` 1 |"):
+            self.assertIn(sentence, contract)
+        self.assertEqual(judge.RESULT_DIRS, {judge.PUBLIC: (), judge.HOLDOUT: ("_holdout",)})
+
+    def test_the_trap_report_is_the_one_nashi_runtime_prints(self):
+        with open(os.path.join(REPO, "Sources", "NashiRuntime", "Unimplemented.swift")) as f:
+            source = f.read()
+        self.assertIn('"%s\\(api)%s\\(file):\\(line))"' % (runner.TRAP_MARKER, runner.TRAP_END), source)
+
+    def test_the_self_check_expects_what_its_probes_say(self):
+        with open(os.path.join(HERE, "SelfProbes", runner.SELF_MODULE, runner.SELF_AREA, "trap.swift")) as f:
+            self.assertIn('nashiUnimplemented("%s")' % runner.SELF_TRAP, f.read())
+        with open(os.path.join(HERE, "SelfProbes", runner.SELF_MODULE, runner.SELF_AREA, "crash.swift")) as f:
+            self.assertIn('fatalError("%s")' % runner.SELF_CRASH, f.read())
+        self.assertEqual(sorted(name[:-6] for name in os.listdir(os.path.join(HERE, "SelfProbes", runner.SELF_MODULE, runner.SELF_AREA))), sorted(runner.SELF_PROBES))
+
+
+if __name__ == "__main__":
+    unittest.main()
