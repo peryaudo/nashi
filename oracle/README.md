@@ -1,0 +1,127 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# The oracle daemon's run job
+
+`harness/oracle-daemon` is the one process that sends work to the Mac (PROMPT.md §4.5). Its `run`
+job takes probes of a worktree to the Mac, has `oracle/run.sh` run them there (§7.2), writes the
+goldens and quarantine lines into that worktree, and moves the screenshots to the bucket (§7.8).
+`harness/oracle-request <probe-id>...` queues such a job and waits for its result.
+
+This file is the one statement of what the daemon shares with its requesters (RULEBOOK R51): the
+job, the result, and the exit statuses. Each has a number that rises with every incompatible
+change. What the daemon shares with the Mac side (the command line, exit statuses, and report of
+`oracle/run.sh`) is stated in `oracle/OracleHost/README.md`; the result document, the place of a
+golden, and the line format of `quarantine.txt` in `tools/comparator/README.md`.
+
+| Convention | Sections | Version |
+|---|---|---|
+| Job and result | "Job", "Result", "Exit statuses" | `result` 1 |
+| Cache | "Cache" | `cache` 1 |
+
+## One queue
+
+There is one queue, `oracle/queue/` of the root worktree, and one daemon, `harness/oracle-daemon`
+of the root worktree, whichever worktree asks. `harness/oracle-request` of a shard writes its job
+there and names its own worktree in it. The daemon holds `harness/state/oracle.lock`, which holds
+its process id.
+
+## Job
+
+`oracle/queue/<id>.json`:
+
+```json
+{"id": "<letters, digits, _ and ->", "kind": "run", "probes": ["Foundation/Data/count"], "worktree": "/absolute/path"}
+```
+
+`worktree` must be a worktree of this repository. The probes are looked up there, in
+`conformance/probes` and `conformance/holdout`, when the job runs, not when it was queued.
+
+## What the daemon does
+
+1. Reads from the worktree what the Mac needs: `oracle/ORACLE_ENV.json`, `oracle/run.sh`,
+   `oracle/OracleHost/run.py` and `Sources/`, `tools/gen-registry`, `api-docs/`,
+   `conformance/ProbeKit/Sources/`, both probe trees, and `conformance/fonts/`. Names that start
+   with `.` are left out. Anything else that is neither a directory nor a regular file of at most
+   16 MiB (a symbolic link, a FIFO), on the way to these or below them, refuses the job. The bytes
+   read are the bytes hashed and the bytes sent.
+2. Settles from the cache every probe that has run before with this source in this environment.
+3. For the rest: asks the Mac whether an earlier run is still going (then the job waits, as it
+   does while the Mac is unreachable), puts the tree at `$ORACLE_REPO_DIR/tree`, runs
+   `tree/oracle/run.sh --root tree --out out --work work`, takes the report from its standard
+   output, and brings back `out` and `work/shots` in one archive, removing both on the Mac in the
+   same step. Nothing else is taken from the Mac.
+4. Holds the report to what was sent: the hash of `ORACLE_ENV.json`, each probe's set and source
+   hash, the place of each golden; a golden must be the probe's result document. A probe that
+   fails this is `error`.
+5. Uploads every screenshot the report lists with `tools/r2 put`, unless `tools/r2 exists` says
+   the key is there, to `shots/mac/<oracle_env_sha256>/<probe id>/<source_sha256>/<key>.png`. The
+   image exists on Linux only inside the archive and, while it is uploaded, as one file; both are
+   below `oracle/cache/` and are removed when the job ends, however it ends.
+6. Appends the quarantine lines to the worktree's `conformance/quarantine.txt`, then writes the
+   goldens to `conformance/goldens/<id>.json`, for a holdout probe
+   `conformance/goldens/_holdout/<id>.json`, with the writers of `run.py` and so by its rules on
+   entries that are in the way. When the quarantine lines cannot be written, no golden is.
+
+## Cache
+
+Results are cached by probe id, the SHA-256 of the probe source, and the SHA-256 of the bytes of
+`ORACLE_ENV.json`; the same thing is never run twice (PROMPT.md §4.5). The statuses `golden`,
+`quarantined`, `build_error`, `crash`, and `timeout` are cached; `error` is not, and neither is a
+probe with a screenshot that could not be uploaded, so that asking again captures it again. A
+cached result is written into the worktree that asks exactly as a new one is.
+
+An entry is `oracle/cache/results/<key>.json`, for a holdout probe
+`oracle/cache/conformance/goldens/_holdout/<key>.json`, where `<key>` is the SHA-256 of the JSON
+array `[1, "<id>", "<source_sha256>", "<oracle_env_sha256>"]` as Python's `json.dumps` writes it:
+
+```json
+{"cache": 1, "detail": "", "document": "<the golden's text, or null>", "holdout": false, "id": "Foundation/Data/count",
+ "oracle_env_sha256": "<64 hexadecimal digits>", "screenshots": ["shots/mac/..."], "source_sha256": "<64 hexadecimal digits>", "status": "golden"}
+```
+
+An entry that is there and is not this (not a regular file, not JSON, of another probe, a document
+that is not the probe's result document) makes the probe `error`; removing the file runs the probe
+again. Nothing else that the run reads (ProbeKit, the host, `api-docs/`) is part of the key: a
+golden in git does not change with them either.
+
+## Result
+
+`oracle/results/<id>.json`, printed by `harness/oracle-request`:
+
+```json
+{
+ "ok": false, "exit": 1, "error": null, "result": 1, "id": "<job id>", "kind": "run",
+ "oracle_env_sha256": "<64 hexadecimal digits>",
+ "probes": [
+  {"id": "Foundation/Data/count", "holdout": false, "source_sha256": "<64 hexadecimal digits>", "status": "golden",
+   "detail": "", "cached": false, "screenshots": [], "golden": "conformance/goldens/Foundation/Data/count.json"}
+ ]
+}
+```
+
+`ok` is true exactly when `exit` is 0. `error` is the message of a job that stopped, otherwise
+`null`; `probes` is sorted by id and is empty when the job stopped before the probes were read.
+`status` and `detail` are those of the report of `oracle/run.sh`. `golden` is there only for the
+status `golden` and is relative to the worktree. `screenshots` are keys in the bucket.
+`screenshot_error` is there when a screenshot of the probe is not in the bucket, and says why.
+`cached` is true when the probe was not run for this job.
+
+## Exit statuses
+
+The `exit` of the result and the exit status of `harness/oracle-request <probe-id>...`:
+
+| Status | Meaning |
+|---|---|
+| 0 | every probe asked for has a golden in the worktree |
+| 1 | at least one probe has no golden (`quarantined`, `build_error`, `crash`, `timeout`) |
+| 2 | the request or the worktree cannot be used (a bad id, an id twice, an id no probe or both sets have, a worktree of another repository, an entry that is not a file where one is needed); nothing was run |
+| 3 | `ORACLE_ENV.json` and the Mac disagree (PROMPT.md §7.2 item 6, then §3) |
+| 4 | the run itself failed, a probe is `error`, or a screenshot could not be uploaded |
+| 5 | `harness/oracle-request` could not do its work (not a status of a result) |
+| 6 | no result in time: the Mac is unreachable or busy, and the job stays queued (not a status of a result) |
+
+## Not here yet
+
+- The whole-screen capture with `xcrun simctl io` and the scenario screenshots of §7.8.
+- The fuzzers' batches (§7.7).
+- Nothing here has run against the Mac: the tests run the daemon against a stand-in `ssh` that
+  runs the same commands on Linux, and against the stand-ins of `oracle/OracleHost/pytests`.

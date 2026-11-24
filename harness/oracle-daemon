@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Oracle daemon (PROMPT.md §4.5, §7.2): the only process that talks to the Mac.
+"""Oracle daemon (PROMPT.md §4.5, §7.2, §7.8): the only process that talks to the Mac.
 
 Processes the job files in <root>/oracle/queue/*.json in name order and writes
 <root>/oracle/results/<id>.json. Started on demand by harness/oracle-request;
@@ -10,16 +10,27 @@ harness/state/oracle-unreachable-since records when the outage began.
 Job kinds:
   ping  check that the Mac answers
   env   report the Xcode version and the installed simulator runtimes and device types
-  run   run probes with oracle/run.sh (arrives with the M1 oracle infrastructure)
+  run   run probes of the requesting worktree with oracle/run.sh
+
+oracle/README.md states the job, the result, the cache, and what is done on the Mac.
 """
 import fcntl
 import glob
+import hashlib
+import importlib.util
+import io
 import json
+import math
 import os
 import re
+import shutil
+import stat
 import subprocess
 import sys
+import tarfile
 import time
+
+sys.dont_write_bytecode = True
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QUEUE = os.path.join(ROOT, "oracle", "queue")
@@ -30,25 +41,73 @@ IDLE_LIMIT = 30 * 60
 RETRY_SECONDS = 60
 SSH = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=30"]
 
+RESULT_VERSION = 1
+CACHE_VERSION = 1
+EXIT_GOLDENS, EXIT_NO_GOLDEN, EXIT_UNUSABLE, EXIT_ENVIRONMENT, EXIT_FAILED = 0, 1, 2, 3, 4
+CACHED_STATUSES = ("golden", "quarantined", "build_error", "crash", "timeout")
+# Entries for holdout probes, and the scratch files of a job, lie below names that the hooks
+# keep implementers from reading (PROMPT.md §7.4).
+CACHE_PUBLIC = os.path.join(ROOT, "oracle", "cache", "results")
+CACHE_HOLDOUT = os.path.join(ROOT, "oracle", "cache", "conformance", "goldens", "_holdout")
+SCRATCH = os.path.join(ROOT, "oracle", "cache", "conformance", "holdout", "scratch")
+# What the Mac needs of the requesting worktree (oracle/OracleHost/README.md, "--root").
+SYNCED = ("oracle/ORACLE_ENV.json", "oracle/run.sh", "oracle/OracleHost/run.py", "oracle/OracleHost/Sources",
+          "tools/gen-registry", "api-docs", "conformance/ProbeKit/Sources", "conformance/probes",
+          "conformance/holdout", "conformance/fonts")
+IDS_FILE = "oracle/job-ids.txt"
+MAX_SHOT = 64 * 1024 * 1024
+SHOT_KEY = r"[A-Za-z0-9_-][A-Za-z0-9._-]*"
+BUSY_STATUS = 75
+
+# The scripts run inside ORACLE_REPO_DIR; every path in them is relative to it.
+REMOTE_BUSY = ("pid=$(cat run.pid 2>/dev/null); case \"$pid\" in ''|*[!0-9]*) pid=;; esac; "
+               "if [ -n \"$pid\" ] && ps -p \"$pid\" -o command= 2>/dev/null | grep -q 'OracleHost/run\\.py'; then exit %d; fi" % BUSY_STATUS)
+REMOTE_SEND = "rm -rf ./tree ./out ./work/shots && mkdir -p tree out work/shots && tar -xf - -C tree"
+REMOTE_RUN = "echo $$ > run.pid && exec tree/oracle/run.sh --root tree --out out --work work --ids-file tree/" + IDS_FILE
+REMOTE_FETCH = "tar -cf - out work/shots && rm -rf ./out ./work/shots ./run.pid"
+
 
 class Unreachable(Exception):
     pass
 
 
-def remote(script, timeout=600):
-    """Run a shell script on the Mac inside ORACLE_REPO_DIR; returns (exit status, stdout, stderr)."""
+class Busy(Unreachable):
+    """The Mac answers, and an earlier run is still going on it."""
+
+
+class Refused(Exception):
+    """Ends a run job with one of its exit statuses and one message."""
+
+    def __init__(self, status, message):
+        Exception.__init__(self, message)
+        self.status = status
+
+
+def remote_raw(script, timeout=600, stdin=None, stdout=None, timeout_fails=False):
+    """Run a shell script on the Mac inside ORACLE_REPO_DIR; returns (exit status, stdout bytes, stderr text)."""
     host = os.environ.get("ORACLE_HOST")
     repo = os.environ.get("ORACLE_REPO_DIR")
     if not host or not repo:
         raise Unreachable("ORACLE_HOST or ORACLE_REPO_DIR is not set")
-    command = "mkdir -p %s && cd %s && %s" % (repo, repo, script)
+    command = "mkdir -p %s && cd %s && { %s ; }" % (repo, repo, script)
     try:
-        proc = subprocess.run(SSH + [host, command], text=True, capture_output=True, timeout=timeout, stdin=subprocess.DEVNULL)
+        proc = subprocess.run(SSH + [host, command], stdin=stdin if stdin is not None else subprocess.DEVNULL,
+                              stdout=stdout if stdout is not None else subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout)
     except subprocess.TimeoutExpired:
+        if timeout_fails:
+            raise Refused(EXIT_FAILED, "the Mac did not finish within %ds" % timeout)
         raise Unreachable("timed out after %ds" % timeout)
+    except OSError as error:
+        raise Unreachable("ssh cannot be started (%s)" % type(error).__name__)
+    err = proc.stderr.decode("utf-8", "replace")
     if proc.returncode == 255:
-        raise Unreachable(proc.stderr.strip()[-500:])
-    return proc.returncode, proc.stdout, proc.stderr
+        raise Unreachable(err.strip()[-500:])
+    return proc.returncode, proc.stdout or b"", err
+
+
+def remote(script, timeout=600):
+    status, out, err = remote_raw(script, timeout)
+    return status, out.decode("utf-8", "replace"), err
 
 
 def job_ping(job):
@@ -72,8 +131,358 @@ def job_env(job):
     return {"ok": True, **parts}
 
 
+# ---- The run job ----
+
+class Probe:
+    def __init__(self, identifier, holdout, digest):
+        self.id = identifier
+        self.holdout = holdout
+        self.digest = digest
+        self.status = None
+        self.detail = ""
+        self.cached = False
+        self.document = None
+        self.screenshots = []
+        self.screenshot_error = None
+        self.golden = None
+
+    def fail(self, detail):
+        self.status, self.detail, self.document = "error", detail, None
+
+    def golden_path(self):
+        return os.path.join("conformance", "goldens", "_holdout" if self.holdout else "", self.id + ".json")
+
+    def entry(self):
+        entry = {"id": self.id, "holdout": self.holdout, "source_sha256": self.digest, "status": self.status,
+                 "detail": self.detail, "cached": self.cached, "screenshots": self.screenshots}
+        if self.golden is not None:
+            entry["golden"] = self.golden
+        if self.screenshot_error is not None:
+            entry["screenshot_error"] = self.screenshot_error
+        return entry
+
+
+def run_module():
+    """oracle/OracleHost/run.py of the daemon's own tree: the id pattern, the document check, and
+    the writers of goldens and quarantine lines are the ones of the run, not copies of them."""
+    spec = importlib.util.spec_from_file_location("nashi_oracle_run", os.path.join(ROOT, "oracle", "OracleHost", "run.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def shown(relative):
+    """A path for a diagnostic; one below the holdout is named down to its area only (PROMPT.md §7.4)."""
+    parts = relative.split("/")
+    if parts[:2] == ["conformance", "holdout"] and len(parts) > 4:
+        return "/".join(parts[:4]) + "/..."
+    return relative
+
+
+def worktrees():
+    try:
+        done = subprocess.run(["git", "-C", ROOT, "worktree", "list", "--porcelain", "-z"], stdin=subprocess.DEVNULL,
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        raise Refused(EXIT_FAILED, "git worktree list did not run (%s)" % type(error).__name__)
+    if done.returncode != 0:
+        raise Refused(EXIT_FAILED, "git worktree list failed with status %d: %s" % (done.returncode, done.stderr.decode("utf-8", "replace")[-500:]))
+    prefix = b"worktree "
+    return {os.path.realpath(os.fsdecode(field[len(prefix):])) for field in done.stdout.split(b"\0") if field.startswith(prefix)}
+
+
+def request(run, job):
+    ids, worktree = job.get("probes"), job.get("worktree")
+    if not isinstance(ids, list) or not ids:
+        raise Refused(EXIT_UNUSABLE, "the job names no probe")
+    for identifier in ids:
+        if not isinstance(identifier, str) or not run.PROBE_ID.match(identifier):
+            raise Refused(EXIT_UNUSABLE, "%r is not a probe id <Module>/<Area>/<name>" % (identifier,))
+    twice = sorted({identifier for identifier in ids if ids.count(identifier) > 1})
+    if twice:
+        raise Refused(EXIT_UNUSABLE, "the probe %s was asked for twice" % twice[0])
+    if not isinstance(worktree, str) or not os.path.isabs(worktree):
+        raise Refused(EXIT_UNUSABLE, "the job does not name the worktree that asks")
+    if os.path.realpath(worktree) not in worktrees():
+        raise Refused(EXIT_UNUSABLE, "%s is not a worktree of this repository" % worktree)
+    return sorted(ids), os.path.realpath(worktree)
+
+
+def snapshot(run, worktree, archive_path):
+    """Writes the files the Mac needs into one archive and returns the SHA-256 of each, so that
+    what is hashed is what is sent. Only directories and regular files are taken."""
+    digests = {}
+    with tarfile.open(archive_path, "w") as archive:
+        def visit(relative):
+            path = os.path.join(worktree, relative)
+            try:
+                info = os.lstat(path)
+                names = sorted(os.listdir(path)) if stat.S_ISDIR(info.st_mode) else None
+            except OSError as error:
+                raise Refused(EXIT_UNUSABLE, "%s cannot be read in the worktree (%s)" % (shown(relative), type(error).__name__))
+            if names is not None:
+                directory = tarfile.TarInfo(relative)  # a set without probes must arrive as an empty directory
+                directory.type, directory.mode = tarfile.DIRTYPE, 0o755
+                archive.addfile(directory)
+                for name in names:
+                    if not name.startswith("."):
+                        visit(relative + "/" + name)
+                return
+            if not stat.S_ISREG(info.st_mode):
+                raise Refused(EXIT_UNUSABLE, "%s is neither a regular file nor a directory" % shown(relative))
+            try:
+                data = run.read_regular(path, "a file the oracle needs")
+            except ValueError as error:
+                raise Refused(EXIT_UNUSABLE, str(error).replace(path, shown(relative)))
+            if len(data) > run.MAX_FILE:
+                raise Refused(EXIT_UNUSABLE, "%s is larger than 16 MiB" % shown(relative))
+            add(archive, relative, data, 0o755 if info.st_mode & 0o100 else 0o644)
+            digests[relative] = run.sha256(data)
+
+        for relative in SYNCED:
+            parts = relative.split("/")
+            for depth in range(1, len(parts)):
+                parent = os.path.join(worktree, *parts[:depth])
+                if os.path.islink(parent) or not os.path.isdir(parent):
+                    raise Refused(EXIT_UNUSABLE, "%s is not a directory of the worktree" % "/".join(parts[:depth]))
+            visit(relative)
+    return digests
+
+
+def add(archive, name, data, mode=0o644):
+    info = tarfile.TarInfo(name)
+    info.size, info.mode = len(data), mode
+    archive.addfile(info, io.BytesIO(data))
+
+
+def cache_path(probe, environment):
+    key = json.dumps([CACHE_VERSION, probe.id, probe.digest, environment])
+    return os.path.join(CACHE_HOLDOUT if probe.holdout else CACHE_PUBLIC, hashlib.sha256(key.encode()).hexdigest() + ".json")
+
+
+def cache_load(run, probe, environment):
+    """Settles the probe from the cache. Returns False when it has never run with this source in
+    this environment; an entry that is there and cannot be used fails the probe."""
+    path = cache_path(probe, environment)
+    if not os.path.lexists(path):
+        return False
+    probe.cached = True
+    try:
+        entry = run.strict_json(run.read_regular(path, "the cache entry"), "the cache entry")
+        expected = {"cache": CACHE_VERSION, "id": probe.id, "holdout": probe.holdout, "source_sha256": probe.digest, "oracle_env_sha256": environment}
+        if not isinstance(entry, dict) or any(key not in entry or entry[key] != value or type(entry[key]) is not type(value) for key, value in expected.items()):
+            raise ValueError("the cache entry is of another probe, source, environment, or version")
+        if entry.get("status") not in CACHED_STATUSES or not isinstance(entry.get("detail"), str):
+            raise ValueError("the cache entry has no status the cache holds")
+        shots = entry.get("screenshots")
+        if not isinstance(shots, list) or not all(isinstance(key, str) for key in shots):
+            raise ValueError("the cache entry does not list its screenshots")
+        document = None
+        if entry["status"] == "golden":
+            if not isinstance(entry.get("document"), str):
+                raise ValueError("the cache entry has no document")
+            document = entry["document"].encode("utf-8")
+            run.check_document(document, probe)
+    except ValueError as error:
+        probe.fail("%s; remove oracle/cache/%s to run the probe again"
+                   % (str(error).replace(path, "the entry"), os.path.relpath(path, os.path.join(ROOT, "oracle", "cache"))))
+        return True
+    probe.status, probe.detail, probe.document, probe.screenshots = entry["status"], entry["detail"], document, shots
+    return True
+
+
+def cache_store(probe, environment):
+    path = cache_path(probe, environment)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    entry = {"cache": CACHE_VERSION, "id": probe.id, "holdout": probe.holdout, "source_sha256": probe.digest,
+             "oracle_env_sha256": environment, "status": probe.status, "detail": probe.detail, "screenshots": probe.screenshots,
+             "document": probe.document.decode("utf-8") if probe.document is not None else None}
+    temporary = "%s.%d.tmp" % (path, os.getpid())
+    with open(temporary, "w", encoding="utf-8") as f:
+        json.dump(entry, f, indent=1, sort_keys=True)
+    os.replace(temporary, path)
+
+
+def r2(arguments):
+    try:
+        done = subprocess.run([os.path.join(ROOT, "tools", "r2")] + arguments, stdin=subprocess.DEVNULL,
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=300)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        return None, type(error).__name__
+    return done.returncode, done.stdout.decode("utf-8", "replace").strip()[-500:]
+
+
+def upload(body, key, scratch):
+    """Puts one screenshot into the bucket unless the key is there already (PROMPT.md §7.8).
+    The local copy exists only while tools/r2 reads it."""
+    if r2(["exists", key])[0] == 0:
+        return
+    path = os.path.join(scratch, "shot.png")
+    try:
+        with open(path, "wb") as f:
+            f.write(body)
+        status, output = r2(["put", path, key])
+    finally:
+        if os.path.lexists(path):
+            os.remove(path)
+    if status != 0:
+        raise ValueError("tools/r2 put did not store %s (status %s): %s" % (key, status, output))
+
+
+def on_mac(run, probes, archive_path, scratch):
+    """Sends the tree, runs oracle/run.sh for the probes, and brings back what it wrote; the Mac
+    keeps neither goldens nor screenshots. Returns the report and the archive brought back."""
+    status, _, err = remote_raw(REMOTE_BUSY, timeout=60)
+    if status == BUSY_STATUS:
+        raise Busy("an earlier run is still going on the Mac")
+    if status != 0:
+        raise Refused(EXIT_FAILED, "the Mac could not say whether a run is going on (status %d): %s" % (status, err[-500:]))
+    with tarfile.open(archive_path, "a") as archive:
+        add(archive, IDS_FILE, "".join(probe.id + "\n" for probe in probes).encode())
+    with open(archive_path, "rb") as f:
+        status, _, err = remote_raw(REMOTE_SEND, timeout=900, stdin=f)
+    if status != 0:
+        raise Refused(EXIT_FAILED, "the tree could not be put on the Mac (status %d): %s" % (status, err[-500:]))
+    status, out, err = remote_raw(REMOTE_RUN, timeout=1800 + 60 * len(probes), timeout_fails=True)
+    try:
+        report = run.strict_json(out, "the report of the run")
+        if not isinstance(report, dict) or report.get("report") != run.REPORT_VERSION or report.get("exit") != status \
+                or status not in (0, 1, 2, 3, 4) or not isinstance(report.get("probes"), list) \
+                or not (report.get("error") is None or isinstance(report["error"], str)):
+            raise ValueError("the report of the run is not a report of version %d with the status of the run" % run.REPORT_VERSION)
+    except ValueError as error:
+        raise Refused(EXIT_FAILED, "oracle/run.sh ended with status %d and %s:\n%s" % (status, error, err[-2000:]))
+    fetched = os.path.join(scratch, "fetched.tar")
+    with open(fetched, "wb") as f:
+        status, _, err = remote_raw(REMOTE_FETCH, timeout=900, stdout=f)
+    if status != 0:
+        raise Refused(EXIT_FAILED, "what the run wrote could not be brought back (status %d): %s" % (status, err[-500:]))
+    return report, fetched
+
+
+def member(archive, members, name, limit, what):
+    info = members.get(name)
+    if info is None:
+        raise ValueError("%s did not come back from the Mac" % what)
+    if not info.isfile() or info.size > limit:
+        raise ValueError("%s came back as something other than a file of at most %d bytes" % (what, limit))
+    return archive.extractfile(info).read()
+
+
+def settle(run, probe, entry, archive, members, environment, scratch):
+    """Takes one probe's outcome from the report, moves its screenshots to the bucket, and caches it."""
+    if not isinstance(entry, dict) or entry.get("status") not in run.STATUSES or not isinstance(entry.get("detail"), str) \
+            or not isinstance(entry.get("screenshots"), list):
+        raise ValueError("the report's entry for the probe is not one the run documents")
+    if entry.get("source_sha256") != probe.digest or entry.get("holdout") is not probe.holdout:
+        raise ValueError("the run was of another source or another set than the one asked for")
+    if entry["status"] == "error":
+        raise ValueError(entry["detail"] or "the run reported an error")
+    if entry["status"] == "golden":
+        if entry.get("golden") != probe.golden_path():
+            raise ValueError("the run names another place for the golden")
+        probe.document = member(archive, members, "out/" + probe.golden_path(), run.MAX_FILE, "the golden")
+        run.check_document(probe.document, probe)
+    probe.status, probe.detail = entry["status"], entry["detail"]
+    try:
+        for relative in entry["screenshots"]:
+            found = re.fullmatch("shots/%s/(%s)\\.png" % (re.escape(probe.id), SHOT_KEY), relative) if isinstance(relative, str) else None
+            if not found:
+                raise ValueError("the report names a screenshot that is not shots/<id>/<key>.png")
+            key = "shots/mac/%s/%s/%s/%s.png" % (environment, probe.id, probe.digest, found.group(1))
+            upload(member(archive, members, "work/" + relative, MAX_SHOT, "the screenshot %s" % found.group(1)), key, scratch)
+            probe.screenshots.append(key)
+    except ValueError as error:
+        probe.screenshot_error = str(error)
+        return
+    cache_store(probe, environment)
+
+
+def run_probes(run, job, scratch):
+    ids, worktree = request(run, job)
+    os.makedirs(scratch)
+    archive_path = os.path.join(scratch, "tree.tar")
+    digests = snapshot(run, worktree, archive_path)
+    environment = digests["oracle/ORACLE_ENV.json"]
+    probes = []
+    for identifier in ids:
+        public = digests.get("conformance/probes/%s.swift" % identifier)
+        holdout = digests.get("conformance/holdout/%s.swift" % identifier)
+        if (public is None) == (holdout is None):
+            raise Refused(EXIT_UNUSABLE, "%s the id %s" % ("no probe of the worktree has" if public is None else "both sets have a probe with", identifier))
+        probes.append(Probe(identifier, public is None, holdout if public is None else public))
+
+    stopped = None
+    fresh = [probe for probe in probes if not cache_load(run, probe, environment)]
+    if fresh:
+        report, fetched = on_mac(run, fresh, archive_path, scratch)
+        if report["error"] is not None:
+            stopped = (report["exit"], report["error"])
+        if report.get("oracle_env_sha256") not in (None, environment):
+            raise Refused(EXIT_FAILED, "the run read another ORACLE_ENV.json than the one sent")
+        entries = {}
+        for entry in report["probes"]:
+            if not isinstance(entry, dict) or entry.get("id") in entries:
+                raise Refused(EXIT_FAILED, "the report of the run has an entry that is not a probe, or a probe twice")
+            entries[entry.get("id")] = entry
+        try:
+            with tarfile.open(fetched, "r:") as archive:
+                members = {os.path.normpath(info.name): info for info in archive}
+                for probe in fresh:
+                    try:
+                        if probe.id not in entries:
+                            raise ValueError(stopped[1] if stopped else "the report of the run does not have the probe")
+                        settle(run, probe, entries[probe.id], archive, members, environment, scratch)
+                    except ValueError as error:
+                        probe.fail(str(error))
+        except tarfile.TarError as error:
+            raise Refused(EXIT_FAILED, "what the Mac sent back is not an archive (%s)" % type(error).__name__)
+
+    # Into the requesting worktree, cached and new alike: the quarantine lines before any golden.
+    disagreeing = [probe for probe in probes if probe.status == "quarantined"]
+    blocked = None
+    if disagreeing:
+        try:
+            run.quarantine(worktree, [probe.id for probe in disagreeing])
+        except (ValueError, OSError) as error:
+            blocked = "the quarantine list cannot be appended to, so no golden was written: %s" % error
+    for probe in probes:
+        if blocked is not None and probe.status in ("golden", "quarantined"):
+            probe.fail(blocked)
+        elif probe.status == "golden":
+            try:
+                probe.golden = run.write_golden(worktree, probe, probe.document)
+            except (ValueError, OSError) as error:
+                probe.fail("the golden cannot be written: %s" % error)
+
+    statuses = {probe.status for probe in probes}
+    if stopped is not None:
+        status = stopped[0]
+    elif "error" in statuses or any(probe.screenshot_error for probe in probes):
+        status = EXIT_FAILED
+    else:
+        status = EXIT_GOLDENS if statuses == {"golden"} else EXIT_NO_GOLDEN
+    return {"ok": status == EXIT_GOLDENS, "exit": status, "error": stopped[1] if stopped else None,
+            "oracle_env_sha256": environment, "probes": [probe.entry() for probe in probes]}
+
+
 def job_run(job):
-    return {"ok": False, "error": "probe runs need oracle/run.sh, which is built in M1"}
+    scratch = os.path.join(SCRATCH, job["id"])
+    try:
+        shutil.rmtree(scratch, ignore_errors=True)
+        os.makedirs(os.path.dirname(scratch), exist_ok=True)
+        result = run_probes(run_module(), job, scratch)
+    except Refused as refused:
+        result = {"ok": False, "exit": refused.status, "error": str(refused), "oracle_env_sha256": None, "probes": []}
+    except Unreachable:
+        raise
+    except Exception as error:  # a failure nobody foresaw is a failed run, named, never another status
+        result = {"ok": False, "exit": EXIT_FAILED, "error": "the run job failed: %s: %s" % (type(error).__name__, error),
+                  "oracle_env_sha256": None, "probes": []}
+    finally:
+        shutil.rmtree(scratch, ignore_errors=True)
+    result["result"] = RESULT_VERSION
+    return result
 
 
 KINDS = {"ping": job_ping, "env": job_env, "run": job_run}
@@ -88,14 +497,31 @@ def write_result(job, result):
     os.rename(tmp, os.path.join(RESULTS, job["id"] + ".json"))
 
 
+def retry_seconds():
+    text = os.environ.get("NASHI_ORACLE_RETRY_SECONDS")
+    if text is None:
+        return RETRY_SECONDS
+    try:
+        seconds = float(text)
+    except ValueError:
+        seconds = math.nan
+    if not (math.isfinite(seconds) and 0 < seconds <= 3600):
+        raise SystemExit("oracle-daemon: NASHI_ORACLE_RETRY_SECONDS must be a number of seconds above 0 and at most 3600, not %r" % text)
+    return seconds
+
+
 def main():
+    retry = retry_seconds()
     for d in (QUEUE, RESULTS, STATE):
         os.makedirs(d, exist_ok=True)
-    lock = open(os.path.join(STATE, "oracle.lock"), "w")
+    lock = open(os.path.join(STATE, "oracle.lock"), "a+")
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:
         return 0
+    lock.truncate(0)
+    lock.write("%d\n" % os.getpid())
+    lock.flush()
     idle_since = time.monotonic()
     while True:
         jobs = sorted(glob.glob(os.path.join(QUEUE, "*.json")))
@@ -119,12 +545,12 @@ def main():
         try:
             result = handler(job) if handler else {"ok": False, "error": "unknown job kind %r" % job.get("kind")}
         except Unreachable as error:
-            if not os.path.exists(UNREACHABLE):
+            if not isinstance(error, Busy) and not os.path.exists(UNREACHABLE):
                 with open(UNREACHABLE, "w") as f:
                     f.write("%d %s\n" % (time.time(), error))
             if time.monotonic() - idle_since > IDLE_LIMIT:
                 return 0
-            time.sleep(RETRY_SECONDS)
+            time.sleep(retry)
             continue
         except Exception as error:  # a broken job must not block the queue
             result = {"ok": False, "error": "%s: %s" % (type(error).__name__, error)}

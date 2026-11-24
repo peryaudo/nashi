@@ -5,39 +5,73 @@
 Usage:
   harness/oracle-request --kind ping|env [--timeout <seconds>]
   harness/oracle-request <probe-id>... [--timeout <seconds>]
-Prints the result JSON. Exit codes: 0 ok, 1 the job failed, 6 still queued
-(the Mac is unreachable; the job stays in oracle/queue/ and runs when it returns).
+Prints the result JSON. The probes are those of the worktree this script is in, and their goldens
+are written into it. There is one queue and one daemon for all worktrees, those of the root
+worktree. Exit codes (oracle/README.md, "Exit statuses"): 0 ok; for probes 1 a probe has no
+golden, 2 the request cannot be used, 3 ORACLE_ENV.json and the Mac disagree, 4 the run itself
+failed; 1 a ping or env job failed; 5 this script could not do its work; 6 still queued (the Mac
+is unreachable; the job stays in oracle/queue/ and runs when it returns).
 """
 import argparse
 import json
+import math
 import os
 import subprocess
 import sys
 import time
 import uuid
 
+EXIT_REQUEST_FAILED = 5
+EXIT_QUEUED = 6
+
+
+def git(here, *arguments):
+    done = subprocess.run(["git", "-C", here, "rev-parse", "--path-format=absolute"] + list(arguments),
+                          stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    if done.returncode != 0 or not done.stdout.strip():
+        raise RuntimeError("git rev-parse %s failed with status %d: %s" % (" ".join(arguments), done.returncode, done.stderr.strip()))
+    return done.stdout.rstrip("\n")
+
+
+def seconds(text):
+    try:
+        value = float(text)
+    except ValueError:
+        value = math.nan
+    if not (math.isfinite(value) and value > 0):
+        raise argparse.ArgumentTypeError("%r is not a number of seconds above 0" % text)
+    return value
+
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--kind", choices=["ping", "env", "run"], default="run")
-    parser.add_argument("--timeout", type=float, default=1800)
+    parser.add_argument("--timeout", type=seconds, default=1800)
     parser.add_argument("probes", nargs="*")
     args = parser.parse_args()
     if args.kind == "run" and not args.probes:
         parser.error("give probe ids, or --kind ping|env")
     here = os.path.dirname(os.path.abspath(__file__))
-    root = os.path.dirname(here)
+    worktree = git(here, "--show-toplevel")
+    root = os.path.dirname(git(here, "--git-common-dir"))
+    daemon = os.path.join(root, "harness", "oracle-daemon")
+    if not os.path.isfile(daemon):
+        raise RuntimeError("%s is not there: the root worktree has no oracle daemon" % daemon)
     queue = os.path.join(root, "oracle", "queue")
     results = os.path.join(root, "oracle", "results")
     state = os.path.join(root, "harness", "state")
     for d in (queue, results, state):
         os.makedirs(d, exist_ok=True)
     job_id = "%015d-%s" % (time.time_ns() // 1000000, uuid.uuid4().hex[:8])
+    job = {"id": job_id, "kind": args.kind, "probes": args.probes}
+    if args.kind == "run":
+        job["worktree"] = worktree
     tmp = os.path.join(queue, job_id + ".tmp")
     with open(tmp, "w") as f:
-        json.dump({"id": job_id, "kind": args.kind, "probes": args.probes}, f)
+        json.dump(job, f)
     os.rename(tmp, os.path.join(queue, job_id + ".json"))
-    start = "[ -f \"$HOME/.nashi.env\" ] && . \"$HOME/.nashi.env\"; exec '%s/oracle-daemon'" % here
+    # env.sh gives the daemon the credentials and what tools/r2 needs to upload (PROMPT_AMENDMENTS item 19).
+    start = ". '%s/harness/env.sh' && exec '%s'" % (root, daemon)
 
     def spawn():
         # Starting is idempotent: a second daemon exits at once when the lock is held.
@@ -57,7 +91,7 @@ def main():
                 except OSError:
                     pass
             print(json.dumps({"id": job_id, "ok": False, "queued": keep, "error": "no result within %ds" % args.timeout}))
-            return 6
+            return EXIT_QUEUED
         if time.monotonic() - last_spawn > 5:  # the daemon may have exited idle just as the request arrived
             spawn()
             last_spawn = time.monotonic()
@@ -65,8 +99,18 @@ def main():
     with open(result_path) as f:
         result = json.load(f)
     print(json.dumps(result, indent=1))
-    return 0 if result.get("ok") else 1
+    if result.get("ok") is True:
+        return 0
+    status = result.get("exit")
+    if args.kind == "run" and type(status) is int and status in (1, 2, 3, 4):
+        return status
+    # A run job without a status of its table was not answered by the run job: the machinery failed.
+    return 1 if args.kind != "run" else 4
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception as error:
+        sys.stderr.write("oracle-request: %s: %s\n" % (type(error).__name__, error))
+        sys.exit(EXIT_REQUEST_FAILED)

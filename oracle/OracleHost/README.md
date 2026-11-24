@@ -27,7 +27,7 @@ unit of work as the code. The result document, the place of a golden, and the li
 | `Sources/Core/` | the host without UIKit: plan, journal, watchdog, running a probe; the target `OracleHostCore` of `Package.swift`, tested on Linux by `Tests/` |
 | `Sources/App/main.swift` | the UIKit entry point, compiled only on the Mac |
 | `Tests/` | XCTest cases for `Sources/Core` (`HostPlanTests`, `HostRunTests`), run by `make test` |
-| `pytests/` | tests of `oracle/run.sh` against stand-ins for Xcode's tools, run by `make lint` |
+| `pytests/` | tests of `oracle/run.sh` against stand-ins for Xcode's tools (`test_run.py`), and of the daemon's run job (`test_daemon.py`, contract in `oracle/README.md`), both run by `make lint` through `test_run.py` |
 
 ## Command line
 

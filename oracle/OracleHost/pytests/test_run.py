@@ -902,4 +902,8 @@ class Contract(unittest.TestCase):
 
 
 if __name__ == "__main__":
+    # `make lint` names this file alone: without arguments it runs the tests of the daemon's run
+    # job (test_daemon.py) with its own, and a missing test_daemon.py is an error, not a skip.
+    if len(sys.argv) == 1:
+        unittest.main(module=None, argv=[sys.argv[0], "__main__", "test_daemon"])
     unittest.main()
