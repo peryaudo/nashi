@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/compile_init_bytesNoCopy",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "717109fb06e6416d1f156aae43502acd44f47f0bda4b7657365ccd7d437ce8a9"
+}

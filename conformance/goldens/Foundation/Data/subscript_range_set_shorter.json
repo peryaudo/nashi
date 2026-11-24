@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/subscript_range_set_shorter",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 9, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5323f4e7808ced1e089a5cc792cce9aaa3e3a362f197d2e8ad5900d0acc1e6b0"
+}

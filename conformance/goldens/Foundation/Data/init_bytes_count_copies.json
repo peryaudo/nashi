@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/init_bytes_count_copies",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e305d521b5307aa347f15b13d535bc6140e7a0bb2c438da2d4e5b36e41c30a85"
+}

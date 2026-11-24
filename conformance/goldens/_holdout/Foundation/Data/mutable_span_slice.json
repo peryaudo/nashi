@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/mutable_span_slice",
+  "records": [
+    {
+      "key": "slice",
+      "kind": "value",
+      "value": [20, 3, 4]
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f888645642299d9ffe3821188a875ea344dd59f20aab8831b63094309fbd895"
+}

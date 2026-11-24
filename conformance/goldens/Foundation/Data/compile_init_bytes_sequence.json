@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/compile_init_bytes_sequence",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "caf8ff89c6bab8c2226a14d991da564eac6698f87fa0f16ccd05bb677d046c34"
+}

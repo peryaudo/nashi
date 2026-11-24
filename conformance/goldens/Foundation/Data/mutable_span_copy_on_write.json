@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/mutable_span_copy_on_write",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": [7, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cae8d20deb0a5aed9fe4ad7c330785a2a0c0cc8db5c5cc6423d3d44f1853e579"
+}

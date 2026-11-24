@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/range_of_anchored_no_match",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b13d880ac2945aabf43b4350fcdf1954f8dfe1d05bf010231eb515c19cb34952"
+}

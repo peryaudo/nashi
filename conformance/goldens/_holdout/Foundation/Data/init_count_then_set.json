@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/init_count_then_set",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [0, 0, 127, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1bfa80c4403dd50cd8f24dee4b1f9cb03220fdd93fa7b654359a0af0f4ede11"
+}

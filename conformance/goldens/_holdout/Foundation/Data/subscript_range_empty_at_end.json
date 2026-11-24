@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/subscript_range_empty_at_end",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "startIndex",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "endIndex",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5acd455b97ad57c3f4d486a16e9f829c389fd5525110f17c0b00e6bbe95f6467"
+}

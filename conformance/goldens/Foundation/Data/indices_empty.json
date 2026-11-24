@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/indices_empty",
+  "records": [
+    {
+      "key": "isEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lowerBound",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1f865b31b183cb6c13e40e88e66267e9b439128e9d104c3a3be3040cf5598e0"
+}

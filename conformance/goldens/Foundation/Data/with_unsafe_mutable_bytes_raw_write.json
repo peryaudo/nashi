@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/with_unsafe_mutable_bytes_raw_write",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [9, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "909807b12bf1775d784e2383f4c1cb250fe8af59e4b56acd0a95efc36b722871"
+}

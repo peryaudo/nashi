@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/range_of_backwards",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [4, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8e35bf0fb0c0878a66d539260ac04dfee59e131c3ad382af24677c1eba75494"
+}

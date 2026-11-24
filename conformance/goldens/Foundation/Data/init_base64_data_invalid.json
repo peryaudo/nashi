@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/init_base64_data_invalid",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c03eb714897eadbb89d22957a302fd2b88b3fca881389999596ea4c2a9a4adf7"
+}

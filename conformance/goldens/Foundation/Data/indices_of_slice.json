@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/indices_of_slice",
+  "records": [
+    {
+      "key": "lowerBound",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upperBound",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "087198aae4ff6a64fd7afe0467efdd03a6d702e366b3d21ca32002402a5036f1"
+}

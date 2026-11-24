@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/subdata_of_slice_whole",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [2, 3, 4, 5]
+    },
+    {
+      "key": "startIndex",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "259df752132f1c190663ace1dc458887ba141ceb0c5755df67aaa6a82f2b24c5"
+}

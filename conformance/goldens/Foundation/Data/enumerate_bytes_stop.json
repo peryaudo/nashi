@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/enumerate_bytes_stop",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8dbbb5006b39787dacb5faa002facca13f1ab03d5a82b6b9fc056310b8366d96"
+}

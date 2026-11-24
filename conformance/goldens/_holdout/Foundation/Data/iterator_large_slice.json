@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/iterator_large_slice",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 100
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 130
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 229
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b47e7e0f0c280a318b437fd2a399d1409e7abb338c0698a1759c22ef83bd7711"
+}

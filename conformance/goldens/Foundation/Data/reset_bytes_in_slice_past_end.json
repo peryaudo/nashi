@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/reset_bytes_in_slice_past_end",
+  "records": [
+    {
+      "key": "slice",
+      "kind": "value",
+      "value": [5, 0, 0, 0, 0]
+    },
+    {
+      "key": "startIndex",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "endIndex",
+      "kind": "value",
+      "value": 9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e14c6bf1bd61cd08db95c4f8a583e2b4596950acd34a6fa1f1e56b03f64beccb"
+}

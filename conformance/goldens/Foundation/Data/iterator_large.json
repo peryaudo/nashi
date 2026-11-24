@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/iterator_large",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 100
+    },
+    {
+      "key": "inOrder",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a80b9898d00904a9e475914a50d9914d1827bc7297a3941888aaa754f611be8f"
+}

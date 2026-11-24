@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/equal_slice_and_rebased",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb1a517de760a219ba275a0a8e068b2328277abd963226f415bebb68c4f1f7cd"
+}

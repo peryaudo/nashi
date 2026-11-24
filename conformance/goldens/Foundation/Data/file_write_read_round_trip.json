@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/file_write_read_round_trip",
+  "records": [
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3, 250]
+    },
+    {
+      "key": "startIndex",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecd4ea5aa77b35b0490af3de42b14ac33a678c96565df2d94806bc431c3e0a03"
+}

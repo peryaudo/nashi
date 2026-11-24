@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/hash_empty",
+  "records": [
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2cb393aa12f4a83044b86492ac18318e6032fbf3445451d8f2458a06a19d87df"
+}

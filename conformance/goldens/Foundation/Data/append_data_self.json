@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/append_data_self",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3, 1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0f1026f733ebf5facef79ef572609904b5edbf0d69ab40dfc007d4ce22cd99a"
+}

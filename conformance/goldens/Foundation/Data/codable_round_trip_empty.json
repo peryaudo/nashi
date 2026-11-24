@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/codable_round_trip_empty",
+  "records": [
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9f0790f6b23c732318079996912d2c3f83fb7879a524fdd777f40d684f01d64"
+}

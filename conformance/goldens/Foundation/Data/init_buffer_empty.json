@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/init_buffer_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a97978d8908aa00e8e979d184d7a08974492f916ae31a58900784fd72f3c14cf"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/compile_typealias_SearchOptions",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2be0e11b6f012beb78bb9dcd5106fa4616f4d5b8bb6c970ee951c0302d27971f"
+}

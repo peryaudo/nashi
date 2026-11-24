@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/start_end_index_basic",
+  "records": [
+    {
+      "key": "startIndex",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "endIndex",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9ed22abf02138e5283bce1d371ad4f0407ad01fea30b0957e2dda817d0fc91e"
+}

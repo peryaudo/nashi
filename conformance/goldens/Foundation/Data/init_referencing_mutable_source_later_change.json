@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/init_referencing_mutable_source_later_change",
+  "records": [
+    {
+      "key": "data",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "referenceFirstByte",
+      "kind": "value",
+      "value": 9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5589e1f4fa3fb205f03c8df1134cb8327a39a2b2bd605e365c70d6d618036cf5"
+}

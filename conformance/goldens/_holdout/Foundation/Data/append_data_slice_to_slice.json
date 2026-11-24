@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/append_data_slice_to_slice",
+  "records": [
+    {
+      "key": "startIndex",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "endIndex",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "slice",
+      "kind": "value",
+      "value": [3, 4, 5, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64bd2fd63e8a8e1bcd15487bca3773ef7045f0dbf555cd509181bfd5a2da15b3"
+}

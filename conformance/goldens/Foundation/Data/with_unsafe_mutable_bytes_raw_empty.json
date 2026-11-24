@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/with_unsafe_mutable_bytes_raw_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "stillEmpty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58216fd4800c27ad2c40885dc1d3a4da6ebbafd1463584163716af953c735826"
+}

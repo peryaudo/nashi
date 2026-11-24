@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Data/replace_subrange_contiguous_in_slice",
+  "records": [
+    {
+      "key": "startIndex",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "endIndex",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "slice",
+      "kind": "value",
+      "value": [7, 8, 3, 4]
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fb1606264046ec0e38a9d3f27663742ee55d6c53edf28f7d60f0cea59d0f1f9"
+}

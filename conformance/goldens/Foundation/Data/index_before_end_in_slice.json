@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/index_before_end_in_slice",
+  "records": [
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84aec94215c674fcfd8769934e8bfa2663f2e0354535384e5f2034bb30053d2d"
+}

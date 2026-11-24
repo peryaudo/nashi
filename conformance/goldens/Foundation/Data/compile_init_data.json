@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/compile_init_data",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1453228d097fb6724224651dc57a68da1bad2b6308c18f7d2e1e54ecd0100537"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/description_slice",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "3 bytes"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88acc2ead2f78846acbf018c62ffda9a4f01aed07cacd90a69813dbe00024e63"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/range_of_anchored_backwards",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [3, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12e33853c2afff6e5c34a43e019f6da8ae60176b2fed51be2bf8dcedb922a4b8"
+}

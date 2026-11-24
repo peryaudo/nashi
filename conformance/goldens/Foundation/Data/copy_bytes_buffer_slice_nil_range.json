@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/copy_bytes_buffer_slice_nil_range",
+  "records": [
+    {
+      "key": "copied",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [3, 4, 5, 255]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8085dff99366984f423f0909ab654fa3e4593cb5b4a2257d585abcf8366b58dd"
+}

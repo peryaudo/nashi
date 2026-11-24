@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/range_of_basic",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [2, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c82c83bfe1661d52e07e1f7e5ca0b1c3243514a74c6e65a78a6824052f522e0"
+}

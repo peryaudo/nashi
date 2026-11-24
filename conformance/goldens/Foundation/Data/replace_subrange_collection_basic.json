@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/replace_subrange_collection_basic",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 20, 21, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d6b78fa6ef14be6354247ce63edda0b37f48496ae901ddaeead7a375803c3f6"
+}

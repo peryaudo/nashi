@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/subdata_empty_range",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "startIndex",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "334e1450779e9377ccaa161958b406af3d9a99e2c61ac9f062d437d4f777b039"
+}

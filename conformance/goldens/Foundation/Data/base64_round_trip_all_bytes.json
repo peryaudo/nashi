@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/base64_round_trip_all_bytes",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "647155c9604a79ae38835b0fb493f59328f2eb09e1ac7827e91518f5450f6d16"
+}

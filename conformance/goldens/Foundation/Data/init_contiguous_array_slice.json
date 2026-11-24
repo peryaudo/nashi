@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/init_contiguous_array_slice",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [3, 4, 5]
+    },
+    {
+      "key": "startIndex",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bed74631f594fe0c1a6dacacd1dad3478a48cc46fb2d07bd1e7fbc4656aca81d"
+}

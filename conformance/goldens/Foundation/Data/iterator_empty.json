@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/iterator_empty",
+  "records": [
+    {
+      "key": "firstIsNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d300327136a328f9fe60285ab4d68c5a5d6e06315b49be1a305f4379e30eb951"
+}

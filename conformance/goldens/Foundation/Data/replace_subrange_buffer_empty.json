@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/replace_subrange_buffer_empty",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c106deb400fb6837c5c42f8866748116e9a4e048be60ec31edb7074079ceca07"
+}

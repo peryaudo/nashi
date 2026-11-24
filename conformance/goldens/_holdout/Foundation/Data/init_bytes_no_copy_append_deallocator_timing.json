@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Data/init_bytes_no_copy_append_deallocator_timing",
+  "records": [
+    {
+      "key": "callsAfterAppend",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "data",
+      "kind": "value",
+      "value": [6, 6, 1, 2, 3]
+    },
+    {
+      "key": "memoryFirstByte",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "callsAfterScope",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46eb44dc22d10b36659c640d17f9bc29c9ed2b988f4f68e157aa30e27e007571"
+}

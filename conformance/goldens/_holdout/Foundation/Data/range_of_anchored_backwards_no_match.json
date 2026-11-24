@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/range_of_anchored_backwards_no_match",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc629b9a1e4961563caed8f31973856f2cd50b90b1bd3f7edfdb1398e5770464"
+}

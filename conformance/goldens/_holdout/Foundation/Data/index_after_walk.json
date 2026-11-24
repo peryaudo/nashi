@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/index_after_walk",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [8, 7, 6, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd8123bceed4af386c632afadce6e5e672937781cdf10773f4cb4d9201cbfe16"
+}

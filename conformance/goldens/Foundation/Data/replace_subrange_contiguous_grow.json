@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/replace_subrange_contiguous_grow",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [7, 8, 9, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6e9d62d0da40cd4339af7c46c4fe36731d92bce9238a30a719b510b2d3f03cc"
+}

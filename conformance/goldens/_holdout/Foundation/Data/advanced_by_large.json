@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/advanced_by_large",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+    },
+    {
+      "key": "startIndex",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cc8a459c2f778d966a08491163fc1106e98d31ac24e4a533c38ccca52342eaa"
+}

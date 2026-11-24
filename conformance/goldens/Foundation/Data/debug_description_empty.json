@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/debug_description_empty",
+  "records": [
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "0 bytes"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4c20cfbd4f5d15db7ff8a578039a5f0b12d242fc2619ec4a7184474a002f600"
+}

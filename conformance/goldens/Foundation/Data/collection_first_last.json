@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/collection_first_last",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "emptyFirst",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbb856b7c789c66385f86735a49bf4bbd6123808a18fb7be94098e143635c15b"
+}

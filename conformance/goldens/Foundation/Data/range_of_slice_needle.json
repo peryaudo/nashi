@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/range_of_slice_needle",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [3, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27467e42d1e58fb5ae0030d3545ffa67dfcee2366680e2ff869045c3ef24c482"
+}

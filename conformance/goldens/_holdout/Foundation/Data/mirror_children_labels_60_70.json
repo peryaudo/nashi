@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/mirror_children_labels_60_70",
+  "records": [
+    {
+      "key": "labels60",
+      "kind": "value",
+      "value": ["count", "pointer", "bytes"]
+    },
+    {
+      "key": "labels70",
+      "kind": "value",
+      "value": ["count", "pointer"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf4c5590c4cce2fc68ccb212cc67bf0becaa8c7474a61c8f683fe07e85baccb9"
+}

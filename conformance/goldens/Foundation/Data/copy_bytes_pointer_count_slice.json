@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/copy_bytes_pointer_count_slice",
+  "records": [
+    {
+      "key": "memory",
+      "kind": "value",
+      "value": [4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e25b71cf48ecfab77d5a20096d2560a314a32ac5d6e8d9032a8c38637fad16d9"
+}

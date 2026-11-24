@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/base64_string_both_line_lengths",
+  "records": [
+    {
+      "key": "lineLengths",
+      "kind": "value",
+      "value": [64, 56]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93e8c233f1b23a12cd9644f1e11da1db497c5a053858a97d550d2d512788397b"
+}

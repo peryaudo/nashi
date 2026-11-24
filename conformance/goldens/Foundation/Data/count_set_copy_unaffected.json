@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/count_set_copy_unaffected",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7c87e4c145764fc1bae57e017de8b4e4df61bdfe200c8176db85b4b79f26399"
+}

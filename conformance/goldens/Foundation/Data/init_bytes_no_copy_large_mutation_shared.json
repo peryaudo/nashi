@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Data/init_bytes_no_copy_large_mutation_shared",
+  "records": [
+    {
+      "key": "callsAfterWrite",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "originalByte",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "copyByte",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "memoryByte",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c57eef4a71634c9779ab5eaa2c8eb34563c70ebd489c3cee69a9a553d5ecf134"
+}

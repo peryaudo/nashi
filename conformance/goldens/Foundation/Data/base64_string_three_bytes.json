@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/base64_string_three_bytes",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "aGkh"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78304ed4cc1d8adaac4f078844f012b3d65da7b43e8d789256886e584cec8645"
+}

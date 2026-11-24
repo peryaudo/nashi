@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/subscript_index_set_copy_on_write",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": [7, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7dbdd06bad5c139f584301048cde8e37ff00c8560499fc99c682ef86b4690d95"
+}
