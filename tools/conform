@@ -4,10 +4,14 @@
 goldens.
 
 Usage:
-  tools/conform [--filter <Module>[/<Area>[/<name>]]] [--holdout] [--verbose] [--json] [--no-write]
+  tools/conform [--filter <Module>[/<Area>[/<name>]]] [--holdout] [--verbose] [--json] [--no-write | --record]
       Judge the probes, print every public probe that does not pass with its differences, and
       update conformance/STATUS.json and the lists of passing probes. With --no-write, or with
       --results (results from somewhere else are not a record of this tree), nothing is written.
+      Where git tracks one of those three files they are the record of main, which
+      harness/merge-request commits after a merge that passed its gate (PROMPT.md §2.3 item 4):
+      a run there leaves them as they are and says so, unless it is given --record, which only
+      the merge queue passes. A tree in which git tracks none of them is written as before.
   tools/conform --ratchet
       The check of `make check` (§2.3.4): the comparator's own tests, then every probe listed as
       passing must still pass, then the verification of the judges (below), of which (b) and
@@ -136,6 +140,25 @@ def print_report(report, mode, verbose):
         print("conform: %s%s" % (summary(total), "" if report.ok() else "; not everything passes"))
 
 
+RECORD_FILES = ["/".join(judge.STATUS_FILE)] + ["/".join(judge.PASSING_FILES[kind]) for kind in (judge.PUBLIC, judge.HOLDOUT)]
+
+
+def record_is_tracked(root):
+    """Whether git tracks STATUS.json or a list of passing probes of this tree. A tree outside
+    every git work tree, or a machine without git, tracks nothing."""
+    try:
+        inside = subprocess.run(["git", "-C", root, "rev-parse", "--is-inside-work-tree"], text=True, capture_output=True)
+    except FileNotFoundError:
+        return False
+    if inside.returncode != 0 or inside.stdout.strip() != "true":
+        return False
+    tracked = subprocess.run(["git", "-C", root, "ls-files", "-z", "--"] + RECORD_FILES, text=True, capture_output=True)
+    if tracked.returncode != 0:
+        raise judge.ConformError("git could not say whether STATUS.json and the lists of passing probes are tracked (git ls-files exited with status %d)"
+                                 % tracked.returncode)
+    return bool(tracked.stdout)
+
+
 def run_probes(root, args, mode):
     """Has the Linux probe runner write fresh results for what is about to be judged. Returns
     (the session whose results to judge, None), or (None, the refusal) when tools/gen-registry
@@ -168,6 +191,7 @@ def main():
     parser.add_argument("--results", help="directory of Linux result documents (default: .build/conform/results)")
     parser.add_argument("--root", help="judge another tree; the comparator's own tests use this")
     parser.add_argument("--no-write", action="store_true")
+    parser.add_argument("--record", action="store_true", help="write STATUS.json and the lists of passing probes even where git tracks them; the merge queue's run")
     parser.add_argument("--verbose", action="store_true")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--timeout", type=float, default=runner.DEFAULT_TIMEOUT, help="seconds one probe may run on Linux")
@@ -176,6 +200,8 @@ def main():
         parser.error("--ratchet, --gate, --verify-judges, and --selftest exclude each other")
     if args.verify_judges and (args.filter is not None or args.holdout or args.baseline):
         parser.error("--verify-judges verifies the judges on every probe of both sets; it takes no --filter, --holdout, or --baseline")
+    if args.record and (args.ratchet or args.gate or args.verify_judges or args.selftest or args.no_write or args.results is not None):
+        parser.error("--record belongs to a plain run that writes: not with --ratchet, --gate, --verify-judges, --selftest, --no-write, or --results")
     if args.selftest:
         return 1 if selftest() else 0
     mode = "ratchet" if args.ratchet else "gate" if args.gate else "verify" if args.verify_judges else "plain"
@@ -185,6 +211,7 @@ def main():
     root = os.path.abspath(args.root) if args.root else os.path.dirname(HERE)
     results = args.results and os.path.abspath(args.results)
     session = refused = report = verification = None
+    kept = False
     try:
         if args.baseline:
             # Refused before anything is built: the request, not a probe, is what is wrong.
@@ -199,8 +226,10 @@ def main():
             if refused is None:
                 verification = verify.run(root, results or os.path.join(root, *judge.DEFAULT_RESULTS), strict=True)
         else:
-            report = judge.run(root, prefix=args.filter, holdout=args.holdout, results_dir=results, mode=mode, baseline=args.baseline,
-                               write=not args.no_write and args.results is None and refused is None)
+            write = not args.no_write and args.results is None and refused is None
+            if write and mode == "plain" and not args.record and record_is_tracked(root):
+                write, kept = False, True
+            report = judge.run(root, prefix=args.filter, holdout=args.holdout, results_dir=results, mode=mode, baseline=args.baseline, write=write)
             if mode == "ratchet" and session is not None:
                 # `make check` proves the judges on the results of this very run, under its lock.
                 verification = verify.run(root, session.results, strict=False)
@@ -225,6 +254,9 @@ def main():
         # passes, and the verdict it reached on what earlier runs left is neither shown nor kept.
         print("conform: %s" % refused.message, file=sys.stderr)
         return refused.status
+    if kept:
+        print("conform: STATUS.json and the lists of passing probes are tracked here and were left as they are; "
+              "harness/merge-request records them on main", file=sys.stderr)
     if args.json:
         document = {"ok": True, "mode": mode} if report is None else as_json(report, mode)
         if verification is not None:
