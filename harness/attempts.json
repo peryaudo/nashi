@@ -1,4 +1,8 @@
 {
+ "M1/OracleHost": {
+  "fails": 0,
+  "moved": 0
+ },
  "M1/ProbeKit": {
   "fails": 0,
   "moved": 0
@@ -8,6 +12,10 @@
   "moved": 0
  },
  "M1/gen-registry": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M1/item-trailer-block": {
   "fails": 0,
   "moved": 0
  },
