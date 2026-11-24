@@ -1,0 +1,269 @@
+# SPDX-License-Identifier: Apache-2.0
+"""The comparison rules of PROMPT.md §7.3: one golden document against one Linux result document.
+
+The document format is described in tools/comparator/README.md. `compare_documents` returns a list
+of human-readable differences; an empty list means the two documents agree under the rules.
+
+Numbers are compared as exact decimals. Recorded floating-point values are rounded to 6 decimal
+places (§7.1), so a tolerance that is not a multiple of 1e-6 (1/3 pt, 1/255) is rounded up to that
+grid: two true values within the tolerance can differ by at most that much once both are rounded.
+"""
+import json
+import math
+from decimal import ROUND_CEILING, Context, Decimal
+
+CONTEXT = Context(prec=60)
+QUANTUM = Decimal("0.000001")
+FLOAT_TOLERANCE = Decimal("0.000001")
+KINDS = ("value", "geometry", "color", "sample", "text", "snapshot")
+PRIVATE = "<private>"
+GEOMETRY_KEYS = frozenset(("frame", "bounds", "position", "rootFrame"))
+# Without a recorded scale one pixel is taken at 3x, the smallest pixel of any iOS device.
+DEFAULT_SCALE = Decimal(3)
+SIZE_KEYS = frozenset(("width", "height", "size"))
+MAX_DIFFS = 20
+
+
+class Malformed(Exception):
+    """A document does not have the shape the comparator requires."""
+
+
+def loads(text):
+    """Parse JSON keeping every number exact: integers as int, the rest as Decimal."""
+    return json.loads(text, parse_float=Decimal, parse_constant=float)
+
+
+def on_grid(tolerance):
+    return CONTEXT.multiply(CONTEXT.divide(tolerance, QUANTUM).to_integral_value(rounding=ROUND_CEILING), QUANTUM)
+
+
+def absolute(tolerance):
+    return ("abs", on_grid(tolerance))
+
+
+GENERIC = ("generic",)
+COLOR = absolute(CONTEXT.divide(Decimal(1), Decimal(255)))
+SAMPLE = absolute(CONTEXT.divide(Decimal(2), Decimal(255)))
+TEXT_SIZE = absolute(Decimal("0.5"))
+SYSTEM_FONT_SIZE = ("system-font-size",)
+
+
+def is_number(value):
+    return type(value) in (int, Decimal, float)
+
+
+def to_decimal(value):
+    return value if type(value) is Decimal else Decimal(value)
+
+
+def numbers_match(golden, actual, rule):
+    nonfinite = [v for v in (golden, actual) if type(v) is float and not math.isfinite(v)]
+    if nonfinite:
+        if len(nonfinite) != 2:
+            return False
+        return (math.isnan(golden) and math.isnan(actual)) or golden == actual
+    if rule is GENERIC and (type(golden) is int or type(actual) is int):
+        return type(golden) is type(actual) and golden == actual
+    g, a = to_decimal(golden), to_decimal(actual)
+    difference = abs(CONTEXT.subtract(g, a))
+    if rule is GENERIC:
+        return difference <= FLOAT_TOLERANCE or difference <= CONTEXT.multiply(FLOAT_TOLERANCE, abs(g))
+    if rule is SYSTEM_FONT_SIZE:
+        return difference <= on_grid(max(CONTEXT.multiply(Decimal("0.05"), abs(g)), Decimal(2)))
+    return difference <= rule[1]
+
+
+def show(value):
+    if type(value) is Decimal:
+        return format(value, "f")
+    text = json.dumps(value, default=str, ensure_ascii=False, sort_keys=True)
+    return text if len(text) <= 120 else text[:117] + "..."
+
+
+def type_name(value):
+    if value is None:
+        return "null"
+    if type(value) is bool:
+        return "boolean"
+    if is_number(value):
+        return "number"
+    return {str: "string", list: "array", dict: "object"}.get(type(value), type(value).__name__)
+
+
+def walk(golden, actual, path, out, rule=GENERIC, key_rule=None):
+    """Structural comparison. `rule` applies to every number at or below this point; while it is
+    GENERIC, `key_rule(key)` may select a tolerance for everything stored under an object key."""
+    if len(out) >= MAX_DIFFS:
+        return
+    if is_number(golden) and is_number(actual):
+        if not numbers_match(golden, actual, rule):
+            out.append("%s: expected %s, got %s" % (path, show(golden), show(actual)))
+        return
+    if type(golden) is not type(actual):
+        out.append("%s: expected %s %s, got %s %s" % (path, type_name(golden), show(golden), type_name(actual), show(actual)))
+        return
+    if type(golden) is dict:
+        for key in sorted(set(golden) - set(actual)):
+            out.append("%s: key %s is missing" % (path, show(key)))
+        for key in sorted(set(actual) - set(golden)):
+            out.append("%s: unexpected key %s" % (path, show(key)))
+        for key in sorted(set(golden) & set(actual)):
+            below = rule
+            if rule is GENERIC and key_rule is not None:
+                below = key_rule(key) or GENERIC
+            walk(golden[key], actual[key], "%s.%s" % (path, key), out, below, key_rule)
+        return
+    if type(golden) is list:
+        if len(golden) != len(actual):
+            out.append("%s: expected %d elements, got %d" % (path, len(golden), len(actual)))
+            return
+        for index, (g, a) in enumerate(zip(golden, actual)):
+            walk(g, a, "%s[%d]" % (path, index), out, rule, key_rule)
+        return
+    if golden != actual:
+        out.append("%s: expected %s, got %s" % (path, show(golden), show(actual)))
+
+
+def scale_of(record, side):
+    if "scale" not in record:
+        return DEFAULT_SCALE
+    scale = record["scale"]
+    if not is_number(scale) or (type(scale) is float and not math.isfinite(scale)) or scale <= 0:
+        raise Malformed("%s: the \"scale\" of a %s record must be a positive number" % (side, record.get("kind")))
+    return to_decimal(scale)
+
+
+def snapshot_key_rule(pixel):
+    def rule(key):
+        if key in GEOMETRY_KEYS:
+            return pixel
+        if key == "color" or key.endswith("Color"):
+            return COLOR
+        return None
+    return rule
+
+
+def check_node(node, side):
+    if type(node) is not dict or type(node.get("class")) is not str:
+        raise Malformed("%s: a snapshot node must be an object with a string \"class\"" % side)
+    if type(node.get("children", [])) is not list:
+        raise Malformed("%s: \"children\" of a snapshot node must be an array" % side)
+
+
+def effective(nodes, side, hoisted=False):
+    """The public nodes of a child list. A <private> node is replaced by its own effective
+    children, which are marked as hoisted: their frames are comparable only in the coordinates of the snapshot's root."""
+    result = []
+    for node in nodes:
+        check_node(node, side)
+        if node["class"] == PRIVATE:
+            result.extend(effective(node.get("children", []), side, True))
+        else:
+            result.append((node, hoisted))
+    return result
+
+
+def node_fields(node, hoisted):
+    fields = {k: v for k, v in node.items() if k != "children"}
+    if hoisted:
+        fields.pop("frame", None)
+        if type(fields.get("layer")) is dict:
+            fields["layer"] = {k: v for k, v in fields["layer"].items() if k != "position"}
+    else:
+        fields.pop("rootFrame", None)
+    return fields
+
+
+def compare_nodes(golden, actual, path, out, key_rule):
+    if len(out) >= MAX_DIFFS:
+        return
+    if len(golden) != len(actual):
+        out.append("%s: expected nodes %s, got %s" % (path, show([n["class"] for n, _ in golden]), show([n["class"] for n, _ in actual])))
+        return
+    for index, ((g, g_hoisted), (a, a_hoisted)) in enumerate(zip(golden, actual)):
+        here = "%s[%d]" % (path, index)
+        hoisted = g_hoisted or a_hoisted
+        if hoisted and "rootFrame" not in g:
+            raise Malformed("golden: %s lies beneath a <private> node and needs \"rootFrame\"" % here)
+        walk(node_fields(g, hoisted), node_fields(a, hoisted), here, out, GENERIC, key_rule)
+        compare_nodes(effective(g.get("children", []), "golden"), effective(a.get("children", []), "result"),
+                      here + ".children", out, key_rule)
+
+
+def compare_snapshot(golden, actual, path, out, pixel):
+    roots = []
+    for value, side in ((golden, "golden"), (actual, "result")):
+        roots.append(effective(value if type(value) is list else [value], side))
+    compare_nodes(roots[0], roots[1], path, out, snapshot_key_rule(pixel))
+
+
+def text_lines(value, side):
+    if type(value) is not dict or type(value.get("lines")) is not list:
+        raise Malformed("%s: a text record needs an object with an array \"lines\"" % side)
+    return value["lines"]
+
+
+def compare_text(golden, actual, path, out, system_font):
+    g_lines, a_lines = text_lines(golden, "golden"), text_lines(actual, "result")
+    if not system_font:
+        walk(golden, actual, path, out, GENERIC, lambda key: TEXT_SIZE if key in SIZE_KEYS else None)
+        return
+    if len(g_lines) != len(a_lines):
+        out.append("%s.lines: expected %d lines, got %d" % (path, len(g_lines), len(a_lines)))
+    rest = [{k: v for k, v in value.items() if k != "lines"} for value in (golden, actual)]
+    walk(rest[0], rest[1], path, out, GENERIC, lambda key: SYSTEM_FONT_SIZE if key in SIZE_KEYS else None)
+
+
+def records_of(document, side):
+    if type(document) is not dict or type(document.get("records")) is not list:
+        raise Malformed("%s: the document needs an array \"records\"" % side)
+    for record in document["records"]:
+        if type(record) is not dict or type(record.get("key")) is not str or "value" not in record:
+            raise Malformed("%s: every record needs a string \"key\" and a \"value\"" % side)
+        if record.get("kind", "value") not in KINDS:
+            raise Malformed("%s: record %s has the unknown kind %s" % (side, show(record["key"]), show(record.get("kind"))))
+    return document["records"]
+
+
+def compare_record(golden, actual, path, out, system_font):
+    kind = golden.get("kind", "value")
+    if kind != actual.get("kind", "value"):
+        out.append("%s: expected a %s record, got a %s record" % (path, kind, actual.get("kind", "value")))
+        return
+    envelope = [{k: v for k, v in record.items() if k not in ("value", "kind")} for record in (golden, actual)]
+    walk(envelope[0], envelope[1], path, out)
+    g, a, value_path = golden["value"], actual["value"], path + ".value"
+    if kind == "value":
+        walk(g, a, value_path, out)
+    elif kind == "color":
+        walk(g, a, value_path, out, COLOR)
+    elif kind == "sample":
+        walk(g, a, value_path, out, SAMPLE)
+    elif kind == "text":
+        compare_text(g, a, value_path, out, system_font)
+    else:
+        pixel = absolute(CONTEXT.divide(Decimal(1), scale_of(golden, "golden")))
+        scale_of(actual, "result")
+        if kind == "geometry":
+            walk(g, a, value_path, out, pixel)
+        else:
+            compare_snapshot(g, a, value_path, out, pixel)
+
+
+def compare_documents(golden, actual, system_font=False):
+    """Differences between a golden and a result document; [] means PASS. `system_font` selects
+    the looser text-measurement rule for probes under <Module>/SystemFont/."""
+    out = []
+    try:
+        g_records, a_records = records_of(golden, "golden"), records_of(actual, "result")
+        walk(golden.get("schema"), actual.get("schema"), "schema", out)
+        if [r["key"] for r in g_records] != [r["key"] for r in a_records]:
+            out.append("records: expected keys %s, got %s" % (show([r["key"] for r in g_records]), show([r["key"] for r in a_records])))
+            return out
+        for index, (g, a) in enumerate(zip(g_records, a_records)):
+            compare_record(g, a, "records[%d] %s" % (index, show(g["key"])), out, system_font)
+    except Malformed as error:
+        out.append("malformed %s" % error)
+    except RecursionError:
+        out.append("malformed document: nesting is too deep to compare")
+    return out[:MAX_DIFFS]
