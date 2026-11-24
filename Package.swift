@@ -14,9 +14,11 @@ let package = Package(
         .testTarget(name: "ProbeKitTests", dependencies: ["ProbeKit"], path: "conformance/ProbeKit/Tests"),
         .target(name: "OracleHostCore", dependencies: ["ProbeKit"], path: "oracle/OracleHost/Sources/Core"),
         .testTarget(name: "OracleHostCoreTests", dependencies: ["OracleHostCore", "ProbeKit"], path: "oracle/OracleHost/Tests"),
-        // The Linux probe host. conformance/ProbeKit/Linux/runner.py copies the probes and their
-        // table into Host/Stage before it asks for a build; every framework module a probe may
-        // import is a dependency here.
-        .executableTarget(name: "ProbeHost", dependencies: ["ProbeKit", "NashiRuntime"], path: "conformance/ProbeKit/Linux/Host"),
+        // The Linux probe host and its stage. conformance/ProbeKit/Linux/runner.py copies the probes
+        // and their table into Stage for the one build it asks for and takes them away again;
+        // every framework module a probe may import is a dependency of ProbeStage.
+        .target(name: "ProbeStage", dependencies: ["ProbeKit", "NashiRuntime"], path: "conformance/ProbeKit/Linux/Stage"),
+        .executableTarget(name: "ProbeHost", dependencies: ["ProbeKit", "ProbeStage"], path: "conformance/ProbeKit/Linux/Host",
+                          sources: ["main.swift"]),
     ]
 )

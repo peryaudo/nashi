@@ -21,8 +21,8 @@ the one in the docstring of `tools/gen-registry`, format 2; the build is asked o
 | File | What it is |
 |---|---|
 | `runner.py` | the run: stage, build, self-check, launches, result documents |
-| `Host/` | the host, the target `ProbeHost` of `Package.swift`: `main.swift`, and `Stage.swift`, which lets it build without a stage |
-| `Host/Stage/` | the stage: the copies the build compiles; written by `runner.py`, ignored by git |
+| `Host/main.swift` | the host, the target `ProbeHost` of `Package.swift` |
+| `Stage/` | the stage, the target `ProbeStage`: the module the probes are compiled in, apart from the host, so that no declaration of a probe meets one of the host. Git keeps `Stage.swift`, which lets the package build without a stage; everything else there is the copies of one run, written and taken away by `runner.py` |
 | `SelfProbes/` | the runner's own probes, module `ProbeKitSelfTest`, staged with every build |
 | `test_runner.py` | tests of `runner.py` and of its use by `tools/conform`, against stand-ins for the gateway and the host; run by `tools/conform --selftest`, and so by `make check` |
 
@@ -41,20 +41,31 @@ sets. The comparator then judges the directory the run wrote, in place of `.buil
    every probe that takes a snapshot), and the table of the whole tree from `tools/gen-registry`.
 3. Removes the results of the probes it is about to run, so that no result outlives the run that
    was to replace it.
-4. Stages every probe of the tree, whatever the filter, with the runner's own probes: copies each
-   source into `Host/Stage/` and has `tools/gen-registry` write the table of exactly those copies.
-   The bytes copied are the bytes hashed for `source_sha256`. A file that has not changed is not
-   written, and a file that belongs to no staged probe is removed.
+4. Stages every public probe of the tree, whatever the filter, with the runner's own probes, and
+   the holdout probes only when the run is to run them: copies each source into `Stage/` and has
+   `tools/gen-registry` write the table of exactly those copies. The bytes copied are the bytes
+   hashed for `source_sha256`. Whatever else lies in the stage is removed.
 5. Asks the build daemon for a build. When it fails, every probe with an error diagnostic in its
    staged source or in its row of the table is `build_error` with those diagnostics, and the build
-   is asked for again without them, at most 16 times. An error that is about no probe ends the run.
-   The diagnostics are those the build daemon lists; when it lists no error for a failed build,
-   they are read from the log it names, without the colors the compiler gives them where the
-   terminal type allows, which the daemon's list does not see through.
+   is asked for again without them, at most 16 times. When the compiler places the errors in no
+   probe (a declaration of a probe that meets one outside its file, an error of the linker), the
+   build is asked for with the runner's own probes alone: if that fails too, the failure is not
+   the probes' and ends the run; otherwise the probe that causes it is searched for by halving
+   (the last probe, in id order, of the shortest run of probes with which the build fails) and
+   is `build_error`. The diagnostics are those the build daemon lists; when it lists no error
+   for a failed build, they are read from the log it names, without the colors the compiler
+   gives them where the terminal type allows, which the daemon's list does not see through.
 6. Runs the self-check (below).
 7. Launches the host for the probes to run, in id order, at most 500 to a launch. A probe that
-   ends the host takes no other probe with it: the host is launched again for the probes after it.
+   ends the host takes no other probe with it: the host is launched again for the probes the
+   launch did not settle. What a probe left behind when it returned (a block on the main queue,
+   a thread) may end the host later, so a host that ends in a probe that was not the first of
+   its launch settles nothing about that probe: the next launch starts with it, and only a probe
+   the host ends in at the head of a launch is a `trap` or a `crash`. A host that ends between
+   two probes is launched again for the rest; the probes it had finished keep their documents.
 8. Writes the result document of every probe it was to run.
+9. Takes the stage away again, also when the run stopped or was ended by SIGTERM, so that no
+   other build of the package compiles a probe.
 
 A probe known not to compile is not staged again while nothing it was compiled from or against
 has changed: `excluded.json` keeps the diagnostics together with a signature of the package's
@@ -63,22 +74,25 @@ size, and modification time, which is what the build goes by) and of every probe
 change makes the next run try all of them again. A list that cannot be read is ignored, said so,
 and written again.
 
-The stage stays as the last run left it, because every build of the package compiles it. A staged
-probe that stops compiling after a change of `Sources/` therefore fails `harness/build-request`
-with a diagnostic below `Host/Stage/` until `tools/conform` runs again and leaves it out.
+Every build of the package compiles what lies in the stage, so the stage holds probes only while
+a run builds and runs them: `harness/build-request` and `make check` otherwise build
+`Stage.swift` alone, and a probe that has stopped compiling is `build_error` in the next run and
+fails no other build. Only a run that was killed outright leaves its stage behind, until the
+next run.
 
 ## Results
 
 | `status` of the document | When | `detail` |
 |---|---|---|
 | none | the probe ran to its end: the bytes the host wrote, unchanged | |
-| `trap` | the host died in the probe after `nashiUnimplemented` printed its report; `trap` is the API it names | what the host printed from the probe's start on |
-| `crash` | the host ended in the probe in any other way, an exit with status 0 included | how it ended, and the same |
+| `trap` | the host died in the probe, at the head of a launch, after `nashiUnimplemented` printed its report; `trap` is the API it names | what the host and the probe printed from the probe's start on |
+| `crash` | the host ended in the probe, at the head of a launch, in any other way, an exit with any status included | how it ended, and the same |
 | `timeout` | the probe ran longer than `--timeout` (default 10 seconds, at most 600) | |
 | `build_error` | the probe does not compile | the compiler's diagnostics |
 
 Every document other than the host's own is `{"detail", "probe", "schema", "source_sha256",
-"status"}`, with `"trap"` for a trap, and a `detail` of at most 4,000 characters, cut at the front.
+"status"}`, with `"trap"` for a trap, and a `detail` of at most 4,000 characters, cut at the front
+and then begun with `[...]`.
 
 ## What is written, and where
 
@@ -94,8 +108,8 @@ nowhere else. Standard error names a holdout probe only as "a holdout probe of `
 | `.build/conform/conformance/holdout/tree/` | the copy of the staged probes `tools/gen-registry` reads |
 | `.build/conform/conformance/holdout/excluded.json`, `table.json`, `gen-registry.txt` | the probes that do not build; the table of the whole tree; what `tools/gen-registry` said when it refused |
 | `.build/conform/self-check/<n>/` | the launches of the self-check, which hold nothing of a probe of the tree |
-| `Host/Stage/probes/<function>.swift` | a staged public probe; the compiler takes no two files of one name, so the file is named after the function |
-| `Host/Stage/conformance/holdout/` | the staged holdout probes, under names that say nothing, the table, and `Staged.swift` |
+| `Stage/probes/<function>.swift` | during a run: a staged public probe; the compiler takes no two files of one name, so the file is named after the function |
+| `Stage/conformance/holdout/` | during a run: the staged holdout probes, under names that say nothing, the table, and `Staged.swift` |
 
 The runner writes only through real directories. A symbolic link, a FIFO, or a file where a
 result goes is replaced by the result and never written through; a directory there, anything but
@@ -107,9 +121,11 @@ case end the run with status 3, named. A stage directory that is not a real dire
 | Status | Meaning |
 |---|---|
 | 2 | the tree cannot be used: `oracle/ORACLE_ENV.json` or `api-docs/` is unusable, `tools/gen-registry` refuses the probe tree, a probe of the tree uses the module name `ProbeKitSelfTest`, `--timeout` is not a number in 0.001...600 |
-| 3 | the run failed, which is a verdict on no probe: the build daemon did not answer or answered something else than it documents, the build fails outside the probes, the host is not there or is of another stage, the self-check failed, the host cannot run in the pinned time zone, its journal does not fit the plan, a document is not the probe's, something is in the way of a file |
+| 3 | the run failed, which is a verdict on no probe: the build daemon did not answer or answered something else than it documents, the build fails without any probe of the tree, the host is not there or is of another stage, the self-check failed, the host cannot run in the pinned time zone, its journal does not fit the plan, a document is not the probe's, something is in the way of a file, the run was ended by SIGTERM |
 
-Nothing is judged after either. A probe never causes them: what a probe does wrong is a `status`.
+Nothing is judged after either, and when `tools/gen-registry` refuses the tree the comparator is
+asked only what is wrong with the tree and writes nothing. A probe never causes them: what a
+probe does wrong is a `status`.
 
 ## Self-check
 
@@ -119,8 +135,11 @@ which it must refuse with status 64 and without output, and then runs the six pr
 integer array, a floating-point number, a string), `environment` (the locale and time zone the
 host journaled), `run_loop` (a block put on the main queue and one put on the run loop both run
 while the probe drives the run loop, on the main thread), `trap` (status `trap`, naming its API),
-`crash` (status `crash`, with its message), and `timeout` (status `timeout`, launched alone with
-0.3 seconds). Anything else ends the run with status 3. `make check` reaches this through
+`crash` (status `crash`, with its message and with the line it printed on standard output
+before), and `timeout` (status `timeout`, launched alone with 0.3 seconds). `crash` and `trap`
+each lead a launch. The others may run 10 seconds each, whatever `--timeout` says, and in these
+launches a host that ends anywhere but in the first probe has a journal that does not fit.
+Anything else ends the run with status 3. `make check` reaches this through
 `tools/conform --ratchet`.
 
 ## Plan
@@ -151,6 +170,8 @@ other `LC_` variable and `LANGUAGE` removed, `SWIFT_BACKTRACE=enable=no`, an emp
 its working directory, no standard input, a core limit of one byte (the kernel then hands a
 crash to no core handler, and a probe that crashes ends the host at once), in a session of its
 own, which is killed when the host has ended, and through `harness/limited` (PROMPT.md §4.5). It
+makes its standard output unbuffered, so that what a probe prints is in the log before the next
+line of the journal, and refuses to run when it cannot. It
 makes the plan's time zone its default and runs nothing when its current time zone is then
 another one. No public API sets the default locale, and the Foundation of the stock toolchain
 has a fixed one, so the locale is journaled and not required: a probe that depends on the
@@ -165,7 +186,7 @@ printed on standard error after `ProbeHost: `.
 |---|---|
 | `begin <token>` | first |
 | `env <locale> <timezone>` | second: the identifiers of the current locale and time zone |
-| `stop environment` | after `env` when the time zone is not the plan's; the host then exits with status 65 |
+| `stop environment` | after `env` when the time zone is not the plan's; the host then exits with status 65. Only this line says so: status 65 without it is not the host's |
 | `start <id>` | before a probe runs |
 | `done <id>` | after the probe's document is written |
 | `timeout <id>` | when the probe ran longer than `timeout_ms`; the host then exits with status 70 |
@@ -174,7 +195,8 @@ printed on standard error after `ProbeHost: `.
 
 Probes run in the plan's order, one at a time, on the main actor, each started from the main run
 loop, which the host turns without waiting between probes. A journal whose last line is a
-`start` is that of a host that died in that probe. `runner.py` also ends a host that has not
+`start` is that of a host that ended in that probe, and one whose last line is a `done` that of
+a host that ended between two probes ("What a run does", step 7). `runner.py` also ends a host that has not
 ended after the time its probes may take and 30 seconds more; the probe it was in is a `timeout`.
 
 ## Output
@@ -187,7 +209,7 @@ the probe at position `<n>` of the plan, counted from 0, when it is journaled as
 | Status | Meaning |
 |---|---|
 | 0 | `end` was journaled |
-| 64 | the command line, the plan, or the output directory cannot be used, or the host is of another stage or of none; nothing was run |
+| 64 | the command line, the plan, or the output directory cannot be used, the host is of another stage or of none, or standard output cannot be made unbuffered; nothing was run |
 | 65 | the time zone is not the plan's; nothing was run |
 | 70 | a probe ran past its time |
 | 71 | the main run loop does not run a block the host put on it |
@@ -197,12 +219,14 @@ the probe at position `<n>` of the plan, counted from 0, when it is journaled as
 - Screenshots (`r.screenshot`, PROMPT.md §7.8) exist only where UIKit does; the host writes none.
 - The self-check is the only test of `Host/main.swift`; its refusals of a malformed plan other
   than a plan of another stage have no test, because `runner.py` writes no such plan.
-- `make check` builds and tests before it reaches `tools/conform --ratchet`, so a staged probe
-  that has stopped compiling fails its build step until `tools/conform` has run once.
 - `tools/comparator/README.md` still names `.build/conform/results` as the directory judged and
   says the runner is not there; with the runner, that directory holds the public results only.
-- `harness/build-daemon` keeps the compiler's output in `.harness/build/`, outside the sealed
-  directory. The staged name of a holdout probe says nothing, but a diagnostic about one quotes
-  its source there. Closing that needs a change of the hooks or of the daemon.
+- A run that runs holdout probes hands their sources to the build daemon, which builds the whole
+  package in `.build/` and keeps the compiler's output in `.harness/build/`, both outside the
+  sealed directory. The staged name of a holdout probe says nothing, but the objects and the
+  host name the probe, and a diagnostic about it quotes its source in the daemon's log and in
+  its answer to every request of the same batch. The runner cannot close that: it needs a build
+  whose products and log lie below a sealed path, which is a change of `harness/build-daemon`
+  and `harness/build-request`, or of the hooks. A run without the holdout builds none of it.
 - The hooks close a path that contains `conformance/holdout/`; a recursive search started at
   `conformance/ProbeKit` or at `.build` still descends into the sealed directories.

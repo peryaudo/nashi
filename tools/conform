@@ -124,7 +124,8 @@ def print_report(report, mode, verbose):
 def run_probes(root, args, mode):
     """Has the Linux probe runner write fresh results for what is about to be judged. Returns
     (the session whose results to judge, None), or (None, the refusal) when tools/gen-registry
-    takes no table from the tree; the judge then says what is wrong with the tree."""
+    takes no table from the tree; the judge is then asked only to say what is wrong with the
+    tree, and writes nothing, because nothing ran."""
     prefix = args.filter
     if prefix is not None:
         prefix = prefix[:-1] if prefix.endswith("/") else prefix
@@ -170,7 +171,7 @@ def main():
             session, refused = run_probes(root, args, mode)
             results = session and session.results
         report = judge.run(root, prefix=args.filter, holdout=args.holdout, results_dir=results,
-                           mode=mode, write=not args.no_write and args.results is None)
+                           mode=mode, write=not args.no_write and args.results is None and refused is None)
     except judge.ConformError as error:
         print("conform: %s" % one_line(error), file=sys.stderr)
         return 2
@@ -185,7 +186,8 @@ def main():
         if session is not None:
             session.close()
     if refused is not None:
-        # The judge found nothing wrong with a tree that has no table: nothing ran, so nothing passes.
+        # The judge found nothing wrong with a tree that has no table: nothing ran, so nothing
+        # passes, and the verdict it reached on what earlier runs left is neither shown nor kept.
         print("conform: %s" % refused.message, file=sys.stderr)
         return refused.status
     if args.json:

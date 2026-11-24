@@ -7,6 +7,7 @@
 
 import Foundation
 import ProbeKit
+import ProbeStage
 
 /// The exit statuses of the host, as `../README.md` lists them.
 enum HostStatus {
@@ -278,6 +279,13 @@ final class HostRun {
 
 @MainActor
 private func hostMain() -> Never {
+    // Standard output is a file here, which the C library buffers: what a probe printed would be
+    // lost when the probe ends the host, or would come out later, after the start of another.
+    // Swift 6 does not let code name the mutable global `stdout`, so it is looked up.
+    guard let symbol = dlsym(nil, "stdout"), let stream = symbol.assumingMemoryBound(to: UnsafeMutablePointer<FILE>?.self).pointee,
+          setvbuf(stream, nil, _IONBF, 0) == 0 else {
+        refuse("standard output cannot be made unbuffered")
+    }
     let arguments = CommandLine.arguments
     guard arguments.count == 3 else {
         refuse("usage: ProbeHost <plan file> <output directory>")
@@ -288,13 +296,13 @@ private func hostMain() -> Never {
     let run: HostRun
     do {
         let plan = try HostPlan(text: text)
-        guard let token = Stage.token else {
+        guard let token = ProbeHostStage.token else {
             throw HostError("this host was built without a stage, so it holds no probes")
         }
         guard token == plan.stage else {
             throw HostError("this host was built from the stage \(token), and the plan is of the stage \(plan.stage)")
         }
-        run = try HostRun(plan: plan, table: Stage.table, output: URL(fileURLWithPath: arguments[2], isDirectory: true))
+        run = try HostRun(plan: plan, table: ProbeHostStage.table, output: URL(fileURLWithPath: arguments[2], isDirectory: true))
     } catch {
         refuse("\(error)")
     }

@@ -31,12 +31,13 @@ SECRET = "withheld_name"
 
 # Stands in for harness/build-request --json. It "compiles" the stage by reading it: a staged
 # source that holds DOES_NOT_COMPILE gets an error, one that holds ROW_ERROR gets an error in its
-# row of the table, and a successful build writes a host that behaves as each source says in a
-# line `// behave: <word>`.
+# row of the table, one that holds UNPLACED an error in the host's source, one that holds
+# LINKS_BADLY a failure with no diagnostic, and a successful build writes a host that behaves as
+# each source says in a line `// behave: <word>`. Files directly in the stage are git's, not probes.
 GATEWAY = r'''#!/usr/bin/env python3
 import json, os, re, sys
 root = os.getcwd()
-stage = os.path.join(root, "conformance", "ProbeKit", "Linux", "Host", "Stage")
+stage = os.path.join(root, "conformance", "ProbeKit", "Linux", "Stage")
 sealed = os.path.join(stage, "conformance", "holdout")
 mode = open(os.path.join(root, "gateway.mode")).read().strip() if os.path.exists(os.path.join(root, "gateway.mode")) else ""
 files = []
@@ -53,9 +54,12 @@ if mode == "garbage":
     sys.exit(0)
 table = os.path.join(sealed, "RegisteredProbes.swift")
 rows = open(table).read().splitlines()
-diagnostics, behaviors = [], {}
+diagnostics, behaviors, silent = [], {}, mode == "silent-failure"
+if mode == "terminate":
+    import signal
+    os.kill(os.getppid(), signal.SIGTERM)
 for path in sorted(files):
-    if path == table or not path.endswith(".swift") or os.path.basename(path) == "Staged.swift":
+    if path == table or not path.endswith(".swift") or os.path.basename(path) == "Staged.swift" or os.path.dirname(path) == stage:
         continue
     text = open(path).read()
     relative = os.path.relpath(path, root)
@@ -63,6 +67,11 @@ for path in sorted(files):
     row = [index for index, line in enumerate(rows) if "run: %s)" % function in line]
     if "WARNS" in text:
         diagnostics.append({"file": relative, "line": 1, "column": 1, "severity": "warning", "message": "unused"})
+    if "UNPLACED" in text:
+        diagnostics.append({"file": "conformance/ProbeKit/Linux/Host/main.swift", "line": 23, "column": 8, "severity": "error",
+                            "message": "invalid redeclaration of '%s'" % re.search(r"UNPLACED (\w+)", text).group(1)})
+    if "LINKS_BADLY" in text:
+        silent = True
     if "DOES_NOT_COMPILE" in text:
         diagnostics.append({"file": relative, "line": 2, "column": 5, "severity": "error", "message": "cannot find 'missingAPI' in scope"})
     elif "ROW_ERROR" in text:
@@ -75,7 +84,7 @@ if mode == "stray":
     diagnostics.append({"file": "Sources/Foundation/Thing.swift", "line": 7, "column": 3, "severity": "error", "message": "broken elsewhere"})
 if mode == "stray-in-stage":
     diagnostics.append({"file": os.path.relpath(os.path.join(sealed, "Staged.swift"), root), "line": 1, "column": 1, "severity": "error", "message": "the stage is broken"})
-failed = mode in ("silent-failure", "no-log") or any(item["severity"] == "error" for item in diagnostics)
+failed = silent or mode == "no-log" or any(item["severity"] == "error" for item in diagnostics)
 answer = {"id": "x", "build_ok": not failed, "tests_ok": None, "ok": not failed, "diagnostics": diagnostics, "log": "/the/build.log", "tail": ""}
 if mode in ("colored", "colored-fifo") and failed:
     # What the build daemon answers where the compiler colors its diagnostics: an empty list.
@@ -90,7 +99,7 @@ if mode in ("colored", "colored-fifo") and failed:
     elif not os.path.exists(log):
         os.mkfifo(log)
     answer.update(diagnostics=[], log=log)
-if mode == "silent-failure":
+if silent:
     answer["log"] = os.path.join(root, "link.log")
     with open(answer["log"], "w") as f:
         f.write("error: link command failed with exit code 1\n/usr/bin/ld: undefined reference\n")
@@ -152,6 +161,8 @@ RECORDS = {
                       {"key": "main_thread", "kind": "value", "value": True}],
 }
 RECORDS["marker-then-ok"] = RECORDS["wrong-hash"] = RECORDS["die-after"] = RECORDS["has-status"] = RECORDS["ok"]
+RECORDS["ends-the-next"] = RECORDS["exit-after"] = RECORDS["ok"]
+left_behind = False
 if mode == "break-self-ok":
     RECORDS["self-ok"] = [{"key": "values", "kind": "value", "value": [2, 4, 6]}, {"key": "sum", "kind": "value", "value": 0.3}, {"key": "text", "kind": "value", "value": "other"}]
 if mode == "integer-sum":
@@ -164,6 +175,9 @@ for index, (identifier, digest) in enumerate(probes):
     if behavior == "skip":
         continue
     note("start " + identifier)
+    if left_behind:
+        sys.stderr.write("nashi: unimplemented API reached: Left.behind() (declared at X.swift:1)\n")
+        die(signal.SIGILL)
     if mode == "break-self-trap" and behavior == "self-trap":
         behavior = "crash"
     if behavior in ("trap", "self-trap"):
@@ -171,6 +185,8 @@ for index, (identifier, digest) in enumerate(probes):
         sys.stderr.write("NashiRuntime/Unimplemented.swift:16: Fatal error: nashi: unimplemented API reached: %s (declared at UIKit/UIView.swift:3)\n" % api)
         die(signal.SIGILL)
     if behavior == "self-crash":
+        if mode != "drop-self-print":
+            print("ProbeKitSelfTest: printed on standard output", flush=True)
         sys.stderr.write("Fatal error: ProbeKitSelfTest: this probe ends the host\n")
         die(signal.SIGILL)
     if behavior == "crash":
@@ -178,6 +194,8 @@ for index, (identifier, digest) in enumerate(probes):
         die(signal.SIGSEGV)
     if behavior == "exit3":
         sys.exit(3)
+    if behavior == "exit65":
+        sys.exit(65)
     if behavior == "exit0":
         sys.exit(0)
     if behavior in ("timeout", "self-timeout"):
@@ -199,6 +217,11 @@ for index, (identifier, digest) in enumerate(probes):
     note("done " + identifier)
     if behavior == "die-after":
         die(signal.SIGKILL)
+    if behavior == "exit-after":
+        sys.exit(0)
+    left_behind = behavior == "ends-the-next"
+if mode == "environment-status":
+    sys.exit(65)
 if mode == "no-end":
     sys.exit(0)
 note("end")
@@ -361,8 +384,11 @@ class Documents(RunnerCase):
     def test_a_long_detail_is_cut_to_its_end(self):
         probe = runner.Probe("Mod/Area/x", False, "probe_Mod_Area_x", b"")
         probe.settle("crash", "a" * 10000 + "the end")
-        self.assertLess(len(probe.detail), runner.MAX_DETAIL + 20)
+        self.assertEqual(len(probe.detail), runner.MAX_DETAIL)
+        self.assertTrue(probe.detail.startswith("[...]\naaa"))
         self.assertTrue(probe.detail.endswith("the end"))
+        probe.settle("crash", "a" * runner.MAX_DETAIL)
+        self.assertEqual(probe.detail, "a" * runner.MAX_DETAIL)
 
     def test_a_probe_that_ends_the_host_takes_no_other_probe_with_it(self):
         behaviors = {"a": "ok", "b": "crash", "c": "ok", "d": "exit3", "e": "exit0", "f": "trap", "g": "timeout", "h": "ok"}
@@ -374,9 +400,39 @@ class Documents(RunnerCase):
         self.assertIn("ended with status 3", self.tree.document("Mod/Area/d")["detail"])
         self.assertIn("ended with status 0", self.tree.document("Mod/Area/e")["detail"])
         plans = [[line.split(" ")[1] for line in launch["plan"] if line.startswith("probe Mod/")] for launch in self.tree.launches()]
-        self.assertEqual([plan for plan in plans if plan], [
-            ["Mod/Area/" + n for n in "abcdefgh"], ["Mod/Area/" + n for n in "cdefgh"], ["Mod/Area/" + n for n in "efgh"],
-            ["Mod/Area/" + n for n in "fgh"], ["Mod/Area/" + n for n in "gh"], ["Mod/Area/h"]])
+        # A probe the host ended in leads a launch of its own before it is settled; a timeout is the host's own word.
+        self.assertEqual([plan for plan in plans if plan], [["Mod/Area/" + n for n in "abcdefgh"[start:]] for start in range(8)])
+
+    def test_what_a_probe_leaves_behind_is_not_taken_for_the_probe_after_it(self):
+        for name, behave in (("a", "ends-the-next"), ("b", "ok"), ("c", "ok")):
+            self.tree.probe("Mod/Area/" + name, behave)
+        self.tree.run()
+        for name in "abc":
+            self.assertNotIn("status", self.tree.document("Mod/Area/" + name), name)
+        plans = [[line.split(" ")[1] for line in launch["plan"] if line.startswith("probe Mod/")] for launch in self.tree.launches()]
+        self.assertEqual([plan for plan in plans if plan], [["Mod/Area/a", "Mod/Area/b", "Mod/Area/c"], ["Mod/Area/b", "Mod/Area/c"]])
+
+    def test_a_host_that_ends_between_two_probes_is_launched_again_for_the_rest(self):
+        for behave in ("die-after", "exit-after"):
+            tree = Tree(self)
+            for name, how in (("a", "ok"), ("b", behave), ("c", "ok"), ("d", behave)):
+                tree.probe("Mod/Area/" + name, how)
+            tree.run()
+            for name in "abcd":
+                self.assertNotIn("status", tree.document("Mod/Area/" + name), (behave, name))
+            plans = [[line.split(" ")[1] for line in launch["plan"] if line.startswith("probe Mod/")] for launch in tree.launches()]
+            self.assertEqual([plan for plan in plans if plan], [["Mod/Area/" + n for n in "abcd"], ["Mod/Area/c", "Mod/Area/d"]], behave)
+
+    def test_a_probe_that_ends_the_host_with_the_status_of_the_environment_is_a_crash(self):
+        self.tree.probe("Mod/Area/a_fine")
+        self.tree.probe("Mod/Area/b_exits", "exit65")
+        self.tree.probe("Mod/Area/c_fine")
+        self.tree.run()
+        document = self.tree.document("Mod/Area/b_exits")
+        self.assertEqual(document["status"], "crash")
+        self.assertIn("ended with status 65", document["detail"])
+        self.assertNotIn("status", self.tree.document("Mod/Area/a_fine"))
+        self.assertNotIn("status", self.tree.document("Mod/Area/c_fine"))
 
     def test_a_host_that_never_ends_a_probe_is_killed_and_the_probe_is_a_timeout(self):
         self.tree.probe("Mod/Area/a_hangs", "hang")
@@ -436,10 +492,19 @@ class Launch(RunnerCase):
     def test_the_self_check_runs_first_and_its_timeout_probe_alone(self):
         self.tree.run()
         plans = [[line.split(" ")[1].split("/")[2] for line in launch["plan"] if line.startswith("probe ")] for launch in self.tree.launches()]
-        self.assertEqual(plans, [["ok"], ["crash", "environment", "ok", "run_loop", "trap"], ["environment", "ok", "run_loop", "trap"], ["timeout"]])
+        self.assertEqual(plans, [["ok"], ["crash", "environment", "ok", "run_loop"], ["environment", "ok", "run_loop"], ["trap"], ["timeout"]])
         self.assertEqual(self.tree.launches()[0]["plan"][1], "stage " + "0" * 64)
         self.assertNotEqual(self.tree.launches()[1]["plan"][1], "stage " + "0" * 64)
         self.assertEqual(self.tree.launches()[-1]["plan"][2], "timeout_ms 300")
+
+    def test_the_self_check_takes_its_own_time_whatever_a_probe_may_take(self):
+        self.tree.probe("Mod/Area/fine")
+        for timeout, stated in ((0.001, "timeout_ms 1"), (600, "timeout_ms 600000")):
+            os.path.exists(self.tree.path("host.launches")) and os.unlink(self.tree.path("host.launches"))
+            self.tree.run(timeout=timeout)
+            launches = self.tree.launches()
+            self.assertEqual([launch["plan"][2] for launch in launches], ["timeout_ms 10000"] * 4 + ["timeout_ms 300", stated])
+            self.assertNotIn("status", self.tree.document("Mod/Area/fine"))
 
     def test_the_host_runs_under_the_limiter(self):
         self.tree.probe("Mod/Area/fine")
@@ -454,7 +519,7 @@ class Launch(RunnerCase):
 
     def test_a_failed_self_check_stops_the_run_and_writes_nothing(self):
         self.tree.probe("Mod/Area/fine")
-        for mode, name in (("break-self-ok", "ok is ok"), ("break-self-trap", "trap is crash"), ("integer-sum", "ok is ok")):
+        for mode, name in (("break-self-ok", "ok is ok"), ("break-self-trap", "trap is crash"), ("integer-sum", "ok is ok"), ("drop-self-print", "crash is crash")):
             self.tree.mode("host", mode)
             message = self.tree.stop(self, runner.FAILED)
             self.assertIn("self-check failed", message)
@@ -487,10 +552,10 @@ class Launch(RunnerCase):
     def test_a_journal_that_does_not_fit_the_plan_stops_the_run(self):
         self.tree.probe("Mod/Area/fine")
         for mode, text in (("no-environment", "without reporting its locale and time zone"), ("no-end", "journal does not fit the plan"),
-                           ("end-with-status", "journal does not fit the plan")):
+                           ("end-with-status", "journal does not fit the plan"), ("environment-status", "journal does not fit the plan")):
             self.tree.mode("host", mode)
             self.assertIn(text, self.tree.stop(self, runner.FAILED), mode)
-        for behave in ("skip", "no-document", "bad-document", "wrong-hash", "has-status", "die-after"):
+        for behave in ("skip", "no-document", "bad-document", "wrong-hash", "has-status"):
             tree = Tree(self)
             tree.probe("Mod/Area/a_odd", behave)
             tree.probe("Mod/Area/b_fine")
@@ -640,36 +705,93 @@ class Build(RunnerCase):
         os.unlink(path)
         self.assertIn("ok.swift cannot be examined", self.tree.stop(self, runner.FAILED))
 
-    def test_the_stage_follows_the_tree_and_leaves_unchanged_files_alone(self):
+    def test_the_stage_follows_the_tree_and_is_taken_away_after_every_run(self):
         self.tree.probe("Mod/Area/stays")
         gone = self.tree.probe("Mod/Area/goes")
+        stage = self.tree.path("conformance", "ProbeKit", "Linux", "Stage")
+        kept = {".gitignore": "/*\n", "Stage.swift": "// what git keeps\n"}
+        for name, text in kept.items():
+            self.tree.write("conformance/ProbeKit/Linux/Stage/" + name, text)
+        before = {name: os.stat(os.path.join(stage, name)) for name in kept}
         self.tree.run()
-        stage = self.tree.path("conformance", "ProbeKit", "Linux", "Host", "Stage")
-        kept = os.path.join(stage, "probes", "probe_Mod_Area_stays.swift")
-        before = os.stat(kept)
+        self.assertEqual(sorted(path for path in self.tree.gateway_calls()[-1] if "Mod_" in path), ["probes/probe_Mod_Area_goes.swift", "probes/probe_Mod_Area_stays.swift"])
+        self.assertEqual(sorted(os.listdir(stage)), sorted(kept))
+        # What an earlier run that was killed, or anyone else, left there is not built.
         os.unlink(gone)
-        self.tree.write("conformance/ProbeKit/Linux/Host/Stage/probes/junk.swift", "junk")
-        self.tree.write("conformance/ProbeKit/Linux/Host/Stage/other/deep/junk.swift", "junk")
+        self.tree.write("conformance/ProbeKit/Linux/Stage/probes/probe_Mod_Area_goes.swift", probe_source("Mod/Area/goes", extra="DOES_NOT_COMPILE"))
+        self.tree.write("conformance/ProbeKit/Linux/Stage/probes/junk.swift", "junk")
+        self.tree.write("conformance/ProbeKit/Linux/Stage/other/deep/junk.swift", "junk")
+        self.tree.write("conformance/ProbeKit/Linux/Stage/junk.swift", "junk")
         os.symlink(self.tree.path("gateway"), os.path.join(stage, "probes", "link.swift"))
+        os.symlink(self.tree.root, os.path.join(stage, "linked"))
         os.mkdir(os.path.join(stage, "probes", "probe_Mod_Area_new.swift"))
         self.tree.probe("Mod/Area/new")
         self.tree.run()
-        after = os.stat(kept)
-        self.assertEqual((before.st_ino, before.st_mtime_ns), (after.st_ino, after.st_mtime_ns))
-        self.assertEqual(sorted(name for name in os.listdir(os.path.join(stage, "probes")) if "Mod_" in name or "junk" in name or "link" in name),
-                         ["probe_Mod_Area_new.swift", "probe_Mod_Area_stays.swift"])
-        self.assertEqual(sorted(os.listdir(stage)), ["conformance", "probes"])
-        self.assertTrue(os.path.isfile(os.path.join(stage, "probes", "probe_Mod_Area_new.swift")))
+        self.assertEqual(len(self.tree.gateway_calls()), 2)
+        self.assertEqual(sorted(path for path in self.tree.gateway_calls()[-1] if "Mod_" in path or "junk" in path or "link" in path),
+                         ["probes/probe_Mod_Area_new.swift", "probes/probe_Mod_Area_stays.swift"])
+        self.assertEqual(sorted(os.listdir(stage)), sorted(kept))
+        for name, text in kept.items():
+            after = os.stat(os.path.join(stage, name))
+            self.assertEqual((before[name].st_ino, before[name].st_mtime_ns), (after.st_ino, after.st_mtime_ns))
+            with open(os.path.join(stage, name)) as f:
+                self.assertEqual(f.read(), text)
+        self.assertNotIn("status", self.tree.document("Mod/Area/new"))
         with open(self.tree.path("gateway")) as f:
             self.assertEqual(f.read(), GATEWAY)
 
+    def test_the_stage_is_taken_away_when_the_run_stops_or_is_ended(self):
+        self.tree.probe("Mod/Area/fine")
+        stage = self.tree.path("conformance", "ProbeKit", "Linux", "Stage")
+        for mode, text in (("stray", "fails outside the probes"), ("no-host", "left no host"), ("terminate", "the run was ended by signal 15")):
+            self.tree.mode("gateway", mode)
+            earlier = len(self.tree.gateway_calls()) if os.path.exists(self.tree.path("gateway.calls")) else 0
+            self.assertIn(text, self.tree.stop(self, runner.FAILED), mode)
+            self.assertIn("probes/probe_Mod_Area_fine.swift", self.tree.gateway_calls()[earlier])
+            self.assertEqual(os.listdir(stage), [], mode)
+        self.tree.mode("gateway", "")
+        self.tree.mode("host", "break-self-ok")
+        self.tree.stop(self, runner.FAILED)
+        self.assertEqual(os.listdir(stage), [])
+        # The run holds neither the lock nor the signal after it.
+        import signal
+        self.assertEqual(signal.getsignal(signal.SIGTERM), signal.SIG_DFL)
+        other = os.open(self.tree.path(".build", "conform", "runner.lock"), os.O_RDWR)
+        self.addCleanup(os.close, other)
+        fcntl.flock(other, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+    def test_a_probe_that_breaks_the_build_outside_its_source_is_found_and_left_out(self):
+        names = ["p%d" % index for index in range(7)]
+        for name in names:
+            self.tree.probe("Mod/Area/" + name, extra={"p2": "// UNPLACED HostError", "p5": "// LINKS_BADLY"}.get(name, ""))
+        self.tree.run()
+        documents = {name: self.tree.document("Mod/Area/" + name) for name in names}
+        self.assertEqual({name: document.get("status", "ok") for name, document in documents.items()},
+                         dict({name: "ok" for name in names}, p2="build_error", p5="build_error"))
+        self.assertEqual(documents["p2"]["detail"], "the build fails with this probe and builds without it, and the compiler places the error in no probe\n"
+                         "conformance/ProbeKit/Linux/Host/main.swift:23:8: error: invalid redeclaration of 'HostError'")
+        self.assertEqual(documents["p5"]["detail"], "the build fails with this probe and builds without it, and the compiler places the error in no probe")
+        # The build without any probe of the tree is tried once for each, and a build that succeeds is the last.
+        staged = [sorted(path[len("probes/probe_Mod_Area_"):-len(".swift")] for path in call if "Mod_Area" in path) for call in self.tree.gateway_calls()]
+        self.assertEqual(staged.count([]), 2)
+        self.assertEqual(staged[-1], ["p0", "p1", "p3", "p4", "p6"])
+        # Known not to build, they are not staged again.
+        self.tree.run()
+        self.assertEqual(len(self.tree.gateway_calls()), len(staged) + 1)
+        self.assertEqual(self.tree.document("Mod/Area/p2")["status"], "build_error")
+
+    def test_a_probe_alone_that_breaks_the_build_outside_its_source_is_left_out(self):
+        self.tree.probe("Mod/Area/only", extra="// UNPLACED Stage")
+        self.tree.run()
+        self.assertEqual(self.tree.document("Mod/Area/only")["status"], "build_error")
+        self.assertIn("invalid redeclaration of 'Stage'", self.tree.document("Mod/Area/only")["detail"])
+
     def test_a_stage_that_is_not_a_directory_of_the_runner_stops_the_run(self):
-        os.makedirs(self.tree.path("conformance", "ProbeKit", "Linux", "Host"))
         elsewhere = self.tree.path("elsewhere")
         os.mkdir(elsewhere)
-        os.symlink(elsewhere, self.tree.path("conformance", "ProbeKit", "Linux", "Host", "Stage"))
+        os.symlink(elsewhere, self.tree.path("conformance", "ProbeKit", "Linux", "Stage"))
         message = self.tree.stop(self, runner.FAILED)
-        self.assertIn("conformance/ProbeKit/Linux/Host/Stage is a symbolic link, where the runner keeps a directory", message)
+        self.assertIn("conformance/ProbeKit/Linux/Stage is a symbolic link, where the runner keeps a directory", message)
         self.assertEqual(os.listdir(elsewhere), [])
 
 
@@ -890,6 +1012,9 @@ class Holdout(RunnerCase):
         with self.assertRaises(FileNotFoundError):
             self.tree.result("Mod/Area/" + SECRET, held=True)
         self.assert_nothing_leaked()
+        # A run that judges no holdout probe hands none to the build.
+        self.assertEqual([path for call in self.tree.gateway_calls() for path in call if "held_" in path], [])
+        self.assertEqual(len(self.tree.gateway_calls()), 1)
         self.tree.run(kinds=self.kinds)
         self.assertNotIn("status", self.tree.document("Mod/Area/" + SECRET, held=True))
         self.assertFalse(os.path.lexists(self.tree.path(".build", "conform", "results", "_holdout")))
@@ -914,6 +1039,36 @@ class Holdout(RunnerCase):
         self.assertIn("conformance/holdout/Mod/Area/%s_d.swift:2:5: error: cannot find 'missingAPI' in scope" % SECRET, documents["d"]["detail"])
         self.assertIn("the registration table", documents["e"]["detail"])
         self.assertNotIn("status", self.tree.document("Mod/Area/fine"))
+        self.assert_nothing_leaked()
+
+    def test_no_holdout_source_stays_where_a_later_build_compiles_it(self):
+        self.tree.probe("Mod/Area/" + SECRET, held=True, extra="// SECRET_SOURCE DOES_NOT_COMPILE")
+        self.tree.probe("Mod/Area/%s_two" % SECRET, held=True, extra="// SECRET_SOURCE")
+        stage = self.tree.path("conformance", "ProbeKit", "Linux", "Stage")
+        self.tree.run(kinds=self.kinds)
+        self.assertEqual(len([path for path in self.tree.gateway_calls()[0] if "held_" in path]), 2)
+        self.assertEqual(os.listdir(stage), [])
+        self.tree.mode("gateway", "stray")
+        self.tree.probe("Mod/Area/fine", extra="// edited")
+        message = self.tree.stop(self, runner.FAILED, kinds=self.kinds)
+        self.assertEqual(os.listdir(stage), [])
+        self.assert_nothing_leaked(message)
+
+    def test_a_holdout_probe_that_breaks_the_build_outside_its_source_is_quoted_only_in_its_own_result(self):
+        self.tree.probe("Mod/Area/" + SECRET, held=True, extra="// SECRET_SOURCE UNPLACED SECRET_SOURCE")
+        self.tree.probe("Mod/Area/%s_fine" % SECRET, held=True, extra="// SECRET_SOURCE")
+        self.tree.probe("Mod/Zone/late", extra="// UNPLACED Collides")
+        self.tree.run(kinds=self.kinds)
+        held = self.tree.document("Mod/Area/" + SECRET, held=True)
+        self.assertEqual(held["status"], "build_error")
+        self.assertIn("invalid redeclaration of 'SECRET_SOURCE'", held["detail"])
+        # An error the compiler places outside the probes may quote any probe of that build, so
+        # the result of a public probe built together with a holdout probe does not repeat it.
+        late = self.tree.document("Mod/Zone/late")
+        self.assertEqual(late["status"], "build_error")
+        self.assertEqual(late["detail"], "the build fails with this probe and builds without it, and the compiler places the error in no probe")
+        self.assertNotIn("status", self.tree.document("Mod/Area/fine"))
+        self.assertNotIn("status", self.tree.document("Mod/Area/%s_fine" % SECRET, held=True))
         self.assert_nothing_leaked()
 
     def test_a_stop_about_a_holdout_probe_names_only_its_area(self):
@@ -971,7 +1126,7 @@ class Command(unittest.TestCase):
         loader.exec_module(command)
         return command
 
-    def call(self, arguments, outcome):
+    def call(self, arguments, outcome, forced=True):
         """The exit status and standard error of tools/conform with a runner that records how
         it was called and then does `outcome`, and a judge that records its results directory."""
         import contextlib
@@ -1002,7 +1157,7 @@ class Command(unittest.TestCase):
 
         def judging(root, **options):
             calls.append(("judge", options["results_dir"], options["write"], options["mode"]))
-            return real(tree.root, **dict(options, write=False))
+            return real(tree.root, **(dict(options, write=False) if forced else options))
 
         command.runner.Runner, command.judge.run, command.selftest = Stand, judging, lambda: 0
         old = sys.argv
@@ -1061,6 +1216,18 @@ class Command(unittest.TestCase):
         self.assertEqual(errors, "conform: tools/gen-registry refuses the probe tree\n")
         self.assertEqual(calls[-1], ("judge", None, False, "plain"))
 
+    def test_a_refused_tree_leaves_no_verdict_on_what_earlier_runs_left(self):
+        refusal = runner.TreeRefused("tools/gen-registry refuses the probe tree")
+        for arguments in ([], ["--filter", "Mod/Area"], ["--" + HELD]):
+            status, errors, calls, tree = self.call(arguments, refusal, forced=False)
+            self.assertEqual((status, errors), (2, "conform: tools/gen-registry refuses the probe tree\n"))
+            self.assertEqual(calls[-1], ("judge", None, False, "plain"))
+            written = [name for name in os.listdir(tree.path("conformance")) if name not in ("ProbeKit", HELD, "probes")]
+            self.assertEqual(written, [], arguments)
+        # The same judge, asked to write, does write on such a tree: the assertion above can fail.
+        self.command().judge.run(tree.root, write=True)
+        self.assertIn("STATUS.json", os.listdir(tree.path("conformance")))
+
     def test_the_selftest_runs_the_tests_of_the_comparator_and_of_the_runner(self):
         command = self.command()
         calls = []
@@ -1115,11 +1282,29 @@ class Text(unittest.TestCase):
             source = f.read()
         self.assertIn('"%s\\(api)%s\\(file):\\(line))"' % (runner.TRAP_MARKER, runner.TRAP_END), source)
 
+    def test_the_stage_is_a_module_of_its_own_with_the_names_the_runner_writes(self):
+        with open(os.path.join(HERE, "Stage", "Stage.swift")) as f:
+            stage = f.read()
+        self.assertIn("public enum ProbeHostStage: ProbeHostStageSource {}", stage)
+        self.assertIn("extension ProbeHostStage {", runner.STAGED)
+        self.assertIn("import ProbeStage\n", self.host)
+        self.assertEqual(sorted(os.listdir(os.path.join(HERE, "Host"))), ["main.swift"])
+        with open(os.path.join(REPO, "Package.swift")) as f:
+            package = f.read()
+        self.assertIn('.target(name: "ProbeStage", dependencies: ["ProbeKit", "NashiRuntime"], path: "conformance/ProbeKit/Linux/Stage")', package)
+        self.assertIn('dependencies: ["ProbeKit", "ProbeStage"], path: "conformance/ProbeKit/Linux/Host"', package)
+        made = runner.Runner(REPO)
+        self.assertEqual(made.stage, os.path.join(HERE, "Stage"))
+        tracked = {name for name in os.listdir(made.stage) if name in runner.STAGE_KEPT}
+        self.assertEqual(tracked, set(runner.STAGE_KEPT))
+
     def test_the_self_check_expects_what_its_probes_say(self):
         with open(os.path.join(HERE, "SelfProbes", runner.SELF_MODULE, runner.SELF_AREA, "trap.swift")) as f:
             self.assertIn('nashiUnimplemented("%s")' % runner.SELF_TRAP, f.read())
         with open(os.path.join(HERE, "SelfProbes", runner.SELF_MODULE, runner.SELF_AREA, "crash.swift")) as f:
-            self.assertIn('fatalError("%s")' % runner.SELF_CRASH, f.read())
+            source = f.read()
+        self.assertIn('fatalError("%s")' % runner.SELF_CRASH, source)
+        self.assertLess(source.index('print("%s")' % runner.SELF_PRINTED), source.index("fatalError("))
         self.assertEqual(sorted(name[:-6] for name in os.listdir(os.path.join(HERE, "SelfProbes", runner.SELF_MODULE, runner.SELF_AREA))), sorted(runner.SELF_PROBES))
 
 
