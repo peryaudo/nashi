@@ -24,6 +24,7 @@ lint:
 	tools/readme-check
 	python3 harness/tests/test_merge_request.py
 	python3 harness/tests/test_workflow_merge.py
+	python3 harness/tests/test_rulebook_refs.py
 	python3 oracle/OracleHost/pytests/test_run.py
 	@for f in tools/* harness/* .claude/hooks/*; do \
 		[ -f "$$f" ] || continue; \
