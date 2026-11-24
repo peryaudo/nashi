@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/path_set_already_encoded_text",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/100%25"
+    },
+    {
+      "key": "percentEncodedPath",
+      "kind": "value",
+      "value": "/100%2525"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a06009a03fce9d7f551132d99937e45078dc1feb55185106cce469d71162edfb"
+}

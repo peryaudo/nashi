@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/rangeOfHost_zero_length",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "scheme://:@/?#"
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [11, 11]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12dca5a906c084f094db9bd574050d10235447c5cd634c05fda0931db1ad3988"
+}

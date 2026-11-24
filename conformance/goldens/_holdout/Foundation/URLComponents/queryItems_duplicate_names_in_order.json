@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/URLComponents/queryItems_duplicate_names_in_order",
+  "records": [
+    {
+      "key": "queryItems",
+      "kind": "value",
+      "value": [
+        ["a", "1"],
+        ["b", "2"],
+        ["a", "3"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb0bf4de9d4d29d31fe296aa7c082c06e420e096bd09f71e91e0f7403dc39e96"
+}

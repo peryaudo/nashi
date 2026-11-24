@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/init_string_scheme_starting_with_digit",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "638512f3470fe8d0e991ecc36ca3b6decb60f54ceda6374d28bf46ca27576857"
+}

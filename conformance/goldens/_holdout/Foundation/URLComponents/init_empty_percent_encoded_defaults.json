@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/URLComponents/init_empty_percent_encoded_defaults",
+  "records": [
+    {
+      "key": "percentEncodedUser",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "percentEncodedPassword",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "percentEncodedHost",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "encodedHost",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "percentEncodedPath",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "percentEncodedQuery",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "percentEncodedFragment",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "percentEncodedQueryItemsIsNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "669727748192eafb67a66ef71d5be8e799b88b185cc9194ae541cd8d871e863e"
+}

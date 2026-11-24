@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLComponents/url_relative_to_with_scheme",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "https://other.example/z"
+    },
+    {
+      "key": "baseURL",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://other.example/z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efd5d4be2180db5ddfaac1e54872ac02bf5ccd6a15fecfccc75593b8000625a7"
+}

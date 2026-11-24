@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URLComponents/init_string_relative_reference",
+  "records": [
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "a/b"
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": "x"
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": "y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90066d2a40ddbec3a3176b475ac839725c78ad46d4db4bad97caac26b41c6d37"
+}

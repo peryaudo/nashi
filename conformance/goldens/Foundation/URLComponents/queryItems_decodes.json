@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/URLComponents/queryItems_decodes",
+  "records": [
+    {
+      "key": "queryItems",
+      "kind": "value",
+      "value": [
+        ["n ame", "v&="],
+        ["x", "a+b"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de1a4d1a6eef08d767dc5d541ee05d58622a79a303b429a952273446dda19762"
+}

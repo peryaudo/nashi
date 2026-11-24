@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/URLQueryItem_description_empty_strings",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "="
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b04a7c6d09b4e467123ec5688ccd2d218a22bc9d6c290041f2e3fc356575e560"
+}

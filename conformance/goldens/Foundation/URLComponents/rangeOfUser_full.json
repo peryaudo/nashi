@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/rangeOfUser_full",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2Fx"
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [8, 12]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8c2f82f4b1a2a0e9b90790e3385e94ad174d190213cf802614762f95808979d"
+}

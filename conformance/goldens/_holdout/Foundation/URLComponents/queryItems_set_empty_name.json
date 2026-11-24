@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/queryItems_set_empty_name",
+  "records": [
+    {
+      "key": "percentEncodedQuery",
+      "kind": "value",
+      "value": "=v&"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0740607b5e4da0d5360eb171fc2c749aa39c0f157cfe86170cc738c32f30107c"
+}

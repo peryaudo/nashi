@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/url_double_slash_path_without_authority",
+  "records": [
+    {
+      "key": "urlIsNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a1e620ee7958f42f67d1f077932d68b081767c9ca92d42747d25094d8ac3243"
+}

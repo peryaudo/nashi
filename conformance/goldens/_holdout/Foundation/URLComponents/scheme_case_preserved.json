@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/scheme_case_preserved",
+  "records": [
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "HTTP"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "HTTP://example.com/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7efd705a6e899549e6d1666e0050315c4b91cc577f02cf87266e1f6c4c845b28"
+}

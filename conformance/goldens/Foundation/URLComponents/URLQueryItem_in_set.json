@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/URLQueryItem_in_set",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2668a5b392758864584390adcfdcb29f52c30fd8422799332696f620f67672e"
+}

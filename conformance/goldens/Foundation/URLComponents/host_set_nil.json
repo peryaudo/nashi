@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/host_set_nil",
+  "records": [
+    {
+      "key": "host",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "http:/p"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "751d708be10426623e5066a5759537fac78af774fa4c4109187307dc085756e3"
+}

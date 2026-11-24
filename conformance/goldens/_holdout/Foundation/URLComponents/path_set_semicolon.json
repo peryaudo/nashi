@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/path_set_semicolon",
+  "records": [
+    {
+      "key": "percentEncodedPath",
+      "kind": "value",
+      "value": "/a;b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30ab4bb2a1550fccaa3715c0702944d07caabf77aa3684a2945de228073cd622"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/URLQueryItem_value_set_nil",
+  "records": [
+    {
+      "key": "valueIsNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d2a94c134894ef5ec2c9f8a5f69e08a37077f0c8d11f6e91b98f9889ca37591"
+}

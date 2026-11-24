@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/rangeOfHost_ipv6_literal",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "http://[::1]:80/"
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [7, 12]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79c17add394774e2b43c95c04d4d5f8f6f06ffa13bcc0eeed2694ab1a1d17e46"
+}

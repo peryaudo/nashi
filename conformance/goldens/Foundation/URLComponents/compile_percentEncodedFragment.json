@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/compile_percentEncodedFragment",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f02b8d7a9d580ac6ba2f06c81d9d3c6215f4c28cc15ab846ac63d6594a2f4a11"
+}

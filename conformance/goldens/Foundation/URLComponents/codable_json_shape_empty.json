@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/codable_json_shape_empty",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"path\":\"\"}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be2074d5b7d8c67e5e412992b0ac5a4a298e1c13a5c2955fd3dbb95f754ae2f8"
+}

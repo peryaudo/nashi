@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/port_set_beyond_16_bits",
+  "records": [
+    {
+      "key": "port",
+      "kind": "value",
+      "value": 99999
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "http://example.com:99999/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb31d6a562f0be05a134abd6f28cf1b93dd62b78b956936f9826f1382e910454"
+}

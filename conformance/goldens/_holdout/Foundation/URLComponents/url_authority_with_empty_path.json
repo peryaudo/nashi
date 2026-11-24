@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/url_authority_with_empty_path",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eff3d47f991939152f6fa1a62b393f3a34308f4f6e4b45e4f77f867b3ef8de61"
+}

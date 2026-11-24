@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/init_url_parent_segments_resolved",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/a/z"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "http://example.com/a/z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6a3ac81570d5af0f29f1f82e0d07bea0679562ac0ecb294d16a82842d98a78b"
+}

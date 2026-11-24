@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/scheme_set_replaces",
+  "records": [
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "ftp"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "ftp://example.com/p"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d782cdd74422b4296f2f03abc9b5d9e2dffe4e14a843a4cf07bb511b27a03d60"
+}

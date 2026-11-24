@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/init_string_unclosed_bracket",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df40cc27b2aadc1c324ad120378e1c07d4ab333818606f9c973c7c23877e566c"
+}

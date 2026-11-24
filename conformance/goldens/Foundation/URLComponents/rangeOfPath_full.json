@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/rangeOfPath_full",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2Fx"
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [34, 42]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1533c429e7e6c30279d48071a61b8c4e0d99053fd3dd42ddb3d18da863fe404"
+}

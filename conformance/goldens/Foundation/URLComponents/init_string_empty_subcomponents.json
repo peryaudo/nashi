@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/URLComponents/init_string_empty_subcomponents",
+  "records": [
+    {
+      "key": "user",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/"
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1dd2130c3a4b0198741fb1182000bdec00bc40ce41f543f1e4d2a55476ef2d4"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/rangeOfPath_absent",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7c3a6ee9e263db3ba35b81deeb146cee5ff8859069fb6fa557743d5e47ff19b"
+}

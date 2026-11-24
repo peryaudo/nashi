@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/path_set_empty",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "http://example.com"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed5a9294a0456b801453600a63ea744294bfc38a06942e25a25726ae6767794e"
+}

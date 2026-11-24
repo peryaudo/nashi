@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/URLQueryItem_mirror_empty_strings",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["name", "value"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["", "Optional(\"\")"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "struct"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be91c2bc6a36184cf868b6348f9f9209194ecbfabe3fecfe581ba3e2d84e5265"
+}

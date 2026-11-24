@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/init_encoding_false_non_ascii",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa1922634d83f7e6eba23f184ec45691f5924a9976038aa4ad783d4fdb6c2553"
+}

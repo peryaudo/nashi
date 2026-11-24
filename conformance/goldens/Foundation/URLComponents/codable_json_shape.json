@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/codable_json_shape",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"fragment\":\"frag/x\",\"host\":\"example.com\",\"password\":\"pass\",\"path\":\"/a/b c\",\"port\":8443,\"query\":\"q=1&r=two words\",\"scheme\":\"https\",\"user\":\"user\"}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "010e0110a7017d4e4f7d72b1116ace3104bad7a13b7a0486b6feac599bb19ce0"
+}

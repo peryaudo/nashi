@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/URLQueryItem_mirror_reserved_text",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["name", "value"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["a b", "Optional(\"c&d=e\")"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "struct"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8b6267b05deb58bbb28b0abe51f76fc10d75caa21e6fd33f9913313a5aa1f11"
+}
