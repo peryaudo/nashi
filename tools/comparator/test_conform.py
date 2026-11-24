@@ -126,6 +126,31 @@ class FiveResults(Case):
         self.assertEqual(result, "FAIL")
         self.assertIn("expected 1, got 2", details[0])
 
+    def test_a_number_out_of_range_fails_that_probe_only(self):
+        document = '{"probe": "M/A/bad", "records": [{"key": "v", "kind": "value", "value": %s}]}'
+        cases = (("1e1000000", "3e1000000"), ("1.0", "1e99999999999999999999"), ("1e99999999999999999999", "1.0"), ("1.0", "1e1000000"))
+        for golden, actual in cases:
+            self.tree.probe("M/A/bad")
+            self.tree.probe("M/A/good")
+            self.tree.write(self.tree.golden_path("M/A/bad"), document % golden)
+            self.tree.write(self.tree.result_path("M/A/bad"), document % actual)
+            self.assertEqual(self.result("M/A/bad")[0], "FAIL")
+            self.assertEqual(self.result("M/A/good")[0], "PASS")
+            code, out = self.tree.conform()
+            self.assertEqual(code, 1, out)
+            self.assertNotIn("Traceback", out)
+            self.assertIn("FAIL", out)
+            self.assertIn("M/A/bad", out)
+            self.assertEqual(self.tree.listed(), ["M/A/good"])
+            self.assertEqual(self.tree.status()["total"]["pass"], 1)
+            self.tree.listing(PUBLIC, ["M/A/bad", "M/A/good"])
+            code, out = self.tree.conform("--ratchet")
+            self.assertEqual(code, 1, out)
+            self.assertNotIn("Traceback", out)
+            self.assertIn("M/A/bad", out)
+            os.remove(self.tree.path(*judge.PASSING_FILES[PUBLIC]))
+            os.remove(self.tree.path("conformance", "STATUS.json"))
+
     def test_no_golden(self):
         self.tree.probe("M/A/p", golden=None)
         self.assertEqual(self.result("M/A/p")[0], "NO_GOLDEN")
@@ -239,6 +264,28 @@ class Discovery(Case):
                 tree.write(tree.path("conformance", "probes", *parts), "x")
                 code, out = tree.conform()
                 self.assertEqual(code, 2, out)
+
+    def test_hidden_files_and_directories_are_not_probes(self):
+        self.tree.probe("M/A/p")
+        self.tree.probe("M/A/h", HOLDOUT)
+        self.tree.listing(PUBLIC, ["M/A/p"])
+        for kind in (PUBLIC, HOLDOUT):
+            top = self.tree.path(*judge.PROBE_DIRS[kind])
+            self.tree.write(os.path.join(top, ".cache", "A", "B", "c.swift"), "x")
+            self.tree.write(os.path.join(top, "M", ".hidden", "c.swift"), "x")
+            self.tree.write(os.path.join(top, "M", "A", ".#p.swift"), "x")
+            self.tree.write(os.path.join(top, ".top.swift"), "x")
+        self.assertEqual(sorted(self.tree.results_by_id(holdout=True)), ["M/A/h", "M/A/p"])
+        for args in ((), ("--holdout",), ("--ratchet",), ("--gate", "--holdout", "--filter", "M/A")):
+            code, out = self.tree.conform(*args)
+            self.assertEqual(code, 0, out)
+
+    def test_a_visible_file_under_a_visible_wrong_place_is_still_an_error(self):
+        self.tree.probe("M/A/p")
+        self.tree.write(self.tree.path("conformance", "probes", "M", "A", "deeper", ".x", "p.swift"), "x")
+        self.assertEqual(self.tree.conform()[0], 0)
+        self.tree.write(self.tree.path("conformance", "probes", "M", "A", "deeper", "p.swift"), "x")
+        self.assertEqual(self.tree.conform()[0], 2)
 
     def test_an_id_in_both_sets_is_an_error(self):
         self.tree.probe("M/A/p")

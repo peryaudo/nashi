@@ -172,7 +172,7 @@ class FloatingPoint(Base):
 
 class Geometry(Base):
     def test_one_pixel_at_each_scale(self):
-        for scale, inside, outside in ((1, 1.0, 1.000001), (2, 0.5, 0.500001), (3, 0.333334, 0.333335)):
+        for scale, inside, outside in ((1, 1.0, 1.000001), (2, 0.5, 0.500001), (3, 0.333333, 0.333334)):
             for sign in (1, -1):
                 self.value([10, 20, 100, 50], [10, 20 + sign * inside, 100, 50], "geometry", scale=scale)
                 self.value([10, 20, 100, 50], [10, 20 + sign * outside, 100, 50], "geometry", same=False, scale=scale)
@@ -190,9 +190,9 @@ class Geometry(Base):
         self.value({"x": 0, "y": 0, "width": 100, "height": 50}, {"x": 0, "y": 2, "width": 100, "height": 50}, "geometry", same=False, scale=1)
 
     def test_without_a_scale_the_pixel_is_the_smallest_one(self):
-        self.value([0, 0], [0, 0.333334], "geometry")
-        self.value([0, 0], [0, 0.333335], "geometry", same=False)
-        self.value([0, 0], [-0.333335, 0], "geometry", same=False)
+        self.value([0, 0], [0, 0.333333], "geometry")
+        self.value([0, 0], [0, 0.333334], "geometry", same=False)
+        self.value([0, 0], [-0.333334, 0], "geometry", same=False)
 
     def test_scale_must_be_usable_and_agree(self):
         self.differ(doc(rec("k", [0, 0], "geometry", scale=0)), doc(rec("k", [0, 0], "geometry", scale=0)), "scale")
@@ -211,15 +211,15 @@ class Geometry(Base):
 
 class Colors(Base):
     def test_color_components_within_one_255th(self):
-        self.value([0.5, 0.5, 0.5, 1.0], [0.503922, 0.496078, 0.5, 1.0], "color")
-        self.value([0.5, 0.5, 0.5, 1.0], [0.503923, 0.5, 0.5, 1.0], "color", same=False)
-        self.value([0.5, 0.5, 0.5, 1.0], [0.5, 0.496077, 0.5, 1.0], "color", same=False)
+        self.value([0.5, 0.5, 0.5, 1.0], [0.503921, 0.496079, 0.5, 1.0], "color")
+        self.value([0.5, 0.5, 0.5, 1.0], [0.503922, 0.5, 0.5, 1.0], "color", same=False)
+        self.value([0.5, 0.5, 0.5, 1.0], [0.5, 0.496078, 0.5, 1.0], "color", same=False)
         self.value([0.5, 0.5, 0.5, 1.0], [0.5, 0.5, 0.5, 0.99], "color", same=False)
 
     def test_sample_components_within_two_255ths(self):
-        self.value([0.5, 0.5, 0.5, 1.0], [0.507844, 0.492156, 0.5, 1.0], "sample")
-        self.value([0.5, 0.5, 0.5, 1.0], [0.507845, 0.5, 0.5, 1.0], "sample", same=False)
-        self.value([0.5, 0.5, 0.5, 1.0], [0.5, 0.5, 0.492155, 1.0], "sample", same=False)
+        self.value([0.5, 0.5, 0.5, 1.0], [0.507843, 0.492157, 0.5, 1.0], "sample")
+        self.value([0.5, 0.5, 0.5, 1.0], [0.507844, 0.5, 0.5, 1.0], "sample", same=False)
+        self.value([0.5, 0.5, 0.5, 1.0], [0.5, 0.5, 0.492156, 1.0], "sample", same=False)
 
     def test_a_sample_is_looser_than_a_color_and_a_color_than_a_float(self):
         self.value([0.5], [0.506], "sample")
@@ -668,15 +668,55 @@ class PrivateNodes(Base):
         self.snap(golden, private([node("UIView", rootFrame=[0, 0, 10, 10], children=[private([])])]), same=False)
 
 
-class Grid(unittest.TestCase):
-    def test_tolerances_are_rounded_up_to_six_decimals(self):
+class Limits(unittest.TestCase):
+    def test_tolerances_are_those_of_the_table_and_no_larger(self):
         from decimal import Decimal
-        self.assertEqual(compare.COLOR[1], Decimal("0.003922"))
-        self.assertEqual(compare.SAMPLE[1], Decimal("0.007844"))
+        self.assertLessEqual(compare.COLOR[1] * 255, Decimal(1))
+        self.assertGreater(compare.COLOR[1], Decimal("0.003921"))
+        self.assertLessEqual(compare.SAMPLE[1] * 255, Decimal(2))
+        self.assertGreater(compare.SAMPLE[1], Decimal("0.007843"))
         self.assertEqual(compare.TEXT_SIZE[1], Decimal("0.5"))
-        self.assertEqual(compare.absolute(Decimal(1) / Decimal(3))[1], Decimal("0.333334"))
         self.assertEqual(compare.absolute(Decimal(1))[1], Decimal(1))
         self.assertEqual(compare.FLOAT_TOLERANCE, Decimal("0.000001"))
+
+
+class NumbersOutOfRange(Base):
+    def pair(self, golden, actual, kind="value"):
+        return [raw('{"records": [{"key": "k", "kind": "%s", "value": [%s]}]}' % (kind, v)) for v in (golden, actual)]
+
+    def test_a_difference_that_overflows_is_a_difference_not_a_crash(self):
+        for kind in ("value", "color", "sample", "geometry", "snapshot"):
+            for golden, actual in (("1e1000000", "3e1000000"), ("1.0", "1e1000000"), ("1e1000000", "1.0"), ("-9e999999", "9e999999")):
+                if kind == "snapshot":
+                    documents = [raw('{"records": [{"key": "k", "kind": "snapshot", "value": {"class": "V", "frame": [%s]}}]}' % v) for v in (golden, actual)]
+                else:
+                    documents = self.pair(golden, actual, kind)
+                self.differ(*documents)
+
+    def test_equal_huge_numbers_still_agree(self):
+        self.same(*self.pair("1e999999", "1e999999"))
+        self.same(*self.pair("1e-999999", "1e-999999"))
+
+    def test_a_huge_difference_is_reported_briefly(self):
+        differences = self.differ(*self.pair("1.0", "1e999999"))
+        self.assertLess(max(len(d) for d in differences), 500)
+
+    def test_a_tiny_scale_cannot_crash(self):
+        documents = [raw('{"records": [{"key": "k", "kind": "geometry", "scale": 1e-999999, "value": [0.0]}]}') for _ in range(2)]
+        compare.compare_documents(*documents)
+        documents = [raw('{"records": [{"key": "k", "kind": "geometry", "scale": 1e-1000000, "value": [%s]}]}' % v) for v in ("0.0", "9e999999")]
+        compare.compare_documents(*documents)
+
+    def test_a_number_decimal_cannot_hold_is_a_value_error(self):
+        for text in ('{"records": [{"key": "k", "value": 1e99999999999999999999}]}', '[1.5e-99999999999999999999]'):
+            with self.assertRaises(ValueError):
+                compare.loads(text)
+
+    def test_system_font_sizes_out_of_range(self):
+        golden = raw('{"records": [{"key": "k", "kind": "text", "value": {"lines": [], "width": 9e999999, "height": 1.0}}]}')
+        actual = raw('{"records": [{"key": "k", "kind": "text", "value": {"lines": [], "width": -9e999999, "height": 1.0}}]}')
+        self.differ(golden, actual, system_font=True)
+        self.differ(golden, actual)
 
 
 if __name__ == "__main__":

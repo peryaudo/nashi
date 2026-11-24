@@ -4,16 +4,15 @@
 The document format is described in tools/comparator/README.md. `compare_documents` returns a list
 of human-readable differences; an empty list means the two documents agree under the rules.
 
-Numbers are compared as exact decimals. Recorded floating-point values are rounded to 6 decimal
-places (§7.1), so a tolerance that is not a multiple of 1e-6 (1/3 pt, 1/255) is rounded up to that
-grid: two true values within the tolerance can differ by at most that much once both are rounded.
+Numbers are compared as exact decimals against the limits of the §7.3 table as they stand; no
+limit is widened for the 6-decimal rounding of recorded values (§7.1).
 """
+import decimal
 import json
 import math
-from decimal import ROUND_CEILING, Context, Decimal
+from decimal import Context, Decimal
 
 CONTEXT = Context(prec=60)
-QUANTUM = Decimal("0.000001")
 FLOAT_TOLERANCE = Decimal("0.000001")
 KINDS = ("value", "geometry", "color", "sample", "text", "snapshot")
 PRIVATE = "<private>"
@@ -29,16 +28,16 @@ class Malformed(Exception):
 
 
 def loads(text):
-    """Parse JSON keeping every number exact: integers as int, the rest as Decimal."""
-    return json.loads(text, parse_float=Decimal, parse_constant=float)
-
-
-def on_grid(tolerance):
-    return CONTEXT.multiply(CONTEXT.divide(tolerance, QUANTUM).to_integral_value(rounding=ROUND_CEILING), QUANTUM)
+    """Parse JSON keeping every number exact: integers as int, the rest as Decimal. A number
+    that Decimal cannot hold is a ValueError, like any other unreadable document."""
+    try:
+        return json.loads(text, parse_float=Decimal, parse_constant=float)
+    except decimal.DecimalException as error:
+        raise ValueError("a number is outside the representable range (%s)" % type(error).__name__)
 
 
 def absolute(tolerance):
-    return ("abs", on_grid(tolerance))
+    return ("abs", tolerance)
 
 
 GENERIC = ("generic",)
@@ -69,13 +68,13 @@ def numbers_match(golden, actual, rule):
     if rule is GENERIC:
         return difference <= FLOAT_TOLERANCE or difference <= CONTEXT.multiply(FLOAT_TOLERANCE, abs(g))
     if rule is SYSTEM_FONT_SIZE:
-        return difference <= on_grid(max(CONTEXT.multiply(Decimal("0.05"), abs(g)), Decimal(2)))
+        return difference <= max(CONTEXT.multiply(Decimal("0.05"), abs(g)), Decimal(2))
     return difference <= rule[1]
 
 
 def show(value):
     if type(value) is Decimal:
-        return format(value, "f")
+        return format(value, "f") if abs(value.adjusted()) <= 40 else str(value)
     text = json.dumps(value, default=str, ensure_ascii=False, sort_keys=True)
     return text if len(text) <= 120 else text[:117] + "..."
 
@@ -264,6 +263,8 @@ def compare_documents(golden, actual, system_font=False):
             compare_record(g, a, "records[%d] %s" % (index, show(g["key"])), out, system_font)
     except Malformed as error:
         out.append("malformed %s" % error)
+    except decimal.DecimalException as error:
+        out.append("malformed document: a number is outside the comparable range (%s)" % type(error).__name__)
     except RecursionError:
         out.append("malformed document: nesting is too deep to compare")
     return out[:MAX_DIFFS]
