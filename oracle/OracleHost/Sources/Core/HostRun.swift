@@ -14,6 +14,46 @@ struct HostError: Error, Equatable, CustomStringConvertible {
     var description: String { message }
 }
 
+/// A value of the plan's JSON. `JSONDecoder` decides each value's kind from the JSON text:
+/// `true` is a boolean and never the number 1, and a number is never a string.
+/// `JSONSerialization` is not used for this, because the type its values have, and what they
+/// cast to, differs between Darwin's Foundation and swift-corelibs-foundation.
+private enum PlanValue: Decodable {
+    case null
+    case bool(Bool)
+    case number(Double)
+    case string(String)
+    case array([PlanValue])
+    case object([String: PlanValue])
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        if container.decodeNil() {
+            self = .null
+        } else if let value = try? container.decode(Bool.self) {
+            self = .bool(value)
+        } else if let value = try? container.decode(String.self) {
+            self = .string(value)
+        } else if let value = try? container.decode(Double.self) {
+            self = .number(value)
+        } else if let value = try? container.decode([PlanValue].self) {
+            self = .array(value)
+        } else {
+            self = .object(try container.decode([String: PlanValue].self))
+        }
+    }
+
+    var number: Double? {
+        if case .number(let value) = self { return value }
+        return nil
+    }
+
+    var string: String? {
+        if case .string(let value) = self { return value }
+        return nil
+    }
+}
+
 /// What one launch of the host is asked to do. The format is the section "Plan" of
 /// `oracle/OracleHost/README.md`, which `oracle/OracleHost/run.py` writes.
 struct HostPlan: Equatable {
@@ -34,30 +74,30 @@ struct HostPlan: Equatable {
     var probes: [Entry]
 
     init(data: Data) throws {
-        guard let plan = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else {
+        guard case .object(let plan)? = try? JSONDecoder().decode(PlanValue.self, from: data) else {
             throw HostError("the plan is not a JSON object")
         }
-        guard let version = HostPlan.number(plan["plan"]), version == Double(HostPlan.version) else {
+        guard let version = plan["plan"]?.number, version == Double(HostPlan.version) else {
             throw HostError("the plan is not of format \(HostPlan.version)")
         }
         let tokenCharacters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-"
-        guard let run = plan["run"] as? String, !run.isEmpty, run.allSatisfy({ tokenCharacters.contains($0) }) else {
+        guard let run = plan["run"]?.string, !run.isEmpty, run.allSatisfy({ tokenCharacters.contains($0) }) else {
             throw HostError("the plan's run token is missing or holds something other than letters, digits, '_', and '-'")
         }
-        guard let timeout = HostPlan.number(plan["timeout_seconds"]), timeout.isFinite, timeout > 0, timeout <= HostPlan.longestTimeout else {
+        guard let timeout = plan["timeout_seconds"]?.number, timeout.isFinite, timeout > 0, timeout <= HostPlan.longestTimeout else {
             throw HostError("the plan's timeout_seconds is not a number above 0 and at most \(Int(HostPlan.longestTimeout))")
         }
-        guard let locale = plan["locale"] as? String, !locale.isEmpty, let timezone = plan["timezone"] as? String, !timezone.isEmpty else {
+        guard let locale = plan["locale"]?.string, !locale.isEmpty, let timezone = plan["timezone"]?.string, !timezone.isEmpty else {
             throw HostError("the plan names no locale or no time zone")
         }
-        guard let rows = plan["probes"] as? [Any], !rows.isEmpty else {
+        guard case .array(let rows)? = plan["probes"], !rows.isEmpty else {
             throw HostError("the plan lists no probes")
         }
         var probes: [Entry] = []
         var seen: Set<String> = []
         let hexadecimal = "0123456789abcdef"
         for row in rows {
-            guard let row = row as? [String: Any], let id = row["id"] as? String, let digest = row["source_sha256"] as? String else {
+            guard case .object(let row) = row, let id = row["id"]?.string, let digest = row["source_sha256"]?.string else {
                 throw HostError("a probe of the plan lacks its id or its source_sha256")
             }
             guard HostPlan.isProbeID(id) else {
@@ -78,20 +118,15 @@ struct HostPlan: Equatable {
         self.probes = probes
     }
 
-    /// A JSON number, whichever type the platform's `JSONSerialization` gives it.
-    private static func number(_ value: Any?) -> Double? {
-        if let number = value as? NSNumber { return number.doubleValue }
-        if let number = value as? Double { return number }
-        if let number = value as? Int { return Double(number) }
-        return nil
-    }
-
+    /// Whether `id` is `<Module>/<Area>/<name>` as `tools/gen-registry` takes it from a path: each
+    /// part ASCII letters, digits, and `_`, the module and the area starting with a letter.
     static func isProbeID(_ id: String) -> Bool {
-        let allowed = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_"
+        let letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+        let allowed = letters + "0123456789_"
         let components = id.split(separator: "/", omittingEmptySubsequences: false)
         return components.count == 3 && components.allSatisfy { component in
             !component.isEmpty && component.allSatisfy { allowed.contains($0) }
-        }
+        } && components.prefix(2).allSatisfy { letters.contains($0.first!) }
     }
 }
 
