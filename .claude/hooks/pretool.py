@@ -21,6 +21,10 @@ IMAGE_PATH = re.compile(r"(^|/)(conformance/(?!fixtures/)|docs/)(.*/)?[^/]*" + I
 IMAGE_DIR = re.compile(r"(^|/)(conformance(?!/fixtures)|docs)(/|$)")
 PROMPT_PATH = re.compile(r"(^|/)PROMPT\.md$")
 HOLDOUT_PATH = re.compile(r"(^|/)conformance/(holdout|goldens/_holdout)(/|$)")
+# Directories that are not holdout-named themselves but have a holdout-named directory below them:
+# every conformance/ and conformance/goldens/, and what leads to the oracle daemon's copies
+# (oracle/results/conformance/holdout, oracle/cache/conformance/holdout, oracle/cache/conformance/goldens/_holdout).
+HOLDOUT_PARENT = re.compile(r"^(\.|\.worktrees|oracle|oracle/(results|cache))$|(^|/)conformance(/goldens)?$")
 HOLDOUT_WORD = re.compile(r"conformance/holdout|goldens/_holdout|\bHOLDOUT=|--holdout\b")
 GOLDEN_PATH = re.compile(r"(^|/)conformance/(goldens/|PASSING\.txt$|STATUS\.json$|quarantine\.txt$)")
 PROBE_PATH = re.compile(r"(^|/)conformance/(probes|holdout|regressions)/")
@@ -106,7 +110,7 @@ def exposes_holdout(r):
     """True if reading or searching r (as returned by rel) could reach the holdout."""
     if os.path.isabs(r):
         return ROOT == r or ROOT.startswith(r.rstrip("/") + "/")
-    return r in {".", "conformance", "conformance/goldens", ".worktrees"} or bool(HOLDOUT_PATH.search(r + "/"))
+    return bool(HOLDOUT_PARENT.search(r) or HOLDOUT_PATH.search(r + "/"))
 
 
 # ---------------------------------------------------------------- shell parsing

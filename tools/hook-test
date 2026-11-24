@@ -209,10 +209,53 @@ CASES = [
     (ALLOW, "fixer", bash("make conform HOLDOUT=1 FILTER=Combine/Operators"), "fixer runs the holdout"),
 ]
 
+# The oracle daemon keeps the results and cache entries of holdout probes below holdout-named
+# directories under oracle/ (harness/oracle-daemon); a recursive search rooted at any ancestor of
+# one of them reaches them, by whatever tool and however the directory is spelled.
+ORACLE_HOLDOUT_ANCESTORS = ["oracle", "oracle/results", "oracle/results/conformance", "oracle/cache",
+                            "oracle/cache/conformance", "oracle/cache/conformance/goldens"]
+ORACLE_PUBLIC = ["oracle/OracleHost", "oracle/OracleHost/Sources", "oracle/cache/results", "oracle/queue"]
+
+
+def recursive_searches(directory):
+    return [
+        (tool("Grep", pattern="map", path=directory), "Grep"),
+        (tool("Glob", pattern="**/*.json", path=directory), "Glob"),
+        (tool("Grep", pattern="map", path=directory + "/"), "Grep with a trailing slash"),
+        (tool("Grep", pattern="map", path=os.path.join(ROOT, ".worktrees", "shard-0", directory)), "Grep by absolute path"),
+        (tool("Grep", pattern="map", path=os.path.join(ROOT, directory)), "Grep in the root worktree"),
+        (bash("grep -rn map " + directory), "grep -r"),
+        (bash("rg map " + directory), "rg"),
+        (bash("find %s -name '*.json'" % directory), "find"),
+        (bash("ls -R " + directory), "ls -R"),
+        (bash("cd %s && rg map" % directory), "rg after cd"),
+        (bash("git grep map -- " + directory), "git grep"),
+    ]
+
+
+for _directory in ORACLE_HOLDOUT_ANCESTORS:
+    for _event, _how in recursive_searches(_directory):
+        for _role in ("implementer", "implementer-critical"):
+            CASES.append((DENY, _role, _event, "%s searches %s recursively (%s)" % (_role, _directory, _how), "holdout"))
+        CASES.append((ALLOW, "fixer", _event, "fixer searches %s recursively (%s)" % (_directory, _how)))
+for _directory in ORACLE_PUBLIC:
+    for _event, _how in recursive_searches(_directory):
+        CASES.append((ALLOW, "implementer", _event, "implementer searches %s recursively (%s)" % (_directory, _how)))
+CASES += [
+    (DENY, "implementer", tool("Grep", pattern="map", path="Sources/conformance/goldens"), "implementer greps a nested conformance/goldens", "holdout"),
+    (DENY, "implementer", tool("Read", file_path="oracle/results/conformance/holdout/job.json"), "implementer reads a holdout result", "holdout"),
+    (DENY, "implementer", tool("Read", file_path="oracle/cache/conformance/goldens/_holdout/0a.json"), "implementer reads a holdout cache entry", "holdout"),
+    (ALLOW, "implementer", tool("Read", file_path="oracle/README.md"), "implementer reads a file of oracle/"),
+    (ALLOW, "implementer", tool("Read", file_path="oracle/results/job.json"), "implementer reads a public oracle result"),
+    (ALLOW, "implementer", tool("Grep", pattern="map", path="oracle/run.sh"), "implementer greps one file of oracle/"),
+    (ALLOW, "implementer", tool("Grep", pattern="map", path="Sources/oracle"), "a directory merely named oracle"),
+    (ALLOW, "implementer", tool("Grep", pattern="map", path="oracle/results-old"), "a directory whose name only begins like oracle/results"),
+]
+
 
 def main():
     failures = 0
-    for expected, role, event, name in CASES:
+    for expected, role, event, name, *reason in CASES:
         # Roles other than the supervisor's are subagent types; they arrive as agent_type while the
         # environment still carries the supervisor session's NASHI_ROLE.
         env = dict(os.environ, CLAUDE_PROJECT_DIR=ROOT, NASHI_ROLE="supervisor" if role else "")
@@ -222,6 +265,9 @@ def main():
         if role and role != "supervisor":
             event["agent_type"] = role if role.startswith("nashi-") or role == "general-purpose" else "nashi-" + role
         proc = subprocess.run([sys.executable, HOOK], input=json.dumps(event), text=True, capture_output=True, env=env)
+        if proc.returncode == expected == DENY and reason and reason[0] not in proc.stderr:
+            failures += 1
+            print("hook-test: FAIL %s: rejected, but not as %s: %s" % (name, reason[0], proc.stderr.strip()))
         if proc.returncode != expected:
             failures += 1
             print("hook-test: FAIL %s: expected %s, hook %s" % (name, "rejection" if expected == DENY else "permission",
