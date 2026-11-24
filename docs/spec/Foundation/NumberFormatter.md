@@ -288,6 +288,9 @@ Behavior
 - Exponents under the decimal and the scientific style: `number_from_exponent`,
   `number_from_scientific_style`.
 - Another locale's separators: `number_from_other_locale_separators`.
+- Whether a formatter that is not lenient takes an ASCII space for the grouping separator of a
+  locale that groups with another space character (fr_FR), next to the same text written with
+  the locale's own separator: `number_from_ascii_space_grouping`.
 - Percent, currency, and spelled-out input with and without the symbol or the words:
   `number_from_percent`, `number_from_percent_spaced`, `number_from_currency`,
   `number_from_spellOut`.
@@ -305,6 +308,13 @@ Behavior
   `getObjectValue_leading_space_range`.
 - What a failure leaves in the object and the range, and the domain and code of the error:
   `getObjectValue_failure`, `getObjectValue_error_details`.
+- The empty string with the range (0, 0): whether the call throws at all, given that
+  `number(from:)` gives nil for the empty string (`number_from_invalid`) and that an empty
+  range of a string with digits is probed separately (`getObjectValue_empty_range`); what the
+  object and the range hold afterward; and the domain and code if an error is thrown, under a
+  second style: `getObjectValue_empty_string`, `getObjectValue_empty_string_error_details`.
+  Both record the outcome itself, so that "no error" is a recorded value and is not read off
+  an absent domain and code.
 - Nil for the object pointer or the range pointer, which the declaration allows:
   `getObjectValue_nil_pointers`, `getObjectValue_nil_range`.
 - Agreement with `number(from:)` and with `generatesDecimalNumbers`:
@@ -395,6 +405,8 @@ Formatting context
   `formattingContext_default`, `formattingContext_set_get_each`,
   `formattingContext_spellOut_sentence_start`, `formattingContext_decimal_unaffected`,
   `formattingContext_survives_style_change`.
+- What the list-item context does to spelled-out text, next to the middle-of-sentence text of
+  the same value: `formattingContext_spellOut_listItem_context`.
 
 Width and padding
 - The default width, and padding with the default character: `formatWidth_default`,
@@ -505,6 +517,8 @@ Grouping and the decimal separator
   parsing, the percent style, a custom separator: `alwaysShowsDecimalSeparator_true_formats`,
   `alwaysShowsDecimalSeparator_no_fraction_digits`, `alwaysShowsDecimalSeparator_parse`,
   `alwaysShowsDecimalSeparator_percent`, `alwaysShowsDecimalSeparator_custom_separator`.
+  Under the scientific style, a value whose mantissa has no fraction, with the flag off and
+  on: `alwaysShowsDecimalSeparator_scientific_style`.
 - Everything about `minimumGroupingDigits`: `minimumGroupingDigits_default`,
   `minimumGroupingDigits_locale_default_es_ES`, `minimumGroupingDigits_set_formats`,
   `minimumGroupingDigits_zero`, `minimumGroupingDigits_negative`,
@@ -569,7 +583,7 @@ Conformances (no member pages under [NF])
 
 ## Probes
 
-852 probes: 683 public and 169 holdout (19.8%).
+857 probes: 688 public and 169 holdout (19.7%).
 
 - Compile probes (PROMPT.md §7.5 item 2; `api-docs` names each under `compileProbe`): one per
   class, member, case, initializer, and class conformance, and one per enumeration for its six
@@ -589,8 +603,13 @@ Conformances (no member pages under [NF])
   styles under de_DE and ja_JP, each rounding mode at one fraction digit, each pad position with
   custom affixes, each `<Y>` default under fr_FR and a second custom value, other digit limits,
   other bounds, other parse inputs, a second archive and copy, and three more compile probes
-  that use the members with their documented types. It observes no behavior that the public
-  set does not.
+  that use the members with their documented types.
+- Every behavior needs a public probe of its own (R60). The review of this area found four
+  that had none: `getObjectValue(_:for:range:)` on the empty string, an ASCII space as the
+  grouping separator under fr_FR without leniency, the list-item context under the spell-out
+  style, and `alwaysShowsDecimalSeparator` under the scientific style. Each now has the public
+  probe named in its section above. No claim is made here that the rest of the holdout was
+  checked probe by probe against the public set.
 
 ## Declarations
 
