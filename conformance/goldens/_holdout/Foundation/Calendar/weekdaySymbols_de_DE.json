@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/weekdaySymbols_de_DE",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "692e71f7eb4060a246fbcc8802f6e2684171567511ae214273de783ba3de5308"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_dateIntervalOfWeekend",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b38068c224ab67c4f803eca10054393d606539cd469a12f0ddfc59c8c32a8d0"
+}

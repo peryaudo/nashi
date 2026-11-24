@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/component_hour_boundary",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 23
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59dee17154e04783e68bce1aaae3a375e2218aac25885d162f3d6b2617194dbb"
+}

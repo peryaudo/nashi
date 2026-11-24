@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_islamicCivil_round_trip",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsOther",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fe4b9f38b505af410f526d3ac264164c03e774536f6991b3ee65f46b9037d18"
+}

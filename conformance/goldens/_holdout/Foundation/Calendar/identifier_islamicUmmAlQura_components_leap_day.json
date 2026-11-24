@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_islamicUmmAlQura_components_leap_day",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 1420
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 23
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed48f641cf496f3a39ddacf1c57890bbd2c9b9c0b00382d03461d9fb7a47c8e6"
+}

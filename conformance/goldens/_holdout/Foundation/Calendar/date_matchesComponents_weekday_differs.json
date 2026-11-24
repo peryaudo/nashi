@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_matchesComponents_weekday_differs",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cc6690272a0b17fa4166b06d8b26ceb8153d2f0b2b17135fb5b01cdcdcd2fbe"
+}

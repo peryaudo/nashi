@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_indian_components",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 1947
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 25
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "801e742785b2225c31b3d27dc4f3508df230b9ec83ffbf4b69892bc9ddc606cc"
+}

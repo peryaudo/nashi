@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_nextWeekend",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce673b0f0266a379b572f1c463c064f6675b63fec9b0dd2b97eb67fac7c0c9c8"
+}

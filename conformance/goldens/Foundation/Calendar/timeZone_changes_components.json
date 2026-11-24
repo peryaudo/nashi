@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/timeZone_changes_components",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 15
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 16
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07f89e458fd197ce4a91fe5bb9362ea8a1c52b94186a73a540122187409146a1"
+}

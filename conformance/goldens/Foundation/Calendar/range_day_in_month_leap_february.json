@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/range_day_in_month_leap_february",
+  "records": [
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": 30
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "279d004d6124b93c3153339cb09d7063876a411786d2a2616c9aa84d285445b0"
+}

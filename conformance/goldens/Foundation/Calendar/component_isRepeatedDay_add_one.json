@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/component_isRepeatedDay_add_one",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f96654bb03a6239d113b55deff970aa7409ac88a0dd0ffa4603e575123567bf2"
+}

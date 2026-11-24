@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_islamic_round_trip",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsOther",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6697fecc7f689d51adab5db7bf96ca5d87017c4b4f5ceeb92e2c2e5e4556d039"
+}

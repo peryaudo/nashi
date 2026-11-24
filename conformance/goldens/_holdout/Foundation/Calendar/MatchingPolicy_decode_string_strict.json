@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/MatchingPolicy_decode_string_strict",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60ecb4feedd2f36cfca8afb15056cfa05d8ba9044342d31548234c9c3d9e6744"
+}

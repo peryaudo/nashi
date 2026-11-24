@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_islamic_components",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 1446
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 19
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9555203da2921de95d3e6b59b8a95d588703c795ef1fda76a78595700c85dd95"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_bySettingHour_noon_new_york",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 757357200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03801238a6f94265f24cb1715ca73efcfe880a59ea81a45bcabb2cc32b0061f6"
+}

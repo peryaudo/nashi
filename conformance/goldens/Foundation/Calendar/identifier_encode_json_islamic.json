@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/identifier_encode_json_islamic",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[{\"islamic\":{}},{\"islamicCivil\":{}},{\"islamicTabular\":{}},{\"islamicUmmAlQura\":{}}]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c69c483cc15954ff527ea4486a2edc068fe8f030a100513ee93315f0023518d2"
+}

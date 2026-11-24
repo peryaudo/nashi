@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/description_japanese",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "japanese (japanese) locale: ja_JP time zone: Asia/Tokyo firstWeekday: 1 minDaysInFirstWeek: 1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c74886a1d599fb9c14edb0e9d37586880bf2269c05702d2d5df63f83b567f0de"
+}

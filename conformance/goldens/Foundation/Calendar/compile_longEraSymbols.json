@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_longEraSymbols",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab4d68cdcb46d5bb7fac8596434332c26ab6a80a287eca04b11ca433f17b79a2"
+}

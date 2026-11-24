@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_japanese_ranges",
+  "records": [
+    {
+      "key": "monthsLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": 31
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22c3285c1ec527337d4e9a61ee72e9186681c214e414d825c9c3b99b44616962"
+}

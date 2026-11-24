@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_matchesComponents_day_of_year",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2968e010de58e9d4713e71c0ef286ff15f31e023b0786d426ebdd448eece3340"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_conformances_Component",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa17b28bfb2b787d3d411b2aa4dca4d8753878ac62c338c3a19d74adb9079aad"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_between_dates_days_backwards_across_year",
+  "records": [
+    {
+      "key": "day",
+      "kind": "value",
+      "value": -31
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09133321281c882539865a741a551454c98d5252eba01f03083e243fdc1d96ec"
+}

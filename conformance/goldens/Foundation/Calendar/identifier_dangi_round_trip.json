@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_dangi_round_trip",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsOther",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4edbb65f2d97472f8e61e03c9c7ca61c516d4a7c2c02572759741446ccaf7f1"
+}

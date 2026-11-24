@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dates_byMatching_impossible_strict_is_empty",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eaff205e52bf63ff2cf28581e7707111011258a525afe2c9acd608741c0f8f7a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_bySetting_weekday_same_value",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 771687930.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01d9924f898db6a1b547f5a848966a786f70a89b55899027cbd93b0a857c7343"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/ordinality_weekOfYear_in_year",
+  "records": [
+    {
+      "key": "ordinal",
+      "kind": "value",
+      "value": 24
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b7626483c2a6e6650900a561ed7331ed7986777ccab48d81cb236e49ed78fe3"
+}

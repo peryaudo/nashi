@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/dateIntervalOfWeekend_inout_matches_returning_variant",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameStart",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameDuration",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "753feaecece4fecb4f8806d74ac0304dceb10173d689b809f770f8e0283b2252"
+}

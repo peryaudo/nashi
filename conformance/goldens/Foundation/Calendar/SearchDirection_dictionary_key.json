@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/SearchDirection_dictionary_key",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": "f"
+    },
+    {
+      "key": "backward",
+      "kind": "value",
+      "value": "b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90cb731b67dc283fb5b9c615dbca973123a80008a1dda3c623b8d473c2f4d8d3"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateInterval_weekOfYear_sunday_first",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 771033600.0
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 604800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "912897da46499b56766c0a099498a8a36b5eaac5f43d1c8ce56b99438a72ac77"
+}

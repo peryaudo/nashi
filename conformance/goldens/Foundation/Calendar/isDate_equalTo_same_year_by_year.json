@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/isDate_equalTo_same_year_by_year",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d2588ffe9a72a08995f4e29bada79b8fbc770e0c7d205c101c17ce2b7bf0a64"
+}

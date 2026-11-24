@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_kannada_ranges",
+  "records": [
+    {
+      "key": "monthsLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": 31
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "258cf7f8a8f94439d3c0e49ba22e033777fe9bf4e26a57caad37a0bfe98a252a"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_dangi_ranges",
+  "records": [
+    {
+      "key": "monthsLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": 30
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30402d609cfdcc24a86634d96027e2f645d6c0609f435735798a1d087b6e25f8"
+}

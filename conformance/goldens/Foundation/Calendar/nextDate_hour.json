@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/nextDate_hour",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 771757200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "573a3c11987db21151ad8ffdf10f2b3c5337cd808683db6daee746b9fc5a8c16"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_case_Component_isRepeatedDay",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69d9a918365c6f1f781b9594196fd3775730ad9671a7add51854d0fb3fba80ab"
+}

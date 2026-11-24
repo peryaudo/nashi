@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_odia_components",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 1432
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6bd3e137af51bb30975aea679f6c9a9e79ecc15ef2a296af502e1877aeeb0f56"
+}

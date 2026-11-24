@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_japanese_components_leap_day",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 235
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 29
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ac4a794cbd54ac574b870971ee776c20674f205c993328077a1bb1316ab19ad"
+}

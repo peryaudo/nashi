@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_byAdding_value_negative_months_clamp",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 762436800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecfc49ecc3351c10bd45d1e9f725a09f7c52718d7e001128bdb7e587093aee33"
+}

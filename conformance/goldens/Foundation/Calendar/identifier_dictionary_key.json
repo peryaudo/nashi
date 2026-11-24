@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_dictionary_key",
+  "records": [
+    {
+      "key": "japanese",
+      "kind": "value",
+      "value": "j"
+    },
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f602a0bb134c69a3dcf829db466993bb0c0a5ebec896946cffe5c5bda2ce3f47"
+}

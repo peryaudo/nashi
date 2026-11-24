@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_identifier",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d49b0b33b27fd34e01279cf57f36aa3e2c485ceea3fea51d98af574c04322502"
+}

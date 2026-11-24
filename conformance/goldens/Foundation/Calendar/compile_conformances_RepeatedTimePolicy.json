@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_conformances_RepeatedTimePolicy",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f96c6bb6591d358d9f40d4d06abb376e8dc37c4bc496cd2b60e06f56407b287"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/enumerateDates_stop_on_first",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [771724800.0]
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fa904961a4202a521c565a1ff7c5e432ba635b5188d2122a17b78f1a095516a"
+}

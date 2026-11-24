@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_case_Identifier_islamic",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f227be78dd0fac154270d0c430aef936a8d7be9e3c655727866221b9c87e6e60"
+}

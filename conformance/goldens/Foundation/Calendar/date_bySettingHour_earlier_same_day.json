@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_bySettingHour_earlier_same_day",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 771660000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8315d90544bcee7838a285b4a822007d1d0967307c122cea6507d1e073271f47"
+}

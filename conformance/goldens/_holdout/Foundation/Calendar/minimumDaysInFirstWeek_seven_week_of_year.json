@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/minimumDaysInFirstWeek_seven_week_of_year",
+  "records": [
+    {
+      "key": "minimumDays",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "week",
+      "kind": "value",
+      "value": 52
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 2024
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4824ce227f5b7a96b3ccdeca3e98f83f5ac9d46755f9b1d774c89c36179c1ea"
+}

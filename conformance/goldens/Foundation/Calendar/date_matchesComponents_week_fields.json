@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_matchesComponents_week_fields",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62649065efa53f48695f4bc15bef026ec5569e0106a3efc2a36d6f092a2c4733"
+}

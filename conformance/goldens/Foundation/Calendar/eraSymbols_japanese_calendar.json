@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/eraSymbols_japanese_calendar",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 237
+    },
+    {
+      "key": "lastThree",
+      "kind": "value",
+      "value": ["昭和", "平成", "令和"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03c6c142b7569abad19c686aa05259175a4eb228350e3f9cba640baa5e6518ea"
+}

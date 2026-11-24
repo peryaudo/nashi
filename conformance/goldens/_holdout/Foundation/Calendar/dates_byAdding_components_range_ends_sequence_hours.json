@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dates_byAdding_components_range_ends_sequence_hours",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [771663600.0, 771685200.0, 771706800.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52da9cd5855ae191df368815708e0d16be0127b5b28abe7d736efa85dbed56f8"
+}

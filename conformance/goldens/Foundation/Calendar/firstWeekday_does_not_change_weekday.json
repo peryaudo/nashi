@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/firstWeekday_does_not_change_weekday",
+  "records": [
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81997d808aa6ee99767f15b38a734dad2b7b7ee0a69eb6ce04619ad52f320738"
+}

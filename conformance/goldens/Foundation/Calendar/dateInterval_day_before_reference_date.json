@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateInterval_day_before_reference_date",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": -978393600.0
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 86400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "150968bab645ac4afa2f51df434a62b95bcb5b72133de604c3baf5fcb03a3eb5"
+}

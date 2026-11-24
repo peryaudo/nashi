@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_pmSymbol",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "410872c3d4d4fe7ebd6fb029484496a9751a1b415d5a02a717dad0f713a492f5"
+}

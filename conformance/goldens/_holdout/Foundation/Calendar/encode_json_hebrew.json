@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/encode_json_hebrew",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"current\":0,\"firstWeekday\":1,\"identifier\":\"hebrew\",\"locale\":{\"current\":0,\"identifier\":\"he_IL\"},\"minimumDaysInFirstWeek\":1,\"timeZone\":{\"identifier\":\"Asia\\/Jerusalem\"}}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0537e3fccc994c8ff63b80d2aeae4eb1dd419213813707115bbe9753c3338479"
+}

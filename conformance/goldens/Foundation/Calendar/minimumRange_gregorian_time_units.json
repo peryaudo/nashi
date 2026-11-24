@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Calendar/minimumRange_gregorian_time_units",
+  "records": [
+    {
+      "key": "hourLower",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "hourUpper",
+      "kind": "value",
+      "value": 24
+    },
+    {
+      "key": "minuteLower",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "minuteUpper",
+      "kind": "value",
+      "value": 60
+    },
+    {
+      "key": "secondLower",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "secondUpper",
+      "kind": "value",
+      "value": 60
+    },
+    {
+      "key": "nanosecondLower",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nanosecondUpper",
+      "kind": "value",
+      "value": 1000000000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6309ba55984f90b7becdb3843a8f1122ef59a0b4de740350776cb9c18f590b37"
+}

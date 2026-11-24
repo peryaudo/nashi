@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/firstWeekday_locale_en_GB",
+  "records": [
+    {
+      "key": "firstWeekday",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38bd142ee6ef61fb22913f2d9fca3573c5df86424214aff5569247d07a263fb7"
+}

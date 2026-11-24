@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_from_full_time",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 771687930.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10a9b884627ba06bdad677f5bf3ac49f5ccd77ca3ba0e744449fa9520ed94f63"
+}

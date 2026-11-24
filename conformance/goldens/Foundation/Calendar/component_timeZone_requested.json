@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/component_timeZone_requested",
+  "records": [
+    {
+      "key": "zone",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "hasCalendar",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": 22
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f1940aa1d027291e9a0305c47e8f70802aa7341d9f527f95b2de2ac32e17cb9"
+}

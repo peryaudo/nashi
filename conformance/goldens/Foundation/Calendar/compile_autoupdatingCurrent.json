@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_autoupdatingCurrent",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a86a269bd64f101480802afd12f25c931c05cf758200375191a5e8bf2658ee81"
+}

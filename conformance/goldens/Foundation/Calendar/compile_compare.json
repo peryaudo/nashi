@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_compare",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f0d0f11172079fb534fb94d84096afd1f0c30f4cc58bcad87dfd7cadf9722c8"
+}

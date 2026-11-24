@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateInterval_weekdayOrdinal",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 771292800.0
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 86400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff0c2f886616ca177c1651a5dc22eb90e48947e1a775407084981f7ed8691a7e"
+}

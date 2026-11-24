@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/autoupdatingCurrent_not_equal_to_current",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9915d71f626e2e0a2d357c00cae5fa9a404e24033b74e67bd6307be50f94c2fe"
+}

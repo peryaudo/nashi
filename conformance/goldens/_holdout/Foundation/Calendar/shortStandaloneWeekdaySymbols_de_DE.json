@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/shortStandaloneWeekdaySymbols_de_DE",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9235b1b0d206108c188cead8823141fae0d2bb2b224e74128a5cbf9c27494cbc"
+}

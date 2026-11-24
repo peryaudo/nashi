@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/locale_copy_independent",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "en_US"
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": "de_DE"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed1298f0232d979c077a919b39c98b9a1017d106815c1a976b9d1bf02ab36571"
+}

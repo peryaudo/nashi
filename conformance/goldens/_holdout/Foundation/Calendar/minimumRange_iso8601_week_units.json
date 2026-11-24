@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Calendar/minimumRange_iso8601_week_units",
+  "records": [
+    {
+      "key": "weekOfYearLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "weekOfYearUpper",
+      "kind": "value",
+      "value": 53
+    },
+    {
+      "key": "weekOfMonthLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "weekOfMonthUpper",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "weekdayLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "weekdayUpper",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "364a5f8abe767a4d0e142736b4024baa448922bca73b2dc64391f0b452a26eed"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_case_Component_quarter",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8641cac359a7e36ae4188553054d3b068175eaeacba6e32e4a5fd39c867e17df"
+}

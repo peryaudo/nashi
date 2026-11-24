@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_chinese_ranges_leap_day",
+  "records": [
+    {
+      "key": "monthsLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": 31
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8e7fc912c23dd15cf7143256c907a574a20bce5bdfef504f1f7e962d43db014"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/monthSymbols_hebrew_calendar",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["Tishri", "Heshvan", "Kislev", "Tevet", "Shevat", "Adar I", "Adar", "Nisan", "Iyar", "Sivan", "Tamuz", "Av", "Elul", "Adar II"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef28fe823885d033157a1040bc2a82bf3c3d1d7d30be38d90e56b0557821c8f9"
+}

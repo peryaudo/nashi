@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_case_Identifier_vietnamese",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22fa37f5a93cea6bbc9291c1192bad55b76a0787daaaf25e093a19beaa0435ec"
+}

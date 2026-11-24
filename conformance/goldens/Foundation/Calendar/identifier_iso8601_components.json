@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_iso8601_components",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 2025
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 15
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6019091e9d2345ad3d0cb933a6c8edad97e80d7c2617617fc6b045e5b305db94"
+}

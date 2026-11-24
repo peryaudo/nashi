@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/isDate_inSameDayAs_same_day_number_other_year",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "290b307840636e4084f122cc9178df34c435886e56e9dd43e2dd8bdb13b3ab50"
+}

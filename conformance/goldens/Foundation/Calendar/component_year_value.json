@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/component_year_value",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 2025
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19ddbfc9a08cca9eb1b935fbd32456714044c893e8cc0d1ddff3f64369bd9980"
+}

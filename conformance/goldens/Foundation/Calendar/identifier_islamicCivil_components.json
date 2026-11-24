@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_islamicCivil_components",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 1446
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 18
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e6937d7561fa2fb582445df6a17b811aa4ad608c01769081006ee898c500f0e"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_in_result_carries_zone_tokyo",
+  "records": [
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": 21
+    },
+    {
+      "key": "zone",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "calendarZone",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1166bd6c1146b24d00552de09adfd68310fac383b110fc840157eeadf0d38515"
+}

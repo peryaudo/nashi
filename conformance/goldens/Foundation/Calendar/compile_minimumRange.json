@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_minimumRange",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "369a16183d73edcabb73ce1efc5c366cd7e314afbb2687d5925e39fed611eea1"
+}

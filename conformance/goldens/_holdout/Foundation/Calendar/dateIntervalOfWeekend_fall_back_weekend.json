@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateIntervalOfWeekend_fall_back_weekend",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 783662400.0
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 176400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9956e3a2ef5478d54d9a365e84aef5c66e064309a9e012c2fa689611442bc69a"
+}

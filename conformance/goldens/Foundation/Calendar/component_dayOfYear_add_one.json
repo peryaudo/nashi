@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/component_dayOfYear_add_one",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 771774330.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80f7e82dad21cebda5abc8de686bf9b17a6e63f112a5559a92929c294b37cda5"
+}

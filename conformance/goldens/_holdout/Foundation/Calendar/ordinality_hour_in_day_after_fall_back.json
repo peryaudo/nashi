@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/ordinality_hour_in_day_after_fall_back",
+  "records": [
+    {
+      "key": "ordinal",
+      "kind": "value",
+      "value": 13
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a7a4d674f59192661394621e4ca0f55e41c4cb4cb044bfc906a02769cbd40b3"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/locale_set_get",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "fr_FR"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0da9e628d04bc8decff7f097623b6960bb62c8cda571e2c42a6cdd0ab6ffe6db"
+}

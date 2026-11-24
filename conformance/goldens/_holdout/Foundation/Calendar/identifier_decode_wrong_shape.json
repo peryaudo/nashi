@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/identifier_decode_wrong_shape",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0df33c425e8b009d46877e177ea209d8061de19fa938058655a4bc35037f1648"
+}

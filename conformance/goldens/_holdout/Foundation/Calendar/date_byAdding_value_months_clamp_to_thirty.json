@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_byAdding_value_months_clamp_to_thirty",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 767707200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c0343901e15deae1bbe70a33735fb14c3c287ab0a70b9e49359bdb39e8b2466"
+}

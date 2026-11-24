@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_matchesComponents_components_time_zone",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15bf7b49ed07f30a0593a4138ac99fc40487a8ae06a4f7b7c8e920e8f2dea033"
+}

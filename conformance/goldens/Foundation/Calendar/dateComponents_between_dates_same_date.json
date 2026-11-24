@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_between_dates_same_date",
+  "records": [
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "minute",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cc6cf0f4d6e4445f5315f52aae857604a843dd54f7f5c35a68bd09e08239a2e"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/component_hour_after_spring_forward",
+  "records": [
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "hourBefore",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc177a19ce0d4307e783d8ecc2d1fec469e2ddb9e5176bb852493090f085d886"
+}

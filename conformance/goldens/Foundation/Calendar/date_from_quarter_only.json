@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_from_quarter_only",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 757382400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e378bab3690dc5ae5730c3dc2905dc5f169c9be33df79986814eb9cc7cf496de"
+}

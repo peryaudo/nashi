@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/monthSymbols_chinese_calendar",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["正月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "冬月", "腊月"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b701b7c0638d19f6b8fb907282f7f720f467cbc390329a469f1225eeae74b22"
+}

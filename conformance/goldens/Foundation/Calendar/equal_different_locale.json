@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/equal_different_locale",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f75b3a1d4d6c205c2072f89afd602d5c1bfe6ac70d4f26044ac3a12c044babdf"
+}

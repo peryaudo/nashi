@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_from_day_of_year_leap",
+  "records": [
+    {
+      "key": "dayOfYear",
+      "kind": "value",
+      "value": 366
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26061c9db41caafe0b9fa5fbfcb45a3cd9e0b83170341bd56e712d8ffa87c412"
+}

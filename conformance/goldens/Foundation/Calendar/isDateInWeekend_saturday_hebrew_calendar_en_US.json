@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/isDateInWeekend_saturday_hebrew_calendar_en_US",
+  "records": [
+    {
+      "key": "weekend",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78572fa917a202f6bdbcf0c64cf03e26f3e8390dd4093f4aa0d8c3fa3c7fe920"
+}

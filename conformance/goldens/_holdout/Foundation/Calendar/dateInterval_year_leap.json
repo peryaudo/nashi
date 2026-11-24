@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateInterval_year_leap",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 725760000.0
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 31622400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdb0fa64dfb1ac6ec6b102f18eb8cd80c8e387ac813c6934ccd6dd0fb0c8411d"
+}

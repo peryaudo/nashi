@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/ordinality_hour_in_day_after_spring_forward",
+  "records": [
+    {
+      "key": "ordinal",
+      "kind": "value",
+      "value": 13
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23acfd82fec12e0c17aaad959f26ac2a80499230c20ffcede111c27099fa92bf"
+}

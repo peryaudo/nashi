@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compare_same_weekday_other_week_by_weekday",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": "ascending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3447d24db9af2f0bafd7a1e64b51a02cf6d8104853f9c1015dcff03ffae7df46"
+}

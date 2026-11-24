@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_between_dates_negative",
+  "records": [
+    {
+      "key": "month",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1929e845d635a7878d15d3856dbf7dc70b72886390330b6aed53a9e18a877896"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/equal_minimum_days_set_to_default",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7d145f7f2799d3ce0812d854ffa346c32a050f9890d4df3696f77b1aded242d"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_vietnamese_round_trip",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsOther",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4175f2d8150f656bcb72db88fb7088245900d957f07bf545eed47e366a258a85"
+}

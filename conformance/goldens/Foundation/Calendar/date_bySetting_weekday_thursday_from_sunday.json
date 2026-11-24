@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_bySetting_weekday_thursday_from_sunday",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 771984000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6abfafefe8277b7552e3f29613672740996a08c832297f254334ed4e13dc484f"
+}

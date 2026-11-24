@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compare_same_era_by_era",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2cba96ff044525ea515a4a1c7d8bc5bafd7f7cc57d09bce0e52849af900a17a5"
+}

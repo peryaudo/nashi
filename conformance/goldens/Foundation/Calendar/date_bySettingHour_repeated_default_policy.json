@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_bySettingHour_repeated_default_policy",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 783754200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42fa08a4950fdbbefbab28a82fd1fbab365e7f919e2cba10edcbb41878772be5"
+}

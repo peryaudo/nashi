@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/component_year_buddhist",
+  "records": [
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 2568
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c586845aa4aefe6673f89f4f50f02b134ba0ac19c4c8b7e1c4f6dce95a75d3f"
+}

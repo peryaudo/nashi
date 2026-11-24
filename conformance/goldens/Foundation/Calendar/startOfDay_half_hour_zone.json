@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/startOfDay_half_hour_zone",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 771705000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfe6f1305b5a0f21454adbe7e1535b6a3f759a1681e41b0ef637c9a855882678"
+}

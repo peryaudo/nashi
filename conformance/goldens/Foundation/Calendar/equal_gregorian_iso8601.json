@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/equal_gregorian_iso8601",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c13be72ca76a522bf83794e2e21fb41d4a137cfbae5bf28962ec84c971319a0d"
+}

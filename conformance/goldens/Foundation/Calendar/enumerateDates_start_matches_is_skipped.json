@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/enumerateDates_start_matches_is_skipped",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [772329600.0, 772934400.0]
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f836d1ade5105922149bfb3611b029c33a9cbf6990c8ff9edf01c6acfe23af2"
+}

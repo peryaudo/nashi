@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/minimumRange_calendar_and_time_zone_units",
+  "records": [
+    {
+      "key": "calendarIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "timeZoneIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isLeapMonthIsNil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e77acd4b982c466e46ce51904f89c1c12dea9889ebccbab5bfa8d6523bcd59d"
+}

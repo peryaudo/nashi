@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/standaloneWeekdaySymbols_en_US",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57584b7877baa00d2fbd290adb962b9cd7da54dade6b4593de019d6a694b0813"
+}

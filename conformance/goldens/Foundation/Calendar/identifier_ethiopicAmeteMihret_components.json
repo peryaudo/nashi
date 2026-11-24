@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_ethiopicAmeteMihret_components",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 2017
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98a678432805e7f32cfc49ca68e945f73cbeb2e0a96cbefea0d577e044ec58ac"
+}

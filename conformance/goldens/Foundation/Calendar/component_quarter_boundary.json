@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/component_quarter_boundary",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b09b396fc210ec8361027d00556e445bea3c839abc1fc104a3164d9407f06c43"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/range_month_in_day_is_invalid",
+  "records": [
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9ee0575b03f215f8c60432a920a3d87336924902cd1e2469d38f844b66acc20"
+}

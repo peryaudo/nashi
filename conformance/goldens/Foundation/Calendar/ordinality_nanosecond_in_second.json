@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/ordinality_nanosecond_in_second",
+  "records": [
+    {
+      "key": "ordinal",
+      "kind": "value",
+      "value": 250000001
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94e41b5dd0e367c321c7ef7d7eb1f6f01296a509c75e32bb9c3da70ba33b98b5"
+}

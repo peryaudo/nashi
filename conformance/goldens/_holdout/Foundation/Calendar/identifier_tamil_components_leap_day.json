@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_tamil_components_leap_day",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 1921
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f48917ae02ee3ecc9190c5a1a4ab9534a3406b6facbb8738c6141c7af5f70b2"
+}

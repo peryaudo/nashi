@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/standaloneMonthSymbols_ja_JP",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "398b64b4d8e5d16864300f147c6f35b4b8c3e5345858d4237c48bca75913f2e0"
+}

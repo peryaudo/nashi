@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_between_dates_leap_day_to_next_year",
+  "records": [
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdc83d91dc8a677d0e22bfa025acc32c00c9ea26c6c6373040522f5f33f90baa"
+}

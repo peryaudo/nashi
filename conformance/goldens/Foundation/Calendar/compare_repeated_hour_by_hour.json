@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compare_repeated_hour_by_hour",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": "ascending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6188a7a2c0c9c2b35d5b2401d58e8cfb45cb453d3603680005598c8a566ad90"
+}

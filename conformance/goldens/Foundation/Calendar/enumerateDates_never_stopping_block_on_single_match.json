@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/enumerateDates_never_stopping_block_on_single_match",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 788918400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63b2666837e78cb1086b087cc2af4b0ba520227ec87153da3fde590652abb8d8"
+}

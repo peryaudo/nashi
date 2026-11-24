@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_from_repeated_hour_first",
+  "records": [
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "minute",
+      "kind": "value",
+      "value": 30
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc4f5b9a5c5393ba08a2d861cd3face227fa603834edf7b8eab4dade7e42c099"
+}

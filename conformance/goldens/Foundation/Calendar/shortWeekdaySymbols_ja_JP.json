@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/shortWeekdaySymbols_ja_JP",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["日", "月", "火", "水", "木", "金", "土"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31a81f7ed48d93ef86e0808bd93f7cd9c04241591e170daa72b286ecd5127b65"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_vietnamese_ranges",
+  "records": [
+    {
+      "key": "monthsLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": 30
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "136a7af1fc43c46c477f4ee552642a2973305a42dc8488760f294ab74f749e05"
+}

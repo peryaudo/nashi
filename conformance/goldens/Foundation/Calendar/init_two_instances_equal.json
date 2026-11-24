@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/init_two_instances_equal",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4928996b69ec0960100a5fae73bb73d348e70acee72df774dcd40f6e4f657fe2"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_gregorian_components",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 2025
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 15
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bb42c3501bf108a3c3eedce31dc15d1dcb7201f1dfdfa35b90037ef0e48f5b0"
+}

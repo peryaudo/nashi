@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_buddhist_round_trip",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsOther",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b069885495df51707fd7de43ae97bdfbcf7e3945dc5b6a03e8192e4747ab71bc"
+}

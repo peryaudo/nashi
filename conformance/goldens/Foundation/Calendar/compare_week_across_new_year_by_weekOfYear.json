@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compare_week_across_new_year_by_weekOfYear",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ea0ea990bf438841ab4ea838719bd608959e03fe7940036945fafaca3a3afd8"
+}

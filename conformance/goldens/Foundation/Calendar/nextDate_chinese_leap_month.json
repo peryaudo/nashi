@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/nextDate_chinese_leap_month",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 775094400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d5e52636925ae9f22a3cc297b8a6e6d9d2fc3ca3f53009179b0d23b12ff5bc4"
+}

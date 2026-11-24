@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_bySetting_week_of_year",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 788572800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5262444538b2726c8f79d937d983183189b333752185d80b6fea1303bd8c229"
+}

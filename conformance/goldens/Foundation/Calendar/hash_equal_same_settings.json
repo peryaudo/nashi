@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/hash_equal_same_settings",
+  "records": [
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94a0d142d70709302171d53495c7d08bbf101d0b5c9583b8a09948ae78f375c5"
+}

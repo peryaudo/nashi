@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateIntervalOfWeekend_at_exact_end",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f8cc3b870ba828c91f4fe186aaf3d9b92c1029c7a4c881c188cda5775c481ad"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_between_dates_hebrew_months",
+  "records": [
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 18
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e72c2ff98368c71fe72b613a1388a45ffa9a20fecb1a5d1256d130f2b3b3ab6b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/description_changes_with_identifier",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "597cdea0b2a002752d37fb89b4e9a88f6d1c9a308fae10d7e5b4dc4ffaed562b"
+}

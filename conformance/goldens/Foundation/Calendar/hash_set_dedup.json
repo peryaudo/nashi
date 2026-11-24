@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/hash_set_dedup",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8259979d36adcb13e821c855d2cd804bf97bab9247f4b2bb9739285d0051af2b"
+}

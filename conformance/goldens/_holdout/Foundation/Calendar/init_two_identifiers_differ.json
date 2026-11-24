@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/init_two_identifiers_differ",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fed9b46384ed03863813fc9915671fc34d49057a9e2da0bee875a83fb7a5d754"
+}

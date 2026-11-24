@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/identifier_debug_description_ethiopic",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["ethioaa", "ethiopic", "coptic", "persian", "indian"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1b963346aae97b053212ea367e020d2be4d051a7f4cdb1fad4345b6d0d52c71"
+}

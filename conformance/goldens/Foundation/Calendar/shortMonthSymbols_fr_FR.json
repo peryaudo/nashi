@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/shortMonthSymbols_fr_FR",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8aee4c11f68782c23e4a09d9fb361dd0f0542455339ce852bc03f442dc35584"
+}

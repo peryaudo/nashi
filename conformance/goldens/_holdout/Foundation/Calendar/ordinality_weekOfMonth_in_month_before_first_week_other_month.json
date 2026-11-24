@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/ordinality_weekOfMonth_in_month_before_first_week_other_month",
+  "records": [
+    {
+      "key": "ordinal",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d88c4b54b4fbe392ff9a9594c3bf83cf304f05cad24c1cc7017d812d464b9db"
+}

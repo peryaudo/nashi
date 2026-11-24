@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_coptic_ranges",
+  "records": [
+    {
+      "key": "monthsLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": 31
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be44009084ccd3e6009978564274946c316faeeb609a131b9bb4665b92ee69fd"
+}

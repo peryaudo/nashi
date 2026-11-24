@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_islamicTabular_ranges",
+  "records": [
+    {
+      "key": "monthsLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": 30
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4bd19be50aff5017a56e87896d6a62c300205abb275e4f621046004e8a6da861"
+}

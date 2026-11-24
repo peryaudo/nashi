@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateInterval_nanosecond",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 768657600.0
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e27930267d5d665b7a89a3ed859c10a9ba38655b2109e2eae9d2331e1f6838d"
+}

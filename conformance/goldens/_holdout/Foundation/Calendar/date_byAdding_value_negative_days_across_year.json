@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_byAdding_value_negative_days_across_year",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 757296000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "377fa58e185821cf1c97e7c56d6a13cce18e95f5712abbce52c39e8d79b4a3ed"
+}

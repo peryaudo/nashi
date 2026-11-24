@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/locale_set_twice",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "it_IT"
+    },
+    {
+      "key": "monday",
+      "kind": "value",
+      "value": "lunedì"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b98bc8a610a6d19ea2f0b224689e96c5bff791c59c40de21c1801ede412700d"
+}

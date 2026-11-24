@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Calendar/maximumRange_gregorian_era_quarter_day_of_year",
+  "records": [
+    {
+      "key": "eraLower",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "eraUpper",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "quarterLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "quarterUpper",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "dayOfYearLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dayOfYearUpper",
+      "kind": "value",
+      "value": 367
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "449788f787acd78af43ae0bffc31c6f864f1974ed4c6bbe04027f2b7706d1d4d"
+}

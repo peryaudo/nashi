@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/startOfDay_two_midnights",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 783748800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6eed5e01ce58331b266732b767a371ab0085797997fa3120ba2af518f148729"
+}

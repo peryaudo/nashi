@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/nextDate_start_fraction_dropped",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 771685210.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fbb06c3d1c086a15d8c04c0bf86e7e8a383962d8a1b1454de35a9b6b25c2b95"
+}

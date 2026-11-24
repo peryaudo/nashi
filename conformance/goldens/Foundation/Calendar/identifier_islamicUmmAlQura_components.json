@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_islamicUmmAlQura_components",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 1446
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 19
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "350f6cdc09a40d66bcb069509110016b19e8de863c224f62d59c55d6b406a5ea"
+}

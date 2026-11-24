@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateIntervalOfWeekend_friday_ar_SA",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 771454800.0
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 172800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de9d1d7d21ed9acb0faef7a04c35100e10d73677bdfabb51e94dfcccfc869982"
+}

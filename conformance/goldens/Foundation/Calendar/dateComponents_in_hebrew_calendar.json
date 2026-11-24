@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_in_hebrew_calendar",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 5785
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 19
+    },
+    {
+      "key": "isLeapMonth",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a9e5a5e6f56ff66500802df0de104b9ef79e40f9ec8b0c94652daf1df94fb9b"
+}

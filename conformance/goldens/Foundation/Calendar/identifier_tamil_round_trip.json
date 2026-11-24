@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_tamil_round_trip",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsOther",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb0059b22b1516aa084a8e1e76f163b6e54ea43f13db4d36e6b93102bc3ca878"
+}

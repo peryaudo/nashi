@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_between_components_own_calendar",
+  "records": [
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 10
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04fa34fe7b0315aa7965c02fdd0aba420cfb1d130fd8a0a082e86b2e68f40919"
+}

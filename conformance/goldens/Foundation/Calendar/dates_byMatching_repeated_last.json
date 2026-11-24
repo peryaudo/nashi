@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dates_byMatching_repeated_last",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [783667800.0, 783757800.0, 783844200.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff6ee553b26d3ab9be6eeff4a2d46e79faa849dbf503b153e2bc04a490fa71f6"
+}

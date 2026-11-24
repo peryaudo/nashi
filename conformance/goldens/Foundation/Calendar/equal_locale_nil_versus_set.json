@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/equal_locale_nil_versus_set",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "notEqualOperator",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a9e3540013b37921fa2bf27d52eac884559af979dd578012af986caf0367c1f"
+}

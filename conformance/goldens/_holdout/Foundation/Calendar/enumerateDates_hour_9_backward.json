@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/enumerateDates_hour_9_backward",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [771670800.0, 771584400.0, 771498000.0]
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7743edbdf3518c70ba408ac3dc72e64ed22062c5a1884f9440721ea8e54825d0"
+}

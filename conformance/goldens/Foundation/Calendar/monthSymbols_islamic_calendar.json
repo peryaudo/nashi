@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/monthSymbols_islamic_calendar",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["Muharram", "Safar", "Rabiʻ I", "Rabiʻ II", "Jumada I", "Jumada II", "Rajab", "Shaʻban", "Ramadan", "Shawwal", "Dhuʻl-Qiʻdah", "Dhuʻl-Hijjah"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d732b52be1e7c2e9b964355d505bdd0ad18320440758c3f19fc40b7e4e58979"
+}

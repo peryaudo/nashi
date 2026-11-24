@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_iso8601_round_trip",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsOther",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "140bd7c06c9e16eb277a41b88a348caeacf1f2dccdeb383f095047280fdca3d1"
+}

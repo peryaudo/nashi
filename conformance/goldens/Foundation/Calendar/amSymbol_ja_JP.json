@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/amSymbol_ja_JP",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": "午前"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2dcdef5a15591c21c81213696f2768839b0c10f90cd9f8ab77061882cdb5934f"
+}

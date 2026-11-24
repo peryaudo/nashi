@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_between_dates_days_across_fall_back",
+  "records": [
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b06392dabbdc6aa66ef6f9cf5e483d26f2cbe23ab6207656da866350f0ee5d72"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_case_MatchingPolicy_nextTime",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9dc83f3ca6c4f9ed23d069aea136f11a9053c627bc2eeea6d92aee6fb259e87"
+}

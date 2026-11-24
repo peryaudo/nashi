@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/ordinality_day_in_year_leap",
+  "records": [
+    {
+      "key": "ordinal",
+      "kind": "value",
+      "value": 61
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22297fb03047e44e3962bcd31504a742ffa2e4d2bb5eecac91cdbd7e7cde117b"
+}

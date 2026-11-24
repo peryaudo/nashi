@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dates_byAdding_value_wrapping_days",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [761313600.0, 762177600.0, 760622400.0, 761486400.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "947cb14494a1f3485d392e09777fd2302ee142659e32e75b550a6ad4d106c80b"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_debug_description_reflecting",
+  "records": [
+    {
+      "key": "reflecting",
+      "kind": "value",
+      "value": "roc"
+    },
+    {
+      "key": "describing",
+      "kind": "value",
+      "value": "roc"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b957d2103f0b118ed57c235944d04e0e3f390a2c6d072cd9b2af79cc9e87af9"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/maximumRange_calendar_and_time_zone_units",
+  "records": [
+    {
+      "key": "calendarIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "timeZoneIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isLeapMonthIsNil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e384f3f52fa903b3ec6772a75d454e1a24a4a911080ba9209d3aac46924ccda"
+}

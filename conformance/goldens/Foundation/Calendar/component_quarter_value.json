@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/component_quarter_value",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac06116eb44dbc9db31e07ff77c85a229b92b9a151f6225ab1319d1bd24a4b3b"
+}

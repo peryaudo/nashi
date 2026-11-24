@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/veryShortStandaloneWeekdaySymbols_en_US",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["S", "M", "T", "W", "T", "F", "S"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7883bda58d61aa66ea5ff98d63a3d0eafab3976e3ddbf481168764f2af0764f9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/component_isLeapMonth_add_one",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48da2998f9e6b356ee37f5ea9f00a0c30b0aceb42d89170dcf6e9af65028ca3b"
+}

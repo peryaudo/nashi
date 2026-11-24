@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/current_copy_equals_current",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3a1bb137cce77b4714c8c83e1b3ae264225f7051f654bfdb49805d0c2032317"
+}

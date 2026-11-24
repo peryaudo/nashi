@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/equal_different_minimum_days",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56da1b326ed2ad6fc0d96a06b053b398fdd14149170c75c717474984da57f651"
+}

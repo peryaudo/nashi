@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dates_byAdding_value_value_two_months",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [783604800.0, 788875200.0, 793972800.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e1991dc16b337af6299ddb327c7e044157cee9362fe3597549b9efc92e31dde"
+}

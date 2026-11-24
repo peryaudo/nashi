@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/isDateInWeekend_friday_last_second_en_US",
+  "records": [
+    {
+      "key": "weekend",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8697075b44b06d519e3793e6ad744f96489e32cc0452c9a8e6dc627ed46d9b35"
+}

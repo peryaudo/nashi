@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/RepeatedTimePolicy_decode_string_first",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66ad63bf713b9695f01b95f5aa45ebf59ec6cb948d370e97a637b03c670fea78"
+}

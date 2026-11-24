@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateInterval_month_december",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 786240000.0
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 2678400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2331501cf6b1fe8a3b30d410ae47a03bcf6891c69a9dd6bde53e7359b52ea86e"
+}

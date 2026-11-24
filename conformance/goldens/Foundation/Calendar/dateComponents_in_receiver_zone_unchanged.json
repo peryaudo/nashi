@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_in_receiver_zone_unchanged",
+  "records": [
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "receiverZone",
+      "kind": "value",
+      "value": "GMT"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fbe4d6773bead1d036b4e7e3a989af9edbffd2918b90296a2971c6847c3034d"
+}

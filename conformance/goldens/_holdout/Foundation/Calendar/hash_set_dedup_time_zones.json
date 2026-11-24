@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/hash_set_dedup_time_zones",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "382431e81990cbe9895e27bbc6bf29b526adb71b25bd0a98c3aef59f2c3a26f9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/eraSymbols_fr_FR",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["av. J.-C.", "ap. J.-C."]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "011837069be75a0dbfe69ce74dd41795a3c3058972344353270c4099f38e1370"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compare_adjacent_days_by_day_in_new_york",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": "ascending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f31c8a9e1e41c211d8aba0a106af911df815faaa2e23d6ad17ddb824160f288"
+}

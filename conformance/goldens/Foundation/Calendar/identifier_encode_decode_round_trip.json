@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/identifier_encode_decode_round_trip",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9e961aa5c8869c00859752c2a105d18faa52cd159bc117f57efe63dc0c100ea"
+}

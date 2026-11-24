@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/weekdaySymbols_fr_FR",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e2dcdbb2b666b95c840025c901118770ba9aa8ab8cf3b285f804135faf71684"
+}

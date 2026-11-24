@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/isDateInToday_year_1970",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32d16f4a7126fa05cd5d3614edf4ed3dbc623c3c7e07c66e6b042c6402557c5b"
+}

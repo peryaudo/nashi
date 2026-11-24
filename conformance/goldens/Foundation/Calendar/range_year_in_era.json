@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/range_year_in_era",
+  "records": [
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": 144684
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b18ce8c52abbc76dafc2a8c74eeb069ff7d563ed15ad4648dbf591acad2d33a"
+}

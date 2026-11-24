@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_telugu_round_trip",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsOther",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3605883fb8d9853355ad8f28aefe79f967fb96069d9ebd02b72b57dc471d225"
+}

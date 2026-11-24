@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/amSymbol_ko_KR",
+  "records": [
+    {
+      "key": "am",
+      "kind": "value",
+      "value": "오전"
+    },
+    {
+      "key": "pm",
+      "kind": "value",
+      "value": "오후"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb472a5823b237a0d8924fce161261dfeff91ad2e5c4ace2091ac3fc25f319d6"
+}

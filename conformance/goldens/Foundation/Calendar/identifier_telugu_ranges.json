@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_telugu_ranges",
+  "records": [
+    {
+      "key": "monthsLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": 31
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb396bfb61a5c0cc24b386aafe1abeab9d5e4a891b9b2c17ed5e6d4282f7aa08"
+}

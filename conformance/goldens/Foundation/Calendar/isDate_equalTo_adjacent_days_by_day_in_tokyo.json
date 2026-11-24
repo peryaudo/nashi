@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/isDate_equalTo_adjacent_days_by_day_in_tokyo",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97f8ff5272b8b7cd505364b3603ee95e3dc25aa13f4c68323369b653dbf1cf59"
+}

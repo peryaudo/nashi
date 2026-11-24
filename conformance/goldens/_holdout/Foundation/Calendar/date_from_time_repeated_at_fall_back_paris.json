@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_from_time_repeated_at_fall_back_paris",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 783131400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ad1dcae6f56056dd107fa56e3a8c1ebc8003f6184846f23012e41246f911156"
+}

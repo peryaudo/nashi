@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/startOfDay_before_reference_date",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": -992563200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7be870fb49b3dbfd7aa04cd0daf076bc610d0e7fd52c81809c7a900229afb5f9"
+}

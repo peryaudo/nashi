@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/encode_json_nil_locale",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"current\":0,\"firstWeekday\":1,\"identifier\":\"gregorian\",\"locale\":{\"current\":0,\"identifier\":\"en_US\"},\"minimumDaysInFirstWeek\":1,\"timeZone\":{\"identifier\":\"GMT\"}}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b660221b50200e6ec2f7761609c5a52add65070a82bf5428a6d58a7eb82bcf92"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/startOfDay_tokyo",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 771692400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9bb3c8e1238627af71e360ea11da6c64e4d54e092b78db120f85e97804c7b701"
+}

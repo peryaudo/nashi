@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/identifier_debug_description_common",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["gregorian", "iso8601", "buddhist", "japanese", "hebrew", "chinese"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa157ba69d73ebbf92fb4bc6ae32a67a6454a1f900176da05008e350819df58b"
+}

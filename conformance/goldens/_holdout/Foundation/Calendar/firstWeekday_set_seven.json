@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/firstWeekday_set_seven",
+  "records": [
+    {
+      "key": "firstWeekday",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "weekStart",
+      "kind": "value",
+      "value": 770947200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ea861a9fb77af97e497c495f8afaef9dbc22c5594fd8d39be43a46b78fc3f70"
+}

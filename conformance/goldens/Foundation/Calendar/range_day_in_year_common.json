@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/range_day_in_year_common",
+  "records": [
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": 366
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6b0917fbb8fe5bb2375566bbea51fa46f28d5224eb6d149e1d4bb63eb55186c"
+}

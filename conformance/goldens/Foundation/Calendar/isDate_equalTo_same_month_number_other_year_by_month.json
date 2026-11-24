@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/isDate_equalTo_same_month_number_other_year_by_month",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed3b8e78946fe4a835885ae26088e2dddde7351a1d5943beecd8fe21b0b6c33b"
+}

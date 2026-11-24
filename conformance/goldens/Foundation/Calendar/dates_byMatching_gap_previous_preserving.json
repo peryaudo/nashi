@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dates_byMatching_gap_previous_preserving",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [763111800.0, 763194600.0, 763281000.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f24eb49c7faa8088d3eb6790f618b61067c010292f7e8f29c2a503e7edf2ed6"
+}

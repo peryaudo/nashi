@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_in_zone_overrides_calendar_zone",
+  "records": [
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": 22
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9599beab418b9351d61e624c445750c39e575b1a59673e518c52162ace45e57"
+}

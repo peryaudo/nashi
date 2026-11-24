@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_case_RepeatedTimePolicy_last",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ae48abb17a6f9a6cb8920ef1c6ec3e5989a5d6eb9467d4c50527b6a29e7c65d"
+}

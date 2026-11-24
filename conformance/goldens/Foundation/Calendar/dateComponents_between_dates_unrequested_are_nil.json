@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_between_dates_unrequested_are_nil",
+  "records": [
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 59
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hasCalendar",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d24ccfd007ea48ce710662d29b56536a497225e7ce8a6bab1adb45aaed0a7cf7"
+}

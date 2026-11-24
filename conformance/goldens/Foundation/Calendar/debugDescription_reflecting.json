@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/debugDescription_reflecting",
+  "records": [
+    {
+      "key": "sameAsDebugDescription",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80a4dedd362bb2aed5f0876dafa4dff921285f329b3a4c31caef0eabfc9a77a4"
+}

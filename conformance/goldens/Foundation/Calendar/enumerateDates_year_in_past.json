@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/enumerateDates_year_in_past",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dba46724b64cbff7f92f8611536813a7c1d109af9e61f2c020fc86df19ae422b"
+}

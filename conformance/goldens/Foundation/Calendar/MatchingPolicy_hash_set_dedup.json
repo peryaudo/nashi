@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/MatchingPolicy_hash_set_dedup",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "firstEqualsLast",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2a8dff7f72a419c59f925c161e86fce38b71739cafacf658f1061d6d5944ac5"
+}

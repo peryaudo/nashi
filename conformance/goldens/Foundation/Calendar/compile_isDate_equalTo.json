@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_isDate_equalTo",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b786803724e31401a796b02e3fa798fc7a01cadc4d752bd1d4906e6db6f2d5b"
+}

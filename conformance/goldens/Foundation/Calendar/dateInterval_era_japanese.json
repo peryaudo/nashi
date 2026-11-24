@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateInterval_era_japanese",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 578329200.0
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 4398046511104.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34561a9f436adcb64d0c2964401896a28103d3ccda6b5ead10e5bce39914c16e"
+}

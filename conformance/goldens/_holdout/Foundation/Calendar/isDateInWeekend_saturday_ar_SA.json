@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/isDateInWeekend_saturday_ar_SA",
+  "records": [
+    {
+      "key": "weekend",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "565750ba4d6ea1dd18d8917874e6ad6e50c509659d9223ab9e91f0d4afbea9f6"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/component_isLeapMonth_boundary",
+  "records": [
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be5ce53f4abdfdc8057b5a72f297fe8d7ff6a006c5afa768fd0ca8d36fb9478f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dates_byMatching_weekday_first_three",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [772070400.0, 772675200.0, 773280000.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7310b65c1f0930b0bff7b1f776f867fd5e7e3b7c4be9b885546e164a00daa39"
+}

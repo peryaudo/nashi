@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/startOfDay_matches_day_interval",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c2eeb1435bc20f3ee0001e212f974ace8790521e5ad947edc54cf7e23d1bde5"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/copy_keeps_all_settings",
+  "records": [
+    {
+      "key": "zone",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "ja_JP"
+    },
+    {
+      "key": "firstWeekday",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "minimumDays",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1cb1063d080dc5c333326417734b5d2d9d230327057350ae05ba027cf15628d"
+}

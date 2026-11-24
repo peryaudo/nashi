@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/timeZone_copy_independent",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": "Europe/Paris"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90e03c5dc72d3dece308e5116de0d48d7138c2d9473a3d0a704a15747ae52423"
+}

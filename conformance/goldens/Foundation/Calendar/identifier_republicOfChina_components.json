@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_republicOfChina_components",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 114
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 15
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d7d62bdc82ed9e3df3a3083702cc9f9d4046e6fb2075eefb32019941b791157"
+}

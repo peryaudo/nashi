@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_of_copy",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isPersian",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c919d89a730baaf254c01c5e82eb4952c30d5882d61808938d4ccab87b6358b"
+}

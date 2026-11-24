@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_from_is_leap_month_requested_gregorian",
+  "records": [
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "isLeapMonth",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d89dd44249ea733e869146a5af1f3b53e1cda48cd9f289cba098699793ebdba"
+}

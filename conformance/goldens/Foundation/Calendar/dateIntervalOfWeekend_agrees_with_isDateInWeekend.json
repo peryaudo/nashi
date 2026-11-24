@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateIntervalOfWeekend_agrees_with_isDateInWeekend",
+  "records": [
+    {
+      "key": "hasInterval",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "inWeekend",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "086bb5bb374b943ef448e676cab14b841c18af08e3d2e32d7cd002a40fd647ab"
+}

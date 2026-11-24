@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_hebrew_ranges_leap_day",
+  "records": [
+    {
+      "key": "monthsLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": 31
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45f97b613f040ed226a8eeb4524896b615423835f9fb6c6826db9c0371bfe1f5"
+}

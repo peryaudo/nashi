@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateInterval_day_spring_forward_paris",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 764982000.0
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 82800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a9dd7bea28b17a4052abca7fff989ab61993aa11d230ab585c317dc29a143b5"
+}

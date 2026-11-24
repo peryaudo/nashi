@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_from_before_common_era",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c27662af20ebe6a3a397cf881ce52f145fcd18c575256402c451ac1517168f8"
+}

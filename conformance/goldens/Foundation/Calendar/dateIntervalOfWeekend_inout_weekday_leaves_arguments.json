@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/dateIntervalOfWeekend_inout_weekday_leaves_arguments",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "start",
+      "kind": "value",
+      "value": -1.0
+    },
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": -1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31528d70e526cf23f973b199c368979ba41184cb5acb3abc4497494b1b0f01c7"
+}

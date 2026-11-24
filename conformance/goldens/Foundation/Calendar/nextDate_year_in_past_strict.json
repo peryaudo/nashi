@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/nextDate_year_in_past_strict",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d198ff87d8e28b0fd945d77bd3b9dc09b7617e176f9afad97e556811262143f"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/range_year_in_month_is_invalid",
+  "records": [
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebfc2905a9552f97974903969abb551f4f785a47568690e088ffa34a9e8e1e96"
+}

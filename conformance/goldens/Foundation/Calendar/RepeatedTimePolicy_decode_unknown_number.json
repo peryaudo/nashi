@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/RepeatedTimePolicy_decode_unknown_number",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b0debd96c8b83240ba51927ded2431389cb93e818060fe4c0ca14efeb4ef398"
+}

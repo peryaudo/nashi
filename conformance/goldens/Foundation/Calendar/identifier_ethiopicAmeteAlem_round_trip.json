@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_ethiopicAmeteAlem_round_trip",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsOther",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55d02a63baeb3d33e5067571327a14dafb67f444a28b43d4860c9b8cddd60957"
+}

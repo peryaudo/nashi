@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/nextWeekend_inout_from_friday",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 772156800.0
+    },
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": 172800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "145251d4d61f42bfd5582b744fddfeac51e164a7f00ad81581b5aac1ef87bc00"
+}

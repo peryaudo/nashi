@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_vikram_round_trip",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsOther",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "640d8270b03613568562cce40a7e90269e80f88c73b34cae5c9a12c2b2c027f3"
+}

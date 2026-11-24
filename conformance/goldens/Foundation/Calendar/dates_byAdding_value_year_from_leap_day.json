@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dates_byAdding_value_year_from_leap_day",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [762436800.0, 793972800.0, 825508800.0, 857131200.0, 888667200.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e224854140ff3dbf6f34ee832073720aa8e33d6bdb5c8edc5ef881303bcb3c8"
+}

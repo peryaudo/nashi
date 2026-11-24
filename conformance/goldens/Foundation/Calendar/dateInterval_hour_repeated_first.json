@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateInterval_hour_repeated_first",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 783752400.0
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 3600.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a05c483e3557824bac2971c0921c9821ba70ea54409bfa2a1301cba9406abe4c"
+}

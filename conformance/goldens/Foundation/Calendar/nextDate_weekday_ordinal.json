@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/nextDate_weekday_ordinal",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 773539200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01084aa84d4d05231ddd0e883f689eda3c641d4607562d528d1d8ee38828dd5c"
+}

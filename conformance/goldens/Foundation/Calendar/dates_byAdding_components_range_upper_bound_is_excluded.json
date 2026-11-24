@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dates_byAdding_components_range_upper_bound_is_excluded",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [771724800.0, 771811200.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e27f040731568e6c99fd6512ff87aeb5240d4db8f8d4ad0e7560a12669fc63dc"
+}

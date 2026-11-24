@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_matchesComponents_nanosecond_zero_against_fraction",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fccc73db633ee4fbe01fbf40d5a1e610571e753f4729912685496ce88000a14"
+}

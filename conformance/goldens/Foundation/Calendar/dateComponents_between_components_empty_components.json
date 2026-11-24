@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_between_components_empty_components",
+  "records": [
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3779ee4474eaca00a5c0cc2208c2d1c71b68905331f17c1d078d3036c82aa4c3"
+}

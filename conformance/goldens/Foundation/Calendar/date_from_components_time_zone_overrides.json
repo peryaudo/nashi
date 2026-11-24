@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_from_components_time_zone_overrides",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 771606000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e11a8da92858ff69f43625939aa62bfd4f651f8dd8958d82f997668738d3832c"
+}

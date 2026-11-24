@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_bySetting_day_later",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 772070400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69dbd22df911f19b255b31699f964854c4ff45b4179c349c21266cdf90d5b78e"
+}

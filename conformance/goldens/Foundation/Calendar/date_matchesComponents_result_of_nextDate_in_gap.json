@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_matchesComponents_result_of_nextDate_in_gap",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5345a35084a486cba717e275a41581078c7574b2f49eba7cae036838a369bedb"
+}

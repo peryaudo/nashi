@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_between_components_missing_day_takes_one",
+  "records": [
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3790c69f87b7c3982ce5e4cbc14e9ddd77d93636228ddee6335d8e8443088666"
+}

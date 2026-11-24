@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_from_year_month_day_tokyo",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 757350000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0a2e01fb87c60063a460e6f836495599b960522d506322be1590df1656cc327"
+}

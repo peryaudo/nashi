@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/isDateInToday_reference_date",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c02f44e96c3249f99109bf4334f7aa7edb9675f70253a6344db9b529ea80d40"
+}

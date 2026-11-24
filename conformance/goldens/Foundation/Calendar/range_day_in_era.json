@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/range_day_in_era",
+  "records": [
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": 32
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56f421452d25c322bb1d20b82b9f3e6d09876a677383704ac8c5342b63763fe5"
+}

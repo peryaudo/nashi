@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_ethiopicAmeteAlem_components",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 2025
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 15
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15ca113f8f6bb5bfdde13d1c3900cb78910756b6c11b5ddfb721d4a53c57d2cd"
+}

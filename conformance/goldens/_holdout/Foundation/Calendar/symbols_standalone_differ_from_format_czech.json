@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/symbols_standalone_differ_from_format_czech",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "ledna"
+    },
+    {
+      "key": "standalone",
+      "kind": "value",
+      "value": "leden"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "902c88f1890af9ae2c2de24d1b80b55a3f97682f5e0cef6496e1a4ea772743b4"
+}

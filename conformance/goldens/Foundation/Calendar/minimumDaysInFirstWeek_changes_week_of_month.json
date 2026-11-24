@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/minimumDaysInFirstWeek_changes_week_of_month",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1771bb7bb2743f49265fff40963d32834e08436982e63af6b09f08d429dd064e"
+}

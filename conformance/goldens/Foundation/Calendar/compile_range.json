@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_range",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f62eeab32244fba453662a49ea9b1ca54a4b66672e8fbae3d0201829a91e02b6"
+}

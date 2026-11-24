@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/ordinality_year_in_month_is_invalid",
+  "records": [
+    {
+      "key": "ordinal",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32975b9aad685a12c44606df2bb718c03ae9c3766ab262848167295200e6be5b"
+}

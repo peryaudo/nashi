@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/minimumDaysInFirstWeek_changes_week_of_year",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "yearBefore",
+      "kind": "value",
+      "value": 2021
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 53
+    },
+    {
+      "key": "yearAfter",
+      "kind": "value",
+      "value": 2020
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20cd4155a8994a249613eb9abacef09d2635f37a8aadf2c8b3c169dbaa83dfac"
+}

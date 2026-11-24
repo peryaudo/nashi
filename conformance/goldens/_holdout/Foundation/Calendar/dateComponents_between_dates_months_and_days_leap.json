@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_between_dates_months_and_days_leap",
+  "records": [
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e3d374c8f141e45d3413fc11ba7cd0a7459e236ae1c7d4a97fc163a3a51e83d"
+}

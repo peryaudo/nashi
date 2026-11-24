@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateInterval_month_hebrew",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 767577600.0
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 2505600.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40519ff9e869920e61631b8670bc958ae23068a67483b0954f0c518ce93ecfa8"
+}

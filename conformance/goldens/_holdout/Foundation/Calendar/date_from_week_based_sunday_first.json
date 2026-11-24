@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_from_week_based_sunday_first",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 762566400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62a5a31c72497b8e18a9acb4fba87e4371e1f0ebb5d9096915f0425647d885ac"
+}

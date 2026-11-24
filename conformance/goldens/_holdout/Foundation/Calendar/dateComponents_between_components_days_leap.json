@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_between_components_days_leap",
+  "records": [
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 60
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfebcbdcb78e2cc6021c5b71730f0d511cc713ec177c4b7a81c4bbf4bcbe8ae3"
+}

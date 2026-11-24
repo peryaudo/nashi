@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/eraSymbols_ja_JP",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["紀元前", "西暦"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52b1ce31282773becc3c5c5cf9be862561f8fdff0d9f333d20c7b17bd32d4d08"
+}

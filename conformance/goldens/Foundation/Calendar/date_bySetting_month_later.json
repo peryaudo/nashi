@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_bySetting_month_later",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 778377600.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9eb9745d261d931e7221bd1f2ed3951b6485ea84f9f38d0ab09c44d13088d1b"
+}

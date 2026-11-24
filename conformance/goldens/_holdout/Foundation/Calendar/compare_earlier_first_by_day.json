@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compare_earlier_first_by_day",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": "ascending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd36f0fdcbe1fb17f34f2ba065c3b1de59de1aa94a12dc5d7c9c799d4355b2e2"
+}

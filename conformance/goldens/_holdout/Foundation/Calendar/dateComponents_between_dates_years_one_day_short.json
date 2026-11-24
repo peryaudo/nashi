@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_between_dates_years_one_day_short",
+  "records": [
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 30
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25280dc566daed92a61e7dcaadfed48e519bfbb365e8d5e35cf321e4d6124639"
+}

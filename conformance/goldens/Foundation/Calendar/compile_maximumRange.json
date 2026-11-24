@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_maximumRange",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "648537330a0b066246b3226d0330b2bf0c973fbaf3c0e3fe80d5d4cdc40ac8c2"
+}

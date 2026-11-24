@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_tamil_ranges_leap_day",
+  "records": [
+    {
+      "key": "monthsLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": 31
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d58d5cda118fc939ff52c6854b0d8b83b9b485007e23ff17e0c76a3612a06739"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/equal_same_zone_other_spelling",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b22803f3b7c566f7de3cd36b654567ecca1f5580b1cc76d693f0e13d6a89497"
+}

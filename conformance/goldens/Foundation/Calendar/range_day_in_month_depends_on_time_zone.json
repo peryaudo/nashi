@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/range_day_in_month_depends_on_time_zone",
+  "records": [
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": 29
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce4ba6d1fa30f27274e75455f2e9f8856636dcd487e107a680bcaafce36827b5"
+}

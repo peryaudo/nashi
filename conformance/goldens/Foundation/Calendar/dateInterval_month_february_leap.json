@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateInterval_month_february_leap",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 728438400.0
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 2505600.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1758084f5f4bcaeb3400301a73ae1c0d28f23a09a3be0459c571e1e022752339"
+}

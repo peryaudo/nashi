@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dates_byMatching_day_30_strict",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [759888000.0, 764985600.0, 767664000.0, 770256000.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd4d74c1f2b37082e5ad3a7d42d3fb555be6098ffa503d4ebe2a474ee5a9a504"
+}

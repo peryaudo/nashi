@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/MatchingPolicy_encode_decode_round_trip",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52e1908dcf70c05d42f46f30e5b5eb5cac82f72354359cc554fca5d8b7bca296"
+}

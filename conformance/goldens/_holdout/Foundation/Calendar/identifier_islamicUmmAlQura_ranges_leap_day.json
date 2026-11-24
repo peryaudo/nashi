@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_islamicUmmAlQura_ranges_leap_day",
+  "records": [
+    {
+      "key": "monthsLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": 30
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8a76f71358742de55028cfd1cadcbd8555e4142895c001821335e5812f9e6b9"
+}

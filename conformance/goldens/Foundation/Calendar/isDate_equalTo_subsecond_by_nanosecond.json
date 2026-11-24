@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/isDate_equalTo_subsecond_by_nanosecond",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9aa79db2e55bb1159904f609685ca5dd09c90da76bd5a36501efc0102c21bc45"
+}

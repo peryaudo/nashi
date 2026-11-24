@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/enumerateDates_minute_27_backward",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [771686820.0, 771683220.0, 771679620.0]
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3b9835c7298867c39ead8e3e69400f0ddac8bc47133189579fcf92828da652a"
+}

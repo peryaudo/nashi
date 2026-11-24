@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_bySettingHour_direction_backward_midnight",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 771552000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d593167839c8a147f1109beabb247627f88388ba7fa7933df5cbda85b8dd179c"
+}

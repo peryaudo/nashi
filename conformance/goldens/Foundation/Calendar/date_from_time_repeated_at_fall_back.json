@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_from_time_repeated_at_fall_back",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 783754200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "702f102578814249dd2c2dd3e1a765d66aef4869d7a8a83369db1b03385d58b4"
+}

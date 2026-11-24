@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_matchesComponents_is_leap_month_false",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36c6fa9af6a7606dd5d18eb69ef5931aeab4bcf09c8ac2b11e848843090d0053"
+}

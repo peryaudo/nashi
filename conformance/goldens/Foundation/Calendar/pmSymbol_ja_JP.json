@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/pmSymbol_ja_JP",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": "午後"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8016466253bec9c3bffbcbdf599dbeaefd52961ca1a4447d84db7b11f743b58"
+}

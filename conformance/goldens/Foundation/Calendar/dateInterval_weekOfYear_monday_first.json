@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateInterval_weekOfYear_monday_first",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 771120000.0
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 604800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10a342611fec17a2cba8f0af5e2d092ebd4594f3311a674a534107eb74905261"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/longEraSymbols_fr_FR",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["avant Jésus-Christ", "après Jésus-Christ"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cabf08f26136a795f08da21f2893796e3aac21e352624595549da5c1db0f5754"
+}

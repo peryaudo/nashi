@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_in_every_field_new_york",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 2024
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 31
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": 22
+    },
+    {
+      "key": "minute",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nanosecond",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "weekdayOrdinal",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "quarter",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "weekOfMonth",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "weekOfYear",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "yearForWeekOfYear",
+      "kind": "value",
+      "value": 2025
+    },
+    {
+      "key": "dayOfYear",
+      "kind": "value",
+      "value": 366
+    },
+    {
+      "key": "isLeapMonth",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a44f651464c4538aaadd06a017364c772484fb334d3ea08801829ae27221a4b"
+}

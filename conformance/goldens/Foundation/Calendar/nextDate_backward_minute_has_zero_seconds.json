@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/nextDate_backward_minute_has_zero_seconds",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 771686820.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddf3955e005595a475ed4a261e4cd9d1cdec243adc14679a4d37319c64cee278"
+}

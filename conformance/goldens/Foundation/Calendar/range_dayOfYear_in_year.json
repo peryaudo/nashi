@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/range_dayOfYear_in_year",
+  "records": [
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": 367
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d414bb17b18cd21f0b2681cb0b426cd8fb14675e66dc1da3120e774a6e3646f"
+}

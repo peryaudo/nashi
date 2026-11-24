@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_byAdding_value_nanoseconds_fraction",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 772545600.75
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd8d6d5145bac3694c1a72133f0201a6291f4903daa7231e0bc6cfea8c0160a6"
+}

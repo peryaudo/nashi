@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/shortMonthSymbols_ja_JP",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf9e0520733587c25b670e99d15ec1e42c2b6376293c0b705afabd7b0ff608ea"
+}

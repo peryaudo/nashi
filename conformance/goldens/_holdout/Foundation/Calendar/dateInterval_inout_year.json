@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/dateInterval_inout_year",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 725760000.0
+    },
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": 31622400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec5d6a0749658fd03123c4e3d5ac1756a557b3cef49f5a18565316c5377dede8"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/dateInterval_calendar_unit",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4514f00c755b9a2260ce982f160ff3130a8ec6fa6a6cc833563eb59b924f4320"
+}

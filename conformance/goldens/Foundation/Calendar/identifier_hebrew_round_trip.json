@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_hebrew_round_trip",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsOther",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19d014cc5bac6cd2807fd5c5d85be9ce3050fc5c90069c184c09ccab777c490a"
+}

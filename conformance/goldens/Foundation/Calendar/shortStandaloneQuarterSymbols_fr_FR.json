@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/shortStandaloneQuarterSymbols_fr_FR",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["T1", "T2", "T3", "T4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95b6ce88d8cf1ea549ca4710279196f6229c768cbf447cf6ec65a8b8ed894c0b"
+}

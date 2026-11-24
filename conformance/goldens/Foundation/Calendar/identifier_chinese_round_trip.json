@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_chinese_round_trip",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsOther",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83106633c56e2212391ff1b9e056ed304ad59ec1095921bce2997559874d8e1f"
+}

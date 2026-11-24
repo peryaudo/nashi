@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/enumerateDates_february_29_strict",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [857088000.0, 983318400.0]
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "370fdb1ec79f15c9083d0560f780f237db3cb730758205b1795b3fe12328299c"
+}

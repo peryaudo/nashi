@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Calendar/maximumRange_iso8601_week_units",
+  "records": [
+    {
+      "key": "weekOfYearLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "weekOfYearUpper",
+      "kind": "value",
+      "value": 54
+    },
+    {
+      "key": "weekOfMonthLower",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "weekOfMonthUpper",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "weekdayLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "weekdayUpper",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "441b39ce49358bfef6ec220db2c5fa79fe5a5c210e62cc2ec8ad55a1b49c9ecc"
+}

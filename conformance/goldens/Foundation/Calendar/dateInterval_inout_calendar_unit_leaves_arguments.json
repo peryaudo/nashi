@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/dateInterval_inout_calendar_unit_leaves_arguments",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "start",
+      "kind": "value",
+      "value": -1.0
+    },
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": -1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b44c4541e7532b51691f4723ff1a942befb6a23c10edde3395f904b9d3aa892e"
+}

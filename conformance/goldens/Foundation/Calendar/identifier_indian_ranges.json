@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_indian_ranges",
+  "records": [
+    {
+      "key": "monthsLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": 32
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5ba8eb6d104f1045c2f93749977ae28ebf35bc81c3f77728489a5f16cbd9e84"
+}

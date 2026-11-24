@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/range_second_in_minute",
+  "records": [
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": 60
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a3d86619d9945199af559114439c35b5a6b1c5c683a76d086db1002f5b7bce5"
+}

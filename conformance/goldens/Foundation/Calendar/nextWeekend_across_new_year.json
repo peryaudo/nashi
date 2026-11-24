@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/nextWeekend_across_new_year",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": 757641600.0
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 172800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65effab0ebc54a4dcbfd27f37b243163e7242b599b3658be755130502f1529b0"
+}

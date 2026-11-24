@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_vietnamese_components",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 78
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 42
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2d99d444b54b136945101885041fa0ae959c58eae9917c2ad7c3b49ca802ec3"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/maximumRange_independent_of_time_zone",
+  "records": [
+    {
+      "key": "hourLower",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "hourUpper",
+      "kind": "value",
+      "value": 24
+    },
+    {
+      "key": "dayLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dayUpper",
+      "kind": "value",
+      "value": 32
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16420f41c34297d44f9368fa476f7423b2e9e7944310f02aa2f041c0cf2cdc0b"
+}

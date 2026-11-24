@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/decode_empty_object",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "keyNotFound identifier"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af6b758c96dcb329d3001238db3ff05ce0d453eb41acb413b39309a245a3f2f5"
+}

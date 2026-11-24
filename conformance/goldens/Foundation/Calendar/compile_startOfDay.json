@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_startOfDay",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d92b042d29b675fffb65ac1e075dfe58548f3ecf1f0e5628dc200350aa4d1808"
+}

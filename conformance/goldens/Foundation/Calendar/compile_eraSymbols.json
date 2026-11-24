@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_eraSymbols",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d493952782c482777ef62a675c0324f7208e62141988f6692beeefe7c5d3172e"
+}

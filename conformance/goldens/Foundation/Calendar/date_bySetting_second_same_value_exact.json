@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_bySetting_second_same_value_exact",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 771687930.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6fa1a102a8bf060e03bae487c7864d5b8a8e5c8b1625be7d7f6929b9df8b1120"
+}

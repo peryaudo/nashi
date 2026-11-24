@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/SearchDirection_equality",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "other",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "820ddc9620f105c68ad6d4c5468efb3264a0910d27ce7aadf580afd9e4e121d0"
+}

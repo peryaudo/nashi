@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_tamil_components",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 1947
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d2378b25ef1ab4d2cad81a8a9d78aa0eb21e22097cfd56e48ad3763eff36f5d"
+}

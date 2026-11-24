@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/ordinality_day_in_month_depends_on_time_zone",
+  "records": [
+    {
+      "key": "ordinal",
+      "kind": "value",
+      "value": 16
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9856cf2841a6cda438b17ae3db3c262deaaff6b3ed1a54f7da7816bf82316b1a"
+}

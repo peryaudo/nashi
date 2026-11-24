@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/firstWeekday_changes_week_of_year",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18d9b89f7e8d585f7808321992e8cb0ad935daa27a92e41316dfad37671db82a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_bySettingHour_tokyo_day",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 771724800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76c0a4f0e012163db596cd3f327b3670276e09af8b4bc95665221af05fa65175"
+}

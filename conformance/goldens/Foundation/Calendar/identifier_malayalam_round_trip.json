@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_malayalam_round_trip",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsOther",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff67b334edf3e32790499148a5f2f4379ee808310d825e756cc3632e5f30ee7a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_indian_round_trip",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsOther",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "199ae85e70ac652bffdf2105f6035322289a1fc80750fa3540aaf08f9e053405"
+}

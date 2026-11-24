@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_byAdding_value_month_chinese_calendar",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 775656000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4de5a6c4d206ac998fd272ccbec9b5b119d85d4edc452672b4f615d38e9f778b"
+}

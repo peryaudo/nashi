@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/isDateInToday_distant_past",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0994d8c44ecad8e97f11545c8b03dcabf00858e53ab644171ca65240e0162b6"
+}

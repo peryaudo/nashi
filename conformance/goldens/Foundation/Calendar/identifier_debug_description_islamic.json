@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/identifier_debug_description_islamic",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["islamic", "islamic-civil", "islamic-tbla", "islamic-umalqura"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aea14d6612fbc74fc4637eecadcad29405f2f44170c378ffda9b368038e84fcb"
+}

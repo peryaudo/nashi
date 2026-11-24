@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/isDate_equalTo_same_era_by_era",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db94bcb7160ac12cd6ddd7c195ddf8d25ac567ff53215ce3ef85ca6f0d89aaeb"
+}

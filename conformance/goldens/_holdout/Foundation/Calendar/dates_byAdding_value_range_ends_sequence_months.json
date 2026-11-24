@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dates_byAdding_value_range_ends_sequence_months",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [761270400.0, 763689600.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7617d7aef7b246de90e5afac443452f8a78778f53c2242b331215590d1da68e2"
+}

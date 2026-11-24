@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/dates_byMatching_range_ends_sequence_weekdays",
+  "records": [
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [770515200.0, 771120000.0, 771724800.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52c41833919ca797a965b50e4df775fe7b347a7c0334ca25d67cfcb0c0e81b67"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_minimumDaysInFirstWeek",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9062e0805644ed3088c670ea0e4f8300b6e90e94f364462f825bad356b8944c2"
+}

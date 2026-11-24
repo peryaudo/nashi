@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Calendar/identifier_malayalam_components",
+  "records": [
+    {
+      "key": "era",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 1200
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2fc133ae54c030f27b790a5005eee8751b01b9e7fff3d04642bb60a4b425d59b"
+}

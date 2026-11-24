@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_buddhist_ranges_leap_day",
+  "records": [
+    {
+      "key": "monthsLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": 30
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f17a13dd0c13ac6741f20a0b28e6fbff989b111f1a497b90ca757b77d5e64f6"
+}

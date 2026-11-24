@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Calendar/dateComponents_from_empty_set",
+  "records": [
+    {
+      "key": "year",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "isLeapMonth",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hasCalendar",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hasTimeZone",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2382d522049ebb5147b715668cd3097f94132aa18f956c19b19653efa95e358"
+}

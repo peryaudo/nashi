@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Calendar/minimumRange_gregorian_era_quarter_day_of_year",
+  "records": [
+    {
+      "key": "eraLower",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "eraUpper",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "quarterLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "quarterUpper",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "dayOfYearLower",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dayOfYearUpper",
+      "kind": "value",
+      "value": 366
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0370bab40770f83ed716d840ee98b4458bfd599e0864ec8d9ebe97b9027623b5"
+}

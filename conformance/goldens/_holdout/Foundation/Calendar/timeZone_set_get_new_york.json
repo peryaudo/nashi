@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/timeZone_set_get_new_york",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "America/New_York"
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": 22
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86e43f3a33890d9b4786450c2aabb1fc3380b5f2712ba0358369796ae1531f05"
+}

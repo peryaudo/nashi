@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/component_calendar_not_requested",
+  "records": [
+    {
+      "key": "hasCalendar",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 15
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1681038bf697450c42258edff01bff5863fc6fb005c87b0e899c6b98f851a6fa"
+}

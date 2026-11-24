@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/weekdaySymbols_index_by_weekday_component",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "Wednesday"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30d330b42f386d7c6f76cdb3c2f1a9c4a2915f10b014bbb36eae3ce021fff5ef"
+}

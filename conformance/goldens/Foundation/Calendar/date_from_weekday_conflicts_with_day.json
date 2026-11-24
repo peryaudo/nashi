@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/date_from_weekday_conflicts_with_day",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 771638400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea09e2986b64f40871d79ba6781d93a40738a843e6adaa1f6547422e1b21199e"
+}

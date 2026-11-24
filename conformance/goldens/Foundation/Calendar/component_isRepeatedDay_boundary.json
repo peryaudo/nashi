@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/component_isRepeatedDay_boundary",
+  "records": [
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d6c755c9ada707e1f26d283601df29371eb8316e036559d4c8163d3b7608df2"
+}

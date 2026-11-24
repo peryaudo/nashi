@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/RepeatedTimePolicy_encode_decode_round_trip",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35e31e649581263f377e71429d5e1cf8f03e4e4ad91336ec85d8955778555a16"
+}

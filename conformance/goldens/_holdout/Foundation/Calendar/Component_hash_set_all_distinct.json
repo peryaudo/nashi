@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/Component_hash_set_all_distinct",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 19
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fd131f3e930f5eab05b70edbec08c23379cf6eaabe3f66459d369c408e9236d"
+}

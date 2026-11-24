@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Calendar/compile_case_MatchingPolicy_previousTimePreservingSmallerComponents",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c44974fdceb9a2a316d8912b1656aa004b5ec38cee2aab5a87e5abfd9a5b281"
+}
