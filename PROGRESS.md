@@ -3,7 +3,7 @@
 Current milestone: M1 (judges and oracle infrastructure)
 Completed milestones: M0
 Last preflight: 2026-11-24
-Last updated: 2026-11-24 (cycle 5)
+Last updated: 2026-11-24 (cycle 6)
 
 ## In progress
 
@@ -11,15 +11,16 @@ Last updated: 2026-11-24 (cycle 5)
 
 ## Next three things
 
-1. `M1/comparator` (regenerate under R48, R49, R51) and `M1/probekit-build` and `M1/workflow-commit-check`
-   in one `task-loop` run: their paths do not overlap, and since `M1/merge-dirty-shard` the merge queue
-   judges a unit while other units have uncommitted files elsewhere in the shard (three units merged
-   from one run in cycle 5). A `refused` result is handled by `harness/CYCLE.md` step 7 (ADR-0014).
-2. `M1/OracleHost`, `M1/oracle-daemon-run`, `M1/linux-probe-runner` (the last one after
-   `M1/probekit-build` has merged: both touch `conformance/ProbeKit/**` and `Package.swift`).
-3. The three `area` trial lines through `area-loop` (2 reviewers), then roll out. Findings about weak
-   tests are spread over several kind names (`weak-test` 4, `test-quality` 3, `test-coverage` 3); none
-   has reached 5, and R46 already covers them; launch `rule-amend` when one does.
+1. `M1/item-trailer-block` first, alone or with units whose paths do not touch `harness/**`: until it
+   merges, a fixer commit whose `Item:` line is not in the last trailer block is dropped by the merge
+   queue without a word (ADR-0015). After every run check that `harness/shards sync` is clean and that
+   `git diff --stat main shard-0` is empty before recording a unit as `ok`.
+2. `M1/OracleHost` and `M1/oracle-daemon-run` (both under `oracle/**`: one after the other, or in one
+   run only if their paths are split), then `M1/linux-probe-runner` (`M1/probekit-build` has merged)
+   and `M1/implementer-commit-mark` (needed before `area-loop` retries can be trusted).
+3. The three `area` trial lines through `area-loop` (2 reviewers), then roll out. The finding kinds
+   `boundary-case` (95) and `spec-mismatch` (52) are catch-all names, already answered by R44-R51;
+   `weak-test` stands at 7 and is covered by R46. Launch `rule-amend` when a specific kind recurs.
 
 ## How to resume
 
@@ -30,6 +31,13 @@ kill the `nashi-supervisor` window.
 
 ## Recently completed
 
+- 2026-11-24 (cycle 6): one `task-loop` run, three units merged with 2 reviewers each:
+  `M1/comparator` under R48, R49, R51 (8 findings, 1 must-fix), `M1/probekit-build` (15, 3; ProbeKit
+  now builds and its 111 tests run in `make check`, `tools/gen-registry --check` runs over the real
+  tree), `M1/workflow-commit-check` (17, 5; two parts declined, queued as `M1/implementer-commit-mark`).
+  The fix commits of the first two were invisible to the merge queue and were merged afterwards by
+  the supervisor through `harness/merge-request` (ADR-0015); `conformance/probes` and
+  `conformance/holdout` now exist (empty).
 - 2026-11-24 (cycle 5): two `task-loop` runs, four units merged, each with 2 reviewers and `make check`
   on main: `M1/merge-dirty-shard` (10 findings, 0 must-fix), then in one run `M1/workflow-lost-status`
   (18 findings, 3 must-fix; new result status `refused`, ADR-0014), `M1/ProbeKit` (16, 1) and

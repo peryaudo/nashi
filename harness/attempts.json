@@ -15,6 +15,14 @@
   "fails": 0,
   "moved": 0
  },
+ "M1/probekit-build": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M1/workflow-commit-check": {
+  "fails": 0,
+  "moved": 0
+ },
  "M1/workflow-lost-status": {
   "fails": 0,
   "moved": 0
