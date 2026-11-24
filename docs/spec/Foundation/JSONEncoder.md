@@ -307,6 +307,9 @@ Data
   throws after it wrote, the coding path of its encoder, and a function that encodes the data
   it was given through the encoder it was given: `data_custom_does_nothing`,
   `data_custom_throws_after_writing`, `data_custom_coding_path`, `data_custom_nested_data`.
+  The last one encodes the data again in the first call only and counts the calls: a function
+  that did so in every call ended the process in the simulator (oracle run of 2026-11-24), as
+  a strategy that also applies to data the function encodes would make it.
 
 ## Not probed
 
@@ -393,8 +396,10 @@ for the oracle to settle, and is listed here:
   `formatted` to match in a pattern: `date_set_and_read_back` and `date_read_back_formatter`.
   They are left as they are.
 - `data_custom_nested_data` ended the process on Linux (signal 11) while the closure encoded
-  the data it was given through the encoder it was given. If it ends the process on iOS too,
-  it is discarded in step 5 and the item moves to "Not probed".
+  the data it was given through the encoder it was given. It ended the process in the
+  simulator too, which §7.2 counts as an error of the probe. The probe was corrected, not
+  discarded: its closure now encodes the data again in its first call only, so the calls end
+  and the golden still settles the item.
 - Three build errors were mistakes of the probes themselves and were corrected: a holdout
   probe of pretty-printed nested arrays had an array literal of mixed depth, and
   `init_default_strategies` and `init_independent_instances` used the helper that matches all
