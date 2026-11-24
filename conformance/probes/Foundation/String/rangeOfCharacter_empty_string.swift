@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+func probe_Foundation_String_rangeOfCharacter_empty_string(_ r: Recorder) {
+    func off(_ range: Range<String.Index>?, _ s: String) -> [Int]? {
+        guard let range else { return nil }
+        return [range.lowerBound.utf16Offset(in: s), range.upperBound.utf16Offset(in: s)]
+    }
+    r.record("range", off("".rangeOfCharacter(from: .letters), ""))
+}
