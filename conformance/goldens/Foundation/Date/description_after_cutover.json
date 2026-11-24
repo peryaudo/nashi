@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/description_after_cutover",
+  "records": [
+    {
+      "key": "march1700",
+      "kind": "value",
+      "value": "1700-03-01 00:00:00 +0000"
+    },
+    {
+      "key": "september1752",
+      "kind": "value",
+      "value": "1752-09-03 00:00:00 +0000"
+    },
+    {
+      "key": "march1900",
+      "kind": "value",
+      "value": "1900-03-01 00:00:00 +0000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6ce1183eebb313ee13ea46789160531fa1025bbcf8aac2817cf940180286ec1"
+}

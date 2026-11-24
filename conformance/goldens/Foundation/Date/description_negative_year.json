@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/description_negative_year",
+  "records": [
+    {
+      "key": "fourYearsBeforeYearOne",
+      "kind": "value",
+      "value": "-0003-01-03 00:00:00 +0000"
+    },
+    {
+      "key": "threeDigits",
+      "kind": "value",
+      "value": "-0218-10-19 19:33:20 +0000"
+    },
+    {
+      "key": "fourDigits",
+      "kind": "value",
+      "value": "-4337-05-08 04:26:40 +0000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2c26a6449b3ea672d2a61a005f2f0d1bb0c9e62119ac7e0d529aeee74003bc1"
+}

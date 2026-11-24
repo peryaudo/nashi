@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/decode_json_array_mismatch",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": "typeMismatch"
+    },
+    {
+      "key": "twoNumbers",
+      "kind": "value",
+      "value": "typeMismatch"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c73d566df48a6b6173414fcf408d215650fb1bebb63a09876842b4e99469d188"
+}
