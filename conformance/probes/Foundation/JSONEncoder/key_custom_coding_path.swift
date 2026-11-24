@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-// Unspecified in the documentation: the coding path a value sees below a key the closure changed.
+// Unspecified in the documentation: whether the coding path a value sees below a key the
+// closure changed holds the original key or the changed one.
 import Foundation
 import ProbeKit
 
@@ -47,9 +48,12 @@ private struct PathReader: Encodable {
     }
 }
 
+private struct Outer: Encodable {
+    var outer: PathReader
+}
+
 func probe_Foundation_JSONEncoder_key_custom_coding_path(_ r: Recorder) {
     let e = JSONEncoder()
-    e.outputFormatting = .sortedKeys
     e.keyEncodingStrategy = .custom { path in AnyKey(path.last!.stringValue.uppercased()) }
-    note(r) { try e.encode(["outer": PathReader()]) }
+    note(r) { try e.encode(Outer(outer: PathReader())) }
 }

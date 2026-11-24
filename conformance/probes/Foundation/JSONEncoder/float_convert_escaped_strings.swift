@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-// The strings of convertToString are escaped like any other string.
+// Unspecified in the documentation: whether the strings of convertToString are escaped when
+// they hold a quotation mark or a slash; here as elements of an array.
 import Foundation
 import ProbeKit
 
