@@ -1,7 +1,7 @@
 export const meta = {
   name: 'area-loop',
   description: 'Spec, probes, oracle, implement, adversarial review, fix, judge per API area (PROMPT.md 7.6)',
-  whenToUse: 'For BACKLOG items of kind area. args: {milestone, shardDir, items: [{id, module, critical, reviewers, sampled, baseline}]} from tools/next-work. A result that reached the fixer carries outOfScope: the must-fix findings whose file lies outside the unit, reported and left unfixed (queue each as its own item). An item with baseline true is a baseline area (its module has no target in Package.swift, PROMPT_AMENDMENTS item 24): no implementer runs, the reviewer reads the spec memo and the probes, findings in probes go to the spec author and the changed probes to the oracle again, the unit is merged through the baseline gate, and a result that reached the merge carries failingPublicProbes, the ids of the public probes that are FAIL or TRAP on Linux (list them in docs/known-gaps.md and queue them under the milestone that gives the module its target). Result statuses: merged; sendback (judged and failed, counts as a failure, and reverted: when the result has reverted false, harness/item revert is not known to have succeeded, the commits of the unit may still be in the shard, and the item must not run again until what revertProblem says has been done there); lost (an agent gave no usable answer, or the implementer left no commit for the reviewers to read: not judged, the item stays queued); waiting-for-oracle (the oracle cannot be reached: the item stays queued); refused (harness/merge-request refused the unit without judging it: its commits stay in the shard, it is not a failure and never recorded as merged, and running the workflow again does not clear it: follow harness/CYCLE.md step 7).',
+  whenToUse: 'For BACKLOG items of kind area. args: {milestone, shardDir, items: [{id, module, critical, reviewers, sampled, baseline}]} from tools/next-work. A result that reached the fixer carries outOfScope: the must-fix findings whose file lies outside the unit, reported and left unfixed (queue each as its own item). An item with baseline true is a baseline area (its module has no target in Package.swift, PROMPT_AMENDMENTS item 24): no implementer runs, the reviewer reads the spec memo and the probes, findings in probes go to the spec author and the changed probes to the oracle again, the oracle also writes again every golden with a must-fix finding (a must-fix finding in a golden that is not the golden of one probe of the area is a sendback), the unit is merged through the baseline gate, and a result that reached the merge carries failingPublicProbes, the ids of the public probes that are FAIL or TRAP on Linux (list them in docs/known-gaps.md and queue them under the milestone that gives the module its target). Result statuses: merged; sendback (judged and failed, counts as a failure, and reverted: when the result has reverted false, harness/item revert is not known to have succeeded, the commits of the unit may still be in the shard, and the item must not run again until what revertProblem says has been done there); lost (an agent gave no usable answer, or the implementer left no commit for the reviewers to read: not judged, the item stays queued); waiting-for-oracle (the oracle cannot be reached: the item stays queued); refused (harness/merge-request refused the unit without judging it: its commits stay in the shard, it is not a failure and never recorded as merged, and running the workflow again does not clear it: follow harness/CYCLE.md step 7).',
   phases: [{ title: 'Spec and probes' }, { title: 'Oracle' }, { title: 'Implement' }, { title: 'Review' }, { title: 'Fix' }, { title: 'Judge' }],
 }
 
@@ -379,6 +379,15 @@ const PROBE_FIX = {
 }
 // A finding in a probe or a golden is never the fixer's (PROMPT_AMENDMENTS item 15).
 const inProbes = finding => typeof finding.file === 'string' && /(^|\/)conformance\/(probes|holdout|goldens)\//.test(finding.file)
+// The probe whose golden a finding is in: {id}, or {} when the file is not the golden of one probe of
+// the area (the oracle keeps a public golden under conformance/goldens/<id>.json and a holdout one
+// under conformance/goldens/_holdout/<id>.json).
+const inGoldens = finding => typeof finding.file === 'string' && /(^|\/)conformance\/goldens\//.test(finding.file)
+function goldenProbe(finding, area) {
+  const below = finding.file.replace(/^(.*\/)?conformance\/goldens\/(_holdout\/)?/, '')
+  const name = below.startsWith(`${area}/`) && below.endsWith('.json') ? below.slice(area.length + 1, -'.json'.length) : ''
+  return /^[A-Za-z0-9_]+$/.test(name) ? { id: `${area}/${name}` } : {}
+}
 
 // What a helper relays of a plain tools/conform run over the public probes of the area.
 const FAILING = {
@@ -480,20 +489,36 @@ Review the unit of the baseline API area ${area} (${memo}). Its module has no ta
   let fixed = 0
   let declined = []
   let outOfScope = []
+  // A must-fix finding in a golden has one remedy, which no agent may decline: the oracle writes
+  // that golden again (PROMPT.md 2.3 item 3). A golden the oracle cannot be asked for is not merged.
+  const suspect = probeFindings.filter(f => f.mustFix === true && inGoldens(f))
+  const rewrite = suspect.map(f => goldenProbe(f, area).id)
+  if (rewrite.some(id => id === undefined)) {
+    const files = suspect.filter(f => goldenProbe(f, area).id === undefined).map(f => f.file)
+    const undone = await revertUnit(area, item.critical)
+    return { ...base, status: 'sendback', findings, reason: `the review has a must-fix finding in a golden that is not the golden of one probe of ${area} (${JSON.stringify(files)}), so the oracle cannot be asked to write it again and nobody else may change it`, ...undone }
+  }
   if (probeFindings.length > 0) {
     const repaired = await agent(
       `${read('PROMPT.md §2.3, §7.1, §7.2, and §7.5–7.6')}${where(area)}
-The review of the baseline API area ${area} (${memo}) found these in its probes and goldens: ${JSON.stringify(probeFindings)}. For every must-fix finding correct the probe or write the one that is missing, and correct the spec memo or the api-docs entry when the same mistake is there, or say under declined why it is not a defect. Correct a probe only so that it observes iOS as the documentation describes, never so that it passes on Linux: a probe that fails there stays failing (PROMPT_AMENDMENTS item 24). Never edit, add, or delete a golden, and delete no probe: the oracle writes the golden of a changed probe again. List under changedProbes the id <Module>/<Area>/<name> of every probe whose source you changed or added, public and holdout, and an empty list when there is none. Commit.`,
+The review of the baseline API area ${area} (${memo}) found these in its probes and goldens: ${JSON.stringify(probeFindings)}. For every must-fix finding correct the probe or write the one that is missing, and correct the spec memo or the api-docs entry when the same mistake is there, or say under declined why it is not a defect. Correct a probe only so that it observes iOS as the documentation describes, never so that it passes on Linux: a probe that fails there stays failing (PROMPT_AMENDMENTS item 24). Never edit, add, or delete a golden, and delete no probe: the oracle writes the golden of a changed probe again, and it writes again every golden with a must-fix finding of its own whatever you answer, so such a finding is neither counted under fixed nor listed under declined. List under changedProbes the id <Module>/<Area>/<name> of every probe whose source you changed or added, public and holdout, and an empty list when there is none. Commit.`,
       { label: `probe-review ${area}`, phase: 'Fix', schema: PROBE_FIX, ...ROLES.spec })
     if (!repaired) return lost('probe-review')
     if (!Array.isArray(repaired.changedProbes) || !repaired.changedProbes.every(id => typeof id === 'string' && id.startsWith(`${area}/`))) {
       return { ...lost('probe-review'), reason: `the spec author's list of the probes it changed is not a list of probe ids of ${area}, so they cannot be sent to the oracle again` }
     }
+    // Every must-fix finding in a probe is fixed or declined with a reason; one that the answer
+    // leaves out would reach the merge unanswered.
+    const owed = probeFindings.filter(f => f.mustFix === true).length - suspect.length
+    if (!count(repaired.fixed) || !Array.isArray(repaired.declined) || repaired.fixed + repaired.declined.length < owed) {
+      return { ...lost('probe-review'), reason: `the spec author's answer accounts for fewer than the ${owed} must-fix findings in the probes of ${area} (fixed ${JSON.stringify(repaired.fixed)}, declined ${Array.isArray(repaired.declined) ? repaired.declined.length : JSON.stringify(repaired.declined)}), so the rest would be merged unanswered` }
+    }
     fixed += repaired.fixed
     declined = declined.concat(repaired.declined)
-    if (repaired.changedProbes.length > 0) {
-      const again = await oracleStage(area, base, item.critical, `these probes of the area ${area}, which were changed after the review and whose goldens are therefore of an earlier source: ${JSON.stringify(repaired.changedProbes)}`, { oracle: 'oracle-again', fix: 'probe-refix' })
-      if (again.stop) return again.stop
+    const again = [...new Set(repaired.changedProbes.concat(rewrite))]
+    if (again.length > 0) {
+      const asked = await oracleStage(area, base, item.critical, `these probes of the area ${area}, each of which was changed after the review, so that its golden is of an earlier source, or has a golden that the review found not to be the oracle's, so that the oracle writes every one of these goldens again: ${JSON.stringify(again)}`, { oracle: 'oracle-again', fix: 'probe-refix' })
+      if (asked.stop) return asked.stop
     }
   }
   if (otherFindings.length > 0) {
