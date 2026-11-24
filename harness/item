@@ -5,6 +5,12 @@
 # "(item: <id>)") and that are not yet on main.
 # git reads trailers only from the last paragraph of a message, so "Item: <id>" followed by a blank
 # line and another trailer is not one; harness/git-hooks/commit-msg rejects such a message.
+#
+# The unit a commit names (harness/merge-request applies this rule too, and harness/tests tests both
+# against it): the value of its one Item trailer as git prints it, or, with no Item trailer, the tag
+# at the end of its subject. A commit with two Item trailers, with a trailer and a different tag, or
+# whose value is not made only of letters, digits, and _ . / + - names no unit. Both tools read
+# `git log` with each field ended by NUL, so no byte of a subject or a value can shift a field.
 # Usage (inside a shard worktree):
 #   harness/item commits <id>   list the unit's commits, oldest first
 #   harness/item diff <id>      show them as patches (what the reviewers read)
@@ -24,10 +30,8 @@ tag="(item: $id)"
 # A commit replayed onto main by the merge queue keeps its author date and subject; those are skipped.
 on_main="$(git log --no-merges -n 5000 --format='%at %s' main)"
 commits=()
-while IFS=$'\x1f' read -r -d '' sha at trailers subject; do
+while IFS= read -r -d '' sha && IFS= read -r -d '' at && IFS= read -r -d '' trailers && IFS= read -r -d '' subject; do
   sha="${sha#$'\n'}"
-  # A commit belongs to the one unit it names (the same rule as unit_of in harness/merge-request):
-  # a message with two Item trailers, or with a trailer and a different tag, names none.
   legacy=""
   [[ "$subject" =~ \(item:\ ([^\)]*)\)$ ]] && legacy="${BASH_REMATCH[1]}"
   if [ -z "$trailers" ]; then unit="$legacy"
@@ -36,7 +40,7 @@ while IFS=$'\x1f' read -r -d '' sha at trailers subject; do
   fi
   [ "$unit" = "$id" ] || continue
   grep -qxF -- "$at $subject" <<< "$on_main" || commits+=("$sha")
-done < <(git log --reverse --no-merges --format='%H%x1f%at%x1f%(trailers:key=Item,valueonly,unfold,separator=%x2C)%x1f%s%x00' main..HEAD)
+done < <(git log --reverse --no-merges --format='%H%x00%at%x00%(trailers:key=Item,valueonly,unfold,separator=%x2C)%x00%s%x00' main..HEAD)
 
 case "$cmd" in
   commits)

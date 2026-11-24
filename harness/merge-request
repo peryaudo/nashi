@@ -101,7 +101,7 @@ REVERTS = re.compile(r"^This reverts commit ([0-9a-f]{40})\b", re.M)
 
 
 def unit_of(trailers, subject):
-    """The one unit a commit names (the same rule as harness/item), or None when it names none or several."""
+    """The one unit a commit names, by the rule written at the top of harness/item, or None when it names none or several."""
     values = trailers.split(",") if trailers else []
     legacy = LEGACY_TAG.search(subject)
     legacy = legacy.group(1) if legacy else ""
@@ -119,16 +119,17 @@ def unmerged_commits(wt):
     # A replayed commit keeps its author date and subject; commits already replayed onto main are skipped.
     on_main = set(git(wt, "log", "--no-merges", "-n", "5000", "--format=%at %s", "main").stdout.splitlines())
     out = git(wt, "log", "--reverse", "--no-merges",
-              "--format=%H%x1f%at%x1f%(trailers:key=Item,valueonly,unfold,separator=%x2C)%x1f%s%x00", "main..HEAD").stdout
-    records = out.split("\0")
-    if records.pop().strip():
+              "--format=%H%x00%at%x00%(trailers:key=Item,valueonly,unfold,separator=%x2C)%x00%s%x00", "main..HEAD").stdout
+    # Four fields per commit, each ended by NUL, which no commit message holds (the record of harness/item).
+    fields = out.split("\0")
+    if fields.pop().strip() or len(fields) % 4:
         raise RuntimeError("git log printed a record that does not end with NUL")
     commits = []
-    for record in records:
-        fields = record.lstrip("\n").split("\x1f")
-        if len(fields) != 4 or not re.fullmatch(r"[0-9a-f]{40,64}", fields[0]):
-            raise RuntimeError("git log printed a record that cannot be read: %r" % record)
-        sha, at, trailers, subject = fields
+    for index in range(0, len(fields), 4):
+        sha, at, trailers, subject = fields[index:index + 4]
+        sha = sha.lstrip("\n")
+        if not re.fullmatch(r"[0-9a-f]{40,64}", sha) or not at.isdigit():
+            raise RuntimeError("git log printed a record that cannot be read: %r" % fields[index:index + 4])
         if "%s %s" % (at, subject) not in on_main:
             commits.append((sha, unit_of(trailers, subject)))
     return commits
