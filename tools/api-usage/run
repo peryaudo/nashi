@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
+# Builds api-usage through the build daemon and runs it in the caller's directory.
+set -uo pipefail
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)" || exit 5
+(cd "$root" && harness/build-request >&2)
+status=$?
+if [ "$status" -ne 0 ]; then
+    echo "api-usage: harness/build-request ended with status $status; nothing was tallied" >&2
+    exit 5
+fi
+exec "$root/.build/debug/api-usage" "$@"

@@ -1,0 +1,252 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+
+/// The tool cannot give an answer; the text names the input and what is wrong with it.
+public struct Failure: Error, Equatable {
+    public var message: String
+    public init(_ message: String) {
+        self.message = message
+    }
+}
+
+public struct AppTally: Equatable, Sendable {
+    public struct Untallied: Equatable, Sendable {
+        /// Relative to the app's `src` directory.
+        public var path: String
+        public var reason: String
+    }
+
+    public var name: String
+    /// The commit `apps/PINS.json` pins the app to.
+    public var commit: String
+    public var swiftFiles = 0
+    public var untallied: [Untallied] = []
+    public var objcSources = 0
+    public var headers = 0
+    public var symlinks = 0
+    public var objcAttributes = 0
+    public var objcMembersAttributes = 0
+    public var selectors = 0
+    public var ifOSiOS = 0
+    public var ifCanImportUIKit = 0
+    public var imports: [String: Int] = [:]
+    public var types: [String: Int] = [:]
+    public var members: [String: Int] = [:]
+    public var declaredMembers: Set<String> = []
+}
+
+enum EntryKind: Equatable {
+    case regular(size: Int)
+    case directory
+    case symlink
+    case other
+}
+
+/// The kind of the entry itself; a symbolic link is never followed.
+func entryKind(_ path: String) throws -> EntryKind {
+    var status = stat()
+    guard lstat(path, &status) == 0 else {
+        throw Failure("\(path) cannot be examined (\(String(cString: strerror(errno))))")
+    }
+    switch status.st_mode & S_IFMT {
+    case S_IFREG: return .regular(size: Int(status.st_size))
+    case S_IFDIR: return .directory
+    case S_IFLNK: return .symlink
+    default: return .other
+    }
+}
+
+func sortedEntries(_ directory: String) throws -> [String] {
+    do {
+        return try FileManager.default.contentsOfDirectory(atPath: directory).sorted()
+    } catch {
+        throw Failure("the directory \(directory) cannot be listed")
+    }
+}
+
+/// What `apps/PINS.json` says of the target apps; the docstring of tools/clone-apps states its format (schema 1).
+public struct Pins: Equatable, Sendable {
+    public struct App: Equatable, Sendable {
+        public var name: String
+        public var commit: String
+    }
+
+    public static let schema = 1
+    public static let maximumBytes = 1024 * 1024
+
+    /// In the order of their names.
+    public var pinned: [App]
+    public var removed: [String]
+
+    private struct File: Decodable {
+        struct Entry: Decodable {
+            var name: String
+            var status: String
+            var commit: String?
+        }
+        var schema: Int
+        var apps: [Entry]
+    }
+
+    public static func read(_ path: String) throws -> Pins {
+        guard let kind = try? entryKind(path), case .regular(let size) = kind, size <= maximumBytes,
+            let data = FileManager.default.contents(atPath: path)
+        else {
+            throw Failure("the list of pins \(path) is not a regular file of at most \(maximumBytes) bytes that can be read")
+        }
+        guard let file = try? JSONDecoder().decode(File.self, from: data) else {
+            throw Failure("the list of pins \(path) is not JSON in the format tools/clone-apps documents")
+        }
+        guard file.schema == schema else {
+            throw Failure("the list of pins \(path) has schema \(file.schema); this tool reads schema \(schema)")
+        }
+        var pins = Pins(pinned: [], removed: [])
+        var seen: [String: String] = [:]
+        for entry in file.apps {
+            guard entry.name.range(of: "^[A-Za-z0-9][A-Za-z0-9._-]*$", options: .regularExpression) != nil else {
+                throw Failure("the list of pins \(path) names an app outside [A-Za-z0-9._-] or starting with a punctuation mark")
+            }
+            if let other = seen.updateValue(entry.name, forKey: entry.name.lowercased()) {
+                throw Failure("the list of pins \(path) names \(other) and \(entry.name), which are the same or differ only in case")
+            }
+            switch entry.status {
+            case "pinned":
+                guard let commit = entry.commit, commit.range(of: "^[0-9a-f]{40}$", options: .regularExpression) != nil else {
+                    throw Failure("the list of pins \(path) gives the pinned app \(entry.name) no commit of 40 hexadecimal digits")
+                }
+                pins.pinned.append(App(name: entry.name, commit: commit))
+            case "removed":
+                pins.removed.append(entry.name)
+            case "unpinned":
+                throw Failure("the list of pins \(path) has the app \(entry.name) unpinned; tools/clone-apps pins it")
+            default:
+                throw Failure("the list of pins \(path) gives the app \(entry.name) a status that is not pinned, removed, or unpinned")
+            }
+        }
+        guard !pins.pinned.isEmpty else {
+            throw Failure("the list of pins \(path) pins no app")
+        }
+        pins.pinned.sort { $0.name < $1.name }
+        pins.removed.sort()
+        return pins
+    }
+}
+
+public enum Scan {
+    /// A Swift file larger than this stops the run; no hand-written source comes near it.
+    public static let maximumSwiftBytes = 64 * 1024 * 1024
+
+    /// One tally per pinned app, in the order of their names. Every pinned app must have its
+    /// clone at `directory/<name>/src`, and every directory there must be an app the pins name.
+    public static func apps(in directory: String, pins: Pins) throws -> [AppTally] {
+        guard try entryKind(directory) == .directory else {
+            throw Failure("the apps directory \(directory) is not a directory")
+        }
+        let named = Set(pins.pinned.map(\.name)).union(pins.removed)
+        for name in try sortedEntries(directory) {
+            let path = directory + "/" + name
+            switch try entryKind(path) {
+            case .regular:
+                continue
+            case .symlink, .other:
+                throw Failure("\(path) is neither an app directory nor a regular file")
+            case .directory:
+                guard named.contains(name) else {
+                    throw Failure("the directory \(path) is not an app the list of pins names")
+                }
+            }
+        }
+        return try pins.pinned.map { try app(named: $0.name, commit: $0.commit, source: directory + "/" + $0.name + "/src") }
+    }
+
+    /// How many of the pinned apps have anything at `directory/<name>/src`.
+    public static func clones(in directory: String, pins: Pins) -> Int {
+        pins.pinned.count(where: { (try? entryKind(directory + "/" + $0.name + "/src")) != nil })
+    }
+
+    /// The tally of the source tree at `source`, which must be a directory and not a link to one.
+    public static func app(named name: String, commit: String, source: String) throws -> AppTally {
+        guard let kind = try? entryKind(source) else {
+            throw Failure("the app \(name) has no source directory \(source) that can be examined")
+        }
+        guard kind == .directory else {
+            throw Failure("the source directory \(source) of the app \(name) is not a directory")
+        }
+        var tally = AppTally(name: name, commit: commit)
+        var files: [FileFacts] = []
+        var pending = [""]
+        while let relative = pending.popLast() {
+            let directory = relative.isEmpty ? source : source + "/" + relative
+            for entry in try sortedEntries(directory).reversed() where entry != ".git" {
+                let path = directory + "/" + entry
+                let shown = relative.isEmpty ? entry : relative + "/" + entry
+                switch try entryKind(path) {
+                case .directory:
+                    pending.append(shown)
+                case .symlink:
+                    tally.symlinks += 1
+                case .other:
+                    throw Failure("\(path) is not a regular file, a directory, or a symbolic link")
+                case .regular(let size):
+                    switch (entry as NSString).pathExtension.lowercased() {
+                    case "m", "mm":
+                        tally.objcSources += 1
+                    case "h":
+                        tally.headers += 1
+                    case "swift":
+                        guard size <= maximumSwiftBytes else {
+                            throw Failure("\(path) is larger than \(maximumSwiftBytes) bytes")
+                        }
+                        guard let data = FileManager.default.contents(atPath: path) else {
+                            throw Failure("\(path) cannot be read")
+                        }
+                        guard let text = String(data: data, encoding: .utf8) else {
+                            tally.untallied.append(.init(path: shown, reason: "not UTF-8"))
+                            continue
+                        }
+                        guard let facts = FileFacts.collect(source: text) else {
+                            tally.untallied.append(.init(path: shown, reason: "syntax errors"))
+                            continue
+                        }
+                        tally.swiftFiles += 1
+                        files.append(facts)
+                    default:
+                        continue
+                    }
+                }
+            }
+        }
+        tally.untallied.sort { $0.path < $1.path }
+        resolve(files, into: &tally)
+        return tally
+    }
+
+    /// Sums the files of one app, leaving out references to the types the app itself declares.
+    static func resolve(_ files: [FileFacts], into tally: inout AppTally) {
+        var topLevel: Set<String> = []
+        var nested: [String: Set<String>] = [:]
+        for file in files {
+            topLevel.formUnion(file.topLevelTypes)
+            nested.merge(file.nestedTypes) { $0.union($1) }
+        }
+        func isOwn(_ reference: ScopedName) -> Bool {
+            let root = String(reference.name.prefix { $0 != "." })
+            return topLevel.contains(root) || reference.enclosing.contains { nested[$0]?.contains(root) ?? false }
+        }
+        for file in files {
+            tally.objcAttributes += file.objcAttributes
+            tally.objcMembersAttributes += file.objcMembersAttributes
+            tally.selectors += file.selectors
+            tally.ifOSiOS += file.ifOSiOS
+            tally.ifCanImportUIKit += file.ifCanImportUIKit
+            tally.declaredMembers.formUnion(file.declaredMembers)
+            tally.imports.merge(file.imports, uniquingKeysWith: +)
+            for (reference, count) in file.typeReferences where !isOwn(reference) {
+                tally.types[reference.name, default: 0] += count
+            }
+            for (reference, count) in file.memberReferences where reference.name.hasPrefix(".") || !isOwn(reference) {
+                tally.members[reference.name, default: 0] += count
+            }
+        }
+    }
+}
