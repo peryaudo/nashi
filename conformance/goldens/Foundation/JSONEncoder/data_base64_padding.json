@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/data_base64_padding",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"AQ==\",\"AQI=\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9039c6b884591abe0e4da11723734b6bbd7cfee0a4a5ce3854afd02ed106923"
+}

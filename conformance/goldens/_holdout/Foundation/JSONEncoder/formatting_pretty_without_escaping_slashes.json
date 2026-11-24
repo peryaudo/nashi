@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/formatting_pretty_without_escaping_slashes",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\n  \"k\" : \"a/b\"\n}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a0eb93bb4d982f72e6551634fbb75348f929010da15de979a233eea4abe228b"
+}

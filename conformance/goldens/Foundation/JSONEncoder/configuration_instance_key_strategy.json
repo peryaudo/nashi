@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/configuration_instance_key_strategy",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"FACTOR\":2,\"SCALED\":4}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0db13eef4894dcc802d6651d1a5099726fc3144d4d834a8a7a2091fe81d67ed"
+}

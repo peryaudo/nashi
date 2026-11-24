@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONEncoder/compile_encode_configuration_type",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "657138b32e42877ca4dc151135b71258c285fb20718ef5a1e5de0610fd7e9d9d"
+}

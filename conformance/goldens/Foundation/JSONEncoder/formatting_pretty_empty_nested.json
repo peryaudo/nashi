@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/formatting_pretty_empty_nested",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\n  \"a\" : [\n\n  ],\n  \"b\" : [\n    [\n\n    ]\n  ]\n}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98b63524fddbfa7e14b02bad4c51e8fd6f442bfc20d22b873b4f1899018c12c8"
+}

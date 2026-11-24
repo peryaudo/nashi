@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_url_file_scheme",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"file:///tmp/x.txt\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f001303252faf3ce478cb7c787a2350004b78dc3307fe0f8667a0533caf3f30"
+}

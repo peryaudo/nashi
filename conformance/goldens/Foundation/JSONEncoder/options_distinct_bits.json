@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/options_distinct_bits",
+  "records": [
+    {
+      "key": "bitCounts",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "unionBitCount",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "605193d25958d2e920636d3311d7df19b6c48ec17a2409b933e6341a72b61d5b"
+}

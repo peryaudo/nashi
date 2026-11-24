@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_milliseconds_fraction",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[1500,0.49996376037597656,1234.5000505447388]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0573b6bafe85b07d177e28b3e21762757afe09861e626ba03e5262f811bed2a5"
+}

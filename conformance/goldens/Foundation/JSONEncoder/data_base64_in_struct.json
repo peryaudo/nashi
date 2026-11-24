@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/data_base64_in_struct",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"bytes\":\"CQgH\"}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96945556e796db393b6af38ae074f057a34de1036840f2eecb41c206b9e2d286"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_custom_keyed_container",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[{\"minutes\":1,\"seconds\":30}]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37077b351a073c6fca3c97328fe5c5f168e5e5fbba920ee2b3da0215201f1c70"
+}

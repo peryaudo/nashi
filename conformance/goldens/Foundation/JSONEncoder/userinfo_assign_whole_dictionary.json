@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/userinfo_assign_whole_dictionary",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1076a2102baa9447910b0f8c420cdcd8c7da36860c2d6021500b070e2e9691e9"
+}

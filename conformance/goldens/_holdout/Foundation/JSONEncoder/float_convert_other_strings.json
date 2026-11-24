@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/float_convert_other_strings",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"NaN\",\"Infinity\",\"-Infinity\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b02ffafae69af9c4ccb700baac1fe855bbd3f02b932d92faee99cac17c215a67"
+}

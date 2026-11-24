@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_formatted_other_pattern",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"01.01.1970 19:00\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5480c83b1c08d8a3ac33b1da79048499c0b59ba6f2fd8ab2ad9db05f269af77"
+}

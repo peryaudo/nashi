@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/init_default_output_formatting",
+  "records": [
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "isEmpty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d341ca5d84f31d7c0227bdcb8c42b857dcf0cd4d9c1024dbc46dfe7e529afd0a"
+}

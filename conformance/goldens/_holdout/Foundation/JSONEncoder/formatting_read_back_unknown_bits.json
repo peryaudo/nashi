@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONEncoder/formatting_read_back_unknown_bits",
+  "records": [
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 1073741824
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a007600096f01337a0cf52a1af37edc3923cbaa88b0619ce4c6002f01ded20e"
+}

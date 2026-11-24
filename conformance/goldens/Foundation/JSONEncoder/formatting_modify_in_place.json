@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONEncoder/formatting_modify_in_place",
+  "records": [
+    {
+      "key": "isSortedOnly",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "191fd594c812834acbec526026c395b68720285f63fca5e698246e9a8006c359"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_double_other_values",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[2,0.25,0.6666666666666666,1e+16,1e-05,-1e+100]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a784505f260f19c769dd56b64db86ec41bbea3bfc3dfdca59154d5991727ba51"
+}

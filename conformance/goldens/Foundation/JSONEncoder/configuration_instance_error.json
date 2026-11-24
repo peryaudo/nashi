@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/configuration_instance_error",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "own"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "622b31b63a4b3fb9a785c7fc197993ce301faa5b956198193b98a7a761f88216"
+}

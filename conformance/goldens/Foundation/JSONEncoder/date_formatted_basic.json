@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_formatted_basic",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"2023-11-14 22:13:20\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25d06cf81c2098fe552a58d192d9a01163a3ab7d5d478ded6e044d983243aaa1"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_wide_object",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3081
+    },
+    {
+      "key": "prefix",
+      "kind": "value",
+      "value": "{\"k0\":0,\"k1\":1,\"k10\":10,"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54839187266e2879fe7589afc9c0295ae1ae05003e80387f2cb7865d5ff9e6c3"
+}

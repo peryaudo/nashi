@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_error_after_partial_output",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "own"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3f62f6faa71be78bc616745c0bffee2615b7a4aac83b2ef3ed9cd3daecc75bc"
+}

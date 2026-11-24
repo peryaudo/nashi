@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/JSONEncoder/userinfo_changed_between_encodes",
+  "records": [
+    {
+      "key": "first.json",
+      "kind": "value",
+      "value": "[\"one\"]"
+    },
+    {
+      "key": "first.error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "first.path",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "second.json",
+      "kind": "value",
+      "value": "[\"two\"]"
+    },
+    {
+      "key": "second.error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "second.path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85100ed521560b390bdd2d387da5789aed8c120cd1ac3d5f69043d1adff7d8b7"
+}

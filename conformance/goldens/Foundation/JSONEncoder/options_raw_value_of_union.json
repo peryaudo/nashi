@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONEncoder/options_raw_value_of_union",
+  "records": [
+    {
+      "key": "isOr",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "946eb0849aadb6eabae14cf1c602d8aa3e07799507ecff561c3cda3df585f68e"
+}

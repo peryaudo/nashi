@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_snake_synthesized",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"gold_winner\":\"Light\",\"silver_winner\":\"Sound\"}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0768420e2bfb838176fe6f898a029ad5b7851bf9785442a52cd1861f6dc822b"
+}

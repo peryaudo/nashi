@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/float_throw_in_struct",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": ["level"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8d91de4f997380cb2496cc310799303a7a71950ef608cfb9dc91534e8a5422c"
+}

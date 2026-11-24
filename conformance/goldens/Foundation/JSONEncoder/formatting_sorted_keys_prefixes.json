@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/formatting_sorted_keys_prefixes",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"\":2,\"a\":3,\"ab\":0,\"abc\":1}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7127a7f65e2e85c2d6eec63287ad371911da4aee8ac8425001a92c85fe468b8d"
+}

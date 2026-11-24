@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_decimal",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[3.14,10,0.1]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a97c22453a5559f10f2c7ee3a4c9013c1c189868aaed7980f5f0d064af067b17"
+}

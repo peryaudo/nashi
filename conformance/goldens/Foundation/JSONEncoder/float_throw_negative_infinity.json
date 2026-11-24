@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/float_throw_negative_infinity",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae82603a7489f4643c84063fae0e56840d3227fd2b43031b14c084b98065c622"
+}

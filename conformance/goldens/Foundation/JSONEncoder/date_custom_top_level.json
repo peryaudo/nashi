@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_custom_top_level",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "\"t=5\""
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "723d527a094f6d8fb5c95c3f0df1dfb50e203f893ea574dbbc6c8456a6f49ea3"
+}

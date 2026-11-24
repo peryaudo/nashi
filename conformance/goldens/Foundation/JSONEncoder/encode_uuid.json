@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_uuid",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"E621E1F8-C36C-495A-93FC-0C247A3E6E5F\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83e84867c8db9d482da6ab08f4828a8a394795233b6e8353842cb651912c8e55"
+}

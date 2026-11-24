@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/float_convert_empty_strings",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"\",\"\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c5e31c54a90ad1cbeff3cf033759cd065dfb559b9fe3a375a0039190e104ccc"
+}

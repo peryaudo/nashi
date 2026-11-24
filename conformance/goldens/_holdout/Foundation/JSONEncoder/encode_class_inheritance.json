@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_class_inheritance",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"b\":2,\"super\":{\"a\":1}}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9367caedbb33d873ec3fa963872bcc97c07c1e3c4b1aaf0c4ca6a3f22fe5760"
+}

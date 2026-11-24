@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONEncoder/init_default_user_info",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "504820789978ed9b6870f6522d5b80d26a3de3c2ecc3853b5d5777e0d2532f17"
+}

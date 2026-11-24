@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_int_coding_key",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"five\":true}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e886a8ae810ab65c0ff92457c685111cf28856d987e02ddc3e037f0c9f2a9017"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/options_init_raw_value_single",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasSlashes",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e31ed1e9fbb19bfedc829086771159915333ac8b4667e196c132cdfa08328ae2"
+}

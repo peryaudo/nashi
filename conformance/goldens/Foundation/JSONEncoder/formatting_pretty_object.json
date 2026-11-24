@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/formatting_pretty_object",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\n  \"a\" : 1,\n  \"b\" : 2\n}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6dd53df586f5d4e148167722bbcfa89f2e1b6753041af7e357591e83bd24c3f7"
+}

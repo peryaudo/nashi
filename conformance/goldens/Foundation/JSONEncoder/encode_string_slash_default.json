@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_string_slash_default",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"a\\/b\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbd94959e85b82de7299a0782ced40819d54bbc4b906ac8e9c86977d3327f9cb"
+}

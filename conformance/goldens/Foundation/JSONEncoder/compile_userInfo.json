@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONEncoder/compile_userInfo",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d50fc967332a76bcdc4c6f250642fb86d3dec694eb2793ea3a9d28f125845d0"
+}

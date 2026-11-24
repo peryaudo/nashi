@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONEncoder/compile_KeyEncodingStrategy_convertToSnakeCase",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f53b6b5595a3824eea6ceabcffc512d6a9bddbecc0b706fcc65f7cdb37ee7a6e"
+}

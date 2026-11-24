@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_snake_nested",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"inner_value\":{\"deep_key\":1},\"list_of_things\":[{\"deep_key\":2}]}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee827ab9d4695036a3d9cc1065da12d185a03b51c4c233efb3f9c8d5a255bde0"
+}

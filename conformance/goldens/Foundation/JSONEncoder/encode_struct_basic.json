@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_struct_basic",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"name\":\"Pear\",\"points\":250}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e259756a7268a8dc6f71e4b209f294d47dcee07d2b4362058e36cf205857e52f"
+}

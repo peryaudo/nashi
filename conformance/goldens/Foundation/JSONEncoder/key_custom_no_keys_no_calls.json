@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/key_custom_no_keys_no_calls",
+  "records": [
+    {
+      "key": "encoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5e3ed3f8e1ce69960d2cbd6049496c202f166d3dd626ee94969a8c8b1e56880"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_default_property_names",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"firstName\":\"a\",\"lastName\":\"b\"}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1c753d259d6eba10b5ed35313c4de5e5fbf90f053f2e03113726b95df814da5"
+}

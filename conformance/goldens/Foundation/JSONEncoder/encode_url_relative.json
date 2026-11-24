@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_url_relative",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"https:\\/\\/example.com\\/a\\/c\\/d\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a095e0355530b39e45ba9b5a907b3d3f96e02de27248ebb99df1b4220f090eb"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_snake_dictionary_keys_other",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"userID\":\"u\"}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89c2dd50f1760c4a84bf57384b3058d1d45d6cd2cd82f1b1e51af13ea1e9ee3d"
+}

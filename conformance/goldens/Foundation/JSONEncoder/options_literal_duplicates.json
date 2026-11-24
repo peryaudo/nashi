@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONEncoder/options_literal_duplicates",
+  "records": [
+    {
+      "key": "equalsSingle",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17689493b961029082be433f6c053423b79903b03e0b2515b9dd3f730e4cd860"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_dictionary_enum_keys",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"red\",1]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c2003f45b350bf60bfc752bbdd638d0e49ea9525f15a2f5a61dfd2b7cd314da"
+}

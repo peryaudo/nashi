@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONEncoder/compile_DateEncodingStrategy_deferredToDate",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a34a5474746b32593dce496f0fc0efd07e56e67c7df88de8fda9cd29cd48b812"
+}

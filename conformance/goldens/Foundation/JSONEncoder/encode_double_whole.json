@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_double_whole",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[1,100,-2,0]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f165985f0322101cf59f2791387700aa4019e5229ad5545ab8b40ee51883f4ab"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/formatting_pretty_empty_in_array",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\n  {\n\n  },\n  {\n\n  }\n]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e037f1a47efb66ccbe17e0ef988f3ccb51ebd1e2a690510e4499d6487219e2c5"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/formatting_all_options",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\n  \"a\" : [\n\n  ],\n  \"b/\" : [\n    \"/\"\n  ]\n}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b804eb9476f3299f0f975788d30db74e55f7c22fdb793f02ed0d903f5168474b"
+}

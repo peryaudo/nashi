@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/float_convert_negative_infinity",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"-inf\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58be596ceb3b666ed44743894986e729b87e61dce3e75b32a89678106c3b19c9"
+}

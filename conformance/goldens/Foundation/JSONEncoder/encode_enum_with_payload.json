@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_enum_with_payload",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[{\"circle\":{\"radius\":2}},{\"dot\":{}}]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1f360b51f13f560fd7c4a0abf2f485f61cecf8108928bf07e3c660339588f5e"
+}

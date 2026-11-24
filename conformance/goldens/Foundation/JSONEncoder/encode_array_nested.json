@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_array_nested",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[[1],[],[2,3]]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1794004706f5ea284eb7bb9d99d74991b94cd89fb80f5168474e5b16d17266b7"
+}

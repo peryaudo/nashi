@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/formatting_without_escaping_slashes_url",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"https://example.com/p\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85e6091c8298fd421f1ad550a1f8c42e370f237c674a530c00e146d000177b86"
+}

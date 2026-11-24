@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/options_init_raw_value_zero",
+  "records": [
+    {
+      "key": "isEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsInit",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f66b07afae0d045d7aad51e4c59dd667235ea2eeb036e350ac41c82d3826f60"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_string_line_separators",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"  \"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce506cfa47fe69de38c3eb6feae4c3328c4cdb09fe7e35b45bd9dac309a9e36b"
+}

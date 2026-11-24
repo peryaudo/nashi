@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_custom_key_strategy_inside",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[{\"epoch_seconds\":1}]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32a82ecb51f357e5c448a521e81755dae622696f2a15b236e36a4839be6fd61b"
+}

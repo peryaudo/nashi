@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_small_integer_types",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"a\":-128,\"b\":255,\"c\":-32768,\"d\":65535}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8fbae07fbb2079a66725cb337d558e33147283de01c634f637d0811a42f8ff0"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/userinfo_visible_in_encode",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "\"seen\""
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92d2f4257e2a0d1b5276f4bdf8ccb31b99ba6afce6bfb91a51e0e51e5007806f"
+}

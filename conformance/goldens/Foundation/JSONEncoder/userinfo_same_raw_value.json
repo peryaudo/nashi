@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/userinfo_same_raw_value",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "second"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c6840997087a56bc87faaaf2c84d64a58750d098aa308b6e9b74317be35ab7f"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_string_non_ascii",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"é日本\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc4688190a38dc22c3a49f6333a6545851fc7779ce2910e6b8ff4d5e2e9b7c10"
+}

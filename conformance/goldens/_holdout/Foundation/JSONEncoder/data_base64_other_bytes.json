@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/data_base64_other_bytes",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"AAAA\",\"\\/w==\",\"SGVsbG8=\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c172d46aa6ec7f3c97ea6e13c82e23d38ab0a1294257f8bb249f50fc71ba793"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_nested_containers",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"array\":[2,{\"y\":3}],\"object\":{\"x\":1}}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e24f636b85b35a7e2e06ac5432345744696330fa719bdc1d13d9537ce24b059"
+}

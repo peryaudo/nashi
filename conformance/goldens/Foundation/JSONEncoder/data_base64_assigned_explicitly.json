@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/data_base64_assigned_explicitly",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"AQ==\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f79b11e0de3d6f494a2108460699a9c26e983343dfe090301553fd6be8ef1f9"
+}

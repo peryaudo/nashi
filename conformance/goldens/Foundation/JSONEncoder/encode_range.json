@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_range",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[1,4]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d39c46363e62c679135531980ed97a5d43b3da50675713582f5aabf57dccd1e"
+}

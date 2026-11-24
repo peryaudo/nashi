@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/userinfo_does_not_change_output",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"a\":1}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36f93d472e900e2e0314dce24f56344bc595b4beb414fab3f378b0b11ed1e3e9"
+}

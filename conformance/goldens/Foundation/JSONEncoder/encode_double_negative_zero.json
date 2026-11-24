@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_double_negative_zero",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[-0]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7084213e95ddb70ed7c5730a764b573edde98cdbf28df746fe0e18c767d34d8c"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_dictionary_optional_values",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"a\":null,\"b\":1}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f00ba3a88b190dfcc4bc993ac67da28e1c8d5cb16eb76d8a4bcff9521d68db40"
+}

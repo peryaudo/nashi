@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/data_deferred_top_level",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[3,4]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eaeb3bc3bd24bef1217641a36b80241a8997d863f582b6c3d7d146498b769b42"
+}

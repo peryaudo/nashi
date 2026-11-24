@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_snake_upper_run_at_end",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"base_url\":2,\"user_i_ds\":1,\"value_id\":0}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce6e7ebb522097b0b17fddf4f5ba6df1adba491ff49ad01365796f61770006e5"
+}

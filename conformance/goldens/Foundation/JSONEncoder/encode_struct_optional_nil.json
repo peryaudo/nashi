@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_struct_optional_nil",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"name\":\"Pear\"}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea7cb53d23e07448e963be220c74d5207edddc48680ce1f08689ac95f92191ee"
+}

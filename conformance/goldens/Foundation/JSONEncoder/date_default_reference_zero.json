@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_default_reference_zero",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[0]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "911768f04c3441f23c8a396c86b9256dbc2ca816696166a474ae2751098f1fad"
+}

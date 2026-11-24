@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_snake_non_ascii",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"a_ño\":2,\"straße_nummer\":1,\"éclair_étoile\":0}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89942384a6da4935b1052dce1f4d489a44f245050bae77034cb77ac60e4385e3"
+}

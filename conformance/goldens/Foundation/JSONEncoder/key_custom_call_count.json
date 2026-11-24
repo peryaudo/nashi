@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/key_custom_call_count",
+  "records": [
+    {
+      "key": "encoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b64aa98fa937073be0f140a796c451c10f35b98f85da1eecedaca067e3ef429c"
+}

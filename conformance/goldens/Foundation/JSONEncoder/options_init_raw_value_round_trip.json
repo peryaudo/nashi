@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/options_init_raw_value_round_trip",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasPretty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasSorted",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c536c24e523df853b8888a4a173663dd33b3f0cafd736e4a82224376bd062b8e"
+}

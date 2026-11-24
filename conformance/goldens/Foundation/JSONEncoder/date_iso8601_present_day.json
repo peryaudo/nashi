@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_iso8601_present_day",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"2023-11-14T22:13:20Z\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0119eb53ed596a268b123913bed47b940ce6e5c4f430244276c83f467e3b383"
+}

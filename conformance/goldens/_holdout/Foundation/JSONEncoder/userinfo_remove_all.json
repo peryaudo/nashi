@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONEncoder/userinfo_remove_all",
+  "records": [
+    {
+      "key": "isEmpty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9fa87499866724c1fa5f75849ed266d2555affdcd39d5cdd3dd1e46c0bbcea7"
+}

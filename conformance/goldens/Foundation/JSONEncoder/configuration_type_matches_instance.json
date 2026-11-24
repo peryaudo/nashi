@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/configuration_type_matches_instance",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bothEncoded",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3af7250acd7fd931adeff2148bc8e2e6e4d38386077acbe8c51d1f4d49d90df7"
+}

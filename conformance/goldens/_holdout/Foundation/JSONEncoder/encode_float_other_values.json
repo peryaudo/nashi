@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_float_other_values",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[0.2,2.5,1e+10,-0.7]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "284917e50b89348bc6af93e81c04e576b0994919803cb43a886ef55f8348f598"
+}

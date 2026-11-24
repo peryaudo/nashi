@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/options_update",
+  "records": [
+    {
+      "key": "oldReturned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "freshIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32dfb8593dd430f33f9a519ba6c16be881ac3f4a31ee91fb5c8cec450675396b"
+}

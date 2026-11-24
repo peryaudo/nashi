@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/data_custom_count",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[4,0]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59811e02d5942c30642ac7744b922ca9e4bc10c3c67a6eccb860c3099bd624f9"
+}

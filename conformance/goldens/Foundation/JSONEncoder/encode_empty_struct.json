@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_empty_struct",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d45dec882f49b13ee04562dfa22ee47f049d8d14245504e23dfab0913d475744"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_reuse_same_result",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"a\",\"b\"]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e686387240201b1b156f762ec3f0bb81c8273f9f40b424f02157398f4e1c437f"
+}

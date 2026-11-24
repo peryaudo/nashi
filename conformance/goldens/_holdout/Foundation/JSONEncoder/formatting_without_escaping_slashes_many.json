@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/formatting_without_escaping_slashes_many",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"//\",\"x/y/z\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a086e2a2d49b6188240fc138d0eeb773faebc3e738d6fe025b2d1ecd3fc2ba7"
+}

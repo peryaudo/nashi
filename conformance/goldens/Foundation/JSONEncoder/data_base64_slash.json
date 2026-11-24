@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/data_base64_slash",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"AQL\\/\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca31688ad208a8154adf7128bc0f86e7f8fc5c047fd969f91e6e6829938e2ca8"
+}

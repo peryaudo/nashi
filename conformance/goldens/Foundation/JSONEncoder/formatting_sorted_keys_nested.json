@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/formatting_sorted_keys_nested",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"a\":{\"p\":4,\"q\":3},\"b\":{\"x\":2,\"y\":1}}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "622a45fb9fbea3ea7145108fc64f8e10b395aade20939c57f5be40b55f209ae1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_error_debug_description",
+  "records": [
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "Unable to encode Double.inf directly in JSON."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c4aab46c99b3c26db4f970cf9585a97a6530b028bc1eafb237a222226e09135"
+}

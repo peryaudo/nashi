@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_coding_path_two_keys",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"a\":{\"b\":[\"a\",\"b\"]}}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e250fad6d8aa8ba6dae10ad1616afb4147dbe8e4269199a6f0f38c8d27f45fb4"
+}

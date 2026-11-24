@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_custom_super_key",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"OWN\":1,\"SUPER\":[2]}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9a6fa8ac5e2b3c34e0a5808c1f010d6728769d3e26fe8e87b2aeb4b40ea4c08"
+}

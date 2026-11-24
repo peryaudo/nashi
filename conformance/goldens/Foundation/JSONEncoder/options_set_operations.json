@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/JSONEncoder/options_set_operations",
+  "records": [
+    {
+      "key": "intersection",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subtracting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "symmetricDifference",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isSubset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isDisjoint",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92b306d93042fcad882548a1160f9af941506cda745c2e1fe236d5746d83948d"
+}

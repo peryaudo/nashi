@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_snake_only_underscores",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"_\":0,\"___\":1}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec37849dc74152b6d0556c42bc9fdd00c1b121f350026428d54102e2d6a5f19d"
+}

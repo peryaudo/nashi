@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/userinfo_absent_in_encode",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[null]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29dda70a1f9e6c4fbb41afaba16caaa71f3a8fe8cecec75f1669cacac7185a16"
+}

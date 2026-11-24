@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_seconds_in_struct",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"at\":10}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "809e274bf17b20f31b642e2cacc71cf15315a016fd9b7d2e6d9d2bd08824f94e"
+}

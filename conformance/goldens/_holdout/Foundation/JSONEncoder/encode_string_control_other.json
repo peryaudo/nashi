@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_string_control_other",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"\\u000b\\u001b\\u0010\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "527a90331aaed05dd62647d74777a492b2d3b7239339ecbcbf18004c3ad00c11"
+}

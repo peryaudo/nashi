@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_iso8601_fraction_negative",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"1969-12-31T23:59:59Z\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "346a483475442681db86a45c3019a4cab8fdc6213d1915b92474aa288d57159b"
+}

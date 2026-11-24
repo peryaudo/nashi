@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONEncoder/compile_OutputFormatting_rawValue",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e00fbdea3b89c1663aeeeeae7dadbe16373003f4816c4ad3a4dc602f9d37b07"
+}

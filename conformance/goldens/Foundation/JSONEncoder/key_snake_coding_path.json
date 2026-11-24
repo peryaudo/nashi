@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_snake_coding_path",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"some_key\":[\"someKey\"]}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1494f1522f93bb2ef58e2bb0020cdf14d05a022b2d8317799cf3bda1ac0f189c"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_top_level_double",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "2.5"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9bf1d6276dd04a698018d21efa208483e9154e4ef893cf79a6aef5ae6840b5b5"
+}

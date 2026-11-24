@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_default_fraction",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[0.5,1234.125]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0cb5c88f9abe1ff4c3e10b3f597af27925fae6b100e3be0784d049164e6cbd2d"
+}

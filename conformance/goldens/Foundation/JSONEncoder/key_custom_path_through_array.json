@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_custom_path_through_array",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"list\":[{\"list#nil|Index 0#0|k#nil\":0},{\"list#nil|Index 1#1|k#nil\":0}]}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d29ce45fedced63bf806258882376a5252acfc4d8ba6f082ba646519a3467df"
+}

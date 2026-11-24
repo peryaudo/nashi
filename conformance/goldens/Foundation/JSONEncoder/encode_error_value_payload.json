@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_error_value_payload",
+  "records": [
+    {
+      "key": "isDouble",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isNaN",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasUnderlyingError",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25d8fc56517d3ab9d62dbf6b3d67c8b4acc14a7db9fff2d222344bdcf796274f"
+}

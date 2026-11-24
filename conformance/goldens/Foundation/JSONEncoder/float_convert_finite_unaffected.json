@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/float_convert_finite_unaffected",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[0.5,-3,1.7976931348623157e+308]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e5a1bdd8f732a6e472a575bf2412c94d1e3cb55a48572c8a1ed3b138e959234"
+}

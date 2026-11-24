@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_iso8601_fraction",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"1970-01-01T00:00:00Z\",\"1970-01-01T00:00:00Z\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc9b67cf291ebf77e845688056ba340b0da24785962c32e145c290674e8c7d4c"
+}

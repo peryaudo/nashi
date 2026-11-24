@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/init_independent_instances",
+  "records": [
+    {
+      "key": "otherIsEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherDateIsDeferredToDate",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83aedb9d1229011cb4719bbc0aa62450d28b0da8117fcbc5290f73c69a2bc7f2"
+}

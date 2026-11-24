@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/formatting_sorted_keys_words",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"apple\":1,\"fig\":2,\"pear\":0}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f61d96d45ced00b7d96490dacb150d617dc14245743abbcac15202f6be2d018f"
+}

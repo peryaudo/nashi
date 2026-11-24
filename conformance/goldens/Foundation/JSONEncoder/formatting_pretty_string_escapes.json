@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/formatting_pretty_string_escapes",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\n  \"a\\nb\"\n]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b37e8a0d9c1aa99811a7339ef9b4ace7feb66d213e95a43f4fe5ef581cf6b66"
+}

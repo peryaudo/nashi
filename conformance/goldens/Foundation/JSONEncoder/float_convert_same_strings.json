@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/float_convert_same_strings",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"x\",\"x\",\"x\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d9054f80a5cf84860ac59f3672e5eabe9f4ab7a4ebf8b27ce943ac8726813b0"
+}

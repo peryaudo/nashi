@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_snake_digits_other",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"page10\":2,\"sha256_hash\":1,\"x2_y3\":0}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6fd7c7f28c44fc2ef34042b90972812f5157dc1aaa864f7081357142a654afe7"
+}

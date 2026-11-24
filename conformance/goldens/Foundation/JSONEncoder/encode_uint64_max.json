@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_uint64_max",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[18446744073709551615]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac71ff5c5d60245415ed861e709632607fb1008b1aeb2aa281b816c89f87ef3d"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_string_other_scripts",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"ñ한𝄞\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72da6cfbcc62d6632d5c8493b2df64d270d8cd138117faca8181681669eae01b"
+}

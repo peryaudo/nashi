@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_snake_two_words",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"home_postal_code\":1,\"user_name\":0}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6bdc459f3f1c3a12f059c6741aa1edc0d50540a43913d4c17f5eeb0ab0cd9bca"
+}

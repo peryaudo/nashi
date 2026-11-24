@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/options_init_raw_value_max",
+  "records": [
+    {
+      "key": "keepsAllBits",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "containsAll",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9c98c52d0692d760e81a9d4dcedc9f417fd94945eacf3e7a829c5edf1565978"
+}

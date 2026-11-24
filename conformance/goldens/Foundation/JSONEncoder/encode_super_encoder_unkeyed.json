@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_super_encoder_unkeyed",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[1,\"base\",2]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f69686e11bab240000d5fa14604f8a6260eda7491d37cf8a3250685d81c922d5"
+}

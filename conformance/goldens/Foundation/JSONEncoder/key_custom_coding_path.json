@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_custom_coding_path",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"outer\":[\"outer\"]}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77e8664797e0b4614ab5d8c22017533777399498c708b0285bd9b538fa983dca"
+}

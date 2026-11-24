@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/formatting_pretty_single_key",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\n  \"only\" : true\n}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c14b2251ace3aab28ba3d720b0b8c509894294e40278756700f06478e11d2588"
+}

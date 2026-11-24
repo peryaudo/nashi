@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_custom_nested_date",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[[7,\"inner\"]]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b239a21d4fc41934fea8ca9b893b16d871943abc8829eefe175a33cc617ae94"
+}

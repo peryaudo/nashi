@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_dictionary_negative_int_key",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"-5\":true}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cf7f5f910c684792c9064fbb39675a07eba6bbe1b087f71b85c4c54cb88301e"
+}

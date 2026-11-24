@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/formatting_slash_in_key_default",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"a\\/b\":1}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f7c387dad69b8c2eaca7a2b54938cd967b9377c7c7ee5c5b6cf96118887dd15"
+}

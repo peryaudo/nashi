@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_value_encodes_nothing_in_object",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"k\":{}}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "483f360034fba3226bfdd7b459e5d2c2df584cbbaf6c95beb7ec0d63dbebcf33"
+}

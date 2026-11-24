@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_array_optional_strings",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[null,\"a\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7161ce78f680a0cfe217735782c387a6b33a174edcd95d9429983cc8c56b0cb6"
+}

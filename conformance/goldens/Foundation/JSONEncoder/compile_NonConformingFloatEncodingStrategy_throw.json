@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONEncoder/compile_NonConformingFloatEncodingStrategy_throw",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33a17e3282b30f0f488e21822ee465c1fa3b838a4fb71cf6368ed4772e3380c5"
+}

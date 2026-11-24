@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_seconds_reference_date",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[978307200]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94b82d13b518c29fabf54dc471f2fd4d8bc308215037f1318338cc47d8f63239"
+}

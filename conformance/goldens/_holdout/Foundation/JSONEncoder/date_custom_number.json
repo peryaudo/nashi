@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_custom_number",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[84]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1dcad9c73706d846985ae9c35a9d5aa90005800bfdbadd5ebeb3d45a5ca41237"
+}

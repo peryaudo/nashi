@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/options_init_raw_value_high_bit",
+  "records": [
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 1099511627776
+    },
+    {
+      "key": "hasPretty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a0892c5b5138564307b99741a85bf690c858fa0d45278489b2467e28512e1b1"
+}

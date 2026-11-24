@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/key_snake_documented_acronym",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"xml_contents\":0}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e2915ae7f9c40417f5831be7610795ea95d293996a8ebf93aac241080d779e1"
+}

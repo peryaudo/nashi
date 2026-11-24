@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/formatting_sorted_keys_case_words",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"Apple\":3,\"Banana\":1,\"apple\":0,\"cherry\":2}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "431101047aa1f6c4d3f259faa8276e305d973c185528a050fa1f535c4a5902d1"
+}

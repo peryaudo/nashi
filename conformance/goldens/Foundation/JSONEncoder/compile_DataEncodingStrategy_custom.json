@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONEncoder/compile_DataEncodingStrategy_custom",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cb589c0b11f65a4e4190cca6434705b287f1c7597d26e4cbd7ce91d5c1e3b92"
+}

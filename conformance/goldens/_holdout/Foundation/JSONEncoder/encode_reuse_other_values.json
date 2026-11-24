@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_reuse_other_values",
+  "records": [
+    {
+      "key": "first.json",
+      "kind": "value",
+      "value": "[1,2]"
+    },
+    {
+      "key": "first.error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "first.path",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "second.json",
+      "kind": "value",
+      "value": "{\"k\":true}"
+    },
+    {
+      "key": "second.error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "second.path",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "third.json",
+      "kind": "value",
+      "value": "[\"x\"]"
+    },
+    {
+      "key": "third.error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "third.path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7334b0df209e82727b990a76a69dfff138a283442ca9f40dd5f5114b8c95c83c"
+}

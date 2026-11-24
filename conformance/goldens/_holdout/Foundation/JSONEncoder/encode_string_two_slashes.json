@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/encode_string_two_slashes",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"\\/\\/x\\/\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5571fd2bef131d3454d53e45fae46804a31fb337d18bb46bb95d503d6aa1621"
+}

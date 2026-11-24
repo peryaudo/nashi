@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/float_convert_nan",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"nan\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5f3d5368c49a46ffb32d6b13bed37021b505069d201f76b15f647f0766f7832"
+}
