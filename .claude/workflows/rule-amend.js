@@ -1,7 +1,7 @@
 export const meta = {
   name: 'rule-amend',
   description: 'Turn review findings that recurred five or more times into one-sentence RULEBOOK rules, reviewed by two reviewers',
-  whenToUse: 'When harness/review-findings.jsonl holds a kind of finding five or more times. args: {milestone, shardDir, id, findingsLog}; id names this run, e.g. rule-amend-7.',
+  whenToUse: 'When harness/review-findings.jsonl holds a kind of finding five or more times. args: {milestone, shardDir, id, findingsLog}; id names this run, e.g. rule-amend-7. Result statuses: merged, sendback (judged and failed), lost (not judged; the item stays queued), nothing-to-merge (no unmerged commits carry the tag of the unit: record it as merged if git log main shows the unit, otherwise it was never committed).',
   phases: [{ title: 'Amend' }, { title: 'Review' }, { title: 'Finalize' }, { title: 'Judge' }],
 }
 
@@ -28,10 +28,33 @@ const FINDINGS = {
   },
   required: ['findings'],
 }
+// The fields harness/merge-request --json prints, relayed by a helper, plus nothingToMerge.
 const MERGE = {
   type: 'object',
-  properties: { merged: { type: 'boolean' }, reason: { type: 'string' }, detail: { type: 'string' } },
-  required: ['merged', 'reason'],
+  properties: {
+    merged: { type: 'boolean' },
+    status: { type: 'string', enum: ['merged', 'sendback', 'lost'] },
+    judged: { type: 'boolean' },
+    reason: { type: 'string' },
+    detail: { type: 'string' },
+    nothingToMerge: { type: 'boolean', description: 'true only when the reason says that no commits tagged for the item lie between main and the shard HEAD' },
+  },
+  required: ['merged', 'status', 'judged', 'reason', 'nothingToMerge'],
+}
+// Only a report that agrees with itself counts as merged or as a judged failure; anything else was
+// not decided by a judge and is lost (PROMPT_AMENDMENTS item 17).
+function outcomeOf(merge) {
+  if (!merge) return 'lost'
+  if (merge.status === 'merged' && merge.merged === true && merge.judged === true) return 'merged'
+  if (merge.status === 'sendback' && merge.merged === false && merge.judged === true) return 'sendback'
+  if (merge.status === 'lost' && merge.merged === false && merge.judged === false && merge.nothingToMerge === true) return 'nothing-to-merge'
+  return 'lost'
+}
+function unmerged(merge) {
+  if (!merge) return { reason: 'the merge helper gave no answer' }
+  const agrees = merge.status === 'lost' && merge.merged === false && merge.judged === false
+  const said = { reason: agrees ? merge.reason : `the merge helper's report contradicts itself (merged ${merge.merged}, status ${merge.status}, judged ${merge.judged}): ${merge.reason}` }
+  return merge.detail ? { ...said, detail: merge.detail } : said
 }
 const DONE = { type: 'object', properties: { ok: { type: 'boolean' } }, required: ['ok'] }
 const unit = args.id
@@ -77,10 +100,12 @@ Reviewers found these problems in your committed change to RULEBOOK.md and CLAUD
 
 phase('Judge')
 const merge = await agent(
-  `${preface}cd ${args.shardDir} and run: harness/merge-request --item ${unit} --reviewers 2 --json. Report exactly whether it merged, the reason, and the detail it printed. Do not edit anything and do not retry.`,
+  `${preface}cd ${args.shardDir} and run: harness/merge-request --item ${unit} --reviewers 2 --json. Report merged, status, judged, reason, and detail exactly as its JSON printed them. Set nothingToMerge to true only if the reason says that no commits tagged for the item lie between main and the shard HEAD, and to false otherwise. Do not edit anything and do not retry.`,
   { label: 'merge rules', phase: 'Judge', schema: MERGE, ...ROLES.helperCritical })
-if (!merge || !merge.merged) {
+const outcome = outcomeOf(merge)
+if (outcome === 'sendback') {
   await revert()
-  return { id: unit, status: merge ? 'sendback' : 'lost', reason: merge ? merge.reason : 'no answer' }
+  return { id: unit, status: 'sendback', reason: merge.reason, detail: merge.detail }
 }
+if (outcome !== 'merged') return { id: unit, status: outcome, stage: 'merge', ...unmerged(merge) }
 return { id: unit, status: 'merged', rules: final.rules, regenerate: final.regenerate, promotedToClaudeMd: final.promotedToClaudeMd }
