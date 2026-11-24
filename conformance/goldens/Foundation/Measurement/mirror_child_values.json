@@ -2,17 +2,52 @@
   "probe": "Foundation/Measurement/mirror_child_values",
   "records": [
     {
+      "key": "valueIsDouble",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "value",
       "kind": "value",
       "value": 7.5
     },
     {
-      "key": "unitIdentical",
+      "key": "unitPresent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unitIsString",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unitString",
+      "kind": "value",
+      "value": "span"
+    },
+    {
+      "key": "unitIsUnitObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unitIsUnitLength",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unitObjectSymbol",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "unitObjectIdentical",
       "kind": "value",
       "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "9577e4549d7ebba9ed49fa9047d6afe70f10f35edfacb301527e346e8fe32fb4"
+  "source_sha256": "dc2308c6e1db2f1983ab028afb4b07e83df03a5b68ec51b99a1b5cb88affaa12"
 }
