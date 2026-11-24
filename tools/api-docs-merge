@@ -43,6 +43,12 @@ Exit status:
      key twice in one object, no `symbols` array, an entry without the identifying keys, two
      entries of one identity, not in the written form); <ours> is left as it was.
   3  the driver itself failed (a file could not be read or written, git failed).
+
+Git takes every status of a driver from 1 to 128 for a conflict, and a higher one for a merge that
+failed. The command --register defines therefore passes 0 and 1 on and answers every other status
+with 129: 2 and 3 above, and the shell's 126 and 127 when this file is missing or cannot be run. A
+caller then sees git fail (git merge-tree and git cherry-pick exit with 128), never a conflict that
+did not occur. Git has told the two apart since 2.42.
 """
 import json
 import os
@@ -260,6 +266,12 @@ def git(*args):
     return proc
 
 
+def command(path):
+    """What git runs for the driver at the path. Git expands % in the whole of it, so a % of the
+    path is doubled; every status but 0 (merged) and 1 (conflict) becomes 129, a failed merge."""
+    return '%s %%O %%A %%B %%P || { s=$?; [ "$s" -eq 1 ] || s=129; exit "$s"; }' % shlex.quote(path).replace("%", "%%")
+
+
 def register():
     """Defines the driver in the repository's own configuration, which every worktree shares. The
     command names the copy of this tool in the root worktree, which is on main: the same reviewed
@@ -271,7 +283,7 @@ def register():
     root = os.path.dirname(common.stdout.rstrip("\n"))
     wanted = {
         "merge.%s.name" % DRIVER: "merge api-docs/<Module>.json by the entries of symbols",
-        "merge.%s.driver" % DRIVER: "%s %%O %%A %%B %%P" % shlex.quote(os.path.join(root, "tools", "api-docs-merge")),
+        "merge.%s.driver" % DRIVER: command(os.path.join(root, "tools", "api-docs-merge")),
     }
     for key, value in wanted.items():
         held = git("config", "--local", "--null", "--get-all", key)

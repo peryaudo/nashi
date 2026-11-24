@@ -46,6 +46,13 @@ def text(symbols, ascii_only=False, **top):
 A, B, C, D = entry("a"), entry("b"), entry("c"), entry("d")
 
 
+def registered(root):
+    """The driver's definition for a root whose path holds nothing the shell or git would read: the
+    driver at its four arguments, and every status but 0 and 1 answered with 129, which git takes
+    for a failed merge and never for a conflict."""
+    return '%s %%O %%A %%B %%P || { s=$?; [ "$s" -eq 1 ] || s=129; exit "$s"; }' % os.path.join(root, "tools", "api-docs-merge")
+
+
 class DriverTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -586,7 +593,7 @@ class RegisterTest(Fixture):
         return subprocess.run([tool, "--register"], cwd=cwd, env=self.env, capture_output=True, text=True, timeout=60)
 
     def expected(self):
-        return "%s %%O %%A %%B %%P" % os.path.join(self.root, "tools", "api-docs-merge")
+        return registered(self.root)
 
     def test_register_names_the_root_worktree_s_driver_from_every_worktree(self):
         self.git(self.root, "worktree", "add", "-q", "--detach", self.mq, "main")
@@ -627,6 +634,45 @@ class RegisterTest(Fixture):
         self.assertEqual(self.register(self.shard).returncode, 0)
         self.assertEqual(self.config(self.shard), [self.expected()])
 
+    def test_the_registered_command_passes_on_merged_and_conflict_and_answers_every_failure_with_129(self):
+        self.assertEqual(self.register(self.shard).returncode, 0)
+        command = self.config(self.root)[0]
+        work = os.path.join(os.path.dirname(self.root), "work")
+        os.makedirs(work)
+        tool = os.path.join(self.root, "tools", "api-docs-merge")
+
+        def run(base, ours, theirs):
+            for name, content in (("O", base), ("A", ours), ("B", theirs)):
+                if content is None:
+                    if os.path.exists(os.path.join(work, name)):
+                        os.unlink(os.path.join(work, name))
+                else:
+                    self.write(work, name, content)
+            line = command.replace("%O", "O").replace("%A", "A").replace("%B", "B").replace("%P", "api-docs/X.json")
+            return subprocess.run(["sh", "-c", line], cwd=work, env=self.env, capture_output=True, text=True, timeout=60)
+
+        changed = entry("b", deprecated=True)
+        cases = [
+            ("merged", (text([A]), text([A, B]), text([A, C])), 0, ""),
+            ("conflict", (text([A, B]), text([A, changed]), text([A, entry("b", area="Foundation/Y")])), 1, "conflict: the entry"),
+            ("malformed, the driver's 2", (text([A]), text([A, B]), "{"), 129, "not JSON"),
+            ("unreadable, the driver's 3", (text([A]), text([A, B]), None), 129, "cannot be read"),
+        ]
+        for name, files, status, said in cases:
+            with self.subTest(case=name):
+                proc = run(*files)
+                self.assertEqual(proc.returncode, status, proc.stderr)
+                self.assertIn(said, proc.stderr)
+                self.assertEqual(self.read(work, "A"), text([A, B, C]) if status == 0 else files[1])
+        with self.subTest(case="the driver cannot be run, the shell's 126"):
+            os.chmod(tool, 0o644)
+            self.assertEqual(run(text([A]), text([A, B]), text([A, C])).returncode, 129)
+            self.assertEqual(self.read(work, "A"), text([A, B]))
+        with self.subTest(case="the driver is missing, the shell's 127"):
+            os.unlink(tool)
+            self.assertEqual(run(text([A]), text([A, B]), text([A, C])).returncode, 129)
+            self.assertEqual(self.read(work, "A"), text([A, B]))
+
     @unittest.skipIf(os.geteuid() == 0, "root writes a read-only configuration")
     def test_a_definition_that_cannot_be_set_is_a_failure(self):
         os.chmod(os.path.join(self.root, ".git"), 0o555)
@@ -656,13 +702,28 @@ class OddRootTest(Fixture):
         self.assertEqual(self.on_main(), text([A, B, D, C]))
 
 
+class PercentRootTest(Fixture):
+    """Git expands %O, %A, %B, %P, and %% in the whole command, the path of the driver included."""
+
+    ROOT_NAME = "re%Apo %O 100%% %P"
+
+    def test_the_driver_runs_from_a_root_whose_path_git_would_expand(self):
+        self.append("U/a", C)
+        self.append("U/b", D)
+        self.assertMerged(self.request("U/b"))
+        self.assertMerged(self.request("U/a"))
+        self.assertEqual(self.on_main(), text([A, B, D, C]))
+        proc = self.revert("U/a")
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
+
 class MergeQueueTest(Fixture):
     def test_two_units_that_append_to_one_file_merge_first_then_second(self):
         self.append("U/a", C)
         self.append("U/b", D, entry("e"))
         self.assertEqual(self.config(self.root), [])
         self.assertMerged(self.request("U/a"))
-        self.assertEqual(self.config(self.root), ["%s %%O %%A %%B %%P" % os.path.join(self.root, "tools", "api-docs-merge")])
+        self.assertEqual(self.config(self.root), [registered(self.root)])
         self.assertEqual(self.on_main(), text([A, B, C]))
         self.assertMerged(self.request("U/b"))
         self.assertEqual(self.on_main(), text([A, B, C, D, entry("e")]))
@@ -733,6 +794,59 @@ class MergeQueueTest(Fixture):
         self.assertIn('the key "declaration" appears twice in one object', result["detail"])
         self.assertEqual(self.git(self.root, "rev-parse", "main").strip(), other)
         self.assertClean(self.mq)
+        # The driver refused the file, which is no conflict, and the result does not call it one.
+        self.assertFailedNotConflicted(result, "git cherry-pick failed with status 128")
+
+    def assertFailedNotConflicted(self, result, failure):
+        self.assertEqual((result["merged"], result["status"], result["judged"]), (False, "lost", False), result)
+        self.assertTrue(result["reason"].startswith("not judged (lost): " + failure), result)
+        self.assertIn("the merge driver of api-docs", result["reason"])
+        self.assertNotIn("do not apply to main", result["reason"])
+        self.assertNotIn("conflict:", result.get("detail", ""))
+        self.assertNotIn("without a readable trailer", result["reason"])
+
+    def break_driver(self, how):
+        tool = os.path.join(self.root, "tools", "api-docs-merge")
+        os.chmod(tool, 0o644) if how == "not executable" else os.unlink(tool)
+
+    def restore_driver(self):
+        tool = os.path.join(self.root, "tools", "api-docs-merge")
+        shutil.copy(DRIVER, tool)
+        os.chmod(tool, 0o755)
+        self.assertClean(self.root)
+
+    def test_a_driver_that_is_missing_or_cannot_be_run_is_a_failure_of_git_and_no_conflict(self):
+        self.append("U/a", C)
+        other = self.commit("U/x", {DOC: text([A, B, D])}, top=self.root)
+        for how in ("not executable", "missing"):
+            with self.subTest(driver=how):
+                self.break_driver(how)
+                result = self.request("U/a")
+                self.assertFailedNotConflicted(result, "git cherry-pick failed with status 128")
+                self.assertEqual(self.git(self.root, "rev-parse", "main").strip(), other)
+                self.assertClean(self.mq)
+                self.assertEqual(self.git(self.mq, "rev-parse", "HEAD").strip(), other)
+        # Nothing was left behind: with the driver back the same request merges.
+        self.restore_driver()
+        self.assertMerged(self.request("U/a"))
+        self.assertEqual(self.on_main(), text([A, B, D, C]))
+
+    def test_a_driver_that_fails_while_a_revert_is_read_is_a_failure_and_no_stray_commit(self):
+        subprocess.run([DRIVER, "--register"], cwd=self.shard, env=self.env, check=True, timeout=60)
+        # A commit that names no unit, a unit's commit on the same file, and git's revert of the first.
+        self.write(self.shard, DOC, text([A, B, C]))
+        self.git(self.shard, "commit", "-q", "-m", "stray", "--", DOC)
+        stray = self.git(self.shard, "rev-parse", "HEAD").strip()
+        self.append("U/b", D)
+        self.git(self.shard, "revert", "--no-edit", stray)
+        self.assertEqual(self.read(self.shard), text([A, B, D]))
+        self.break_driver("missing")
+        result = self.request("U/b")
+        self.assertFailedNotConflicted(result, "git merge-tree failed with status 128")
+        self.assertEqual(self.on_main(), text([A, B]))
+        self.restore_driver()
+        self.assertMerged(self.request("U/b"))
+        self.assertEqual(self.on_main(), text([A, B, D]))
 
     def test_the_queue_is_lost_when_the_driver_cannot_be_registered(self):
         if os.geteuid() == 0:
@@ -776,7 +890,7 @@ class ItemRevertTest(Fixture):
         proc = self.revert("U/a")
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertEqual(proc.stdout.splitlines()[-1], "item: reverted 2 commits of U/a")
-        self.assertEqual(self.config(self.root), ["%s %%O %%A %%B %%P" % os.path.join(self.root, "tools", "api-docs-merge")])
+        self.assertEqual(self.config(self.root), [registered(self.root)])
         self.assertEqual(self.read(self.shard), text([A, B, D]))
         self.assertClean(self.shard)
         self.assertEqual(self.git(self.shard, "show", "HEAD:" + DOC), text([A, B, D]))
@@ -816,6 +930,42 @@ class ItemRevertTest(Fixture):
             self.assertClean(self.shard)
             self.assertEqual(self.read(self.shard), text([A, B, entry("c", deprecated=True)]))
 
+    def assertFailedNotConflicted(self, proc, sha, head):
+        self.assertEqual(proc.returncode, 3, proc.stdout + proc.stderr)
+        last = proc.stderr.splitlines()[-1]
+        self.assertTrue(last.startswith("item: git merge-tree failed with status 128 on %s: " % sha), proc.stderr)
+        self.assertNotIn("could not revert", proc.stderr)
+        self.assertNotIn("conflict:", proc.stderr)
+        self.assertNotIn("item: reverted", proc.stdout)
+        self.assertEqual(self.git(self.shard, "rev-parse", "HEAD"), head)
+        self.assertClean(self.shard)
+
+    def test_a_driver_that_is_missing_or_cannot_be_run_fails_the_revert_and_is_no_conflict(self):
+        first = self.append("U/a", C)
+        self.append("U/b", D)
+        head = self.git(self.shard, "rev-parse", "HEAD")
+        tool = os.path.join(self.root, "tools", "api-docs-merge")
+        for how in ("not executable", "missing"):
+            with self.subTest(driver=how):
+                os.chmod(tool, 0o644) if how == "not executable" else os.unlink(tool)
+                self.assertFailedNotConflicted(self.revert("U/a"), first, head)
+        # Nothing was left behind: with the driver back the same revert is made.
+        shutil.copy(DRIVER, tool)
+        os.chmod(tool, 0o755)
+        proc = self.revert("U/a")
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertEqual(self.read(self.shard), text([A, B, D]))
+
+    def test_a_file_the_driver_cannot_read_fails_the_revert_and_is_no_conflict(self):
+        first = self.append("U/a", C)
+        broken = text([A, B, C, D]).replace('"func d()"', '"func d()",\n      "declaration": "func d()"')
+        self.commit("U/b", {DOC: broken})
+        head = self.git(self.shard, "rev-parse", "HEAD")
+        proc = self.revert("U/a")
+        self.assertFailedNotConflicted(proc, first, head)
+        self.assertIn('the key "declaration" appears twice in one object', proc.stderr)
+        self.assertEqual(self.read(self.shard), broken)
+
     @unittest.skipIf(os.geteuid() == 0, "root writes a read-only configuration")
     def test_a_revert_stops_when_the_driver_cannot_be_registered(self):
         self.append("U/a", C)
@@ -853,7 +1003,7 @@ class ShardsInitTest(Fixture):
         return subprocess.run([script, "init"], cwd=cwd, env=self.env, capture_output=True, text=True, timeout=120)
 
     def test_init_defines_the_driver_and_does_so_again_from_a_shard(self):
-        expected = ["%s %%O %%A %%B %%P" % os.path.join(self.root, "tools", "api-docs-merge")]
+        expected = [registered(self.root)]
         self.assertEqual(self.config(self.root), [])
         proc = self.init(self.root)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
