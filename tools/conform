@@ -47,6 +47,11 @@ def selftest():
                           env=env, stdout=subprocess.DEVNULL if "--json" in sys.argv else None, preexec_fn=limit_memory).returncode
 
 
+def one_line(message):
+    """The message with every character a file name may smuggle in (a newline, an escape) spelled out."""
+    return "".join(c if c.isprintable() else "\\u{%x}" % ord(c) for c in str(message))
+
+
 def summary(counts):
     others = ", ".join("%d %s" % (counts[r.lower()], r) for r in judge.RESULTS[1:] if counts[r.lower()])
     return "%d/%d PASS%s" % (counts["pass"], counts["total"], " (%s)" % others if others else "")
@@ -127,7 +132,7 @@ def main():
         report = judge.run(root, prefix=args.filter, holdout=args.holdout, results_dir=args.results and os.path.abspath(args.results),
                            mode=mode, write=not args.no_write and args.results is None)
     except judge.ConformError as error:
-        print("conform: %s" % error, file=sys.stderr)
+        print("conform: %s" % one_line(error), file=sys.stderr)
         return 2
     except OSError as error:
         # The path is left out: it may be one of the holdout's.
