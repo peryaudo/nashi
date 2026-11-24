@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/data_custom_inner_mismatch",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch String [blob]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a83a652e19c31b43d6a2031cad03500b7cf82e92135e5a92c1be0f0025ce885"
+}

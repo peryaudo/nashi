@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/container_unkeyed_on_object",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch Array<Any> [Index 0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e52db10ec0fcfedfbb64f15bfd2a65fbf29fe984b60995655ec6208b259ff6a"
+}

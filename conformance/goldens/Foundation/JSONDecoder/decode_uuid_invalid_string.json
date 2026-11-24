@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_uuid_invalid_string",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted [Index 0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c805ddaa33aeeccc09fd8e05bc5b60eaa8ad53095b4dc7a0ad4f912cd03fe569"
+}

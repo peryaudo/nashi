@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_seconds_negative",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [-86400.0, -0.5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fffdeac28f80df17403e7bdb8c4e19ff05cbed7096ca9bb28decea101899eff"
+}

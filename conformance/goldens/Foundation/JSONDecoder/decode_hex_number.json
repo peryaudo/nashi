@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_hex_number",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3561e17bf5dbe19143df62d9ed3708fc25fe2211d8f1d1f9ce477edbc908de6"
+}

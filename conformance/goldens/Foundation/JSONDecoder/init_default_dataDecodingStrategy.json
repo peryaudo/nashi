@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/init_default_dataDecodingStrategy",
+  "records": [
+    {
+      "key": "strategy",
+      "kind": "value",
+      "value": "base64"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e6362103bc2e88107fd26b75c33e57ccb7328c38d4a230c13a4b5254f0322b6"
+}

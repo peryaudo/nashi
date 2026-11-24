@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_trailing_garbage",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6fb4b076925c067c071a8f0234012ee7768fc36b36b78fabdfbba277c3da5833"
+}

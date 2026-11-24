@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_snake_only_underscores",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["_", "__", "___"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afb3f262b7824168d474c8455d0046c800e8e19ba1ae674aec01f2a5fc0fc5c5"
+}

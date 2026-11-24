@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/configuration_value_nested_through_container",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [10, 20]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64ac627dc8b88f6a56eefed24d2a092f1aaf08ae3d47f05e0e2812b6119cd773"
+}

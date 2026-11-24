@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_double_overflow",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f5e2652953cb612e90b383bb20688576ae5ef16feeb3a097fd89294f307e367"
+}

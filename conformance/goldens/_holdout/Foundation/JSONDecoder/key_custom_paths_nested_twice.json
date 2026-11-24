@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_custom_paths_nested_twice",
+  "records": [
+    {
+      "key": "paths",
+      "kind": "value",
+      "value": ["b", "b/c", "b/c/v"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e28a96dc9d8923d8eb93df6971d30a84e5813370ef60fab97921e9e3d4162a9"
+}

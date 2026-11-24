@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_invalid_escape",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e37edabfc547a7358ae9e0e7543ad7d84d119aa0c42a8101db0eedad79a98672"
+}

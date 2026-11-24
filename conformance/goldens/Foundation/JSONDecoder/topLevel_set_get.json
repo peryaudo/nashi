@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONDecoder/topLevel_set_get",
+  "records": [
+    {
+      "key": "on",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "off",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01d845dbda9473d7dadd37aab883cffc78eb7035bc025358d6c8eab8c1390a23"
+}

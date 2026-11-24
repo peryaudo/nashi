@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/topLevel_json5_bare_members",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["factor=10", "other=20"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f185a08c806ee10b87510f6cddb9a728787eeca1329b76d0ceb12a6908fe9248"
+}

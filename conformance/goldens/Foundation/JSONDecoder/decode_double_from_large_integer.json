@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_double_from_large_integer",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["1.8446744073709552e+19", "1.2345678901234568e+29"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c23465b537fa0d69ef98c65038960b49006f9f7b185d0156dc54181fa6453783"
+}

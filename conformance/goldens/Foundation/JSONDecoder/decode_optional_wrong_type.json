@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_optional_wrong_type",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch String [note]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7b08ee79e4764ea090ab2f17558a449766f1741dfd85af598978b80f07a6155"
+}

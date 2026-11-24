@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_top_level_int",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": 42
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32225b725648e537c72f991d24a572ed3b7d2e64aa2ae7b6ed53780109a9402d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_leading_zero",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c90ed7005b291156913756c4977636467e435b3cd68c3ad666f5bc89b93cd784"
+}

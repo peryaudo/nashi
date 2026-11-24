@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_nested_struct",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["box", "nut", 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be0962cfd6d4502dcde226ee6e7c50bd4eab8b333debc45ac91145620b62bfca"
+}

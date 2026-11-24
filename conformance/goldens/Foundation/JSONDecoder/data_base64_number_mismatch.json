@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/data_base64_number_mismatch",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch String [Index 0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db958ab67b587fe2827fbe4b9c5f4efdeebeea61a1962a988d44050b9b513d84"
+}

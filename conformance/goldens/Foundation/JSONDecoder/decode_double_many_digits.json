@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_double_many_digits",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["0.1", "9007199254740992.0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bba0426afed9993cbc5b27afba2e3dffa29969af55fe64fd3225d125d41ce387"
+}

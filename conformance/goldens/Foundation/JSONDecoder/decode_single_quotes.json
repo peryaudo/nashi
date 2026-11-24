@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_single_quotes",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c12a46c6b7439deec2954dfa7eafcde88ecea4c2d2dcf840844432bcd2310ad3"
+}

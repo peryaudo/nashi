@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_strategy_set_get_millisecondsSince1970",
+  "records": [
+    {
+      "key": "strategy",
+      "kind": "value",
+      "value": "millisecondsSince1970"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c5a42178cb00efc08c2dad58bddb58d1890a716a9a2d8ca6793232380d03c74"
+}

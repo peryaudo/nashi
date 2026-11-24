@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_unquoted_string_value",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8add5ea38fb9ff9aa2c4cd4410f480ab3b8e788ec2d5b22765957682ad69d35"
+}

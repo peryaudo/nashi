@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_unquoted_keys",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["$beta_2=2", "alpha=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34a792e68e8af9ed78ff4788e4fd1f1b9e941be9baa8f9f171e3635da31c5557"
+}

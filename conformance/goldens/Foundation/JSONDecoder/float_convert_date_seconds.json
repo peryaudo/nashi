@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/float_convert_date_seconds",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["+Infinity"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2f0e4dd3014bc9dcdaf30dbe16f02816d51dd883afcbf1f4058b0ff67187b78"
+}

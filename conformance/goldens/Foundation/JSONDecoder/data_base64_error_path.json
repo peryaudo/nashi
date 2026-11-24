@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/data_base64_error_path",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted [blob]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3db6d5bc537ff8b9b3d0dba744d0cc5f6e9ce46392c17b77173483587110b4d"
+}

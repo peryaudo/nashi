@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_int64_bounds",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["-9223372036854775808", "9223372036854775807"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6b5b16ca75737533d8c0970de95226e0e7ab95b4d1af50d62fedd24a6b0f89f"
+}

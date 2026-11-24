@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/topLevel_json5_surrounding_whitespace_and_comment",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["a=1", "b=2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92756fc9c76f8a16fc48ee603f501e89d1ef412c9917e46c0df1f35a0d470666"
+}

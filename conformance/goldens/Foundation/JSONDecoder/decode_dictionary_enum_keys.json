@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_dictionary_enum_keys",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch Array<Any> []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ed2b85e0e2afc8f6f9096f662cb19bff703a11d9d4aad6a6bddf22bc9dcc41e"
+}

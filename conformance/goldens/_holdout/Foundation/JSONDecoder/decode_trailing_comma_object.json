@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_trailing_comma_object",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "001498c1852d14a203dd2b6b9b4502f34cdc6ae5fd3ca352140b4613fa89d6e8"
+}

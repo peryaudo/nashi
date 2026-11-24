@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/container_coding_path",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["rows", "Index 1", "cell"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07651cbd0a60524d9ea5d051519d8f92385a483b5903a56a1cdb1f951ae6f687"
+}

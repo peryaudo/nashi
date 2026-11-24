@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/data_base64_embedded_newline",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted [Index 0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1711f9f104c7f9c1af6d1c6aaacf7535d7eec9251b20437c7b1504741e1f1b7a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_whitespace_around",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5db654e5ee8ac626dad17bc4f7aea560e9e91d4c45215d122027f5a81b0f8ae5"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_line_comment",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fe44a1899566c40d00693e934b5a0fd90786d6ae35573fcc4510a685ff390c8"
+}

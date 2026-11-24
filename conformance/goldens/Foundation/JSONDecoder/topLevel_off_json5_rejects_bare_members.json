@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/topLevel_off_json5_rejects_bare_members",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68b5f969fd23970e5a2823d85573d96967691467a7d5172cbfe4628ef0f20bb5"
+}

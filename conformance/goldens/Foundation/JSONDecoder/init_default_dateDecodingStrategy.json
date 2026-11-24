@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/init_default_dateDecodingStrategy",
+  "records": [
+    {
+      "key": "strategy",
+      "kind": "value",
+      "value": "deferredToDate"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0baa7fb8891159367dc9287252ba1ade546a7ce93acfc6870886cc5810ac8a97"
+}

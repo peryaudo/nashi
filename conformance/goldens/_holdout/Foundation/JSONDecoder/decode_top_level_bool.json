@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_top_level_bool",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "012ccf2109c060c8319e0ce406048804ed3dc473cc286c1681e2431a94e9fd69"
+}

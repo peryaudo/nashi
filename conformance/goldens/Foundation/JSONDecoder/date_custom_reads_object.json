@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_custom_reads_object",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [183600.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62671cbdc15204354c527774f89cf6ffe15e2879aabf84aba6c7b3c1ba2ff694"
+}

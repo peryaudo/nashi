@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_iso8601_surrounding_space",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92adce3596f2244a784a2308acad7468c664b0776451707f6d32917d6aafa71f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_iso8601_number_mismatch",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch String [Index 0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f7cfe8324ed1c25b90d803d54e7ef47f32ca2eb61b958c34f76051400c76d56"
+}

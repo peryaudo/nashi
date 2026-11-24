@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/compile_init",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e98f802901e7f62dc8711c0776287d7d9531019567e6a93b5b707541278a8b9f"
+}

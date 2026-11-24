@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_custom_uppercased",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["n", "2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c7362520399c942d403c6d095eab138a707d6a6a6318077ea23cc05817c5527"
+}

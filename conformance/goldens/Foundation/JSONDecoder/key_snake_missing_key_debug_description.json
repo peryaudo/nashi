@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_snake_missing_key_debug_description",
+  "records": [
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "No value associated with key CodingKeys(stringValue: \"displayName\", intValue: nil) (\"displayName\")."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f21907171687a61ada9851704c070f416b853b5f35949fb9965fd488477ddfa6"
+}

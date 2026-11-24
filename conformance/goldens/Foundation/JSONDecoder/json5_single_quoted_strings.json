@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_single_quoted_strings",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["a=x", "b=y"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48c2031fb01aec0c8861a3e4c86732ecd9e755b8887b2dbcd6fb0fa870649d99"
+}

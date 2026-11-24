@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_plus_sign_int",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca71be5e3d7023f6387d454fb47e56fbce32858ff342eaf640d955fd931fa720"
+}

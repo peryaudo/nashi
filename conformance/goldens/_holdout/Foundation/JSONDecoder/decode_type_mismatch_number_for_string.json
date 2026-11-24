@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_type_mismatch_number_for_string",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch String [name]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "928b61da4a4529451409eeb48416d561adda9402c564c68ff5eee0351a376115"
+}

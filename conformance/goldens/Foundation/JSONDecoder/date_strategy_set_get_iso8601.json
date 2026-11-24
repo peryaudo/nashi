@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_strategy_set_get_iso8601",
+  "records": [
+    {
+      "key": "strategy",
+      "kind": "value",
+      "value": "iso8601"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6b58486168dda9658e379233d58ad70514b9627b4591d2f725975b19fedafea"
+}

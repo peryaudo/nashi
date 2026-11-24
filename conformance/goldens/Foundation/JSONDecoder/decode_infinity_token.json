@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_infinity_token",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04da904a1c3b624bb6df7d0e7da1e6300b42a55711e287add5fa1b811b9fa61f"
+}

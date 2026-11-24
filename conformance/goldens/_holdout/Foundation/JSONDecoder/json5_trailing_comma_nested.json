@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_trailing_comma_nested",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39f8c39466e2bbec4971e2303a054656ed3bd9c19ac086a0707ab19984ff7c17"
+}

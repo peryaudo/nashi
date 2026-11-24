@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_trailing_decimal_point",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [5.0, -2.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee266830884155cc849cf2d03fed9ded166e9215bf3e987924ad45e80a77386b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/data_deferred_out_of_range",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de27fe5f611f82b326c0913eab27e0563d4ab3f25c6846857fc3ac46cb8d4bfb"
+}

@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_string_escapes",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [
+        [97, 34, 98, 92, 99, 47, 100, 8, 12, 10, 13, 9]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5006d5d2c75c35f7310fdb89f5b9cb5c20374adcc7cfe008e73043825750a3e6"
+}

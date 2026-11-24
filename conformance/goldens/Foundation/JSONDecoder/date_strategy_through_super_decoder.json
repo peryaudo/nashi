@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_strategy_through_super_decoder",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": 60.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac1b708eb36c57274b0b69cb416d1b22e4e0c908bede65b7c48b06442a62628e"
+}

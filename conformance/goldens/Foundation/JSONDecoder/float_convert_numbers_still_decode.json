@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/float_convert_numbers_still_decode",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [1.5, "+Infinity", -2.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05f7935e23b10fb9ef6c58fc4537e19a3c7b86c3debe210afae3deb54ab7ddc9"
+}

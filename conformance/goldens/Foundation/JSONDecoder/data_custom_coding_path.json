@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/JSONDecoder/data_custom_coding_path",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [
+        [2, 0],
+        [2, 1]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "167a39c7039a676edbcfb50a285a9e54269c2db7c7ddb03cd2810f3a6b75e9b3"
+}

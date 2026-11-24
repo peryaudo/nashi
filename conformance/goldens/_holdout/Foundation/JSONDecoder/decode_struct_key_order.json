@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_struct_key_order",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["", -3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8632c6fb567e09a7e75af8eaf77ede3df9df0d2518953fb5b4f437a342c9506c"
+}

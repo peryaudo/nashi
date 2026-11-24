@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_infinity_as_float",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["+Infinity", "-Infinity"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9601af0de5d296c51218e4d13c2b7d5db668df64cafde8f1f4fcbce5f7e193a5"
+}

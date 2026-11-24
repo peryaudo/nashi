@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_uuid_string",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["E621E1F8-C36C-495A-93FC-0C247A3E6E5F"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbba89afd1a705fece96c929c05517feaeed3fd4e3af8e543a1e9670a73e88ab"
+}

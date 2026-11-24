@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/container_unkeyed_past_end",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "valueNotFound Int [Index 1]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e6e7f29ce3367dd43bf58c061ca8ced54150380c2178fa0d57d49da1090d998"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/compile_allowsJSON5",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5f08dbfc73d1a72f7e3a7911dd244b70342b8745f26cf2a0ed34ae40281dac6"
+}

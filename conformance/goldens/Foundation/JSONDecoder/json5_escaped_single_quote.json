@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_escaped_single_quote",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["it's"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2fe7aa29e84dc814298fc6a25a019f45b3871f24fbe0b34c65c456f50329e552"
+}

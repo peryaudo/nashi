@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_int_from_exponent",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [100]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9da8a10cf7bf1118ff455f5566b5a972a34760c5041f7bc7b45fe81926f0dfe8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_seconds_exponent",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [1000000000.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d069b350ceb5b094b491875942e855bb961be5fca44a221559a16a7e9b81b80"
+}

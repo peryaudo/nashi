@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_custom_inner_mismatch_in_array",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch Double [Index 1]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67a0e33f6ed1c7cf1eb8d97b2dc13108faa42eb3af9f5bfcf4edaef5f4bba14b"
+}

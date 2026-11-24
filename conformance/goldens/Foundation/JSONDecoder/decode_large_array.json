@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_large_array",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [2000, 2001000]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1036b695a9f612ddbdc84b889ceecf5d6c9b78158119ff63e33f3cedd527f4e0"
+}

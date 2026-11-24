@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_string_surrogate_pair",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [
+        [128512]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd4becf422de05f9e5d66c2548c0fb9821bd67ee1a605a1d824900ce9592a05e"
+}

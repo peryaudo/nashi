@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_leading_decimal_point",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f99594ebd121e5f1fd89b81865f08eb91ab0cead8f5b2c0252e0e1a4fdf3b762"
+}

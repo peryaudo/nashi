@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONDecoder/init_instances_independent_strategy",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "useDefaultKeys"
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": "convertFromSnakeCase"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab180e88b9d740146e9d7d60e19baed5c0ac752d2314cceb5cd6e28cc06233c9"
+}

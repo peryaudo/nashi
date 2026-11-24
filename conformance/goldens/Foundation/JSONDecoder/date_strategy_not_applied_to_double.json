@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_strategy_not_applied_to_double",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [60.0, 60.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97aa054b4cde76f003f1081e0851dd095556dced94c73e895f0230968be7365c"
+}

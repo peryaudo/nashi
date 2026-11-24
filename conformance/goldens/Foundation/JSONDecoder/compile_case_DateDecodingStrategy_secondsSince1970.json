@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/compile_case_DateDecodingStrategy_secondsSince1970",
+  "records": [
+    {
+      "key": "matched",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a903a1e8bcf0bb7de6c8633475444bafeeb9167993372d147ce72daa1bca615"
+}

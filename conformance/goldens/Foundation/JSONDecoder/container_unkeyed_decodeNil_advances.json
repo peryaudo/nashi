@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/container_unkeyed_decodeNil_advances",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["nil true", "index 1", "nil false", "index 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10b81648157dd2bb0f6513970e03b193a1f698141f42ca080b53040a1b6e43fa"
+}

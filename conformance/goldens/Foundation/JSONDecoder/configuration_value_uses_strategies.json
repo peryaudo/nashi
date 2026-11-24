@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/configuration_value_uses_strategies",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": 2.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39abb037d9e2bf8a6fdea5a2a449cbbc420583b395b1949b1a6aebfe932d245d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/float_convert_in_struct_and_optional",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["+Infinity", "-Infinity", 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9feb55737e715314de4671336b506a3aa30ab842106d14aa5e5e38e0bc46ea7"
+}

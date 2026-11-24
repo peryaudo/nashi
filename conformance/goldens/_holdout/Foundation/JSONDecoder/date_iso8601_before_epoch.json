@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_iso8601_before_epoch",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [-1.0, -2208988800.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c0a3b04d756cae340139b070b8f5119ad05f54e4405799e398e5ac4f53b0d1d"
+}

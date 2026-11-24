@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_extra_whitespace",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d50cd73c3c4c805006bb37a34352db901db6c0912d111016a97502d0894bfc50"
+}

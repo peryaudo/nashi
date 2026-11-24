@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_raw_tab_in_string",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eee0250f4f1ada55fef46391bb6876b293a30966edd8443dc43fa99d1db12fee"
+}

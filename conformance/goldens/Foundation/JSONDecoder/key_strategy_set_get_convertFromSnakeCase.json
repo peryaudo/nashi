@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_strategy_set_get_convertFromSnakeCase",
+  "records": [
+    {
+      "key": "strategy",
+      "kind": "value",
+      "value": "convertFromSnakeCase"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f0067128ad4357a3866739acbf271a217ee86fdf74000ee58480218ea07662a"
+}

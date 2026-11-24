@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_strategy_bypassed_by_direct_init",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [978307260.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0407b31779b7ff4dea4b580cce4f8ee981e8b41ccd25ad46d8b9c47330af263"
+}

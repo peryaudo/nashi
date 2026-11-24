@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_snake_single_letters",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["aBC", "xY"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "854270704b1afa201c29fa8e534685bda4b1ccb4fd65f9d20a10d3609be715e2"
+}

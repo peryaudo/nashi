@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_snake_repeated_underscore",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["aB", "oneTwo"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "693b5e34e8a75af430b4d496fbb104cbc4df5e08c1e370cdc098ab1e5efc08b0"
+}

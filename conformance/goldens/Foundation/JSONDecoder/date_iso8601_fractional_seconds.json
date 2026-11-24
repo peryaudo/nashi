@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_iso8601_fractional_seconds",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [1709210096.789]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a47d9d3cf8fb2b050670f06812c21818e4f2f92e571e689cde4fa07ab300511"
+}

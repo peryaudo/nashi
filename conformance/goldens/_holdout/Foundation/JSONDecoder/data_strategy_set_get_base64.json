@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/data_strategy_set_get_base64",
+  "records": [
+    {
+      "key": "strategy",
+      "kind": "value",
+      "value": "base64"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3942e7ac33fd2a21a2f2c90ca4df5a3d88835c4dbc73fdac877ecdf84750069b"
+}

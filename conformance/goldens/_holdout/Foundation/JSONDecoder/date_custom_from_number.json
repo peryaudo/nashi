@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_custom_from_number",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [172800.0, 3456000.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d50e453effabdb8a20b67ff14e9cb8ebc288566c9b2509d3633af52f5ef5fcea"
+}

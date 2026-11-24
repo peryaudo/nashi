@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/configuration_provider_invalid_json",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab13ecb04e64eea5d7737ef077c5ce907ae38cfda7fc187a288869dc67eee7a8"
+}

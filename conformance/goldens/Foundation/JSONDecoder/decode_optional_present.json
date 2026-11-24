@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_optional_present",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fc6e955b67b7ce25893a865a66d3d633b1b9826dc82992dde3986715666505d"
+}

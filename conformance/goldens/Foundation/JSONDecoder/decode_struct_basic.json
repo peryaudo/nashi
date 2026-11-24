@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_struct_basic",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["Pomelo", 12]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d23709268008acb7eeb209d33013e340d88a25578a565e414892b7909025141"
+}

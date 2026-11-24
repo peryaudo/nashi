@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_empty_object_to_dictionary",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86cf9ba2829a950d3f1fbe9406d84d26403c205829c662884baca73e86a141e8"
+}

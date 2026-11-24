@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_int64_overflow",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e2c6888cb4310f7c6582b9be0cba5d35e8ae06f6d7576d963308e1edafe2101"
+}

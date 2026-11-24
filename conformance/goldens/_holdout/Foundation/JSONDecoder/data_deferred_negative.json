@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/data_deferred_negative",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ade0fe2614200f5c4c823d7abcc1b0a43efd9c68e391fb37be56c33df4fe383"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONDecoder/userInfo_change_between_decodes",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "one"
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": "two"
+    },
+    {
+      "key": "third",
+      "kind": "value",
+      "value": "<none>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52cbc39a26b112130927fd738128753960b2c858fa1b9c7d366f20f561a7974d"
+}

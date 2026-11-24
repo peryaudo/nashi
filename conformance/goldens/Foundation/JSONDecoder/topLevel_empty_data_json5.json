@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/topLevel_empty_data_json5",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "edffca6b549421b213911be40d22d06bd18aa302c02f036e141082fb813492bb"
+}

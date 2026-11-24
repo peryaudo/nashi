@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_string_from_bool",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch String [Index 0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59fac802985851d889cf47bea69d3ef5477f74600279535d81354e4cf8d90d15"
+}

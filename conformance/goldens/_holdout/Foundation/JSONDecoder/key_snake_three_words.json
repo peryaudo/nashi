@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_snake_three_words",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["g", "s"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "505642a3c1ac6dd06bca64a81670f1e58302154b47d97945eb57ef6ff6bc9324"
+}

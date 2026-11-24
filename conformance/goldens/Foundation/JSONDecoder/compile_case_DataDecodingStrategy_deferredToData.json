@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/compile_case_DataDecodingStrategy_deferredToData",
+  "records": [
+    {
+      "key": "matched",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "355daf3b7aa4e255afc9deb30b277785ff5114dd001a969afa539da2fa3faa19"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_day_only",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [946598400.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b870b1018480fdfb4bb5e224b7a13f8b8b72b6ac70d6fbb0e132c33ffb84491a"
+}

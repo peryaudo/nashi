@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/JSONDecoder/key_snake_non_ascii",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [
+        [99, 97, 102, 233, 201, 116, 233],
+        [103, 114, 111, 223, 83, 115, 120]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c56d6acfdf285c1c776fe03fddb8e22cbb272b6eca205000fec5df6051fa7c3e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_decimal_many_digits",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["1234567890.0987654321", "0.30000000000000004"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c53b3b2c938db7ef84c404953cbad6b5180c528ee40606a165cddf0576b76fd6"
+}

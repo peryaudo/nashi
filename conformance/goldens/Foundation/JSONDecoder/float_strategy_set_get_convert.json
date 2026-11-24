@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/float_strategy_set_get_convert",
+  "records": [
+    {
+      "key": "strategy",
+      "kind": "value",
+      "value": "convertFromString a b c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55960ddd413344a0e91ee56bd21df6924e67ae3ea4bec9a57345e1bbc29de643"
+}

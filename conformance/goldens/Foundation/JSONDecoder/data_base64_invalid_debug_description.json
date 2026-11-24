@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/data_base64_invalid_debug_description",
+  "records": [
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "Encountered Data is not valid Base64."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d30f2fb2591ccf772d14ebc013e40d77fc21f91f1ada8846d9ca346995ca74e5"
+}

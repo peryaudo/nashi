@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/configuration_provider_type_mismatch",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch Int [amount]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b318bd12d7ca9f1d6fb52980f947f47112d555430b16a16027ddc4a3521e270"
+}

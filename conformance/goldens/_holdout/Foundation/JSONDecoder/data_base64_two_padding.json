@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/JSONDecoder/data_base64_two_padding",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [
+        [97],
+        [97, 98]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e14b63f443743b44dd871b99c98968682cda34dbfb3aa13dd08cc803137ca3df"
+}

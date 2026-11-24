@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_iso8601_basic",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [1709210096.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb6a152c09bf80c97550e79cbe3123e973a804d5bf6827c823aaeae427fe93ef"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/data_deferred_string_mismatch",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch Array<Any> [Index 0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8803a6aa710010c3ccf79bf9342ac1b631cfccef72b9b23c2f0eb3509e2f02f9"
+}

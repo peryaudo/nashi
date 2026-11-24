@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_unterminated_block_comment",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e843e41d47c1b8334ae511d8c5a76325411d477743950b14d5c055979327b1d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/init_default_allowsJSON5",
+  "records": [
+    {
+      "key": "allowsJSON5",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc7202c9147bfaa30fba0893ebe88e4255341a43a087daabea406857c2bd73fe"
+}

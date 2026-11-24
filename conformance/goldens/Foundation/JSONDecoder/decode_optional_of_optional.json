@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_optional_of_optional",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["outer nil", "value"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a18de1cbabbba53585640e83fcb28459f38d58084e8648b4f59061e6a7c58143"
+}

@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_string_unicode_escape_uppercase_hex",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [
+        [233, 223]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c2ade496f0b086e66602515c563e21a73f5ef6891ead9f70b54bb49e3d5de7f"
+}

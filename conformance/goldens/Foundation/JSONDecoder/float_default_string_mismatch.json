@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/float_default_string_mismatch",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch Double [Index 0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5757c1c42a3b0deceaadc4091491a65eebef894077558c1736f84639edaeac84"
+}

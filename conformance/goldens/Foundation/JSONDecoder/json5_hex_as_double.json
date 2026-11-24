@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_hex_as_double",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [16.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a909728a24315c5804ba9b342bd8f8f1e7ab5e9a02db29bdb3d1b60c6b60171"
+}

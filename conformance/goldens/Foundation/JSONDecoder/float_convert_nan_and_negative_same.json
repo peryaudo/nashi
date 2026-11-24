@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/float_convert_nan_and_negative_same",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["-Infinity"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "764f8d0b10d7d447b2baf4ffa9ae48e45d942101f88b56f92e197f1f699c19dd"
+}

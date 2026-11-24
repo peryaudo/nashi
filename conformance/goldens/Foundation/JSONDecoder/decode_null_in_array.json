@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_null_in_array",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "valueNotFound Int [Index 1]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9f74e26346b03d4464c64e574b3a4c725e90b032b76776eab1e07765e446b15"
+}

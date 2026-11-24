@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_block_comment_between_key_and_value",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fb6d8c68ee03cc5c4ff0f8083c6ff592936f89ed51aaf9f72ea1ca9d93e0531"
+}

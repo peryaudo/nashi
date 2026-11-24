@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/topLevel_json5_nested_values",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63d4749c7b2b0998bdf2d645d87f22c1ea3735af90365aa7fef7a108812b5e8f"
+}

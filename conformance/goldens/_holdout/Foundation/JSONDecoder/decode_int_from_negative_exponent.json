@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_int_from_negative_exponent",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [15]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40d322872efbc10911e6c56b18d204ed5231e7ad872eb9f9490a0d51437e10c9"
+}

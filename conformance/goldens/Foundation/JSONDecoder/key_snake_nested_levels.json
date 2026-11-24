@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_snake_nested_levels",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c446e39f1fd526f4089235f1c072153b89374667b85cb2b8f1354162f1a0385f"
+}

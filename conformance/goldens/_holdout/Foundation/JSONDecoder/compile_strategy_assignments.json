@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/compile_strategy_assignments",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82cd146e7b78cddff6fba12d3883697382567fba31ed1682d72296c036fa5e55"
+}

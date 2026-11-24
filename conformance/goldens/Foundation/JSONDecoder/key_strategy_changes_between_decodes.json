@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONDecoder/key_strategy_changes_between_decodes",
+  "records": [
+    {
+      "key": "snake",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "default",
+      "kind": "value",
+      "value": "keyNotFound userId []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22a60daadf45e2a193c0303b751b52a5ca070dc32fba2193fc959b7c8b6171be"
+}

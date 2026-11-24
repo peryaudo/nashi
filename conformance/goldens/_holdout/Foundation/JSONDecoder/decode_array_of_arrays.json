@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_array_of_arrays",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [
+        [1, 2],
+        [],
+        [3]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87733523ae9277f50f2c5ce00d01ac61f3d7dd123ecc1c12ebc8a5a92cb7b306"
+}

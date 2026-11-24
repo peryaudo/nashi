@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/compile_case_KeyDecodingStrategy_useDefaultKeys",
+  "records": [
+    {
+      "key": "matched",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16c67dbe47cfade320ab652d70f023f6d95926981514400d7c561456830e3b89"
+}

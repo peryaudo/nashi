@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/compile_conforms_sendable_NonConformingFloatDecodingStrategy",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4ca98e26ce42f64682d907111e9d71b2209444eff91db5192301c7c9fed6cba"
+}

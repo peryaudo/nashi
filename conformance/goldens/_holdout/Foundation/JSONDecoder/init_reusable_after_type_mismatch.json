@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONDecoder/init_reusable_after_type_mismatch",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "typeMismatch String [Index 0]"
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["yes"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8634069ad4c9e5c9266509e5f4c9b494ac7144bb4619db7a5e48c0156993490c"
+}

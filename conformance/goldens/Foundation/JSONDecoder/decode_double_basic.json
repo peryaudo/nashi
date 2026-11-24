@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_double_basic",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["0.1", "-2.5", "3.0", "0.001"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ae16fc5ee73103790d8429af90ae1c6f1ca3552fa601f72f18ce9f55451b0c6"
+}

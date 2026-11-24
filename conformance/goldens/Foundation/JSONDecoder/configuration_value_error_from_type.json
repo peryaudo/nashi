@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/configuration_value_error_from_type",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "other error Refusal"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "725a06563e107890f015940e47f378869a575de818209378b9fda0856d6aab29"
+}

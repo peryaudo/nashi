@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/init_default_assumesTopLevelDictionary",
+  "records": [
+    {
+      "key": "assumesTopLevelDictionary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "317b07e5c1913cd1fc4ff41b27ed01f320c77ce03855d3d6bd250edfd5b74e59"
+}

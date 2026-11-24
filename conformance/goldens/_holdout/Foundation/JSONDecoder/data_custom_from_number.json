@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/JSONDecoder/data_custom_from_number",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [
+        [7, 7, 7],
+        []
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a84425d5a672f8a871e5084fd209d7bfc09eb227d530e99228852586a5db0f3"
+}

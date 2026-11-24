@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_missing_key_in_dictionary_path",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "keyNotFound name [right]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e129332d97d9aafcf990e365f100fe4d734d4c35ac0807ed2a276ba7e5ba6bb5"
+}

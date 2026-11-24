@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/float_strategy_set_get_convert_empty_names",
+  "records": [
+    {
+      "key": "strategy",
+      "kind": "value",
+      "value": "convertFromString  - N"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec88f901bb1812fab0a096de99886c408fc77f1276938fea4c90d0c6d477a1dd"
+}

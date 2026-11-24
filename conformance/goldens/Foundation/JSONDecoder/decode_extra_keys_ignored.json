@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_extra_keys_ignored",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["x", 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87a9760ed4c040fd070fb4d29bdfa0888eb86880ba75169566862e36b01cae5b"
+}

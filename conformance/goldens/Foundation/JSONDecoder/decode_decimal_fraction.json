@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_decimal_fraction",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["0.1", "3.14159", "100"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a1ea056f0580e7dd237d4186f25cff250f7b1379b71d33f4ca1160a8f7ab67b"
+}

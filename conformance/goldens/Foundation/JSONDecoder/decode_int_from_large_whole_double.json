@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_int_from_large_whole_double",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["1000000000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6fd8ff40d6fb2ff2f1b2103472dc706622126ecf7560e5a2603615325ced403f"
+}

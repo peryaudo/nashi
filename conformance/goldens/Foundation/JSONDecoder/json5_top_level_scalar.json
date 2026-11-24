@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_top_level_scalar",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "text"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2e41dd003932dbbd296f71d1f529e2b9e25b5815dca50430d55c7415b4cab92"
+}

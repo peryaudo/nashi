@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/topLevel_standard_unquoted_key_rejected",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2b4542eb68a20994d77ca15ae1b597917e854a6dd61f39958937d39cf52c955"
+}

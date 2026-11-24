@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/compile_case_NonConformingFloatDecodingStrategy_throw",
+  "records": [
+    {
+      "key": "matched",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8949c231ab4725d25b6cbd8c7b8dd87f7ded53ebea68ded47e4b03acd78310ee"
+}

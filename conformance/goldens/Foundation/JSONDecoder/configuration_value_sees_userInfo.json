@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/configuration_value_sees_userInfo",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "given m 0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51a37701681ab847497e4a575122e60e606fe205cec189b47c3173598b21cc35"
+}

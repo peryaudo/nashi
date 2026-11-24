@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_unquoted_keys_with_snake_strategy",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["user_id"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12622fb8934db0825836e1a830dfc16c1d20346d2b83f70de0280548e2eb2ddb"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONDecoder/init_reusable_after_error",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dafaf7ce91dde535f1d056be8de30fa239270a6c20f122d48b3c2149ecd26208"
+}

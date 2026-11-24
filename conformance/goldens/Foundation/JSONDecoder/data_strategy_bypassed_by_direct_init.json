@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/JSONDecoder/data_strategy_bypassed_by_direct_init",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [
+        [1, 2]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "276b9ea9cb59b75479af6fbf9db59681ffd8c6eb6cbc43e736698eb1a4869cca"
+}

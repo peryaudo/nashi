@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_value_not_found_debug_description",
+  "records": [
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "Cannot get value of type Int -- found null value instead"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3bb55abbf3fa4a6aeda79334ec7a42f6ccdfa6905a238c31082dc85b44f33a9"
+}

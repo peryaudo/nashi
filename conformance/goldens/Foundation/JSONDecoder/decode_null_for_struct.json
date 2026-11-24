@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_null_for_struct",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "valueNotFound Dictionary<String, Any> [inner]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d616f6203d610ea27222bda2a296e2b07c1c8a877ccc2261dce858f135d1def"
+}

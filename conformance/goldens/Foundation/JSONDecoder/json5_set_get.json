@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONDecoder/json5_set_get",
+  "records": [
+    {
+      "key": "on",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "off",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46218021b8daa546fa109a07025306c69f23a8cf3d4e5d4497b196d8ab896c1c"
+}

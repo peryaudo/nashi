@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_two_top_level_numbers",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d2aa9374607c190b116a47721fe222fd289183896f9b9c689c20d7051d25ddb"
+}

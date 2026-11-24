@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_custom_missing_key_error",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "keyNotFound name []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3aee8ced216eb2b8941abbe341f37aa88b681aae9ab734ff6e5f308773b3b96"
+}

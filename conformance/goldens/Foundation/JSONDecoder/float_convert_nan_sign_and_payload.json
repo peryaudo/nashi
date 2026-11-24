@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/JSONDecoder/float_convert_nan_sign_and_payload",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [
+        [true, false, false]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "932b0e1caff0d3c19d16f45101cc40f25bfb3646274aa03e1f9b0c1788508f6c"
+}
