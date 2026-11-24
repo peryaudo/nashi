@@ -14,6 +14,7 @@ struct FileFacts {
     var typeReferences: [ScopedName: Int] = [:]
     /// Keys are `Type.member`, with the type as written, or `.member` when the receiver is a value.
     var memberReferences: [ScopedName: Int] = [:]
+    /// Types declared at the top level of the file, not those local to a body of code.
     var topLevelTypes: Set<String> = []
     /// Type names (and generic parameters) declared directly inside the type named by the key.
     var nestedTypes: [String: Set<String>] = [:]
@@ -113,6 +114,53 @@ private func isOverride(_ modifiers: DeclModifierListSyntax) -> Bool {
     modifiers.contains { $0.name.tokenKind == .keyword(.override) }
 }
 
+private func declaredTypeName(_ declaration: DeclSyntax) -> TokenSyntax? {
+    if let node = declaration.as(ClassDeclSyntax.self) { return node.name }
+    if let node = declaration.as(StructDeclSyntax.self) { return node.name }
+    if let node = declaration.as(EnumDeclSyntax.self) { return node.name }
+    if let node = declaration.as(ActorDeclSyntax.self) { return node.name }
+    if let node = declaration.as(ProtocolDeclSyntax.self) { return node.name }
+    if let node = declaration.as(TypeAliasDeclSyntax.self) { return node.name }
+    if let node = declaration.as(AssociatedTypeDeclSyntax.self) { return node.name }
+    return nil
+}
+
+/// Adds the names of the types `declaration` declares in the scope it stands in: its own, or
+/// those of every branch when it is an `#if`.
+private func addTypeNames(of declaration: DeclSyntax, to names: inout Set<String>) {
+    if let name = declaredTypeName(declaration).flatMap({ identifier($0) }) {
+        names.insert(name)
+    }
+    guard let configuration = declaration.as(IfConfigDeclSyntax.self) else {
+        return
+    }
+    for clause in configuration.clauses {
+        switch clause.elements {
+        case .statements(let statements): names.formUnion(typeNames(declaredIn: statements))
+        case .decls(let members): names.formUnion(typeNames(declaredIn: members))
+        default: break
+        }
+    }
+}
+
+private func typeNames(declaredIn statements: CodeBlockItemListSyntax) -> Set<String> {
+    var names: Set<String> = []
+    for statement in statements {
+        if case .decl(let declaration) = statement.item {
+            addTypeNames(of: declaration, to: &names)
+        }
+    }
+    return names
+}
+
+private func typeNames(declaredIn members: MemberBlockItemListSyntax) -> Set<String> {
+    var names: Set<String> = []
+    for member in members {
+        addTypeNames(of: member.decl, to: &names)
+    }
+    return names
+}
+
 /// Finds `os(iOS)` and `canImport(UIKit)` in the condition of one `#if` or `#elseif`.
 private final class ConditionScan: SyntaxVisitor {
     var osIOS = false
@@ -138,7 +186,13 @@ private final class Collector: SyntaxVisitor {
     var facts = FileFacts()
     private var enclosingTypes: [[String]] = []
     private var context: [String] = []
+    /// Names that stand for no framework type where they are in scope: generic parameters, and
+    /// the types declared in a body of code or in an extension of a type without a name.
     private var genericScopes: [Set<String>] = []
+    /// How many bodies of code and extensions of unnamed types enclose the node being visited.
+    /// A type declared inside one is known only there, never to the rest of the app.
+    private var localDepth = 0
+    private var memberBlockIsLocal: [Bool] = []
 
     // MARK: scopes
 
@@ -160,6 +214,9 @@ private final class Collector: SyntaxVisitor {
         guard let name = identifier(token) else {
             return nil
         }
+        if localDepth > 0 {
+            return name
+        }
         if let parent = enclosingTypes.last(where: { !$0.isEmpty })?.last {
             facts.nestedTypes[parent, default: []].insert(name)
         } else {
@@ -170,11 +227,64 @@ private final class Collector: SyntaxVisitor {
 
     private func enterType(_ token: TokenSyntax, _ generics: GenericParameterClauseSyntax?) -> SyntaxVisitorContinueKind {
         let name = declareType(token)
-        if let name {
-            facts.nestedTypes[name, default: []].formUnion(genericNames(generics))
+        if localDepth > 0 {
+            genericScopes.append(genericNames(generics))
+            pushTypes([])
+        } else {
+            if let name {
+                facts.nestedTypes[name, default: []].formUnion(genericNames(generics))
+            }
+            genericScopes.append([])
+            pushTypes(name.map { [$0] } ?? [])
         }
-        pushTypes(name.map { [$0] } ?? [])
         return .visitChildren
+    }
+
+    private func leaveType() {
+        popTypes()
+        genericScopes.removeLast()
+    }
+
+    /// Whether `node` is a scope of its own; the statements of the file and of an `#if` branch
+    /// belong to the scope around them.
+    private func isLocalScope(_ node: CodeBlockItemListSyntax) -> Bool {
+        guard let parent = node.parent else {
+            return false
+        }
+        return !parent.is(SourceFileSyntax.self) && !parent.is(IfConfigClauseSyntax.self)
+    }
+
+    override func visit(_ node: CodeBlockItemListSyntax) -> SyntaxVisitorContinueKind {
+        if isLocalScope(node) {
+            genericScopes.append(typeNames(declaredIn: node))
+            localDepth += 1
+        }
+        return .visitChildren
+    }
+
+    override func visitPost(_ node: CodeBlockItemListSyntax) {
+        if isLocalScope(node) {
+            genericScopes.removeLast()
+            localDepth -= 1
+        }
+    }
+
+    override func visit(_ node: MemberBlockSyntax) -> SyntaxVisitorContinueKind {
+        let unnamed = node.parent?.as(ExtensionDeclSyntax.self).map { typePath($0.extendedType) == nil } ?? false
+        let local = localDepth > 0 || unnamed
+        memberBlockIsLocal.append(local)
+        if local {
+            genericScopes.append(typeNames(declaredIn: node.members))
+            localDepth += 1
+        }
+        return .visitChildren
+    }
+
+    override func visitPost(_ node: MemberBlockSyntax) {
+        if memberBlockIsLocal.removeLast() {
+            genericScopes.removeLast()
+            localDepth -= 1
+        }
     }
 
     private func isMember(_ node: some DeclSyntaxProtocol) -> Bool {
@@ -198,15 +308,15 @@ private final class Collector: SyntaxVisitor {
     // MARK: declarations
 
     override func visit(_ node: ClassDeclSyntax) -> SyntaxVisitorContinueKind { enterType(node.name, node.genericParameterClause) }
-    override func visitPost(_ node: ClassDeclSyntax) { popTypes() }
+    override func visitPost(_ node: ClassDeclSyntax) { leaveType() }
     override func visit(_ node: StructDeclSyntax) -> SyntaxVisitorContinueKind { enterType(node.name, node.genericParameterClause) }
-    override func visitPost(_ node: StructDeclSyntax) { popTypes() }
+    override func visitPost(_ node: StructDeclSyntax) { leaveType() }
     override func visit(_ node: EnumDeclSyntax) -> SyntaxVisitorContinueKind { enterType(node.name, node.genericParameterClause) }
-    override func visitPost(_ node: EnumDeclSyntax) { popTypes() }
+    override func visitPost(_ node: EnumDeclSyntax) { leaveType() }
     override func visit(_ node: ActorDeclSyntax) -> SyntaxVisitorContinueKind { enterType(node.name, node.genericParameterClause) }
-    override func visitPost(_ node: ActorDeclSyntax) { popTypes() }
+    override func visitPost(_ node: ActorDeclSyntax) { leaveType() }
     override func visit(_ node: ProtocolDeclSyntax) -> SyntaxVisitorContinueKind { enterType(node.name, nil) }
-    override func visitPost(_ node: ProtocolDeclSyntax) { popTypes() }
+    override func visitPost(_ node: ProtocolDeclSyntax) { leaveType() }
 
     override func visit(_ node: ExtensionDeclSyntax) -> SyntaxVisitorContinueKind {
         pushTypes(typePath(node.extendedType)?.split(separator: ".").map(String.init) ?? [])

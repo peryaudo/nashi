@@ -52,7 +52,10 @@ names, so every count is a count of what is written:
   initializer (`UIView.init(frame:)`). Key-path components count as `.member`.
 - **An app's own declarations:** a reference whose first name is a type the app declares at the
   top level of any of its files, or a type nested in a type that encloses the reference, is left
-  out for that app. Members cannot be attributed, so `.member` rows are kept, and the last column
+  out for that app. A type declared inside a body of code (a function, a closure, an accessor, a
+  `case`), inside such a local type, or inside an extension of a type that has no dotted name
+  (`extension [Int]`) hides its name only for the references within that body or extension; the
+  same name anywhere else in the app is counted. Members cannot be attributed, so `.member` rows are kept, and the last column
   of the member table says how many apps declare a member of that name themselves (overrides do
   not count as declaring).
 
