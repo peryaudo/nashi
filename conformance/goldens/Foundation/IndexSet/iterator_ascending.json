@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/iterator_ascending",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [2, 3, 7, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "842b47f56ef68fe5e5f8ecfb5b1a714fe6bd6ec23db87e490ce89943cc267924"
+}

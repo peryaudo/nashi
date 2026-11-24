@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/init_rangeset_basic",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [1, 2, 3, 7, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01480d6e2ead856dd407383320ca578836ecfe45e96e4af5be6ca2899218f7e7"
+}

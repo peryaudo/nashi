@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/IndexSet/range_view_snapshot",
+  "records": [
+    {
+      "key": "view",
+      "kind": "value",
+      "value": [
+        [1, 5],
+        [7, 10],
+        [13, 14]
+      ]
+    },
+    {
+      "key": "set",
+      "kind": "value",
+      "value": [
+        [1, 10],
+        [13, 14]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a62d9c845bbdd643c5e446161cff7477ce79f8211fa341106ba8fcfd641be9f1"
+}

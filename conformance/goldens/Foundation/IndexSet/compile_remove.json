@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/compile_remove",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "403bc3ad49e2ae4eb221580e0c593b53158f8173bc1555fad390f6b6006ef75b"
+}

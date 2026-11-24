@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/insert_zero",
+  "records": [
+    {
+      "key": "inserted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [0, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b82a514df358690ddde655a4be0e9aa78b500d1f3c92457dc53903ab18bb452c"
+}

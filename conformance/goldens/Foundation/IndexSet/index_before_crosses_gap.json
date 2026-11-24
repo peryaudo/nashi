@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/index_before_crosses_gap",
+  "records": [
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "previousRange",
+      "kind": "value",
+      "value": 9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cef99c946f1300355c506502824179b8018b24cba284c05da13928f2b6e177eb"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/range_view_last_element",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [13, 14]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb8f99ea1282e0bb4f0ec08d6e01afbb8c4b9c2a86b8e67ecce4573e79e9683c"
+}

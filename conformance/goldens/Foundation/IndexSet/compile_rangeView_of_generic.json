@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/compile_rangeView_of_generic",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf2d4bfa7ac5a0b56cb0f8b5f4fd0140e6ff383e5102e7f72f18faa1ad8d04cd"
+}

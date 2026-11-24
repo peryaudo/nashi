@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexSet/range_view_of_generic_partial_through",
+  "records": [
+    {
+      "key": "through2",
+      "kind": "value",
+      "value": [
+        [1, 3]
+      ]
+    },
+    {
+      "key": "upTo8",
+      "kind": "value",
+      "value": [
+        [1, 5],
+        [7, 8]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85766559df767855fee32a6dbf687e4182bf0b34efd1ca5d6efbd134c2dd743a"
+}

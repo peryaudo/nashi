@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexSet/remove_all_basic",
+  "records": [
+    {
+      "key": "isEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1068a708e0cd5d9364c9354c402275da0deb6f83e3ddf23588c58c04f5b6dd0a"
+}

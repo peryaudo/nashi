@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/range_view_rebuilds_set",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2454b613faddcf6bcb060d9d1803b5b2f59b3478932a8d4512573f2ce39188e"
+}

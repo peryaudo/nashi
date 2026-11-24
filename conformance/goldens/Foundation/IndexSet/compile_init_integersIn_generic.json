@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/compile_init_integersIn_generic",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "287b627e61b360c68f5770f87582eee8ece271bff18be087bfa632cb1f310596"
+}

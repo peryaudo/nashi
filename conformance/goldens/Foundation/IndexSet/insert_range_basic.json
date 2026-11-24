@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/insert_range_basic",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [1, 5, 6, 7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c3746d9179fe11386daa4917cb0c398d55d30d76a75be7fff0c62ba067a0478"
+}

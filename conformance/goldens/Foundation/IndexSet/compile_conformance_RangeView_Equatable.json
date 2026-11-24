@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/compile_conformance_RangeView_Equatable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2d76944a7cf4c242bd3294f8da7428908c66ae163ca9ab5a6f44c9a5f0e6bd4"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/IndexSet/element_largest_valid",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "isTop",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "containsBelow",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c44af60932a8211fdbd6b46245a7aa5df55e38f720c137c5e502a3a853a738b"
+}

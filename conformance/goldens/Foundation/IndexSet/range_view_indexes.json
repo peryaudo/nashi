@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/range_view_indexes",
+  "records": [
+    {
+      "key": "startIndex",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "endIndex",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7310bb5a4c3d5d0e9e9a0965a136bfebeb2125581db644f35a321b5d028cafe6"
+}

@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/IndexSet/init_integer_range_view",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [5, 6]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ec333b7c29eadce3667a66bcc53f3230a3a0d54d1580093d92aa854ff69dde2"
+}

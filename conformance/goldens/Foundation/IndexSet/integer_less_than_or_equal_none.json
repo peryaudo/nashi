@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/integer_less_than_or_equal_none",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emptySet",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1f47fb319e743070b448107bd65be0f9b26d038200aafd2ce10479325fe6d05"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/hashable_equal_sets",
+  "records": [
+    {
+      "key": "hashesEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9821cd562854054b76f7802b057aee00b4ce9f1250fc13af21a069af7b21e080"
+}

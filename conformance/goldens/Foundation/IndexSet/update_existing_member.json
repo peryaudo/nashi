@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/update_existing_member",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4318df41cc42c655f0b854b6e4188a04b003d5b89cacda9ae9a544f32f3bf031"
+}

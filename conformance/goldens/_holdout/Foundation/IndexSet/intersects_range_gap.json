@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexSet/intersects_range_gap",
+  "records": [
+    {
+      "key": "gap",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "past",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2cbef3c746bbbe0c4575da5f77a7fc54c038727619377d4559f6bfd8ebd5696"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/index_after_reaches_end",
+  "records": [
+    {
+      "key": "isEnd",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3165faf61cbec47da62cf39a1b7ecf4648b4e1c6e0c078405cf5595cf1bf128"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/last_empty",
+  "records": [
+    {
+      "key": "last",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5ae0f79ca854ba42dc549d3af41499bce0b550a228a3e8b5ec6cb45976c470b"
+}

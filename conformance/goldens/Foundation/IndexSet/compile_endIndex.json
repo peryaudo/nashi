@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/compile_endIndex",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d580bc6d4a0cc483cd9f08da10f0d19e86d995e5455aa2579927b09ba7d8e9f"
+}

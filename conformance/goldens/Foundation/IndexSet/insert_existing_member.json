@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexSet/insert_existing_member",
+  "records": [
+    {
+      "key": "inserted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "memberAfterInsert",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70498631c3c933237a04df8b0213bb7f2c3d799eeac1b46a21ef369b2011291d"
+}

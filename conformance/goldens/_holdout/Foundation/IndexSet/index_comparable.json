@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/IndexSet/index_comparable",
+  "records": [
+    {
+      "key": "aLessB",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bLessC",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cLessA",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "maxIsC",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bEqualsB",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f456d741be77082f9c6fd0d52ae22415f7a8c23d74fb0d7a3132c42d390bcec"
+}

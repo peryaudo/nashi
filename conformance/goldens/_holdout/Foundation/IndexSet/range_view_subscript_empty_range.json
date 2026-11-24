@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/range_view_subscript_empty_range",
+  "records": [
+    {
+      "key": "isEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d252dfc68745b2fcc3c4e3e61c7de77ff989383c89162b3321aed4ae811cad9"
+}

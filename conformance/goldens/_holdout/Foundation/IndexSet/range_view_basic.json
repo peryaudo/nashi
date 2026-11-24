@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/IndexSet/range_view_basic",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [1, 5],
+        [7, 10],
+        [13, 14]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d36aa3caa4b02d2b2e299eae3a1f7886688f9f3e70d2910e682f884614aeee66"
+}

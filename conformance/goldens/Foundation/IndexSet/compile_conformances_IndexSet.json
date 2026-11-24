@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/compile_conformances_IndexSet",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f04639aed5f9b50a92c371def5eaf871a8f8efb18cf375ce971d408703185092"
+}

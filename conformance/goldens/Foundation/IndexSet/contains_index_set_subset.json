@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/contains_index_set_subset",
+  "records": [
+    {
+      "key": "subset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "oneMissing",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7dd5a6ba44e6bd0eed8b7f8ab0bb8ad603be4e9d184f511cc03164532c9dca02"
+}
