@@ -9999,6 +9999,2384 @@
       "url": "https://developer.apple.com/documentation/swift/string/init(format:locale:arguments:)",
       "area": "Foundation/String",
       "compileProbe": "Foundation/String/compile_init_format_locale_arguments"
+    },
+    {
+      "name": "NumberFormatter",
+      "kind": "class",
+      "declaration": "class NumberFormatter",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_type"
+    },
+    {
+      "name": "NSNumber",
+      "kind": "class",
+      "declaration": "class NSNumber",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsnumber",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_class_nsnumber",
+      "membersTranscribed": false
+    },
+    {
+      "name": "NSDecimalNumber",
+      "kind": "class",
+      "declaration": "class NSDecimalNumber",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_class_nsdecimalnumber",
+      "membersTranscribed": false
+    },
+    {
+      "name": "NumberFormatter:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conforms_cvararg"
+    },
+    {
+      "name": "NumberFormatter:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conforms_customdebugstringconvertible"
+    },
+    {
+      "name": "NumberFormatter:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conforms_customstringconvertible"
+    },
+    {
+      "name": "NumberFormatter:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conforms_equatable"
+    },
+    {
+      "name": "NumberFormatter:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conforms_hashable"
+    },
+    {
+      "name": "NumberFormatter:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conforms_nscoding"
+    },
+    {
+      "name": "NumberFormatter:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter : NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conforms_nscopying"
+    },
+    {
+      "name": "NumberFormatter:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conforms_nsobjectprotocol"
+    },
+    {
+      "name": "NumberFormatter:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conforms_sendable"
+    },
+    {
+      "name": "NumberFormatter:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conforms_sendablemetatype"
+    },
+    {
+      "name": "NumberFormatter.formatterBehavior",
+      "kind": "property",
+      "declaration": "var formatterBehavior: NumberFormatter.Behavior { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/formatterbehavior",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_formatterBehavior"
+    },
+    {
+      "name": "NumberFormatter.setDefaultFormatterBehavior(_:)",
+      "kind": "method",
+      "declaration": "class func setDefaultFormatterBehavior(_ behavior: NumberFormatter.Behavior)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/setdefaultformatterbehavior(_:)",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_setDefaultFormatterBehavior"
+    },
+    {
+      "name": "NumberFormatter.defaultFormatterBehavior()",
+      "kind": "method",
+      "declaration": "class func defaultFormatterBehavior() -> NumberFormatter.Behavior",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/defaultformatterbehavior()",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_defaultFormatterBehavior"
+    },
+    {
+      "name": "NumberFormatter.numberStyle",
+      "kind": "property",
+      "declaration": "var numberStyle: NumberFormatter.Style { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/numberstyle",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_numberStyle"
+    },
+    {
+      "name": "NumberFormatter.generatesDecimalNumbers",
+      "kind": "property",
+      "declaration": "var generatesDecimalNumbers: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/generatesdecimalnumbers",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_generatesDecimalNumbers"
+    },
+    {
+      "name": "NumberFormatter.getObjectValue(_:for:range:)",
+      "kind": "method",
+      "declaration": "func getObjectValue(_ obj: AutoreleasingUnsafeMutablePointer<AnyObject?>?, for string: String, range rangep: UnsafeMutablePointer<NSRange>?) throws",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/getobjectvalue(_:for:range:)",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_getObjectValue_for_range"
+    },
+    {
+      "name": "NumberFormatter.number(from:)",
+      "kind": "method",
+      "declaration": "func number(from string: String) -> NSNumber?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/number(from:)",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_number_from"
+    },
+    {
+      "name": "NumberFormatter.string(from:)",
+      "kind": "method",
+      "declaration": "func string(from number: NSNumber) -> String?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/string(from:)",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_string_from"
+    },
+    {
+      "name": "NumberFormatter.localizedString(from:number:)",
+      "kind": "method",
+      "declaration": "class func localizedString(from num: NSNumber, number nstyle: NumberFormatter.Style) -> String",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/localizedstring(from:number:)",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_localizedString_from_number"
+    },
+    {
+      "name": "NumberFormatter.locale",
+      "kind": "property",
+      "declaration": "var locale: Locale! { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/locale",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_locale"
+    },
+    {
+      "name": "NumberFormatter.roundingIncrement",
+      "kind": "property",
+      "declaration": "@NSCopying var roundingIncrement: NSNumber! { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/roundingincrement",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_roundingIncrement"
+    },
+    {
+      "name": "NumberFormatter.roundingMode",
+      "kind": "property",
+      "declaration": "var roundingMode: NumberFormatter.RoundingMode { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/roundingmode-swift.property",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_roundingMode"
+    },
+    {
+      "name": "NumberFormatter.minimumIntegerDigits",
+      "kind": "property",
+      "declaration": "var minimumIntegerDigits: Int { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/minimumintegerdigits",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_minimumIntegerDigits"
+    },
+    {
+      "name": "NumberFormatter.maximumIntegerDigits",
+      "kind": "property",
+      "declaration": "var maximumIntegerDigits: Int { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/maximumintegerdigits",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_maximumIntegerDigits"
+    },
+    {
+      "name": "NumberFormatter.minimumFractionDigits",
+      "kind": "property",
+      "declaration": "var minimumFractionDigits: Int { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/minimumfractiondigits",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_minimumFractionDigits"
+    },
+    {
+      "name": "NumberFormatter.maximumFractionDigits",
+      "kind": "property",
+      "declaration": "var maximumFractionDigits: Int { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/maximumfractiondigits",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_maximumFractionDigits"
+    },
+    {
+      "name": "NumberFormatter.usesSignificantDigits",
+      "kind": "property",
+      "declaration": "var usesSignificantDigits: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/usessignificantdigits",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_usesSignificantDigits"
+    },
+    {
+      "name": "NumberFormatter.minimumSignificantDigits",
+      "kind": "property",
+      "declaration": "var minimumSignificantDigits: Int { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/minimumsignificantdigits",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_minimumSignificantDigits"
+    },
+    {
+      "name": "NumberFormatter.maximumSignificantDigits",
+      "kind": "property",
+      "declaration": "var maximumSignificantDigits: Int { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/maximumsignificantdigits",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_maximumSignificantDigits"
+    },
+    {
+      "name": "NumberFormatter.formattingContext",
+      "kind": "property",
+      "declaration": "var formattingContext: Formatter.Context { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/formattingcontext",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_formattingContext"
+    },
+    {
+      "name": "NumberFormatter.formatWidth",
+      "kind": "property",
+      "declaration": "var formatWidth: Int { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/formatwidth",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_formatWidth"
+    },
+    {
+      "name": "NumberFormatter.negativeFormat",
+      "kind": "property",
+      "declaration": "var negativeFormat: String! { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/negativeformat",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_negativeFormat"
+    },
+    {
+      "name": "NumberFormatter.positiveFormat",
+      "kind": "property",
+      "declaration": "var positiveFormat: String! { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/positiveformat",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_positiveFormat"
+    },
+    {
+      "name": "NumberFormatter.multiplier",
+      "kind": "property",
+      "declaration": "@NSCopying var multiplier: NSNumber? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/multiplier",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_multiplier"
+    },
+    {
+      "name": "NumberFormatter.percentSymbol",
+      "kind": "property",
+      "declaration": "var percentSymbol: String! { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/percentsymbol",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_percentSymbol"
+    },
+    {
+      "name": "NumberFormatter.perMillSymbol",
+      "kind": "property",
+      "declaration": "var perMillSymbol: String! { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/permillsymbol",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_perMillSymbol"
+    },
+    {
+      "name": "NumberFormatter.minusSign",
+      "kind": "property",
+      "declaration": "var minusSign: String! { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/minussign",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_minusSign"
+    },
+    {
+      "name": "NumberFormatter.plusSign",
+      "kind": "property",
+      "declaration": "var plusSign: String! { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/plussign",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_plusSign"
+    },
+    {
+      "name": "NumberFormatter.exponentSymbol",
+      "kind": "property",
+      "declaration": "var exponentSymbol: String! { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/exponentsymbol",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_exponentSymbol"
+    },
+    {
+      "name": "NumberFormatter.zeroSymbol",
+      "kind": "property",
+      "declaration": "var zeroSymbol: String? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/zerosymbol",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_zeroSymbol"
+    },
+    {
+      "name": "NumberFormatter.nilSymbol",
+      "kind": "property",
+      "declaration": "var nilSymbol: String { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/nilsymbol",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_nilSymbol"
+    },
+    {
+      "name": "NumberFormatter.notANumberSymbol",
+      "kind": "property",
+      "declaration": "var notANumberSymbol: String! { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/notanumbersymbol",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_notANumberSymbol"
+    },
+    {
+      "name": "NumberFormatter.negativeInfinitySymbol",
+      "kind": "property",
+      "declaration": "var negativeInfinitySymbol: String { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/negativeinfinitysymbol",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_negativeInfinitySymbol"
+    },
+    {
+      "name": "NumberFormatter.positiveInfinitySymbol",
+      "kind": "property",
+      "declaration": "var positiveInfinitySymbol: String { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/positiveinfinitysymbol",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_positiveInfinitySymbol"
+    },
+    {
+      "name": "NumberFormatter.currencySymbol",
+      "kind": "property",
+      "declaration": "var currencySymbol: String! { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/currencysymbol",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_currencySymbol"
+    },
+    {
+      "name": "NumberFormatter.currencyCode",
+      "kind": "property",
+      "declaration": "var currencyCode: String! { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/currencycode",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_currencyCode"
+    },
+    {
+      "name": "NumberFormatter.internationalCurrencySymbol",
+      "kind": "property",
+      "declaration": "var internationalCurrencySymbol: String! { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/internationalcurrencysymbol",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_internationalCurrencySymbol"
+    },
+    {
+      "name": "NumberFormatter.currencyGroupingSeparator",
+      "kind": "property",
+      "declaration": "var currencyGroupingSeparator: String! { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/currencygroupingseparator",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_currencyGroupingSeparator"
+    },
+    {
+      "name": "NumberFormatter.positivePrefix",
+      "kind": "property",
+      "declaration": "var positivePrefix: String! { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/positiveprefix",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_positivePrefix"
+    },
+    {
+      "name": "NumberFormatter.positiveSuffix",
+      "kind": "property",
+      "declaration": "var positiveSuffix: String! { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/positivesuffix",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_positiveSuffix"
+    },
+    {
+      "name": "NumberFormatter.negativePrefix",
+      "kind": "property",
+      "declaration": "var negativePrefix: String! { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/negativeprefix",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_negativePrefix"
+    },
+    {
+      "name": "NumberFormatter.negativeSuffix",
+      "kind": "property",
+      "declaration": "var negativeSuffix: String! { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/negativesuffix",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_negativeSuffix"
+    },
+    {
+      "name": "NumberFormatter.textAttributesForNegativeValues",
+      "kind": "property",
+      "declaration": "var textAttributesForNegativeValues: [String : Any]? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/textattributesfornegativevalues",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_textAttributesForNegativeValues"
+    },
+    {
+      "name": "NumberFormatter.textAttributesForPositiveValues",
+      "kind": "property",
+      "declaration": "var textAttributesForPositiveValues: [String : Any]? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/textattributesforpositivevalues",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_textAttributesForPositiveValues"
+    },
+    {
+      "name": "NumberFormatter.textAttributesForZero",
+      "kind": "property",
+      "declaration": "var textAttributesForZero: [String : Any]? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/textattributesforzero",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_textAttributesForZero"
+    },
+    {
+      "name": "NumberFormatter.textAttributesForNil",
+      "kind": "property",
+      "declaration": "var textAttributesForNil: [String : Any]? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/textattributesfornil",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_textAttributesForNil"
+    },
+    {
+      "name": "NumberFormatter.textAttributesForNotANumber",
+      "kind": "property",
+      "declaration": "var textAttributesForNotANumber: [String : Any]? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/textattributesfornotanumber",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_textAttributesForNotANumber"
+    },
+    {
+      "name": "NumberFormatter.textAttributesForPositiveInfinity",
+      "kind": "property",
+      "declaration": "var textAttributesForPositiveInfinity: [String : Any]? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/textattributesforpositiveinfinity",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_textAttributesForPositiveInfinity"
+    },
+    {
+      "name": "NumberFormatter.textAttributesForNegativeInfinity",
+      "kind": "property",
+      "declaration": "var textAttributesForNegativeInfinity: [String : Any]? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/textattributesfornegativeinfinity",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_textAttributesForNegativeInfinity"
+    },
+    {
+      "name": "NumberFormatter.groupingSeparator",
+      "kind": "property",
+      "declaration": "var groupingSeparator: String! { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/groupingseparator",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_groupingSeparator"
+    },
+    {
+      "name": "NumberFormatter.usesGroupingSeparator",
+      "kind": "property",
+      "declaration": "var usesGroupingSeparator: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/usesgroupingseparator",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_usesGroupingSeparator"
+    },
+    {
+      "name": "NumberFormatter.decimalSeparator",
+      "kind": "property",
+      "declaration": "var decimalSeparator: String! { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/decimalseparator",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_decimalSeparator"
+    },
+    {
+      "name": "NumberFormatter.alwaysShowsDecimalSeparator",
+      "kind": "property",
+      "declaration": "var alwaysShowsDecimalSeparator: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/alwaysshowsdecimalseparator",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_alwaysShowsDecimalSeparator"
+    },
+    {
+      "name": "NumberFormatter.currencyDecimalSeparator",
+      "kind": "property",
+      "declaration": "var currencyDecimalSeparator: String! { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/currencydecimalseparator",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_currencyDecimalSeparator"
+    },
+    {
+      "name": "NumberFormatter.groupingSize",
+      "kind": "property",
+      "declaration": "var groupingSize: Int { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/groupingsize",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_groupingSize"
+    },
+    {
+      "name": "NumberFormatter.secondaryGroupingSize",
+      "kind": "property",
+      "declaration": "var secondaryGroupingSize: Int { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/secondarygroupingsize",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_secondaryGroupingSize"
+    },
+    {
+      "name": "NumberFormatter.paddingCharacter",
+      "kind": "property",
+      "declaration": "var paddingCharacter: String! { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/paddingcharacter",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_paddingCharacter"
+    },
+    {
+      "name": "NumberFormatter.paddingPosition",
+      "kind": "property",
+      "declaration": "var paddingPosition: NumberFormatter.PadPosition { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/paddingposition",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_paddingPosition"
+    },
+    {
+      "name": "NumberFormatter.allowsFloats",
+      "kind": "property",
+      "declaration": "var allowsFloats: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/allowsfloats",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_allowsFloats"
+    },
+    {
+      "name": "NumberFormatter.minimum",
+      "kind": "property",
+      "declaration": "@NSCopying var minimum: NSNumber? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/minimum",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_minimum"
+    },
+    {
+      "name": "NumberFormatter.maximum",
+      "kind": "property",
+      "declaration": "@NSCopying var maximum: NSNumber? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/maximum",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_maximum"
+    },
+    {
+      "name": "NumberFormatter.isLenient",
+      "kind": "property",
+      "declaration": "var isLenient: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/islenient",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_isLenient"
+    },
+    {
+      "name": "NumberFormatter.isPartialStringValidationEnabled",
+      "kind": "property",
+      "declaration": "var isPartialStringValidationEnabled: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/ispartialstringvalidationenabled",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_isPartialStringValidationEnabled"
+    },
+    {
+      "name": "NumberFormatter.minimumGroupingDigits",
+      "kind": "property",
+      "declaration": "var minimumGroupingDigits: Int { get set }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/minimumgroupingdigits",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_minimumGroupingDigits"
+    },
+    {
+      "name": "NumberFormatter.Style",
+      "kind": "enum",
+      "declaration": "enum Style",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/style",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_type_Style"
+    },
+    {
+      "name": "NumberFormatter.Style:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter.Style : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/style",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conformances_Style"
+    },
+    {
+      "name": "NumberFormatter.Style:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter.Style : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/style",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conformances_Style"
+    },
+    {
+      "name": "NumberFormatter.Style:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter.Style : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/style",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conformances_Style"
+    },
+    {
+      "name": "NumberFormatter.Style:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter.Style : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/style",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conformances_Style"
+    },
+    {
+      "name": "NumberFormatter.Style:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter.Style : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/style",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conformances_Style"
+    },
+    {
+      "name": "NumberFormatter.Style:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter.Style : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/style",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conformances_Style"
+    },
+    {
+      "name": "NumberFormatter.Style.none",
+      "kind": "case",
+      "declaration": "case none",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/style/none",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_case_Style_none"
+    },
+    {
+      "name": "NumberFormatter.Style.decimal",
+      "kind": "case",
+      "declaration": "case decimal",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/style/decimal",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_case_Style_decimal"
+    },
+    {
+      "name": "NumberFormatter.Style.percent",
+      "kind": "case",
+      "declaration": "case percent",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/style/percent",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_case_Style_percent"
+    },
+    {
+      "name": "NumberFormatter.Style.scientific",
+      "kind": "case",
+      "declaration": "case scientific",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/style/scientific",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_case_Style_scientific"
+    },
+    {
+      "name": "NumberFormatter.Style.spellOut",
+      "kind": "case",
+      "declaration": "case spellOut",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/style/spellout",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_case_Style_spellOut"
+    },
+    {
+      "name": "NumberFormatter.Style.ordinal",
+      "kind": "case",
+      "declaration": "case ordinal",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/style/ordinal",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_case_Style_ordinal"
+    },
+    {
+      "name": "NumberFormatter.Style.currency",
+      "kind": "case",
+      "declaration": "case currency",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/style/currency",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_case_Style_currency"
+    },
+    {
+      "name": "NumberFormatter.Style.currencyAccounting",
+      "kind": "case",
+      "declaration": "case currencyAccounting",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/style/currencyaccounting",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_case_Style_currencyAccounting"
+    },
+    {
+      "name": "NumberFormatter.Style.currencyISOCode",
+      "kind": "case",
+      "declaration": "case currencyISOCode",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/style/currencyisocode",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_case_Style_currencyISOCode"
+    },
+    {
+      "name": "NumberFormatter.Style.currencyPlural",
+      "kind": "case",
+      "declaration": "case currencyPlural",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/style/currencyplural",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_case_Style_currencyPlural"
+    },
+    {
+      "name": "NumberFormatter.Style.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/style/init(rawvalue:)",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_init_Style_rawValue"
+    },
+    {
+      "name": "NumberFormatter.Behavior",
+      "kind": "enum",
+      "declaration": "enum Behavior",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/behavior",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_type_Behavior"
+    },
+    {
+      "name": "NumberFormatter.Behavior:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter.Behavior : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/behavior",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conformances_Behavior"
+    },
+    {
+      "name": "NumberFormatter.Behavior:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter.Behavior : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/behavior",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conformances_Behavior"
+    },
+    {
+      "name": "NumberFormatter.Behavior:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter.Behavior : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/behavior",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conformances_Behavior"
+    },
+    {
+      "name": "NumberFormatter.Behavior:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter.Behavior : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/behavior",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conformances_Behavior"
+    },
+    {
+      "name": "NumberFormatter.Behavior:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter.Behavior : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/behavior",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conformances_Behavior"
+    },
+    {
+      "name": "NumberFormatter.Behavior:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter.Behavior : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/behavior",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conformances_Behavior"
+    },
+    {
+      "name": "NumberFormatter.Behavior.default",
+      "kind": "case",
+      "declaration": "case `default`",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/behavior/default",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_case_Behavior_default"
+    },
+    {
+      "name": "NumberFormatter.Behavior.behavior10_4",
+      "kind": "case",
+      "declaration": "case behavior10_4",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/behavior/behavior10_4",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_case_Behavior_behavior10_4"
+    },
+    {
+      "name": "NumberFormatter.Behavior.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/behavior/init(rawvalue:)",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_init_Behavior_rawValue"
+    },
+    {
+      "name": "NumberFormatter.PadPosition",
+      "kind": "enum",
+      "declaration": "enum PadPosition",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/padposition",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_type_PadPosition"
+    },
+    {
+      "name": "NumberFormatter.PadPosition:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter.PadPosition : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/padposition",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conformances_PadPosition"
+    },
+    {
+      "name": "NumberFormatter.PadPosition:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter.PadPosition : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/padposition",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conformances_PadPosition"
+    },
+    {
+      "name": "NumberFormatter.PadPosition:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter.PadPosition : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/padposition",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conformances_PadPosition"
+    },
+    {
+      "name": "NumberFormatter.PadPosition:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter.PadPosition : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/padposition",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conformances_PadPosition"
+    },
+    {
+      "name": "NumberFormatter.PadPosition:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter.PadPosition : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/padposition",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conformances_PadPosition"
+    },
+    {
+      "name": "NumberFormatter.PadPosition:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter.PadPosition : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/padposition",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conformances_PadPosition"
+    },
+    {
+      "name": "NumberFormatter.PadPosition.beforePrefix",
+      "kind": "case",
+      "declaration": "case beforePrefix",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/padposition/beforeprefix",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_case_PadPosition_beforePrefix"
+    },
+    {
+      "name": "NumberFormatter.PadPosition.afterPrefix",
+      "kind": "case",
+      "declaration": "case afterPrefix",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/padposition/afterprefix",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_case_PadPosition_afterPrefix"
+    },
+    {
+      "name": "NumberFormatter.PadPosition.beforeSuffix",
+      "kind": "case",
+      "declaration": "case beforeSuffix",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/padposition/beforesuffix",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_case_PadPosition_beforeSuffix"
+    },
+    {
+      "name": "NumberFormatter.PadPosition.afterSuffix",
+      "kind": "case",
+      "declaration": "case afterSuffix",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/padposition/aftersuffix",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_case_PadPosition_afterSuffix"
+    },
+    {
+      "name": "NumberFormatter.PadPosition.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/padposition/init(rawvalue:)",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_init_PadPosition_rawValue"
+    },
+    {
+      "name": "NumberFormatter.RoundingMode",
+      "kind": "enum",
+      "declaration": "enum RoundingMode",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/roundingmode-swift.enum",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_type_RoundingMode"
+    },
+    {
+      "name": "NumberFormatter.RoundingMode:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter.RoundingMode : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/roundingmode-swift.enum",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conformances_RoundingMode"
+    },
+    {
+      "name": "NumberFormatter.RoundingMode:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter.RoundingMode : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/roundingmode-swift.enum",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conformances_RoundingMode"
+    },
+    {
+      "name": "NumberFormatter.RoundingMode:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter.RoundingMode : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/roundingmode-swift.enum",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conformances_RoundingMode"
+    },
+    {
+      "name": "NumberFormatter.RoundingMode:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter.RoundingMode : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/roundingmode-swift.enum",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conformances_RoundingMode"
+    },
+    {
+      "name": "NumberFormatter.RoundingMode:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter.RoundingMode : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/roundingmode-swift.enum",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conformances_RoundingMode"
+    },
+    {
+      "name": "NumberFormatter.RoundingMode:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NumberFormatter.RoundingMode : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/roundingmode-swift.enum",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_conformances_RoundingMode"
+    },
+    {
+      "name": "NumberFormatter.RoundingMode.ceiling",
+      "kind": "case",
+      "declaration": "case ceiling",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/roundingmode-swift.enum/ceiling",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_case_RoundingMode_ceiling"
+    },
+    {
+      "name": "NumberFormatter.RoundingMode.floor",
+      "kind": "case",
+      "declaration": "case floor",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/roundingmode-swift.enum/floor",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_case_RoundingMode_floor"
+    },
+    {
+      "name": "NumberFormatter.RoundingMode.down",
+      "kind": "case",
+      "declaration": "case down",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/roundingmode-swift.enum/down",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_case_RoundingMode_down"
+    },
+    {
+      "name": "NumberFormatter.RoundingMode.up",
+      "kind": "case",
+      "declaration": "case up",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/roundingmode-swift.enum/up",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_case_RoundingMode_up"
+    },
+    {
+      "name": "NumberFormatter.RoundingMode.halfEven",
+      "kind": "case",
+      "declaration": "case halfEven",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/roundingmode-swift.enum/halfeven",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_case_RoundingMode_halfEven"
+    },
+    {
+      "name": "NumberFormatter.RoundingMode.halfDown",
+      "kind": "case",
+      "declaration": "case halfDown",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/roundingmode-swift.enum/halfdown",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_case_RoundingMode_halfDown"
+    },
+    {
+      "name": "NumberFormatter.RoundingMode.halfUp",
+      "kind": "case",
+      "declaration": "case halfUp",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/roundingmode-swift.enum/halfup",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_case_RoundingMode_halfUp"
+    },
+    {
+      "name": "NumberFormatter.RoundingMode.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/numberformatter/roundingmode-swift.enum/init(rawvalue:)",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_init_RoundingMode_rawValue"
     }
   ]
 }

@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+func probe_Foundation_NumberFormatter_locale_empty_identifier(_ r: Recorder) {
+    let f = NumberFormatter()
+    f.locale = Locale(identifier: "")
+    f.numberStyle = .currency
+    r.record("identifier", f.locale.identifier)
+    r.record("string", f.string(from: 1234.5))
+}
