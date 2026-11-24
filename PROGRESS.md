@@ -3,26 +3,27 @@
 Current milestone: M1 (judges and oracle infrastructure)
 Completed milestones: M0
 Last preflight: 2026-11-24
-Last updated: 2026-11-24 (cycle 8)
+Last updated: 2026-11-24 (cycle 9)
 
 ## In progress
 
-- No workflow is running.
+- No workflow is running. `shard-0` equals main.
 
 ## Next three things
 
-1. `M1/linux-probe-runner` and `M1/holdout-hook-oracle-dirs` (the hook lets an implementer's
-   recursive search under `oracle/` reach holdout results and cache entries; close it before any
-   `area` line runs). `M1/oracle-daemon-run` has merged, so with the Linux runner probes can run on
-   both sides. `tools/next-work` lists the regenerate units first; give the runner a slot in every run.
-2. The units `rule-amend-8` marked for regeneration under R56-R58: `M1/ProbeKit`, `M1/gen-registry`,
-   `M1/comparator`, `M1/OracleHost`, `M1/oracle-daemon-run` (the last two share `oracle/**`, and
-   `M1/r2-exists-status` shares `harness/oracle-daemon`: one after the other, never in one run).
-   Still open from cycle 7: `M1/workflow-commit-check`, then `M1/implementer-commit-mark` (both
-   `.claude/workflows/**`, one after the other), and `M1/cycle-step7-reverted` (`harness/CYCLE.md`).
-3. The three `area` trial lines through `area-loop` (2 reviewers), then roll out. `boundary-case`
-   (134), `spec-mismatch` (79), `weakened-check`, `weak-test` and `weak-check` are catch-all kind
-   names answered by R44-R58; launch `rule-amend` again only when a specific kind newly reaches 5.
+1. Completion path first (PROMPT_AMENDMENTS item 22(f)): the three `area` trial lines
+   (`Foundation/IndexSet`, `URLComponents`, `Measurement`) through `area-loop` with one reviewer
+   (item 23). The oracle run, the Linux probe runner and the hook for `oracle/` holdout data are all
+   merged, so probes can now run on both sides. `tools/next-work` lists harness items before them:
+   give rework and harness items at most one slot in three and pass the areas explicitly.
+2. `M1/target-apps` and `M1/api-usage` (independent of each other and of the areas), then the
+   remaining areas of the 300 probes and `M1/judge-verification`.
+3. One rework slot per run, in this order: `M1/item-revert-empty` (until it merges, after a
+   `sendback` check `git status` in the shard and that `git diff main` is empty, and finish a stuck
+   revert by hand with `git revert --skip` and `git revert --no-edit <sha>`), `M1/workflows-one-reviewer`
+   and `M1/implementer-commit-mark` (both `.claude/workflows/**`: one after the other),
+   `M1/r2-exists-status`, `M1/judge-hardening`. `rule-amend` last ran in cycle 8: not before cycle 11,
+   and not for catch-all kinds (`holdout-leak` stands at 5 and is answered by R56).
 
 ## How to resume
 
@@ -33,6 +34,17 @@ kill the `nashi-supervisor` window.
 
 ## Recently completed
 
+- 2026-11-24 (cycle 9): one `task-loop` run of six units (launched with 2 reviewers before
+  PROMPT_AMENDMENTS items 22-23 were written mid-cycle; 104 findings). Merged, `make check` passes
+  on main: `M1/linux-probe-runner` (25 findings, 12 must-fix; `tools/conform` builds and runs the
+  probes on Linux before judging), `M1/OracleHost` (22, 12), `M1/cycle-step7-reverted` (12, 2),
+  and `M1/holdout-hook-oracle-dirs` (13, 4; first refused because main had moved under the merge
+  queue, merged by the supervisor through `harness/merge-request`). Sent back and reverted:
+  `M1/gen-registry` (withholding holdout rows broke its two readers) and `M1/workflow-commit-check`
+  (its test conflicted with the merged `M1/cycle-step7-reverted`; `harness/item revert` stuck on an
+  empty revert and was finished by hand, queued as `M1/item-revert-empty`). Under item 22(a) the
+  five blanket "regenerate under" lines were ticked without further runs; six out-of-scope findings
+  went to `docs/known-gaps.md` under "Harness". `harness/CYCLE.md` now says one reviewer.
 - 2026-11-24 (cycle 8): one `task-loop` run, four critical units merged with 2 reviewers each
   (`make check` passes on main): `M1/oracle-daemon-run` (22 findings, 4 must-fix; the daemon's run
   job with cache and R2 route), `M1/workflow-lost-status` (14, 3), `M1/probekit-build` (19, 2),
