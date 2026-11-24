@@ -723,6 +723,100 @@ class Build(RunnerCase):
         self.tree.stop(self, runner.FAILED)
         self.assertEqual(self.staged(self.tree.gateway_calls()[8]), ["Mod/Area/a_fine"] + broken + ["Mod/Area/z_fine"])
 
+    def budgeted(self, builds=None, seconds=None, clock=None):
+        """Runs a runner with the given budget of builds. Returns the stop (None for a run that
+        finished) and what the run printed on standard error."""
+        import contextlib
+        import io
+        made = self.tree.new_runner()
+        if builds is not None:
+            made.max_builds = builds
+        if seconds is not None:
+            made.max_build_seconds = seconds
+        if clock is not None:
+            made.clock = clock
+        printed, stop = io.StringIO(), None
+        with contextlib.redirect_stderr(printed):
+            try:
+                made.run().close()
+            except runner.Stop as caught:
+                stop = caught
+        return stop, printed.getvalue()
+
+    def test_a_run_asks_for_no_more_builds_than_its_budget_and_says_how_far_it_got(self):
+        """When every probe stops compiling, a failed build still names one at a time: the run
+        ends with the number of builds, not after one build for every probe."""
+        broken = ["Mod/Area/broken%02d" % index for index in range(12)]
+        for identifier in broken:
+            self.tree.probe(identifier, extra="DOES_NOT_COMPILE")
+        self.tree.mode("gateway", "first-error")
+        stop, printed = self.budgeted(builds=5, clock=lambda: 40.0)
+        self.assertEqual((stop.status, stop.message), (runner.FAILED, (
+            "the build still fails after 5 builds in 0 seconds, with 5 of the 12 probes left out so far because they do not "
+            "compile; one run asks for at most 5 builds and for none after 3600 seconds. The probes found are kept, so the "
+            "next run goes on from them; when that many probes do not compile, look for a cause they share")))
+        self.assertEqual(len(self.tree.gateway_calls()), 5)
+        self.assertEqual(printed, "".join("conform: build %d failed; %d of 12 probes are left out so far because they do not compile\n" % (n, n)
+                                          for n in range(1, 6)))
+        self.assertEqual(self.excluded(), broken[:5])
+        # Nothing of the stopped run stays in the stage, and no result was written.
+        self.assertEqual([name for _, _, names in os.walk(self.tree.runner.stage) for name in names if name not in runner.STAGE_KEPT], [])
+        self.assertFalse(os.path.exists(self.tree.path(".build", "conform", "results", "Mod", "Area", "broken00.json")))
+        # The budget is one run's: the next goes on from what was kept, and one build fewer than it needs stops it again.
+        stop, _ = self.budgeted(builds=7)
+        self.assertIn("after 7 builds", stop.message)
+        self.assertIn("with 12 of the 12 probes left out", stop.message)
+        self.assertEqual(len(self.tree.gateway_calls()), 12)
+        stop, printed = self.budgeted(builds=1)
+        self.assertEqual((stop, printed), (None, ""))
+        self.assertEqual(len(self.tree.gateway_calls()), 13)
+        for identifier in broken:
+            self.assertEqual(self.tree.document(identifier)["status"], "build_error", identifier)
+
+    def test_a_run_asks_for_no_build_after_the_time_its_builds_may_take(self):
+        broken = self.broken_and_fine(6)
+        self.tree.mode("gateway", "first-error")
+        times = iter(range(1000, 100000, 100))
+        stop, printed = self.budgeted(seconds=250, clock=lambda: float(next(times)))
+        # Builds at 0, 100, and 200 seconds; at 300 none is asked for.
+        self.assertEqual((stop.status, stop.message), (runner.FAILED, (
+            "the build still fails after 3 builds in 300 seconds, with 3 of the 8 probes left out so far because they do not "
+            "compile; one run asks for at most 200 builds and for none after 250 seconds. The probes found are kept, so the "
+            "next run goes on from them; when that many probes do not compile, look for a cause they share")))
+        self.assertEqual(len(self.tree.gateway_calls()), 3)
+        self.assertEqual(printed.count("\n"), 3)
+        self.assertEqual(self.excluded(), broken[:3])
+        # A build that is asked for exactly when the time is up is still asked for.
+        times = iter(range(0, 100000, 100))
+        stop, _ = self.budgeted(seconds=300, clock=lambda: float(next(times)))
+        self.assertEqual((stop, len(self.tree.gateway_calls())), (None, 7))
+
+    def test_the_builds_of_the_search_by_halving_count_toward_the_budget(self):
+        names = ["p%d" % index for index in range(7)]
+        for name in names:
+            self.tree.probe("Mod/Area/" + name, extra={"p2": "// UNPLACED HostError", "p5": "// LINKS_BADLY"}.get(name, ""))
+        stop, printed = self.budgeted()
+        needed = len(self.tree.gateway_calls())
+        self.assertEqual((stop, printed.count("\n")), (None, 2))
+        self.assertGreater(needed, 7)
+        # The same search on changed sources with too few builds: it stops inside the second search.
+        self.tree.probe("Mod/Area/p0", extra="// edited")
+        stop, printed = self.budgeted(builds=needed - 3)
+        self.assertEqual(stop.status, runner.FAILED)
+        self.assertIn("the build still fails after %d builds in " % (needed - 3), stop.message)
+        self.assertIn(", with 1 of the 7 probes left out so far", stop.message)
+        self.assertEqual(len(self.tree.gateway_calls()), 2 * needed - 3)
+        self.assertEqual(printed.count("\n"), 1)
+        self.assertEqual(self.excluded(), ["Mod/Area/p2"])
+        stop, _ = self.budgeted(builds=needed)
+        self.assertIsNone(stop)
+        self.assertEqual(self.excluded(), ["Mod/Area/p2", "Mod/Area/p5"])
+
+    def test_the_budget_of_a_run_is_what_the_readme_states(self):
+        self.assertEqual((runner.Runner.max_builds, runner.Runner.max_build_seconds), (200, 3600.0))
+        with open(os.path.join(HERE, "README.md")) as f:
+            self.assertIn("One run asks for at most 200 builds, counting those of the search by halving, and for none once\n3600 seconds", f.read())
+
     def test_the_tests_of_the_judges_cannot_build_through_the_build_daemon(self):
         """Under tools/conform --selftest a runner that was given no stand-in for the gateway
         stops before it touches the tree; the same runner outside the tests goes on to the build."""
