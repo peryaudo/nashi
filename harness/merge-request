@@ -15,6 +15,11 @@ main inside the dedicated worktree .worktrees/merge-queue. There, in order:
      module has a target in Package.swift. --baseline without --area is a usage error.
 Only then is main fast-forwarded. Requests are serialized by a lock; a rejection leaves main untouched.
 
+api-docs/<Module>.json is one array that every area of a module appends to, so git merges it with
+the driver tools/api-docs-merge, by entries (.gitattributes). The driver's definition lives in the
+repository's configuration, which git does not version; the queue sets it (tools/api-docs-merge
+--register) before it replays anything, and a request is lost when it cannot.
+
 A unit that passed the gate of its area takes the record of what passes onto main with it
 (PROMPT.md §2.3 item 4: the ratchet is checked against conformance/PASSING.txt of main). After the
 gate the queue has the comparator write that record in its worktree, `tools/conform --record
@@ -294,8 +299,24 @@ def record(mq, item, area):
     return True, None
 
 
+API_DOCS_MERGE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools", "api-docs-merge")
+
+
+def register_merge_driver(wt):
+    """Defines the merge driver that .gitattributes names for api-docs/*.json (tools/api-docs-merge)
+    in the repository's configuration, where git does not version it."""
+    try:
+        run = subprocess.run([API_DOCS_MERGE, "--register"], cwd=wt, text=True, capture_output=True)
+    except OSError as error:
+        raise RuntimeError("the merge driver of api-docs could not be registered: %s: %s" % (API_DOCS_MERGE, error.strerror))
+    if run.returncode != 0:
+        raise RuntimeError("the merge driver of api-docs could not be registered: tools/api-docs-merge --register exited with "
+                           "status %d: %s" % (run.returncode, (run.stdout + run.stderr).strip()))
+
+
 def attempt(root, wt, item, reviewers, area, baseline=False):
     mq = os.path.join(root, ".worktrees", "merge-queue")
+    register_merge_driver(wt)
     unmerged = unmerged_commits(wt)
     commits = [sha for sha, unit in unmerged if unit == item]
     unattributed = unattributed_commits(wt, unmerged)

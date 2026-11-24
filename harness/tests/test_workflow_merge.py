@@ -661,16 +661,19 @@ class WorkflowExitStatusTest(unittest.TestCase):
         self.git(repo, "commit", "-q", "-m", message, "--", name)
 
     def repository(self, name):
-        """A root worktree on main holding the real harness/item and harness/merge-request, and its shard-9."""
+        """A root worktree on main holding the real harness/item and harness/merge-request with the
+        merge driver both register (tools/api-docs-merge), and its shard-9."""
         root = os.path.join(self.tmp.name, name)
         os.makedirs(os.path.join(root, "harness"))
-        for tool in ("item", "merge-request"):
-            shutil.copy(os.path.join(ROOT, "harness", tool), os.path.join(root, "harness", tool))
+        os.makedirs(os.path.join(root, "tools"))
+        tools = ("harness/item", "harness/merge-request", "tools/api-docs-merge")
+        for tool in tools:
+            shutil.copy(os.path.join(ROOT, tool), os.path.join(root, tool))
         self.git(root, "init", "-q", "-b", "main")
         for key, value in (("user.name", "t"), ("user.email", "t@example.invalid"), ("commit.gpgsign", "false"), ("core.hooksPath", "/dev/null")):
             self.git(root, "config", key, value)
-        self.git(root, "add", "--", "harness/item", "harness/merge-request")
-        self.git(root, "commit", "-q", "-m", "[M1][harness] Start", "--", "harness/item", "harness/merge-request")
+        self.git(root, "add", "--", *tools)
+        self.git(root, "commit", "-q", "-m", "[M1][harness] Start", "--", *tools)
         shard = os.path.join(root, ".worktrees", "shard-9")
         self.git(root, "worktree", "add", "-q", "-b", "shard-9", shard, "main")
         return root, shard
