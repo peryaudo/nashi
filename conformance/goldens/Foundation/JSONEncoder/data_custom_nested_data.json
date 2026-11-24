@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/JSONEncoder/data_custom_nested_data",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[[\"wrapped\",\"again\"]]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46c6461f650e537b619a86037fc15b5ac3a1f63cab45af9ac94148fbfb1ac698"
+}
