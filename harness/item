@@ -30,7 +30,8 @@
 # defines the driver in the repository's configuration before it works anything out.
 # Exit status of revert: 0 when nothing of the unit is left to undo; 1 with "could not revert" when
 # the commit it names cannot be undone as the shard stands, or a "Revert:" commit of the unit cannot
-# be read; 3 when git itself failed or the merge driver could not be registered.
+# be read; 3 when git itself failed, the merge driver failed (a file it cannot merge, or the driver
+# missing: git merge-tree then fails, it reports no conflict), or the driver could not be registered.
 set -euo pipefail
 cmd="${1:-}"
 id="${2:-}"
@@ -124,7 +125,7 @@ case "$cmd" in
         echo "item: could not revert $sha cleanly; the shard needs attention" >&2
         exit 1
       elif [ "$status" -ne 0 ]; then
-        echo "item: git merge-tree failed with status $status on $sha" >&2
+        echo "item: git merge-tree failed with status $status on $sha: git or the merge driver of api-docs failed, which is no conflict; nothing was reverted for it" >&2
         exit 3
       fi
       tree="${merged%%$'\n'*}"
