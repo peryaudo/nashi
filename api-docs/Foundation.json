@@ -1333,7 +1333,7 @@
     {
       "name": "Data.withUnsafeMutableBytes(_:)",
       "kind": "method",
-      "declaration": "mutating func withUnsafeMutableBytes<E, ResultType>(_ body: (UnsafeMutableRawBufferPointer) throws(E) -> ResultType) throws(E) -> ResultType where E : Error, ResultType : ~Copyable",
+      "declaration": "mutating func withUnsafeMutableBytes<ResultType>(_ body: (UnsafeMutableRawBufferPointer) throws -> ResultType) rethrows -> ResultType where ResultType : ~Copyable",
       "availability": {
         "iOS": "8.0",
         "iPadOS": "8.0",

@@ -8,13 +8,13 @@ func probe_Foundation_Data_with_unsafe_mutable_bytes_raw_throws(_ r: Recorder) {
     var d = Data([1, 2, 3])
     var caught = false
     do {
-        try d.withUnsafeMutableBytes { (b: UnsafeMutableRawBufferPointer) throws(Refused) -> Void in
+        try d.withUnsafeMutableBytes { (b: UnsafeMutableRawBufferPointer) in
             b[0] = 9
             throw Refused()
         }
-    } catch {
+    } catch is Refused {
         caught = true
-    }
+    } catch {}
     r.record("caught", caught)
     r.record("bytes", Array(d))
 }

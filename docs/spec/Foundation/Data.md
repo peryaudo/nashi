@@ -170,8 +170,12 @@ Underlying memory [mem] [CB]
 - The typed forms, which pass an `UnsafePointer` or `UnsafeMutablePointer` to a content type of
   the caller's choice, are deprecated in favor of the raw forms. The mutable form assumes that
   the closure writes.
-- `withUnsafeMutableBytes(_:)` with a raw mutable buffer pointer throws exactly the error type of
-  its closure.
+- `withUnsafeMutableBytes(_:)` with a raw mutable buffer pointer: its page declares typed throws
+  (the method throws exactly the error type of its closure). Oracle observation disagrees: the
+  compiler of the pinned Xcode rejected a call from a function with a typed `throws`, because the
+  call throws `any Error`. By R2 the method is recorded in `api-docs` as rethrowing, like the
+  other forms; the clause of the page that lets the result be noncopyable is kept as documented
+  and is not confirmed by a probe.
 - `copyBytes(to:count:)` copies that many bytes to a pointer, and `copyBytes(to:from:)` with a
   pointer the bytes of a range; neither checks the room at the destination.
 - `copyBytes(to:from:)` with a buffer of any element type returns the number of bytes copied.
@@ -244,8 +248,6 @@ Edges of the index arithmetic
 
 Size
 - What the new bytes hold when `count` is set higher: `count_set_grow_zero_fills`.
-- `resetBytes(in:)` with a range that begins past the end, and what fills the gap:
-  `reset_bytes_entirely_beyond_end`.
 - Assigning through the range subscript a `Data` that is longer or shorter than the range:
   `subscript_range_set_longer`, `subscript_range_set_shorter`.
 
@@ -313,6 +315,11 @@ implementation may do whatever the documentation permits (PROMPT.md §3):
   error).
 - `advanced(by:)` with the count or more, which its page excludes.
 - A negative count or capacity in any initializer.
+- `resetBytes(in:)` with a range that begins past the end. Oracle observation: the probe
+  `reset_bytes_entirely_beyond_end` (three bytes, the range `5..<7`) ended the process in the
+  simulator in oracle job `001795521513702-4ac90691`, so it got no golden and was discarded
+  (PROMPT.md §7.2 item 5). A range that begins inside the data and ends past it does resize:
+  `reset_bytes_beyond_end_grows`.
 - `.withoutOverwriting` together with `.atomic`, which [NS] says cannot be combined.
 - The deallocators `.unmap` and `.virtualMemory`, which need memory from `mmap` and from the
   Mach virtual-memory calls; they have compile probes only. The same holds for the typed
@@ -373,7 +380,9 @@ oracle to settle, and is listed here:
 - Two probes end the process on Linux: `reset_bytes_entirely_beyond_end` (a trap inside the
   toolchain's `Data`) and `file_read_mapped_then_mutate` (a write into a read-only mapping). If
   the oracle records values for them, the difference is on the Linux side; if they end the
-  process on iOS too, they are discarded in step 5 and the item moves to "Not probed".
+  process on iOS too, they are discarded in step 5 and the item moves to "Not probed". The
+  oracle settled both: the first ended the process on iOS too and was discarded, the second got
+  a golden.
 - The other 564 probes build and run to their end.
 - One mistake of the probes themselves showed in the first run and was corrected: the
   `copy_bytes_buffer_*` probes left the result type of the call open, so the compiler chose the
