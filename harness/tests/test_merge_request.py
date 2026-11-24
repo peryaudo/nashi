@@ -554,12 +554,12 @@ class MergeRequestTest(unittest.TestCase):
         self.assertMerged(self.request("U/a"))
         self.assertIsNone(self.on_main("FAIL_CHECK"))
 
-    def test_unit_that_depends_on_another_unit_is_sendback(self):
+    def test_unit_that_depends_on_another_unit_is_not_judged(self):
         self.commit("U/a", {"a.txt": "one\n"})
         self.commit("U/b", {"a.txt": "two\n"})
         before = self.main_sha()
         result = self.request("U/b")
-        self.assertSendback(result, before)
+        self.assertLost(result, before)
         self.assertIn("do not apply to main on their own", result["reason"])
         self.assertEqual(self.checks_run(), 0)
 
