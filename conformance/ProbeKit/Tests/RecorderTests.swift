@@ -173,11 +173,13 @@ final class RecorderTests: XCTestCase {
             """
         XCTAssertEqual(r.resultJSON(sourceSHA256: digest), expected)
         XCTAssertFalse(r.resultJSON().contains("source_sha256"))
-        let malformed = [
-            "", "abc", String(digest.dropLast()), digest + "0", digest.uppercased(), String(digest.dropLast()) + "g",
-            String(digest.dropLast()) + " ", String(digest.dropLast()) + "\n", String(digest.dropLast(2)) + "é",
-            "sha256:" + String(digest.dropLast(7)), String(digest.dropLast()) + "\u{0661}",
+        let short = String(digest.dropLast())
+        let malformed: [String] = [
+            "", "abc", short, "\(digest)0", digest.uppercased(), "\(short)g",
+            "\(short) ", "\(short)\n", "\(digest.dropLast(2))é",
+            "sha256:\(digest.dropLast(7))", "\(short)\u{0661}",
         ]
+        XCTAssertEqual(malformed.map(\.unicodeScalars.count), [0, 3, 63, 65, 64, 64, 64, 64, 63, 64, 64])
         for text in malformed {
             assertFails("is not 64 lowercase hexadecimal digits") { _ = try r.document(sourceSHA256: text) }
         }

@@ -10,5 +10,7 @@ let package = Package(
     targets: [
         .target(name: "NashiRuntime"),
         .testTarget(name: "NashiRuntimeTests", dependencies: ["NashiRuntime"]),
+        .target(name: "ProbeKit", path: "conformance/ProbeKit/Sources"),
+        .testTarget(name: "ProbeKitTests", dependencies: ["ProbeKit"], path: "conformance/ProbeKit/Tests"),
     ]
 )

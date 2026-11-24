@@ -157,7 +157,8 @@ final class JSONValueTests: XCTestCase {
 
     func testNumbersWithoutAFractionalPartKeepTheirValue() throws {
         let cases: [(Double, String)] = [
-            (4503599627370496.5, "4503599627370496.5"),
+            (2251799813685248.5, "2251799813685248.5"),
+            (4503599627370496, "4503599627370496.0"), (4503599627370497, "4503599627370497.0"),
             (9007199254740991, "9007199254740991.0"),
             (9007199254740992, "9007199254740992.0"), (-9007199254740992, "-9007199254740992.0"),
             (1e16, "1e+16"), (1e300, "1e+300"), (-1e300, "-1e+300"),
@@ -169,6 +170,11 @@ final class JSONValueTests: XCTestCase {
             let parsed = try JSONSerialization.jsonObject(with: Data("[\(text)]".utf8)) as? [Any]
             XCTAssertEqual(parsed?.map { jsonNumber($0) }, [value])
         }
+        // The largest number with a fractional part. Its 17 digits are read back with the standard
+        // library: Foundation's JSON reader on Linux returns the neighbouring whole number.
+        let largest = JSONValue.number(4503599627370495.5).serialized()
+        XCTAssertEqual(largest, "4503599627370495.5")
+        XCTAssertEqual(Double(largest), 4503599627370495.5)
     }
 
     /// JSON has no non-finite numbers. They are written as the strings that the comparator's
@@ -379,12 +385,9 @@ final class JSONValueTests: XCTestCase {
         struct Custom {}
         enum Choice { case a }
         func failure(_ value: Any?) -> JSONConversionError? {
-            do {
-                _ = try JSONValue.converting(value)
-                return nil
-            } catch {
-                return error as? JSONConversionError
-            }
+            var caught: JSONConversionError?
+            XCTAssertThrowsError(try JSONValue.converting(value)) { caught = $0 as? JSONConversionError }
+            return caught
         }
         let closure: () -> Int = { 1 }
         XCTAssertEqual(failure(Custom())?.path, "$")

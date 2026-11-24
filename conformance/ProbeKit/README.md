@@ -73,6 +73,14 @@ only in letter case mean.
 
 ## API for hosts
 
+`ProbeFunction` and `RegisteredProbe` are the types of the registration table that
+`tools/gen-registry` generates. The docstring of that tool ("The table") is the one statement of
+the table's format and of the probe function's type; `RegisteredProbe.tableFormat` is its format
+number, and the two change together. A probe function is synchronous, does not throw, and is
+written without an isolation or with `@MainActor`; the host calls `run` on the main actor, with a
+recorder made for the row's `id`. A table generated in another format, or a row whose ID is not a
+probe ID, stops the run.
+
 `Recorder(probeID:publicClassNames:)`, then `resultJSON(sourceSHA256:)` for the document and
 `screenshots` for the PNG bodies. The probe ID must be `<Module>/<Area>/<name>` in letters, digits,
 and `_`. `publicClassNames` are the class names that have a documentation page; it defaults to the
@@ -136,6 +144,11 @@ The checks behind the public entry points throw, so the tests call them directly
 themselves again in a child process to see the public call stop it. The one check that needs a
 view, the root transform in `snapshot`, has no test on Linux.
 
-`Package.swift` has no `ProbeKit` and `ProbeKitTests` targets yet (BACKLOG `M1/probekit-build`), so
-until it has, `harness/build-request --test` and `make check` neither compile this directory nor run
-these tests.
+`Package.swift` builds this directory as the targets `ProbeKit` and `ProbeKitTests`, so
+`harness/build-request --test` and `make check` compile it and run these tests; `make test` fails
+when the build log does not show each suite passing.
+
+`Tests/RegistryFixture/` holds three probes (`probes/` for the public set, `held/` for the other)
+and `RegisteredProbes.swift`, the table `tools/gen-registry` writes for them. All of it is compiled
+into `ProbeKitTests`, and the self-test of `tools/gen-registry` fails when that file is not its
+output, so the generated table is compiled against ProbeKit in every build.
