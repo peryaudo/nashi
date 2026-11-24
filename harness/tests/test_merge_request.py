@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Tests of harness/merge-request, run by `make check`, which also runs test_commit_msg.py through this file.
+"""Tests of harness/merge-request, run by `make check`, which also runs test_commit_msg.py and
+test_next_work.py through this file.
 
 Each test builds a throwaway repository with a root worktree on main and a shard worktree on
 shard-0, and runs the real script in the shard. The repository's `make check` fails when a file
@@ -610,12 +611,113 @@ class MergeRequestTest(unittest.TestCase):
         self.assertEqual(proc.returncode, 2)
 
 
+class BaselineGateTest(unittest.TestCase):
+    """--baseline (PROMPT_AMENDMENTS.md item 24). The repository's tools/conform is a stand-in that
+    appends its arguments to $CONFORM_LOG, prints a line, and exits with the status written in the
+    file GATE_STATUS of the tree it runs in, or with 0 when there is none."""
+
+    CONFORM = "#!/bin/sh\necho \"$*\" >> \"$CONFORM_LOG\"\necho \"conform stand-in: $*\"\nif [ -e GATE_STATUS ]; then exit \"$(cat GATE_STATUS)\"; fi\n"
+
+    # The repository and the helpers of MergeRequestTest, without running its tests a second time.
+    git, write, commit, request = MergeRequestTest.git, MergeRequestTest.write, MergeRequestTest.commit, MergeRequestTest.request
+    main_sha, on_main, checks_run = MergeRequestTest.main_sha, MergeRequestTest.on_main, MergeRequestTest.checks_run
+    assertMerged, assertSendback = MergeRequestTest.assertMerged, MergeRequestTest.assertSendback
+
+    def setUp(self):
+        MergeRequestTest.setUp(self)
+        self.conform_log = os.path.join(os.path.dirname(self.root), "conform.log")
+        self.env["CONFORM_LOG"] = self.conform_log
+        self.write(self.root, "tools/conform", self.CONFORM)
+        os.chmod(os.path.join(self.root, "tools/conform"), 0o755)
+        self.git(self.root, "add", "--", "tools/conform")
+        self.git(self.root, "commit", "-q", "-m", "comparator stand-in")
+        self.git(self.shard, "merge", "-q", "--ff-only", "main")
+
+    def gates_run(self):
+        if not os.path.exists(self.conform_log):
+            return []
+        with open(self.conform_log) as f:
+            return f.read().splitlines()
+
+    def test_baseline_passes_the_flag_to_the_gate(self):
+        self.commit("U/a", {"a.txt": "unit\n"})
+        result = self.request("U/a", extra=["--area", "Foundation/IndexSet", "--baseline"])
+        self.assertMerged(result)
+        self.assertEqual(self.gates_run(), ["--gate --holdout --baseline --filter Foundation/IndexSet"])
+        self.assertEqual((result["area"], result["baseline"]), ("Foundation/IndexSet", True))
+        self.assertEqual(self.on_main("a.txt"), "unit\n")
+
+    def test_the_gate_without_baseline_is_the_one_it_was(self):
+        self.commit("U/a", {"a.txt": "unit\n"})
+        result = self.request("U/a", extra=["--area", "Foundation/IndexSet"])
+        self.assertMerged(result)
+        self.assertEqual(self.gates_run(), ["--gate --holdout --filter Foundation/IndexSet"])
+        self.assertIs(result["baseline"], False)
+
+    def test_a_unit_without_an_area_runs_no_gate(self):
+        self.commit("U/a", {"a.txt": "unit\n"})
+        result = self.request("U/a")
+        self.assertMerged(result)
+        self.assertEqual(self.gates_run(), [])
+        self.assertIs(result["baseline"], False)
+
+    def sent_back_by_gate_status(self, status):
+        self.commit("U/a", {"GATE_STATUS": "%d\n" % status})
+        before = self.main_sha()
+        result = self.request("U/a", extra=["--area", "Foundation/IndexSet", "--baseline"])
+        self.assertSendback(result, before)
+        self.assertEqual(result["reason"], "the baseline conformance gate failed for Foundation/IndexSet")
+        self.assertIn("conform stand-in: --gate --holdout --baseline --filter Foundation/IndexSet", result["detail"])
+        self.assertIsNone(self.on_main("GATE_STATUS"))
+        self.assertEqual(self.gates_run(), ["--gate --holdout --baseline --filter Foundation/IndexSet"])
+        self.assertEqual(self.checks_run(), 1)
+        self.assertFalse(os.path.exists(self.push_log))
+
+    def test_a_closed_baseline_gate_is_sendback(self):
+        self.sent_back_by_gate_status(1)
+
+    def test_a_baseline_gate_that_conform_refuses_is_sendback(self):
+        # Exit code 2 of tools/conform: among others, the module has a target in Package.swift.
+        self.sent_back_by_gate_status(2)
+
+    def test_a_baseline_gate_whose_probes_could_not_run_is_sendback(self):
+        self.sent_back_by_gate_status(3)
+
+    def test_a_closed_gate_without_baseline_keeps_its_reason(self):
+        self.commit("U/a", {"GATE_STATUS": "1\n"})
+        result = self.request("U/a", extra=["--area", "Foundation/IndexSet"])
+        self.assertSendback(result, self.main_sha())
+        self.assertEqual(result["reason"], "the conformance gate failed for Foundation/IndexSet")
+
+    def test_baseline_without_an_area_is_a_usage_error_and_judges_nothing(self):
+        self.commit("U/a", {"a.txt": "unit\n"})
+        before = self.main_sha()
+        proc = self.request("U/a", json_output=False, extra=["--baseline"])
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn("--baseline names the gate of an area", proc.stderr)
+        self.assertEqual(self.main_sha(), before)
+        self.assertEqual((self.checks_run(), self.gates_run()), (0, []))
+
+    def test_merge_log_records_which_gate_judged(self):
+        self.commit("U/a", {"a.txt": "unit\n"})
+        self.request("U/a", extra=["--area", "Foundation/IndexSet", "--baseline"])
+        self.commit("U/b", {"b.txt": "unit\n"})
+        self.request("U/b", extra=["--area", "Foundation/Data"])
+        with open(os.path.join(self.root, "harness", "state", "merge-log.jsonl")) as f:
+            entries = [json.loads(line) for line in f]
+        self.assertEqual([(e["item"], e["area"], e["baseline"], e["status"]) for e in entries],
+                         [("U/a", "Foundation/IndexSet", True, "merged"), ("U/b", "Foundation/Data", False, "merged")])
+
+
 def load_tests(loader, tests, pattern):
     # The Makefile names this file; the tests of the commit-msg hook, which keeps the messages this
     # queue cannot read from being committed, run with it.
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import test_commit_msg
+    import test_next_work
     tests.addTests(loader.loadTestsFromModule(test_commit_msg))
+    # tools/next-work says which areas the --baseline of this queue is asked for.
+    tests.addTests(loader.loadTestsFromModule(test_next_work))
     return tests
 
 

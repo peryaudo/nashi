@@ -3,13 +3,16 @@
 """Merge queue (PROMPT.md §4.5): the single gateway from a shard into main, and the judge of a unit.
 
 Usage (inside a shard worktree):
-  harness/merge-request --item <id> --reviewers <1|2> [--area <Module/Area>] [--json]
+  harness/merge-request --item <id> --reviewers <1|2> [--area <Module/Area> [--baseline]] [--json]
 
 Only the commits of the unit (trailer "Item: <id>", see harness/item) are replayed onto
 main inside the dedicated worktree .worktrees/merge-queue. There, in order:
   1. (withdrawn: one reviewer is the maximum everywhere, PROMPT_AMENDMENTS.md item 23);
   2. `make check` must pass (it includes the pass-count ratchet);
-  3. with --area, the conformance gate `tools/conform --gate --holdout --filter <area>` must pass.
+  3. with --area, the conformance gate `tools/conform --gate --holdout --filter <area>` must pass;
+     with --baseline it is the gate of a baseline area, `tools/conform --gate --holdout --baseline
+     --filter <area>` (PROMPT_AMENDMENTS.md item 24), which tools/conform refuses for an area whose
+     module has a target in Package.swift. --baseline without --area is a usage error.
 Only then is main fast-forwarded. Requests are serialized by a lock; a rejection leaves main untouched.
 
 Uncommitted files in the shard (modified, staged, or untracked and not ignored) belong to other units
@@ -172,7 +175,7 @@ def sendback(reason, detail=None):
     return result
 
 
-def attempt(root, wt, item, reviewers, area):
+def attempt(root, wt, item, reviewers, area, baseline=False):
     mq = os.path.join(root, ".worktrees", "merge-queue")
     unmerged = unmerged_commits(wt)
     commits = [sha for sha, unit in unmerged if unit == item]
@@ -225,9 +228,10 @@ def attempt(root, wt, item, reviewers, area):
         conform = os.path.join(mq, "tools", "conform")
         if not os.access(conform, os.X_OK):
             return lost("tools/conform does not exist yet, so an API area cannot be judged")
-        gate = subprocess.run([conform, "--gate", "--holdout", "--filter", area], cwd=mq, text=True, capture_output=True)
+        flags = ["--gate", "--holdout"] + (["--baseline"] if baseline else [])
+        gate = subprocess.run([conform] + flags + ["--filter", area], cwd=mq, text=True, capture_output=True)
         if gate.returncode != 0:
-            return sendback("the conformance gate failed for %s" % area, (gate.stdout + gate.stderr)[-4000:])
+            return sendback("the %sconformance gate failed for %s" % ("baseline " if baseline else "", area), (gate.stdout + gate.stderr)[-4000:])
     merged_sha = git(mq, "rev-parse", "HEAD").stdout.strip()
     ff = git(root, "merge", "-q", "--ff-only", merged_sha, check=False)
     if ff.returncode != 0:
@@ -243,10 +247,14 @@ def main():
     parser.add_argument("--item", required=True)
     parser.add_argument("--reviewers", type=int, choices=[1, 2], required=True)
     parser.add_argument("--area")
+    parser.add_argument("--baseline", action="store_true")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
     if not ITEM_ID.fullmatch(args.item) or (args.area and not re.match(r"^[A-Za-z0-9_./+-]+$", args.area)):
         print("merge-request: item and area ids may contain only letters, digits, and _ . / + -", file=sys.stderr)
+        return 2
+    if args.baseline and not args.area:
+        print("merge-request: --baseline names the gate of an area; give --area <Module/Area> with it", file=sys.stderr)
         return 2
     wt = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip()
     common = subprocess.check_output(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], text=True).strip()
@@ -260,10 +268,10 @@ def main():
     with open(os.path.join(state, "merge.lock"), "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         try:
-            result = attempt(root, wt, args.item, args.reviewers, args.area)
+            result = attempt(root, wt, args.item, args.reviewers, args.area, args.baseline)
         except RuntimeError as error:
             result = lost(str(error))
-    result.update({"item": args.item, "branch": branch, "reviewers": args.reviewers, "area": args.area})
+    result.update({"item": args.item, "branch": branch, "reviewers": args.reviewers, "area": args.area, "baseline": args.baseline})
     if result["merged"]:
         # Publish main (PROMPT_AMENDMENTS.md item 18); a failed push never fails the merge.
         pushed = subprocess.run([os.path.join(root, "harness", "push-main")], capture_output=True, text=True)

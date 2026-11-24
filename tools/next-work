@@ -10,8 +10,11 @@
       Record whether a sampled second review found a new must-fix defect.
 
 BACKLOG.md lines have the form
-  - [ ] <kind> <id> [paths=<glob>,<glob>] [trial] [sendback] [critical] -- free text
+  - [ ] <kind> <id> [paths=<glob>,<glob>] [trial] [sendback] [critical] [baseline] -- free text
 with kind one of task, area, burndown, compile-fix, fuzz, app. Items are taken top to bottom.
+The flag baseline marks an area whose module has no target in Package.swift (PROMPT_AMENDMENTS.md
+item 24): the item is returned with "baseline": true, which area-loop and the merge gate act on.
+Only an area can carry it; on any other kind the line is reported under "problems" and not returned.
 """
 import fnmatch
 import hashlib
@@ -110,7 +113,7 @@ def parse():
                     if flag.startswith("paths="):
                         paths = [p for p in flag[len("paths="):].split(",") if p]
                 items.append({"line": number, "done": done, "kind": kind, "id": item_id, "paths": paths,
-                              "trial": "trial" in flags, "sendback": "sendback" in flags, "critical": "critical" in flags,
+                              "trial": "trial" in flags, "sendback": "sendback" in flags, "critical": "critical" in flags, "baseline": "baseline" in flags,
                               "text": rest.split("--", 1)[1].strip() if "--" in rest else ""})
     return items
 
@@ -126,6 +129,9 @@ def cmd_list(limit):
         if item["kind"] not in WORKFLOW:
             problems.append("BACKLOG.md line %d: unknown kind %r" % (item["line"] + 1, item["kind"]))
             continue
+        if item["baseline"] and item["kind"] != "area":
+            problems.append("BACKLOG.md line %d: the flag baseline belongs to an area, not to kind %r" % (item["line"] + 1, item["kind"]))
+            continue
         module = item["id"].split("/")[0]
         paths = item["paths"] or (["Sources/%s/%s/**" % tuple(item["id"].split("/")[:2])] if item["kind"] == "area" and "/" in item["id"] else [])
         # Without paths nothing can be ruled out for a task, so it is treated as critical.
@@ -136,7 +142,7 @@ def cmd_list(limit):
         entry = attempts.get(item["id"], {})
         out.append({"kind": item["kind"], "id": item["id"], "module": module, "workflow": WORKFLOW[item["kind"]], "paths": paths,
                     "critical": critical, "reviewers": reviewers, "sampled": sampled and reviewers == 2 and not (item["trial"] or item["sendback"] or module in two),
-                    "trial": item["trial"], "description": item["text"], "fails": entry.get("fails", 0), "advice": advice(entry)})
+                    "trial": item["trial"], "baseline": item["baseline"], "description": item["text"], "fails": entry.get("fails", 0), "advice": advice(entry)})
         if len(out) >= limit:
             break
     print(json.dumps({"milestone": milestone(), "concurrency": concurrency, "items": out, "problems": problems}, indent=1))
