@@ -4,7 +4,7 @@
     {
       "key": "json",
       "kind": "value",
-      "value": "{\"outer\":[\"outer\"]}"
+      "value": "{\"OUTER\":[\"outer\"]}"
     },
     {
       "key": "error",
@@ -19,5 +19,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "77e8664797e0b4614ab5d8c22017533777399498c708b0285bd9b538fa983dca"
+  "source_sha256": "d50d91666d7dcb717c41d51beb78d314c0cfc97ef3cec5adb3ff963f0f731554"
 }
