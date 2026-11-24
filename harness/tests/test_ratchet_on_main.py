@@ -173,6 +173,24 @@ class RecordOnMainTest(unittest.TestCase):
         self.assertMerged(result)
         self.assertIs(result["recorded"], True)
 
+    def test_the_record_commit_passes_the_hook_whatever_the_length_of_the_ids(self):
+        for length in (46, 60, 72, 101, 150):
+            with self.subTest(length=length):
+                item = "U/" + "x" * (length - 2)
+                area = "M/" + "A" * (length - 2)
+                paths = self.probe(self.shard, area + "/p1") + self.probe(self.shard, area + "/h1", HOLDOUT)
+                self.unit(item, paths)
+                self.git(self.root, "config", "core.hooksPath", os.path.join(REPOSITORY, "harness", "git-hooks"))
+                result = self.request(item, extra=["--area", area])
+                self.git(self.root, "config", "--unset", "core.hooksPath")
+                self.assertMerged(result)
+                self.assertIs(result["recorded"], True)
+                message = self.git(self.root, "log", "-1", "--format=%B", "main")
+                self.assertTrue(message.startswith("[M1][conformance] Record what the comparator judged on main\n\n"), message)
+                self.assertIn(item, message.split())
+                self.assertIn(area + ",", message.split())
+                self.assertEqual([line for line in message.splitlines() if " " in line and len(line) > 72], [])
+
     def test_the_shard_gets_the_record_and_the_unit_stays_the_unit(self):
         self.area_a()
         result = self.request("U/a", extra=["--area", "M/A"])
@@ -186,16 +204,70 @@ class RecordOnMainTest(unittest.TestCase):
         self.assertLost(again, result["main"])
         self.assertIn('no commits with the trailer "Item: U/a"', again["reason"])
 
-    def test_a_shard_file_that_main_now_tracks_is_named_when_the_shard_cannot_be_synced(self):
+    # Record files a plain run left untracked before main had a record
+
+    def stale_record(self, top):
+        """What a plain tools/conform wrote in a worktree before main tracked any record."""
+        for path in RECORD:
+            self.write(top, path, "{}\n" if path == STATUS else "M/A/p1\nM/Z/stale\n")
+
+    def test_an_untracked_record_in_the_shard_gives_way_to_the_record_of_main(self):
         self.area_a()
-        self.write(self.shard, PUBLIC_LIST, "M/A/p1\n")
+        self.stale_record(self.shard)
+        result = self.request("U/a", extra=["--area", "M/A"])
+        self.assertMerged(result)
+        self.assertIs(result["shard_synced"], True)
+        self.assertNotIn("detail", result)
+        self.assertEqual(sorted(result["stale_record_removed"]), [os.path.join(".worktrees", "shard-0", path) for path in RECORD])
+        for path in RECORD:
+            with open(os.path.join(self.shard, path)) as f:
+                self.assertEqual(f.read(), self.on_main(path), path)
+        self.assertEqual(self.git(self.shard, "status", "--porcelain").strip(), "")
+        # The shard now tracks the record, so the next unit from it syncs with nothing to remove.
+        self.unit("U/c", self.probe(self.shard, "M/C/c1") + self.probe(self.shard, "M/C/hc", HOLDOUT))
+        later = self.request("U/c", extra=["--area", "M/C"])
+        self.assertMerged(later)
+        self.assertIs(later["shard_synced"], True)
+        self.assertEqual(later["stale_record_removed"], [])
+        with open(os.path.join(self.shard, PUBLIC_LIST)) as f:
+            self.assertEqual(f.read().splitlines(), ["M/A/p1", "M/A/p2", "M/B/b1", "M/C/c1"])
+
+    def test_an_untracked_record_in_the_root_worktree_gives_way_to_the_record_of_main(self):
+        self.area_a()
+        self.stale_record(self.root)
+        result = self.request("U/a", extra=["--area", "M/A"])
+        self.assertMerged(result)
+        self.assertIs(result["shard_synced"], True)
+        self.assertEqual(sorted(result["stale_record_removed"]), RECORD)
+        for path in RECORD:
+            with open(os.path.join(self.root, path)) as f:
+                self.assertEqual(f.read(), self.on_main(path), path)
+        self.assertEqual(lines(self.on_main(PUBLIC_LIST)), ["M/A/p1", "M/A/p2", "M/B/b1"])
+        self.assertEqual(self.git(self.root, "status", "--porcelain").strip(), "")
+
+    def test_a_merge_without_a_record_removes_no_untracked_record(self):
+        self.stale_record(self.shard)
+        self.stale_record(self.root)
+        self.write(self.shard, "a.txt", "unit\n")
+        self.unit("U/t", ["a.txt"])
+        result = self.request("U/t")
+        self.assertMerged(result)
+        self.assertEqual(result["stale_record_removed"], [])
+        for top in (self.shard, self.root):
+            with open(os.path.join(top, PUBLIC_LIST)) as f:
+                self.assertEqual(f.read(), "M/A/p1\nM/Z/stale\n")
+
+    def test_a_shard_path_that_is_no_file_is_named_when_the_shard_cannot_be_synced(self):
+        self.area_a()
+        self.write(self.shard, STATUS + "/inside.txt", "not a record\n")
         result = self.request("U/a", extra=["--area", "M/A"])
         self.assertMerged(result)
         self.assertIs(result["shard_synced"], False)
+        self.assertEqual(result["stale_record_removed"], [])
         self.assertIn("main could not be merged back into the shard", result["detail"])
-        self.assertIn(PUBLIC_LIST, result["detail"])
-        with open(os.path.join(self.shard, PUBLIC_LIST)) as f:
-            self.assertEqual(f.read(), "M/A/p1\n")
+        self.assertIn(STATUS, result["detail"])
+        with open(os.path.join(self.shard, STATUS, "inside.txt")) as f:
+            self.assertEqual(f.read(), "not a record\n")
 
     # The ratchet holds on main
 
