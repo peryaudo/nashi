@@ -1,9 +1,25 @@
 {
+ "Foundation/Calendar": {
+  "fails": 0,
+  "moved": 0
+ },
+ "Foundation/Data": {
+  "fails": 0,
+  "moved": 0
+ },
+ "Foundation/Date": {
+  "fails": 0,
+  "moved": 0
+ },
  "Foundation/IndexSet": {
   "fails": 1,
   "moved": 0
  },
  "Foundation/Measurement": {
+  "fails": 0,
+  "moved": 0
+ },
+ "Foundation/String": {
   "fails": 0,
   "moved": 0
  },
@@ -16,6 +32,10 @@
   "moved": 0
  },
  "M1/ProbeKit": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M1/api-docs-merge": {
   "fails": 0,
   "moved": 0
  },
@@ -68,6 +88,10 @@
   "moved": 0
  },
  "M1/probekit-build": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M1/ratchet-on-main": {
   "fails": 0,
   "moved": 0
  },
