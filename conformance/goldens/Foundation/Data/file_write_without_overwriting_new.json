@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/file_write_without_overwriting_new",
+  "records": [
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66871a9723436bd74e97a260d13359efa612ec2196677cad53bf17713e45d2a4"
+}

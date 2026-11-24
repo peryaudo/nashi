@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/compile_write",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8fc1a3266c13b972047f68c96cdc8c7196d375d28e6ad346adb03b91ac202af"
+}

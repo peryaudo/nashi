@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/init_buffer_uint8",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e62a96502d87a195e6c44e6a3172445c6ea7f643f731430898ed063d0cbc8ca6"
+}

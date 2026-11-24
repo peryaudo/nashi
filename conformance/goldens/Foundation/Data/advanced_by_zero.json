@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/advanced_by_zero",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a880b5171772458bbee3e3aa39c5d722964aecc19b0c94b31bd08fcfe4064af2"
+}

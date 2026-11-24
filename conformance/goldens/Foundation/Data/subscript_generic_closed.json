@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/subscript_generic_closed",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [2, 3, 4]
+    },
+    {
+      "key": "startIndex",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad5886b5576c67af12f42d7d2b64163081770e0eefa3f86f9fa5067abdfba245"
+}

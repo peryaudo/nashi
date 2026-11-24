@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/copy_bytes_buffer_uint32_partial",
+  "records": [
+    {
+      "key": "copied",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 197121
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "459ec6f774287ac1f46c08e2682f11a8e1646fa134db3ca0b6b8b2d2b475b495"
+}

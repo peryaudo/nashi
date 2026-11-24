@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/init_bytes_no_copy_custom_copy_keeps_alive",
+  "records": [
+    {
+      "key": "callsWithCopyAlive",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [3, 3, 3, 3]
+    },
+    {
+      "key": "callsAfter",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e939442de0588c9ec04282fa306f0cf378cda4e35aef0b50c3b43a510d6ff67"
+}

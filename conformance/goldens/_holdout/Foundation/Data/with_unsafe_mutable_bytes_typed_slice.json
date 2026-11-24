@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/with_unsafe_mutable_bytes_typed_slice",
+  "records": [
+    {
+      "key": "slice",
+      "kind": "value",
+      "value": [30, 4, 5]
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92a8d65eb729f85d6cdabe80920ad96e199a397a00746bc00d833d36b1e77516"
+}

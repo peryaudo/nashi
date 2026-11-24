@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/collection_append_element",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "081528b6c96af5ac258c32b69d588bcca467c790f9e04208fdd126b47fac7917"
+}

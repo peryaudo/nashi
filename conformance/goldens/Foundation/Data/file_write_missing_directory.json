@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/file_write_missing_directory",
+  "records": [
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1be090f1a5afe786ce11ff6a993859d2583cf716d7a18ff025064cf5e85afa94"
+}

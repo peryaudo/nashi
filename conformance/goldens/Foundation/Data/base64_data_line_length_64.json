@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/base64_data_line_length_64",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 82
+    },
+    {
+      "key": "around64",
+      "kind": "value",
+      "value": [52, 118, 13, 10, 77, 68]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46ac0b024874cea7704aef01d1bb3bb0cb4a03f2ba7ba2190819b7dae71841fe"
+}

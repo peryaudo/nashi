@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/base64_string_plus_and_slash",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "+/+/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5fc8ee5a116d1696b1e98b4830c1471d4f4ac32ae5d826f69801b4a80eb2c65"
+}

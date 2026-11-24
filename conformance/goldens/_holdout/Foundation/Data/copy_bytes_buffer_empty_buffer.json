@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/copy_bytes_buffer_empty_buffer",
+  "records": [
+    {
+      "key": "copied",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02260e0daedf5ac4e3564697afe5c628101023c23f78caf6328c24b78ecfb2bb"
+}

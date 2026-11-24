@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/base64_round_trip_line_breaks_without_option",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "610129ca3045a433d5c7123b64a7c7c041d233b131f203139e92f912c4e04873"
+}

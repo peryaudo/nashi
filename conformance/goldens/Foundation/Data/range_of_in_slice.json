@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/range_of_in_slice",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [4, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10b168b62045fc3a6c83e96e76d734dfaacafe03d58c2616de9aa5803ecfb7aa"
+}

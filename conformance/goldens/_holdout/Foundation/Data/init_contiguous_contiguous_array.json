@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/init_contiguous_contiguous_array",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [4, 5, 6, 7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4bdd83c9560a9900040f64cec5b4f3c4b634dbb10cf1eda20db0d3f7a5ec2e5"
+}

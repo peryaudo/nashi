@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/hash_set_removes_duplicates",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "containsEmpty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "592538a66650d70b252ee6cb0beb8fe1339e4abac567869c7be11952f6941dab"
+}

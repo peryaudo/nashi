@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/init_referencing_mutable_append_later",
+  "records": [
+    {
+      "key": "data",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "referenceLength",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1a1739fc5f68597f7ccd3a2fbc50e4397f6c5f6c465344fdc8f9b061004f9f1"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Data/collection_remove_first_start_index",
+  "records": [
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "startIndex",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "endIndex",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82411d1fe94d76ca974aeaf62109cce304a50c615a0bf24f972c6455c5e0a146"
+}

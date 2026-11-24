@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/range_of_missing",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6205d94f82ee6599f2335132735f7f160b5a6b51559abbe0cfa4cbcc73b84814"
+}

@@ -2,6 +2,1863 @@
   "module": "Foundation",
   "symbols": [
     {
+      "name": "Data",
+      "kind": "struct",
+      "declaration": "@frozen struct Data",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_type_Data"
+    },
+    {
+      "name": "Data:BidirectionalCollection",
+      "kind": "conformance",
+      "declaration": "extension Data : BidirectionalCollection",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_conformances_Data"
+    },
+    {
+      "name": "Data:Collection",
+      "kind": "conformance",
+      "declaration": "extension Data : Collection",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_conformances_Data"
+    },
+    {
+      "name": "Data:ContiguousBytes",
+      "kind": "conformance",
+      "declaration": "extension Data : ContiguousBytes",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_conformances_Data"
+    },
+    {
+      "name": "Data:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension Data : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_conformances_Data"
+    },
+    {
+      "name": "Data:CustomReflectable",
+      "kind": "conformance",
+      "declaration": "extension Data : CustomReflectable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_conformances_Data"
+    },
+    {
+      "name": "Data:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension Data : CustomStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_conformances_Data"
+    },
+    {
+      "name": "Data:DataProtocol",
+      "kind": "conformance",
+      "declaration": "extension Data : DataProtocol",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_conformances_Data"
+    },
+    {
+      "name": "Data:Decodable",
+      "kind": "conformance",
+      "declaration": "extension Data : Decodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_conformances_Data"
+    },
+    {
+      "name": "Data:Encodable",
+      "kind": "conformance",
+      "declaration": "extension Data : Encodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_conformances_Data"
+    },
+    {
+      "name": "Data:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Data : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_conformances_Data"
+    },
+    {
+      "name": "Data:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Data : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_conformances_Data"
+    },
+    {
+      "name": "Data:MutableCollection",
+      "kind": "conformance",
+      "declaration": "extension Data : MutableCollection",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_conformances_Data"
+    },
+    {
+      "name": "Data:MutableDataProtocol",
+      "kind": "conformance",
+      "declaration": "extension Data : MutableDataProtocol",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_conformances_Data"
+    },
+    {
+      "name": "Data:RandomAccessCollection",
+      "kind": "conformance",
+      "declaration": "extension Data : RandomAccessCollection",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_conformances_Data"
+    },
+    {
+      "name": "Data:RangeReplaceableCollection",
+      "kind": "conformance",
+      "declaration": "extension Data : RangeReplaceableCollection",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_conformances_Data"
+    },
+    {
+      "name": "Data:ReferenceConvertible",
+      "kind": "conformance",
+      "declaration": "extension Data : ReferenceConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_conformances_Data"
+    },
+    {
+      "name": "Data:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Data : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_conformances_Data"
+    },
+    {
+      "name": "Data:Sequence",
+      "kind": "conformance",
+      "declaration": "extension Data : Sequence",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_conformances_Data"
+    },
+    {
+      "name": "Data.customMirror",
+      "kind": "property",
+      "declaration": "var customMirror: Mirror { get }",
+      "requirementOf": "CustomReflectable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customreflectable/custommirror",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_conformances_Data"
+    },
+    {
+      "name": "Data.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_conformances_Data"
+    },
+    {
+      "name": "Data.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_conformances_Data"
+    },
+    {
+      "name": "Data.ReferenceType",
+      "kind": "typealias",
+      "declaration": "typealias ReferenceType = NSData",
+      "requirementOf": "ReferenceConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/referenceconvertible/referencetype",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_ReferenceType"
+    },
+    {
+      "name": "Data.Deallocator",
+      "kind": "enum",
+      "declaration": "enum Deallocator",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/deallocator",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_type_Deallocator"
+    },
+    {
+      "name": "Data.Deallocator.custom(_:)",
+      "kind": "case",
+      "declaration": "case custom((UnsafeMutableRawPointer, Int) -> Void)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/deallocator/custom(_:)",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_Deallocator_custom"
+    },
+    {
+      "name": "Data.Deallocator.free",
+      "kind": "case",
+      "declaration": "case free",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/deallocator/free",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_Deallocator_free"
+    },
+    {
+      "name": "Data.Deallocator.none",
+      "kind": "case",
+      "declaration": "case none",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/deallocator/none",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_Deallocator_none"
+    },
+    {
+      "name": "Data.Deallocator.unmap",
+      "kind": "case",
+      "declaration": "case unmap",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/deallocator/unmap",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_Deallocator_unmap"
+    },
+    {
+      "name": "Data.Deallocator.virtualMemory",
+      "kind": "case",
+      "declaration": "case virtualMemory",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/deallocator/virtualmemory",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_Deallocator_virtualMemory"
+    },
+    {
+      "name": "Data.Iterator",
+      "kind": "struct",
+      "declaration": "struct Iterator",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/iterator",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_type_Iterator"
+    },
+    {
+      "name": "Data.Iterator:IteratorProtocol",
+      "kind": "conformance",
+      "declaration": "extension Data.Iterator : IteratorProtocol",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/iterator",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_type_Iterator"
+    },
+    {
+      "name": "Data.Iterator:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Data.Iterator : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/iterator",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_type_Iterator"
+    },
+    {
+      "name": "Data.Iterator.next()",
+      "kind": "method",
+      "declaration": "mutating func next() -> UInt8?",
+      "requirementOf": "IteratorProtocol",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/iteratorprotocol/next()",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_type_Iterator"
+    },
+    {
+      "name": "Data.Index",
+      "kind": "typealias",
+      "declaration": "typealias Index = Int",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/index",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_typealias_Index"
+    },
+    {
+      "name": "Data.Indices",
+      "kind": "typealias",
+      "declaration": "typealias Indices = Range<Int>",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/indices",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_typealias_Indices"
+    },
+    {
+      "name": "Data.ReadingOptions",
+      "kind": "typealias",
+      "declaration": "typealias ReadingOptions = NSData.ReadingOptions",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/readingoptions",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_typealias_ReadingOptions"
+    },
+    {
+      "name": "Data.WritingOptions",
+      "kind": "typealias",
+      "declaration": "typealias WritingOptions = NSData.WritingOptions",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/writingoptions",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_typealias_WritingOptions"
+    },
+    {
+      "name": "Data.Base64DecodingOptions",
+      "kind": "typealias",
+      "declaration": "typealias Base64DecodingOptions = NSData.Base64DecodingOptions",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/base64decodingoptions",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_typealias_Base64DecodingOptions"
+    },
+    {
+      "name": "Data.Base64EncodingOptions",
+      "kind": "typealias",
+      "declaration": "typealias Base64EncodingOptions = NSData.Base64EncodingOptions",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/base64encodingoptions",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_typealias_Base64EncodingOptions"
+    },
+    {
+      "name": "Data.SearchOptions",
+      "kind": "typealias",
+      "declaration": "typealias SearchOptions = NSData.SearchOptions",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/searchoptions",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_typealias_SearchOptions"
+    },
+    {
+      "name": "Data.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/init()",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_init"
+    },
+    {
+      "name": "Data.init(capacity:)",
+      "kind": "init",
+      "declaration": "init(capacity: Int)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/init(capacity:)",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_init_capacity"
+    },
+    {
+      "name": "Data.init(count:)",
+      "kind": "init",
+      "declaration": "init(count: Int)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/init(count:)",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_init_count"
+    },
+    {
+      "name": "Data.init(repeating:count:)",
+      "kind": "init",
+      "declaration": "init(repeating repeatedValue: UInt8, count: Int)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/init(repeating:count:)",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_init_repeating_count"
+    },
+    {
+      "name": "Data.init(buffer:)",
+      "kind": "init",
+      "declaration": "init<SourceType>(buffer: UnsafeBufferPointer<SourceType>)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/init(buffer:)-75sng",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_init_buffer"
+    },
+    {
+      "name": "Data.init(buffer:)",
+      "kind": "init",
+      "declaration": "init<SourceType>(buffer: UnsafeMutableBufferPointer<SourceType>)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/init(buffer:)-6xgv4",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_init_buffer_mutable"
+    },
+    {
+      "name": "Data.init(bytes:count:)",
+      "kind": "init",
+      "declaration": "init(bytes: UnsafeRawPointer, count: Int)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/init(bytes:count:)",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_init_bytes_count"
+    },
+    {
+      "name": "Data.init(bytesNoCopy:count:deallocator:)",
+      "kind": "init",
+      "declaration": "init(bytesNoCopy bytes: UnsafeMutableRawPointer, count: Int, deallocator: Data.Deallocator)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/init(bytesnocopy:count:deallocator:)",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_init_bytesNoCopy"
+    },
+    {
+      "name": "Data.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ elements: some ContiguousBytes & Sequence<UInt8>)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/init(_:)-2r3sw",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_init_contiguous"
+    },
+    {
+      "name": "Data.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ data: Data)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/init(_:)-53ewf",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_init_data"
+    },
+    {
+      "name": "Data.init(base64Encoded:options:)",
+      "kind": "init",
+      "declaration": "init?(base64Encoded base64Data: Data, options: Data.Base64DecodingOptions = [])",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/init(base64encoded:options:)-1g88z",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_init_base64Encoded_data"
+    },
+    {
+      "name": "Data.init(base64Encoded:options:)",
+      "kind": "init",
+      "declaration": "init?(base64Encoded base64String: String, options: Data.Base64DecodingOptions = [])",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/init(base64encoded:options:)-654f",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_init_base64Encoded_string"
+    },
+    {
+      "name": "Data.init(bytes:)",
+      "kind": "init",
+      "declaration": "init(bytes: Array<UInt8>)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/init(bytes:)-5krj4",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_init_bytes_array"
+    },
+    {
+      "name": "Data.init(bytes:)",
+      "kind": "init",
+      "declaration": "init<S>(bytes elements: S) where S : Sequence, S.Element == UInt8",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "Swift": "5.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/data/init(bytes:)-5s0rs",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_init_bytes_sequence"
+    },
+    {
+      "name": "Data.init(bytes:)",
+      "kind": "init",
+      "declaration": "init(bytes: ArraySlice<UInt8>)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/init(bytes:)-9othw",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_init_bytes_arraySlice"
+    },
+    {
+      "name": "Data.init(contentsOf:options:)",
+      "kind": "init",
+      "declaration": "init(contentsOf url: URL, options: Data.ReadingOptions = []) throws",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/init(contentsof:options:)",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_init_contentsOf"
+    },
+    {
+      "name": "Data.init(referencing:)",
+      "kind": "init",
+      "declaration": "init(referencing reference: NSData)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/init(referencing:)",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_init_referencing"
+    },
+    {
+      "name": "Data.count",
+      "kind": "property",
+      "declaration": "var count: Int { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/count",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_count"
+    },
+    {
+      "name": "Data.startIndex",
+      "kind": "property",
+      "declaration": "var startIndex: Data.Index { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/startindex",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_startIndex"
+    },
+    {
+      "name": "Data.endIndex",
+      "kind": "property",
+      "declaration": "var endIndex: Data.Index { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/endindex",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_endIndex"
+    },
+    {
+      "name": "Data.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/description",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_description"
+    },
+    {
+      "name": "Data.debugDescription",
+      "kind": "property",
+      "declaration": "var debugDescription: String { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/debugdescription",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_debugDescription"
+    },
+    {
+      "name": "Data.span",
+      "kind": "property",
+      "declaration": "var span: Span<UInt8> { get }",
+      "availability": {
+        "iOS": "12.2",
+        "iPadOS": "12.2",
+        "macCatalyst": "12.2",
+        "macOS": "10.14.4",
+        "tvOS": "12.2",
+        "visionOS": "1.0",
+        "watchOS": "5.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/span",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_span"
+    },
+    {
+      "name": "Data.bytes",
+      "kind": "property",
+      "declaration": "var bytes: RawSpan { get }",
+      "availability": {
+        "iOS": "12.2",
+        "iPadOS": "12.2",
+        "macCatalyst": "12.2",
+        "macOS": "10.14.4",
+        "tvOS": "12.2",
+        "visionOS": "1.0",
+        "watchOS": "5.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/bytes",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_bytes"
+    },
+    {
+      "name": "Data.mutableSpan",
+      "kind": "property",
+      "declaration": "var mutableSpan: MutableSpan<UInt8> { mutating get }",
+      "availability": {
+        "iOS": "12.2",
+        "iPadOS": "12.2",
+        "macCatalyst": "12.2",
+        "macOS": "10.14.4",
+        "tvOS": "12.2",
+        "visionOS": "1.0",
+        "watchOS": "5.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/mutablespan",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_mutableSpan"
+    },
+    {
+      "name": "Data.mutableBytes",
+      "kind": "property",
+      "declaration": "var mutableBytes: MutableRawSpan { mutating get }",
+      "availability": {
+        "iOS": "12.2",
+        "iPadOS": "12.2",
+        "macCatalyst": "12.2",
+        "macOS": "10.14.4",
+        "tvOS": "12.2",
+        "visionOS": "1.0",
+        "watchOS": "5.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/mutablebytes",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_mutableBytes"
+    },
+    {
+      "name": "Data.resetBytes(in:)",
+      "kind": "method",
+      "declaration": "mutating func resetBytes(in range: Range<Data.Index>)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/resetbytes(in:)",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_resetBytes"
+    },
+    {
+      "name": "Data.write(to:options:)",
+      "kind": "method",
+      "declaration": "func write(to url: URL, options: Data.WritingOptions = []) throws",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/write(to:options:)",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_write"
+    },
+    {
+      "name": "Data.base64EncodedData(options:)",
+      "kind": "method",
+      "declaration": "func base64EncodedData(options: Data.Base64EncodingOptions = []) -> Data",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/base64encodeddata(options:)",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_base64EncodedData"
+    },
+    {
+      "name": "Data.base64EncodedString(options:)",
+      "kind": "method",
+      "declaration": "func base64EncodedString(options: Data.Base64EncodingOptions = []) -> String",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/base64encodedstring(options:)",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_base64EncodedString"
+    },
+    {
+      "name": "Data.withUnsafeBytes(_:)",
+      "kind": "method",
+      "declaration": "func withUnsafeBytes<R>(_ body: (UnsafeRawBufferPointer) throws -> R) rethrows -> R",
+      "requirementOf": "ContiguousBytes",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/contiguousbytes/withunsafebytes(_:)",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_withUnsafeBytes_raw"
+    },
+    {
+      "name": "Data.withUnsafeBytes(_:)",
+      "kind": "method",
+      "declaration": "func withUnsafeBytes<ResultType, ContentType>(_ body: (UnsafePointer<ContentType>) throws -> ResultType) rethrows -> ResultType",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "Swift": "5.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/data/withunsafebytes(_:)",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_withUnsafeBytes_typed"
+    },
+    {
+      "name": "Data.withUnsafeMutableBytes(_:)",
+      "kind": "method",
+      "declaration": "mutating func withUnsafeMutableBytes<ResultType, ContentType>(_ body: (UnsafeMutablePointer<ContentType>) throws -> ResultType) rethrows -> ResultType",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "Swift": "5.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/data/withunsafemutablebytes(_:)-7ac1g",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_withUnsafeMutableBytes_typed"
+    },
+    {
+      "name": "Data.withUnsafeMutableBytes(_:)",
+      "kind": "method",
+      "declaration": "mutating func withUnsafeMutableBytes<ResultType>(_ body: (UnsafeMutableRawBufferPointer) throws -> ResultType) rethrows -> ResultType where ResultType : ~Copyable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/withunsafemutablebytes(_:)-79c12",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_withUnsafeMutableBytes_raw"
+    },
+    {
+      "name": "Data.copyBytes(to:count:)",
+      "kind": "method",
+      "declaration": "func copyBytes(to pointer: UnsafeMutablePointer<UInt8>, count: Int)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/copybytes(to:count:)",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_copyBytes_to_count"
+    },
+    {
+      "name": "Data.copyBytes(to:from:)",
+      "kind": "method",
+      "declaration": "func copyBytes(to pointer: UnsafeMutablePointer<UInt8>, from range: Range<Data.Index>)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/copybytes(to:from:)-8qk4r",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_copyBytes_to_from_pointer"
+    },
+    {
+      "name": "Data.copyBytes(to:from:)",
+      "kind": "method",
+      "declaration": "func copyBytes<DestinationType>(to buffer: UnsafeMutableBufferPointer<DestinationType>, from range: Range<Data.Index>? = nil) -> Int",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/copybytes(to:from:)-4o6zj",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_copyBytes_to_from_buffer"
+    },
+    {
+      "name": "Data.append(_:)",
+      "kind": "method",
+      "declaration": "mutating func append(_ other: Data)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/append(_:)-vjwy",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_append_data"
+    },
+    {
+      "name": "Data.append(_:)",
+      "kind": "method",
+      "declaration": "mutating func append<SourceType>(_ buffer: UnsafeBufferPointer<SourceType>)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/append(_:)-xtlw",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_append_buffer"
+    },
+    {
+      "name": "Data.append(_:count:)",
+      "kind": "method",
+      "declaration": "mutating func append(_ bytes: UnsafePointer<UInt8>, count: Int)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/append(_:count:)",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_append_pointer_count"
+    },
+    {
+      "name": "Data.append(contentsOf:)",
+      "kind": "method",
+      "declaration": "@abi(func append(fastContentsof elements: some Sequence<UInt8>)) mutating func append(contentsOf elements: some Sequence<UInt8>)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/append(contentsof:)-2ebzw",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_append_contentsOf_sequence"
+    },
+    {
+      "name": "Data.append(contentsOf:)",
+      "kind": "method",
+      "declaration": "mutating func append(contentsOf elements: some ContiguousBytes & Sequence<UInt8>)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/append(contentsof:)-xeqk",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_append_contentsOf_contiguous"
+    },
+    {
+      "name": "Data.reserveCapacity(_:)",
+      "kind": "method",
+      "declaration": "mutating func reserveCapacity(_ minimumCapacity: Int)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/reservecapacity(_:)",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_reserveCapacity"
+    },
+    {
+      "name": "Data.replaceSubrange(_:with:)",
+      "kind": "method",
+      "declaration": "@abi(func repalceSubrangeFast(_ subrange: Range<Data.Index>, with newElements: some Collection<UInt8>)) mutating func replaceSubrange(_ subrange: Range<Data.Index>, with newElements: some Collection<UInt8>)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/replacesubrange(_:with:)-9u7ry",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_replaceSubrange_collection"
+    },
+    {
+      "name": "Data.replaceSubrange(_:with:)",
+      "kind": "method",
+      "declaration": "mutating func replaceSubrange(_ subrange: Range<Data.Index>, with newElements: some ContiguousBytes & Collection<UInt8>)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/replacesubrange(_:with:)-21ouz",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_replaceSubrange_contiguous"
+    },
+    {
+      "name": "Data.replaceSubrange(_:with:)",
+      "kind": "method",
+      "declaration": "mutating func replaceSubrange<SourceType>(_ subrange: Range<Data.Index>, with buffer: UnsafeBufferPointer<SourceType>)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/replacesubrange(_:with:)-9nzh",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_replaceSubrange_buffer"
+    },
+    {
+      "name": "Data.replaceSubrange(_:with:count:)",
+      "kind": "method",
+      "declaration": "mutating func replaceSubrange(_ subrange: Range<Data.Index>, with bytes: UnsafeRawPointer, count cnt: Int)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/replacesubrange(_:with:count:)",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_replaceSubrange_pointer_count"
+    },
+    {
+      "name": "Data.range(of:options:in:)",
+      "kind": "method",
+      "declaration": "func range(of dataToFind: Data, options: Data.SearchOptions = [], in range: Range<Data.Index>? = nil) -> Range<Data.Index>?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/range(of:options:in:)",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_range_of"
+    },
+    {
+      "name": "Data.advanced(by:)",
+      "kind": "method",
+      "declaration": "func advanced(by amount: Int) -> Data",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/advanced(by:)",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_advanced"
+    },
+    {
+      "name": "Data.makeIterator()",
+      "kind": "method",
+      "declaration": "func makeIterator() -> Data.Iterator",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/makeiterator()",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_makeIterator"
+    },
+    {
+      "name": "Data.enumerateBytes(_:)",
+      "kind": "method",
+      "declaration": "func enumerateBytes(_ block: (UnsafeBufferPointer<UInt8>, Data.Index, inout Bool) -> Void)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "Swift": "5.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/data/enumeratebytes(_:)",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_enumerateBytes"
+    },
+    {
+      "name": "Data.subdata(in:)",
+      "kind": "method",
+      "declaration": "func subdata(in range: Range<Data.Index>) -> Data",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/subdata(in:)",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_subdata"
+    },
+    {
+      "name": "Data.index(after:)",
+      "kind": "method",
+      "declaration": "func index(after i: Data.Index) -> Data.Index",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/index(after:)",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_index_after"
+    },
+    {
+      "name": "Data.index(before:)",
+      "kind": "method",
+      "declaration": "func index(before i: Data.Index) -> Data.Index",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/index(before:)",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_index_before"
+    },
+    {
+      "name": "Data.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/hash(into:)",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_hash_into"
+    },
+    {
+      "name": "Data.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (d1: Data, d2: Data) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/==(_:_:)",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_equal"
+    },
+    {
+      "name": "Data.regions",
+      "kind": "property",
+      "declaration": "var regions: Self.Regions { get }",
+      "requirementOf": "DataProtocol",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/dataprotocol/regions-swift.property",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_regions"
+    },
+    {
+      "name": "Data.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript(bounds: Range<Data.Index>) -> Data { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/subscript(_:)-6lc96",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_subscript_range"
+    },
+    {
+      "name": "Data.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript(index: Data.Index) -> UInt8 { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/subscript(_:)-8kg64",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_subscript_index"
+    },
+    {
+      "name": "Data.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<R>(rangeExpression: R) -> Data where R : RangeExpression, R.Bound : FixedWidthInteger { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/data/subscript(_:)-59z5z",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_subscript_generic"
+    },
+    {
+      "name": "NSData",
+      "kind": "class",
+      "declaration": "class NSData",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdata",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_reference_classes",
+      "membersTranscribed": false
+    },
+    {
+      "name": "NSMutableData",
+      "kind": "class",
+      "declaration": "class NSMutableData",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutabledata",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_reference_classes",
+      "membersTranscribed": false
+    },
+    {
       "name": "IndexSet",
       "kind": "struct",
       "declaration": "struct IndexSet",

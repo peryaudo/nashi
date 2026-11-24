@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/collection_contains_and_index",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "firstIndex",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "lastIndex",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ffb3a43ac12557491bfdefb8153b6d7324abd34559c36e313e458da8dc7de93"
+}

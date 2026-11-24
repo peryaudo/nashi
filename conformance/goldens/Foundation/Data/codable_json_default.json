@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/codable_json_default",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"AQID\"]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "553d320e95a013f1905bcaff8341116d1628cd09b4a970bf96a26e8fe5f6c976"
+}

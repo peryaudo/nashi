@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Data/replace_subrange_collection_in_slice",
+  "records": [
+    {
+      "key": "startIndex",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "endIndex",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "slice",
+      "kind": "value",
+      "value": [3, 7, 8, 9, 5]
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d51d90e02fc607bba88926b026f4d363a922fe84c4bb5e5c375160bc33e75ff4"
+}

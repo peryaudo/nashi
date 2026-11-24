@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/count_set_on_slice_lower",
+  "records": [
+    {
+      "key": "startIndex",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "endIndex",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5521042077b3375cb8ec1490764040486d394614b97e9f5b2e006709ba612ab"
+}

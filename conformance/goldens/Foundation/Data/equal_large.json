@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/equal_large",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalAfterChange",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b2fdde51c05b78753390a6b62f0f1de2881dfead817414a23df2773493c901e"
+}

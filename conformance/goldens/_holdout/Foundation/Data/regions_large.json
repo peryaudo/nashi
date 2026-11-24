@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/regions_large",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sizes",
+      "kind": "value",
+      "value": [5000]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0e7f66b8a8b9c38ac330a974b0d6565ddfada418e020c2841b7193de7ed45c8"
+}

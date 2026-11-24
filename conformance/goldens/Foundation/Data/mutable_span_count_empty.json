@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/mutable_span_count_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "204038c9833d7ff7659e5cc3bb853424ee9cc09900ef5fc45fb129468592d2d1"
+}

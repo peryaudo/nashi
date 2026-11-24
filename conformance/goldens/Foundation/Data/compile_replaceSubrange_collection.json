@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/compile_replaceSubrange_collection",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3066cffa195025d7606010f18132092de3e9b331e4987cd559270d34320d56ee"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/index_after_basic",
+  "records": [
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5cb288f4fbe4a47855a1d07d50e7c5e2a0d247c608982c752704012e8352a9a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/reset_bytes_prefix",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [0, 9, 9, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab36fa6b26a245535a5dcecac108d5fa829b98f826aca2e9751252bd4268b7fa"
+}

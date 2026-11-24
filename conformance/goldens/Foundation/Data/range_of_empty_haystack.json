@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/range_of_empty_haystack",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce0f70c580e66832889c748df70c602c8107a2b672c14def735e4c76554d49b9"
+}

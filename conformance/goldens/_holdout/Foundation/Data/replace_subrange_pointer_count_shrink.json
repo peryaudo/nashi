@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/replace_subrange_pointer_count_shrink",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [9, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d154760075cd092063d379db27fd1d350ddd81dfc8cf6a451963d445fd3d897b"
+}

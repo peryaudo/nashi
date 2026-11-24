@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/init_empty_equals_count_zero",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d23a1220d5586cc04646bab732389a4af028494cd4c78a2803314bbc0cbd8c8f"
+}

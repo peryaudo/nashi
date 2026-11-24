@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/compile_type_Data",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccca3c70e3805de46bc29f14df861d7086a1e4dc7ffe8b1681cd779ea18d1565"
+}

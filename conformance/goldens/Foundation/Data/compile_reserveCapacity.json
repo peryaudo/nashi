@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/compile_reserveCapacity",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19d896bbf885182ce809cd9f31a04de344cc9a56146a8c1a00c645e75700057b"
+}

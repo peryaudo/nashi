@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/bytes_raw_span_of_slice",
+  "records": [
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79253016c10ed331d3de5067847466f571f7f855ee685d911b1bf066b6f83b36"
+}

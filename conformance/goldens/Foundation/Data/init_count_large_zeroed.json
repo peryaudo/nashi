@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/init_count_large_zeroed",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1000
+    },
+    {
+      "key": "allZero",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d5b9e13107795bbfbabbac214e9864b9da35b04cf7348faad055ab0fbc59ed5"
+}

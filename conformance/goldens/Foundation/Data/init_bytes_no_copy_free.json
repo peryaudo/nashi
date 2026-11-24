@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/init_bytes_no_copy_free",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [7, 8, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07520f108625712ded8d290defeeb539aaafc3474d05980b1c8994ea2a04c1d2"
+}

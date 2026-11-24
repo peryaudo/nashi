@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/subscript_index_large",
+  "records": [
+    {
+      "key": "at150",
+      "kind": "value",
+      "value": 238
+    },
+    {
+      "key": "at149",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nonZeroCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1cb9ef995de7e4cf7868cb176c8cc9c56273d5a5c57ea405cae591d1410ed52"
+}

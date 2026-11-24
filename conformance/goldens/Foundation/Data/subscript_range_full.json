@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/subscript_range_full",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5f7cf3b044444a91efb85b106d5e29b6f9c553fc357e7a57fe53f4843e7d79e"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/base64_string_exact_two_lines",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 129
+    },
+    {
+      "key": "lineLengths",
+      "kind": "value",
+      "value": [64, 64]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15bcf4482d07d833f41c58515438b17581087789a0e6f8d06d40a835972c4da2"
+}

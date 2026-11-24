@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/replace_subrange_contiguous_own_slice",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81a5bdc21db0f848f8e0cad27d275aeac58774b92c7933a7d12b228a7e725ccc"
+}

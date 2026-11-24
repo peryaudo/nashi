@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/init_base64_data_ignore_unknown",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [104, 101, 108, 108, 111]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a813595f516635e979ec13f21f609d38120e482635826f2b6966470a03efa232"
+}

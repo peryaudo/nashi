@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/debug_description_reflecting",
+  "records": [
+    {
+      "key": "reflecting",
+      "kind": "value",
+      "value": "2 bytes"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0d563cb033bcce0e4d8883cc5392315cda330881385ef7f5c2691ed84bc192d"
+}

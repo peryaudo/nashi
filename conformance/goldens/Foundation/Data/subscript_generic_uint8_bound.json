@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/subscript_generic_uint8_bound",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "startIndex",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e820754229bed176efbb6b06101be7a63af51f87e5010c1575eafb8c4e9401e7"
+}

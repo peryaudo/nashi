@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/file_read_directory",
+  "records": [
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 256
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02ba5ea4983ba412210d36ed1198b3668a2af19387a5f196069b465a109e0808"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/init_contiguous_empty_array",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1894cd5bded01bf5ab78cfec512be22ba54751caf02f1b184b63f16007c7cb74"
+}

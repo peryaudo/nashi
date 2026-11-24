@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/iterator_snapshot_after_append",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4dc7c31d532023ac6aa4c2fae307b0cca60fd8ff74a5fe140d9ce437e845362d"
+}

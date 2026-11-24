@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/span_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "isEmpty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9540310f286a86a8c1e68363e1a3baa19a1e357a738c293a21dd75ae3990cbd2"
+}

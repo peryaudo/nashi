@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/compile_init_repeating_count",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0de3143d62c67c87b755d3f0b37e7c788cf4d3035d8844dbaa3488bc58b58210"
+}

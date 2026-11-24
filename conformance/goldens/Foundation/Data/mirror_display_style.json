@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/mirror_display_style",
+  "records": [
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "struct"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32d8bce8f2441f903bf2672f42bff09441ee7f5e514b23a9c22e0cbdfa02b30b"
+}

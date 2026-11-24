@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/description_empty",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "0 bytes"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96ff3c6a0e6b89cdd6a228bd7f036b5325d2e1a1437bf716991136d4a6335ee7"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/bytes_raw_span_load_uint16",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 22136
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8046fb8cf5db76d01ab6ea0ef1f1e68da8d7d549f9f523ad154dab15c7ce0600"
+}

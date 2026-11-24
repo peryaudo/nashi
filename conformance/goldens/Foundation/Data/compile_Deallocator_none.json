@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/compile_Deallocator_none",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc6f5487d756ce04fbd92244b4c93d5b5cf32e9fdf8d05597c9148bb82949e22"
+}

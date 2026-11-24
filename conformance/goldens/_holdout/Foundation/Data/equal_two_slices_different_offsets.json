@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/equal_two_slices_different_offsets",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unequal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9686be0b48f777e93ddeaa166fde18666c56dc1e955165d0d4ce6be0cd128de"
+}

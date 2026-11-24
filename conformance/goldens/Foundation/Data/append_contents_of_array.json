@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/append_contents_of_array",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e40d7275c674f7effdfbcaaee7d23db63716d1595378f9c41fbf559ed1f5cb3d"
+}

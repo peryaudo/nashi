@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/with_unsafe_bytes_raw_rethrows",
+  "records": [
+    {
+      "key": "caught",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b5906b0142d33b753c1aa1dfbec3a61278d9acd744a3d6303702b7c631e1c2f"
+}

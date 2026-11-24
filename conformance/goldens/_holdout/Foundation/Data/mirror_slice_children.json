@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/mirror_slice_children",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["count", "pointer", "bytes"]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": ["3"]
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": ["[2, 3, 4]"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e9b5acd05c7346fdda878518dc91b761dda5e33afbd18005a6ceae4054c4145"
+}

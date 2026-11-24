@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/advanced_by_all_but_one",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c684c0397ea4c2e84a06c8a82a107a729878b5a23809ac87377064a317408f1"
+}

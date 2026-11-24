@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/copy_bytes_buffer_nil_range_truncates",
+  "records": [
+    {
+      "key": "copied",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95d420fed7ea305c0ad48f5b3c1321c75812cbf0d5b1c0350ac35a1d914e5e8f"
+}

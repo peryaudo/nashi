@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Data/replace_subrange_contiguous_large",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 102
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "at1",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "at100",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe9e6ba9fe3686d6bf837327b41f1edc63658e344dbbf213bbd4b8f05c6e4671"
+}

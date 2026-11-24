@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/iterator_single",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 42
+    },
+    {
+      "key": "secondIsNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75c25c726be2a2a219510b9fd19716a2e27b1ceba6b01a9da1700c1a8c993198"
+}

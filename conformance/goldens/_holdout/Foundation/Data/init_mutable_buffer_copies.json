@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/init_mutable_buffer_copies",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "source",
+      "kind": "value",
+      "value": [1, 77, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e19fdffac4f692d20dc025091144a49ccc295234b1e6f047cd5afdd6942ff9c"
+}

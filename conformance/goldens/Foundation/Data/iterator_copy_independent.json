@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/iterator_copy_independent",
+  "records": [
+    {
+      "key": "aNext",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "aNextAgain",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "bNext",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db08188ec227d0c91c002b91b27149e7b01cb29ef7429650928e4e864fb55966"
+}

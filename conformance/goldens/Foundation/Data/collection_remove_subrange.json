@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/collection_remove_subrange",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63b6ab5b0d0a38005bafc4cf48d6aa0cf13b5d751e7ebc008ccc59e8b0ca3c1a"
+}

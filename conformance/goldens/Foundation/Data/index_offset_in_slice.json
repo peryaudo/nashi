@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/index_offset_in_slice",
+  "records": [
+    {
+      "key": "offsetBy2",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "distance",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3395bcad1b6add53f9b294ac395d8a1e731f2463d15a6661f877f0c08c09e6d6"
+}

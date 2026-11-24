@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/copy_bytes_buffer_range_longer_than_buffer",
+  "records": [
+    {
+      "key": "copied",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ccc3e2ed434dec85976da0a640133360b0959eea640a1c9ce9a3b18734a360e"
+}

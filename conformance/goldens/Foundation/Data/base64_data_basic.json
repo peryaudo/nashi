@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/base64_data_basic",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [97, 71, 86, 115, 98, 71, 56, 61]
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "aGVsbG8="
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6fa9091a1483839b8ef4b712f4261dabc1bf330415c27bebfb862360bb6b434f"
+}

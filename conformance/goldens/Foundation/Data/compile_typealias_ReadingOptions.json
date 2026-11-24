@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/compile_typealias_ReadingOptions",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50384ba3f20a64595d4b518519d16d7ed188f7d6049d07b3985f17bb8a0eea48"
+}

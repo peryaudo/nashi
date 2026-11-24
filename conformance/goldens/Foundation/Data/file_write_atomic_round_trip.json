@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/file_write_atomic_round_trip",
+  "records": [
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [9, 8, 7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56925a51480ce1e6693d76799fd0ad43b1aca0261e8d674f032d975cfec697fe"
+}

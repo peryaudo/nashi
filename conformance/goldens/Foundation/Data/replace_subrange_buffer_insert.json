@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/replace_subrange_buffer_insert",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b246987ef996a2b8f560a11c947915300aca9ce35beb80cdd8e418f29a68459"
+}

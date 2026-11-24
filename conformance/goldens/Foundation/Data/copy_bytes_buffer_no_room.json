@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/copy_bytes_buffer_no_room",
+  "records": [
+    {
+      "key": "copied",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5c47ac4adf337f4032a2176b68ca058fa5faed69a39666ba4276f9378da6da1"
+}

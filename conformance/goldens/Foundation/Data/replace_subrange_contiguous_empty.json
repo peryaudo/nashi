@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/replace_subrange_contiguous_empty",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "startIndex",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc3b9f25c79bd9b0692e9e3a92044c280da991d9dd7f9e027442eaa867bdcfc8"
+}

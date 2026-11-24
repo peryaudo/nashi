@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/count_set_shrink",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9977d317a5b2da538de3c55cc17a74d4275effe7a8d29ccc6ecb448b17293096"
+}

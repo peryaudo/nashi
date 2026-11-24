@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/init_empty_indexes",
+  "records": [
+    {
+      "key": "startIndex",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "endIndex",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "644ab83f8a76783f7d3959aee0cccbd3691b5d7ee770430876d1e3a9ec8920cf"
+}

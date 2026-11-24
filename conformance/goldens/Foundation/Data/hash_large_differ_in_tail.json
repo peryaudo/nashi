@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/hash_large_differ_in_tail",
+  "records": [
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "433e66f8a847b238198794688083ea2c4633ee6d99340c4f592917bc4204f43d"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/collection_starts_with_and_elements_equal",
+  "records": [
+    {
+      "key": "startsWith",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "elementsEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d7a11e6e255575e77a41dade2b31f63c8eb88a07dc2b6e879ebbcce2fdc3b13"
+}

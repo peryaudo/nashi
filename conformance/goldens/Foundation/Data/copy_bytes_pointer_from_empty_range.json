@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/copy_bytes_pointer_from_empty_range",
+  "records": [
+    {
+      "key": "memory",
+      "kind": "value",
+      "value": [255, 255]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cadaf2119d721e55417dca9dc878b80d3e899630c89ebfe4f02622e9d5a66857"
+}

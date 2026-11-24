@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/init_bytes_no_copy_mutation_deallocator_timing",
+  "records": [
+    {
+      "key": "callsAfterWrite",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "data",
+      "kind": "value",
+      "value": [1, 5, 1, 1]
+    },
+    {
+      "key": "callsAfterScope",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6f2e14a1bd1e3b1e36e855499313fe5625ff45ac22aca7751ca139ff7f19c81"
+}
