@@ -10,5 +10,13 @@
  "M1/gen-registry": {
   "fails": 0,
   "moved": 0
+ },
+ "M1/merge-dirty-shard": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M1/workflow-lost-status": {
+  "fails": 0,
+  "moved": 0
  }
 }
