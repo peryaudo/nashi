@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/now_ordered",
+  "records": [
+    {
+      "key": "secondNotEarlier",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finite",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "591ada5b33902bc52a4a374b2736653b74cbdcdcb3d94b82426f5e905f8f0fea"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/greater_equal_values",
+  "records": [
+    {
+      "key": "greaterThanItself",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "greaterThanEqualCopy",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9bc3e9a75c88f88cc990af2577b9736f92698477585db2a4e08362461fd79eb3"
+}

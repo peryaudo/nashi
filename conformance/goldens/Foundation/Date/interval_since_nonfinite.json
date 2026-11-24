@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Date/interval_since_nonfinite",
+  "records": [
+    {
+      "key": "infinitySinceZero",
+      "kind": "value",
+      "value": "+Infinity"
+    },
+    {
+      "key": "zeroSinceInfinity",
+      "kind": "value",
+      "value": "-Infinity"
+    },
+    {
+      "key": "infinitySinceInfinity",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "nanSinceZero",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ef2c178108f9353e555ac74184f28dd07b3d7d158dd2b9282c8fa9a202c9020"
+}

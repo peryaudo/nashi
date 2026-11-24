@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/compile_conforms_custom_debug_string_convertible",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e83dcdaf9ec8b62d6adfd53fd9452c46c473ab13d34471ba20d56d7130c43643"
+}

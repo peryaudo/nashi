@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/compile_conforms_sendable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd3b14a63eef35198cf33392f8b2f6dadfa103ce3bb1c226dc0cd08f0cc75357"
+}

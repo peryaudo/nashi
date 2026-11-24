@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/init_interval_since_chain",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 30.0
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": -15.0
+    },
+    {
+      "key": "secondBeforeFirst",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "985e07e89e9bd4d5de806a044ee559a12bac2742b0afeb1f9c4a82c489be14e1"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/hash_set_mixed_inits",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "containsEpoch",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6f685490a22fc5654095da2ac80178c2b9c1ef03322da37ce9ea7695c38175a"
+}

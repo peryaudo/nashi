@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Date/init_since_now_offset_bracketed",
+  "records": [
+    {
+      "key": "laterNotBefore",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "laterNotAfter",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "earlierNotBefore",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "earlierNotAfter",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "186f767c6b58140db7a7f3f4664a5cbde10f530b43baf49be3d687291f7b97d3"
+}

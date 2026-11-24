@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/greater_sorted_descending",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": [978307200.0, 5.5, 0.25, 0.0, -3.0, -978307200.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25db5f9588953efdb40095c5d0c704c0913d9b113e0e56b7a563cd905ae6f2dc"
+}

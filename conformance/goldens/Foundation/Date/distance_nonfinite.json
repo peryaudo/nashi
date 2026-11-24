@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Date/distance_nonfinite",
+  "records": [
+    {
+      "key": "zeroToInfinity",
+      "kind": "value",
+      "value": "+Infinity"
+    },
+    {
+      "key": "infinityToZero",
+      "kind": "value",
+      "value": "-Infinity"
+    },
+    {
+      "key": "infinityToInfinity",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "zeroToNaN",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f32ab4248006b0f1a6290268815f8b572764d0bba10606ebce6fa11d274eb179"
+}

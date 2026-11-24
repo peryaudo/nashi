@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Date/minus_fraction",
+  "records": [
+    {
+      "key": "isDifference",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "backIsArithmetic",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sinceReference",
+      "kind": "value",
+      "value": -99.6
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a66f0db38c80be8bb2521fbceb6a0f215de59b3ab56298758864c30fed3594d"
+}

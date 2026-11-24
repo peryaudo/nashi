@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/init_1970_matches_reference",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalBefore2001",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c6357c38f311c129d5aff512c24e243476ece34f5b5f05bb45930b4f3001084"
+}

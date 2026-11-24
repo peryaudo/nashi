@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/stride_negative_step",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [10.0, 2.5, -5.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d92f3de352314f37ee5dcfadff5a60a1e4fb4f5ad0d3fb82b1e857973ef2756"
+}

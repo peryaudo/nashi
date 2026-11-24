@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/init_interval_since_negative",
+  "records": [
+    {
+      "key": "sinceReference",
+      "kind": "value",
+      "value": -150.0
+    },
+    {
+      "key": "earlierThanBase",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "664b5f1470729d3aa4b28fb8bd325ef9a82ebc93f264144a9046a90893aa91e6"
+}

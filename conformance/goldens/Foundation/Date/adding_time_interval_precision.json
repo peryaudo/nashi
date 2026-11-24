@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/adding_time_interval_precision",
+  "records": [
+    {
+      "key": "isSum",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "backIsOriginal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "backIsArithmetic",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2871687827cfe01f560bafe7cf165872441722599f87a38e427097d829af9438"
+}

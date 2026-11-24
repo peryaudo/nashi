@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/minus_undoes_plus",
+  "records": [
+    {
+      "key": "backIsOriginal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "backIsArithmetic",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0e93558a102e2dbeb20e5ff325b7b2778e437cc678eddc0843693a8dece5f5c"
+}

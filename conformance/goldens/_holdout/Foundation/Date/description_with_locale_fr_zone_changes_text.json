@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/description_with_locale_fr_zone_changes_text",
+  "records": [
+    {
+      "key": "sameText",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "inParis",
+      "kind": "value",
+      "value": "jeudi 29 février 2024 à 13:00:00 heure normale d’Europe centrale"
+    },
+    {
+      "key": "inSydney",
+      "kind": "value",
+      "value": "jeudi 29 février 2024 à 23:00:00 heure d’été de l’Est de l’Australie"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82e19526d53d7c58c8b6125bee680bf54d2691bffb9601bc98a8df185f4627df"
+}

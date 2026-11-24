@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/adding_time_interval_overflow",
+  "records": [
+    {
+      "key": "doubled",
+      "kind": "value",
+      "value": "+Infinity"
+    },
+    {
+      "key": "plusOneUnchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e52ed0d402ccf7730d4d587744e6de1147b29ef5c4ee9bfb82fbce85d5c8e38"
+}

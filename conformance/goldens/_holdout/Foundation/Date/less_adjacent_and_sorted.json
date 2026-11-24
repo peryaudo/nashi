@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Date/less_adjacent_and_sorted",
+  "records": [
+    {
+      "key": "lessThanNextUp",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nextUpLessThanValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": [-1000000000.0, -1.0, 0.0, 2.5, 1000000000.0]
+    },
+    {
+      "key": "numberLessThanNaN",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e1f0110dd34b3036ffdb07fbe9dde239265b1861fe8b4391eeb1ab7454fa7e9"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Date/decode_json_mismatches",
+  "records": [
+    {
+      "key": "bool",
+      "kind": "value",
+      "value": "typeMismatch"
+    },
+    {
+      "key": "object",
+      "kind": "value",
+      "value": "typeMismatch"
+    },
+    {
+      "key": "numericString",
+      "kind": "value",
+      "value": "typeMismatch"
+    },
+    {
+      "key": "nestedArray",
+      "kind": "value",
+      "value": "typeMismatch"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7934cc60b5cea0297ea6bff888dfed29d3fd6c7abd22b09739c4e8ebcf93e318"
+}

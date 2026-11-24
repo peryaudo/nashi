@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/greater_or_equal_nan",
+  "records": [
+    {
+      "key": "nanGreaterOrEqualNumber",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "numberGreaterOrEqualNaN",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nanGreaterOrEqualNaN",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3197490fd64515a8ba5b049117c4460179d08e168d8a0b402100b65af5bca989"
+}

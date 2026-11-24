@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/since_now_distant",
+  "records": [
+    {
+      "key": "pastIsNegative",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "futureIsPositive",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3668147b37f13d118f3f2b75ce9164e49cf1ee7bd2c8ba600d3794543c0adb8d"
+}

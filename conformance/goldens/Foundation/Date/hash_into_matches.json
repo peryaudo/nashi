@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/hash_into_matches",
+  "records": [
+    {
+      "key": "sameAsCombine",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stableHashValue",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "260c9578555c9ad94eca4d54da9439192ca3828fadb950d67fe6173febf437ba"
+}

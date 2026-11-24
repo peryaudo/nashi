@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/init_since_now_zero_bracketed",
+  "records": [
+    {
+      "key": "notBefore",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "notAfter",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c6229c59e0f305336035e87fd47d0262d968572526830d3e7520d888f571fd3"
+}

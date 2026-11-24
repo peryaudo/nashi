@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Date/less_or_equal_infinities",
+  "records": [
+    {
+      "key": "lowLessOrEqualHigh",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "highLessOrEqualHigh",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "highLessOrEqualLow",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "highLessOrEqualNaN",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "948d4205d3c00471e89b291504979d1fe350f15ed061c88c5ce6da8159d8466c"
+}

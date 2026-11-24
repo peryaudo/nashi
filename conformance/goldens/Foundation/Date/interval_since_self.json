@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/interval_since_self",
+  "records": [
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "signIsMinus",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51f1d02e1598a4927e547518adb4d9977f06223e10d254891fe4722bcd226668"
+}

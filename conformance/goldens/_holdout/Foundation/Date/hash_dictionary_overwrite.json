@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/hash_dictionary_overwrite",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "overwritten",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "sameAsCombine",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c20a919648f7ef9d78eb1f92b0d25af3a55ec59e1c8fbf098f7700fea2f2bf4f"
+}

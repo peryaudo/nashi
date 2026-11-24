@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/between_1970_value",
+  "records": [
+    {
+      "key": "seconds",
+      "kind": "value",
+      "value": 978307200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44dc2fcbc48d4ec482ffc115446e7a8421e4395a247c4780842e10c43ae692c0"
+}

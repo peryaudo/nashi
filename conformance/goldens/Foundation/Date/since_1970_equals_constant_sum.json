@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/since_1970_equals_constant_sum",
+  "records": [
+    {
+      "key": "allEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6148afd03bdf7ad039921245c4578782367e45dbb8660ffcb8dad1fda146310"
+}

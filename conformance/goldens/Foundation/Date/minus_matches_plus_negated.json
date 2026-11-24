@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/minus_matches_plus_negated",
+  "records": [
+    {
+      "key": "sameAsPlusNegated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isDifference",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38925d47b42ef89af4aa782179b64021824865dc41e11ab641f132e759780ae4"
+}

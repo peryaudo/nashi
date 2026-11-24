@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/since_1970_large",
+  "records": [
+    {
+      "key": "since1970",
+      "kind": "value",
+      "value": 1000000978307200.0
+    },
+    {
+      "key": "isSum",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beforeReference",
+      "kind": "value",
+      "value": -300.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be62581182add151217fe719bfbbb351a7502104688c4da9fbc3705a9936dd76"
+}

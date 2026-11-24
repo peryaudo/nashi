@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Date/greater_sorted_other",
+  "records": [
+    {
+      "key": "laterGreaterThanEarlier",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "laterGreaterThanItself",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "laterLessOrEqualEarlier",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "earlierGreaterOrEqualLater",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descending",
+      "kind": "value",
+      "value": [1000000000.0, 2.5, 0.0, -1.0, -1000000000.0]
+    },
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 1000000000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b56154244348a2de486856b2bddf7481dc9a5862a49dd3e35eaf1f020a78a47"
+}

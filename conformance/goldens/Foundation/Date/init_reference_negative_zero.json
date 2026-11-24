@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/init_reference_negative_zero",
+  "records": [
+    {
+      "key": "signIsMinus",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isZero",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8c66c1b873c477b0f6b45ea0ad125524fe4fcf8bdd06c8dd3b77208661e53e1"
+}

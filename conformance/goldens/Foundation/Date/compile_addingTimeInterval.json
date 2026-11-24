@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/compile_addingTimeInterval",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b827033542f6091133808090c2b4d40fd83925f55695d61cdb92d2032c774230"
+}

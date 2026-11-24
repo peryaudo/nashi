@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/interval_since_mixed_epochs",
+  "records": [
+    {
+      "key": "referenceSinceEpoch",
+      "kind": "value",
+      "value": 978307200.0
+    },
+    {
+      "key": "epochSinceReference",
+      "kind": "value",
+      "value": -978307200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f56b93ce20975d5e4b650e6e5a953293105405a2ed3a6cbb6b208144bcc5a004"
+}

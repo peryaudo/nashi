@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/init_1970_fraction_round_trip",
+  "records": [
+    {
+      "key": "since1970IsExact",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sinceReferenceIsDifference",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "errorNanoseconds",
+      "kind": "value",
+      "value": 24.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2c4177ebde29ba84606af687678af7631e895b892e058d85e7166b0356f3cc6"
+}

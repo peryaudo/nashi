@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/encode_json_property",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"name\":\"launch\",\"start\":3600.25}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd2550469f1ed58610c8daf26939f376405ffb2e9ef138b33b6f6c5464ca1c45"
+}

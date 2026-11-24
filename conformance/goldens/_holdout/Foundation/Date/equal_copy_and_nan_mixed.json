@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Date/equal_copy_and_nan_mixed",
+  "records": [
+    {
+      "key": "copyEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nanEqualsNumber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "numberNotEqualNaN",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "adjacentEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeInfinitiesEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "decaaea26c28fe8bc7ac965998faf6cc251691337714bd737abce174b3469c57"
+}

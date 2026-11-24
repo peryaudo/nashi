@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/description_five_digit_year",
+  "records": [
+    {
+      "key": "lastSecondOf9999",
+      "kind": "value",
+      "value": "9999-12-31 23:59:59 +0000"
+    },
+    {
+      "key": "firstSecondOf10000",
+      "kind": "value",
+      "value": "10000-01-01 00:00:00 +0000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23284bf9c7cf7159078c2f4d978bbb8869c8a74f443ac7baad7b02b420344eed"
+}

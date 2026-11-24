@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/compile_timeIntervalSince1970",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b57e8acf389d653de00141b09d818a342835e65e9631693f1a92b14e2d8564f"
+}

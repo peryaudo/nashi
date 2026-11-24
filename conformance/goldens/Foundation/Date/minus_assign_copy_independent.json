@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/minus_assign_copy_independent",
+  "records": [
+    {
+      "key": "mutated",
+      "kind": "value",
+      "value": 89.0
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": 100.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f35c0fc4972d89764060f0ed42b38f10b18db1c6f67e8e610ce9ebc271a7d0a4"
+}

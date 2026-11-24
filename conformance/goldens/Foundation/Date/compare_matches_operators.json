@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/compare_matches_operators",
+  "records": [
+    {
+      "key": "agrees",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09a652ece8ca14eb04aaa2c6840c99910225cf3d55268d790ce12eaead471fd7"
+}

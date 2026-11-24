@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/since_reference_after_mutation",
+  "records": [
+    {
+      "key": "afterPlusAssign",
+      "kind": "value",
+      "value": 15.0
+    },
+    {
+      "key": "afterAdd",
+      "kind": "value",
+      "value": -5.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "054ff7f8bc1bb5f99a1c8b6871b14a7184e43593b0597cde4f0748981b7ccd7b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/decode_json_negative",
+  "records": [
+    {
+      "key": "sinceReference",
+      "kind": "value",
+      "value": [-86400.5, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea08bc525533274d1446ee0a480d4b99f59b8320aa480dfed27eebdde97bcb59"
+}

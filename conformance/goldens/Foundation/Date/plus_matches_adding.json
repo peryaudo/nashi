@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/plus_matches_adding",
+  "records": [
+    {
+      "key": "sameAsAdding",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isSum",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34e3a8ec598891bf4ec56c4247cb48622081bdc50e422dabea2402a01a72535c"
+}

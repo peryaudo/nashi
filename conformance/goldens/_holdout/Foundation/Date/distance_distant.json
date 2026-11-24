@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/distance_distant",
+  "records": [
+    {
+      "key": "pastToFuture",
+      "kind": "value",
+      "value": 126227980800.0
+    },
+    {
+      "key": "futureToPast",
+      "kind": "value",
+      "value": -126227980800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bfc94019c5c9ee06c216a29dd50dd6089a27ee90f9d5be28a36e848ea9411f7"
+}

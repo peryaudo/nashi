@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/init_interval_since_distant",
+  "records": [
+    {
+      "key": "afterFuture",
+      "kind": "value",
+      "value": 63113904001.0
+    },
+    {
+      "key": "beforePast",
+      "kind": "value",
+      "value": -63114076801.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ee859a4b3170d6bf253fbef32ad87a10ec246318df1a99370f7393dbc80c63a"
+}

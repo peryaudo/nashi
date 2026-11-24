@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/description_huge",
+  "records": [
+    {
+      "key": "positive",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f78f5c4d3beab150cd205cda1355bd5d5694bfbe4eecdea942fc5db1b84a816b"
+}

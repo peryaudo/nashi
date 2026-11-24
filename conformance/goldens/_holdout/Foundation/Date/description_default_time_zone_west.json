@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/description_default_time_zone_west",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "2020-06-15 12:34:56 +0000"
+    },
+    {
+      "key": "interpolated",
+      "kind": "value",
+      "value": "2020-06-15 12:34:56 +0000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e2bf675cadb15521e2e0071ca19fbcd27b6665273df5f2cd46576756af29c57"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/less_equal_values",
+  "records": [
+    {
+      "key": "lessThanItself",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lessThanEqualCopy",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98b0b1da4ca56039574d9b1b79944fb164d3a77d8f3a47a0388f8c3b41382d26"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/decode_round_trip",
+  "records": [
+    {
+      "key": "decodedCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf537338fa37bfb2c5488fb4a0030ed933d3f6dbb3fa4defb764bd33e91347bf"
+}

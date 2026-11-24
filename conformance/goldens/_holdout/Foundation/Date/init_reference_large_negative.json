@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/init_reference_large_negative",
+  "records": [
+    {
+      "key": "sinceReference",
+      "kind": "value",
+      "value": -50000000000.0
+    },
+    {
+      "key": "since1970",
+      "kind": "value",
+      "value": -49021692800.0
+    },
+    {
+      "key": "negativeInfinity",
+      "kind": "value",
+      "value": "-Infinity"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28376942a16b265292febdafc906bc8f30b5cc2d43b49d2ad477c6f11f909594"
+}

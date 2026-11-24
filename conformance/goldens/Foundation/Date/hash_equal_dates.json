@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/hash_equal_dates",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68b6413eca8caa98c81be0fd1355554a2dc71227e0b302f6b29f6860a61a1691"
+}

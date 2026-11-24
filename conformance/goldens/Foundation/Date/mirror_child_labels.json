@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/mirror_child_labels",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["timeIntervalSinceReferenceDate"]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30500c1cc7fcd8d4a41d8ab9bc2a8a7a4538622441bbe94abd322f2680e3c190"
+}

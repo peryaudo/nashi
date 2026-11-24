@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/compile_description_with",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06c8dd62f4ad6ceae83d2150ab640fce6e9b28416d63de5216a62c11e3bdb881"
+}

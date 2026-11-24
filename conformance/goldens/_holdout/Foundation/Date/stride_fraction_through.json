@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/stride_fraction_through",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "seventhIsProduct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lastIsEnd",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4662d783da8b4e5950a874d7456eb797efcd518ab456c43dedb8729195f05b07"
+}

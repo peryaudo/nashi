@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/add_time_interval_negative",
+  "records": [
+    {
+      "key": "sinceReference",
+      "kind": "value",
+      "value": -60.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e178bf43721ab6c8dccb63fb611186f8f78facc136ecbe3bba35f88048f7b2e7"
+}

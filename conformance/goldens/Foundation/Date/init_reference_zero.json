@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/init_reference_zero",
+  "records": [
+    {
+      "key": "sinceReference",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "since1970",
+      "kind": "value",
+      "value": 978307200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a7415a35cebedc14c7ccb797718fe4441dbbabd53d3e76d42329a32f0a586e3"
+}

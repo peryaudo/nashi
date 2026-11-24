@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/init_interval_since_matches_adding",
+  "records": [
+    {
+      "key": "sameAsAdding",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameAsPlus",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isSum",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "697dc8767254909ad629269327048c31f09daa471e3714c0bcc94969b69c725d"
+}

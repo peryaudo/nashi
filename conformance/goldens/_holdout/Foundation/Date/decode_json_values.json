@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/decode_json_values",
+  "records": [
+    {
+      "key": "mixed",
+      "kind": "value",
+      "value": "0.0 -1.25 100.0 63113904000.0"
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "null",
+      "kind": "value",
+      "value": "valueNotFound"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "665fcb874e77e17a84e9305cf3ea7371b4e68536a716c17394c3eecc5ead9ffd"
+}

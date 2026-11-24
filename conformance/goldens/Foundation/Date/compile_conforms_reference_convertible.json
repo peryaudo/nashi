@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/compile_conforms_reference_convertible",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "referenceTypeIsNSDate",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a9cd4098b0f9ce4040d97c81c778b6b99a64c66d950ed09a92ec44994568d78"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/less_or_equal_equal_values",
+  "records": [
+    {
+      "key": "lessOrEqualItself",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeZeroLessOrEqualZero",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zeroLessOrEqualNegativeZero",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c735460cae935fb3625fc2c60743f0428b43e0cfc7ec3e3fbad54f65e420731"
+}

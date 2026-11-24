@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/add_time_interval_matches_adding",
+  "records": [
+    {
+      "key": "sameAsAdding",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isSum",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "494b25b333b373da5e47b93e06a75655cec1df6d6ec218b3ef45d07d80f7bf42"
+}

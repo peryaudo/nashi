@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Date/description_fraction_other",
+  "records": [
+    {
+      "key": "halfSecond",
+      "kind": "value",
+      "value": "2001-01-01 00:00:00 +0000"
+    },
+    {
+      "key": "almostTwoSeconds",
+      "kind": "value",
+      "value": "2001-01-01 00:00:01 +0000"
+    },
+    {
+      "key": "minusOneAndHalf",
+      "kind": "value",
+      "value": "2000-12-31 23:59:58 +0000"
+    },
+    {
+      "key": "minusAlmostMinute",
+      "kind": "value",
+      "value": "2000-12-31 23:59:00 +0000"
+    },
+    {
+      "key": "negativeZero",
+      "kind": "value",
+      "value": "1970-01-01 00:00:00 +0000"
+    },
+    {
+      "key": "leapDay2000",
+      "kind": "value",
+      "value": "2000-02-29 00:00:00 +0000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16d270047b81bb2604f3363237b0dc995edf61f9b466dc71379cc7819d7f983b"
+}

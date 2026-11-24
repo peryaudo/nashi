@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/description_reference",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "2001-01-01 00:00:00 +0000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe5b4e4e46f9725a3286a639a9c65c9ac6494e286379e6cbf393bf34f7bb26d8"
+}

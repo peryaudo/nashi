@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/distant_span",
+  "records": [
+    {
+      "key": "span",
+      "kind": "value",
+      "value": 126227980800.0
+    },
+    {
+      "key": "days",
+      "kind": "value",
+      "value": 1460972.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "895d9e9cadb7ee5566023e19c6f5e9aefb113b725085224a63bbda406a23e23f"
+}

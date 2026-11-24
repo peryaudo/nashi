@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/plus_fraction",
+  "records": [
+    {
+      "key": "since1970",
+      "kind": "value",
+      "value": 0.9
+    },
+    {
+      "key": "sameAsAdding",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeInfinity",
+      "kind": "value",
+      "value": "-Infinity"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abc125d07e6ce6745bb56fa8cdb170a7dd943443b4029fb388c4f0b3300e240f"
+}

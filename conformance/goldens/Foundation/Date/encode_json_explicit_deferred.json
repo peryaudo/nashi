@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/encode_json_explicit_deferred",
+  "records": [
+    {
+      "key": "deferred",
+      "kind": "value",
+      "value": "[613917296.5]"
+    },
+    {
+      "key": "sameAsDefault",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d72d321ea76387ed96d8995806788c74fd3c6512a22f1dc6b0db74b42fd246d"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/init_current_bracketed",
+  "records": [
+    {
+      "key": "notBefore",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "notAfter",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e8db1bce60b1ce04336300d99e17f00700e3e83c84a9367b30327828d17d390"
+}

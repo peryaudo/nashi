@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/distant_future_since_1970",
+  "records": [
+    {
+      "key": "since1970",
+      "kind": "value",
+      "value": 64092211200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5301a355b00a9a47b429b4f1c84ac9c6fa49e08d0e47fde467c7b87aad1f9f00"
+}

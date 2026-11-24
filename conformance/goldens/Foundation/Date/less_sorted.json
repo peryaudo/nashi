@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/less_sorted",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": [-978307200.0, -3.0, 0.0, 0.25, 5.5, 978307200.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e423677c3d7b63c57f6962907fc7f995130749f761f7d9eb3f93147958692bf3"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/equal_same_value",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf048e44776d2bda9ea08dd8da7cdf4b9ab4cf35290eeba40e2d64d24e080f50"
+}

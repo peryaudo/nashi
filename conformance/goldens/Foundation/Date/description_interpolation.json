@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/description_interpolation",
+  "records": [
+    {
+      "key": "interpolated",
+      "kind": "value",
+      "value": "2020-06-15 12:34:56 +0000"
+    },
+    {
+      "key": "sameAsDescription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameAsDescribing",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eab9ddbda95b18068456be2822be89c2da5f63387178c75d9a2c4a4611eb4585"
+}

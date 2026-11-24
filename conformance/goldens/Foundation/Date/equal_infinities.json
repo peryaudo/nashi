@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/equal_infinities",
+  "records": [
+    {
+      "key": "infinityEqualsInfinity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinityEqualsNegativeInfinity",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "504b3f654e1605c37bdd08be2121fd1bb4b5952f211002a36a99b81b86b4172f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/distant_future_description",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "4001-01-01 00:00:00 +0000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "170f7a9a30a30d1c3bd9aa30e9893fc31352a2a0a2b9dafcb9c0540811e6477d"
+}

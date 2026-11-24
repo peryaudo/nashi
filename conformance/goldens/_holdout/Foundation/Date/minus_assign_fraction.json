@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/minus_assign_fraction",
+  "records": [
+    {
+      "key": "since1970",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "sameAsMinus",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": 0.7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "587566a7f4118df5e6663353b119ab4a942df2c9c4dc44cb83a477664c7bce4d"
+}

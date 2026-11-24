@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/description_with_nil_nan",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "sameAsDescription",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54608647710b7052b8322fa80d51b54f212347475334f5df4dcafeb63cf51759"
+}

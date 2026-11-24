@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/since_1970_nonfinite",
+  "records": [
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "infinity",
+      "kind": "value",
+      "value": "+Infinity"
+    },
+    {
+      "key": "negativeInfinity",
+      "kind": "value",
+      "value": "-Infinity"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0cd1004f2d7b42219a3d50eef72f4f343c193f31cacf2dea601b7b3a7a5934c5"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/decode_json_string_mismatch",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2ba0984b2bb11ae7fa03bf54f6c40c469bc56768382d91cd74dcef237ea8545"
+}

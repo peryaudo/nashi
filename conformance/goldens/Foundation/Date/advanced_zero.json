@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/advanced_zero",
+  "records": [
+    {
+      "key": "equalsReceiver",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeZeroEqualsReceiver",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4053b34b929a0538493207ab06834659daa6e649e4ba405fdb6387255307b10a"
+}

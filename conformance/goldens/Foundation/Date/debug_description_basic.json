@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/debug_description_basic",
+  "records": [
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "2001-01-01 00:00:00 +0000"
+    },
+    {
+      "key": "sameAsDescription",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b451d9fba6b93b3088995bb7e3426f4cc4e80dfee7ea425867c0001080930feb"
+}

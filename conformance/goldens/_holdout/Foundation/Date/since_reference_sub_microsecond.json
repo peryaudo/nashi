@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/since_reference_sub_microsecond",
+  "records": [
+    {
+      "key": "kept",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sinceReference",
+      "kind": "value",
+      "value": 700000000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a0e492cb64581376e44526abd08bf51f976e8c1c61c4f26322a16e8622682a4"
+}

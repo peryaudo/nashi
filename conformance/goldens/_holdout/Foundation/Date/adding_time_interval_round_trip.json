@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/adding_time_interval_round_trip",
+  "records": [
+    {
+      "key": "isSum",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "backIsArithmetic",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "receiver",
+      "kind": "value",
+      "value": 0.7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad7c1fbf9e46ff4ac7a1b2beadaa3b336065d7686fb55ff3af30d51ca5b80c0b"
+}

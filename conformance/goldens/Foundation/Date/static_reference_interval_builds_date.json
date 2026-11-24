@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/static_reference_interval_builds_date",
+  "records": [
+    {
+      "key": "notBefore",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "notAfter",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee2b292e1440d511d34f8797c440bf3380c6466b4a8b42ad4a5687dac73093a8"
+}

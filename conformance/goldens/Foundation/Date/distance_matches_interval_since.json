@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/distance_matches_interval_since",
+  "records": [
+    {
+      "key": "sameAsOtherSinceSelf",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negatedSelfSinceOther",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e64ddf6fd3307471a57af5a9650f01f8e7cf442a406f0fda3a44042193294a24"
+}

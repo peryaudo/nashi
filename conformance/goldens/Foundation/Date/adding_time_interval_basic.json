@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/adding_time_interval_basic",
+  "records": [
+    {
+      "key": "sinceReference",
+      "kind": "value",
+      "value": 160.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43cec8d365d74fab93e9d942b33da03f8d7e205c271e5e49fe3998482f5d30e5"
+}

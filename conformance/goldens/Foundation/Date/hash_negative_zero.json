@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/hash_negative_zero",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87f120d365dbbdf2d802382adb0c157ce1817fdd2a9d4a892744e7c744e5728c"
+}

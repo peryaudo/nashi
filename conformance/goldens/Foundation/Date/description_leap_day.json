@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/description_leap_day",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "2024-02-29 12:00:00 +0000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "129437c2474c3d163d59b6652fca3db104a319ffb3135eb90094e4b78b68b58c"
+}

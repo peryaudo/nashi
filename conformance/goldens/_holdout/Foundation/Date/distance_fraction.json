@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/distance_fraction",
+  "records": [
+    {
+      "key": "distance",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "sameAsOtherSinceSelf",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reachesOther",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ebcfd52df98c5b21747fe2f96c6f053fae23e186aa8fe71c4b7b53cf5e3004b"
+}

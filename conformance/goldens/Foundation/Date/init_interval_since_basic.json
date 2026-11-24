@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/init_interval_since_basic",
+  "records": [
+    {
+      "key": "sinceReference",
+      "kind": "value",
+      "value": 160.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16fe793631cb7518753d8134040820eb4f67d5f628600aa8b7f786e00456f873"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/description_year_boundary",
+  "records": [
+    {
+      "key": "lastSecondOf2000",
+      "kind": "value",
+      "value": "2000-12-31 23:59:59 +0000"
+    },
+    {
+      "key": "lastSecondOf1999",
+      "kind": "value",
+      "value": "1999-12-31 23:59:59 +0000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e691b1c8ec0e00c0c99d43c0cf8df89fe5800de0629516a5c3ec59aa45e8a0f"
+}

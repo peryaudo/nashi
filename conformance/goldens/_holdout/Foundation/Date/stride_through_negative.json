@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/stride_through_negative",
+  "records": [
+    {
+      "key": "through",
+      "kind": "value",
+      "value": [100.0, 50.0, 0.0]
+    },
+    {
+      "key": "to",
+      "kind": "value",
+      "value": [100.0, 50.0]
+    },
+    {
+      "key": "wrongDirectionCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adbbfa832694cdba046053efa82fababc83f70f583bbfa763fe8ad436696fa9e"
+}

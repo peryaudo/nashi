@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/decode_json_explicit_deferred",
+  "records": [
+    {
+      "key": "sinceReference",
+      "kind": "value",
+      "value": 42.5
+    },
+    {
+      "key": "sameAsDefault",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a73487e8d1dfabe67972ccdc5ad1a91901010a7c9b0cd2d20a8c4a1536c6420"
+}

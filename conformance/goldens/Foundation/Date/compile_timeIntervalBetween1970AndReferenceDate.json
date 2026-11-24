@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/compile_timeIntervalBetween1970AndReferenceDate",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3890f20f5ce1b9612e7fa39d185e10f37aa184d7bf953697ee2b110891b6fd27"
+}

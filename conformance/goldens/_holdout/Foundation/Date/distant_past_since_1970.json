@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/distant_past_since_1970",
+  "records": [
+    {
+      "key": "since1970",
+      "kind": "value",
+      "value": -62135769600.0
+    },
+    {
+      "key": "days",
+      "kind": "value",
+      "value": -730487.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a72a8b4d5fdc0f2b3dda8c1275aecb1973284f6c4bfba278440705ba00cc71ec"
+}

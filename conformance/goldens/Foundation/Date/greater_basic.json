@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/greater_basic",
+  "records": [
+    {
+      "key": "laterGreaterThanEarlier",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "earlierGreaterThanLater",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfef584e72aaf7f6591b0102c19523570fd1bf29219bf5e4ad616f814d3cc1a5"
+}

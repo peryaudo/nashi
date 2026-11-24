@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/greater_or_equal_equal_values",
+  "records": [
+    {
+      "key": "greaterOrEqualItself",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeZeroGreaterOrEqualZero",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c699977af6f4410349f0be11a2c262214ff90d9a4b6dee909202e990c1f2583d"
+}

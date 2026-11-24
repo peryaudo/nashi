@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/decode_json_number",
+  "records": [
+    {
+      "key": "sinceReference",
+      "kind": "value",
+      "value": 3600.25
+    },
+    {
+      "key": "since1970",
+      "kind": "value",
+      "value": 978310800.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14489c7a34f32f2a06384d9961a9ad247ba178f910dd22e6004b5e380803c9d6"
+}

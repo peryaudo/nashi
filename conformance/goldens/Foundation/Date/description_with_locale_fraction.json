@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/description_with_locale_fraction",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Monday, January 1, 2001 at 12:00:59 AM Greenwich Mean Time"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9bb6d30af2c596175aaa70c0bb941675de62e9d247fbf7e2e9cab800d3783c22"
+}

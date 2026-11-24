@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/compile_compare",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77f866bd3ab33918d460148005c41ac1579f88c735f277bf454f0ae605b11100"
+}

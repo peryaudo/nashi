@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/decode_json_exponent",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "1000.0 0.25"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d0512320716b9ab1344c191cdff18f57af62db7315b657b8f4394898401eee9"
+}

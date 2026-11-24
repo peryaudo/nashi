@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/now_value_fixed",
+  "records": [
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "laterNotEarlier",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a560439219ad1321900ebc5bcc39388ffe291c18b594c21107a26296b1d1a0c"
+}

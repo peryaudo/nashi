@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/init_reference_positive",
+  "records": [
+    {
+      "key": "sinceReference",
+      "kind": "value",
+      "value": 86400.5
+    },
+    {
+      "key": "since1970",
+      "kind": "value",
+      "value": 978393600.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "562035d7690d7b7ded12f23a3a4ae5a41647ee125912cecad45ce85b58fe6313"
+}

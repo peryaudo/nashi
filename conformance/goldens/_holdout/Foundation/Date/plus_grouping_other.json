@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/plus_grouping_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stepwiseIsArithmetic",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "groupedIsArithmetic",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89da5a01f56054eea2944c9b5aa5f5a416f971385961290797c4addecc929807"
+}

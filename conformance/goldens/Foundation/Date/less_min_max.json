@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/less_min_max",
+  "records": [
+    {
+      "key": "min",
+      "kind": "value",
+      "value": -100.5
+    },
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 100.0
+    },
+    {
+      "key": "minOfTwo",
+      "kind": "value",
+      "value": -3.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97a0f0853c2c9c2b587bed793b61eef4f14233eb4c9fc55e73a0bfd0d8268958"
+}

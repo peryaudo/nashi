@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/advanced_leaves_receiver",
+  "records": [
+    {
+      "key": "receiver",
+      "kind": "value",
+      "value": 100.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9c83534ce684f42b18d13180d0b6ab5b2877e4e989dea41199149d2820d7d1e"
+}

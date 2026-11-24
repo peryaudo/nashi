@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/static_reference_interval_since_1970",
+  "records": [
+    {
+      "key": "notBefore",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "notAfter",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eaf8904887cf6d53202606a56b0af1efad2b0dc22f5fbfb4e93c169edb04d62d"
+}

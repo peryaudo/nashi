@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/distance_self",
+  "records": [
+    {
+      "key": "distance",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "signIsMinus",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f914d2243c8fd0fb4e8ee626164597f43b549a02b44622fd03ab85122e78cb2"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/between_1970_days",
+  "records": [
+    {
+      "key": "days",
+      "kind": "value",
+      "value": 11323.0
+    },
+    {
+      "key": "wholeDays",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e4005f5e04a3b53e5929d18837c1e0ab8cab2c212ff8914c4178d4a7c2d9f71"
+}

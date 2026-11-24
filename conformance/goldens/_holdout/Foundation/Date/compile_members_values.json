@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/compile_members_values",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58fd3ecb10ba91411aef33a1da6c71e59c5fabe9d83ed103dd6e9357e4d495ea"
+}

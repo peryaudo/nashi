@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/encode_json_nonfinite",
+  "records": [
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "infinity",
+      "kind": "value",
+      "value": "invalidValue"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b43095780aa63d4d41a70e32858a19992c2f7ea5015d9119cfdb312e2006f635"
+}

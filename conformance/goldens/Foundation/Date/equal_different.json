@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/equal_different",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "380a48c00ce21d2e65a5127d0a7a6c8d27a399effb8df3150d7248e5afe1e861"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/compile_less",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31166696fa407fd066665cbea1d70b2da604a6f7175a4ea26bbf567d5cab4e83"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/compile_static_timeIntervalSinceReferenceDate",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c11c65f1fc7f39da7a75686d60b60d7c13beedd686e60f4aadec9ad3f9256b10"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/encode_json_optional_property",
+  "records": [
+    {
+      "key": "open",
+      "kind": "value",
+      "value": "{\"created\":-978307200}"
+    },
+    {
+      "key": "done",
+      "kind": "value",
+      "value": "{\"closed\":2.5,\"created\":1}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86eaf946d84516071501577ea3086644105ee3052a12b7ec05e3fe605e6b0c9b"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/since_1970_fraction",
+  "records": [
+    {
+      "key": "isSum",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isDecimalLiteral",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c83acc500dff4866076bb3805208bdd2b4acb053db4ed42fa82223256f3c152"
+}

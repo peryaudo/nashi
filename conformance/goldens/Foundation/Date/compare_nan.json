@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Date/compare_nan",
+  "records": [
+    {
+      "key": "nanToNumber",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "numberToNaN",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nanToNaN",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "945ba5a50a1bdfe54b300f009d4a1b7caa9f428d1cd21b52640e22b82b268d02"
+}
