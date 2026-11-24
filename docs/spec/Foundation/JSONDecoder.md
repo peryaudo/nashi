@@ -356,10 +356,12 @@ What the `Decoder` handed to a type reports
   `date_iso8601_number_mismatch`, `date_iso8601_error_path`,
   `date_iso8601_invalid_debug_description`.
 - `formatted`: the formatter's time zone, a string the pattern does not match or matches only
-  at its start, an empty string, a number, null, and the error: `date_formatted_basic`,
+  at its start, a number, null, and the error: `date_formatted_basic`,
   `date_formatted_time_zone_of_formatter`, `date_formatted_mismatch`,
   `date_formatted_partial_match`, `date_formatted_number_mismatch`,
   `date_formatted_null_optional`, `date_formatted_invalid_debug_description`.
+- `formatted`: what an empty string gives (a date or the error). No public probe observes it
+  yet, so the item is still open.
 - `formatted`: whether the decoder keeps the formatter object or a copy of its settings:
   `date_formatted_formatter_changed_after_assignment`,
   `date_formatted_payload_is_same_formatter`.
@@ -480,16 +482,21 @@ What the `Decoder` handed to a type reports
 
 ## Not probed
 
+These stay open; the implementation may do whatever the documentation permits (PROMPT.md §3).
 A probe that ends the process gets no golden (PROMPT.md §7.2), and a probe may not depend on
-defaults of the machine (PROMPT.md §7.1), so these stay open; the implementation may do whatever
-the documentation permits (PROMPT.md §3):
+defaults of the machine (PROMPT.md §7.1), which rules out a probe of these:
 
-- How deeply arrays and objects may be nested before decoding fails or the process ends.
+- The nesting depth at which decoding fails or the process ends.
 - Using one decoder from several threads at once, which `Sendable` permits.
-- Changing a setting from inside a `custom` function while a decode is running.
 - `formatted(_:)` with a formatter left at its default locale, calendar, or time zone.
 - The text of the underlying error of a `dataCorrupted` context; only whether there is one is
   recorded.
+
+Neither reason holds for these, which simply have no probe yet:
+
+- Whether a moderate depth (a few hundred nested arrays) decodes or gives an error.
+- Changing a setting from inside a `custom` function while a decode is running (for example a
+  date function that sets `dateDecodingStrategy` to `secondsSince1970`).
 
 ## Probes
 
@@ -498,8 +505,20 @@ the documentation permits (PROMPT.md §3):
 three `decode` methods, the seven properties, and the fourteen cases each have at least three
 behavior probes (normal, boundary, interaction); the class entry, the four enumeration entries,
 and the five `Sendable` conformances have only their compile probe, since their behavior is
-that of their members. The holdout repeats the groups above with other inputs and observes
-nothing the public set does not.
+that of their members. The holdout repeats the groups above with other inputs, but it also
+observes these behaviors that no public probe observes yet:
+
+- `superDecoder(forKey:)` with a key of its own (public probes use only the default key).
+- UTF-16 big-endian input (public probes use little-endian only).
+- With JSON5 off: a trailing decimal point, and a trailing comma in an object (public probes
+  cover the array only).
+- Underflow of a `Float` (public probes cover underflow of a `Double` and overflow of a
+  `Float`).
+- Two JSON keys that `convertFromSnakeCase` turns into the same key, read into a type whose
+  key is that converted name.
+- An empty string under `formatted(_:)`.
+- `nestedUnkeyedContainer` in a plain `decode(_:from:)` (public probes use it only through the
+  configuration overload).
 
 How the probes are written:
 
@@ -520,8 +539,11 @@ How the probes are written:
   declared in the probe.
 
 No probe depends on the clock, the file system, or the default locale or time zone: every
-`DateFormatter` is given the `en_US_POSIX` locale, the Gregorian calendar, and a named time
-zone, and dates are recorded as seconds since 1970 or since the reference date.
+`DateFormatter` that formats or parses is given the `en_US_POSIX` locale, the Gregorian
+calendar, and a named time zone, and dates are recorded as seconds since 1970 or since the
+reference date. Two probes, `date_strategy_set_get_formatted` and
+`date_formatted_payload_is_same_formatter`, create a `DateFormatter()` with its defaults; they
+only store it and compare it, so nothing they record depends on those defaults.
 
 ## Declarations
 
