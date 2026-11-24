@@ -121,7 +121,9 @@ final class JSONValueTests: XCTestCase {
             // Doubles of many magnitudes.
             values.append(Double(next()) / Double(1 << 53) * pow(10, Double(next() % 18) - 8))
         }
+        var checked = 0
         for value in values where value.isNormal && value < 1_099_511_627_776 {
+            checked += 1
             let expected = exactMillionths(value)
             for signed in [value, -value] {
                 let parts = try XCTUnwrap(JSONValue.decimalParts(signed), "\(signed)")
@@ -130,6 +132,8 @@ final class JSONValueTests: XCTestCase {
                 XCTAssertEqual(parts.negative, signed < 0 && expected != 0, "for \(signed)")
             }
         }
+        XCTAssertEqual(checked, values.count, "a generated value fell outside the range this test covers")
+        XCTAssertEqual(values.count, 20007)
     }
 
     /// Over many magnitudes: the text is a plain decimal with one to six fractional digits.
@@ -175,6 +179,11 @@ final class JSONValueTests: XCTestCase {
         let largest = JSONValue.number(4503599627370495.5).serialized()
         XCTAssertEqual(largest, "4503599627370495.5")
         XCTAssertEqual(Double(largest), 4503599627370495.5)
+        // Foundation's reader still takes it for a number, and for no other than a neighbour.
+        let read = try JSONSerialization.jsonObject(with: Data("[\(largest)]".utf8)) as? [Any]
+        XCTAssertEqual(read?.count, 1)
+        let neighbour = try XCTUnwrap(jsonNumber(read?.first))
+        XCTAssertLessThanOrEqual(abs(neighbour - 4503599627370495.5), 0.5)
     }
 
     /// JSON has no non-finite numbers. They are written as the strings that the comparator's
@@ -216,6 +225,7 @@ final class JSONValueTests: XCTestCase {
             0, -0.0, 1, -1, 0.5, 1e-7, 5e-324, 2.2250738585072014e-308, 123456.789, 9007199254740991, 9007199254740992,
             1e16, 1e17, 1.5e17, 1e21, 1e22, 1e100, 1e300, -1e300, .greatestFiniteMagnitude, -.greatestFiniteMagnitude,
         ]
+        var exponents: [Int] = []
         for value in doubles {
             let text = JSONValue.number(value).serialized()
             XCTAssertTrue(text.contains(".") || text.contains("e"), "\(text) would be read as an integer")
@@ -224,6 +234,7 @@ final class JSONValueTests: XCTestCase {
             if let mark = text.firstIndex(of: "e") {
                 let exponent = try XCTUnwrap(Int(text[text.index(after: mark)...]), text)
                 XCTAssertLessThanOrEqual(abs(exponent), 400, text)
+                exponents.append(exponent)
             }
             let parsed = try JSONSerialization.jsonObject(with: Data("[\(text)]".utf8)) as? [Any]
             XCTAssertEqual(parsed?.count, 1, text)
@@ -233,6 +244,8 @@ final class JSONValueTests: XCTestCase {
                 XCTAssertEqual(jsonNumber(parsed?.first), value, text)
             }
         }
+        // The values of 1e16 and above are the ones written with an exponent, so the limit was tried.
+        XCTAssertEqual(exponents, [16, 17, 17, 21, 22, 100, 300, 300, 308, 308])
     }
 
     func testScalarsAndTypeDistinction() {
@@ -404,15 +417,35 @@ final class JSONValueTests: XCTestCase {
         XCTAssertTrue(failure(Set([1]))?.description.contains("no defined order") ?? false)
     }
 
-    /// A key stated twice is an error and never a silent choice of one of the values. Whether
-    /// `KeyValuePairs` is accepted at all is left to how it reflects; if it is, it is an object.
+    /// A key stated twice is an error and never a silent choice of one of the values. No standard
+    /// dictionary can state one twice, so the case is made with a type that reflects as one.
     func testAKeyStatedTwiceIsRejected() {
-        let pairs: KeyValuePairs<String, Int> = ["a": 1, "b": 2, "a": 3]
-        XCTAssertThrowsError(try JSONValue.converting(pairs))
-        let distinct: KeyValuePairs<String, Int> = ["a": 1, "b": 2]
-        if let converted = try? JSONValue.converting(distinct) {
-            XCTAssertEqual(converted, .object(["a": .integer(1), "b": .integer(2)]))
+        struct Pairs: CustomReflectable {
+            var pairs: [(String, Int)]
+            var customMirror: Mirror { Mirror(self, unlabeledChildren: pairs, displayStyle: .dictionary) }
+        }
+        XCTAssertEqual(
+            try JSONValue.converting(Pairs(pairs: [("a", 1), ("b", 2)])), .object(["a": .integer(1), "b": .integer(2)]))
+        for pairs in [[("a", 1), ("b", 2), ("a", 3)], [("a", 1), ("a", 1)], [("b", 2), ("a", 1), ("c", 3), ("a", 1)]] {
             assertFails("the key \"a\" occurs twice") {
+                _ = try JSONValue.converting(Pairs(pairs: pairs))
+            }
+        }
+        XCTAssertEqual(
+            try JSONValue.converting(["o": Pairs(pairs: [("a", 1), ("b", 2)])]),
+            .object(["o": .object(["a": .integer(1), "b": .integer(2)])]))
+        assertFails("the key \"b\" occurs twice") {
+            _ = try JSONValue.converting(["o": Pairs(pairs: [("a", 1), ("b", 2), ("b", 2)])])
+        }
+    }
+
+    /// `KeyValuePairs` does not reflect as a dictionary and is refused as any other type is,
+    /// whether or not it states a key twice.
+    func testKeyValuePairsAreRefused() {
+        let repeated: KeyValuePairs<String, Int> = ["a": 1, "b": 2, "a": 3]
+        let distinct: KeyValuePairs<String, Int> = ["a": 1, "b": 2]
+        for pairs in [repeated, distinct] {
+            assertFails("the value at $, of type KeyValuePairs<String, Int>, cannot be made into JSON") {
                 _ = try JSONValue.converting(pairs)
             }
         }

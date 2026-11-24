@@ -1,0 +1,529 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Build and test through the build daemon, and require the named XCTest suites to have run.
+
+    conformance/ProbeKit/check-suites <suite>...     what `make test` runs
+    conformance/ProbeKit/check-suites --self-test    run the unit tests
+
+ProbeKit once merged without being compiled, because no target named it and a test run without its
+suites still passed. This check asks `harness/build-request --test --json` for a build and a test
+run, takes the path of the build log from that answer, and requires for every suite named that the
+log shows it passing with at least one test. XCTest writes, for each suite,
+
+    Test Suite '<name>' passed at <time>
+    <tab> Executed <n> tests, with <f> failures (<u> unexpected) in <seconds> (<seconds>) seconds
+
+and a suite counts only when every such pair of lines for its name says `passed`, a count above
+zero, and no failure. A suite all of whose tests were removed still prints `passed`, with a count
+of zero, and does not count.
+
+`--gateway <file>` runs another command in place of harness/build-request; the self-test uses it.
+
+Exit status
+-----------
+0  the build and the tests passed and every named suite ran;
+1  the tests failed, or a named suite is not in the log, did not pass, or ran no test;
+2  a wrong command line: no suite, a suite named twice, a name that is not an identifier;
+3  the build failed;
+4  the build daemon did not answer;
+5  the check could not be made: the gateway could not be run or ended with a status it does not
+   document, its answer is not the JSON object it documents or disagrees with its exit status, the
+   log is missing, not a regular file, over 64 MiB, or cut off inside a suite's result, or this
+   tool failed in a way it did not foresee.
+
+Statuses 1, 3, and 4 are those of harness/build-request. Every failure is named on standard error.
+"""
+import argparse
+import json
+import os
+import re
+import stat
+import subprocess
+import sys
+import tempfile
+import unittest
+import unittest.mock
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+GATEWAY = os.path.join(ROOT, "harness", "build-request")
+MAX_LOG_BYTES = 64 * 1024 * 1024
+SUITE_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*\Z")
+RESULT_LINE = re.compile(r"Test Suite '([^']*)' (passed|failed) at [^\n]*\Z")
+COUNT_LINE = re.compile(r"\t Executed ([0-9]+) tests?, with ([0-9]+) failures? \(([0-9]+) unexpected\) in [^\n]*\Z")
+OK, FAILED, USAGE, BUILD_FAILED, NO_ANSWER, CANNOT_CHECK = 0, 1, 2, 3, 4, 5
+
+
+class CannotCheck(Exception):
+    """The check could not be made; the text says why."""
+
+
+def say(message):
+    sys.stderr.write("check-suites: %s\n" % message)
+    sys.stderr.flush()
+
+
+def read_log(path):
+    """The lines of the build log."""
+    try:
+        handle = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
+    except OSError as error:
+        raise CannotCheck("the build log %s cannot be opened (%s)" % (path, type(error).__name__))
+    try:
+        status = os.fstat(handle)
+        if not stat.S_ISREG(status.st_mode):
+            raise CannotCheck("the build log %s is not a regular file" % path)
+        if status.st_size > MAX_LOG_BYTES:
+            raise CannotCheck("the build log %s is larger than 64 MiB" % path)
+        with os.fdopen(os.dup(handle), "rb") as f:
+            data = f.read(MAX_LOG_BYTES + 1)
+    except OSError as error:
+        raise CannotCheck("the build log %s cannot be read (%s)" % (path, type(error).__name__))
+    finally:
+        os.close(handle)
+    if len(data) > MAX_LOG_BYTES:
+        raise CannotCheck("the build log %s is larger than 64 MiB" % path)
+    return data.decode("utf-8", errors="replace").split("\n")
+
+
+def suite_results(lines):
+    """For each suite name in the log, its results in order: (passed, tests executed, failures)."""
+    results = {}
+    for index, line in enumerate(lines):
+        result = RESULT_LINE.match(line)
+        if result is None:
+            continue
+        count = COUNT_LINE.match(lines[index + 1]) if index + 1 < len(lines) else None
+        if count is None:
+            raise CannotCheck("the build log is cut off or malformed after the result of the suite %s: "
+                              "no line with its count of tests follows" % result.group(1))
+        results.setdefault(result.group(1), []).append(
+            (result.group(2) == "passed", int(count.group(1)), int(count.group(2))))
+    return results
+
+
+def missing_suites(lines, suites):
+    """What keeps each named suite from counting, one message for each; and the tests they ran."""
+    results = suite_results(lines)
+    problems = []
+    executed = 0
+    for suite in suites:
+        found = results.get(suite)
+        if not found:
+            problems.append("the build log shows no result for the suite %s; is its test target still in "
+                            "Package.swift?" % suite)
+        elif any(not passed or failures for passed, _, failures in found):
+            problems.append("the suite %s did not pass" % suite)
+        elif any(tests == 0 for _, tests, _ in found):
+            problems.append("the suite %s passed without running a test" % suite)
+        else:
+            executed += sum(tests for _, tests, _ in found)
+    return problems, executed
+
+
+def ask_gateway(gateway):
+    """Run the gateway; its exit status and, unless the daemon did not answer, its result object."""
+    try:
+        done = subprocess.run([gateway, "--test", "--json"], cwd=ROOT, stdin=subprocess.DEVNULL,
+                              stdout=subprocess.PIPE)
+    except OSError as error:
+        raise CannotCheck("%s cannot be run (%s)" % (gateway, type(error).__name__))
+    status = done.returncode
+    if status == NO_ANSWER:
+        return status, None
+    if status not in (OK, FAILED, BUILD_FAILED):
+        raise CannotCheck("%s ended with status %d, which it does not document" % (gateway, status))
+    try:
+        result = json.loads(done.stdout.decode("utf-8"))
+    except ValueError:
+        raise CannotCheck("%s did not print a JSON document" % gateway)
+    if not isinstance(result, dict):
+        raise CannotCheck("the answer of %s is not a JSON object" % gateway)
+    for key, kind in (("ok", bool), ("build_ok", bool), ("log", str), ("tail", str), ("diagnostics", list)):
+        if not isinstance(result.get(key), kind):
+            raise CannotCheck("the answer of %s has no %s of the documented type" % (gateway, key))
+    if "tests_ok" not in result or not any(result["tests_ok"] is value for value in (True, False, None)):
+        raise CannotCheck("the answer of %s has no tests_ok of the documented type" % gateway)
+    expected = BUILD_FAILED if not result["build_ok"] else OK if result["ok"] else FAILED
+    if status != expected or (status == OK and result["tests_ok"] is not True):
+        raise CannotCheck("%s ended with status %d, which disagrees with its answer (build_ok %s, tests_ok %s, "
+                          "ok %s)" % (gateway, status, result["build_ok"], result["tests_ok"], result["ok"]))
+    return status, result
+
+
+def show(result):
+    """The compiler's diagnostics and the end of a failed log, as harness/build-request prints them."""
+    shown = [d for d in result["diagnostics"] if isinstance(d, dict)]
+    errors = [d for d in shown if d.get("severity") == "error"]
+    warnings = [d for d in shown if d.get("severity") == "warning"]
+    for d in errors + warnings[:20]:
+        sys.stdout.write("%s:%s:%s: %s: %s\n" % (d.get("file"), d.get("line"), d.get("column"),
+                                                  d.get("severity"), d.get("message")))
+    if result["tail"]:
+        sys.stdout.write(result["tail"])
+        if not result["tail"].endswith("\n"):
+            sys.stdout.write("\n")
+    sys.stdout.flush()
+
+
+def check(gateway, suites):
+    status, result = ask_gateway(gateway)
+    if status == NO_ANSWER:
+        say("the build daemon did not answer; nothing was built or tested")
+        return NO_ANSWER
+    show(result)
+    if status == BUILD_FAILED:
+        say("the build failed (log %s)" % result["log"])
+        return BUILD_FAILED
+    if status == FAILED:
+        say("the tests failed (log %s)" % result["log"])
+        return FAILED
+    problems, executed = missing_suites(read_log(result["log"]), suites)
+    for problem in problems:
+        say("%s (log %s)" % (problem, result["log"]))
+    if problems:
+        return FAILED
+    sys.stdout.write("check-suites: OK %d suites, %d tests (log %s)\n" % (len(suites), executed, result["log"]))
+    sys.stdout.flush()
+    return OK
+
+
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        say("error: " + message)
+        sys.exit(USAGE)
+
+
+def main(argv):
+    parser = Parser(prog="check-suites", allow_abbrev=False,
+                    description="Build and test, and require the named XCTest suites to have run.")
+    parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--gateway", default=GATEWAY)
+    parser.add_argument("suites", nargs="*")
+    options = parser.parse_args(argv)
+    if options.self_test:
+        if argv != ["--self-test"]:
+            parser.error("--self-test takes no other argument")
+        suite = unittest.defaultTestLoader.loadTestsFromTestCase(SelfTest)
+        result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)
+        return OK if result.testsRun and not result.skipped and result.wasSuccessful() else FAILED
+    if not options.suites:
+        parser.error("name at least one suite")
+    for suite in options.suites:
+        if not SUITE_NAME.match(suite):
+            parser.error("a suite is named by the identifier of its XCTestCase class")
+        if options.suites.count(suite) > 1:
+            parser.error("the suite %s is named twice" % suite)
+    return check(options.gateway, options.suites)
+
+
+def run(argv):
+    """main, with everything it did not foresee reported under its own status."""
+    try:
+        return main(argv)
+    except CannotCheck as error:
+        say("cannot check: %s" % error)
+    except Exception as error:  # the top level: a failure of this tool is never a result of the check
+        say("cannot check: internal error (%s)" % type(error).__name__)
+    return CANNOT_CHECK
+
+
+class SelfTest(unittest.TestCase):
+    TOOL = os.path.abspath(__file__)
+    # Lines of a real build log, with the spacing XCTest gives them.
+    LOG = ("$ swift build --build-tests\n"
+           "Build complete! (0.42s)\n"
+           "$ swift test --skip-build\n"
+           "Test Suite 'All tests' started at 2026-11-23 20:07:33.649\n"
+           "Test Suite 'Debug-linux-aarch64.xctest' started at 2026-11-23 20:07:33.650\n"
+           "Test Suite 'RegistryTests' started at 2026-11-23 20:08:04.560\n"
+           "Test Case 'RegistryTests.testARowWithAMalformedIDStopsTheRun' started at 2026-11-23 20:08:04.560\n"
+           "Test Case 'RegistryTests.testARowWithAMalformedIDStopsTheRun' passed (0.374 seconds)\n"
+           "Test Suite 'RegistryTests' passed at 2026-11-23 20:08:06.807\n"
+           "\t Executed 6 tests, with 0 failures (0 unexpected) in 2.247 (2.247) seconds\n"
+           "Test Suite 'HostRunTests' started at 2026-11-23 20:08:07.137\n"
+           "Test Suite 'HostRunTests' passed at 2026-11-23 20:08:10.109\n"
+           "\t Executed 1 test, with 0 failures (0 unexpected) in 2.972 (2.972) seconds\n"
+           "Test Suite 'Debug-linux-aarch64.xctest' passed at 2026-11-23 20:08:10.109\n"
+           "\t Executed 7 tests, with 0 failures (0 unexpected) in 5.2 (5.2) seconds\n"
+           "Test Suite 'All tests' passed at 2026-11-23 20:08:10.109\n"
+           "\t Executed 7 tests, with 0 failures (0 unexpected) in 5.2 (5.2) seconds\n")
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.directory = directory.name
+        self.log = os.path.join(self.directory, "build.log")
+        self.gateway = os.path.join(self.directory, "gateway")
+        self.arguments = os.path.join(self.directory, "arguments")
+        self.write_log(self.LOG)
+        self.answer(0, self.result())
+
+    def write_log(self, text):
+        with open(self.log, "w", encoding="utf-8") as f:
+            f.write(text)
+
+    def result(self, **changes):
+        result = {"id": "1", "build_ok": True, "tests_ok": True, "ok": True, "diagnostics": [], "log": self.log,
+                  "tail": ""}
+        result.update(changes)
+        return result
+
+    def answer(self, status, printed):
+        """A gateway that records its arguments, prints `printed` (JSON unless a string), and exits."""
+        text = printed if isinstance(printed, str) else json.dumps(printed)
+        with open(self.gateway, "w", encoding="utf-8") as f:
+            f.write("#!%s\nimport sys\nopen(%r, 'w').write(repr(sys.argv[1:]))\nsys.stdout.write(%r)\nsys.exit(%d)\n"
+                    % (sys.executable, self.arguments, text, status))
+        os.chmod(self.gateway, 0o755)
+
+    def run_tool(self, *suites, gateway=None):
+        return subprocess.run([sys.executable, self.TOOL, "--gateway", gateway or self.gateway, *suites],
+                              text=True, capture_output=True, stdin=subprocess.DEVNULL, timeout=120)
+
+    def expect(self, status, stdout, stderr, *suites):
+        result = self.run_tool(*(suites or ("RegistryTests", "HostRunTests")))
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (status, stdout, stderr))
+
+    def cannot(self, reason, *suites):
+        self.expect(CANNOT_CHECK, "", "check-suites: cannot check: %s\n" % reason, *suites)
+
+    def fails(self, *problems):
+        self.expect(FAILED, "", "".join("check-suites: %s (log %s)\n" % (p, self.log) for p in problems))
+
+    # What counts.
+
+    def test_suites_that_ran_and_passed_count(self):
+        self.expect(OK, "check-suites: OK 2 suites, 7 tests (log %s)\n" % self.log, "")
+        with open(self.arguments, encoding="utf-8") as f:
+            self.assertEqual(f.read(), "['--test', '--json']")
+        self.expect(OK, "check-suites: OK 1 suites, 1 tests (log %s)\n" % self.log, "", "HostRunTests")
+
+    def test_a_suite_that_is_not_in_the_log_fails(self):
+        self.write_log(self.LOG.replace("'RegistryTests'", "'RegistryTestsOld'"))
+        self.fails("the build log shows no result for the suite RegistryTests; is its test target still in "
+                   "Package.swift?")
+        self.write_log("")
+        self.fails("the build log shows no result for the suite RegistryTests; is its test target still in "
+                   "Package.swift?",
+                   "the build log shows no result for the suite HostRunTests; is its test target still in "
+                   "Package.swift?")
+
+    def test_a_name_inside_another_name_is_not_that_suite(self):
+        for other in ("XRegistryTests", "RegistryTestsX", "registrytests", "RegistryTests.testOne"):
+            with self.subTest(other=other):
+                self.write_log(self.LOG.replace("'RegistryTests'", "'%s'" % other))
+                self.fails("the build log shows no result for the suite RegistryTests; is its test target still in "
+                           "Package.swift?")
+        # Only a suite's own result line is one: not a started line, a test case, or an indented copy.
+        for line in ("Test Suite 'RegistryTests' started at 2026-11-23 20:08:04.560\n",
+                     "Test Case 'RegistryTests' passed (0.374 seconds)\n",
+                     " Test Suite 'RegistryTests' passed at 2026-11-23 20:08:06.807\n"
+                     "\t Executed 6 tests, with 0 failures (0 unexpected) in 2.247 (2.247) seconds\n",
+                     "note: Test Suite 'RegistryTests' passed at 2026-11-23 20:08:06.807\n"
+                     "\t Executed 6 tests, with 0 failures (0 unexpected) in 2.247 (2.247) seconds\n"):
+            with self.subTest(line=line):
+                self.write_log(self.LOG.replace("'RegistryTests'", "'Other'") + line)
+                self.fails("the build log shows no result for the suite RegistryTests; is its test target still in "
+                           "Package.swift?")
+
+    def test_a_suite_that_ran_no_test_fails(self):
+        self.write_log(self.LOG.replace("Executed 6 tests", "Executed 0 tests"))
+        self.fails("the suite RegistryTests passed without running a test")
+        # One test is enough, and the limit lies between none and one.
+        self.write_log(self.LOG.replace("Executed 6 tests", "Executed 1 test"))
+        self.expect(OK, "check-suites: OK 2 suites, 2 tests (log %s)\n" % self.log, "")
+
+    def test_a_suite_that_did_not_pass_fails(self):
+        failed = self.LOG.replace("Test Suite 'HostRunTests' passed", "Test Suite 'HostRunTests' failed")
+        self.write_log(failed.replace("Executed 1 test, with 0 failures (0", "Executed 1 test, with 1 failure (0"))
+        self.fails("the suite HostRunTests did not pass")
+        self.write_log(self.LOG.replace("Executed 6 tests, with 0 failures (0", "Executed 6 tests, with 2 failures (1"))
+        self.fails("the suite RegistryTests did not pass")
+
+    def test_every_result_of_a_name_must_count(self):
+        again = ("Test Suite 'RegistryTests' %s at 2026-11-23 20:09:00.000\n"
+                 "\t Executed %d tests, with %d failures (0 unexpected) in 0.0 (0.0) seconds\n")
+        self.write_log(self.LOG + again % ("passed", 3, 0))
+        self.expect(OK, "check-suites: OK 2 suites, 10 tests (log %s)\n" % self.log, "")
+        self.write_log(self.LOG + again % ("passed", 0, 0))
+        self.fails("the suite RegistryTests passed without running a test")
+        self.write_log(again % ("failed", 3, 1) + self.LOG)
+        self.fails("the suite RegistryTests did not pass")
+
+    def test_a_log_cut_off_inside_a_result_cannot_be_checked(self):
+        cut = self.LOG[:self.LOG.index("\t Executed 6 tests")]
+        reason = ("the build log is cut off or malformed after the result of the suite RegistryTests: no line with "
+                  "its count of tests follows")
+        for text in (cut, cut[:-1], cut + "Test Suite 'HostRunTests' passed at 2026-11-23 20:08:10.109\n",
+                     self.LOG.replace("\t Executed 6 tests", "Executed 6 tests"),
+                     self.LOG.replace("Executed 6 tests", "Executed six tests")):
+            with self.subTest(text=text[-80:]):
+                self.write_log(text)
+                self.cannot(reason)
+        # Also when the suite cut off is not one of those named.
+        self.write_log(cut)
+        self.cannot(reason, "HostRunTests")
+
+    # The log as a file-system entry.
+
+    def test_a_log_that_is_not_a_readable_regular_file_cannot_be_checked(self):
+        os.unlink(self.log)
+        self.cannot("the build log %s cannot be opened (FileNotFoundError)" % self.log)
+        os.mkdir(self.log)
+        self.cannot("the build log %s is not a regular file" % self.log)
+        os.rmdir(self.log)
+        os.mkfifo(self.log)
+        self.cannot("the build log %s is not a regular file" % self.log)
+        os.unlink(self.log)
+        real = os.path.join(self.directory, "real.log")
+        with open(real, "w", encoding="utf-8") as f:
+            f.write(self.LOG)
+        os.symlink(real, self.log)
+        self.cannot("the build log %s cannot be opened (OSError)" % self.log)
+
+    def test_a_log_over_the_size_limit_cannot_be_checked(self):
+        with open(self.log, "r+b") as f:
+            f.truncate(MAX_LOG_BYTES)
+        self.expect(OK, "check-suites: OK 2 suites, 7 tests (log %s)\n" % self.log, "")
+        with open(self.log, "r+b") as f:
+            f.truncate(MAX_LOG_BYTES + 1)
+        self.cannot("the build log %s is larger than 64 MiB" % self.log)
+
+    def test_bytes_that_are_not_utf_8_do_not_hide_a_result(self):
+        with open(self.log, "wb") as f:
+            f.write(b"\xff\xfe compiler output\n" + self.LOG.encode())
+        self.expect(OK, "check-suites: OK 2 suites, 7 tests (log %s)\n" % self.log, "")
+
+    # The gateway.
+
+    def test_the_statuses_of_the_gateway_are_passed_on_without_reading_the_log(self):
+        os.unlink(self.log)
+        diagnostics = [{"file": "a.swift", "line": 3, "column": 5, "severity": "error", "message": "no such module"},
+                       {"file": "b.swift", "line": 1, "column": 1, "severity": "warning", "message": "unused"}]
+        self.answer(BUILD_FAILED, self.result(build_ok=False, tests_ok=None, ok=False, diagnostics=diagnostics,
+                                              tail="error: fatalError\n"))
+        self.expect(BUILD_FAILED, "a.swift:3:5: error: no such module\nb.swift:1:1: warning: unused\n"
+                    "error: fatalError\n", "check-suites: the build failed (log %s)\n" % self.log)
+        self.answer(FAILED, self.result(tests_ok=False, ok=False, tail="XCTAssertEqual failed"))
+        self.expect(FAILED, "XCTAssertEqual failed\n", "check-suites: the tests failed (log %s)\n" % self.log)
+        self.answer(NO_ANSWER, "")
+        self.expect(NO_ANSWER, "", "check-suites: the build daemon did not answer; nothing was built or tested\n")
+
+    def test_a_gateway_that_cannot_be_run_or_ends_otherwise_cannot_be_checked(self):
+        missing = os.path.join(self.directory, "none")
+        result = self.run_tool("RegistryTests", gateway=missing)
+        self.assertEqual((result.returncode, result.stdout, result.stderr),
+                         (CANNOT_CHECK, "", "check-suites: cannot check: %s cannot be run (FileNotFoundError)\n" % missing))
+        os.chmod(self.gateway, 0o644)
+        self.cannot("%s cannot be run (PermissionError)" % self.gateway)
+        for status in (2, 5, 6, 127):
+            with self.subTest(status=status):
+                self.answer(status, self.result())
+                self.cannot("%s ended with status %d, which it does not document" % (self.gateway, status))
+        with open(self.gateway, "w", encoding="utf-8") as f:
+            f.write("#!%s\nimport os, signal\nos.kill(os.getpid(), signal.SIGKILL)\n" % sys.executable)
+        self.cannot("%s ended with status -9, which it does not document" % self.gateway)
+
+    def test_an_answer_that_is_not_the_documented_object_cannot_be_checked(self):
+        for printed in ("", "build-request: ok (0 errors, 0 warnings; log %s)\n" % self.log, "{"):
+            with self.subTest(printed=printed):
+                self.answer(0, printed)
+                self.cannot("%s did not print a JSON document" % self.gateway)
+        for printed in ([], None, "text", 1):
+            with self.subTest(printed=printed):
+                self.answer(0, json.dumps(printed))
+                self.cannot("the answer of %s is not a JSON object" % self.gateway)
+        for key, wrong in (("ok", 1), ("ok", None), ("build_ok", "true"), ("log", None), ("log", 3), ("tail", None),
+                           ("diagnostics", {}), ("tests_ok", "yes"), ("tests_ok", 1), ("tests_ok", 0)):
+            with self.subTest(key=key, wrong=wrong):
+                self.answer(0, self.result(**{key: wrong}))
+                self.cannot("the answer of %s has no %s of the documented type" % (self.gateway, key))
+        for key in ("ok", "build_ok", "log", "tail", "diagnostics", "tests_ok"):
+            with self.subTest(absent=key):
+                result = self.result()
+                del result[key]
+                self.answer(0, result)
+                self.cannot("the answer of %s has no %s of the documented type" % (self.gateway, key))
+
+    def test_an_exit_status_that_disagrees_with_the_answer_cannot_be_checked(self):
+        cases = ((OK, dict(ok=False, tests_ok=False)), (OK, dict(build_ok=False, ok=False, tests_ok=None)),
+                 (OK, dict(tests_ok=None)), (OK, dict(tests_ok=False)),
+                 (FAILED, dict()), (FAILED, dict(build_ok=False, ok=False)),
+                 (BUILD_FAILED, dict()), (BUILD_FAILED, dict(ok=False, tests_ok=False)))
+        for status, changes in cases:
+            with self.subTest(status=status, changes=changes):
+                result = self.result(**changes)
+                self.answer(status, result)
+                self.cannot("%s ended with status %d, which disagrees with its answer (build_ok %s, tests_ok %s, "
+                            "ok %s)" % (self.gateway, status, result["build_ok"], result["tests_ok"], result["ok"]))
+
+    # The command.
+
+    def test_wrong_command_lines_are_errors_and_run_nothing(self):
+        for arguments, message in (((), "name at least one suite"),
+                                   (("RegistryTests", "RegistryTests"), "the suite RegistryTests is named twice"),
+                                   (("Registry Tests",), "a suite is named by the identifier of its XCTestCase class"),
+                                   (("Registry'Tests",), "a suite is named by the identifier of its XCTestCase class"),
+                                   (("",), "a suite is named by the identifier of its XCTestCase class"),
+                                   (("3Tests",), "a suite is named by the identifier of its XCTestCase class"),
+                                   (("RegistryTests\n",), "a suite is named by the identifier of its XCTestCase class"),
+                                   (("--self-test", "RegistryTests"), "--self-test takes no other argument")):
+            with self.subTest(arguments=arguments):
+                result = self.run_tool(*arguments)
+                self.assertEqual((result.returncode, result.stdout, result.stderr),
+                                 (USAGE, "", "check-suites: error: %s\n" % message))
+        self.assertFalse(os.path.exists(self.arguments))
+        result = subprocess.run([sys.executable, self.TOOL, "--no-such-option", "RegistryTests"], text=True,
+                                capture_output=True, stdin=subprocess.DEVNULL, timeout=120)
+        self.assertEqual((result.returncode, result.stdout), (USAGE, ""))
+        self.assertTrue(result.stderr.startswith("check-suites: error: unrecognized arguments: --no-such-option"),
+                        result.stderr)
+
+    def test_a_failure_this_tool_did_not_foresee_has_its_own_status(self):
+        # The real entry point, with the reading of the log broken underneath it.
+        code = ("import os, runpy, sys\n"
+                "def broken(*arguments, **keywords):\n"
+                "    raise RuntimeError('not foreseen')\n"
+                "os.fstat = broken\n"
+                "sys.argv = sys.argv[1:]\n"
+                "runpy.run_path(sys.argv[0], run_name='__main__')\n")
+        result = subprocess.run([sys.executable, "-c", code, self.TOOL, "--gateway", self.gateway, "RegistryTests"],
+                                text=True, capture_output=True, stdin=subprocess.DEVNULL, timeout=120)
+        self.assertEqual((result.returncode, result.stdout, result.stderr),
+                         (CANNOT_CHECK, "", "check-suites: cannot check: internal error (RuntimeError)\n"))
+
+    # `make test` and `make check`.
+
+    PROBEKIT_SUITES = ("JSONValueTests", "ProbeRunLoopTests", "RecorderTests", "RegistryTests", "SnapshotTests",
+                       "VirtualClockTests")
+
+    def recipe(self, target):
+        """The commands make itself says it would run for a target."""
+        environment = {k: v for k, v in os.environ.items() if k not in ("MAKEFLAGS", "MFLAGS", "MAKELEVEL")}
+        done = subprocess.run(["make", "--no-print-directory", "-n", "-C", ROOT, target], text=True,
+                              capture_output=True, stdin=subprocess.DEVNULL, timeout=120, env=environment)
+        self.assertEqual((done.returncode, done.stderr), (0, ""))
+        return done.stdout.splitlines()
+
+    def test_make_test_and_make_check_run_this_check_for_the_suites_of_probekit(self):
+        self_test = ["conformance/ProbeKit/check-suites", "--self-test"]
+        for target, others in (("test", []), ("check", [self_test])):
+            with self.subTest(target=target):
+                commands = [line.split() for line in self.recipe(target)
+                            if line.split()[:1] == ["conformance/ProbeKit/check-suites"]]
+                self.assertEqual(len(commands), 1 + len(others), commands)
+                for other in others:
+                    self.assertEqual(commands.count(other), 1, commands)
+                    commands.remove(other)
+                suites = commands[0][1:]
+                self.assertNotIn("--gateway", suites)
+                for suite in self.PROBEKIT_SUITES:
+                    self.assertEqual(suites.count(suite), 1, suite)
+                for suite in suites:
+                    self.assertTrue(SUITE_NAME.match(suite), suite)
+        # Nothing else builds or tests behind this check's back.
+        self.assertEqual([line for line in self.recipe("check") if "build-request" in line], [])
+
+
+if __name__ == "__main__":
+    sys.exit(run(sys.argv[1:]))

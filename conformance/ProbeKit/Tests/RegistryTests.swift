@@ -16,7 +16,9 @@ final class RegistryTests: XCTestCase {
         for _ in 0..<4 { root.deleteLastPathComponent() }
         let tool = try String(contentsOf: root.appendingPathComponent("tools/gen-registry"), encoding: .utf8)
         let parts = tool.components(separatedBy: "\"\"\"")
-        XCTAssertGreaterThanOrEqual(parts.count, 3)
+        guard parts.count >= 3 else {
+            throw ProbeKitError("tools/gen-registry has no docstring to read the statement from")
+        }
         return parts[1].split(whereSeparator: { $0 == " " || $0 == "\n" }).joined(separator: " ")
     }
 
@@ -78,6 +80,20 @@ final class RegistryTests: XCTestCase {
         XCTAssertEqual(try recorder.document().serialized(), #"{"probe":"M/A/n","records":[{"key":"unisolated","kind":"value","value":1},{"key":"isolated","kind":"value","value":2}],"schema":1,"screenshots":[]}"#)
     }
 
+    /// The statement says an `async` or `throws` function does not convert to `ProbeFunction`.
+    /// Each call below has one overload it can take; were `ProbeFunction` to admit the function,
+    /// the call would be ambiguous or the overloads the same declaration, and this file would
+    /// not compile.
+    func testAnAsyncOrThrowingFunctionIsNotAProbeFunction() throws {
+        let text = try statement()
+        XCTAssertTrue(text.contains("An `async` or `throws` function does not convert to `ProbeFunction`, so the compiler refuses the table that names one."))
+        XCTAssertEqual(functionKind(probeKitFixtureAsynchronous), "async")
+        XCTAssertEqual(functionKind(probeKitFixtureThrowing), "throws")
+        XCTAssertEqual(functionKind(probeKitFixtureAsynchronousThrowing), "async throws")
+        XCTAssertEqual(functionKind(probe_ProbeKitFixture_Table_plain), "probe")
+        XCTAssertEqual(functionKind(probe_ProbeKitFixture_Table_main_actor), "probe")
+    }
+
     func testTheTableFormatIsTheOneTheStatementGives() throws {
         let format = RegisteredProbe.tableFormat
         let text = try statement()
@@ -105,3 +121,12 @@ final class RegistryTests: XCTestCase {
         }
     }
 }
+
+private func probeKitFixtureAsynchronous(_ r: Recorder) async {}
+private func probeKitFixtureThrowing(_ r: Recorder) throws {}
+private func probeKitFixtureAsynchronousThrowing(_ r: Recorder) async throws {}
+
+private func functionKind(_ function: ProbeFunction) -> String { "probe" }
+private func functionKind(_ function: @MainActor (Recorder) async -> Void) -> String { "async" }
+private func functionKind(_ function: @MainActor (Recorder) throws -> Void) -> String { "throws" }
+private func functionKind(_ function: @MainActor (Recorder) async throws -> Void) -> String { "async throws" }

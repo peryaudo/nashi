@@ -28,10 +28,10 @@ only in letter case mean.
   as `[width, height]`, `CGRect` as `[x, y, width, height]`, optionals, `Array`, `ArraySlice`,
   `ContiguousArray`, and dictionaries with `String` keys of these, and `NSNull`, `NSNumber`,
   `NSString`, `NSArray`, and `NSDictionary` with string keys, and a `JSONValue`, which is taken as
-  it is. Anything else stops the probe: a set, a range, a struct, a `Date`, a dictionary that states
-  a key twice, more than 64 arrays and dictionaries inside one another (an empty one counts, and so
-  does a point, size, or rectangle, which is written as an array). So do an empty key and a key
-  used twice in one probe.
+  it is. Anything else stops the probe: a set, a range, a struct, a `Date`, `KeyValuePairs`, a
+  value that reflects as a dictionary and states a key twice, more than 64 arrays and dictionaries
+  inside one another (an empty one counts, and so does a point, size, or rectangle, which is
+  written as an array). So do an empty key and a key used twice in one probe.
 - `r.record(key, value, as: kind)` chooses the comparison rule of §7.3 for the numbers in the value:
 
   | `kind` | For | Stops the probe when |
@@ -145,8 +145,10 @@ themselves again in a child process to see the public call stop it. The one chec
 view, the root transform in `snapshot`, has no test on Linux.
 
 `Package.swift` builds this directory as the targets `ProbeKit` and `ProbeKitTests`, so
-`harness/build-request --test` and `make check` compile it and run these tests; `make test` fails
-when the build log does not show each suite passing.
+`harness/build-request --test` and `make check` compile it and run these tests. `make test` runs
+`check-suites`, which asks the build daemon for the build and the test run and fails unless the
+build log shows every suite named in the `Makefile` passing with at least one test; its docstring
+states its exit statuses, and `make check` runs its self-test.
 
 `Tests/RegistryFixture/` holds three probes (`probes/` for the public set, `held/` for the other)
 and `RegisteredProbes.swift`, the table `tools/gen-registry` writes for them. All of it is compiled
