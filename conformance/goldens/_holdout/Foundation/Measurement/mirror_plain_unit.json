@@ -12,7 +12,32 @@
       "value": -2.0
     },
     {
-      "key": "unitIdentical",
+      "key": "unitPresent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unitIsString",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unitString",
+      "kind": "value",
+      "value": "token"
+    },
+    {
+      "key": "unitIsUnitObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unitObjectSymbol",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "unitObjectIdentical",
       "kind": "value",
       "value": false
     },
@@ -24,5 +49,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "2784e20a1c2c470a2aa68ad1d3c177eaea06b1ad0ae51d2511a95792fb7b014a"
+  "source_sha256": "66196933471888ade9385167096ffd17d958e7bf99025483b9a07ba24938759d"
 }
