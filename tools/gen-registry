@@ -2,12 +2,6 @@
 # SPDX-License-Identifier: Apache-2.0
 """Generate the probe registration table (PROMPT.md §7.1, §7.2 step 1).
 
-A probe lives at conformance/probes/<Module>/<Area>/<name>.swift, or at the same path under
-conformance/holdout/. Its id is <Module>/<Area>/<name> and its function is `probe_` plus the id
-with `/` replaced by `_`. Both come from the path alone; the file is opened only to confirm that
-its top level declares that function and no other probe function. Comments, string literals, and
-regex literals are not declarations, and neither is anything inside braces.
-
     tools/gen-registry                      Swift table on standard output
     tools/gen-registry --output <file>      write it to <file>, leaving an up-to-date file untouched
     tools/gen-registry --format json        the same table as JSON, for tools
@@ -15,29 +9,77 @@ regex literals are not declarations, and neither is anything inside braces.
     tools/gen-registry --root <dir>         use <dir>/conformance instead of this repository's
     tools/gen-registry --self-test          run the unit tests
 
-Any probe that cannot be registered is an error and nothing is written: a probe that silently
-dropped out of the table would never be judged. That holds for a directory that cannot be listed,
-a symbolic link, and a root without a conformance directory too. A tree that does not exist under
-conformance/ holds no probes. Diagnostics name paths only, never file contents.
+What a probe is
+---------------
+Two documents decide it, and the self-test holds this tool to their text:
+
+- PROMPT.md §7.1: the id is the path below the tree without `.swift`, the function is `probe_`
+  plus the id with `/` replaced by `_`, and the function takes one `Recorder` and returns nothing.
+- tools/comparator/README.md ("Where things are", "A tree that cannot be judged"): a public probe
+  is conformance/probes/<Module>/<Area>/<name>.swift and a holdout probe the same path under
+  conformance/holdout; an id belongs to one set; names that start with `.` are not probes; no
+  file over 16 MiB is read.
+
+Id and function come from the path alone. The source is never searched for a declaration: whether
+the function exists, is visible, and has the right type is the compiler's to say when the table
+is built (RULEBOOK R50). A source is opened only to see that it is a readable UTF-8 file.
+
+The table (format 1)
+--------------------
+This docstring is the one statement of the table's format; its number rises with every
+incompatible change.
+
+Swift: `struct RegisteredProbe { let id: String; let isHoldout: Bool; let run: (Recorder) -> Void }`
+and `func registeredProbes() -> [RegisteredProbe]`, sorted by id, in a file that imports ProbeKit
+and carries the line `// Table format: 1`.
+
+JSON: `{"schema": 1, "probes": [{"id", "function", "path", "holdout"}, ...]}`, sorted by id, with
+`path` relative to the root.
+
+What fails
+----------
+Any of these is reported on standard error, the exit status is 1, and nothing is written, because
+a probe that dropped out of the table would never be judged:
+
+- no conformance directory, or conformance/probes or conformance/holdout missing (a tree without
+  probes is an empty directory) or not a real directory;
+- a directory that cannot be listed, or an entry that cannot be examined;
+- a symbolic link of any name, wherever it points;
+- a directory whose name ends in .swift, and a .swift name that is not a regular file (a FIFO, a
+  socket, a device), neither of which is opened;
+- a name that ends in .swift in another case (.SWIFT, .Swift);
+- two directories or .swift names in one directory that differ only in case, because the oracle
+  builds on a file system that cannot hold both;
+- a .swift file that is not at <Module>/<Area>/<name>.swift, or whose module, area, or name holds
+  anything but ASCII letters, digits, and `_`, or whose module or area does not start with a letter;
+- a source that cannot be opened, is over 16 MiB, or is not UTF-8;
+- two paths that give the same function name, compared without case; an id in both sets is one;
+- an --output path that exists and is not a regular file, or a table that cannot be written.
+
+Passed over, and never opened: names that start with `.`, and entries that are neither
+directories nor named .swift, whatever kind they are. Diagnostics name paths only, never file
+contents. A wrong command line exits with status 2.
 """
 import argparse
 import json
 import os
 import re
+import shutil
+import signal
+import stat
 import subprocess
 import sys
 import tempfile
 import unittest
 import unittest.mock
 
+TABLE_FORMAT = 1
+MAX_SOURCE_BYTES = 16 * 1024 * 1024
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TREES = (("conformance/probes", False), ("conformance/holdout", True))
 COMPONENT = re.compile(r"[A-Za-z0-9_]+\Z")
 LEADING = re.compile(r"[A-Za-z]")
-DECLARATION = re.compile(r"[{}]|\bfunc\s+(probe_\w*)")
-MODIFIER = re.compile(r"(@\w+(?:\s*\([^()]*\))?|\b\w+)\s*\Z")
-VISIBLE_MODIFIERS = {"internal", "public", "package", "nonisolated", "final", "static"}
-REGEX_AFTER = {"return", "in", "case", "else", "try", "await", "throw"}
+SUFFIX = ".swift"
 
 
 class Probe:
@@ -48,15 +90,22 @@ class Probe:
         self.function = "probe_" + identifier.replace("/", "_")
 
 
-class NotSwift(Exception):
-    """The text ends inside a comment, a literal, or a brace."""
+def list_directory(directory, shown, errors):
+    """The entries of a directory that are not hidden, sorted by name; None if it cannot be listed."""
+    try:
+        with os.scandir(directory) as entries:
+            return sorted((e for e in entries if not e.name.startswith(".")), key=lambda e: e.name)
+    except OSError as error:
+        errors.append("%s: cannot be listed (%s)" % (shown, type(error).__name__))
+        return None
 
 
 def scan_tree(root, tree, holdout, errors):
-    """The probes below one tree. Paths that cannot be probes are reported, not skipped."""
+    """The probes below one tree. Every entry that could be mistaken for a probe is reported."""
     probes = []
     top = os.path.join(root, tree)
     if not os.path.lexists(top):
+        errors.append("%s: missing; a tree without probes is an empty directory" % tree)
         return probes
     if os.path.islink(top) or not os.path.isdir(top):
         errors.append("%s: not a directory" % tree)
@@ -64,16 +113,14 @@ def scan_tree(root, tree, holdout, errors):
     pending = [(top, tree)]
     while pending:
         directory, shown = pending.pop()
-        try:
-            with os.scandir(directory) as entries:
-                entries = sorted(entries, key=lambda e: e.name)
-        except OSError as error:
-            errors.append("%s: cannot be listed (%s)" % (shown, type(error).__name__))
+        entries = list_directory(directory, shown, errors)
+        if entries is None:
             continue
+        spellings = {}
+        for entry in entries:
+            spellings.setdefault(entry.name.casefold(), []).append(entry.name)
         for entry in entries:
             name = entry.name
-            if name.startswith("."):
-                continue
             path = shown + "/" + name
             try:
                 link = entry.is_symlink()
@@ -85,15 +132,25 @@ def scan_tree(root, tree, holdout, errors):
             if link:
                 errors.append("%s: a symbolic link; probes are regular files in real directories" % path)
                 continue
+            named_swift = name.lower().endswith(SUFFIX)
+            if not directory_entry and not named_swift:
+                continue
+            twins = spellings[name.casefold()]
+            if len(twins) > 1:
+                if name == twins[0]:
+                    errors.append("%s: the names %s differ only in case, and the oracle's file system cannot "
+                                  "hold them together" % (shown, ", ".join(twins)))
+                continue
             if directory_entry:
-                pending.append((entry.path, path))
+                if named_swift:
+                    errors.append("%s: a directory; probes are regular files" % path)
+                else:
+                    pending.append((entry.path, path))
                 continue
-            if not name.lower().endswith(".swift"):
-                continue
-            if not name.endswith(".swift"):
+            if not name.endswith(SUFFIX):
                 errors.append("%s: the extension of a probe is spelled .swift" % path)
                 continue
-            parts = path[len(tree) + 1:-len(".swift")].split("/")
+            parts = path[len(tree) + 1:-len(SUFFIX)].split("/")
             if len(parts) != 3:
                 errors.append("%s: a probe must be at %s/<Module>/<Area>/<name>.swift (§6.4)" % (path, tree))
                 continue
@@ -109,179 +166,37 @@ def scan_tree(root, tree, holdout, errors):
     return probes
 
 
-def string_end(text, body, hashes):
-    """The index after the string literal whose first quote is text[body], after `hashes` `#`."""
-    quote = '"""' if text.startswith('"""', body) else '"'
-    close = quote + "#" * hashes
-    escape = "\\" + "#" * hashes
-    i = body + len(quote)
-    while i < len(text):
-        if text.startswith(escape, i):
-            i += len(escape)
-            i = scan(text, i, [], True) if text.startswith("(", i) else i + 1
-        elif text.startswith(close, i):
-            return i + len(close)
-        elif text[i] == "\n" and len(quote) == 1:
-            raise NotSwift()
-        else:
-            i += 1
-    raise NotSwift()
-
-
-def regex_end(text, i, token):
-    """The index after the regex literal that starts at the `/` at text[i], or None for an operator.
-
-    `token` is the code just before it: a `/` that follows an operand divides.
-    """
-    if token and token not in REGEX_AFTER:
-        if token[-1].isalnum() or token[-1] in '_)]}".' or (token[-1] in "!?" and any(c.isalnum() for c in token)):
-            return None
-    stop = text.find("\n", i)
-    stop = len(text) if stop < 0 else stop
-    if i + 1 >= stop or text[i + 1] in " \t),":
-        return None
-    j = i + 1
-    while j < stop:
-        if text[j] == "\\":
-            j += 2
-        elif text[j] == "/":
-            return None if text[j - 1] in " \t" else j + 1
-        else:
-            j += 1
-    return None
-
-
-def literal_end(text, i, token):
-    """The index after the comment or literal that starts at text[i], or None if code starts there."""
-    if text.startswith("//", i):
-        end = text.find("\n", i)
-        return len(text) if end < 0 else end
-    if text.startswith("/*", i):
-        depth = 0
-        while i < len(text):
-            if text.startswith("/*", i):
-                depth, i = depth + 1, i + 2
-            elif text.startswith("*/", i):
-                depth, i = depth - 1, i + 2
-                if depth == 0:
-                    return i
-            else:
-                i += 1
-        raise NotSwift()
-    hashes = 0
-    while text.startswith("#", i + hashes):
-        hashes += 1
-    body = i + hashes
-    if text.startswith('"', body):
-        return string_end(text, body, hashes)
-    if text.startswith("/", body):
-        if not hashes:
-            return regex_end(text, i, token)
-        end = text.find("/" + "#" * hashes, body + 1)
-        if end < 0:
-            raise NotSwift()
-        return end + 1 + hashes
-    return None
-
-
-def scan(text, i, out, closing):
-    """Append the code of text[i:] to `out`, with comments and literals as spaces.
-
-    With `closing`, text[i] is a `(` and the scan stops after the `)` that closes it. Returns the
-    index where the scan stopped.
-    """
-    token, gap, depth = "", True, 0
-    while i < len(text):
-        comment = text.startswith(("//", "/*"), i)
-        end = literal_end(text, i, token)
-        if end is not None:
-            out.append(" " * (end - i))
-            i, gap = end, True
-            if not comment:
-                token, gap = '"', False
-            continue
-        c = text[i]
-        out.append(c)
-        i += 1
-        if c.isspace():
-            gap = True
-        else:
-            token, gap = (c if gap else token + c), False
-        if closing and c == "(":
-            depth += 1
-        elif closing and c == ")":
-            depth -= 1
-            if depth == 0:
-                return i
-    if closing:
-        raise NotSwift()
-    return i
-
-
-def file_private(code, start):
-    """Whether the declaration whose `func` is at code[start] is private or fileprivate."""
-    head = code[:start]
-    while True:
-        match = MODIFIER.search(head)
-        if not match:
-            return False
-        word = match.group(1)
-        if word in ("private", "fileprivate"):
-            return True
-        if not word.startswith("@") and word not in VISIBLE_MODIFIERS:
-            return False
-        head = head[:match.start()]
-
-
-def top_level_probe_functions(text):
-    """{name: is private to the file} for each `func probe_...` declared outside every brace."""
-    out = []
-    scan(text, 0, out, False)
-    code = "".join(out)
-    found = {}
-    depth = 0
-    for match in DECLARATION.finditer(code):
-        if match.group() == "{":
-            depth += 1
-        elif match.group() == "}":
-            depth -= 1
-            if depth < 0:
-                raise NotSwift()
-        elif depth == 0:
-            name = match.group(1)
-            found[name] = found.get(name, False) or file_private(code, match.start())
-    if depth:
-        raise NotSwift()
-    return found
-
-
-def check_declaration(root, probe, errors):
+def check_source(root, probe, errors):
+    """Report a source that is not a readable UTF-8 file of at most MAX_SOURCE_BYTES bytes."""
     try:
-        with open(os.path.join(root, probe.path), encoding="utf-8") as f:
-            declared = top_level_probe_functions(f.read())
-    except (OSError, UnicodeDecodeError) as error:
+        # Without O_NONBLOCK a FIFO that took the file's place after the listing would block here.
+        handle = os.open(os.path.join(root, probe.path), os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
+    except OSError as error:
         errors.append("%s: unreadable (%s)" % (probe.path, type(error).__name__))
         return
-    except (NotSwift, RecursionError):
-        errors.append("%s: ends inside a comment, a literal, or a brace, so its declarations cannot be told"
-                      % probe.path)
-        return
-    if probe.function not in declared:
-        errors.append("%s: does not declare func %s at the top level of the file (§7.1)"
-                      % (probe.path, probe.function))
-    elif declared[probe.function]:
-        errors.append("%s: func %s is private to the file, so the table cannot call it"
-                      % (probe.path, probe.function))
-    if set(declared) - {probe.function}:
-        errors.append("%s: declares a probe function other than %s; one file is one probe (§7.1)"
-                      % (probe.path, probe.function))
+    try:
+        with os.fdopen(handle, "rb") as f:
+            status = os.fstat(f.fileno())
+            if not stat.S_ISREG(status.st_mode):
+                errors.append("%s: not a regular file" % probe.path)
+                return
+            data = b"" if status.st_size > MAX_SOURCE_BYTES else f.read(MAX_SOURCE_BYTES + 1)
+        if status.st_size > MAX_SOURCE_BYTES or len(data) > MAX_SOURCE_BYTES:
+            errors.append("%s: larger than 16 MiB, which no source that is read may be" % probe.path)
+            return
+        data.decode("utf-8")
+    except (OSError, UnicodeDecodeError) as error:
+        errors.append("%s: unreadable (%s)" % (probe.path, type(error).__name__))
 
 
 def collect(root):
     """All probes sorted by id, and the errors that keep the table from being generated."""
     errors = []
     probes = []
-    if not os.path.isdir(os.path.join(root, "conformance")):
+    conformance = os.path.join(root, "conformance")
+    if os.path.islink(conformance):
+        return probes, ["conformance: a symbolic link; the probe trees are in a real directory"]
+    if not os.path.isdir(conformance):
         return probes, ["conformance: not a directory under the root given"]
     for tree, holdout in TREES:
         probes += scan_tree(root, tree, holdout, errors)
@@ -290,7 +205,7 @@ def collect(root):
     for probe in probes:
         # Lowercased, because the oracle builds on a file system that ignores case.
         by_function.setdefault(probe.function.lower(), []).append(probe)
-        check_declaration(root, probe, errors)
+        check_source(root, probe, errors)
     for group in by_function.values():
         if len(group) > 1:
             errors.append("%s: these paths give the same function name %s (§7.1)"
@@ -306,6 +221,7 @@ def render_swift(probes):
     lines = [
         "// SPDX-License-Identifier: Apache-2.0",
         "// Generated by tools/gen-registry from the probe paths. Do not edit.",
+        "// Table format: %d" % TABLE_FORMAT,
         "import ProbeKit",
         "",
         "struct RegisteredProbe {",
@@ -327,25 +243,39 @@ def render_swift(probes):
 
 def render_json(probes):
     table = [{"id": p.id, "function": p.function, "path": p.path, "holdout": p.holdout} for p in probes]
-    return json.dumps({"probes": table}, indent=1, sort_keys=True) + "\n"
+    return json.dumps({"schema": TABLE_FORMAT, "probes": table}, indent=1, sort_keys=True) + "\n"
+
+
+class NotAFile(OSError):
+    """The --output path exists and is not a regular file."""
 
 
 def write_if_changed(path, text):
-    try:
-        with open(path, encoding="utf-8") as f:
-            if f.read() == text:
-                return False
-    except (OSError, UnicodeDecodeError):
-        pass
+    data = text.encode("utf-8")
     path = os.path.realpath(path)
+    try:
+        status = os.lstat(path)
+    except FileNotFoundError:
+        status = None
+    if status is not None:
+        # Anything else is never opened: a FIFO would block, a device would take the table.
+        if not stat.S_ISREG(status.st_mode):
+            raise NotAFile()
+        if status.st_size == len(data):
+            try:
+                with open(path, "rb") as f:
+                    if f.read(len(data) + 1) == data:
+                        return False
+            except OSError:
+                pass
     directory = os.path.dirname(path)
     os.makedirs(directory, exist_ok=True)
     mask = os.umask(0)
     os.umask(mask)
     handle, temporary = tempfile.mkstemp(dir=directory, prefix=".gen-registry-")
     try:
-        with os.fdopen(handle, "w", encoding="utf-8") as f:
-            f.write(text)
+        with os.fdopen(handle, "wb") as f:
+            f.write(data)
         os.chmod(temporary, 0o666 & ~mask)
         os.replace(temporary, path)
     except BaseException:
@@ -357,8 +287,45 @@ def write_if_changed(path, text):
     return True
 
 
+def print_table(text):
+    """Write the table to standard output; False, with standard output closed off, if it cannot be."""
+    if sys.stdout is None:
+        return False
+    try:
+        sys.stdout.write(text)
+        sys.stdout.flush()
+    except OSError:
+        # Whatever is still buffered must not be retried, and reported again, at exit.
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        return False
+    return True
+
+
+def one_line(message):
+    """The message with every character a file name may smuggle in (a newline, an escape) spelled out."""
+    return "".join(c if c.isprintable() else "\\u{%x}" % ord(c) for c in message)
+
+
+def complain(message):
+    """Write a diagnostic to standard error, and nowhere else when standard error is closed."""
+    if sys.stderr is None:
+        return
+    try:
+        sys.stderr.write("gen-registry: %s\n" % one_line(message))
+        sys.stderr.flush()
+    except OSError:
+        pass
+
+
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        complain("error: " + message)
+        sys.exit(2)
+
+
 def main(argv):
-    parser = argparse.ArgumentParser(description="Generate the probe registration table (PROMPT.md §7.1).")
+    parser = Parser(prog="gen-registry", description="Generate the probe registration table (PROMPT.md §7.1).",
+                    allow_abbrev=False)
     parser.add_argument("--root", default=ROOT)
     parser.add_argument("--output")
     parser.add_argument("--format", choices=("swift", "json"), default="swift")
@@ -366,40 +333,52 @@ def main(argv):
     parser.add_argument("--self-test", action="store_true")
     options = parser.parse_args(argv)
     if options.self_test:
+        if argv != ["--self-test"]:
+            parser.error("--self-test takes no other argument")
         suite = unittest.defaultTestLoader.loadTestsFromTestCase(SelfTest)
-        return 0 if unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite).wasSuccessful() else 1
+        result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)
+        return 0 if result.testsRun and not result.skipped and result.wasSuccessful() else 1
+    if options.output == "":
+        parser.error("--output needs the path of a file")
+    if options.root == "":
+        parser.error("--root needs the path of a directory")
     probes, errors = collect(options.root)
     if errors:
         for error in errors:
-            print("gen-registry: " + error.encode("utf-8", "backslashreplace").decode("utf-8"), file=sys.stderr)
+            complain(error)
         return 1
     if options.public_only:
         probes = [p for p in probes if not p.holdout]
     text = render_json(probes) if options.format == "json" else render_swift(probes)
-    if options.output:
+    if options.output is not None:
         try:
             write_if_changed(options.output, text)
-        except OSError as error:
-            print("gen-registry: cannot write the table to the --output path (%s)" % type(error).__name__,
-                  file=sys.stderr)
+        except NotAFile:
+            complain("cannot write the table: the --output path is not a regular file")
             return 1
-    else:
-        sys.stdout.write(text)
+        except OSError as error:
+            complain("cannot write the table to the --output path (%s)" % type(error).__name__)
+            return 1
+    elif not print_table(text):
+        complain("cannot write the table to standard output")
+        return 1
     return 0
 
 
 class SelfTest(unittest.TestCase):
     SECRET = "SECRET_BODY_MARKER"
+    TOOL = os.path.abspath(__file__)
 
     def setUp(self):
         self.fresh()
 
     def fresh(self):
-        """An empty root that has a conformance directory; the previous one is removed at the end."""
+        """A root whose two probe trees are empty; the previous one is removed at the end."""
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.root = directory.name
-        os.mkdir(os.path.join(self.root, "conformance"))
+        for tree, _ in TREES:
+            os.makedirs(os.path.join(self.root, tree))
 
     def only_error(self, fragment):
         """Exactly one error, holding `fragment`, and nothing to print."""
@@ -408,6 +387,7 @@ class SelfTest(unittest.TestCase):
         self.assertIn(fragment, errors[0])
         result = self.run_tool("--format", "json")
         self.assertEqual((result.returncode, result.stdout), (1, ""))
+        self.assertNotIn("Traceback", result.stderr)
         return probes
 
     def put(self, path, body=None):
@@ -432,8 +412,80 @@ class SelfTest(unittest.TestCase):
         return errors
 
     def run_tool(self, *arguments):
-        return subprocess.run([sys.executable, os.path.abspath(__file__), "--root", self.root] + list(arguments),
-                              text=True, capture_output=True)
+        # The time limit turns a run blocked on a FIFO into a failure of the one test.
+        return subprocess.run([sys.executable, self.TOOL, "--root", self.root] + list(arguments),
+                              text=True, capture_output=True, stdin=subprocess.DEVNULL, timeout=120)
+
+    @staticmethod
+    def document(*path):
+        with open(os.path.join(ROOT, *path), encoding="utf-8") as f:
+            return " ".join(f.read().split())
+
+    # The documents this tool shares its conventions with (RULEBOOK R51).
+
+    def test_id_function_and_type_are_those_of_prompt_7_1(self):
+        prompt = self.document("PROMPT.md")
+        self.assertIn("// conformance/probes/Combine/Operators/map_basic.swift", prompt)
+        self.assertIn("func probe_Combine_Operators_map_basic(_ r: Recorder) {", prompt)
+        self.assertIn("The function name is `probe_` + the path with `/` replaced by `_`.", prompt)
+        self.assertIn("The ID is `Combine/Operators/map_basic`.", prompt)
+        self.put("conformance/probes/Combine/Operators/map_basic.swift")
+        (probe,) = self.good()
+        self.assertEqual((probe.id, probe.function), ("Combine/Operators/map_basic", "probe_Combine_Operators_map_basic"))
+        swift = self.run_tool()
+        self.assertEqual(swift.returncode, 0)
+        self.assertIn("    let run: (Recorder) -> Void\n", swift.stdout)
+        self.assertIn('RegisteredProbe(id: "Combine/Operators/map_basic", isHoldout: false, '
+                      'run: probe_Combine_Operators_map_basic)', swift.stdout)
+
+    def test_what_a_probe_file_is_follows_the_comparator_document(self):
+        text = self.document("tools", "comparator", "README.md")
+        for sentence in ("| Public probe `<id>` = `<Module>/<Area>/<name>` | `conformance/probes/<id>.swift` |",
+                         "| Holdout probe | `conformance/holdout/<id>.swift` |",
+                         "An id has exactly three components of letters, digits, and `_`",
+                         "and belongs to one set only.",
+                         "Files and directories whose names start with `.` are not probes and are skipped",
+                         "`conformance/probes` or `conformance/holdout` is missing (a set without probes is an empty directory",
+                         "holds a symbolic link, a directory that cannot be read, or a `.swift` file that is not at "
+                         "`<Module>/<Area>/<name>.swift`",
+                         "an id exists in both sets",
+                         "No file larger than 16 MiB is read"):
+            with self.subTest(sentence=sentence):
+                self.assertIn(sentence, text)
+        self.assertEqual(MAX_SOURCE_BYTES, 16 * 1024 * 1024)
+        self.assertEqual(TREES, (("conformance/probes", False), ("conformance/holdout", True)))
+        # Each sentence, on the real path.
+        self.put("conformance/probes/M/A/n.swift")
+        self.put("conformance/holdout/M/A/h.swift")
+        self.put("conformance/probes/.hidden/M/A/x.swift")
+        self.put("conformance/holdout/M/A/.x.swift")
+        listed = json.loads(self.run_tool("--format", "json").stdout)["probes"]
+        self.assertEqual([(p["id"], p["path"], p["holdout"]) for p in listed],
+                         [("M/A/h", "conformance/holdout/M/A/h.swift", True),
+                          ("M/A/n", "conformance/probes/M/A/n.swift", False)])
+        self.put("conformance/holdout/M/A/n.swift")
+        self.only_error("conformance/probes/M/A/n.swift, conformance/holdout/M/A/n.swift: these paths give the same")
+
+    def test_table_format_is_the_one_stated_in_this_file(self):
+        self.assertEqual(TABLE_FORMAT, 1)
+        self.assertIn("The table (format %d)" % TABLE_FORMAT, __doc__)
+        self.assertIn("`// Table format: %d`" % TABLE_FORMAT, __doc__)
+        self.assertIn('`{"schema": %d, "probes": [{"id", "function", "path", "holdout"}, ...]}`' % TABLE_FORMAT, __doc__)
+        self.assertIn("`struct RegisteredProbe { let id: String; let isHoldout: Bool; let run: (Recorder) -> Void }`",
+                      __doc__)
+        self.assertIn("`func registeredProbes() -> [RegisteredProbe]`", __doc__)
+        self.put("conformance/probes/A/B/c.swift")
+        swift = self.run_tool().stdout
+        self.assertEqual(swift.splitlines().count("// Table format: %d" % TABLE_FORMAT), 1)
+        for line in ("struct RegisteredProbe {", "    let id: String", "    let isHoldout: Bool",
+                     "    let run: (Recorder) -> Void", "func registeredProbes() -> [RegisteredProbe] {"):
+            self.assertEqual(swift.splitlines().count(line), 1, line)
+        table = json.loads(self.run_tool("--format", "json").stdout)
+        self.assertEqual(sorted(table), ["probes", "schema"])
+        self.assertEqual(table["schema"], TABLE_FORMAT)
+        self.assertEqual(sorted(table["probes"][0]), ["function", "holdout", "id", "path"])
+
+    # Paths.
 
     def test_id_and_function_come_from_the_path(self):
         self.put("conformance/probes/Combine/Operators/map_basic.swift")
@@ -442,6 +494,28 @@ class SelfTest(unittest.TestCase):
         self.assertEqual(probe.function, "probe_Combine_Operators_map_basic")
         self.assertEqual(probe.path, "conformance/probes/Combine/Operators/map_basic.swift")
         self.assertFalse(probe.holdout)
+
+    def test_what_the_source_declares_is_left_to_the_compiler(self):
+        bodies = ("",
+                  "import Combine\n",
+                  "// func probe_A_B_c(_ r: Recorder) {}\n",
+                  "func probe_A_B_other(_ r: Recorder) {}\n",
+                  "private func probe_A_B_c(_ r: Recorder) {}\n",
+                  "func probe_A_B_c(_ r: Recorder) {}\nfunc probe_A_B_d(_ r: Recorder) {}\n",
+                  "struct S {\n/* never closed\n",
+                  'let s = "func probe_A_B_d(_ r: Recorder) {}"\n',
+                  "func probe_A_B_c(_ r: Recorder) {}\r\n")
+        tables = set()
+        for body in bodies:
+            with self.subTest(body=body):
+                self.put("conformance/probes/A/B/c.swift", body)
+                (probe,) = self.good()
+                self.assertEqual((probe.id, probe.function), ("A/B/c", "probe_A_B_c"))
+                result = self.run_tool()
+                self.assertEqual((result.returncode, result.stderr), (0, ""))
+                tables.add(result.stdout)
+        self.assertEqual(len(tables), 1)
+        self.assertEqual(tables.pop().count("table.append("), 1)
 
     def test_holdout_is_registered_and_marked(self):
         self.put("conformance/probes/Combine/Operators/map_basic.swift")
@@ -470,15 +544,40 @@ class SelfTest(unittest.TestCase):
 
     def test_no_probes_gives_an_empty_table(self):
         self.assertEqual(self.good(), [])
-        os.mkdir(os.path.join(self.root, "conformance/probes"))
-        os.mkdir(os.path.join(self.root, "conformance/holdout"))
+        self.put("conformance/probes/.gitkeep", "")
+        self.put("conformance/holdout/.gitkeep", "")
         self.assertEqual(self.good(), [])
-        self.assertEqual(json.loads(self.run_tool("--format", "json").stdout), {"probes": []})
+        result = self.run_tool("--format", "json")
+        self.assertEqual((result.returncode, json.loads(result.stdout), result.stderr),
+                         (0, {"probes": [], "schema": TABLE_FORMAT}, ""))
         swift = render_swift([])
         self.assertNotIn("table.append", swift)
         self.assertIn("func registeredProbes() -> [RegisteredProbe] {", swift)
         os.makedirs(os.path.join(self.root, "conformance/probes/Foundation/Empty"))
         self.assertEqual(self.good(), [])
+
+    def test_missing_tree_is_an_error(self):
+        for tree, other in (("conformance/probes", "conformance/holdout"), ("conformance/holdout", "conformance/probes")):
+            with self.subTest(tree=tree):
+                self.fresh()
+                self.put(other + "/A/B/c.swift")
+                os.rmdir(os.path.join(self.root, tree))
+                self.assertEqual([p.path for p in self.only_error(tree + ": missing")], [other + "/A/B/c.swift"])
+                output = os.path.join(self.root, "Registry.swift")
+                for arguments in (("--output", output), ("--output", output, "--public-only")):
+                    result = self.run_tool(*arguments)
+                    self.assertEqual((result.returncode, result.stdout), (1, ""))
+                    self.assertEqual(result.stderr, "gen-registry: %s: missing; a tree without probes is an empty "
+                                     "directory\n" % tree)
+                    self.assertFalse(os.path.exists(output))
+        self.fresh()
+        for tree, _ in TREES:
+            os.rmdir(os.path.join(self.root, tree))
+        self.assertEqual(collect(self.root), ([], ["conformance/holdout: missing; a tree without probes is an empty "
+                                                   "directory", "conformance/probes: missing; a tree without probes "
+                                                   "is an empty directory"]))
+        result = self.run_tool("--format", "json")
+        self.assertEqual((result.returncode, result.stdout), (1, ""))
 
     def test_order_does_not_depend_on_creation_order(self):
         names = ["Foundation/URL/b", "Combine/Subjects/z", "Foundation/Data/a", "Foundation/URL/B2", "Foundation/URL/a_1"]
@@ -487,9 +586,8 @@ class SelfTest(unittest.TestCase):
         self.put("conformance/holdout/Foundation/Data/b.swift")
         first = self.good()
         self.assertEqual([p.id for p in first], sorted(names + ["Foundation/Data/b"]))
-        other = tempfile.TemporaryDirectory()
-        self.addCleanup(other.cleanup)
-        original, self.root = self.root, other.name
+        original = self.root
+        self.fresh()
         self.put("conformance/holdout/Foundation/Data/b.swift")
         for name in reversed(names):
             self.put("conformance/probes/%s.swift" % name)
@@ -515,6 +613,7 @@ class SelfTest(unittest.TestCase):
                 self.fresh()
                 self.put(path, "func probe_x(_ r: Recorder) {}\n")
                 self.bad(path + ": a probe must be at")
+                self.only_error(path + ": a probe must be at")
 
     def test_names_that_are_not_identifiers_are_errors(self):
         for path in ("conformance/probes/Combine/Operators/map-basic.swift",
@@ -539,60 +638,66 @@ class SelfTest(unittest.TestCase):
         self.put("conformance/probes/A/B/C_d.swift")
         errors = self.bad("same function name probe_A_B_C_d")
         self.assertTrue(any("conformance/probes/A/B/C_d.swift" in e and "conformance/probes/A/B_C/d.swift" in e for e in errors))
+        self.only_error("same function name probe_A_B_C_d")
 
     def test_same_id_in_public_and_holdout_is_an_error(self):
         self.put("conformance/probes/Combine/Operators/map_basic.swift")
         self.put("conformance/holdout/Combine/Operators/map_basic.swift")
         self.bad("same function name probe_Combine_Operators_map_basic")
+        self.only_error("same function name probe_Combine_Operators_map_basic")
 
     def test_names_differing_only_in_case_are_errors(self):
         self.put("conformance/probes/Combine/Operators/Map.swift")
         self.put("conformance/holdout/Combine/operators/map.swift")
         self.bad("same function name")
+        self.only_error("same function name")
 
-    def test_missing_function_is_an_error(self):
-        self.put("conformance/probes/Combine/Operators/map_basic.swift", "import Combine\n")
-        self.bad("map_basic.swift: does not declare func probe_Combine_Operators_map_basic")
+    def test_entries_of_one_directory_differing_only_in_case_are_errors(self):
+        self.put("conformance/probes/Combine/Operators/a.swift")
+        self.put("conformance/probes/combine/Subjects/b.swift")
+        self.only_error("conformance/probes: the names Combine, combine differ only in case")
+        self.fresh()
+        self.put("conformance/holdout/A/B/c.swift")
+        self.put("conformance/holdout/A/B/C.swift")
+        self.assertEqual(self.only_error("conformance/holdout/A/B: the names C.swift, c.swift differ only in case"), [])
+        self.fresh()
+        self.put("conformance/probes/A/B/c.swift")
+        self.put("conformance/probes/A/B/c.SWIFT")
+        self.only_error("conformance/probes/A/B: the names c.SWIFT, c.swift differ only in case")
+        self.fresh()
+        self.put("conformance/probes/A/B/c.swift")
+        self.put("conformance/probes/A/B/Notes.md", "x")
+        self.put("conformance/probes/A/B/notes.md", "x")
+        self.assertEqual([p.id for p in self.good()], ["A/B/c"])
 
-    def test_misnamed_function_is_an_error(self):
-        for body in ("func probe_Combine_Operators_map(_ r: Recorder) {}\n",
-                     "func probe_Combine_Operators_map_basic2(_ r: Recorder) {}\n",
-                     "func probe_combine_operators_map_basic(_ r: Recorder) {}\n",
-                     "func xprobe_Combine_Operators_map_basic(_ r: Recorder) {}\n",
-                     "let probe_Combine_Operators_map_basic = 1\n"):
-            with self.subTest(body=body):
-                self.fresh()
-                self.put("conformance/probes/Combine/Operators/map_basic.swift", body)
-                self.bad("does not declare func probe_Combine_Operators_map_basic")
-
-    def test_second_probe_in_a_file_is_an_error(self):
-        self.put("conformance/probes/Combine/Operators/map_basic.swift",
-                 "func probe_Combine_Operators_map_basic(_ r: Recorder) {}\n"
-                 "func probe_Combine_Operators_map_other(_ r: Recorder) {}\n")
-        self.bad("declares a probe function other than probe_Combine_Operators_map_basic")
-
-    def test_declaration_layout_is_free(self):
-        self.put("conformance/probes/Combine/Operators/map_basic.swift",
-                 "@available(iOS 13, *)\n  func   probe_Combine_Operators_map_basic (\n _ r: Recorder) {\n helper()\n}\n"
-                 "private func helper() {}\n")
-        self.assertEqual(len(self.good()), 1)
+    # Kinds of file-system entry (RULEBOOK R49).
 
     def test_missing_root_or_conformance_directory_is_an_error(self):
-        os.rmdir(os.path.join(self.root, "conformance"))
+        shutil.rmtree(os.path.join(self.root, "conformance"))
         self.only_error("conformance: not a directory")
         self.root = os.path.join(self.root, "no", "such", "root")
         self.only_error("conformance: not a directory")
         self.fresh()
-        os.rmdir(os.path.join(self.root, "conformance"))
+        shutil.rmtree(os.path.join(self.root, "conformance"))
         self.put("conformance", "x")
         self.only_error("conformance: not a directory")
+
+    def test_linked_conformance_directory_is_an_error(self):
+        self.put("conformance/probes/A/B/c.swift")
+        os.rename(os.path.join(self.root, "conformance"), os.path.join(self.root, "real"))
+        os.symlink("real", os.path.join(self.root, "conformance"))
+        self.assertEqual(self.only_error("conformance: a symbolic link"), [])
 
     def test_tree_that_is_not_a_directory_is_an_error(self):
         for tree in ("conformance/probes", "conformance/holdout"):
             with self.subTest(tree=tree):
                 self.fresh()
                 self.put("conformance/probes/A/B/c.swift" if tree.endswith("holdout") else "conformance/holdout/A/B/c.swift")
+                os.rmdir(os.path.join(self.root, tree))
                 self.put(tree, "x")
+                self.only_error(tree + ": not a directory")
+                os.unlink(os.path.join(self.root, tree))
+                os.mkfifo(os.path.join(self.root, tree))
                 self.only_error(tree + ": not a directory")
 
     def test_directory_that_cannot_be_listed_is_an_error(self):
@@ -616,13 +721,16 @@ class SelfTest(unittest.TestCase):
 
     def test_symbolic_links_are_errors(self):
         cases = (("conformance/probes/A/B", True), ("conformance/probes/L", True), ("conformance/holdout", True),
-                 ("conformance/probes/A/B/c.swift", False), ("conformance/probes/A/B/notes", True))
+                 ("conformance/probes/A/B/c.swift", False), ("conformance/probes/A/B/notes", True),
+                 ("conformance/probes/A/B/notes.md", False), ("conformance/probes/A/B/dangling", None))
         for link, to_directory in cases:
             with self.subTest(link=link):
                 self.fresh()
                 self.put("conformance/probes/Real/Area/kept.swift")
                 self.put("elsewhere/E/c.swift", "func probe_A_B_c(_ r: Recorder) {}\n")
-                target = os.path.join(self.root, "elsewhere/E" if to_directory else "elsewhere/E/c.swift")
+                target = os.path.join(self.root, {True: "elsewhere/E", False: "elsewhere/E/c.swift", None: "nowhere"}[to_directory])
+                if link == "conformance/holdout":
+                    os.rmdir(os.path.join(self.root, link))
                 os.makedirs(os.path.dirname(os.path.join(self.root, link)), exist_ok=True)
                 os.symlink(target, os.path.join(self.root, link))
                 self.only_error(link + ": ")
@@ -631,69 +739,96 @@ class SelfTest(unittest.TestCase):
         self.put("conformance/probes/A/B/c.SWIFT", "func probe_A_B_c(_ r: Recorder) {}\n")
         self.only_error("conformance/probes/A/B/c.SWIFT: the extension of a probe is spelled .swift")
 
-    DECLARED = "func probe_A_B_c(_ r: Recorder) {}\n"
-
-    def test_text_that_is_not_code_declares_nothing(self):
-        hidden = ("// func probe_A_B_c(_ r: Recorder) {}\nlet s = 1\n",
-                  "/* outer /* inner */\nfunc probe_A_B_c(_ r: Recorder) {}\n*/\n",
-                  'let s = "func probe_A_B_c(_ r: Recorder) {}"\n',
-                  'let s = """\nfunc probe_A_B_c(_ r: Recorder) {}\n"""\n',
-                  'let s = #"a " \\(b) func probe_A_B_c(_ r: Recorder) {}"#\n',
-                  'let s = "\\(f(")", { 1 })) func probe_A_B_c(_ r: Recorder) {}"\n',
-                  "let s = #/ func probe_A_B_c /#\n",
-                  "struct S {\n    func probe_A_B_c(_ r: Recorder) {}\n}\n",
-                  "func outer() {\n    func probe_A_B_c(_ r: Recorder) {}\n}\n",
-                  "let f = { func probe_A_B_c(_ r: Recorder) {} }\n")
-        for body in hidden:
-            with self.subTest(body=body):
-                self.fresh()
-                self.put("conformance/probes/A/B/c.swift", body)
-                self.only_error("conformance/probes/A/B/c.swift: does not declare func probe_A_B_c")
-
-    def test_mentions_of_other_probes_are_not_declarations(self):
-        mentions = ("// same setup as func probe_A_B_d\n",
-                    "/// See `func probe_A_B_d`.\n",
-                    "/* func probe_A_B_d /* func probe_A_B_e */ func probe_A_B_f */\n",
-                    'let note = "unlike func probe_A_B_d { this one is empty"\n',
-                    'let note = """\n  func probe_A_B_d() { "quoted" \\(1 + (2))\n  """\n',
-                    'let note = ##"raw "# \\#(x) func probe_A_B_d {"##\n',
-                    'let note = "a \\("b \\(c) }") func probe_A_B_d"\n',
-                    'let note = "escaped \\" func probe_A_B_d"\n',
-                    "let re = /func probe_A_B_d \\/ {/\n",
-                    "let re = #/ func probe_A_B_d { /#\n",
-                    "let half = 6 / 2; let third = 6 / 3 // func probe_A_B_d\n",
-                    "struct S { func probe_helper() {} }\n",
-                    "extension Int {\n    func probe_A_B_d() {}\n}\n")
-        for mention in mentions:
-            for body in (mention + self.DECLARED, self.DECLARED + mention):
-                with self.subTest(body=body):
-                    self.fresh()
-                    self.put("conformance/probes/A/B/c.swift", body)
-                    self.assertEqual([p.function for p in self.good()], ["probe_A_B_c"])
+    def test_directory_named_as_a_probe_is_an_error(self):
+        os.makedirs(os.path.join(self.root, "conformance/probes/A/B/c.swift"))
+        self.only_error("conformance/probes/A/B/c.swift: a directory; probes are regular files")
         self.fresh()
-        self.put("conformance/probes/A/B/c.swift",
-                 "func probe_A_B_c(_ r: Recorder) {\n    func probe_step() {}\n    probe_step()\n}\n")
-        self.assertEqual(len(self.good()), 1)
+        self.put("conformance/probes/A.Swift/B/c.swift", "func probe_x(_ r: Recorder) {}\n")
+        self.only_error("conformance/probes/A.Swift: a directory; probes are regular files")
 
-    def test_file_private_probe_is_an_error(self):
-        for modifiers in ("private", "fileprivate", "@available(iOS 13, *) private", "private\n@inline(never)\n"):
-            with self.subTest(modifiers=modifiers):
-                self.fresh()
-                self.put("conformance/probes/A/B/c.swift", "import ProbeKit\n%s %s" % (modifiers, self.DECLARED))
-                self.only_error("conformance/probes/A/B/c.swift: func probe_A_B_c is private to the file")
-        self.fresh()
-        self.put("conformance/probes/A/B/c.swift", "private let x = 1\npublic %sprivate func helper() {}\n" % self.DECLARED)
-        self.assertEqual(len(self.good()), 1)
+    def test_fifo_named_as_a_probe_is_an_error_and_is_not_opened(self):
+        self.put("conformance/probes/A/B/kept.swift")
+        os.mkfifo(os.path.join(self.root, "conformance/probes/A/B/c.swift"))
+        self.only_error("conformance/probes/A/B/c.swift: not a regular file")
+        os.mkfifo(os.path.join(self.root, "conformance/holdout/pipe.swift"))
+        self.assertEqual(len(collect(self.root)[1]), 2)
+        self.assertEqual(self.run_tool().returncode, 1)
 
-    def test_unfinished_source_is_an_error(self):
-        for body in (self.DECLARED + "/* never closed\n", self.DECLARED + 'let s = "never closed\n',
-                     self.DECLARED + 'let s = """\nnever closed\n', self.DECLARED + "struct S {\n",
-                     "}\n" + self.DECLARED, self.DECLARED + 'let s = "\\(never closed"\n'):
-            with self.subTest(body=body):
-                self.fresh()
-                self.put("conformance/probes/A/B/c.swift", body + "let secret = \"%s\"\n" % self.SECRET)
-                self.only_error("conformance/probes/A/B/c.swift: ends inside")
-                self.assertNotIn(self.SECRET, self.run_tool().stderr)
+    def test_fifo_that_replaces_a_listed_source_does_not_block(self):
+        self.put("conformance/probes/A/B/c.swift")
+        (probe,) = self.good()
+        os.unlink(os.path.join(self.root, probe.path))
+        os.mkfifo(os.path.join(self.root, probe.path))
+        errors = []
+
+        def blocked(signal_number, frame):
+            raise AssertionError("opening the source blocked on a FIFO")
+
+        previous = signal.signal(signal.SIGALRM, blocked)
+        signal.alarm(30)
+        try:
+            check_source(self.root, probe, errors)
+        finally:
+            signal.alarm(0)
+            signal.signal(signal.SIGALRM, previous)
+        self.assertEqual(errors, ["conformance/probes/A/B/c.swift: not a regular file"])
+        os.unlink(os.path.join(self.root, probe.path))
+        os.symlink(self.TOOL, os.path.join(self.root, probe.path))
+        errors = []
+        check_source(self.root, probe, errors)
+        self.assertEqual(errors, ["conformance/probes/A/B/c.swift: unreadable (OSError)"])
+
+    def test_entries_that_are_not_probes_are_passed_over_unopened(self):
+        self.put("conformance/probes/A/B/c.swift")
+        os.mkfifo(os.path.join(self.root, "conformance/probes/A/B/pipe"))
+        os.mkfifo(os.path.join(self.root, "conformance/probes/queue"))
+        os.mkfifo(os.path.join(self.root, "conformance/holdout/.pipe.swift"))
+        os.symlink("/nowhere", os.path.join(self.root, "conformance/holdout/.link"))
+        os.makedirs(os.path.join(self.root, "conformance/probes/.dir.swift"))
+        result = self.run_tool("--format", "json")
+        self.assertEqual((result.returncode, result.stderr), (0, ""))
+        self.assertEqual([p["id"] for p in json.loads(result.stdout)["probes"]], ["A/B/c"])
+
+    # Sources.
+
+    def test_unreadable_holdout_reports_only_the_path(self):
+        full = os.path.join(self.root, "conformance/holdout/Combine/Operators/map_basic.swift")
+        os.makedirs(os.path.dirname(full))
+        with open(full, "wb") as f:
+            f.write(b"\xff\xfe" + self.SECRET.encode())
+        self.bad("conformance/holdout/Combine/Operators/map_basic.swift: unreadable")
+        self.only_error("conformance/holdout/Combine/Operators/map_basic.swift: unreadable (UnicodeDecodeError)")
+        self.assertNotIn(self.SECRET, self.run_tool().stderr)
+
+    def test_source_that_cannot_be_opened_is_an_error(self):
+        self.put("conformance/probes/A/B/c.swift")
+        real = os.open
+
+        def refuse(path, *arguments, **keywords):
+            if str(path).endswith("c.swift"):
+                raise PermissionError(13, "denied", path)
+            return real(path, *arguments, **keywords)
+
+        with unittest.mock.patch("os.open", refuse):
+            self.assertEqual(collect(self.root)[1], ["conformance/probes/A/B/c.swift: unreadable (PermissionError)"])
+        if os.geteuid() != 0:
+            os.chmod(os.path.join(self.root, "conformance/probes/A/B/c.swift"), 0)
+            self.only_error("conformance/probes/A/B/c.swift: unreadable (PermissionError)")
+
+    def test_source_size_is_bounded(self):
+        full = os.path.join(self.root, "conformance/probes/A/B/c.swift")
+        os.makedirs(os.path.dirname(full))
+        with open(full, "wb") as f:
+            f.truncate(MAX_SOURCE_BYTES)
+        self.assertEqual(len(self.good()), 1)
+        with open(full, "ab") as f:
+            f.write(b"\n")
+        self.only_error("conformance/probes/A/B/c.swift: larger than 16 MiB")
+        with open(full, "ab") as f:
+            f.truncate(1 << 40)
+        self.only_error("conformance/probes/A/B/c.swift: larger than 16 MiB")
+
+    # The command.
 
     def test_output_mode_follows_the_umask_and_failures_are_diagnosed(self):
         self.put("conformance/probes/A/B/c.swift")
@@ -719,17 +854,46 @@ class SelfTest(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertEqual(os.listdir(os.path.join(self.root, "taken")), ["Registry.swift"])
 
-    def test_unreadable_holdout_reports_only_the_path(self):
-        full = os.path.join(self.root, "conformance/holdout/Combine/Operators/map_basic.swift")
-        os.makedirs(os.path.dirname(full))
-        with open(full, "wb") as f:
-            f.write(b"\xff\xfe" + self.SECRET.encode())
-        self.bad("conformance/holdout/Combine/Operators/map_basic.swift: unreadable")
+    def test_output_that_is_not_a_regular_file_is_an_error_and_is_not_opened(self):
+        self.put("conformance/probes/A/B/c.swift")
+        os.mkdir(os.path.join(self.root, "out"))
+        pipe = os.path.join(self.root, "out", "pipe")
+        os.mkfifo(pipe)
+        os.symlink("pipe", os.path.join(self.root, "out", "link"))
+        os.symlink("loop", os.path.join(self.root, "out", "loop"))
+        for name in ("pipe", "link", "loop"):
+            with self.subTest(name=name):
+                result = self.run_tool("--output", os.path.join(self.root, "out", name))
+                self.assertEqual((result.returncode, result.stdout, result.stderr),
+                                 (1, "", "gen-registry: cannot write the table: the --output path is not a regular file\n"))
+        self.assertEqual(sorted(os.listdir(os.path.join(self.root, "out"))), ["link", "loop", "pipe"])
+        self.assertTrue(stat.S_ISFIFO(os.lstat(pipe).st_mode))
+
+    def test_output_through_a_link_to_a_file_rewrites_the_file(self):
+        self.put("conformance/probes/A/B/c.swift")
+        os.mkdir(os.path.join(self.root, "out"))
+        self.put("out/Registry.swift", "stale, and as long as it likes\n")
+        os.symlink("Registry.swift", os.path.join(self.root, "out", "link"))
+        os.symlink("New.swift", os.path.join(self.root, "out", "dangling"))
+        for link, target in (("link", "Registry.swift"), ("dangling", "New.swift")):
+            self.assertEqual(self.run_tool("--output", os.path.join(self.root, "out", link)).returncode, 0)
+            self.assertTrue(os.path.islink(os.path.join(self.root, "out", link)))
+            with open(os.path.join(self.root, "out", target), encoding="utf-8") as f:
+                self.assertEqual(f.read(), render_swift(self.good()))
+
+    def test_stale_output_of_the_same_length_is_rewritten(self):
+        self.put("conformance/probes/A/B/c.swift")
+        output = os.path.join(self.root, "Registry.swift")
+        text = render_swift(self.good())
+        self.put("Registry.swift", text.replace("probe_A_B_c", "probe_A_B_d"))
+        self.assertEqual(self.run_tool("--output", output).returncode, 0)
+        with open(output, encoding="utf-8") as f:
+            self.assertEqual(f.read(), text)
 
     def test_json_table(self):
         self.put("conformance/probes/Combine/Operators/map_basic.swift")
         self.put("conformance/holdout/Foundation/Data/count.swift")
-        self.assertEqual(json.loads(render_json(self.good())), {"probes": [
+        self.assertEqual(json.loads(render_json(self.good())), {"schema": 1, "probes": [
             {"id": "Combine/Operators/map_basic", "function": "probe_Combine_Operators_map_basic",
              "path": "conformance/probes/Combine/Operators/map_basic.swift", "holdout": False},
             {"id": "Foundation/Data/count", "function": "probe_Foundation_Data_count",
@@ -765,21 +929,107 @@ class SelfTest(unittest.TestCase):
         self.assertNotIn("map_empty", result.stdout)
         listed = json.loads(self.run_tool("--public-only", "--format", "json").stdout)
         self.assertEqual([p["id"] for p in listed["probes"]], ["Combine/Operators/map_basic"])
-        self.put("conformance/holdout/Combine/Operators/broken.swift", "import Combine\n")
-        self.assertEqual(self.run_tool("--public-only").returncode, 1)
+        self.put("conformance/holdout/Combine/broken.swift", "import Combine\n")
+        result = self.run_tool("--public-only")
+        self.assertEqual((result.returncode, result.stdout), (1, ""))
 
     def test_command_fails_and_writes_nothing_on_an_error(self):
         self.put("conformance/probes/Combine/Operators/map_basic.swift")
-        self.put("conformance/holdout/Combine/Operators/broken.swift", "let x = \"%s\"\n" % self.SECRET)
+        self.put("conformance/holdout/Combine/broken.swift", "let x = \"%s\"\n" % self.SECRET)
         output = os.path.join(self.root, "Registry.swift")
         result = self.run_tool("--output", output)
         self.assertEqual(result.returncode, 1)
         self.assertEqual(result.stdout, "")
-        self.assertIn("gen-registry: conformance/holdout/Combine/Operators/broken.swift: does not declare func "
-                      "probe_Combine_Operators_broken", result.stderr)
+        self.assertEqual(result.stderr, "gen-registry: conformance/holdout/Combine/broken.swift: a probe must be at "
+                         "conformance/holdout/<Module>/<Area>/<name>.swift (§6.4)\n")
         self.assertNotIn(self.SECRET, result.stderr)
         self.assertFalse(os.path.exists(output))
         self.assertEqual(self.run_tool().stdout, "")
+
+    def test_every_error_is_reported_and_an_existing_table_is_kept(self):
+        self.put("conformance/probes/A/B/c.swift")
+        output = os.path.join(self.root, "Registry.swift")
+        self.assertEqual(self.run_tool("--output", output).returncode, 0)
+        with open(output, encoding="utf-8") as f:
+            before = f.read()
+        self.put("conformance/probes/A/shallow.swift")
+        self.put("conformance/holdout/A/B/c.swift")
+        self.put("conformance/holdout/A/B/x-y.swift")
+        result = self.run_tool("--output", output)
+        self.assertEqual((result.returncode, result.stdout), (1, ""))
+        self.assertEqual(len(result.stderr.splitlines()), 3)
+        for line in result.stderr.splitlines():
+            self.assertTrue(line.startswith("gen-registry: conformance/"), line)
+        with open(output, encoding="utf-8") as f:
+            self.assertEqual(f.read(), before)
+
+    def test_diagnostic_of_a_name_with_a_line_break_stays_on_one_line(self):
+        self.put("conformance/probes/A/B/c\ngen-registry: ok.swift", "x")
+        result = self.run_tool()
+        self.assertEqual((result.returncode, result.stdout), (1, ""))
+        self.assertEqual(result.stderr.count("\n"), 1)
+        self.assertIn("conformance/probes/A/B/c\\u{a}gen-registry: ok.swift: module, area, and name", result.stderr)
+        os.unlink(os.path.join(self.root, "conformance/probes/A/B/c\ngen-registry: ok.swift"))
+        with open(os.path.join(self.root.encode(), b"conformance/probes/A/B/\xff.swift"), "w"):
+            pass
+        result = self.run_tool()
+        self.assertEqual((result.returncode, result.stdout, result.stderr.count("\n")), (1, "", 1))
+        self.assertIn("conformance/probes/A/B/\\u{dcff}.swift: module, area, and name", result.stderr)
+
+    def test_table_that_cannot_be_printed_is_an_error(self):
+        self.put("conformance/probes/A/B/c.swift")
+        for arguments in ((), ("--format", "json")):
+            with open("/dev/full", "w") as full:
+                result = subprocess.run([sys.executable, self.TOOL, "--root", self.root, *arguments],
+                                        text=True, stdout=full, stderr=subprocess.PIPE, timeout=120)
+            self.assertEqual((result.returncode, result.stderr),
+                             (1, "gen-registry: cannot write the table to standard output\n"))
+
+    def test_closed_standard_output_is_an_error(self):
+        self.put("conformance/probes/A/B/c.swift")
+        result = subprocess.run(["sh", "-c", 'exec "$@" >&-', "sh", sys.executable, self.TOOL,
+                                 "--root", self.root], text=True, stderr=subprocess.PIPE, timeout=120)
+        self.assertEqual((result.returncode, result.stderr),
+                         (1, "gen-registry: cannot write the table to standard output\n"))
+
+    def test_closed_standard_error_puts_no_diagnostic_in_the_table(self):
+        def run(*arguments):
+            return subprocess.run(["sh", "-c", 'exec "$@" 2>&-', "sh", sys.executable, self.TOOL,
+                                   "--root", self.root, *arguments], text=True, stdout=subprocess.PIPE, timeout=120)
+
+        self.put("conformance/probes/A/B/c.swift")
+        result = run()
+        self.assertEqual((result.returncode, result.stdout), (0, render_swift(self.good())))
+        os.rmdir(os.path.join(self.root, "conformance/holdout"))
+        for arguments in ((), ("--format", "json"), ("--output", os.path.join(self.root, "blocker", "x"))):
+            with self.subTest(arguments=arguments):
+                self.put("blocker", "x")
+                result = run(*arguments)
+                self.assertEqual((result.returncode, result.stdout), (1, ""))
+        os.mkdir(os.path.join(self.root, "conformance/holdout"))
+        result = run("--output", os.path.join(self.root, "blocker", "x"))
+        self.assertEqual((result.returncode, result.stdout), (1, ""))
+        result = run("--format", "yaml")
+        self.assertEqual((result.returncode, result.stdout), (2, ""))
+
+    def test_wrong_command_lines_are_errors(self):
+        self.put("conformance/probes/A/B/c.swift")
+        for arguments in (("--output", ""), ("--output",), ("--format", "yaml"), ("--out", "x"), ("--public",),
+                          ("extra",), ("--root",), ("--root", "")):
+            with self.subTest(arguments=arguments):
+                result = subprocess.run([sys.executable, self.TOOL, "--root", self.root, *arguments],
+                                        text=True, capture_output=True, cwd=self.root, timeout=120)
+                self.assertEqual((result.returncode, result.stdout), (2, ""))
+                self.assertIn("gen-registry: error:", result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+        self.assertEqual(os.listdir(self.root), ["conformance"])
+        for arguments in (["--self-test", "--public-only"], ["--self-test", "--self-test"], ["--root", self.root, "--self-test"]):
+            with self.subTest(arguments=arguments):
+                with unittest.mock.patch("unittest.TextTestRunner") as runner, \
+                        unittest.mock.patch("sys.stderr"), self.assertRaises(SystemExit) as stopped:
+                    main(arguments)
+                self.assertEqual(stopped.exception.code, 2)
+                runner.assert_not_called()
 
 
 if __name__ == "__main__":
