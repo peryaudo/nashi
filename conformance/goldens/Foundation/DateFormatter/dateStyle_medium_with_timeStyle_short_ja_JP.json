@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/dateStyle_medium_with_timeStyle_short_ja_JP",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "2010/07/05 0:30"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c720a3ca5faa1b79f3dc4d6819a2aaa1fb974f636eebd4ce2b6ffa5d722d9e8b"
+}

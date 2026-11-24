@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_month_widths",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "9|09|Sep|September|S"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d822ffbbe18570e039482b7c94c21f6481568ee2c909c35645a68d98e7b1607"
+}

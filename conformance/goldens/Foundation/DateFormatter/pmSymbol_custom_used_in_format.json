@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/pmSymbol_custom_used_in_format",
+  "records": [
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "post"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "3 post"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "642322856bb0b1f713e7befa7e9be781d346e7136a4e0718291b1d94928f2be6"
+}

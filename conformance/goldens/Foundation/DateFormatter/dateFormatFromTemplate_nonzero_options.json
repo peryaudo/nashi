@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/dateFormatFromTemplate_nonzero_options",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "MMMM d, y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be22a18b9b50f88c7170d50290b5c5c5541bc12b8a6175296ab48bf96e323ad2"
+}

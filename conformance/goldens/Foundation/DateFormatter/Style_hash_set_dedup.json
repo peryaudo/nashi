@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/Style_hash_set_dedup",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "hashEqualForSameCase",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cff842196e588a15448884581e56171525c729d84034b6edd61861573185323"
+}

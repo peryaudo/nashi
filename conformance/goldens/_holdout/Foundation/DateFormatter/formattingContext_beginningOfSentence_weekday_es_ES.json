@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/formattingContext_beginningOfSentence_weekday_es_ES",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "Domingo 4"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0bccf198dcd277334f4540fc49abedd51555c443f75e51038d692b2540be736"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/timeZone_default_is_current",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identifierEqualsCurrent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45d2b994cb646a9af774ea0a0f51ec89da4dbc63874863bc673ffafeefb95f63"
+}

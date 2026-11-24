@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/longEraSymbols_custom_leaves_short",
+  "records": [
+    {
+      "key": "shortUnchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a3e2ae254d79ea34a5407d334c5447393d3142354d5080fffff69c12a26e088"
+}

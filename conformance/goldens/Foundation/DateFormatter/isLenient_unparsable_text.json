@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/isLenient_unparsable_text",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8592301957154c91ab8494470bca608fb231c0d02e14c03957425f1dcad3520a"
+}

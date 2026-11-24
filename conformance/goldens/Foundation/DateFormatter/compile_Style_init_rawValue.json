@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/compile_Style_init_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbe3503b793322aef571a1838c1afe19c087dd0e1e9f90fbcf20cfd5237ea7aa"
+}

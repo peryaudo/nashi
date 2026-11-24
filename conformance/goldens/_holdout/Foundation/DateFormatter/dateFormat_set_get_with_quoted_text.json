@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/dateFormat_set_get_with_quoted_text",
+  "records": [
+    {
+      "key": "dateFormat",
+      "kind": "value",
+      "value": "dd.MM.yy 'on' EEE"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdeb0a3d1c7cec19fc94a7a42199e411b71eede981b2beae88e11ab153c56efe"
+}

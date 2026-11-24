@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/timeStyle_full_en_US",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "8:30:45 AM Pacific Daylight Time"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22b504ff3eefbaa1e870be0fe6a909e35229816ad0f1ad32ba440a9a176faadf"
+}

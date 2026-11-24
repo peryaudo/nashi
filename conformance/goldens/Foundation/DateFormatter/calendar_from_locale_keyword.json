@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/calendar_from_locale_keyword",
+  "records": [
+    {
+      "key": "isBuddhist",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": "2553"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73ad8692650c8ccbfce7f817694c68a50e61656b75f32b0830f0e715470aee5b"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateFormatter/coding_round_trip_styles",
+  "records": [
+    {
+      "key": "dateStyleIsLong",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "timeStyleIsShort",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isLenient",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2192d6563bfe4187805e9fd2d5b2e1874dbdae24fbb1e5b05c2bc2d20748af8"
+}

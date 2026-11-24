@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/dateStyle_follows_locale_change",
+  "records": [
+    {
+      "key": "en_US",
+      "kind": "value",
+      "value": "July 4, 2010"
+    },
+    {
+      "key": "en_GB",
+      "kind": "value",
+      "value": "4 July 2010"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "868579e169cf635dbeb8bcb0c07ac3180b046a8aa86ba88a643e59524a4236a8"
+}

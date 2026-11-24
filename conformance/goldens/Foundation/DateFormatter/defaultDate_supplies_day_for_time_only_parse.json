@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/defaultDate_supplies_day_for_time_only_parse",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 299924145.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dea9ea29e3bc7a2b3d958873243aaf7738ac38d8f2702ea901a3b5fc4bc09309"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_round_trip_of_medium_styles",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": -31622401.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6565fd5d99cea9f8840f6f8fd3a35af5102ff5bd55d83a583ae15e8ef27e02e"
+}

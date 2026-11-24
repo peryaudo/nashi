@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_trailing_text",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c63c3b7931cfd7a6c79c902ce7c7c517cac757b31b8fd057b313ec4aeb63d67"
+}

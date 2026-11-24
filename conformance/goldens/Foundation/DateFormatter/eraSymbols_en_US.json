@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/eraSymbols_en_US",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["BC", "AD"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c579a235a6ff3ca496a437dc5417ec80395d867dc6b17aeed76b112c4f2f3e8"
+}

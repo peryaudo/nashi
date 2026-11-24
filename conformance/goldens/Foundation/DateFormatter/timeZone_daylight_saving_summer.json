@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/timeZone_daylight_saving_summer",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "2010-07-04 11:30 -0400"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9144715184c4e1925eedcda607b29ab145b85d904505f05be8cdffeb5b3c317"
+}

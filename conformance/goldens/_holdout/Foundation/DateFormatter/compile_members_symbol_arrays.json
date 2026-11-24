@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/compile_members_symbol_arrays",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 18
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7556c36b0df6a24dea1d642123cf64ddf70e6c23f700711ddf557244b9e00188"
+}

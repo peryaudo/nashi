@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/shortMonthSymbols_custom_used_in_format",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["Mo1", "Mo2", "Mo3", "Mo4", "Mo5", "Mo6", "Mo7", "Mo8", "Mo9", "Mo10", "Mo11", "Mo12"]
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "Mo9"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5bb1f5793f2328518b00a05ac28b69df464307105b5a80ff62f0013f074f83f"
+}

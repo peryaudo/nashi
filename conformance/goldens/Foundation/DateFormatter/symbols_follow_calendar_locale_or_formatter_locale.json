@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/symbols_follow_calendar_locale_or_formatter_locale",
+  "records": [
+    {
+      "key": "firstMonth",
+      "kind": "value",
+      "value": "janvier"
+    },
+    {
+      "key": "firstWeekday",
+      "kind": "value",
+      "value": "dimanche"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80ebf5be7880dd39638dab8caa345fffd6ad28487f7bf8f702e792c04ebf232d"
+}

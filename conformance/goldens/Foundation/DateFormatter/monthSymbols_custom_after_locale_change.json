@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/monthSymbols_custom_after_locale_change",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "Mo1"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 12
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4de91a785aa09471bc6886898bda640bf4df67f1a95249dc24fc0dca6c5c581"
+}

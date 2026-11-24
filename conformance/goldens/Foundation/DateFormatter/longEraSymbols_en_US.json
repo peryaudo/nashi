@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/longEraSymbols_en_US",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["Before Christ", "Anno Domini"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1214051f732b3dcc1eb1de57a3a3355432d7c1df1cd5b47665f46da278a47c7"
+}

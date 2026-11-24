@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/timeStyle_long_fr_FR",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "00:59:59 UTC+1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fdda0fdfcd1adcf6e5ca9ca3798983497455d309f5b5cc565c5907de895762e"
+}

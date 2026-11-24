@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/locale_numbering_keyword",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "٢٠١٠-٠٧-٠٤"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5bcffe74702a7706da284d8f2b63895c835431996db3ba540764bb80fbcf038c"
+}

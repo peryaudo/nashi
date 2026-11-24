@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/compile_formatterBehavior",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84c4b94d88a1c192366d81883520837f3b61d068458c56f3573edca150d6bcfc"
+}

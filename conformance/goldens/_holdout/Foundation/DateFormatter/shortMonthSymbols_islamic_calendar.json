@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/shortMonthSymbols_islamic_calendar",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["Mhrm.", "Safr.", "Rab. I", "Rab. II", "Jmd. I", "Jmd. II", "Rajb.", "Shbn.", "Rmdn.", "Shwl.", "Dhuʻl-Q.", "Dhuʻl-H."]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "347ed2db4b2bc3f6e2d576029d883b84955aaf5ae35175e7982d2432e697a7bb"
+}

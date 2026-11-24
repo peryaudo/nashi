@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/compile_conforms_NSCoding",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b716802ed647544302f3c52f610571b174a888d253d51942d0dfd0f4a2931102"
+}

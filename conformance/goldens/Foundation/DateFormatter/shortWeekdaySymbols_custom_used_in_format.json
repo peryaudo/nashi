@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/shortWeekdaySymbols_custom_used_in_format",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["Dy1", "Dy2", "Dy3", "Dy4", "Dy5", "Dy6", "Dy7"]
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "Dy3"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99b8e253c448e7424ba30d820c9c2caefbb3a302ebb760e40e5f8d7cc777e2d1"
+}

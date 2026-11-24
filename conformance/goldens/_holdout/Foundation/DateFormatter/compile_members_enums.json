@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/compile_members_enums",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ea1266a446e4cd482f75d5b5a69daafb3c7391d2b219e87153b9b0ae117b1bf"
+}

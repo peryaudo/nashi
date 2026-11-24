@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_medium_date_fr_FR",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "2 janv. 2001"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebbe0cc0327f08c34c4a4953df6567c830735f72fb4b18cd0cf6af75815c681b"
+}

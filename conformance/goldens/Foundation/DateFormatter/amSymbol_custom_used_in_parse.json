@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/amSymbol_custom_used_in_parse",
+  "records": [
+    {
+      "key": "post",
+      "kind": "value",
+      "value": 140640.0
+    },
+    {
+      "key": "ante",
+      "kind": "value",
+      "value": 97440.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24bbb0f3120e048e50c2d6ca9d9b58d9c8892b17eedaad2f36efc9cb4634e17e"
+}

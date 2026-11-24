@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/dateFormatFromTemplate_result_formats_date",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "4 July 2010"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efc7a0823d93e1fedb2a4fb6b6e38bef8504b1b50585dea258efe373ce691ee9"
+}

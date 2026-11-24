@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/shortStandaloneWeekdaySymbols_ko_KR",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["일", "월", "화", "수", "목", "금", "토"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfb8b521cb00936b762a9018ed326ace25bda6c4e12661e482b48ef4374f6512"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/compile_case_Style_long",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3dfc5b404515672a9e473321d3d46776fc60aabab38843bd260cc62aaac0f4fa"
+}

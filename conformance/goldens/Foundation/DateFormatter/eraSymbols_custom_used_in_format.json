@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/eraSymbols_custom_used_in_format",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["EraA", "EraB"]
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "EraB"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f2ac0121c6fb560282c30b63a78b6835d298a22d1324032abbe293153cbd67c"
+}

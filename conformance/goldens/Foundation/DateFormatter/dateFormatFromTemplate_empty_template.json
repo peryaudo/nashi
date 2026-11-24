@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/dateFormatFromTemplate_empty_template",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b92d002d09301f55f52edf97408e8ef869351cbf761ebc9c2777eb33485e78c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_month_name_german",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 300758400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88bdd2b2ca1f4db9533bea1cc3df0906526e5099e3d7413f77cb97ea6447f62d"
+}

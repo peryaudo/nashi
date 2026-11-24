@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/timeZone_fixed_offset_names",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "12:00|GMT-3:30|GMT-03:30|-0330|GMT-03:30"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "082379282430a0392207887b70cf15bd59375ef9d7d261e356783fa4ae9559aa"
+}

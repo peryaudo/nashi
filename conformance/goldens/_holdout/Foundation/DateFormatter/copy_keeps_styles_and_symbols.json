@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateFormatter/copy_keeps_styles_and_symbols",
+  "records": [
+    {
+      "key": "dateStyleIsLong",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "timeStyleIsShort",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "amSymbol",
+      "kind": "value",
+      "value": "ante"
+    },
+    {
+      "key": "firstMonth",
+      "kind": "value",
+      "value": "Mo1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcbbe263c4af9ec0baec5a15d50a973748003f72ebbaa76972b265bf6a23f8d6"
+}

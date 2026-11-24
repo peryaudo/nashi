@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/compile_pmSymbol",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a45fe175555d7e97da3027710f5a1f2af6179fdc2e4167929385601fdbdf0760"
+}

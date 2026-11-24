@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/isLenient_trailing_text",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1152f3dd4913d44184ca5ce447532f715b8faf6279c5bc1cf08aa8b48f301b5a"
+}

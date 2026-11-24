@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/locale_changes_names_other_locales",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["ven 31 dic 1999", "sex. 31 dez. 1999", "금 31 12월 1999"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08c3b854076770e46905a4eb9ff404a702fb5b9dc4c6ce5af478aad952f406b3"
+}

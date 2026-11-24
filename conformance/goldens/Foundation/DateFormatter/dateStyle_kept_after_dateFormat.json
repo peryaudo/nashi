@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/dateStyle_kept_after_dateFormat",
+  "records": [
+    {
+      "key": "dateStyle",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "dateStyleIsLong",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58f5f83e66e6edffaaddbbdff8818a43130e1c8c1602dee0bbbfcd0ccc3da6ef"
+}

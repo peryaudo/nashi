@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/dateStyle_sets_dateFormat",
+  "records": [
+    {
+      "key": "dateFormat",
+      "kind": "value",
+      "value": "MMM d, y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfaf9074ce9fac5a48b70a8afaa84138b9fece5d65bfc2c511323cbe108d9c8c"
+}

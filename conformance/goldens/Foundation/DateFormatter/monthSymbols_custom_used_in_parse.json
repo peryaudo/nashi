@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/monthSymbols_custom_used_in_parse",
+  "records": [
+    {
+      "key": "custom",
+      "kind": "value",
+      "value": 5184000.0
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f975c870057001027feffd550c01435c8acfa8e392b66d251b406413d3bab5f8"
+}

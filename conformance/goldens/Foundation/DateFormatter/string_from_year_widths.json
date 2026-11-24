@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_year_widths",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "2005|05|2005|2005|02005"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0210e96db32c1dad9956ea10579733c52f5aaeadce336ef51b76346d853b907"
+}

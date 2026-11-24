@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/amSymbol_ko_KR",
+  "records": [
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "오전"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdcc1579f0e2db7fc0bbab5ce7c8924d73316280f4d3f8ed0b5467a3f6bcf34a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/calendar_used_for_parsing",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 86400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "863581416d397bb35e5b9dd750edae0c228394ff694700a31c41d3b571fbfdd5"
+}

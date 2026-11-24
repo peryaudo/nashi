@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/timeZone_historical_offset",
+  "records": [
+    {
+      "key": "summer2012",
+      "kind": "value",
+      "value": "2012-07-01 16:00 +0400"
+    },
+    {
+      "key": "summer2015",
+      "kind": "value",
+      "value": "2015-07-01 15:00 +0300"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77958882fefce5a04001ad4051fdc57189e6a30d5cbf8d971fb09c1e7c8d7ed3"
+}

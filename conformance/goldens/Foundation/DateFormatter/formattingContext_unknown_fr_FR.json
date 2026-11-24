@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/formattingContext_unknown_fr_FR",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "juillet 2010"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95b8ef6a1c7c43bda9536087c13115e98adb8b650107434af11a24fecf3e53e5"
+}

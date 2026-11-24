@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/compile_generatesCalendarDates",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b45d3defc655bd844b9ccb93e7e4e4cfa02ada31fa8f6b88b6db6414991888cd"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/eraSymbols_fr_FR",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["av. J.-C.", "ap. J.-C."]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5eef3821f5a81b8ff603e104315c7ea4d5287de82ddca045a9093b98c527e7f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/dateStyle_full_ja_JP",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1999年12月31日 金曜日"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6a81840e9b9b278ecdadab81db89b6999f7f3ccadf7f6bb7ed94f85d937f15c"
+}

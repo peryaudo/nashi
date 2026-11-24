@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_weekday_numbers",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "4|04|4|4"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "487965e90c0e8a74eaa49efd2e43228c98a49b03c85520f16a0ad1a8dc042d2d"
+}

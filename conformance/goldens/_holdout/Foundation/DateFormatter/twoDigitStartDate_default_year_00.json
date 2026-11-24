@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/twoDigitStartDate_default_year_00",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": -17280000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c051479809061803bafee7b311d6bd484279d067fb04890cb173b81ac9abaa3"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/dateStyle_and_timeStyle_set_dateFormat_fr_FR",
+  "records": [
+    {
+      "key": "dateFormat",
+      "kind": "value",
+      "value": "EEEE d MMMM y 'à' HH:mm"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f16d4c550c67247f39d168da49608d217b05e01815441a9bfb691eeb061c634c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/dateFormatFromTemplate_locale_calendar_keyword",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "MMMM d, G y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae75db6e92114aa9fddf285fcce2c2e464465cd6b599d7a28219dfea7b704a40"
+}

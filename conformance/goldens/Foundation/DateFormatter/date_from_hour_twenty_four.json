@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_hour_twenty_four",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 172800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35035cec9908ed464517a4ab050bf589f8406dd7a877d75bb87a0f998889c043"
+}

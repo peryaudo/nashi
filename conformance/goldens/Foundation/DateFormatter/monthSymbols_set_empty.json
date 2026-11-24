@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/monthSymbols_set_empty",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e324c1ec725d65db85abf5de2fe3ae459ffc470bb8e953d1e3f22a4d9164b58"
+}

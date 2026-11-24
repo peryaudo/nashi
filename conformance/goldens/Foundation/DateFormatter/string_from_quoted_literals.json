@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_quoted_literals",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "at 3 o'clock ' 2001"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f23ca881cdf20d154473f46e9f9a962435ae9543ed59c3da6c1b8996ec2766c"
+}

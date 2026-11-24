@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_zone_offsets_utc",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "+0000|GMT|Z|Z|Z|Z|+00|+0000|+00:00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bebbcb27a53dc969b9759fdbd627a5378da69d3b79967f62b3c14b555aaef1e9"
+}

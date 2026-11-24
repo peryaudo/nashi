@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/locale_posix_keeps_24_hour_pattern",
+  "records": [
+    {
+      "key": "dateFormat",
+      "kind": "value",
+      "value": "HH:mm"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "15:30"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4bb66b1e6a287f552330a2febda22cd754799e51d0de82d4c7d4cf1badc6e1f7"
+}

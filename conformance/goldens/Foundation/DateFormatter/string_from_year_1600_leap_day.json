@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_year_1600_leap_day",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1600-02-29 AD"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d2c738c3ab7bb89fe9afd1320d4346571e9b934e18504d86eb1f38c655f8705"
+}

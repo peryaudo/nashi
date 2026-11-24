@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_fixed_format_other_instant",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 730943999.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "452920cbb50368abd43d1f659d0facde7cb5e8cc0cf92bc55c28345d48295997"
+}

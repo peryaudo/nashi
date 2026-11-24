@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/defaultDate_year_for_month_day_parse",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 284094285.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b250b9356f9691a7bda25903682f42483f52f49e29af602d2cecf6bb3c14dcd2"
+}

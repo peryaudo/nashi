@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_offset_in_text_beats_formatter_zone",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 97440.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7bc67ca889f460da8d5719385212750a62e4ce98324a65ca9bc466bf1a379f0"
+}

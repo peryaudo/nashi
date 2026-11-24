@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_month_thirteen",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9776bf5bbc0267feadc97589ee7cac90a921cc2a744b618d0d0b7ace2b7c31f7"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/calendar_set_get",
+  "records": [
+    {
+      "key": "isHebrew",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsAssigned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcc248286d7d8be72696bf3c7619ef1af01e08db5e67e00fecd3d50222b2d16c"
+}

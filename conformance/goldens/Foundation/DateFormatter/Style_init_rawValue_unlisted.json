@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/Style_init_rawValue_unlisted",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d8dac99b1d4f8e8959f52edf635c3a8f7f40efc80d2f6c1db615c6c5d1f281f"
+}

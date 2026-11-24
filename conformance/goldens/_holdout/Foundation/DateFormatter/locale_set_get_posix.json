@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/locale_set_get_posix",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cff32b381984fe21ebeb322efcdb53335e3ee4842bec615ed77af6e3daf6ee5c"
+}

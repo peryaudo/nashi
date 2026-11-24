@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/localizedString_ignores_other_formatters",
+  "records": [
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b6dc2591738697b4017862e331da5222047b6029417e7ce2fcf16e889ebe5de"
+}

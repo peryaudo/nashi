@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/shortStandaloneMonthSymbols_fi_FI",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["tammi", "helmi", "maalis", "huhti", "touko", "kesä", "heinä", "elo", "syys", "loka", "marras", "joulu"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09b587a5beb1b7c85796a64ab181f5ad2c84daccba66b4600638cc994c83e967"
+}

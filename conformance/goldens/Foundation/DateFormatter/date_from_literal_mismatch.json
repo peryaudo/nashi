@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_literal_mismatch",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 86400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63947fcf50885cdf62de76a87c3b810438accbe4715af4012fb67de6dc47b0f8"
+}

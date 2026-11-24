@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/longEraSymbols_custom_used_in_format_other_values",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["Before", "After"]
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "After"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52ba373baa18c59b3127f8781fff8b0be854da431f8d08b153bb8e72cc4c2f8f"
+}

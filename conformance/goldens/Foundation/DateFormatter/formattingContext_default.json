@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/formattingContext_default",
+  "records": [
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "isUnknown",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84837ce58b9b30f85c6a2ad49c24d4c170974859ec07798947d1ac5592e48a01"
+}

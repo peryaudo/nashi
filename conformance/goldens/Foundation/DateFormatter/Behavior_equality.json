@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateFormatter/Behavior_equality",
+  "records": [
+    {
+      "key": "sameCase",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherCase",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6a45c2046d91273953e94cd3748e1f9e5792654ea6fb0251015e349112433c9"
+}

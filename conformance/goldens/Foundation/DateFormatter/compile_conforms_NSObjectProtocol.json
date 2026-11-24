@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/compile_conforms_NSObjectProtocol",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c358984a5ca4e5b83cdca073196345243c4b84922e0f5b08fe86ded19d37e033"
+}

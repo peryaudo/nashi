@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/locale_default_is_current",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identifierEqualsCurrent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24edd96629251ccadd7b1347408bc98ae86b7d9d39db5c90e555850c3eea6d21"
+}

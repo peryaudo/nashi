@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_literal_z_suffix",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 65045.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68f8deaf77be8aa284c56e0f46e6a69dc454e802c43c7eabf67c9a4a8121b7b9"
+}

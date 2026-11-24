@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/setLocalizedDateFormatFromTemplate_month_day_ja_JP",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "12月31日"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8450f0e21361d9466e66fb5312c4b966bd12258af9b038bd00a6fb5e6075b0f5"
+}

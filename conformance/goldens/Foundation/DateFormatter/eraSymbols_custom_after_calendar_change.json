@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/eraSymbols_custom_after_calendar_change",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["EraA", "EraB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a87c19fbfb6af001d6d607be369685cc92d8833d2f1adf13510d36b9edafa98c"
+}

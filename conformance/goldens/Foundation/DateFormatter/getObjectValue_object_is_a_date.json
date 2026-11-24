@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/getObjectValue_object_is_a_date",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "returned"
+    },
+    {
+      "key": "isNSDate",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cd6b731a077fb60f71049433429440f39be22c55907798fef120b4e66b084b3"
+}

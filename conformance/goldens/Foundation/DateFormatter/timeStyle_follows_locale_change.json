@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/timeStyle_follows_locale_change",
+  "records": [
+    {
+      "key": "en_US",
+      "kind": "value",
+      "value": "3:30 PM"
+    },
+    {
+      "key": "de_DE",
+      "kind": "value",
+      "value": "15:30"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d49ca7d6aa2a0cdfb6f14fa11184e035e790f0fd2740cb783a225a1c15015ab"
+}

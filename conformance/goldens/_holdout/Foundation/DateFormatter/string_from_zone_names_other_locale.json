@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_zone_names_other_locale",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "UTC+2|heure d’été d’Europe centrale|heure : France|heure d’Europe centrale|Europe/Paris|UTC+2|UTC+02:00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "323c8430413d27beb850a304f8b85f432db95e4eee88bf680a25504bfae2e8a9"
+}

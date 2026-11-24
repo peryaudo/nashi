@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/compile_isLenient",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e75df2de2f8726498297bcc3e9e6a2c85f7d63c6db7815bbc9c7448b02738ed0"
+}

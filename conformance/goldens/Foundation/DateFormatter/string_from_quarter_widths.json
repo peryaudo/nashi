@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_quarter_widths",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "3|03|Q3|3rd quarter|3|03|Q3|3rd quarter"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d7dfcd27b3c356e09618c142e8e9b9c2d662cb8de33c3d782d1741aaef42ab8"
+}

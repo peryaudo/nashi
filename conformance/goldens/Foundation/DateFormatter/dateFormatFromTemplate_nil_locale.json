@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/dateFormatFromTemplate_nil_locale",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsCurrentLocale",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a885375d637d044dc76714692020b5bb88d30f3118ce1ff302d722c5576e92dd"
+}

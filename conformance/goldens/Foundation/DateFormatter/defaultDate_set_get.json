@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/defaultDate_set_get",
+  "records": [
+    {
+      "key": "defaultDate",
+      "kind": "value",
+      "value": 299950245.5
+    },
+    {
+      "key": "isNilAfterReset",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "770c66fb6b7ee4af4fbf1b73bf7fa5408b9956eeb7efd1d4d90da25751eb9bb3"
+}

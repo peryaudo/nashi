@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_buddhist_calendar_year",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 86400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de9451f608f7ed627308809405ccc2cb632ee57293aabbd50f035efb0f9ea1f0"
+}

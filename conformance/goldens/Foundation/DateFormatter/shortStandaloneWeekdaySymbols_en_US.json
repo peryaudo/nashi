@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/shortStandaloneWeekdaySymbols_en_US",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7849f4de10b8610bdaad01675a84f1124b82de92fcd0ede7d6bef0f4622f2c0"
+}

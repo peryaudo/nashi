@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/timeZone_daylight_saving_southern",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "2010-01-05 02:30 +1100"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b449e4642d6d6adb616c6d6421b6029a16cd47c87e7fa00ede3a58e995e99ec"
+}

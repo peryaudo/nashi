@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_zone_names_daylight",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "EDT|Eastern Daylight Time|ET|Eastern Time|America/New_York|GMT-4|GMT-04:00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20762338b591a341817f3d5717125f238ef66f28092821a96eaaf864e9ccded2"
+}

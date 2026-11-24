@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateFormatter/amSymbol_set_nil",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "backToOriginal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isCustom",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9a7baeffc4946fcbacc2fa14398408c3f5a043440709c5d0df1d6619c78a9e8"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateFormatter/Style_equality",
+  "records": [
+    {
+      "key": "sameCase",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherCase",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44cb7c37acfb74b94893ffe9d415f7debab932aa8736f653f30e2a89f5756b06"
+}

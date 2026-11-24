@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/compile_setLocalizedDateFormatFromTemplate",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db3fc09271b97f95a17550d0ea72e907a3348fa9edf5bc1873ef0e71a296057a"
+}

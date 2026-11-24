@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateFormatter/timeZone_set_nil",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isKiritimati",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identifierEqualsCurrent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "638ee630a3ed37a6b50f415cf9febb02ebe33d47f5912a84311d582bf54d7cae"
+}

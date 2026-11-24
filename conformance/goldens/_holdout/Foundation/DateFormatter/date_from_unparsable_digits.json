@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_unparsable_digits",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c496c6dd992eeb9dad5ed4430173e883b06e390cd18d10f2868c6bd118375a7"
+}

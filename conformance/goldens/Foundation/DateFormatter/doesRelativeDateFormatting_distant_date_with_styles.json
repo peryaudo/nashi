@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/doesRelativeDateFormatting_distant_date_with_styles",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": "Jan 2, 2001"
+    },
+    {
+      "key": "relative",
+      "kind": "value",
+      "value": "Jan 2, 2001"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "997566c0fdd8013655324bfd81a332ba369894f35b55ce4de9ed3f48ea2b7444"
+}

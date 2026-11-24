@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/setLocalizedDateFormatFromTemplate_not_redone_on_locale_change",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": "MMMM d, y"
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": "MMMM d, y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db98fb569e12927404d7feaf74581cf301e1b9fefb27620b6f373c34f3f53dbd"
+}

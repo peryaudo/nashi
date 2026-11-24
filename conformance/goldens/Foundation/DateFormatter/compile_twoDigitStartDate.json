@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/compile_twoDigitStartDate",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c1379ba5ef5a8eab2fed774691c01b23b519ba5410944b46fb5487a224cace9"
+}

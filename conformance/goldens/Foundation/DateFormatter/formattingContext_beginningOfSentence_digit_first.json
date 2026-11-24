@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/formattingContext_beginningOfSentence_digit_first",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "4 juillet"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "434f87443181f4bfe24a11bacfc4e177ee59bada943d15cf8d4351b879f1a2d2"
+}

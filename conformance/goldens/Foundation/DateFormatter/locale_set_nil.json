@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateFormatter/locale_set_nil",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isJapanese",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identifierEqualsCurrent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16a77752a21f79161d0584bbc9ba2837baec9e5db5808c39ad6c8ad13e38e664"
+}

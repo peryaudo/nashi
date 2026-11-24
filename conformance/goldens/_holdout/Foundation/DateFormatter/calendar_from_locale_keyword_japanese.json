@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/calendar_from_locale_keyword_japanese",
+  "records": [
+    {
+      "key": "isJapanese",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": "22"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a796a361f69099fd697f52cb797b2c07158149a78c458399ffe2e99e05ebe168"
+}

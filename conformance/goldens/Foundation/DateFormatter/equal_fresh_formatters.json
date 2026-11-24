@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/equal_fresh_formatters",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0751acd997e8b3122b308781333c90c257192e83eea7ca9cf6119812a5fec789"
+}

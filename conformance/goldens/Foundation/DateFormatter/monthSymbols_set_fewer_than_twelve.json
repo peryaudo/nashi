@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/monthSymbols_set_fewer_than_twelve",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["Only1", "Only2"]
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "Only1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a19dcc3542f252c3ed2a3d9d95dfaf1279070bb7325c9d1e25e924e94dfd613"
+}

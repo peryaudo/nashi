@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_reused_after_format_change",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "2001"
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": "01/02"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a95e918d1056bc517d305fcdc777082acd5c7ddd14604f6dd06b85343d7d3be3"
+}

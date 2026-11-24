@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/formattingContext_standalone_weekday_es_ES",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "Domingo 4"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59313ed221d7bc972b501df8db6a2d476d16acd0796ee13049d004e3639765ea"
+}

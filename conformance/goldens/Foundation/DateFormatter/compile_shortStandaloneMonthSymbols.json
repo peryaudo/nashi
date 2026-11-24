@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/compile_shortStandaloneMonthSymbols",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc3ce5946732d552b5fe4c5cfa178277953dd1adce535a1f8787d809da1a44a4"
+}

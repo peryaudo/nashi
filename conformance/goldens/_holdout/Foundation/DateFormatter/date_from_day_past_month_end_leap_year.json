@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_day_past_month_end_leap_year",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 699321600.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e85c5185e108d670479c7f3df54abf475576153ab2e4aa665c79ca912f8da597"
+}

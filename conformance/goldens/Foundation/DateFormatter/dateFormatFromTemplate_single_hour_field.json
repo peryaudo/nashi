@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/dateFormatFromTemplate_single_hour_field",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "h a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17927ba4499be5954576f2c6b02c554eb484e3633e2b7f65b2206dea07209dc7"
+}

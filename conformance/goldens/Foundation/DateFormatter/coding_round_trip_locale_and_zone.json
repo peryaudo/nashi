@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateFormatter/coding_round_trip_locale_and_zone",
+  "records": [
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "fr_FR"
+    },
+    {
+      "key": "timeZone",
+      "kind": "value",
+      "value": "Europe/Paris"
+    },
+    {
+      "key": "calendarIsGregorian",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6807779d1dfd8dfe90aea1c23883364f0f100b611183d4b69c9b425611e0e21"
+}

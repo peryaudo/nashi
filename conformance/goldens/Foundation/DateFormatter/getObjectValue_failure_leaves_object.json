@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateFormatter/getObjectValue_failure_leaves_object",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "threw"
+    },
+    {
+      "key": "objectIsMarker",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "objectIsNil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "950c37cd03a9a9236d6a40563c829626d5116a69bf299cc603705d66fcd04243"
+}

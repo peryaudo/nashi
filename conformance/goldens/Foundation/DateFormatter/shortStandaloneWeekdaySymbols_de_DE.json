@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/shortStandaloneWeekdaySymbols_de_DE",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "358354adea1cf43b2dbe677645e1b73ae18dc3affef02d03f8908d7a57f49b8e"
+}

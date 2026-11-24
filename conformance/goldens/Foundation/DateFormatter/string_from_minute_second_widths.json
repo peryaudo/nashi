@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_minute_second_widths",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "4|04|5|05"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4727187f8a187dbedd581dd05b4cdd3d812e6f59428fb25cd87486d562244037"
+}

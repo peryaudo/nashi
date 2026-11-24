@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/shortStandaloneMonthSymbols_cs_CZ",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["led", "úno", "bře", "dub", "kvě", "čvn", "čvc", "srp", "zář", "říj", "lis", "pro"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e177196e960e17907414b45ab4caf301c7612805e311c18a85a2a0a45cb36c32"
+}

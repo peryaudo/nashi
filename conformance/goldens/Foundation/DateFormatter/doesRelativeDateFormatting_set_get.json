@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/doesRelativeDateFormatting_set_get",
+  "records": [
+    {
+      "key": "afterTrue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterFalse",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fedbd0572a7a0fc917e4de0d3f6f57ccb4b3f6fdbbe6df5dac37b4988a49811f"
+}

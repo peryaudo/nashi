@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/generatesCalendarDates_parse_still_gives_date_in_zone",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 299917845.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11ccc473f68f53141c997443228139e71c5092a51836a33e215f1f213c2c1452"
+}

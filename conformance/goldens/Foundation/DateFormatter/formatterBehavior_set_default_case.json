@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateFormatter/formatterBehavior_set_default_case",
+  "records": [
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 1040
+    },
+    {
+      "key": "isDefaultCase",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is10_4",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0dd96f2e82eb4ff661880c8da9970245a51ca8984e0139b79e9fe2fd74559e70"
+}

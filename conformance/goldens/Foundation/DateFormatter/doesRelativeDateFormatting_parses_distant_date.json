@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/doesRelativeDateFormatting_parses_distant_date",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79e60bc6467a687ec05a8dc2a89ca06efa2060dd58757f2fcec084b6e145d5c9"
+}

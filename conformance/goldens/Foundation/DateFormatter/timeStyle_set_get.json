@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/timeStyle_set_get",
+  "records": [
+    {
+      "key": "rawValues",
+      "kind": "value",
+      "value": [4, 3, 2, 1, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15786ea35e66bbd34e93ae7ca67029584df2b8afe69f6e73a3867837e089f071"
+}

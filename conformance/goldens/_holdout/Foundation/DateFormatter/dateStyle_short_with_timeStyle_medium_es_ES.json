@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/dateStyle_short_with_timeStyle_medium_es_ES",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "4/7/10, 17:30:45"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01188ff3ca9585c51abcec00b84a755e66ac781c72d23a2633a97da5cb0ac53d"
+}

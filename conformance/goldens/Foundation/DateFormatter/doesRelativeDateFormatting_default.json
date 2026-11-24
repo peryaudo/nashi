@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/doesRelativeDateFormatting_default",
+  "records": [
+    {
+      "key": "doesRelativeDateFormatting",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5105135a829fdb3d4da2cb64887f79e0b3d45e5411f938c59adba36418051860"
+}

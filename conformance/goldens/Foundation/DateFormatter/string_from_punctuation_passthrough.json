@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_punctuation_passthrough",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "2001/01/02, 03:04 - [05]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d92a042fdb144512d67bf63def6dd3b13e64dca2402bd0321675635da41600a"
+}

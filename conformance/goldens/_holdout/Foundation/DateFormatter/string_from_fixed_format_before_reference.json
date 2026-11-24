@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_fixed_format_before_reference",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1987-11-30T23:59:58"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29478e6e6de4e70f821ade1a4ceae90a22455068b0186c3a7bdeb751e98a597f"
+}

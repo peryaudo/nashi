@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_rfc3339_example",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": -127264803.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9954f6fe5780f923fcf1784a70c57cb066a50005cb13252681bf19b69a10c2de"
+}

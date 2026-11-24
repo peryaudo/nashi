@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/veryShortStandaloneWeekdaySymbols_custom_used_in_format_other_values",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["DayA", "DayB", "DayC", "DayD", "DayE", "DayF", "DayG"]
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "DayF"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ba08c70ca39bfc4afa663b0b5e602328523dca52d9c68a684cfb587a023b5cf"
+}

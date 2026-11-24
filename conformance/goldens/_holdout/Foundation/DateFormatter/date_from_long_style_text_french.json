@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_long_style_text_french",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 300758400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75259d9f28b83512f6b0be5d1f3d39c826d8a098a2f78b9c14f5d0fea0cb1a2b"
+}

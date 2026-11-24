@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/shortWeekdaySymbols_custom_used_in_parse",
+  "records": [
+    {
+      "key": "custom",
+      "kind": "value",
+      "value": 86400.0
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0076d9722886a0792056c6b36692b83f5d74e08dbac0d99c03961d0e60c53b30"
+}

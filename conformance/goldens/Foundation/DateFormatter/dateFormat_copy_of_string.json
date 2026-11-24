@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/dateFormat_copy_of_string",
+  "records": [
+    {
+      "key": "dateFormat",
+      "kind": "value",
+      "value": "yyyy"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "829cfa76733b235d54d68e15f288e32cda78ee29e5baa35496478f277556d5b7"
+}

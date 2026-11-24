@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/compile_locale",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0736a8fd45fce25988dcd7fd27e7132698614286140aac99f8d5f9632f44ac61"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_zone_names",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "PST|Pacific Standard Time|PT|Pacific Time|America/Los_Angeles|GMT-8|GMT-08:00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b46c8083e2c629778f5e741c15cab94588e09b234710b99cef7e733105152c1a"
+}

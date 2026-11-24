@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_fraction_beyond_milliseconds",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "05.125000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e8ad6fd358c64165af4a00679f6dad84011b302da2a880a46baca749b7680df"
+}

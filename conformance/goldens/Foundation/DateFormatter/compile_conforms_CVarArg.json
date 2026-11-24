@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/compile_conforms_CVarArg",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88f5c29402a6d181fa850b1e8bd10fdcc7d59c48aeb4e59c94b972e2f5fb6af3"
+}

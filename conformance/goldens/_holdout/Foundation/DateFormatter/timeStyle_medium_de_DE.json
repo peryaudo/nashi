@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/timeStyle_medium_de_DE",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "00:59:59"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec1228677c1c56bfc06f44bd96ffaa3d32a50561ebef3a260a3c9524378a6a1f"
+}

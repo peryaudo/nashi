@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_hebrew_calendar",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "7 Tevet 5761"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee78d1cc814928dcbc151b7d82f2aaca76142d5d7dd45d2a3fdc4390b06f82f8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/generatesCalendarDates_parse_still_gives_date",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 97440.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05f8a247f8224ffa5c2b9e1f26421daf839acfef4af6701941bae72da2cfd3af"
+}

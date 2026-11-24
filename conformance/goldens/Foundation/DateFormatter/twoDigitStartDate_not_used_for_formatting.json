@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/twoDigitStartDate_not_used_for_formatting",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "76-01-01"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7068c1aa86879686bff3d15edbe6841efc45e33b80b24decc7187399eabc95c"
+}

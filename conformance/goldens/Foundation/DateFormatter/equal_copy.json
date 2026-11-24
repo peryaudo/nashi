@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/equal_copy",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e9b11bc118f0663e1af22a0c1351637d3b175c9862b8a338960f01dba329d52"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/dateStyle_short_en_US",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "7/4/10"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da08e9e4490ecd6334a8ee42d38c78d7463815805ce87470f982a07303a0741d"
+}

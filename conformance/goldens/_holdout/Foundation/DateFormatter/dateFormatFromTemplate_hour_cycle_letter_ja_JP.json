@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/dateFormatFromTemplate_hour_cycle_letter_ja_JP",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "H:mm:ss"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "590d93f6829feac05ebb235ff1e5decf22ab15eac3803b63b7daa890fd0cd9b2"
+}

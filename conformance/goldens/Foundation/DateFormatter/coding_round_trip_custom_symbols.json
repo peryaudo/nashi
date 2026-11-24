@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/coding_round_trip_custom_symbols",
+  "records": [
+    {
+      "key": "amSymbol",
+      "kind": "value",
+      "value": "ante"
+    },
+    {
+      "key": "firstMonth",
+      "kind": "value",
+      "value": "Mo1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f8fee4e0cf2934167b9cf71d777d947e7a226d35bf34862d261dffa8045b1b1"
+}

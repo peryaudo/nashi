@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/dateFormatFromTemplate_year_month_day_ja_JP",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "y年M月d日"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "debd45fcd6d27fb5251dc4a53921af94e6c0dc0778992aa89851e5751fdf7884"
+}

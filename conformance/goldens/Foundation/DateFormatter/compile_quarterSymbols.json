@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/compile_quarterSymbols",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aac4625812eb7bcad05fd7b6b383a8b4a7d03cab29d20a3ca2b50af834fd2cbf"
+}

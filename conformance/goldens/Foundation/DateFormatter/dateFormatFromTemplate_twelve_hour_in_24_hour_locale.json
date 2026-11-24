@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/dateFormatFromTemplate_twelve_hour_in_24_hour_locale",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "h:mm a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ab0ad8fd767bfbcae1c13c12f2590d4fe2725c5daedca5d3df3a7465c351001"
+}

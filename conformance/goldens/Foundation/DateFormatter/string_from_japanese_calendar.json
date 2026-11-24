@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_japanese_calendar",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "平成13年1月2日"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d81253a52c8131aba7056cb9563cf898a412a94c4b46d0ec676c3dd6b5212223"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/amSymbol_ja_JP",
+  "records": [
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "午前"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e00d4d5a0e3922cc8f6b639c7c0211aab131c98ff1c9992ab72e1a4d643a5e80"
+}

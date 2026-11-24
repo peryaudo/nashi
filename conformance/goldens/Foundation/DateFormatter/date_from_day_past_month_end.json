@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_day_past_month_end",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 5184000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e0a683dbf34d1c2d109cdeda59d62d8c3ea51d03aa483c53b91e3682a62bc7a"
+}

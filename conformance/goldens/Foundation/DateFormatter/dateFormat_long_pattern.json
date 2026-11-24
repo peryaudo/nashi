@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/dateFormat_long_pattern",
+  "records": [
+    {
+      "key": "kept",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 440
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ac7715cd64f225d0d904e424cb64e505105e78c68b015e5e055a45b976de717"
+}

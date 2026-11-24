@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/getObjectValue_agrees_with_date_from",
+  "records": [
+    {
+      "key": "bothParsed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "366f05a442fba01c317c9f58460ab74d86a00aabf9f181816e40bf3913dd0c5e"
+}

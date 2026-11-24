@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/standaloneQuarterSymbols_it_IT",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["1º trimestre", "2º trimestre", "3º trimestre", "4º trimestre"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27d37fd25a4df26715f75abb4474dc2304eb6e94221a7cbad721195489808192"
+}

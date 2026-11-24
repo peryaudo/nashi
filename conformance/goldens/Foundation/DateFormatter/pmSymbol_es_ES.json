@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/pmSymbol_es_ES",
+  "records": [
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "p. m."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc22a6f4d1dff295bed951f58cbdc6f34e6d5918b7e24c8770df5db021456c0f"
+}

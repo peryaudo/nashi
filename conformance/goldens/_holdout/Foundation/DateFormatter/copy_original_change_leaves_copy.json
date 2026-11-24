@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/copy_original_change_leaves_copy",
+  "records": [
+    {
+      "key": "copyFormat",
+      "kind": "value",
+      "value": "EEEE d MMMM yyyy HH:mm"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4cab7e5d4012cca17c87bf362a314d3aaca8bb4a57584fe2d83ee0a4998d241"
+}

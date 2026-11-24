@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateFormatter/Behavior_init_rawValue_large",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "keepsRawValue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isDefaultCase",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36d5f4b6d35c3a3d4430888824096bfc0e66cfe6aec6d23aacbe7be3ead4ab22"
+}

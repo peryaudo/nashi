@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/compile_gregorianStartDate",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f82a437c0a4ce4e1c310dde75485b67cc0f622a59a4c35ec90e43e1ca606b963"
+}

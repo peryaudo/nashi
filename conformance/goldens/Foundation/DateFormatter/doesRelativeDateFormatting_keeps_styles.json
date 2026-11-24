@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/doesRelativeDateFormatting_keeps_styles",
+  "records": [
+    {
+      "key": "dateStyleIsFull",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "timeStyleIsShort",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4acfa66a448356b772977ff115eaefa9829e72e02eea554f09aca84cdaafd97b"
+}

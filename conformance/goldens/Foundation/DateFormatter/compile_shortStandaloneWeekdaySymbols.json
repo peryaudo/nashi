@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/compile_shortStandaloneWeekdaySymbols",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d71cbb267e4b7ceb2f71b2e6878f66044fbd1e84efa7f437abc09a0a1d915c32"
+}

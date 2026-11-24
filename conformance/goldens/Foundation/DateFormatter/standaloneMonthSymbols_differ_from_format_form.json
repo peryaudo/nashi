@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/standaloneMonthSymbols_differ_from_format_form",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "7 марта|март"
+    },
+    {
+      "key": "arraysDiffer",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20ab87e1694a271d092b64fe5c737d3df11e9f555f5ab760a7ce730912e4e062"
+}

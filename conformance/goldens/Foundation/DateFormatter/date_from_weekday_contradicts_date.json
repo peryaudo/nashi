@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_weekday_contradicts_date",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 86400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5d6b883f7c45661b4462f0783c63bb27d8217e0d518d45f2fb3a17fc6855ca0"
+}

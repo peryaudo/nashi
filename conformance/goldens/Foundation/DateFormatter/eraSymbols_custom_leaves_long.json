@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/eraSymbols_custom_leaves_long",
+  "records": [
+    {
+      "key": "longUnchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2cbfd599a277832cefddc7ee9d5ade2fb9ddd1b14e07177448fc6002cdbbfa43"
+}

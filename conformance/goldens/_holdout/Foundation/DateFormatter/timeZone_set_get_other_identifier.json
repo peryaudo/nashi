@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/timeZone_set_get_other_identifier",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "Europe/Lisbon"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76fd43b56652b6eedf0638313f9e0d0668dca7e18b3593738da4d79656400247"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateFormatter/Style_dictionary_key",
+  "records": [
+    {
+      "key": "full",
+      "kind": "value",
+      "value": "full"
+    },
+    {
+      "key": "short",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96a635a7797995dfcef78047447b5bc7db11acc256521c27d2c351f1b97e259c"
+}

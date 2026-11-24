@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/dateFormatFromTemplate_year_month_day_de_DE",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "d. MMMM y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1c0d1bb1c7e90eea489e5b6fc07f22cf492c286313d132386ef4bcb0571949e"
+}

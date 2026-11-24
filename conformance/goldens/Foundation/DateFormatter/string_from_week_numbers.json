@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_week_numbers",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "37|37|2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb60c684a33765ffac48ce30dcac35732fe62621740e80acfa9427927e71278a"
+}

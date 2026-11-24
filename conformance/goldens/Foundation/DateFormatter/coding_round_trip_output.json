@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/coding_round_trip_output",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "dimanche 4 juillet 2010 17:30"
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": "dimanche 4 juillet 2010 17:30"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffbd4bbd2c04ae37adc5293447deaa5e2cca08d4a88429917a535cfd252af061"
+}

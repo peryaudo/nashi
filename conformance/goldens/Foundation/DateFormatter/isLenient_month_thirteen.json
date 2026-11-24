@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/isLenient_month_thirteen",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 31536000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cb98a445b5a7e5d410ebf39466a07c7a032a20dcaea558fc689553aaeefdf42"
+}

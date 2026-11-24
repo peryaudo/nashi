@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/setLocalizedDateFormatFromTemplate_hour_cycle_letter",
+  "records": [
+    {
+      "key": "en_US",
+      "kind": "value",
+      "value": "h:mm a"
+    },
+    {
+      "key": "de_DE",
+      "kind": "value",
+      "value": "HH:mm"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "014aab38ece64c8d3864e5a454639802ac280c44227f1f2d73b292804b19ebba"
+}

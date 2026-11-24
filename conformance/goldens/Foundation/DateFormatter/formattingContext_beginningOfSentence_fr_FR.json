@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/formattingContext_beginningOfSentence_fr_FR",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "Juillet 2010"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22ece73aa7d9c0e2f07fd6008d1b6a5feaefcb183018e423c845140e64f4833f"
+}

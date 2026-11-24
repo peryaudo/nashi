@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/monthSymbols_en_US",
+  "records": [
+    {
+      "key": "symbols",
+      "kind": "value",
+      "value": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6802d5bebde83b21d2fc0117232821f914c62af2268a51f89490c99809f29c1"
+}

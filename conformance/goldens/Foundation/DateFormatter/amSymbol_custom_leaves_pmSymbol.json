@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/amSymbol_custom_leaves_pmSymbol",
+  "records": [
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05eb4c469c540e0e47dc080c535b9c35367968dbf5313438cc6f2c33ea20177d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_year_widths_small_year",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1907|07|1907|1907|01907"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abde13a330a3c68e1dce29c56041532eef9d2b8ece47f5448e7b69c73a0732da"
+}

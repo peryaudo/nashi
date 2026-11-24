@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/localizedString_matches_default_formatter_medium_short",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb8ae0ba25d8b11bf332fc5b52e32591bef7e89435131a7fcf61a2c3d4dad2b7"
+}

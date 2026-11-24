@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_no_format_and_no_style",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f97e264d2e3c0db7fee4d2588ef41a2a38458c89d2a57b2099da0ed0ca245770"
+}

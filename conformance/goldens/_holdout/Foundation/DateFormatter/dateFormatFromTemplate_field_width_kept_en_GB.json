@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/dateFormatFromTemplate_field_width_kept_en_GB",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "EEEE, d MMMM yy"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05f6b04853461c001a4bec3a3f8d66178166452ecd45f4faac438495214b7cb4"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/amSymbol_en_US",
+  "records": [
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "AM"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2602f519345546465b02581b1ec571914b206b68893457f17888dbbe90a9ef45"
+}

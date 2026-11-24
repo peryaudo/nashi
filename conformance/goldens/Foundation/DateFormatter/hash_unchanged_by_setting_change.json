@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/hash_unchanged_by_setting_change",
+  "records": [
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80205c96fd41ce166e7000c904400ad33ef883ae7ef7d97cbcd3a7a341f0cb2b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_fraction_truncates_or_rounds",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "06.0|06.00|06.000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8dad7f1bb79af898d404ea57797dfdc0147ed038c89e3d6ac19b358b05a8c9f"
+}

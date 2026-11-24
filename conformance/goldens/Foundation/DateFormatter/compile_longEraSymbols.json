@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/compile_longEraSymbols",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6fd0237c05cc7800573b2ef166db044bdc83bc7bbf0ab6de800a79099059c4b0"
+}

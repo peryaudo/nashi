@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_quoted_literals_adjacent",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "2001year01month'02"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f38fbafc3944022c66e9b49372622c991614c66622bd5d4a579166b96c967f26"
+}

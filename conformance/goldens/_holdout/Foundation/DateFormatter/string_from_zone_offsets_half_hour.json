@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_zone_offsets_half_hour",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "+0530|GMT+05:30|+05:30|+0530|+0530|+05:30|+0530|+0530|+05:30"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfc04b73e7d35e45bb32609f5fe2a22e6f63e8087f5b6812d29f774c2b89aee3"
+}

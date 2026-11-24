@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/twoDigitStartDate_default_is_set",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7833b88c6bcdc725f8b9bcddc4bd2bcb4d8f1461c56fe9163ee2f039f6a63db"
+}

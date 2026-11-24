@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/dateStyle_full_with_timeStyle_full_en_US",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "Sunday, July 4, 2010 at 11:30:45 AM Eastern Daylight Time"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2af4d7bbbdf247d801b23b34183f3c4b811c9bc9a76f06bd2bdb70d6ac5b33a"
+}
