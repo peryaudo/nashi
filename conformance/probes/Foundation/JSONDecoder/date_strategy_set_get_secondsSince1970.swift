@@ -9,7 +9,7 @@ func probe_Foundation_JSONDecoder_date_strategy_set_get_secondsSince1970(_ r: Re
         case .secondsSince1970: return "secondsSince1970"
         case .millisecondsSince1970: return "millisecondsSince1970"
         case .iso8601: return "iso8601"
-        case .formatted: return "formatted"
+        case .formatted(_): return "formatted"
         case .custom: return "custom"
         @unknown default: return "unknown"
         }
