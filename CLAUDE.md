@@ -19,7 +19,7 @@ It reimplements Apple's frameworks from official documentation and oracle observ
 - [§2.2.2] Use existing FOSS for generic non-Apple-specific components; write yourself only the layer that matches Apple's API shape and behavior.
 - [§2.2.3] Adopt only allowlisted licenses: Apache-2.0, MIT, BSD-2/3-Clause, ISC, zlib, libpng, IJG, FTL, Unicode/ICU, BSL-1.0, public-domain equivalents.
 - [§2.2.4] MPL-2.0 only unmodified and file-separated; LGPL only by dynamic linking to system-installed shared libraries, only for optional features, never a required dependency, never its source; APSL 2.0 only Apple's official OSS, isolated in its own directory and library with original notices kept, your changes confined to it, never mixed into Apache-2.0 files.
-- [§2.2.5] Never use GPL, AGPL, SSPL, non-commercial, or unknown-license code; never bundle patent-royalty codecs (record them in `docs/known-gaps.md`).
+- [§2.2.5] Never use GPL, AGPL, SSPL, non-commercial, or unknown-license code; never put patent-royalty codecs (HEVC/HEIC, ...) in the repository or the product; they may be used only as optional, system-installed external libraries whose license passes §2.2.3–2.2.4 (PROMPT_AMENDMENTS item 20).
 - [§2.2.6] Select dependencies that are allowlisted, widely used, maintained, build on Linux x86_64 and arm64, need no network at runtime; record the choice in an ADR.
 - [§2.2.7] Incorporate dependencies via `pkg-config` or version-pinned `ThirdParty/<name>/` with the license file; record each in `THIRD_PARTY_NOTICES.md` and `NOTICE`.
 - [§2.2.8] Apple's official OSS and the official Swift toolchain with its dependencies may be used.
