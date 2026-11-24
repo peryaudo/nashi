@@ -7400,6 +7400,748 @@
       "url": "https://developer.apple.com/documentation/foundation/calendar/dates(bymatching:startingat:in:matchingpolicy:repeatedtimepolicy:direction:)",
       "area": "Foundation/Calendar",
       "compileProbe": "Foundation/Calendar/compile_dates_byMatching"
+    },
+    {
+      "name": "String.CompareOptions",
+      "kind": "typealias",
+      "declaration": "typealias CompareOptions = NSString.CompareOptions",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/compareoptions",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_type_CompareOptions"
+    },
+    {
+      "name": "String.EnumerationOptions",
+      "kind": "typealias",
+      "declaration": "typealias EnumerationOptions = NSString.EnumerationOptions",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/enumerationoptions",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_type_EnumerationOptions"
+    },
+    {
+      "name": "String.Encoding",
+      "kind": "struct",
+      "declaration": "struct Encoding",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/encoding",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_type_Encoding",
+      "membersTranscribed": false
+    },
+    {
+      "name": "NSString.CompareOptions",
+      "kind": "struct",
+      "declaration": "struct CompareOptions",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/compareoptions",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_type_NSString_CompareOptions",
+      "membersTranscribed": false
+    },
+    {
+      "name": "NSString.EnumerationOptions",
+      "kind": "struct",
+      "declaration": "struct EnumerationOptions",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_type_NSString_EnumerationOptions",
+      "membersTranscribed": false
+    },
+    {
+      "name": "StringTransform",
+      "kind": "struct",
+      "declaration": "struct StringTransform",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/stringtransform",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_type_StringTransform",
+      "membersTranscribed": false
+    },
+    {
+      "name": "StringProtocol.capitalized",
+      "kind": "property",
+      "declaration": "var capitalized: String { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/capitalized",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_capitalized"
+    },
+    {
+      "name": "StringProtocol.components(separatedBy:)",
+      "kind": "method",
+      "declaration": "func components(separatedBy separator: CharacterSet) -> [String]",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/components(separatedby:)-4j26n",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_components_separatedBy_set"
+    },
+    {
+      "name": "StringProtocol.components(separatedBy:)",
+      "kind": "method",
+      "declaration": "func components<T>(separatedBy separator: T) -> [String] where T : StringProtocol",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/components(separatedby:)-8gl9t",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_components_separatedBy_string"
+    },
+    {
+      "name": "StringProtocol.trimmingCharacters(in:)",
+      "kind": "method",
+      "declaration": "func trimmingCharacters(in set: CharacterSet) -> String",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/trimmingcharacters(in:)",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_trimmingCharacters"
+    },
+    {
+      "name": "StringProtocol.replacingOccurrences(of:with:options:range:)",
+      "kind": "method",
+      "declaration": "func replacingOccurrences<Target, Replacement>(of target: Target, with replacement: Replacement, options: String.CompareOptions = [], range searchRange: Range<Self.Index>? = nil) -> String where Target : StringProtocol, Replacement : StringProtocol",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/replacingoccurrences(of:with:options:range:)",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_replacingOccurrences"
+    },
+    {
+      "name": "StringProtocol.replacingCharacters(in:with:)",
+      "kind": "method",
+      "declaration": "func replacingCharacters<T, R>(in range: R, with replacement: T) -> String where T : StringProtocol, R : RangeExpression, R.Bound == String.Index",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/replacingcharacters(in:with:)",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_replacingCharacters"
+    },
+    {
+      "name": "StringProtocol.range(of:options:range:locale:)",
+      "kind": "method",
+      "declaration": "func range<T>(of aString: T, options mask: String.CompareOptions = [], range searchRange: Range<Self.Index>? = nil, locale: Locale? = nil) -> Range<Self.Index>? where T : StringProtocol",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/range(of:options:range:locale:)",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_range_of"
+    },
+    {
+      "name": "StringProtocol.rangeOfCharacter(from:options:range:)",
+      "kind": "method",
+      "declaration": "func rangeOfCharacter(from aSet: CharacterSet, options mask: String.CompareOptions = [], range aRange: Range<Self.Index>? = nil) -> Range<Self.Index>?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/rangeofcharacter(from:options:range:)",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_rangeOfCharacter"
+    },
+    {
+      "name": "StringProtocol.padding(toLength:withPad:startingAt:)",
+      "kind": "method",
+      "declaration": "func padding<T>(toLength newLength: Int, withPad padString: T, startingAt padIndex: Int) -> String where T : StringProtocol",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/padding(tolength:withpad:startingat:)",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_padding"
+    },
+    {
+      "name": "StringProtocol.addingPercentEncoding(withAllowedCharacters:)",
+      "kind": "method",
+      "declaration": "func addingPercentEncoding(withAllowedCharacters allowedCharacters: CharacterSet) -> String?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/addingpercentencoding(withallowedcharacters:)",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_addingPercentEncoding"
+    },
+    {
+      "name": "StringProtocol.removingPercentEncoding",
+      "kind": "property",
+      "declaration": "var removingPercentEncoding: String? { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/removingpercentencoding",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_removingPercentEncoding"
+    },
+    {
+      "name": "StringProtocol.data(using:allowLossyConversion:)",
+      "kind": "method",
+      "declaration": "func data(using encoding: String.Encoding, allowLossyConversion: Bool = false) -> Data?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/data(using:allowlossyconversion:)",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_data_using"
+    },
+    {
+      "name": "StringProtocol.caseInsensitiveCompare(_:)",
+      "kind": "method",
+      "declaration": "func caseInsensitiveCompare<T>(_ aString: T) -> ComparisonResult where T : StringProtocol",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/caseinsensitivecompare(_:)",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_caseInsensitiveCompare"
+    },
+    {
+      "name": "StringProtocol.compare(_:options:range:locale:)",
+      "kind": "method",
+      "declaration": "func compare<T>(_ aString: T, options mask: String.CompareOptions = [], range: Range<Self.Index>? = nil, locale: Locale? = nil) -> ComparisonResult where T : StringProtocol",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/compare(_:options:range:locale:)",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_compare"
+    },
+    {
+      "name": "StringProtocol.commonPrefix(with:options:)",
+      "kind": "method",
+      "declaration": "func commonPrefix<T>(with aString: T, options: String.CompareOptions = []) -> String where T : StringProtocol",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/commonprefix(with:options:)",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_commonPrefix"
+    },
+    {
+      "name": "StringProtocol.folding(options:locale:)",
+      "kind": "method",
+      "declaration": "func folding(options: String.CompareOptions = [], locale: Locale?) -> String",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/folding(options:locale:)",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_folding"
+    },
+    {
+      "name": "StringProtocol.lengthOfBytes(using:)",
+      "kind": "method",
+      "declaration": "func lengthOfBytes(using encoding: String.Encoding) -> Int",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/lengthofbytes(using:)",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_lengthOfBytes"
+    },
+    {
+      "name": "StringProtocol.maximumLengthOfBytes(using:)",
+      "kind": "method",
+      "declaration": "func maximumLengthOfBytes(using encoding: String.Encoding) -> Int",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/maximumlengthofbytes(using:)",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_maximumLengthOfBytes"
+    },
+    {
+      "name": "StringProtocol.canBeConverted(to:)",
+      "kind": "method",
+      "declaration": "func canBeConverted(to encoding: String.Encoding) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/canbeconverted(to:)",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_canBeConverted"
+    },
+    {
+      "name": "StringProtocol.appending(_:)",
+      "kind": "method",
+      "declaration": "func appending(_ other: some StringProtocol) -> String",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/appending(_:)",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_appending"
+    },
+    {
+      "name": "StringProtocol.enumerateLines(invoking:)",
+      "kind": "method",
+      "declaration": "func enumerateLines(invoking body: @escaping (String, inout Bool) -> Void)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/enumeratelines(invoking:)",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_enumerateLines"
+    },
+    {
+      "name": "StringProtocol.lineRange(for:)",
+      "kind": "method",
+      "declaration": "func lineRange(for range: some RangeExpression<String.Index>) -> Range<Self.Index>",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/linerange(for:)",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_lineRange"
+    },
+    {
+      "name": "StringProtocol.paragraphRange(for:)",
+      "kind": "method",
+      "declaration": "func paragraphRange(for range: some RangeExpression<String.Index>) -> Range<Self.Index>",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/paragraphrange(for:)",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_paragraphRange"
+    },
+    {
+      "name": "StringProtocol.decomposedStringWithCanonicalMapping",
+      "kind": "property",
+      "declaration": "var decomposedStringWithCanonicalMapping: String { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/decomposedstringwithcanonicalmapping",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_decomposedStringWithCanonicalMapping"
+    },
+    {
+      "name": "StringProtocol.precomposedStringWithCanonicalMapping",
+      "kind": "property",
+      "declaration": "var precomposedStringWithCanonicalMapping: String { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/precomposedstringwithcanonicalmapping",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_precomposedStringWithCanonicalMapping"
+    },
+    {
+      "name": "StringProtocol.decomposedStringWithCompatibilityMapping",
+      "kind": "property",
+      "declaration": "var decomposedStringWithCompatibilityMapping: String { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/decomposedstringwithcompatibilitymapping",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_decomposedStringWithCompatibilityMapping"
+    },
+    {
+      "name": "StringProtocol.precomposedStringWithCompatibilityMapping",
+      "kind": "property",
+      "declaration": "var precomposedStringWithCompatibilityMapping: String { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/precomposedstringwithcompatibilitymapping",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_precomposedStringWithCompatibilityMapping"
+    },
+    {
+      "name": "StringProtocol.enumerateSubstrings(in:options:_:)",
+      "kind": "method",
+      "declaration": "func enumerateSubstrings<R>(in range: R, options opts: String.EnumerationOptions = [], _ body: @escaping (String?, Range<Self.Index>, Range<Self.Index>, inout Bool) -> Void) where R : RangeExpression, R.Bound == String.Index",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/enumeratesubstrings(in:options:_:)",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_enumerateSubstrings"
+    },
+    {
+      "name": "StringProtocol.applyingTransform(_:reverse:)",
+      "kind": "method",
+      "declaration": "func applyingTransform(_ transform: StringTransform, reverse: Bool) -> String?",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "9.0",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/applyingtransform(_:reverse:)",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_applyingTransform"
+    },
+    {
+      "name": "String.init(data:encoding:)",
+      "kind": "init",
+      "declaration": "init?(data: Data, encoding: String.Encoding)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/init(data:encoding:)",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_init_data_encoding"
+    },
+    {
+      "name": "String.init(bytes:encoding:)",
+      "kind": "init",
+      "declaration": "init?<S>(bytes: S, encoding: String.Encoding) where S : Sequence, S.Element == UInt8",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/init(bytes:encoding:)",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_init_bytes_encoding"
+    },
+    {
+      "name": "String.init(format:_:)",
+      "kind": "init",
+      "declaration": "init(format: String, _ arguments: any CVarArg...)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/init(format:_:)",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_init_format"
+    },
+    {
+      "name": "String.init(format:arguments:)",
+      "kind": "init",
+      "declaration": "init(format: String, arguments: [any CVarArg])",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/init(format:arguments:)",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_init_format_arguments"
+    },
+    {
+      "name": "String.init(format:locale:_:)",
+      "kind": "init",
+      "declaration": "init(format: String, locale: Locale?, _ args: any CVarArg...)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/init(format:locale:_:)",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_init_format_locale"
+    },
+    {
+      "name": "String.init(format:locale:arguments:)",
+      "kind": "init",
+      "declaration": "init(format: String, locale: Locale?, arguments: [any CVarArg])",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/init(format:locale:arguments:)",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_init_format_locale_arguments"
     }
   ]
 }
