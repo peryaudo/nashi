@@ -12,35 +12,55 @@ private struct MainThreadValue<Value>: @unchecked Sendable {
 extension Recorder {
     /// Records the structure of the hierarchy under `view` after giving it `size` and laying it out.
     /// Call on the main thread. What is recorded is listed in `conformance/ProbeKit/README.md`.
+    /// A size that is not finite or is negative stops the probe, and so does a root view whose
+    /// transform is not the identity, because the frame of such a view is not defined; put it in
+    /// a container and take the snapshot of the container.
     public func snapshot(_ key: String, _ view: UIView, size: CGSize) {
+        stopOnError { try Recorder.check(snapshotSize: Double(size.width), Double(size.height), key: key) }
         let carried = MainThreadValue(value: view)
-        let root = MainActor.assumeIsolated { () -> SnapshotNode in
+        let root = MainActor.assumeIsolated { () -> SnapshotNode? in
             let view = carried.value
+            guard CATransform3DIsIdentity(view.layer.transform) else { return nil }
             view.frame = CGRect(origin: view.frame.origin, size: size)
             view.setNeedsLayout()
             view.layoutIfNeeded()
             return snapshotNode(of: view, root: view)
         }
-        recordSnapshot(key, root: root)
+        guard let root = root else {
+            probeKitFailure("snapshot(\"\(key)\"): the root view has a transform, so its frame is not defined")
+        }
+        stopOnError { try recordSnapshot(key, root: root) }
     }
 
     /// Renders `view` offscreen to a PNG kept under `key`. Call on the main thread.
-    /// Screenshots are for people to look at and never decide pass or fail.
+    /// Screenshots are for people to look at and never decide pass or fail. A view whose bounds
+    /// have no area, or are not finite, cannot be rendered and stops the probe.
     public func screenshot(_ key: String, _ view: UIView) {
         let carried = MainThreadValue(value: view)
-        let png = MainActor.assumeIsolated { () -> Data in
+        let rendered = MainActor.assumeIsolated { () -> Data? in
             let view = carried.value
-            let renderer = UIGraphicsImageRenderer(bounds: view.bounds)
+            let bounds = view.bounds
+            let width = Double(bounds.size.width)
+            let height = Double(bounds.size.height)
+            guard width.isFinite, height.isFinite, width > 0, height > 0,
+                Double(bounds.origin.x).isFinite, Double(bounds.origin.y).isFinite
+            else { return nil }
+            let renderer = UIGraphicsImageRenderer(bounds: bounds)
             return renderer.pngData { context in
                 view.layer.render(in: context.cgContext)
             }
         }
-        appendScreenshot(key: key, png: png)
+        guard let png = rendered else {
+            probeKitFailure("screenshot(\"\(key)\"): the view's bounds are not finite with a positive width and height")
+        }
+        stopOnError { try appendScreenshot(key: key, png: png) }
     }
 }
 
 @MainActor
 private func snapshotNode(of view: UIView, root: UIView) -> SnapshotNode {
+    // The subviews are read first: reading a button's title label below may create that label.
+    let children = view.subviews.map { snapshotNode(of: $0, root: root) }
     var text: SnapshotText?
     if let label = view as? UILabel {
         text = SnapshotText(string: label.text, pointSize: Double(label.font.pointSize))
@@ -82,7 +102,7 @@ private func snapshotNode(of view: UIView, root: UIView) -> SnapshotNode {
             opacity: Double(layer.opacity)),
         accessibility: view.isAccessibilityElement ? accessibility(of: view) : nil,
         accessibilityElements: elements,
-        children: view.subviews.map { snapshotNode(of: $0, root: root) })
+        children: children)
 }
 
 @MainActor
@@ -99,10 +119,10 @@ private func rect(_ r: CGRect) -> [Double] {
 }
 
 @MainActor
-private func rgba(_ color: UIColor?, traits: UITraitCollection) -> [Double]? {
-    guard let color = color else { return nil }
+private func rgba(_ color: UIColor?, traits: UITraitCollection) -> SnapshotColor {
+    guard let color = color else { return .absent }
     var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
-    guard color.resolvedColor(with: traits).getRed(&r, green: &g, blue: &b, alpha: &a) else { return nil }
-    return [Double(r), Double(g), Double(b), Double(a)]
+    guard color.resolvedColor(with: traits).getRed(&r, green: &g, blue: &b, alpha: &a) else { return .unconvertible }
+    return .rgba([Double(r), Double(g), Double(b), Double(a)])
 }
 #endif
