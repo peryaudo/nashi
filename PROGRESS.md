@@ -3,7 +3,7 @@
 Current milestone: M1 (judges and oracle infrastructure)
 Completed milestones: M0
 Last preflight: 2026-11-24
-Last updated: 2026-11-24 (cycle 6)
+Last updated: 2026-11-24 (cycle 7)
 
 ## In progress
 
@@ -11,16 +11,17 @@ Last updated: 2026-11-24 (cycle 6)
 
 ## Next three things
 
-1. `M1/item-trailer-block` first, alone or with units whose paths do not touch `harness/**`: until it
-   merges, a fixer commit whose `Item:` line is not in the last trailer block is dropped by the merge
-   queue without a word (ADR-0015). After every run check that `harness/shards sync` is clean and that
-   `git diff --stat main shard-0` is empty before recording a unit as `ok`.
-2. `M1/OracleHost` and `M1/oracle-daemon-run` (both under `oracle/**`: one after the other, or in one
-   run only if their paths are split), then `M1/linux-probe-runner` (`M1/probekit-build` has merged)
-   and `M1/implementer-commit-mark` (needed before `area-loop` retries can be trusted).
-3. The three `area` trial lines through `area-loop` (2 reviewers), then roll out. The finding kinds
-   `boundary-case` (95) and `spec-mismatch` (52) are catch-all names, already answered by R44-R51;
-   `weak-test` stands at 7 and is covered by R46. Launch `rule-amend` when a specific kind recurs.
+1. `M1/oracle-daemon-run` (`oracle/**`, now that `M1/OracleHost` has merged), then
+   `M1/linux-probe-runner`: with both, probes can be run on the Mac and on Linux, which the three
+   `area` trial lines need. `tools/next-work` lists the regenerate units first; the oracle path is
+   what M1 is waiting for, so give it a slot in every run.
+2. The units `rule-amend-7` marked for regeneration under R52-R55: `M1/workflow-lost-status` and
+   `M1/workflow-commit-check` (both `.claude/workflows/**`: one after the other, and before or with
+   `M1/implementer-commit-mark`, never in the same run on the same files), `M1/probekit-build`, and
+   the one-line `M1/rulebook-r53-step` (R53 names CYCLE.md step 5 where step 7 is meant).
+3. The three `area` trial lines through `area-loop` (2 reviewers), then roll out. `boundary-case`
+   (110) and `spec-mismatch` (60) are catch-all kind names answered by R44-R55; launch `rule-amend`
+   again only when a specific kind newly reaches 5.
 
 ## How to resume
 
@@ -31,6 +32,13 @@ kill the `nashi-supervisor` window.
 
 ## Recently completed
 
+- 2026-11-24 (cycle 7): one `task-loop` run, two critical units merged with 2 reviewers each and
+  their fix commits (the merge log shows 2 commits per unit; `make check` passes on main):
+  `M1/item-trailer-block` (12 findings, 3 must-fix; the hook rejects an `Item:` line git does not
+  read as a trailer and the merge queue refuses a unit while an unattributed shard commit touches
+  its paths) and `M1/OracleHost` (18, 6; `oracle/OracleHost` and `oracle/run.sh`). `test-coverage`
+  reached 5 occurrences, so `rule-amend-7` ran and merged R52-R55; it marked three units for
+  regeneration (un-ticked in `BACKLOG.md` with `sendback`).
 - 2026-11-24 (cycle 6): one `task-loop` run, three units merged with 2 reviewers each:
   `M1/comparator` under R48, R49, R51 (8 findings, 1 must-fix), `M1/probekit-build` (15, 3; ProbeKit
   now builds and its 111 tests run in `make check`, `tools/gen-registry --check` runs over the real
