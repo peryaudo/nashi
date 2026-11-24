@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/alwaysShowsDecimalSeparator_scientific_style",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["2E5", "2.E5"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abc4edd22661462b24a0e8b27a2643dad5989000c5553fc043a6407f112de8d7"
+}

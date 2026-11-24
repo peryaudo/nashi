@@ -2,6 +2,11 @@
   "probe": "Foundation/NumberFormatter/getObjectValue_error_details_empty",
   "records": [
     {
+      "key": "outcome",
+      "kind": "value",
+      "value": "returned"
+    },
+    {
       "key": "domain",
       "kind": "value",
       "value": null
@@ -14,5 +19,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a4eae2b5e1eb17a007d004ec64752bdceb58089ad9c2097716575b39fb4e741c"
+  "source_sha256": "56208f65d9c61b3da261f53e513f797362e4a9daa91b62911a182d9981818c96"
 }
