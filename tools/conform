@@ -10,26 +10,34 @@ Usage:
       --results (results from somewhere else are not a record of this tree), nothing is written.
   tools/conform --ratchet
       The check of `make check` (§2.3.4): the comparator's own tests, then every probe listed as
-      passing must still pass. Writes nothing.
+      passing must still pass, then the verification of the judges (below), of which (b) and
+      (c) must hold. Writes nothing.
   tools/conform --gate --holdout --filter <Module>/<Area>
       The merge gate (PROMPT_AMENDMENTS item 14). Writes nothing.
   tools/conform --gate --holdout --baseline --filter <Module>/<Area>
       The merge gate of a baseline area (PROMPT_AMENDMENTS item 24): FAIL and TRAP do not close
       it, a probe without a golden or without a Linux result does. Refused with exit code 2 when
       Package.swift has a target named <Module>. Writes nothing.
+  tools/conform --verify-judges
+      The verification of the judges (PROMPT.md §9.1 M1; conformance/verification/README.md):
+      (a) every probe has the golden of three agreeing runs on the Mac, (b) what each of ten
+      kinds of broken implementation makes the passing probes record is FAIL, (c) a broken
+      probe is a ratchet violation. Exits 0 only if all three hold. Writes nothing.
   tools/conform --selftest
-      Run the comparator's own tests and those of the Linux probe runner.
+      Run the comparator's own tests, those of the Linux probe runner, and those of the
+      verification of the judges.
 
 Unless --root or --results says that the results come from somewhere else, every mode first has
 the Linux probe runner (conformance/ProbeKit/Linux/README.md) build the probes through the build
 daemon and run the ones it is about to judge, so that a verdict is always about this tree as it
 is: the probes under the filter for a plain run, with the holdout when --holdout is given, and
-every probe for --ratchet and --gate. --timeout is the time one probe may run, in seconds.
+every probe for --ratchet, --gate, and --verify-judges. --timeout is the time one probe may run, in seconds.
 
 Results are PASS, FAIL, NO_GOLDEN, QUARANTINED, TRAP. Holdout probes are reported only as counts
 per area (§7.4). Exit codes: 0 everything judged passes, 1 something does not, 2 the request or
 the conformance tree is unusable, 3 the probes could not be built or run (the build daemon, the
-host, or the runner itself failed), which is a verdict on no probe. Formats and rules:
+host, or the runner itself failed), which is a verdict on no probe, 4 the verification of the
+judges could not be carried out, which is a verdict on no judge. Formats and rules:
 tools/comparator/README.md.
 """
 import argparse
@@ -43,8 +51,10 @@ sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "comparator"))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "conformance", "ProbeKit", "Linux"))
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "conformance", "verification"))
 import judge  # noqa: E402
 import runner  # noqa: E402
+import verify  # noqa: E402
 
 
 SELFTEST_MEMORY = 2 * 1024 ** 3
@@ -58,7 +68,7 @@ def selftest():
     """The tests run with their address space capped, so that a test that allocates without
     limit fails by itself instead of taking the session with it (RULEBOOK R47)."""
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
-    for directory in (os.path.join(HERE, "comparator"), os.path.dirname(runner.__file__)):
+    for directory in (os.path.join(HERE, "comparator"), os.path.dirname(runner.__file__), os.path.dirname(verify.__file__)):
         status = subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", directory, "-p", "test_*.py"],
                                 env=env, stdout=subprocess.DEVNULL if "--json" in sys.argv else None, preexec_fn=limit_memory).returncode
         if status != 0:
@@ -136,7 +146,7 @@ def run_probes(root, args, mode):
         prefix = prefix[:-1] if prefix.endswith("/") else prefix
         if not judge.FILTER.match(prefix):
             raise judge.ConformError("the filter %r is not <Module>[/<Area>[/<name>]]" % prefix)
-    everything = mode in ("ratchet", "gate")
+    everything = mode in ("ratchet", "gate", "verify")
     kinds = (runner.PUBLIC, runner.HOLDOUT) if everything or args.holdout else (runner.PUBLIC,)
     try:
         return runner.Runner(root).run(prefix=None if everything else prefix, kinds=kinds, timeout=args.timeout), None
@@ -153,6 +163,7 @@ def main():
     parser.add_argument("--ratchet", action="store_true")
     parser.add_argument("--gate", action="store_true")
     parser.add_argument("--baseline", action="store_true", help="with --gate: the gate of PROMPT_AMENDMENTS item 24")
+    parser.add_argument("--verify-judges", action="store_true", help="the verification of the judges (PROMPT.md §9.1 M1)")
     parser.add_argument("--selftest", action="store_true")
     parser.add_argument("--results", help="directory of Linux result documents (default: .build/conform/results)")
     parser.add_argument("--root", help="judge another tree; the comparator's own tests use this")
@@ -161,17 +172,19 @@ def main():
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--timeout", type=float, default=runner.DEFAULT_TIMEOUT, help="seconds one probe may run on Linux")
     args = parser.parse_args()
-    if sum((args.ratchet, args.gate, args.selftest)) > 1:
-        parser.error("--ratchet, --gate, and --selftest exclude each other")
+    if sum((args.ratchet, args.gate, args.selftest, args.verify_judges)) > 1:
+        parser.error("--ratchet, --gate, --verify-judges, and --selftest exclude each other")
+    if args.verify_judges and (args.filter is not None or args.holdout or args.baseline):
+        parser.error("--verify-judges verifies the judges on every probe of both sets; it takes no --filter, --holdout, or --baseline")
     if args.selftest:
         return 1 if selftest() else 0
-    mode = "ratchet" if args.ratchet else "gate" if args.gate else "plain"
+    mode = "ratchet" if args.ratchet else "gate" if args.gate else "verify" if args.verify_judges else "plain"
     if mode == "ratchet" and args.root is None and selftest() != 0:
         print("conform: the comparator's own tests fail, so its verdicts cannot be trusted", file=sys.stderr)
         return 1
     root = os.path.abspath(args.root) if args.root else os.path.dirname(HERE)
     results = args.results and os.path.abspath(args.results)
-    session = refused = None
+    session = refused = report = verification = None
     try:
         if args.baseline:
             # Refused before anything is built: the request, not a probe, is what is wrong.
@@ -181,8 +194,19 @@ def main():
         if args.root is None and args.results is None:
             session, refused = run_probes(root, args, mode)
             results = session and session.results
-        report = judge.run(root, prefix=args.filter, holdout=args.holdout, results_dir=results, mode=mode, baseline=args.baseline,
-                           write=not args.no_write and args.results is None and refused is None)
+        if mode == "verify":
+            # The judges are verified on what the probes recorded; a tree that gave no table ran none.
+            if refused is None:
+                verification = verify.run(root, results or os.path.join(root, *judge.DEFAULT_RESULTS), strict=True)
+        else:
+            report = judge.run(root, prefix=args.filter, holdout=args.holdout, results_dir=results, mode=mode, baseline=args.baseline,
+                               write=not args.no_write and args.results is None and refused is None)
+            if mode == "ratchet" and session is not None:
+                # `make check` proves the judges on the results of this very run, under its lock.
+                verification = verify.run(root, session.results, strict=False)
+    except verify.VerifyError as error:
+        print("conform: the verification of the judges could not be carried out: %s" % one_line(error), file=sys.stderr)
+        return verify.FAILED
     except judge.ConformError as error:
         print("conform: %s" % one_line(error), file=sys.stderr)
         return 2
@@ -202,10 +226,17 @@ def main():
         print("conform: %s" % refused.message, file=sys.stderr)
         return refused.status
     if args.json:
-        print(json.dumps(as_json(report, mode), indent=1, sort_keys=True))
+        document = {"ok": True, "mode": mode} if report is None else as_json(report, mode)
+        if verification is not None:
+            document["verification"] = verification.as_json()
+            document["ok"] = document["ok"] and verification.ok()
+        print(json.dumps(document, indent=1, sort_keys=True))
     else:
-        print_report(report, mode, args.verbose)
-    return 0 if report.ok() else 1
+        if report is not None:
+            print_report(report, mode, args.verbose)
+        for line in verification.lines() if verification is not None else ():
+            print(line)
+    return 0 if (report is None or report.ok()) and (verification is None or verification.ok()) else 1
 
 
 if __name__ == "__main__":

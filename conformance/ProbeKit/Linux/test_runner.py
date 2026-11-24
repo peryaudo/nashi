@@ -1231,16 +1231,18 @@ class Command(unittest.TestCase):
     def test_the_selftest_runs_the_tests_of_the_comparator_and_of_the_runner(self):
         command = self.command()
         calls = []
-        statuses = [0, 0]
+        statuses = [0, 0, 0]
         patch = unittest.mock.patch.object(command.subprocess, "run", lambda argv, **options: calls.append(argv[argv.index("-s") + 1])
                                            or unittest.mock.Mock(returncode=statuses[len(calls) - 1]))
         patch.start()
         self.addCleanup(patch.stop)
         self.assertEqual(command.selftest(), 0)
-        self.assertEqual(calls, [os.path.join(REPO, "tools", "comparator"), HERE])
+        # The third are the tests of the verification of the judges (conformance/verification).
+        self.assertEqual(calls, [os.path.join(REPO, "tools", "comparator"), HERE, os.path.join(REPO, "conformance", "verification")])
         del calls[:]
         statuses[1] = 5
         self.assertEqual(command.selftest(), 5)
+        self.assertEqual(calls, [os.path.join(REPO, "tools", "comparator"), HERE])
         del calls[:]
         statuses[0] = 1
         self.assertEqual(command.selftest(), 1)
