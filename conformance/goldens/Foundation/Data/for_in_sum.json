@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/for_in_sum",
+  "records": [
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": 60
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2f534be0c6aaae27a4fcc2a9c8eb38282adccc41f064da7d56abd7c198e1f18"
+}

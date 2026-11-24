@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/init_repeating_zero_count",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "equalsEmpty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b36fa1f96760f49884f95d2cb63e966727779d010f38de5d51366ec97e84f8cd"
+}

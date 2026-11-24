@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/file_read_always_mapped",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [11, 12, 13]
+    },
+    {
+      "key": "startIndex",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64ba07904937b4a517faf2dbd6cdacd745f64422496411add97068f5f5f1c674"
+}

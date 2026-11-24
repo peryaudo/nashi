@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/base64_string_line_ending_without_length",
+  "records": [
+    {
+      "key": "sameAsPlain",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 80
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "006c59c94daa381ffecf251629c1e7d1b31b5cf12a8503b7be8e631fc7a87381"
+}

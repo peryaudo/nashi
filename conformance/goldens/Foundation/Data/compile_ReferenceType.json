@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/compile_ReferenceType",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91e3122982e055c1cab2a6ca7bb23e1d59b7a15587ca3e5b9439f5ffbc3b56be"
+}

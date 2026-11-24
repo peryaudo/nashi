@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/init_contiguous_of_data_slice_start_index",
+  "records": [
+    {
+      "key": "startIndex",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "endIndex",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41e568cd00ead614fd9103d7bb16d5419142edd42a6cbeaa935aebe9e6d2bd83"
+}

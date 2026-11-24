@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/codable_decode_negative_number",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "dataCorrupted"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fc64d9aba52fb806b35e35ed088c74b6b5785197339552124457831e97a72ef"
+}

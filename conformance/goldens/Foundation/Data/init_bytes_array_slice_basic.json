@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/init_bytes_array_slice_basic",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [2, 3, 4]
+    },
+    {
+      "key": "startIndex",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5456ec9f4165640d432b96650ad2783d154a456e72cfb65121aceaac9a2688b0"
+}

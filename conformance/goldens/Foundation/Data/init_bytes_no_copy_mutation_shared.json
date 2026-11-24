@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/init_bytes_no_copy_mutation_shared",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": [1, 1, 1, 1]
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": [9, 1, 1, 1]
+    },
+    {
+      "key": "memoryFirstByte",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c760b07ec45418d26060625e3c3415034451d84b49a409579eedb0f19e21400"
+}

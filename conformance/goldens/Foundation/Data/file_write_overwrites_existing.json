@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/file_write_overwrites_existing",
+  "records": [
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d18fb56aad3e7629d02f4e43bcf86cdb2d47d7b88e8a592c9fea2cf37886654"
+}

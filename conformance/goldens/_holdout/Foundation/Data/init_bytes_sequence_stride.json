@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/init_bytes_sequence_stride",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [0, 3, 6, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee6e27cb50f97022f7db25cc9d2d22e0560a9dd0a3353f4c1f27f1fb14b56d7d"
+}

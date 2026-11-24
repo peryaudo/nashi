@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/subscript_generic_partial_up_to_in_slice",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "startIndex",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a993c5167abac01b543b3cd40f51b5c116af2cad127cf95e474c4bb1cb933960"
+}

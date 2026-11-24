@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/last_range_of_basic",
+  "records": [
+    {
+      "key": "lastRange",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7bc664a43ad712b7edbc469988c548ca183a2ffe7ac98c5ff1a9fd7062f881df"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/replace_subrange_pointer_count_grow",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 7, 8, 9, 10, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d499ee2a4d8386f1af428fc616a7ab6ac0e36aed0d99f4ff00878476e006d92c"
+}

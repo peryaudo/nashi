@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/hash_large_differ_in_middle",
+  "records": [
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35cb1a782fecec02091c6b3131d0a7b19e3da27c4e83f2998110918409091515"
+}

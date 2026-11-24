@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/compile_Deallocator_virtualMemory",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9bbb7ba1f7bf185c93424c0a2bc915f0b2e5d431385025f091d098945bbb7ca0"
+}

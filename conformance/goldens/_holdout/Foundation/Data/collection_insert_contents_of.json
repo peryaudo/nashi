@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/collection_insert_contents_of",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84d16cd5a3ae6f4b4b12f502fac1d7179cff901f2a5faf792ca587617631cdc0"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/base64_data_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b01db22abc2effeb0c0f8b4da1cb3ea357e6d70e2e03ef270b5c114af0c39db4"
+}

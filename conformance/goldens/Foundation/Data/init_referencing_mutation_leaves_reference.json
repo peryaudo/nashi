@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/init_referencing_mutation_leaves_reference",
+  "records": [
+    {
+      "key": "data",
+      "kind": "value",
+      "value": [9, 2, 3, 4]
+    },
+    {
+      "key": "referenceLength",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "referenceFirstByte",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cb6426ecc0400635b434c16f1a9e47dd1a32db63cf83dd6e7cc4b1552089c6d"
+}

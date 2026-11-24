@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/base64_round_trip_line_breaks_ignore_unknown",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d5934b0c0967338b44ed597e52d37eb7a45168314906d88b9a9aa28832e61b6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/replace_subrange_contiguous_data_argument",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 8, 9, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f9722d272cbdbd0dd97c1affcdb335c10af108f782ab92142ca46e61e8d5e7b"
+}

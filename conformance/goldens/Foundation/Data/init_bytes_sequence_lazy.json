@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/init_bytes_sequence_lazy",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [10, 20, 30]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40c91d0a6e9faee4b83a5fcf862d04c71d88f6f358dfd1fa1eb2135372bd5fcf"
+}

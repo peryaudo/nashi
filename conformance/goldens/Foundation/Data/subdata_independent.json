@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/subdata_independent",
+  "records": [
+    {
+      "key": "source",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": [9, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1712fc83321dc539cf4314df340cfdc18cab0ce12e9a50b143b5a5de8f2aa031"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/subscript_index_in_slice",
+  "records": [
+    {
+      "key": "at2",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "at4",
+      "kind": "value",
+      "value": 50
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c37ecb3e3f60335316298fd3aaab1c612ba35e7a87d5efbf258b78e76bfdf8e4"
+}

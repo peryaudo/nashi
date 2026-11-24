@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/subscript_range_set_same_length",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 8, 9, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "667e80a6419b70703bc174ff8557098dfd8e5963eb26404751c2de279e82d1c3"
+}

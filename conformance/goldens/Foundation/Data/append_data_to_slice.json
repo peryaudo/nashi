@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Data/append_data_to_slice",
+  "records": [
+    {
+      "key": "startIndex",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "endIndex",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "slice",
+      "kind": "value",
+      "value": [2, 3, 9, 9]
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5b764f1e3cfa4ccb8eaa1a21bcb1c3bee17806f5e724f8f96d176c9200b7610"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/mutable_bytes_count",
+  "records": [
+    {
+      "key": "byteCounts",
+      "kind": "value",
+      "value": [5, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "979ef36aba4af980c4f0e9791e59a15e200d5c8de36c114563b0db51e5a95dcf"
+}

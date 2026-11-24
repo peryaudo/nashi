@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/init_data_independent_copy",
+  "records": [
+    {
+      "key": "source",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": [9, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e68baa3fc667a26338692aefd65279a22ad554e9c12422b9ed39d306d6b9c69b"
+}

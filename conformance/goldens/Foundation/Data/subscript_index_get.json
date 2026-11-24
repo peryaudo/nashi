@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/subscript_index_get",
+  "records": [
+    {
+      "key": "byte",
+      "kind": "value",
+      "value": 20
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "935b08575aa00ef7b64eb1e74af2e82e321d4da40e8739829cda8af75005b960"
+}

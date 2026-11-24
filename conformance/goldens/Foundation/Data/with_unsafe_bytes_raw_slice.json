@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/with_unsafe_bytes_raw_slice",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [3, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cebd7477d1c1fab8abdacfce181cc3dd26c3661c1c65b2a2520a317a7b7dce88"
+}

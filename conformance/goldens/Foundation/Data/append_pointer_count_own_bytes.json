@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/append_pointer_count_own_bytes",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "651ada54319bd685b1fe2ce83ef1e5215c5d8da7352246c172bdcb42a5958dde"
+}

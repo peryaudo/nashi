@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/span_slice",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50395be5ba34c87799d86ddb27bbf756a60ee0c7460136647548802fb993742f"
+}

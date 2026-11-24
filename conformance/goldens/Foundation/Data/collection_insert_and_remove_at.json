@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/collection_insert_and_remove_at",
+  "records": [
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [2, 3, 4]
+    },
+    {
+      "key": "startIndex",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23ccc91393d897531ed3e09ba5b9083e3ce92bd27e68837af2f749ee473daced"
+}

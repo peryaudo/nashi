@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/compile_withUnsafeBytes_typed",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32c3d0f7c97d6960e859af65f68459ec5d309c1faadbe093e34ed3eecf15cddc"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/init_data_of_slice_start_index",
+  "records": [
+    {
+      "key": "startIndex",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "endIndex",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be535c78402631018483ce3e7ab856826f3a41f4231d9fc88fb5c0f8a2b04271"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/compile_range_of",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ce9b55940b1622ecb9f0f38b0c388ed46a664dcee33c564f43f6b2242d8dc1e"
+}

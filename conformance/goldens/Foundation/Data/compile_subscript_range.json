@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/compile_subscript_range",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b76fbad72da318db92f97367e53183e1d9fa53ad0544fbf59575f8201ff98e2"
+}

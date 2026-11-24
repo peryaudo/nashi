@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/span_large",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 300
+    },
+    {
+      "key": "at299",
+      "kind": "value",
+      "value": 43
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24a15bc3967c45d470384c7997a985ac069d3569dafb91b8a0fab7afe75d0338"
+}

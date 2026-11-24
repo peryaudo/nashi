@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/replace_subrange_contiguous_shrink",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ee12bebf8efbafd68f5443a92325f090495a8e3a2742e040b8acf2fe216f496"
+}

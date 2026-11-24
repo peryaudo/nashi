@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/file_read_mapped_then_mutate",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [9, 2, 3]
+    },
+    {
+      "key": "file",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f81550452c1fa9cd533e5de0a0b04a25531ccaf9cfda0b10631aa74489202e94"
+}

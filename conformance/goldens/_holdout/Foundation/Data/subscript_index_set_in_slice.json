@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/subscript_index_set_in_slice",
+  "records": [
+    {
+      "key": "slice",
+      "kind": "value",
+      "value": [2, 77, 4]
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c931b62388d0221195d5444e9bd083e8755836e46072a749a82cf3dad4d7ee5"
+}

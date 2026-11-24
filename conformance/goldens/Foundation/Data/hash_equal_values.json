@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/hash_equal_values",
+  "records": [
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4bdebedf15a73a73e17b097c4389cc053685b7c68acd317f010eba682bd161d"
+}

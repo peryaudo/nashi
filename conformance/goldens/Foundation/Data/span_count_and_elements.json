@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/span_count_and_elements",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3adea56d98734ca0e0ae9534ca50f7161330989b71e05007df4f5562568c168"
+}

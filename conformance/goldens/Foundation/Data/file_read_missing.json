@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/file_read_missing",
+  "records": [
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 260
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "397b14203cf28ba09b84794bdd5da9608369a8f76f7b5061debe17bdcf6768f8"
+}

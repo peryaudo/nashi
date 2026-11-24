@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/base64_string_line_length_64_line_feed",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4v\nMDEyMzQ1Njc4OTo7"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b909ba2022d96da2b992994e338e53ec22351858cc92b9eae483e94a24efbfc"
+}

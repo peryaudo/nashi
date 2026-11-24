@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/init_bytes_array_all_values",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 256
+    },
+    {
+      "key": "inOrder",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40d6bde7d2b14abc2e6cb6f9ebbb185717f9793136042db96cea2d408f3087b1"
+}

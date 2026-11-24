@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/with_unsafe_bytes_typed_uint16",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [4660, 22136]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2b1cc3eed1c8464324408f95f46f50785e373fd7cc340f1810729c601ca2752"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/range_of_large",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [700, 703]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2520bccacffa7e51231b76ca5597bbe87a2b9044d656d22e79e5fb478c1e5eb"
+}

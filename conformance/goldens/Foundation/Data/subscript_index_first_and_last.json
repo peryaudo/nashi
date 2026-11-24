@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/subscript_index_first_and_last",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 30
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d06b6ce37acb0d2db575692399ae35441822c334e3ae8bf88cf817de2225cf33"
+}

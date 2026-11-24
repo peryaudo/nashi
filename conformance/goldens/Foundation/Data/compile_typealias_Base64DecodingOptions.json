@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/compile_typealias_Base64DecodingOptions",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "741b2e7bb451e02a932b6d7bf4cbc7018129a7183416b77e587ca9765406334a"
+}

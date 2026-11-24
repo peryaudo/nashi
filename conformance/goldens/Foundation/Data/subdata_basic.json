@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/subdata_basic",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dca6bf545fbcabf7f544bdafb923db218e8e877aa796e803d61106a98c7a1e4d"
+}

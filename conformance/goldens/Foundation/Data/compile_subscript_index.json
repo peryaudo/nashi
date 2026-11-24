@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/compile_subscript_index",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8dfbfb2c1eb1232f8f43859462410868f348c4a21f6ab74f637a51ba774b23b"
+}

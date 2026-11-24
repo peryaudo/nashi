@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/init_base64_string_padding_in_middle",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51d7d38696bc779bd4c403f0438ce2689f7fc2a5ef947f20f7542d344165708f"
+}

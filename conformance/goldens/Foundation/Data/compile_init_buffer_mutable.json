@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/compile_init_buffer_mutable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b927fedc3ab8c3379930c9ba3d68f771daadc5d64b85682929ff8197d6f28e89"
+}

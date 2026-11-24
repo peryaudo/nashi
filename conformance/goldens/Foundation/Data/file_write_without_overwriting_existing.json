@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/file_write_without_overwriting_existing",
+  "records": [
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 516
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01fd92dedb441262b8580e1220ff14201920c9ebdf9bd4d1abc19125b9a494b6"
+}

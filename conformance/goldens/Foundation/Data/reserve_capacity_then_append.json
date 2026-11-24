@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/reserve_capacity_then_append",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "startIndex",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "898eb6579d2f89643c649189f4dd98ee23b4774947da893fbb0690cadc4b373a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/enumerate_bytes_large",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "total",
+      "kind": "value",
+      "value": 5000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62a0dd6e2bb45ae1426288081955956da32bee5670f55c7ab7018eabbe10c7ed"
+}

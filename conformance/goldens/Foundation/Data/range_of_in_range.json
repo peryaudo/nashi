@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/range_of_in_range",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [3, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d43d3de5dff57ae275efb953620fb49dcbbd2ac91bd268394396a6e09b2bf30d"
+}

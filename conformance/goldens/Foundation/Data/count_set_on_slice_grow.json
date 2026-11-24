@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Data/count_set_on_slice_grow",
+  "records": [
+    {
+      "key": "startIndex",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "endIndex",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [3, 4, 0, 0]
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c15792e5c43b3d7546e5e68fdb80ce3478a33063f6b92b68d0d609956557990c"
+}

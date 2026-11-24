@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/range_of_anchored_in_range",
+  "records": [
+    {
+      "key": "rangeFrom3",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "from1IsNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67e9782c61395ad56ec25c54036f032f95daa9ff6a9343021146b94bf93560a6"
+}

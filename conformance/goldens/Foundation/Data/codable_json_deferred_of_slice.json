@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/codable_json_deferred_of_slice",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[[3,4]]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e56a048042893567b996d3d2b490416f9652d702ac11fce562134bdbb10490d0"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/equal_large_differ_in_middle",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a33c4755fdf40866c22392d9e84c234e77e34c81f8f3da1a6250756298d241d3"
+}

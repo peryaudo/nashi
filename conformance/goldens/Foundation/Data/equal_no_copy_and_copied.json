@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/equal_no_copy_and_copied",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51afde17a204803ae5ffa2405fed92836ec8611b73df75085d110dc73798962e"
+}

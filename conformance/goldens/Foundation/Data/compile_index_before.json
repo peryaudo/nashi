@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/compile_index_before",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01c00e74c13d98de3484f46a7b079a4858e477f9e8f2d1b460d30d65b208abd3"
+}

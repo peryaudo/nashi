@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/index_before_walk_slice",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [6, 5, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6624a2c8e773bafe7bb011ec0ca00a6f71504960941f41e9b3ee083fd35d2ef6"
+}

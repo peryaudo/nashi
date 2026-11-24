@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/collection_remove_first_twice",
+  "records": [
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [2, 6]
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [3, 4, 5, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58db8d416536c8dd6c1bd668dac757ec2d85adcbdde56b7c5a9f9e69a06d0bba"
+}
