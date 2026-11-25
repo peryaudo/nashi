@@ -143,25 +143,34 @@ The constants [Oc]
 - `withTime`: the time, as `HH:mm:ss` (`withTime_alone_string`,
   `withTime_with_colon_separator`, `withTime_midnight`, `withTime_follows_formatter_zone`;
   see U3).
-- `withTimeZone`: the time zone, as `ZZZZZ` (`withTimeZone_alone_string_gmt`,
-  `withTimeZone_alone_string_offset`, `withTimeZone_absent_leaves_no_designator`; see U1, U4).
+- `withTimeZone`: the time zone, as `ZZZZZ` (`withTimeZone_zero_offset_without_colon`,
+  `withColonSeparatorInTime_leaves_zone`, `withTimeZone_absent_leaves_no_designator`; see U1,
+  U4, and U10 for the option on its own).
 - `withSpaceBetweenDateAndTime`: a space in place of the `T` between date and time
   (`withSpaceBetweenDateAndTime_string`, `withSpaceBetweenDateAndTime_round_trip`,
   `date_from_space_separator_option`).
 - `withDashSeparatorInDate`: a dash between the fields of the date
-  (`formatOptions_example_date_with_dashes`, `withDashSeparatorInDate_absent`,
-  `withDashSeparatorInDate_leaves_time`).
+  (`formatOptions_example_date_with_dashes`, `withDashSeparatorInDate_leaves_time`).
+  `withDashSeparatorInDate_absent` names year, month, and day singly, because `withFullDate`
+  brings the dash with it (see below).
 - `withColonSeparatorInTime`: a colon between the fields of the time
-  (`withTime_with_colon_separator`, `withColonSeparatorInTime_leaves_zone`,
-  `withColonSeparatorInTime_absent_with_date`).
+  (`withTime_with_colon_separator`, `withColonSeparatorInTime_leaves_zone`).
+  `withColonSeparatorInTime_absent_with_date` names `withTime` and `withTimeZone` singly,
+  because `withFullTime` brings both colons with it (see below).
 - `withColonSeparatorInTimeZone`: a colon inside the time zone
   (`withColonSeparatorInTimeZone_with_zone`, `withColonSeparatorInTimeZone_leaves_time`,
   `withColonSeparatorInTimeZone_zero_offset`).
 - `withFullDate`: year, month, and day; said to be the same as naming those three
   (`withFullDate_string`, `withFullDate_parts`, `withFullDate_matches_listed_parts`,
-  `withFullDate_parse`).
+  `withFullDate_parse`). Oracle observation, against the page: the golden of
+  `withFullDate_parts` shows that the option also contains `withDashSeparatorInDate` and does
+  not equal the three listed (see U17). A probe that needs a date without dashes therefore
+  names `withYear`, `withMonth`, and `withDay` and never `withFullDate`.
 - `withFullTime`: hour, minute, and second (`withFullTime_alone_string_gmt`,
-  `withFullTime_parts`, `withFullTime_with_both_colon_separators`; see U2).
+  `withFullTime_parts`, `withFullTime_with_both_colon_separators`; see U2). Oracle
+  observation: the golden of `withFullTime_parts` shows that the option equals `withTime`,
+  `withTimeZone`, and both colon options together. A probe that needs a time or a zone without
+  colons therefore names `withTime` and `withTimeZone` and never `withFullTime`.
 - `withInternetDateTime`: the RFC 3339 form; said to be the same as naming `withFullDate`,
   `withFullTime`, and the three separator options for the date, the time, and the time zone
   (`withInternetDateTime_string_offset`, `withInternetDateTime_parts`,
@@ -178,8 +187,12 @@ U1. How an offset of zero is written. The table of [fo] shows `+00:00` for the i
   RFC 3339 also allows `Z`.
 - `init_default_string_documented_instant` and `formatOptions_example_internet_date_time`
   format the table's instant in GMT: the text ends in `Z` or in `+00:00`.
-- Without the zone's colon option: `withTimeZone_alone_string_gmt` (`Z` or `+0000`); with it:
-  `withColonSeparatorInTimeZone_zero_offset`.
+- Without the zone's colon option: `withTimeZone_zero_offset_without_colon` formats in GMT
+  with `withTime` and `withTimeZone` only (`160000Z` or `160000+0000`), and
+  `withTimeZone_zero_offset_without_colon_after_date` and
+  `withColonSeparatorInTime_absent_with_date` do so after a date. With the colon option:
+  `withColonSeparatorInTimeZone_zero_offset`. `withTimeZone_alone_string_gmt` does not settle
+  this: an option list of `withTimeZone` alone gives the empty string (U10).
 - Whether that form belongs to the zone named GMT or to any zone whose offset is zero at the
   instant: `timeZone_zero_offset_fixed_zone` (a zone made from zero seconds),
   `timeZone_zero_offset_named_zone` (London in winter).
@@ -192,21 +205,25 @@ U2. Whether `withFullTime` writes the time zone. Its page names hour, minute, an
   (a zone nine hours east, so that a designator cannot be mistaken for anything else),
   `withFullTime_parts` (whether the set contains `withTime`, `withTimeZone`, and the colon
   options).
-- Reading text that has no zone with it: `withFullTime_text_without_zone_parse`.
+- Reading text that has no zone with it: `withFullTime_text_without_zone_parse`, whose text
+  has the dashes and colons the options contain and lacks the zone only.
 
 U3. Whether `withTime` alone writes colons. Its page gives the pattern with colons, yet the
   colon is an option of its own, and the table's `160000` has none.
-- `withTime_alone_string` (`160000` or `16:00:00`) beside `withTime_with_colon_separator`;
-  with a date in front: `withTime_after_date_has_t`,
-  `withColonSeparatorInTime_absent_with_date`.
+- `withTime_after_date_has_t` formats with `withFullDate` and `withTime` (the time is
+  `160000` or `16:00:00`), and `withColonSeparatorInTime_absent_with_date` adds the zone;
+  `withTime_with_colon_separator` is the same time with the colon option.
+  `withTime_alone_string` does not settle this: `withTime` alone gives the empty string (U10).
 
 U4. Whether `withTimeZone` alone writes a colon in a non-zero offset. Its page gives `ZZZZZ`,
   the pattern with a colon, yet the colon is an option of its own.
-- `withTimeZone_alone_string_offset` (`+0900` or `+09:00`) beside
-  `withColonSeparatorInTimeZone_with_zone`; `withTimeZone_alone_string_negative_offset` does
-  the same west of GMT; `withColonSeparatorInTime_leaves_zone` and
-  `withColonSeparatorInTimeZone_leaves_time` show that each colon option touches its own part
-  only, or not.
+- `withColonSeparatorInTime_leaves_zone` formats nine hours east of GMT with `withTime`,
+  the time's colon option, and `withTimeZone` (the offset is `+0900` or `+09:00`), and
+  `withTimeZone_after_date_only` does so after a date; `withColonSeparatorInTimeZone_with_zone`
+  is the same with the zone's colon option, and `withColonSeparatorInTimeZone_leaves_time`
+  shows whether that option touches the time. `withTimeZone_alone_string_offset` and
+  `withTimeZone_alone_string_negative_offset` do not settle this: `withTimeZone` alone gives
+  the empty string (U10).
 
 U5. The width of the weekday. [Oc] gives `ee`, two digits; the table of [fo] shows `2016-W24-1`.
 - `formatOptions_example_week_with_weekday` formats the table's Monday: `-1` or `-01`.
@@ -243,7 +260,9 @@ U9. Dates before the Gregorian calendar was introduced, and before year 1.
 U10. Combinations of options that no page describes.
 - One date or time component alone: `withYear_alone_string`, `withMonth_alone_string`,
   `withWeekOfYear_alone_string`, `withDay_alone_string`, `withTime_alone_string`,
-  `withTimeZone_alone_string_gmt`.
+  `withTimeZone_alone_string_gmt`, `withTimeZone_alone_string_offset`,
+  `withTimeZone_alone_string_negative_offset`: the text of that component, or the empty
+  string.
 - A separator option without the component it separates: `withDashSeparatorInDate_alone_string`,
   `withColonSeparatorInTime_alone_string`, `withColonSeparatorInTimeZone_alone_string`,
   `withSpaceBetweenDateAndTime_alone_string`, `withFractionalSeconds_alone_string`; a dash
@@ -271,8 +290,10 @@ U12. `withFractionalSeconds`.
   cut off and reaches the next when rounded.
 - Before the reference date, where the interval is negative:
   `withFractionalSeconds_before_reference_date`.
-- With a time that has no colons, with no time at all:
-  `withFractionalSeconds_time_without_colons`, `withFractionalSeconds_without_time`.
+- With a time that has no colons: `withFractionalSeconds_time_without_colons` (`withFullDate`,
+  `withTime`, `withTimeZone`, and the option, so that neither colon option is present) and
+  `withFractionalSeconds_time_only_without_colons` (`withTime` and the option only). With no
+  time at all: `withFractionalSeconds_without_time`.
 - Whether text and date survive a round trip: `withFractionalSeconds_round_trip`.
 - Without the option, whether the fraction is dropped or rounds the second:
   `string_from_fraction_dropped_without_option` formats .25 and .75 past one second (the same
@@ -325,15 +346,31 @@ U19. What `date(from:)` accepts. [date] says only that the result is `nil` when 
   `date_from_offset_beyond_a_day`, `date_from_zone_name_in_text`,
   `date_from_missing_zone_under_default`, `withTimeZone_text_without_zone_parse`,
   `withColonSeparatorInTimeZone_text_without_colon_parse`. Under options without the zone's
-  colon: `date_from_offset_with_colon_when_options_have_none`,
+  colon (`withYear`, `withMonth`, `withDay`, `withTime`, `withTimeZone`, and text without
+  dashes or colons in date and time, so that the offset is the only thing in question):
+  `date_from_offset_with_colon_when_options_have_none`,
   `date_from_offset_without_colon_matching_options`.
-- Whether the separators must be the ones the options name:
-  `date_from_basic_format_under_default`, `date_from_basic_format_with_matching_options`,
-  `date_from_dashes_when_options_have_none`, `date_from_colons_when_options_have_none`,
-  `withDashSeparatorInDate_text_without_dashes_parse`,
-  `withColonSeparatorInTime_text_without_colons_parse`, `withTime_without_colon_parse`,
-  `withWeekOfYear_without_dash_parse`, `date_from_space_for_t_under_default`,
-  `date_from_t_under_space_separator_option`, `date_from_lowercase_designators`.
+- Whether the separators must be the ones the options name. No probe of this item uses
+  `withFullDate` or `withFullTime` to stand for options without separators, because both
+  contain them (see the constants).
+  - Options with the separator, text without: `date_from_basic_format_under_default`,
+    `withDashSeparatorInDate_text_without_dashes_parse`,
+    `withColonSeparatorInTime_text_without_colons_parse`.
+  - Options without the separator, text without (the form the options write):
+    `date_from_basic_format_with_matching_options` (date, time, and zone),
+    `date_from_basic_date_with_matching_options` (year, month, and day),
+    `date_from_basic_time_with_matching_options` (`withTime`),
+    `withTime_without_colon_parse` (a dashed date and a time without colons),
+    `withWeekOfYear_without_dash_parse`.
+  - Options without the separator, text with it: `date_from_dashes_when_options_have_none`
+    (year, month, and day, dashed text), `date_from_colons_when_options_have_none`
+    (`withFullDate`, `withTime`, and `withTimeZone`, text with colons in the time),
+    `date_from_time_colons_when_options_have_none` (`withTime`, text with colons).
+  - Options with the separator, text with it: `withFullDate_parse`, `date_from_date_only`,
+    `withInternetDateTime_parse`.
+  - The mark between date and time and the case of the letters:
+    `date_from_space_for_t_under_default`, `date_from_t_under_space_separator_option`,
+    `date_from_lowercase_designators`.
 - Text with fewer or more components than the options name:
   `date_from_date_only_under_default`, `date_from_date_only_with_time_in_text`,
   `date_from_missing_seconds_under_default`.
@@ -383,7 +420,8 @@ U21. The conformances, of which [I] lists the names only.
   `coding_round_trip_output`, `coding_round_trip_default_formatter`), whether the class
   archives under secure coding (`secureCoding_supportsSecureCoding`,
   `secureCoding_round_trip`), and whether the archive decodes as another formatter class
-  (`secureCoding_decoding_as_other_class_fails`).
+  (`secureCoding_decoding_as_other_class_fails`, which also records that the archive was
+  made, so that a refusal to decode is not mistaken for a failure to archive).
 - `Equatable`: by identity or by settings. `equal_fresh_formatters` and
   `equal_distinct_with_same_settings` compare two objects with the same settings,
   `equal_distinct_with_other_formatOptions` and `equal_distinct_with_other_timeZone` two that
@@ -394,6 +432,8 @@ U21. The conformances, of which [I] lists the names only.
 - `CustomStringConvertible` and `CustomDebugStringConvertible`: the shape of the text, as
   yes/no facts and not the text itself, which holds an address (`description_shape`,
   `description_matches_string_describing`, `description_differs_between_instances`,
+  `description_differs_between_instances_with_same_settings`, which compares two new
+  formatters so that only an address or other mark of identity can make the texts differ,
   `debugDescription_shape`, `debugDescription_matches_description`,
   `debugDescription_matches_string_reflecting`).
 
@@ -423,7 +463,7 @@ U22. Agreement with the neighbours that claim the same format.
 
 ## Probes
 
-386 probes: 303 public and 83 holdout (21.5%). Every entry of `api-docs` for the area names one
+393 probes: 310 public and 83 holdout (21.1%). Every entry of `api-docs` for the area names one
 of the 35 public compile probes (`compile_*`, PROMPT.md §7.5 item 2) under `compileProbe`: one
 per member, constant, type, and class conformance, and one for the conformances of `Options`.
 A property's compile probe binds a `ReferenceWritableKeyPath` of the documented value type,
@@ -439,10 +479,24 @@ behavior probes (normal, boundary, interaction). Probes are named after the memb
 they are about: `init_*`, `formatOptions_*`, `timeZone_*`, `string_from_*`, `date_from_*`,
 `classString_*` for the type method, `Options_*`, and `with<Name>_*`.
 
-Every holdout probe carries out the statements of one public probe, which a comment at its
-head names, on other instants, time zones, option lists of the same kind, or texts; none
-observes a behavior that no public probe observes. Two of them are compile probes that reach
-the same members through other expressions.
+Every holdout probe has a comment at its head that names one public probe. 81 of them carry
+out the statements of that probe on other instants, time zones, option lists of the same
+kind, or texts. The other two are compile probes, each of which binds in one function what
+several public compile probes bind one by one: the first the five members of the class, its
+superclass, and the conformances `NSCopying` and `NSSecureCoding` (public:
+`compile_class_ISO8601DateFormatter`, the member probes, and the probes of those two
+conformances), the second the 14 constants (public: one `compile_Options_*` probe per
+constant). None observes a behavior that no public probe observes.
+
+The holdout does not reach every item. It has no probe for U11 (the empty option set), U14
+(the zone when none is set), U20, or U22, none for the raw values and parts of the combined
+options of U16 and U17 apart from the probes that take a combined option apart or put one
+together, none for years below 1000 or before year 1 (U8, U9), and of U19 none for minute or
+second 60, week 0 or 53, weekday 0 or 8, ordinal day 0, one-digit or non-ASCII fields, or
+offset forms other than with and without a colon. Of the conformances it has no probe for
+`debugDescription`, the identity of a copy, the `Hashable` probes other than the set of two,
+or decoding as another class, and it has none for the probes that check a change of
+`formatOptions` or `timeZone` on the next call.
 
 Every probe that formats or parses assigns the formatter a time zone by identifier or by
 offset, except the `init_*` probes and the few whose question is the default itself, which

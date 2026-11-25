@@ -6,5 +6,5 @@ func probe_Foundation_ISO8601DateFormatter_withFullTime_text_without_zone_parse(
     let f = ISO8601DateFormatter()
     f.timeZone = TimeZone(identifier: "GMT")!
     f.formatOptions = [.withFullDate, .withFullTime]
-    r.record("date", f.date(from: "20160613T160000")?.timeIntervalSinceReferenceDate)
+    r.record("date", f.date(from: "2016-06-13T16:00:00")?.timeIntervalSinceReferenceDate)
 }
