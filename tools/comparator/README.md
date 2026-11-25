@@ -287,9 +287,9 @@ even then); `FAIL` (the run did not finish, or there is a difference); `PASS`.
   cleared or a file cannot be removed the exit code is 5: the line is removed last, so the probe is
   still quarantined and running the command again carries the discard on, also when the source is
   gone already. It builds, runs, and judges nothing, takes no other option than `--root` with
-  `--oracle-daemon` (the comparator's own tests), and never prints the id, which may be the
-  holdout's. `STATUS.json` is not touched: it counts the probe until the next recorded run
-  replaces the counts of its area. A line of `quarantine.txt` whose probe has no source adds no probe
+  `--oracle-daemon` (the comparator's own tests; either without the other is refused with exit
+  code 2), and never prints the id, which may be the holdout's. `STATUS.json` is not touched: it
+  counts the probe until the next recorded run replaces the counts of its area. A line of `quarantine.txt` whose probe has no source adds no probe
   to any count: the modes and the verification of the judges count the probes that exist.
 
 `--ratchet` and `--gate` write nothing, whatever git tracks, so the merge queue's worktree stays clean

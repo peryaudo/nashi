@@ -310,6 +310,18 @@ class Refusals(Case):
         self.assertIn("--oracle-daemon belongs to --discard", out)
         self.assertEqual((files(self.tree.root), files(self.main)), before)
 
+    def test_another_daemon_is_refused_for_the_tree_of_this_repository(self):
+        """Without --root the tree is this repository's, whose cache only the root worktree's
+        daemon clears: a daemon named for it would leave that cache holding the probe."""
+        self.cached("M/A/p")
+        before = files(self.main)
+        done = subprocess.run([sys.executable, "-B", base.CONFORM, "--discard", "M/A/p", "--oracle-daemon", self.daemon],
+                              stdin=subprocess.DEVNULL, text=True, capture_output=True, timeout=60)
+        self.assertEqual(done.returncode, 2, done.stderr)
+        self.assertIn("--oracle-daemon belongs to --discard with --root", done.stderr)
+        self.assertEqual(done.stdout, "")
+        self.assertEqual(files(self.main), before)
+
 
 class Again(Case):
     def test_a_discard_whose_source_is_gone_already_is_carried_on(self):
