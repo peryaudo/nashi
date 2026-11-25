@@ -53,7 +53,10 @@ exactly the pinned commit, and checks that commit out into `$NASHI_TOOLCHAIN_DIR
 directory names upstream's build scripts expect. A repository that is already at its pin and
 clean is `present` and not fetched again, so a run that was interrupted or that failed for some
 repositories is continued by running again. A checkout at another commit, or with a changed or
-untracked file, fails and is left as it is: move it away and run again. The tool never deletes a
+untracked file, fails and is left as it is: move it away and run again. Only an untracked file
+that the checkout's own tracked `.gitignore` files ignore is let through; replacement refs, the
+user's git configuration and ignore file, `.git/info/exclude`, and index entries marked
+assume-unchanged or skip-worktree do not hide a difference from the pinned commit. The tool never deletes a
 checkout, refuses a directory inside a git worktree, and builds nothing.
 
 `--mirror <dir>` fetches `<dir>/<owner>/<name>.git` in place of

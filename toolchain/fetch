@@ -51,10 +51,17 @@ checkout.
 - a repository with no commit checked out (an earlier run stopped midway): the same, reported
   `completed`; files a stopped checkout left are overwritten;
 - a repository at the pin that records the pinned tag at that commit, with no tracked file
-  changed and no untracked file: `present`, with no network access;
+  changed and no untracked file other than those the tracked .gitignore files of the checkout
+  ignore: `present`, with no network access;
 - a repository at another commit, one whose tag is missing or elsewhere, one with a changed or
-  untracked file: the repository fails; move the directory away and run again;
+  untracked file, one whose index marks an entry assume-unchanged or skip-worktree: the
+  repository fails; move the directory away and run again;
 - anything else (a symbolic link, a file, a directory that is no repository): it fails.
+
+The comparison is with the pinned commit itself and does not depend on git state that could hide
+a difference: replacement refs are not followed, the user's and the system's git configuration,
+ignore file and attributes file are not read (only the transfer from the remote reads the
+configuration), and .git/info/exclude and an untracked .gitignore hide nothing.
 
 One repository failing does not stop the others. A run that was interrupted is continued by
 running again: repositories already `present` are not fetched again. Two runs at once are refused
@@ -98,6 +105,10 @@ ENTRY_KEYS = ("name", "repository", "tag", "commit")
 GIT_OPTIONS = ("-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false", "-c", "advice.detachedHead=false",
                "-c", "submodule.recurse=false", "-c", "fetch.recurseSubmodules=false",
                "-c", "http.lowSpeedLimit=1000", "-c", "http.lowSpeedTime=300")
+# What may not shape the comparison of a checkout with its commit, whatever its own .git/config says.
+NEUTRAL_OPTIONS = ("-c", "core.excludesFile=/dev/null", "-c", "core.attributesFile=/dev/null", "-c", "core.fileMode=true",
+                   "-c", "core.symlinks=true", "-c", "core.autocrlf=false", "-c", "core.ignoreStat=false",
+                   "-c", "core.sparseCheckout=false", "-c", "core.untrackedCache=false")
 
 
 class Failed(Exception):
@@ -228,20 +239,25 @@ def load_pins(path):
 class Git:
     def __init__(self, read_only):
         self.env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-        self.env.update(GIT_TERMINAL_PROMPT="0", GIT_LFS_SKIP_SMUDGE="1", LC_ALL="C")
+        self.env.update(GIT_TERMINAL_PROMPT="0", GIT_LFS_SKIP_SMUDGE="1", LC_ALL="C", GIT_NO_REPLACE_OBJECTS="1")
         if read_only:
             self.env["GIT_OPTIONAL_LOCKS"] = "0"
+        # Only the transfer itself may read the user's and the system's git configuration (a proxy).
+        self.neutral = dict(self.env, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_SYSTEM=os.devnull,
+                            GIT_CONFIG_NOSYSTEM="1", GIT_ATTR_NOSYSTEM="1")
 
-    def run(self, args, cwd=None):
+    def run(self, args, cwd=None, transfer=False):
         try:
-            return subprocess.run(("git",) + GIT_OPTIONS + tuple(args), cwd=cwd, env=self.env,
+            return subprocess.run(("git",) + GIT_OPTIONS + NEUTRAL_OPTIONS + tuple(args), cwd=cwd,
+                                  env=self.env if transfer else self.neutral,
                                   stdin=subprocess.DEVNULL, capture_output=True)
         except FileNotFoundError:
             raise Cannot("cannot run git: it is not installed or not on PATH")
 
-    def at(self, path, *args):
+    def at(self, path, *args, transfer=False):
         """Run git on the repository whose worktree is `path` and nothing else."""
-        return self.run(("--git-dir", os.path.join(path, ".git"), "--work-tree", path) + args, cwd=path)
+        return self.run(("--git-dir", os.path.join(path, ".git"), "--work-tree", path) + args, cwd=path,
+                        transfer=transfer)
 
 
 def said(run):
@@ -289,6 +305,18 @@ def state(git, path):
     raise Failed("is not a usable git repository: %s" % said(head))
 
 
+def fields(run, doing):
+    """The NUL-terminated fields a git command printed; Failed when it did not succeed."""
+    if run.returncode != 0:
+        raise Failed("cannot %s: %s" % (doing, said(run)))
+    return [item for item in run.stdout.split(b"\0") if item]
+
+
+def some(paths):
+    """The first five of a list of paths, for a diagnostic."""
+    return ", ".join(repr(p.decode("utf-8", "replace")) for p in paths[:5]) + (", ..." if len(paths) > 5 else "")
+
+
 def verify_present(git, path, entry, head):
     """Fail unless the checkout at `head` is exactly the pin: commit, recorded tag, no changes."""
     if head != entry["commit"]:
@@ -299,14 +327,25 @@ def verify_present(git, path, entry, head):
     if tag.returncode != 0 or recorded != entry["commit"]:
         raise Failed("does not record the tag %s at the pinned commit (%s); move the directory away and run "
                      "toolchain/fetch" % (entry["tag"], recorded if tag.returncode == 0 else "the tag is missing"))
-    status = git.at(path, "status", "--porcelain=v1", "-z", "--untracked-files=all", "--ignore-submodules=none")
+    index = fields(git.at(path, "ls-files", "-v", "-z"), "read its index")
+    hidden = [item[2:] for item in index if item[:1].islower() or item[:1] == b"S"]
+    if hidden:
+        raise Failed("has %d index entr%s marked assume-unchanged or skip-worktree, which hide changes (%s); move the "
+                     "directory away and run toolchain/fetch" % (len(hidden), "y" if len(hidden) == 1 else "ies", some(hidden)))
+    status = git.at(path, "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=no",
+                    "--ignore-submodules=none")
     if status.returncode != 0:
         raise Failed("cannot be compared with its commit: %s" % said(status))
-    changed = [item[3:].decode("utf-8", "replace") for item in status.stdout.split(b"\0") if item]
+    changed = [item[3:] for item in status.stdout.split(b"\0") if item]
+    # Untracked files, by the checkout's own tracked .gitignore files and by nothing else: not by
+    # .git/info/exclude, not by the user's ignore file, not by an untracked .gitignore.
+    others = fields(git.at(path, "ls-files", "--others", "-z"), "list its untracked files")
+    kept = set(fields(git.at(path, "ls-files", "--others", "-z", "--exclude-per-directory=.gitignore"),
+                      "list its untracked files"))
+    changed += [item for item in others if item in kept or os.path.basename(item.rstrip(b"/")) == b".gitignore"]
     if changed:
-        raise Failed("is dirty: %d changed or untracked path%s (%s%s)" % (
-            len(changed), "" if len(changed) == 1 else "s", ", ".join(repr(p) for p in changed[:5]),
-            ", ..." if len(changed) > 5 else ""))
+        raise Failed("is dirty: %d changed or untracked path%s (%s)" % (
+            len(changed), "" if len(changed) == 1 else "s", some(changed)))
 
 
 def remote_of(entry, mirror):
@@ -333,7 +372,8 @@ def fetch_one(git, path, entry, mirror):
         need(git.run(("init", "--quiet", path)), "create the repository")
     ref = "refs/tags/" + entry["tag"]
     remote = remote_of(entry, mirror)
-    need(git.at(path, "fetch", "--quiet", "--depth", "1", "--no-tags", "--force", remote, "+%s:%s" % (ref, ref)),
+    need(git.at(path, "fetch", "--quiet", "--depth", "1", "--no-tags", "--force", remote, "+%s:%s" % (ref, ref),
+                transfer=True),
          "fetch the tag %s of %s" % (entry["tag"], remote))
     got = need(git.at(path, "rev-parse", "--verify", ref + "^{commit}"), "read the fetched tag")
     if got != entry["commit"]:
