@@ -28,6 +28,12 @@ Usage:
       (a) every probe has the golden of three agreeing runs on the Mac, (b) what each of ten
       kinds of broken implementation makes the passing probes record is FAIL, (c) a broken
       probe is a ratchet violation. Exits 0 only if all three hold. Writes nothing.
+  tools/conform --discard <Module>/<Area>/<name>
+      Discard one quarantined probe (PROMPT.md §2.3 item 3, §7.6 step 5): remove what the
+      oracle cache holds for it, its source, and its line of conformance/quarantine.txt.
+      Refused with exit code 2, and nothing is changed, for a probe that is not quarantined,
+      that has a golden, or that is listed as passing. Builds and runs nothing, judges nothing,
+      and leaves STATUS.json to the next recorded run. With --root it needs --oracle-daemon.
   tools/conform --selftest
       Run the comparator's own tests, those of the Linux probe runner, and those of the
       verification of the judges.
@@ -42,7 +48,8 @@ Results are PASS, FAIL, NO_GOLDEN, QUARANTINED, TRAP. Holdout probes are reporte
 per area (§7.4). Exit codes: 0 everything judged passes, 1 something does not, 2 the request or
 the conformance tree is unusable, 3 the probes could not be built or run (the build daemon, the
 host, or the runner itself failed), which is a verdict on no probe, 4 the verification of the
-judges could not be carried out, which is a verdict on no judge. Formats and rules:
+judges could not be carried out, which is a verdict on no judge, 5 a discard that was not refused
+could not be carried through (running it again carries it on). Formats and rules:
 tools/comparator/README.md.
 """
 import argparse
@@ -162,6 +169,66 @@ def record_is_tracked(root):
     return bool(tracked.stdout)
 
 
+DISCARD_FAILED = 5
+FORGET_TIMEOUT = 600
+
+
+def oracle_daemon():
+    """harness/oracle-daemon of the root worktree, whose cache is the one every worktree's
+    oracle runs are settled from (harness/oracle-request finds it the same way)."""
+    try:
+        done = subprocess.run(["git", "-C", HERE, "rev-parse", "--path-format=absolute", "--git-common-dir"],
+                              stdin=subprocess.DEVNULL, text=True, capture_output=True)
+    except OSError as error:
+        raise judge.ConformError("git could not be run to find the root worktree and its oracle cache (%s)" % error.strerror)
+    if done.returncode != 0 or not done.stdout.strip():
+        raise judge.ConformError("git could not name the root worktree, whose oracle cache a discard clears (git rev-parse exited with status %d)"
+                                 % done.returncode)
+    return os.path.join(os.path.dirname(done.stdout.rstrip("\n")), "harness", "oracle-daemon")
+
+
+def forgetter(daemon):
+    """What judge.discard calls to have the owner of the oracle cache remove a probe's entries."""
+    def forget(probe_id):
+        try:
+            done = subprocess.run([sys.executable, "-B", daemon, "--forget", probe_id], stdin=subprocess.DEVNULL, capture_output=True, timeout=FORGET_TIMEOUT)
+        except subprocess.TimeoutExpired:
+            raise judge.DiscardFailed("harness/oracle-daemon --forget did not end within %d seconds; nothing of the tree was changed" % FORGET_TIMEOUT)
+        except OSError as error:
+            raise judge.DiscardFailed("harness/oracle-daemon --forget could not be started (%s); nothing of the tree was changed" % error.strerror)
+        said = " ".join(done.stderr.decode("utf-8", "replace").split())[-500:]
+        if done.returncode != 0:
+            raise judge.DiscardFailed("harness/oracle-daemon --forget ended with status %d, so nothing of the tree was changed: %s" % (done.returncode, said))
+        try:
+            count = json.loads(done.stdout.decode("utf-8"))["forgotten"]
+        except (ValueError, KeyError, TypeError):
+            count = None
+        if type(count) is not int or count < 0:
+            raise judge.DiscardFailed("harness/oracle-daemon --forget did not say how many cache entries it removed, so nothing of the tree was changed")
+        return count
+    return forget
+
+
+def discard(args):
+    """The --discard command. Returns its exit code."""
+    if args.root is not None and args.oracle_daemon is None:
+        raise judge.ConformError("--discard with --root needs --oracle-daemon: which oracle cache serves another tree cannot be told")
+    daemon = os.path.abspath(args.oracle_daemon) if args.oracle_daemon is not None else oracle_daemon()
+    if not os.path.isfile(daemon):
+        raise judge.ConformError("there is no oracle daemon at %s, so the oracle cache cannot be cleared of the probe" % daemon)
+    root = os.path.abspath(args.root) if args.root else os.path.dirname(HERE)
+    try:
+        done = judge.discard(root, args.discard, forgetter(daemon))
+    except judge.DiscardFailed as error:
+        print("conform: %s" % one_line(error), file=sys.stderr)
+        return DISCARD_FAILED
+    print("conform: the quarantined probe is discarded: %s, its line of %s is removed, and the oracle cache held %d %s of it; "
+          "STATUS.json counts it until the next recorded run"
+          % ("its source is removed" if done["source"] else "its source was gone already", "/".join(judge.QUARANTINE_FILE),
+             done["cache"], "entry" if done["cache"] == 1 else "entries"))
+    return 0
+
+
 def run_probes(root, args, mode):
     """Has the Linux probe runner write fresh results for what is about to be judged. Returns
     (the session whose results to judge, None), or (None, the refusal) when tools/gen-registry
@@ -191,6 +258,8 @@ def main():
     parser.add_argument("--baseline", action="store_true", help="with --gate: the gate of PROMPT_AMENDMENTS item 24")
     parser.add_argument("--verify-judges", action="store_true", help="the verification of the judges (PROMPT.md §9.1 M1)")
     parser.add_argument("--selftest", action="store_true")
+    parser.add_argument("--discard", metavar="PROBE", help="discard one quarantined probe (PROMPT.md §7.6 step 5)")
+    parser.add_argument("--oracle-daemon", help="with --discard --root: the oracle daemon whose cache holds that tree's runs; the comparator's own tests use this")
     parser.add_argument("--results", help="directory of Linux result documents (default: .build/conform/results)")
     parser.add_argument("--root", help="judge another tree; the comparator's own tests use this")
     parser.add_argument("--no-write", action="store_true")
@@ -205,6 +274,21 @@ def main():
         parser.error("--verify-judges verifies the judges on every probe of both sets; it takes no --filter, --holdout, or --baseline")
     if args.record and (args.ratchet or args.gate or args.verify_judges or args.selftest or args.no_write or args.results is not None):
         parser.error("--record belongs to a plain run that writes: not with --ratchet, --gate, --verify-judges, --selftest, --no-write, or --results")
+    if args.oracle_daemon is not None and args.discard is None:
+        parser.error("--oracle-daemon belongs to --discard")
+    if args.discard is not None:
+        others = [name for name in ("filter", "results") if getattr(args, name) is not None]
+        others += [name for name in ("holdout", "ratchet", "gate", "baseline", "verify_judges", "selftest", "no_write", "record", "verbose", "json") if getattr(args, name)]
+        if others:
+            parser.error("--discard takes one probe id and, for another tree, --root and --oracle-daemon; not --%s" % others[0].replace("_", "-"))
+        try:
+            return discard(args)
+        except judge.ConformError as error:
+            print("conform: %s" % one_line(error), file=sys.stderr)
+            return 2
+        except OSError as error:
+            print("conform: the conformance tree cannot be read or written: %s" % error.strerror, file=sys.stderr)
+            return 2
     if args.selftest:
         return 1 if selftest() else 0
     mode = "ratchet" if args.ratchet else "gate" if args.gate else "verify" if args.verify_judges else "plain"

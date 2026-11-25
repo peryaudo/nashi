@@ -1,0 +1,458 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Tests of `tools/conform --discard` and of `harness/oracle-daemon --forget`, which it runs: what
+a discard removes, what it leaves, each refusal, and a discard that is run again. Every test
+works on a small conformance tree and on a copy of the daemon beside a cache of its own, in
+temporary directories; the cache of this repository is never touched."""
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(REPO, "conformance", "verification"))
+import judge  # noqa: E402
+import test_conform as base  # noqa: E402
+import verify  # noqa: E402
+
+PUBLIC, HOLDOUT = judge.PUBLIC, judge.HOLDOUT
+SECRET = "holdout_only_name"
+NOTE = " oracle: 3 runs did not agree\n"
+NOT_QUARANTINED = "the probe is not discarded: conformance/quarantine.txt does not list it"
+HAS_GOLDEN = "the probe is not discarded: a golden is there under its id"
+LISTED = "the probe is not discarded: it is listed as passing"
+
+
+def files(root):
+    """Every entry below `root`: the bytes of a file, the target of a link, None for a directory."""
+    found = {}
+    for directory, directories, names in os.walk(root):
+        for name in directories + names:
+            path = os.path.join(directory, name)
+            relative = os.path.relpath(path, root)
+            if os.path.islink(path):
+                found[relative] = "-> " + os.readlink(path)
+            elif os.path.isdir(path):
+                found[relative] = None
+            elif not os.path.isfile(path):
+                found[relative] = "not a regular file"
+            else:
+                with open(path, "rb") as f:
+                    found[relative] = f.read()
+    return found
+
+
+class Case(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.tree = base.Tree(os.path.join(directory.name, "tree"))
+        os.makedirs(self.tree.results)
+        # The root worktree as the daemon sees it: itself, the run it takes its readers from, a cache.
+        self.main = os.path.join(directory.name, "main")
+        for relative in ("harness/oracle-daemon", "oracle/OracleHost/run.py"):
+            os.makedirs(os.path.dirname(os.path.join(self.main, relative)), exist_ok=True)
+            shutil.copy(os.path.join(REPO, relative), os.path.join(self.main, relative))
+        self.daemon = os.path.join(self.main, "harness", "oracle-daemon")
+        self.cache = os.path.join(self.main, "oracle", "cache")
+        self.entries = 0
+
+    def cached(self, probe_id, holdout=False, status="quarantined", source="// some source\n"):
+        """A cache entry as oracle/README.md ("Cache") states it; returns its path below the cache."""
+        self.entries += 1
+        digest, environment = hashlib.sha256(source.encode()).hexdigest(), "%064x" % self.entries
+        key = hashlib.sha256(json.dumps([1, probe_id, digest, environment]).encode()).hexdigest()
+        relative = os.path.join(*(("conformance", "goldens", "_holdout") if holdout else ("results",)) + (key + ".json",))
+        os.makedirs(os.path.dirname(os.path.join(self.cache, relative)), exist_ok=True)
+        with open(os.path.join(self.cache, relative), "w") as f:
+            json.dump({"cache": 1, "detail": "", "document": None, "holdout": holdout, "id": probe_id, "oracle_env_sha256": environment,
+                       "screenshots": [], "source_sha256": digest, "status": status}, f)
+        return relative
+
+    def quarantined(self, probe_id, kind=PUBLIC):
+        """A probe as the oracle leaves one whose three runs differed: a source, a line, no golden."""
+        self.tree.probe(probe_id, kind, golden=None, actual=1)
+        path = self.tree.path(*judge.QUARANTINE_FILE)
+        with open(path, "a") as f:
+            f.write(probe_id + NOTE)
+
+    def discard(self, probe_id, *more, named=False):
+        """Runs the command. It never names the probe; `named` is for a diagnostic of the public
+        quarantine list, which every mode prints with the word of the line."""
+        code, out = self.tree.conform("--discard", probe_id, "--oracle-daemon", self.daemon, *more)
+        if not named:
+            self.assertNotIn(probe_id, out)
+        return code, out
+
+    def forget(self, *arguments):
+        done = subprocess.run([sys.executable, "-B", self.daemon] + list(arguments), text=True, capture_output=True, timeout=60)
+        self.assertNotIn("Traceback", done.stderr)
+        return done.returncode, done.stdout, done.stderr
+
+    def refused(self, probe_id, expect, code=2, named=False):
+        """The discard ends with `code`, says `expect`, and leaves the tree and the cache as they were."""
+        before = files(self.tree.root), files(self.main)
+        status, out = self.discard(probe_id, named=named)
+        self.assertEqual(status, code, out)
+        self.assertIn(expect, out)
+        self.assertNotIn(SECRET, out)
+        self.assertEqual((files(self.tree.root), files(self.main)), before)
+
+    def mac_runs(self):
+        return verify.mac_runs(verify.Tree(self.tree.root, self.tree.results))
+
+
+class Discard(Case):
+    def test_it_removes_the_source_the_line_and_the_cache_entries_and_nothing_else(self):
+        self.tree.probe("M/A/passes")
+        self.tree.probe("M/B/held", HOLDOUT)
+        self.quarantined("M/A/p")
+        self.quarantined("M/A/p2")
+        self.tree.listing(PUBLIC, ["M/A/passes"])
+        self.tree.write(self.tree.path(*judge.STATUS_FILE), "left alone\n")
+        mine = [self.cached("M/A/p"), self.cached("M/A/p", source="// an earlier source\n"), self.cached("M/A/p", status="build_error")]
+        others = [self.cached("M/A/p2"), self.cached("M/A/passes", status="golden"), self.cached("M/B/held", holdout=True)]
+        before = files(self.tree.root), files(self.main)
+        code, out = self.discard("M/A/p")
+        self.assertEqual((code, out), (0, "conform: the quarantined probe is discarded: its source is removed, its line of conformance/quarantine.txt "
+                                          "is removed, and the oracle cache held 3 entries of it; STATUS.json counts it until the next recorded run\n"))
+        expected = dict(before[0])
+        del expected[os.path.join("conformance", "probes", "M", "A", "p.swift")]
+        expected[os.path.join("conformance", "quarantine.txt")] = ("M/A/p2" + NOTE).encode()
+        self.assertEqual(files(self.tree.root), expected)
+        cache = dict(before[1])
+        for relative in mine:
+            del cache[os.path.join("oracle", "cache", relative)]
+        self.assertEqual(files(self.main), cache)
+        self.assertEqual(sorted(os.path.join("oracle", "cache", relative) in cache for relative in others), [True] * 3)
+
+    def test_only_the_line_of_the_probe_leaves_the_list(self):
+        for probe_id in ("M/A/p", "M/A/p2", "N/A/p"):
+            self.tree.probe(probe_id, golden=None)
+        text = "# M/A/p was here\n\nM/A/p2 note M/A/p\n  M/A/p\toracle: 3 runs did not agree # M/A/p\r\nN/A/p\nM/A/P"
+        with open(self.tree.path(*judge.QUARANTINE_FILE), "w", newline="") as f:
+            f.write(text)
+        self.assertEqual(self.discard("M/A/p")[0], 0)
+        with open(self.tree.path(*judge.QUARANTINE_FILE), newline="") as f:
+            self.assertEqual(f.read(), "# M/A/p was here\n\nM/A/p2 note M/A/p\nN/A/p\nM/A/P")
+        self.assertEqual(judge.discover(self.tree.root, PUBLIC), ["M/A/p2", "N/A/p"])
+
+    def test_the_last_line_leaves_an_empty_list_and_the_last_probe_no_directory(self):
+        self.quarantined("M/A/p")
+        self.quarantined("M/B/q")
+        self.tree.probe("N/A/other")
+        self.assertEqual(self.discard("M/A/p")[0], 0)
+        self.assertFalse(os.path.lexists(self.tree.path("conformance", "probes", "M", "A")))
+        self.assertTrue(os.path.isdir(self.tree.path("conformance", "probes", "M", "B")))
+        self.assertEqual(self.discard("M/B/q")[0], 0)
+        self.assertFalse(os.path.lexists(self.tree.path("conformance", "probes", "M")))
+        self.assertTrue(os.path.isdir(self.tree.path("conformance", "probes")))
+        self.assertEqual(self.tree.read(*judge.QUARANTINE_FILE), "")
+        self.assertEqual(self.tree.conform("--no-write"), (0, "N/A: public 1/1 PASS\nconform: 1/1 PASS\n"))
+
+    def test_a_holdout_probe_is_discarded_and_never_named(self):
+        self.tree.probe("M/A/p")
+        self.tree.probe("M/A/kept", HOLDOUT)
+        self.quarantined("M/A/" + SECRET, HOLDOUT)
+        held = self.cached("M/A/" + SECRET, holdout=True)
+        kept = self.cached("M/A/kept", holdout=True)
+        code, out = self.discard("M/A/" + SECRET)
+        self.assertEqual(code, 0, out)
+        self.assertNotIn(SECRET, out)
+        self.assertFalse(os.path.lexists(self.tree.source("M/A/" + SECRET, HOLDOUT)))
+        self.assertTrue(os.path.isfile(self.tree.source("M/A/kept", HOLDOUT)))
+        self.assertEqual(self.tree.read(*judge.QUARANTINE_FILE), "")
+        self.assertEqual((os.path.lexists(os.path.join(self.cache, held)), os.path.lexists(os.path.join(self.cache, kept))), (False, True))
+
+    def test_verification_a_holds_once_the_quarantined_probe_is_discarded(self):
+        self.tree.probe("M/A/agrees")
+        self.tree.probe("M/A/held", HOLDOUT)
+        self.quarantined("M/A/p")
+        check = self.mac_runs()
+        self.assertFalse(check["holds"])
+        self.assertEqual(check["problems"], ["1 public and 0 holdout probes are quarantined, because their three runs did not agree: M/A/p"])
+        self.assertEqual(self.discard("M/A/p")[0], 0)
+        check = self.mac_runs()
+        self.assertEqual((check["holds"], check["problems"]), (True, []))
+        self.assertEqual(check["summary"], "1 public and 1 holdout probes have the golden of three agreeing runs, of 1 public and 1 holdout")
+
+    def test_verification_a_counts_only_probes_that_exist(self):
+        self.tree.probe("M/A/agrees")
+        self.tree.probe("M/A/held", HOLDOUT)
+        self.tree.quarantine("M/A/gone", "M/Gone/" + SECRET)
+        check = self.mac_runs()
+        self.assertEqual((check["holds"], check["problems"]), (True, []))
+        self.assertEqual(check["summary"], "1 public and 1 holdout probes have the golden of three agreeing runs, of 1 public and 1 holdout")
+        # A line does not hide a probe that is there: that one is still counted, and (a) fails on it.
+        self.tree.probe("M/A/gone", golden=None)
+        self.assertFalse(self.mac_runs()["holds"])
+
+
+class Refusals(Case):
+    def setUp(self):
+        Case.setUp(self)
+        self.tree.probe("M/A/passes")
+        self.tree.probe("M/A/held", HOLDOUT)
+        self.quarantined("M/A/other")
+        self.cached("M/A/p")
+        self.cached("M/A/" + SECRET, holdout=True)
+
+    def test_a_probe_that_is_not_quarantined(self):
+        self.tree.probe("M/A/p", golden=None)
+        self.tree.probe("M/A/" + SECRET, HOLDOUT, golden=None)
+        self.refused("M/A/p", NOT_QUARANTINED)
+        self.refused("M/A/" + SECRET, NOT_QUARANTINED)
+        self.refused("M/A/nowhere", NOT_QUARANTINED)
+        # Neither a note, a comment, nor an id that only starts like it is a line of the probe.
+        with open(self.tree.path(*judge.QUARANTINE_FILE), "a") as f:
+            f.write("M/A/p2 M/A/p\n# M/A/p\nM/A/P\n")
+        self.refused("M/A/p", NOT_QUARANTINED)
+
+    def test_a_tree_without_a_quarantine_list(self):
+        self.tree.probe("M/A/p", golden=None)
+        os.remove(self.tree.path(*judge.QUARANTINE_FILE))
+        self.refused("M/A/p", NOT_QUARANTINED)
+
+    def test_a_probe_that_has_a_golden(self):
+        self.quarantined("M/A/p")
+        self.tree.document(self.tree.golden_path("M/A/p"), "M/A/p", records=base.records())
+        self.refused("M/A/p", HAS_GOLDEN)
+        # A golden of an older source is NO_GOLDEN to the judge and still a golden to a discard.
+        self.tree.write(self.tree.source("M/A/p"), "// rewritten\n")
+        self.assertEqual(judge.examine(self.tree.root, PUBLIC, "M/A/p", set(), self.tree.results)[0], "NO_GOLDEN")
+        self.refused("M/A/p", HAS_GOLDEN)
+
+    def test_a_holdout_probe_that_has_a_golden(self):
+        self.quarantined("M/A/" + SECRET, HOLDOUT)
+        self.tree.document(self.tree.golden_path("M/A/" + SECRET, HOLDOUT), "M/A/" + SECRET, HOLDOUT, records=base.records())
+        self.refused("M/A/" + SECRET, HAS_GOLDEN)
+
+    def test_a_golden_under_the_id_in_the_other_set(self):
+        self.quarantined("M/A/p")
+        self.tree.write(self.tree.golden_path("M/A/p", HOLDOUT), "{}")
+        self.refused("M/A/p", HAS_GOLDEN)
+
+    def test_anything_at_the_path_of_the_golden(self):
+        self.quarantined("M/A/p")
+        golden = self.tree.golden_path("M/A/p")
+        for make in (lambda: os.symlink("nowhere", golden), lambda: os.mkdir(golden), lambda: self.tree.write(golden, ""),
+                     lambda: self.tree.write(golden[:-len("p.json")] + "P.JSON", "{}")):
+            with self.subTest(made=len(os.listdir(os.path.dirname(golden)))):
+                before = set(os.listdir(os.path.dirname(golden)))
+                make()
+                self.refused("M/A/p", HAS_GOLDEN)
+                for name in set(os.listdir(os.path.dirname(golden))) - before:
+                    path = os.path.join(os.path.dirname(golden), name)
+                    os.rmdir(path) if os.path.isdir(path) and not os.path.islink(path) else os.remove(path)
+        self.assertEqual(self.discard("M/A/p")[0], 0)
+
+    def test_a_probe_listed_as_passing(self):
+        self.quarantined("M/A/p")
+        self.quarantined("M/A/" + SECRET, HOLDOUT)
+        self.tree.listing(PUBLIC, ["M/A/p", "M/A/passes"])
+        self.refused("M/A/p", LISTED)
+        self.tree.listing(PUBLIC, ["M/A/passes"])
+        self.tree.listing(HOLDOUT, ["M/A/" + SECRET])
+        self.refused("M/A/" + SECRET, LISTED)
+        # In the list of the other set too: the id passed there once, whatever set holds it now.
+        self.tree.listing(HOLDOUT, ["M/A/p"])
+        self.refused("M/A/p", LISTED)
+        self.tree.listing(HOLDOUT, ["M/A/held"])
+        self.assertEqual(self.discard("M/A/p")[0], 0)
+
+    def test_a_tree_that_cannot_be_judged(self):
+        self.quarantined("M/A/p")
+        self.tree.write(self.tree.source("M/A/p", HOLDOUT), "// twice\n")
+        self.refused("M/A/p", "its id exists in both the public set and the holdout")
+        os.remove(self.tree.source("M/A/p", HOLDOUT))
+        os.symlink("p.swift", self.tree.source("M/A/link"))
+        self.refused("M/A/p", "is a symbolic link")
+        os.remove(self.tree.source("M/A/link"))
+        self.tree.listing(PUBLIC, ["not an id"])
+        self.refused("M/A/p", "conformance/PASSING.txt:1:")
+        self.tree.listing(PUBLIC, [])
+        with open(self.tree.path(*judge.QUARANTINE_FILE), "a") as f:
+            f.write("M/A/p again\n")
+        self.refused("M/A/p", "conformance/quarantine.txt:3: 'M/A/p' is listed twice", named=True)
+
+    def test_a_request_that_is_not_one_probe_id(self):
+        self.quarantined("M/A/p")
+        for bad in ("M/A", "M/A/", "M/A/p/q", "M/A/p.swift", "../A/p", "M/A/p\n", "", "M/A/*", "_holdout/A/p"):
+            with self.subTest(bad=bad):
+                before = files(self.tree.root), files(self.main)
+                code, out = self.tree.conform("--discard", bad, "--oracle-daemon", self.daemon)
+                self.assertEqual(code, 2, out)
+                self.assertIn("--discard takes one probe id <Module>/<Area>/<name>", out)
+                self.assertEqual((files(self.tree.root), files(self.main)), before)
+
+    def test_no_other_mode_goes_with_it(self):
+        self.quarantined("M/A/p")
+        before = files(self.tree.root), files(self.main)
+        for more in (("--filter", "M/A"), ("--holdout",), ("--ratchet",), ("--gate",), ("--baseline",), ("--verify-judges",), ("--selftest",),
+                     ("--no-write",), ("--record",), ("--json",), ("--verbose",), ("--results", self.tree.results)):
+            with self.subTest(more=more):
+                code, out = self.discard("M/A/p", *more)
+                self.assertEqual(code, 2, out)
+                self.assertIn("--discard takes one probe id", out)
+        code, out = self.tree.conform("--discard", "M/A/p")
+        self.assertEqual(code, 2, out)
+        self.assertIn("--discard with --root needs --oracle-daemon", out)
+        code, out = self.tree.conform("--discard", "M/A/p", "--oracle-daemon", os.path.join(self.main, "nowhere"))
+        self.assertEqual(code, 2, out)
+        self.assertIn("there is no oracle daemon at", out)
+        code, out = self.tree.conform("--no-write", "--oracle-daemon", self.daemon)
+        self.assertEqual(code, 2, out)
+        self.assertIn("--oracle-daemon belongs to --discard", out)
+        self.assertEqual((files(self.tree.root), files(self.main)), before)
+
+
+class Again(Case):
+    def test_a_discard_whose_source_is_gone_already_is_carried_on(self):
+        self.tree.probe("M/A/passes")
+        self.quarantined("M/A/p")
+        self.quarantined("M/A/other")
+        os.remove(self.tree.source("M/A/p"))
+        code, out = self.discard("M/A/p")
+        self.assertEqual(code, 0, out)
+        self.assertIn("its source was gone already", out)
+        self.assertIn("the oracle cache held 0 entries of it", out)
+        self.assertEqual(self.tree.read(*judge.QUARANTINE_FILE), "M/A/other" + NOTE)
+        # Carried through, it is no longer a discard of a quarantined probe.
+        self.refused("M/A/p", NOT_QUARANTINED)
+
+    def test_a_cache_that_cannot_be_cleared_stops_it_before_the_tree_changes(self):
+        self.quarantined("M/A/p")
+        self.cached("M/A/p")
+        broken = os.path.join(self.cache, "results", "0" * 64 + ".json")
+        with open(broken, "w") as f:
+            f.write("{")
+        self.refused("M/A/p", "harness/oracle-daemon --forget ended with status 1, so nothing of the tree was changed", code=5)
+        os.remove(broken)
+        code, out = self.discard("M/A/p")
+        self.assertEqual(code, 0, out)
+        self.assertIn("the oracle cache held 1 entry of it", out)
+        self.assertEqual(os.listdir(os.path.join(self.cache, "results")), [])
+
+    def test_a_daemon_that_does_not_answer_as_agreed_stops_it(self):
+        self.quarantined("M/A/p")
+        for script, expect in (("print('{}')", "did not say how many cache entries it removed"),
+                               ("print('{\"forgotten\": true}')", "did not say how many cache entries it removed"),
+                               ("print('{\"forgotten\": -1}')", "did not say how many cache entries it removed"),
+                               ("print('[3]')", "did not say how many cache entries it removed"),
+                               ("import sys; print('{\"forgotten\": 0}'); sys.exit(3)", "ended with status 3")):
+            with self.subTest(script=script):
+                with open(self.daemon, "w") as f:
+                    f.write(script + "\n")
+                self.refused("M/A/p", expect, code=5)
+
+    def test_a_source_that_cannot_be_removed_leaves_the_probe_quarantined(self):
+        if os.geteuid() == 0:
+            self.skipTest("root removes entries of a directory it may not write")
+        self.quarantined("M/A/p")
+        self.cached("M/A/p")
+        area = os.path.dirname(self.tree.source("M/A/p"))
+        os.chmod(area, 0o555)
+        self.addCleanup(lambda: os.path.isdir(area) and os.chmod(area, 0o755))
+        code, out = self.discard("M/A/p")
+        self.assertEqual(code, 5, out)
+        self.assertIn("the discard stopped half-way (Permission denied); the probe is still quarantined", out)
+        self.assertEqual(self.tree.read(*judge.QUARANTINE_FILE), "M/A/p" + NOTE)
+        self.assertTrue(os.path.isfile(self.tree.source("M/A/p")))
+        os.chmod(area, 0o755)
+        code, out = self.discard("M/A/p")
+        self.assertEqual(code, 0, out)
+        self.assertIn("its source is removed", out)
+        self.assertIn("the oracle cache held 0 entries of it", out)
+        self.assertEqual(self.tree.read(*judge.QUARANTINE_FILE), "")
+
+
+class Forget(Case):
+    def test_it_removes_the_entries_of_the_probe_in_both_sets_and_no_other(self):
+        mine = [self.cached("M/A/p"), self.cached("M/A/p", source="// older\n", status="timeout"), self.cached("M/A/p", holdout=True)]
+        others = [self.cached("M/A/p2"), self.cached("M/A/P"), self.cached("N/A/p", holdout=True)]
+        unfinished = os.path.join(self.cache, "results", "0" * 64 + ".json.123.tmp")
+        with open(unfinished, "w") as f:
+            f.write('{"id": "M/A/p"')
+        self.assertEqual(self.forget("--forget", "M/A/p"), (0, '{"forgotten": 3}\n', ""))
+        self.assertEqual([os.path.lexists(os.path.join(self.cache, relative)) for relative in mine + others], [False] * 3 + [True] * 3)
+        self.assertTrue(os.path.isfile(unfinished))
+        self.assertEqual(self.forget("--forget", "M/A/p"), (0, '{"forgotten": 0}\n', ""))
+
+    def test_no_cache_holds_nothing(self):
+        self.assertEqual(self.forget("--forget", "M/A/p"), (0, '{"forgotten": 0}\n', ""))
+        self.assertFalse(os.path.lexists(self.cache))
+
+    def test_an_entry_that_cannot_say_whose_it_is_stops_it_and_nothing_is_removed(self):
+        results = os.path.join(self.cache, "results")
+        name = "f" * 64 + ".json"
+        for make, expect in ((lambda path: self.tree.write(path, "{"), "is not JSON"),
+                             (lambda path: self.tree.write(path, "[]"), "does not say which probe it is of"),
+                             (lambda path: self.tree.write(path, '{"id": 3}'), "does not say which probe it is of"),
+                             (lambda path: self.tree.write(path, '{"id": "M/A/p", "id": "M/A/q"}'), "states the key 'id' twice"),
+                             (lambda path: os.symlink(os.path.basename(self.entry), path), "is not a regular file"),
+                             (lambda path: os.mkdir(path), "is not a regular file"),
+                             (lambda path: os.mkfifo(path), "is not a regular file")):
+            for holdout in (False, True):
+                with self.subTest(expect=expect, holdout=holdout):
+                    shutil.rmtree(self.cache, ignore_errors=True)
+                    self.entry = os.path.join(self.cache, self.cached("M/A/p"))
+                    self.cached("M/A/p", holdout=True)
+                    directory = os.path.join(self.cache, "conformance", "goldens", "_holdout") if holdout else results
+                    make(os.path.join(directory, name))
+                    before = files(self.main)
+                    code, out, err = self.forget("--forget", "M/A/p")
+                    self.assertEqual((code, out), (1, ""), err)
+                    self.assertIn(expect, err)
+                    self.assertIn("oracle-daemon: nothing was forgotten: oracle/cache/%s: " % os.path.relpath(os.path.join(directory, name), self.cache), err)
+                    self.assertEqual(files(self.main), before)
+
+    def test_a_cache_directory_that_is_not_one(self):
+        self.cached("M/A/p", holdout=True)
+        self.tree.write(os.path.join(self.cache, "results"), "")
+        before = files(self.main)
+        code, out, err = self.forget("--forget", "M/A/p")
+        self.assertEqual((code, out), (1, ""), err)
+        self.assertIn("oracle/cache/results is not a directory", err)
+        self.assertEqual(files(self.main), before)
+
+    def test_any_other_command_line_is_refused_and_starts_no_daemon(self):
+        self.cached("M/A/p")
+        before = files(self.main)
+        for arguments in (("--forget",), ("--forget", "M/A/p", "M/A/q"), ("M/A/p",), ("--forget", "M/A"), ("--forget", "M/A/p\n"),
+                          ("--forget", "../A/p"), ("--help",), ("--forget=M/A/p",)):
+            with self.subTest(arguments=arguments):
+                code, out, err = self.forget(*arguments)
+                self.assertEqual((code, out), (2, ""), err)
+                self.assertIn("oracle-daemon: ", err)
+        self.assertEqual(files(self.main), before)
+
+
+class Contract(unittest.TestCase):
+    def test_the_readme_and_the_command_state_the_discard(self):
+        with open(os.path.join(HERE, "README.md")) as f:
+            readme = " ".join(f.read().split())
+        for sentence in ("**`--discard <Module>/<Area>/<name>`**", "It is the only thing that takes a line out of `quarantine.txt`.",
+                         "`--discard` exits 0 when the probe is discarded, 2 when it is refused, and 5 when it stopped half-way.",
+                         "has `harness/oracle-daemon --forget <id>` of the root worktree remove every entry the oracle cache holds for the id"):
+            self.assertIn(sentence, readme)
+        with open(base.CONFORM) as f:
+            command = f.read()
+        self.assertIn("tools/conform --discard <Module>/<Area>/<name>", command)
+        self.assertIn("DISCARD_FAILED = 5", command)
+        with open(os.path.join(REPO, "harness", "oracle-daemon")) as f:
+            self.assertIn("harness/oracle-daemon --forget <probe-id>", f.read())
+
+    def test_the_prompt_allows_the_deletion_of_a_quarantined_probe_only(self):
+        with open(os.path.join(REPO, "PROMPT.md")) as f:
+            prompt = f.read()
+        self.assertIn("A probe may be deleted or skipped only when the quarantine rules of §7.2 apply.", prompt)
+        self.assertIn("Fix or discard probes that produced build errors, crashes, or quarantine.", prompt)
+
+
+if __name__ == "__main__":
+    unittest.main()

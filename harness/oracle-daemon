@@ -15,6 +15,13 @@ Job kinds:
   run   run probes of the requesting worktree with oracle/run.sh
 
 oracle/README.md states the job, the result, the cache, and what is done on the Mac.
+
+  harness/oracle-daemon --forget <probe-id>
+      Starts no daemon: removes every cache entry of that probe, of whatever source and
+      environment, and prints {"forgotten": <how many>}. tools/conform --discard runs it for a
+      quarantined probe it deletes, so that the cache never replays a run of a probe that is
+      gone. Exits 1 when an entry of the cache cannot be read or does not say whose it is (nothing
+      is removed then) or cannot be removed, and 2 for any other command line.
 """
 import fcntl
 import glob
@@ -314,6 +321,41 @@ def cache_store(probe, environment):
     os.replace(temporary, path)
 
 
+def forget(identifier):
+    """Removes the cache entries of one probe and returns how many there were. Every entry is
+    read before any is removed: one that cannot say whose it is might be the probe's."""
+    run = run_module()
+    if not run.PROBE_ID.match(identifier):
+        raise Refused(2, "the argument of --forget is not a probe id <Module>/<Area>/<name>")
+    cache = os.path.join(ROOT, "oracle", "cache")
+    found = []
+    for directory in (CACHE_PUBLIC, CACHE_HOLDOUT):
+        if not os.path.lexists(directory):
+            continue
+        if os.path.islink(directory) or not os.path.isdir(directory):
+            raise ValueError("oracle/cache/%s is not a directory" % os.path.relpath(directory, cache))
+        for name in sorted(os.listdir(directory)):
+            if not name.endswith(".json"):
+                continue  # what cache_store writes before it renames; never an entry
+            path = os.path.join(directory, name)
+            where = "oracle/cache/%s" % os.path.relpath(path, cache)
+            try:
+                entry = run.strict_json(run.read_regular(path, "the cache entry"), "the cache entry")
+            except ValueError as error:
+                raise ValueError("%s: %s" % (where, str(error).replace(path + ": ", "")))
+            if not isinstance(entry, dict) or not isinstance(entry.get("id"), str):
+                raise ValueError("%s: the cache entry does not say which probe it is of" % where)
+            if entry["id"] == identifier:
+                found.append(path)
+    for number, path in enumerate(found):
+        try:
+            os.unlink(path)
+        except OSError as error:
+            raise Refused(1, "%d of the probe's %d cache entries were removed and the next could not be (%s); run the command again"
+                          % (number, len(found), error.strerror))
+    return len(found)
+
+
 def r2(arguments):
     try:
         done = subprocess.run([os.path.join(ROOT, "tools", "r2")] + arguments, stdin=subprocess.DEVNULL,
@@ -552,6 +594,19 @@ def retry_seconds():
 
 
 def main():
+    if len(sys.argv) > 1:
+        if len(sys.argv) != 3 or sys.argv[1] != "--forget":
+            print("oracle-daemon: the only command line with arguments is --forget <probe-id>", file=sys.stderr)
+            return 2
+        try:
+            print(json.dumps({"forgotten": forget(sys.argv[2])}))
+        except Refused as refused:
+            print("oracle-daemon: %s" % refused, file=sys.stderr)
+            return refused.status
+        except (ValueError, OSError) as error:
+            print("oracle-daemon: nothing was forgotten: %s" % error, file=sys.stderr)
+            return 1
+        return 0
     retry = retry_seconds()
     for d in (QUEUE, RESULTS, STATE):
         os.makedirs(d, exist_ok=True)
