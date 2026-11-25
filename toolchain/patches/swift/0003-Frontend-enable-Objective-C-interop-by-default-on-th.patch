@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nashi <nashi@example.invalid>
+Date: Wed, 25 Nov 2026 13:43:55 -0800
+Subject: [PATCH 3/3] Frontend: enable Objective-C interop by default on the
+ Nashi target
+
+Nashi runs an Objective-C runtime on Linux, and iOS source expects
+`@objc`, `#selector` and the bridged types to be there without a
+flag. Make Objective-C interop the default for the Nashi target as it
+is for Darwin; -disable-objc-interop still turns it off.
+
+diff --git a/lib/Frontend/CompilerInvocation.cpp b/lib/Frontend/CompilerInvocation.cpp
+index 933165c9c085d5df59cccbe44b1b1a8034d2de94..b266eb86d304bfb6d265d0eedc94f8d72e1b2b12 100644
+--- a/lib/Frontend/CompilerInvocation.cpp
++++ b/lib/Frontend/CompilerInvocation.cpp
+@@ -1651,7 +1651,8 @@ static bool ParseLangArgs(LangOptions &Opts, ArgList &Args,
+   Opts.UseStaticStandardLibrary = Args.hasArg(OPT_use_static_resource_dir);
+   Opts.EnableObjCInterop =
+       Args.hasFlag(OPT_enable_objc_interop, OPT_disable_objc_interop,
+-                   Target.isOSDarwin() && !Opts.hasFeature(Feature::Embedded));
++                   (Target.isOSDarwin() || tripleIsNashi(Target)) &&
++                       !Opts.hasFeature(Feature::Embedded));
+ 
+   if (Args.hasArg(OPT_experimental_c_foreign_reference_types))
+     Diags.diagnose(SourceLoc(), diag::warn_flag_deprecated,

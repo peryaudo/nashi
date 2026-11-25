@@ -10,9 +10,11 @@ tree of the fork are never in git and never inside a worktree. They lie in `$NAS
 | `SWIFT_VERSION` | The Swift release the fork is based on (ADR-0003). |
 | `PINS.json` | Every source repository of that release, with URL, tag and commit. |
 | `fetch` | Checks the pinned repositories out, and verifies a checkout. |
-| `build` | Builds swiftc and the standard library from the checkout, as a background job. |
+| `patches/<repository>/` | The patch series of the fork: `git format-patch` files, applied in order by `build`. |
+| `build` | Applies the series to a copy of the checkout and builds swiftc and the standard library from it, as a background job. |
 | `tests/test_fetch.py` | Tests of `fetch` and `PINS.json`; `make check` runs them. |
-| `tests/test_build.py` | Tests of `build`, with a stand-in for the compiler build; `make check` runs them. |
+| `tests/test_build.py` | Tests of `build`, with a stand-in for the compiler build; `make check` runs them, and through this file `tests/test_target.py`. |
+| `tests/test_target.py` | Tests of the target, with the compiler that `build` left; sources for them in `tests/target/`. |
 
 ## The pins
 
@@ -67,6 +69,78 @@ checkout, refuses a directory inside a git worktree, and builds nothing.
 Exit status: 0; 1 when a repository or a check failed; 2 for a wrong command line or environment;
 3 when the tool could not do its work.
 
+## The target
+
+Nashi's target is `<arch>-nashi-linux-gnu`, written `aarch64-nashi-linux-gnu` and
+`x86_64-nashi-linux-gnu`: Linux with glibc and the vendor `nashi`. LLVM and clang know no such
+vendor and treat the triple as the Linux triple it is (ELF, the System V ABI, glibc), so the
+target needs no patch outside `swift` (PROMPT.md §6.2). The compiler's own code tells it from
+plain Linux in one function, `swift::tripleIsNashi`, and what depends on that is one patch each:
+
+| Patch | What holds for the target |
+| --- | --- |
+| 0001 | The platform name is `nashi`: the standard library and the runtime objects of the target are looked for in `lib/swift/nashi`, apart from those of the Linux host in `lib/swift/linux`, whose ABI differs once Objective-C interop is on. |
+| 0002 | `#if os(iOS)` is true, with the other `os` values of iOS (`anyAppleOS`); `os(Linux)` is false, as on iOS. |
+| 0003 | Objective-C interop is on by default, as it is for Darwin (`_runtime(_ObjC)` is true); `-disable-objc-interop` still turns it off. |
+
+Every other triple keeps what it had, among them `<arch>-unknown-linux-gnu`,
+`<arch>-nashi-linux-musl` and `<arch>-nashi-linux-android`. The vendor is compared as written,
+in lower case.
+
+Not part of the target yet, and left to the backlog items that follow: a standard library built
+for it (nothing lies in `lib/swift/nashi`, so a source that needs the standard library does not
+compile for the target yet), the Objective-C metadata the compiler emits for ELF, `canImport(UIKit)`
+(true once a module of that name is on the search path), and linking. `targetEnvironment(simulator)`
+is false for the target, although the oracle is a simulator: nothing in PROMPT.md asks for it, and
+it would need the triple's environment, which says `gnu`.
+
+`tests/test_target.py` holds the target to this with the compiler that `build` left: the
+conditions of both triples and of the triples that must not change, the platform name, an ELF
+object file for each architecture, and the `os(iOS)` part of acceptance test 4
+(`acceptance/4-ios-conditions/OSCondition.swift`), which passes the type checker for the target
+and stops at its `#error` for plain Linux. Until the target has a standard library the test
+compiles a module named `Swift` from `tests/target/MinimalStdlib.swift` for that. The tests fail,
+and so does `make check`, unless `build/nashi-built.json` says that the compiler at hand was built
+from the pinned commit and from a series that begins with every patch of this tree: after a
+change to `patches/`, and on a machine without a build, run `toolchain/build` to its exit line
+first. While a job runs, and after one that failed, there is no such record. The build tree is
+shared, so a build for one shard's series decides `make check` in every worktree until it ends.
+
+## The patch series
+
+`patches/swift/` holds the fork's changes to `swiftlang/swift` as `git format-patch` files,
+`<nnnn>-<words>.patch`, numbered from 0001 without a gap. Each has one purpose, stated in its
+message, and its subject carries its place (`[PATCH 2/3]`). `build` refuses a series that is not
+of this form, and a directory for a repository it cannot build patched (only `swift` today:
+upstream's build script lets the directory of the `swift` sources be named, and that of no
+other repository).
+
+To change the series, work in a clone of the pinned `swift` checkout outside every worktree:
+
+```
+git clone ~/.cache/nashi-toolchain/swift <dir> && cd <dir>
+git am <worktree>/toolchain/patches/swift/*.patch      # the series as it is
+...                                                    # one commit per purpose; no `[tag]` at the start of a subject, `git am` drops it
+git format-patch --zero-commit --no-signature --full-index --no-stat -o <out> $(git -C ~/.cache/nashi-toolchain/swift rev-parse HEAD)
+```
+
+and replace the files of `patches/swift/` with those of `<out>`. Then run `toolchain/build`.
+
+At every start `build` compares the series with the record in the copy
+(`swift-nashi/.git/nashi-series.json`: the pinned commit, the name and SHA-256 of every patch,
+the commit the series ends at). The same series: the copy is used as it is and the build
+continues. Another series, or a copy an earlier start left unfinished: the copy is taken back to
+the pinned commit and the series is applied again with `git am`; files the change does not touch
+keep their times, so only what depends on the changed files is built again. A patch that does not
+apply is a refusal that names it. A copy with a changed or untracked file, or at a commit the
+record does not name, is refused and left as it is: undo the change or move the directory away.
+The commits of the copy are the same for the same series on every machine (fixed committer, the
+dates of the patches).
+
+A build tree of swift that was configured from another source directory (the unpatched checkout,
+before there was a series) is removed by the job, which the log says; LLVM and cmark are built
+from the checkout and are kept.
+
 ## Building
 
 ```
@@ -75,9 +149,11 @@ toolchain/build               # start the build as a background job; returns at 
 toolchain/build --status      # one line: running (exit 4), the exit line of the last job, or interrupted
 ```
 
-`build` runs upstream's `swift/utils/build-script` on the checkout, which must pass
-`toolchain/fetch --check` (no patch is applied), and leaves the build tree in
-`$NASHI_TOOLCHAIN_DIR/build`, shared by main and every shard like the checkout. What is built:
+`build` needs a checkout that passes `toolchain/fetch --check` and never writes to it. It makes
+`$NASHI_TOOLCHAIN_DIR/swift-nashi`, a copy of the `swift` checkout with the patch series applied
+(below), runs upstream's `utils/build-script` of that copy with the other repositories taken from
+the checkout, and leaves the build tree in `$NASHI_TOOLCHAIN_DIR/build`, shared by main and every
+shard like the checkout. What is built:
 cmark, LLVM with clang and lld for AArch64 and X86, and swiftc with the standard library of the
 Linux host, as a release build with assertions in the compiler; no tests are run, and no early
 swift-driver, benchmarks, compiler-rt, clang-tools-extra or embedded standard library are built.
@@ -94,7 +170,8 @@ toolchain/build: exit <status> after <seconds> s, build tree <bytes> bytes: <wha
 ```
 
 Status 0 means that the compiler was built and that a hello-world compiled with it ran and
-printed what it should. `kill <pid>` stops a job together with its build (exit line with status
+printed what it should; the job then writes `build/nashi-built.json` with the series the compiler
+was built from, which a job removes when it begins. `kill <pid>` stops a job together with its build (exit line with status
 1). A job that was stopped or killed, or a machine that went down, leaves the tree as it was:
 `toolchain/build` again continues with what is not built yet. A second job on the same tree is
 refused while any process of the first is alive. `--status` takes no lock, so it can be polled
@@ -102,7 +179,8 @@ beside other calls and beside a start.
 
 Disk (PROMPT.md §4.5): a start is refused when the growth of the build tree to its full size
 (`TREE_BYTES` in `build`) would leave less than 10% of the file system available, and a running
-build is stopped when less than 10% is available.
+build is stopped when less than 10% is available. The patched copy of swift lies outside the
+build tree and takes what the `swift` checkout takes (0.4 GiB).
 
 Exit status of `build`: 0; 1 for a refusal; 2 for a wrong command line or environment; 3 when the
 tool could not do its work; `--status` gives 0 only for an exit line with status 0, and 4 while a
@@ -119,7 +197,12 @@ The first build of the pinned release (Swift 6.4.3), on Ubuntu 24.04 aarch64 wit
 | 2 | 2325 s | continued: LLVM was not built again (24 s); swiftc and the standard library (1720 steps); the hello-world compiled, ran and printed its line. |
 | Sum | 4897 s (1 h 22 min) | |
 
-The build tree then takes 7,917,219,840 bytes (7.4 GiB by `du`): 4.8 GiB for LLVM, 2.6 GiB for
+The first build with the patch series (three patches to `swift`), on the same machine: one job of
+2053 s (34 min). The build tree of swift was removed, because it had been configured from the
+unpatched checkout, and swiftc and the standard library were built again (1720 steps); LLVM and
+cmark were kept. The tree then takes 7,918,157,824 bytes.
+
+The build tree of the unpatched build takes 7,917,219,840 bytes (7.4 GiB by `du`): 4.8 GiB for LLVM, 2.6 GiB for
 Swift, the rest for cmark. `TREE_BYTES` is that, rounded up to 10 GiB. `toolchain/fetch --check`
 still passes after the build: nothing is written into the checkout.
 

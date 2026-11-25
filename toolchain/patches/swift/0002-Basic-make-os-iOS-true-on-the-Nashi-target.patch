@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nashi <nashi@example.invalid>
+Date: Wed, 25 Nov 2026 13:43:55 -0800
+Subject: [PATCH 2/3] Basic: make os(iOS) true on the Nashi target
+
+Source written for iOS chooses its code with `#if os(iOS)`. On the
+Nashi target that branch must be the one compiled, so the target gets
+the "os" condition values of iOS (iOS and anyAppleOS) in place of
+Linux. os(Linux) is false there, as it is on iOS.
+
+diff --git a/lib/Basic/LangOptions.cpp b/lib/Basic/LangOptions.cpp
+index ac7f9bdb22907c50a8647a84fb8b4fe68d17a779..1cfa6cfefa6b511567045a09ef3b08dc29cf0ce2 100644
+--- a/lib/Basic/LangOptions.cpp
++++ b/lib/Basic/LangOptions.cpp
+@@ -552,6 +552,8 @@ std::pair<bool, bool> LangOptions::setTarget(llvm::Triple triple) {
+   case llvm::Triple::Linux:
+     if (Target.getEnvironment() == llvm::Triple::Android)
+       addPlatformConditionValue(PlatformConditionKind::OS, "Android");
++    else if (tripleIsNashi(Target))
++      addAppleOSPlatformConditionValues({"iOS"});
+     else
+       addPlatformConditionValue(PlatformConditionKind::OS, "Linux");
+     break;
