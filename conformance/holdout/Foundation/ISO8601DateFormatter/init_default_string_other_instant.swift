@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+// Same behavior as the public probe init_default_string_documented_instant, with other inputs.
+import Foundation
+import ProbeKit
+
+func probe_Foundation_ISO8601DateFormatter_init_default_string_other_instant(_ r: Recorder) {
+    let f = ISO8601DateFormatter()
+    r.record("text", f.string(from: Date(timeIntervalSinceReferenceDate: 594635415)))  // 2019-11-05T08:30:15Z
+}
