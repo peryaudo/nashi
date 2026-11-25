@@ -253,9 +253,14 @@ U9. Dates before the Gregorian calendar was introduced, and before year 1.
 - `string_from_before_gregorian_cutover` formats the instant that is 1 March 1500 when the
   Gregorian rules are carried backwards; a calendar that switches to Julian dates prints a day
   in February. `date_from_before_gregorian_cutover` reads that text back.
-- `string_from_day_before_year_one` and `string_from_distant_past`: year `0000`, year `0001`
-  of the era before, or a signed year. Reading them: `date_from_year_zero`,
-  `date_from_year_negative`.
+- `string_from_distant_past` formats `Date.distantPast`; oracle observation: its golden is
+  the first instant of year 1 (`0001-01-01T00:00:00Z`), so it is the edge and not beyond it.
+- Before that edge: `string_from_day_before_year_one` formats the instant one day earlier
+  (year `0000`, year `0001` of the era before, or a signed year, each with 31 December), and
+  `string_from_second_year_before_year_one` the instant 400 days earlier, which lies in the
+  year before that one (`-0001`, `0002`, or `-0002`), so that the two goldens together show
+  how years below 1 are numbered and whether a sign is written.
+- Reading such years: `date_from_year_zero`, `date_from_year_negative`.
 
 U10. Combinations of options that no page describes.
 - One date or time component alone: `withYear_alone_string`, `withMonth_alone_string`,
@@ -302,10 +307,21 @@ U12. `withFractionalSeconds`.
   the reference date.
 
 U13. Offsets that are not whole hours, and offsets that change with the date.
-- `timeZone_half_hour_offset`; `timeZone_offset_with_seconds` and
-  `timeZone_negative_offset_with_seconds` (a zone 3723 seconds from GMT: the seconds are
-  written, dropped, or rounded); `timeZone_daylight_saving_northern` (one zone, a summer and a
+- `timeZone_half_hour_offset`; `timeZone_daylight_saving_northern` (one zone, a summer and a
   winter instant).
+- A zone made from a number of seconds that is not a whole minute:
+  `timeZone_offset_with_seconds` and `timeZone_negative_offset_with_seconds` ask for 3723
+  seconds east and west and record the offset the zone then reports beside the text. Oracle
+  observation: the text and its wall clock are those of a zone 3720 seconds away, so the
+  seconds are lost when the zone is made and these two probes say nothing about what the
+  formatter does with them.
+- An offset that has seconds when the formatter gets it (written, dropped, or rounded, and
+  whether the wall clock moves by the whole offset): `timeZone_named_zone_offset_with_seconds`
+  uses Kolkata in 1880 and `timeZone_named_zone_negative_offset_with_seconds` Monrovia in
+  1970, years in which the time zone database gives those places offsets with seconds (east
+  5 h 21 min 10 s, west 44 min 30 s; the second rounds up to the minute where the first rounds
+  down). Each records the zone's `secondsFromGMT(for:)` at the instant beside the text, so the
+  golden shows whether the zone kept its seconds and, if so, what the formatter wrote.
 
 U14. The time zone when none is set.
 - `init_default_timeZone` records whether the property is `nil` on a new formatter, its
@@ -343,13 +359,22 @@ U19. What `date(from:)` accepts. [date] says only that the result is `nil` when 
 - Zone forms under the default options: `date_from_offset_with_colon`,
   `date_from_offset_without_colon_under_default`, `date_from_offset_hours_only`,
   `date_from_offset_with_seconds`, `date_from_offset_negative_zero`,
-  `date_from_offset_beyond_a_day`, `date_from_zone_name_in_text`,
-  `date_from_missing_zone_under_default`, `withTimeZone_text_without_zone_parse`,
+  `date_from_offset_beyond_a_day`, `date_from_missing_zone_under_default`,
+  `withTimeZone_text_without_zone_parse`,
   `withColonSeparatorInTimeZone_text_without_colon_parse`. Under options without the zone's
   colon (`withYear`, `withMonth`, `withDay`, `withTime`, `withTimeZone`, and text without
   dashes or colons in date and time, so that the offset is the only thing in question):
   `date_from_offset_with_colon_when_options_have_none`,
   `date_from_offset_without_colon_matching_options`.
+- A zone name in place of an offset. `date_from_zone_name_in_text` reads `GMT` and `UTC` with
+  a formatter in GMT, which shows only whether such text is read at all: the instant is the
+  same whether the name is honoured, any letters count as a zero offset, or the letters are
+  passed over and the formatter's zone is used. `date_from_zone_name_with_offset_in_text`
+  reads a January time followed by `PST` with a formatter in GMT (eight hours later when the
+  name is honoured, the GMT instant otherwise), and
+  `date_from_zone_name_in_text_under_other_zone` reads `GMT` with a formatter in Tokyo (the
+  GMT instant when the name is honoured or stands for zero, nine hours earlier when the
+  formatter's zone is used). Each also records `nil` when the text is refused.
 - Whether the separators must be the ones the options name. No probe of this item uses
   `withFullDate` or `withFullTime` to stand for options without separators, because both
   contain them (see the constants).
@@ -359,13 +384,25 @@ U19. What `date(from:)` accepts. [date] says only that the result is `nil` when 
   - Options without the separator, text without (the form the options write):
     `date_from_basic_format_with_matching_options` (date, time, and zone),
     `date_from_basic_date_with_matching_options` (year, month, and day),
-    `date_from_basic_time_with_matching_options` (`withTime`),
-    `withTime_without_colon_parse` (a dashed date and a time without colons),
+    `date_from_basic_time_and_zone_with_matching_options` (`withTime` and `withTimeZone`),
+    `date_from_basic_time_and_fraction_with_matching_options` (`withTime` and
+    `withFractionalSeconds`), `withTime_without_colon_parse` (a dashed date and a time
+    without colons),
     `withWeekOfYear_without_dash_parse`.
   - Options without the separator, text with it: `date_from_dashes_when_options_have_none`
     (year, month, and day, dashed text), `date_from_colons_when_options_have_none`
     (`withFullDate`, `withTime`, and `withTimeZone`, text with colons in the time),
-    `date_from_time_colons_when_options_have_none` (`withTime`, text with colons).
+    `date_from_time_colons_with_zone_when_options_have_none` (`withTime` and `withTimeZone`,
+    text with colons and `Z`), `date_from_time_colons_with_fraction_when_options_have_none`
+    (`withTime` and `withFractionalSeconds`, text with colons and a fraction). Each of the
+    four time-only probes of this item and the one before reads the hour 16, so a time that
+    was read gives an instant 16 hours into a day and never a midnight.
+  - `withTime` as the only option: `date_from_basic_time_with_matching_options` and
+    `date_from_time_colons_when_options_have_none`. Oracle observation: both give the first
+    instant of the year 2000 in GMT, the same value as the other one-option parses below
+    (`withYear_alone_parse` and the rest), so with this option list the time in the text is
+    not read at all and these two probes do not answer the separator question; `withTime`
+    alone writes the empty string too (U10).
   - Options with the separator, text with it: `withFullDate_parse`, `date_from_date_only`,
     `withInternetDateTime_parse`.
   - The mark between date and time and the case of the letters:
@@ -378,7 +415,11 @@ U19. What `date(from:)` accepts. [date] says only that the result is `nil` when 
   and no fraction in the text `date_from_no_fraction_under_fractional_option`; by number of
   digits `date_from_fraction_one_digit`, `date_from_fraction_three_digits`,
   `date_from_fraction_six_digits`, `date_from_fraction_nine_digits`,
-  `date_from_fraction_without_digits`; a comma `date_from_fraction_comma_separator`; without a
+  `date_from_fraction_without_digits`; digits past the third cut off or rounded
+  `date_from_fraction_four_digits_cut_or_rounded` (.1236: .123 or .124) and
+  `date_from_fraction_just_below_next_second` (.9996: stays in its second or reaches the
+  next), which the six- and nine-digit probes cannot show because their texts give .123
+  either way; a comma `date_from_fraction_comma_separator`; without a
   date `withFractionalSeconds_time_only_parse`.
 - Text around the date: `date_from_leading_whitespace`, `date_from_trailing_whitespace`,
   `date_from_trailing_text`, `date_from_leading_text`.
@@ -439,8 +480,12 @@ U21. The conformances, of which [I] lists the names only.
 
 U22. Agreement with the neighbours that claim the same format.
 - `init_default_matches_documented_pattern` and `date_from_beside_date_formatter_pattern` set
-  a `DateFormatter` with the pattern of [init] beside this class, for writing and for reading
-  (the two differ if a zero offset is written `Z` by one and `+00:00` by the other).
+  a `DateFormatter` with the pattern of [init] beside this class, the first for writing a
+  zero offset (the two differ if it is written `Z` by one and `+00:00` by the other), the
+  second for reading an offset of seven hours west.
+- Reading a zero offset in each of its two forms by both formatters:
+  `date_from_zero_z_beside_date_formatter_pattern` (`Z`) and
+  `date_from_zero_offset_beside_date_formatter_pattern` (`+00:00`).
 - `string_from_matches_json_encoder_iso8601`, `date_from_beside_json_decoder_iso8601`,
   `string_from_matches_iso8601_format_style`.
 
@@ -463,7 +508,7 @@ U22. Agreement with the neighbours that claim the same format.
 
 ## Probes
 
-393 probes: 310 public and 83 holdout (21.1%). Every entry of `api-docs` for the area names one
+406 probes: 323 public and 83 holdout (20.4%). Every entry of `api-docs` for the area names one
 of the 35 public compile probes (`compile_*`, PROMPT.md §7.5 item 2) under `compileProbe`: one
 per member, constant, type, and class conformance, and one for the conformances of `Options`.
 A property's compile probe binds a `ReferenceWritableKeyPath` of the documented value type,
@@ -491,7 +536,11 @@ constant). None observes a behavior that no public probe observes.
 The holdout does not reach every item. It has no probe for U11 (the empty option set), U14
 (the zone when none is set), U20, or U22, none for the raw values and parts of the combined
 options of U16 and U17 apart from the probes that take a combined option apart or put one
-together, none for years below 1000 or before year 1 (U8, U9), and of U19 none for minute or
+together, none for years below 1000 or before year 1 (U8, U9), none for a named zone whose
+offset has seconds (U13; its one probe of that item makes a zone from a number of seconds, as
+`timeZone_offset_with_seconds` does, and records the text only), and of U19 none for a zone
+name in the text, a time-only text under options without the time's colon, a text with
+fraction digits past the third, a zero offset read beside a `DateFormatter`, minute or
 second 60, week 0 or 53, weekday 0 or 8, ordinal day 0, one-digit or non-ASCII fields, or
 offset forms other than with and without a colon. Of the conformances it has no probe for
 `debugDescription`, the identity of a copy, the `Hashable` probes other than the set of two,
