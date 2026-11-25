@@ -6,7 +6,8 @@
 judging in `judge.py`, and the tests in `test_*.py` (`tools/conform --selftest`; `--ratchet`, and so
 `make check`, runs them before it trusts a verdict): `test_compare.py` for the rules,
 `test_conform.py` for the judging, `test_entries.py` for the kinds of file-system entry,
-`test_baseline.py` for the gate of a baseline area, and `test_contract.py` for the text of this file. The tests run with their address space capped
+`test_baseline.py` for the gate of a baseline area, `test_discard.py` for `--discard` and the
+oracle daemon's `--forget`, and `test_contract.py` for the text of this file. The tests run with their address space capped
 at 2 GiB, so a test that allocates without limit fails alone (RULEBOOK R47).
 
 This file is the contract for whatever shares a format or a convention with the comparator
@@ -273,6 +274,24 @@ even then); `FAIL` (the run did not finish, or there is a difference); `PASS`.
   baseline gate is not made to pass by it: a plain run records it in `STATUS.json` as `fail` or
   `trap` and leaves it out of the lists of passing probes, and the ratchet holds the ones listed.
 
+- **`--discard <Module>/<Area>/<name>`**: discards one quarantined probe, the other outcome PROMPT.md
+  §7.6 step 5 names for a probe whose runs on the Mac do not agree, and the one deletion of a probe
+  §2.3 item 3 allows. It is the only thing that takes a line out of `quarantine.txt`. In this
+  order it has `harness/oracle-daemon --forget <id>` of the root worktree remove every entry the
+  oracle cache holds for the id, removes the probe source (and its area and module directories
+  when that empties them), and removes the id's line from `quarantine.txt`, leaving every other
+  byte of the list as it is. It is refused with exit code 2, and nothing is changed, when the id
+  is not listed in `quarantine.txt`; when anything is there at the path of its golden in either
+  set, or at another spelling of a name on that path, even a golden of an older source; when it
+  is listed as passing in either set; or when the tree cannot be judged. When the cache cannot be
+  cleared or a file cannot be removed the exit code is 5: the line is removed last, so the probe is
+  still quarantined and running the command again carries the discard on, also when the source is
+  gone already. It builds, runs, and judges nothing, takes no other option than `--root` with
+  `--oracle-daemon` (the comparator's own tests), and never prints the id, which may be the
+  holdout's. `STATUS.json` is not touched: it counts the probe until the next recorded run
+  replaces the counts of its area. A line of `quarantine.txt` whose probe has no source adds no probe
+  to any count: the modes and the verification of the judges count the probes that exist.
+
 `--ratchet` and `--gate` write nothing, whatever git tracks, so the merge queue's worktree stays clean
 until its `--record` run. Holdout probes are
 never named and their differences never printed, in reports and in diagnostics alike; only counts
@@ -313,6 +332,7 @@ holdout probe in `Combine/Operators`:
 ```
 
 Exit codes: 0 everything judged passes, 1 something does not, 2 the request or the tree is unusable.
+`--discard` exits 0 when the probe is discarded, 2 when it is refused, and 5 when it stopped half-way.
 
 ## Not here yet
 

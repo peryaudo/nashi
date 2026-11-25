@@ -54,6 +54,10 @@ class ConformError(Exception):
     """The conformance tree or the request is unusable; nothing can be judged."""
 
 
+class DiscardFailed(Exception):
+    """A discard that was not refused could not be carried through; running it again continues."""
+
+
 def area_of(probe_id):
     return "/".join(probe_id.split("/")[:2])
 
@@ -705,3 +709,56 @@ def render_status(areas):
                 (entry if kind == PUBLIC else entry["holdout"])[key] += counts[key]
                 totals[kind][key] += counts[key]
     return {"total": totals[PUBLIC], "holdout_total": totals[HOLDOUT], "modules": modules}
+
+
+def discard(root, probe_id, forget):
+    """Discard one quarantined probe (PROMPT.md §2.3 item 3, §7.6 step 5): what the oracle cache
+    holds for it (`forget(probe_id)`, which returns the number of entries it removed and raises
+    DiscardFailed), then its source, then its line of quarantine.txt. Raises ConformError,
+    having changed nothing, for a probe that is not quarantined, has a golden in either set, or
+    is listed as passing in either set. The line goes last, so a discard that stopped half-way
+    is still one of a quarantined probe and is carried on by running it again; its source may
+    then be gone already. No message names the probe: it may be one of the holdout's.
+    Returns {"source": whether a source was removed, "cache": what `forget` returned}."""
+    if type(probe_id) is not str or not PROBE_ID.match(probe_id):
+        raise ConformError("--discard takes one probe id <Module>/<Area>/<name>")
+    check_layout(root)
+    name = tuple(probe_id.split("/"))
+    lock = os.open(os.path.join(root, "conformance"), os.O_RDONLY)
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if probe_id not in (read_id_list(root, QUARANTINE_FILE) or set()):
+            raise ConformError("the probe is not discarded: %s does not list it, and only a quarantined probe may be deleted "
+                               "(PROMPT.md §2.3 item 3)" % "/".join(QUARANTINE_FILE))
+        holders = [kind for kind in (PUBLIC, HOLDOUT) if probe_id in discover(root, kind)]
+        if len(holders) > 1:
+            raise ConformError("the probe is not discarded: its id exists in both the public set and the holdout")
+        for kind in (PUBLIC, HOLDOUT):
+            if probe_id in (read_id_list(root, PASSING_FILES[kind], secret=kind == HOLDOUT) or set()):
+                raise ConformError("the probe is not discarded: it is listed as passing, and a listed probe never leaves the "
+                                   "ratchet by being deleted (PROMPT.md §2.3 item 4)")
+            golden = name[:2] + (name[2] + ".json",)
+            if os.path.lexists(os.path.join(root, *GOLDEN_DIRS[kind] + golden)) or other_spelling(os.path.join(root, *GOLDEN_DIRS[kind]), golden):
+                raise ConformError("the probe is not discarded: a golden is there under its id, which says that its runs on the "
+                                   "Mac agreed; a probe with a golden is fixed, not deleted (PROMPT.md §2.3 item 3)")
+        forgotten = forget(probe_id)
+        try:
+            for kind in holders:
+                directory = os.path.join(root, *PROBE_DIRS[kind] + name[:2])
+                os.unlink(os.path.join(directory, name[2] + SUFFIX))
+                for emptied in (directory, os.path.dirname(directory)):
+                    try:
+                        os.rmdir(emptied)
+                    except OSError as error:
+                        if error.errno not in (errno.ENOTEMPTY, errno.EEXIST):
+                            raise
+                        break
+            lines = read_text(root, QUARANTINE_FILE).split("\n")
+            kept = [line for line in lines if line.split("#", 1)[0].split()[:1] != [probe_id]]
+            write_atomically(os.path.join(root, *QUARANTINE_FILE), "\n".join(kept))
+        except (OSError, ValueError) as error:
+            raise DiscardFailed("the discard stopped half-way (%s); the probe is still quarantined, and running the command "
+                                "again carries it on" % (getattr(error, "strerror", None) or error))
+    finally:
+        os.close(lock)
+    return {"source": bool(holders), "cache": forgotten}
