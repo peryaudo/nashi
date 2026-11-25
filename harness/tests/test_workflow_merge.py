@@ -34,7 +34,9 @@ public probes in the result, and a retry that continues from the commits an earl
 WorkflowLongCommandTest covers the helpers that run a judge (harness/merge-request, tools/conform):
 their prompts hold three commands that start the judge in the background, wait for its exit, and read
 what it printed, and the commands are taken from the prompts and run against a judge that does not end
-until the test lets it, against one that is killed, and against the real harness/merge-request.
+until the test lets it, against one that is killed, and against the real harness/merge-request. A
+merge that went on after its helper was lost is read by the next helper and not made again, and the
+workflows ask a second helper once when the first gave no answer (RULEBOOK R53).
 WorkflowGoldenCheckTest covers the check that no golden of the area is uncommitted before the review,
 with its `git status` command run in a real repository. SpecAuthorRulesTest covers RULEBOOK R59 to
 R61 in the spec author's prompts.
@@ -213,10 +215,11 @@ class WorkflowMergeTest(unittest.TestCase):
         with open(cls.runner, "w") as f:
             f.write(RUNNER)
 
-    def run_workflow(self, name, merge):
-        """Returns (the unit's result, the labels and prompts of the agents launched, the merge schema)."""
+    def run_workflow(self, name, merge, again=None):
+        """Returns (the unit's result, the labels and prompts of the agents launched, the merge schema).
+        again is what the second merge helper answers, which is asked only when the first gave no answer."""
         args, answers, is_list = CASES[name]
-        answers = answers + [["merge ", merge], ["revert ", REVERTED]] + HAS_DIFF
+        answers = answers + [["merge ", merge], ["merge-again ", again], ["revert ", REVERTED]] + HAS_DIFF
         proc = subprocess.run([self.node, self.runner, os.path.join(WORKFLOWS, name + ".js"), json.dumps(args), json.dumps(answers)],
                               text=True, capture_output=True, timeout=60)
         self.assertEqual(proc.returncode, 0, "%s: %s" % (name, proc.stderr))
@@ -228,6 +231,11 @@ class WorkflowMergeTest(unittest.TestCase):
         self.assertEqual(result["id"], "M1/unit", name)
         merges = [c for c in out["calls"] if c["label"].startswith("merge ")]
         self.assertEqual(len(merges), 1, "%s must ask the merge queue exactly once" % name)
+        second = [c for c in out["calls"] if c["label"].startswith("merge-again ")]
+        self.assertEqual(len(second), 1 if merge is None else 0, "%s: a second helper is asked once, and only after a first without an answer" % name)
+        for call in second:
+            self.assertEqual({key: call[key] for key in call if key != "label"}, {key: merges[0][key] for key in merges[0] if key != "label"},
+                             "%s: the second helper is not given what the first was" % name)
         return result, out["calls"], merges[0]
 
     def reverts(self, calls):
@@ -326,6 +334,21 @@ class WorkflowMergeTest(unittest.TestCase):
         self.assertIn("the merge helper gave no answer", result["reason"])
         self.assertIn(MERGE_LOG_HINT, result["reason"])
         self.assertEqual(self.reverts(calls), [])
+
+    @per_workflow
+    def test_a_second_helper_reads_the_merge_a_first_without_an_answer_left(self, name):
+        # The first helper is gone and harness/merge-request goes on without it; what the second relays decides the unit.
+        result, calls, _ = self.run_workflow(name, None, again=MERGED)
+        self.assertEqual(result["status"], "merged")
+        self.assertEqual(self.reverts(calls), [])
+        result, calls, _ = self.run_workflow(name, None, again=SENDBACK)
+        self.assertEqual((result["status"], result["reason"]), ("sendback", SENDBACK["reason"]))
+        self.assertEqual(len(self.reverts(calls)), 1)
+        result, calls, _ = self.run_workflow(name, None, again=REFUSED)
+        self.assertEqual((result["status"], result["stage"]), ("refused", "merge"))
+        result, calls, _ = self.run_workflow(name, None, again=NO_JSON)
+        self.assertEqual((result["status"], result["stage"]), ("lost", "merge"))
+        self.assertIn("printed no result", result["reason"])
 
     @per_workflow
     def test_no_printed_result_is_lost_whatever_the_helper_fills_in(self, name):
@@ -1695,7 +1718,7 @@ class WorkflowBaselineTest(unittest.TestCase):
     def test_every_outcome_of_the_merge_keeps_the_list(self):
         for merge, status in ((MERGED, "merged"), (SENDBACK, "sendback"), (REFUSED, "refused"), (NO_JSON, "lost"), (None, "lost")):
             with self.subTest(status=status):
-                result, calls = self.launch([["merge ", merge]])
+                result, calls = self.launch([["merge ", merge], ["merge-again ", None]])
                 self.assertEqual(result["status"], status)
                 self.assertEqual(result["failingPublicProbes"], FAILING_IDS)
                 self.assertIs(result["baseline"], True)
@@ -1906,6 +1929,13 @@ class WorkflowLongCommandTest(NodeTest):
                            'is "exit=<status>" only when the command ran to its end', "you do not start it again", 'or "start=busy"'):
                 self.assertIn(phrase, call["prompt"], call["label"])
             self.assertLess(call["prompt"].index(STEP_HEADS[0]), call["prompt"].index("and run: " + commands[0]))
+            # Only a merge is read from a run an earlier helper left; a comparator run is started anew.
+            is_merge = commands[0].startswith("harness/merge-request ")
+            self.assertEqual(call["label"].startswith("merge "), is_merge, call["label"])
+            self.assertEqual(start.count('echo "start=merged"'), 1 if is_merge else 0, call["label"])
+            self.assertEqual(call["prompt"].count('It prints "start=merged" when a run of this command that an earlier helper started has merged the unit'),
+                             1 if is_merge else 0, call["label"])
+            self.assertIn("If step 1 prints none of these lines, answer as for a command that printed nothing.", call["prompt"], call["label"])
             self.assertIn(call["agentType"], ("nashi-helper", "nashi-helper-critical"), call["label"])
             judges.setdefault(call["label"].split(" ")[0], set()).add(name)
         self.assertEqual(judges, {"merge": set(CASES), "state": {"area-loop"}, "failing": {"area-loop"}})
@@ -2046,6 +2076,155 @@ class WorkflowLongCommandTest(NodeTest):
                 self.assertEqual(json.loads("\n".join(foreground.stdout.splitlines()[:-1])), printed)
                 self.assertEqual(foreground.stdout.splitlines()[-1], lines[-1])
 
+    # A merge that an earlier helper left (RULEBOOK R53)
+
+    def merge_steps(self, name, shard):
+        args, answers, _ = CASES[name]
+        _, calls = self.workflow(name, dict(args, shardDir=shard), answers + [["merge ", MERGED], ["revert ", REVERTED]] + HAS_DIFF)
+        self.addCleanup(self.stop, os.path.join(shard, ".harness", "long", "merge-M1_unit", "pid"))
+        return steps_of(self.one(calls, "merge ")["prompt"])
+
+    def stand_in_shard(self, name):
+        """A shard whose harness/merge-request prints the file `answer` and exits with the status in the file
+        `status` once the file `release` is there, and whose harness/item prints the file `commits` and exits
+        with the status in the file `item-status`."""
+        shard = os.path.join(self.tmp.name, name)
+        os.makedirs(os.path.join(shard, "harness"))
+        scripts = {"merge-request": 'echo "$*" >> ran\nuntil [ -e release ]; do sleep 0.05; done\ncat answer\nexit "$(cat status)"\n',
+                   "item": 'echo "$*" >> item-ran\ncat commits\nexit "$(cat item-status)"\n'}
+        for tool, body in scripts.items():
+            with open(os.path.join(shard, "harness", tool), "w") as f:
+                f.write("#!/bin/bash\n" + body)
+            os.chmod(os.path.join(shard, "harness", tool), 0o755)
+        self.put(shard, release="", answer='{"merged": true}\n', status="0", commits="", **{"item-status": "0"})
+        return shard
+
+    def put(self, shard, **files):
+        for name, content in files.items():
+            with open(os.path.join(shard, name), "w") as f:
+                f.write(content)
+
+    def runs(self, shard):
+        with open(os.path.join(shard, "ran")) as f:
+            return len(f.read().splitlines())
+
+    def test_a_merge_that_went_on_without_its_helper_is_read_and_not_made_again(self):
+        for name in sorted(CASES):
+            with self.subTest(workflow=name):
+                shard = self.stand_in_shard("left-" + name)
+                start, wait, show = self.merge_steps(name, shard)
+                elsewhere = self.tmp.name
+                os.remove(os.path.join(shard, "release"))
+                self.assertEqual(self.shell(start, elsewhere, timeout=30).stdout, "start=ok\n")
+                # The helper that started it is gone. The next one finds the run going and waits for it.
+                self.assertEqual(self.shell(start, elsewhere, timeout=30).stdout, "start=busy\n")
+                self.put(shard, release="")
+                self.assertEqual(self.shell(wait, elsewhere).stdout, "state=exited\n")
+                # It merged, and the unit has no unmerged commit: step 1 starts nothing, and step 3 reads that run.
+                for _ in range(2):
+                    self.assertEqual(self.shell(start, elsewhere, timeout=30).stdout, "start=merged\n")
+                    self.assertEqual(self.shell(wait, elsewhere).stdout, "state=exited\n")
+                    self.assertEqual(self.shell(show, elsewhere).stdout, '{"merged": true}\nexit=0\n')
+                self.assertEqual(self.runs(shard), 1, "harness/merge-request was run again on a merged unit")
+                with open(os.path.join(shard, "item-ran")) as f:
+                    self.assertEqual(set(f.read().splitlines()), {"commits M1/unit"})
+
+    def test_a_merged_run_is_not_taken_for_commits_made_after_it(self):
+        shard = self.stand_in_shard("later-work")
+        start, wait, show = self.merge_steps("task-loop", shard)
+        self.assertEqual(self.shell(start, shard, timeout=30).stdout, "start=ok\n")
+        self.assertEqual(self.shell(wait, shard).stdout, "state=exited\n")
+        self.put(shard, commits="b" * 40 + "\n", answer='{"merged": true, "second": true}\n')
+        self.assertEqual(self.shell(start, shard, timeout=30).stdout, "start=ok\n")
+        self.assertEqual(self.shell(wait, shard).stdout, "state=exited\n")
+        self.assertEqual(self.shell(show, shard).stdout, '{"merged": true, "second": true}\nexit=0\n')
+        self.assertEqual(self.runs(shard), 2)
+
+    def test_a_run_that_did_not_merge_is_never_read_in_place_of_a_new_one(self):
+        # A sendback or a refusal exits with 1, and a killed run has no exit line: the command is started anew.
+        for what, answer, status in (("not merged", '{"merged": false}\n', "1"), ("no exit line", "exit=0 was not the last line\n", None)):
+            with self.subTest(what=what):
+                shard = self.stand_in_shard("anew-" + (status or "killed"))
+                start, wait, show = self.merge_steps("task-loop", shard)
+                self.put(shard, answer=answer, status=status or "0")
+                if status is None:
+                    os.remove(os.path.join(shard, "release"))
+                self.assertEqual(self.shell(start, shard, timeout=30).stdout, "start=ok\n")
+                if status is None:
+                    self.shell("until [ -s ran ]; do sleep 0.05; done", shard, timeout=30)
+                    self.stop(os.path.join(shard, ".harness", "long", "merge-M1_unit", "pid"))
+                    self.put(shard, release="")
+                self.assertEqual(self.shell(wait, shard).stdout, "state=exited\n")
+                self.assertEqual(self.shell(start, shard, timeout=30).stdout, "start=ok\n")
+                self.assertEqual(self.shell(wait, shard).stdout, "state=exited\n")
+                self.assertEqual(self.runs(shard), 2)
+                self.assertFalse(os.path.exists(os.path.join(shard, "item-ran")), "nothing merged, so the commits need not be listed")
+
+    def test_commits_that_cannot_be_listed_start_nothing_and_keep_the_merged_run(self):
+        shard = self.stand_in_shard("unlisted")
+        start, wait, show = self.merge_steps("task-loop", shard)
+        self.assertEqual(self.shell(start, shard, timeout=30).stdout, "start=ok\n")
+        self.assertEqual(self.shell(wait, shard).stdout, "state=exited\n")
+        self.put(shard, **{"item-status": "3"})
+        failed = self.shell(start, shard, timeout=30)
+        self.assertEqual(failed.stdout, "", "neither line: the helper answers as for a command that printed nothing")
+        self.assertNotEqual(failed.returncode, 0)
+        self.assertEqual(self.runs(shard), 1)
+        self.assertEqual(self.shell(show, shard).stdout, '{"merged": true}\nexit=0\n', "the result of the merge was removed unread")
+
+    def test_the_real_merge_request_that_merged_without_its_helper_is_read_by_the_next(self):
+        git = lambda repo, *args: WorkflowExitStatusTest.git(self, repo, *args)
+        self.git = git
+        root, shard = WorkflowExitStatusTest.repository(self, "left-merge")
+        with open(os.path.join(root, "Makefile"), "w") as f:
+            f.write("check:\n\t@true\n")
+        with open(os.path.join(root, "harness", "push-main"), "w") as f:
+            f.write("#!/bin/bash\nexit 1\n")
+        os.chmod(os.path.join(root, "harness", "push-main"), 0o755)
+        shutil.copy(os.path.join(ROOT, "harness", "critical-paths.txt"), os.path.join(root, "harness", "critical-paths.txt"))
+        stand_ins = ("Makefile", "harness/push-main", "harness/critical-paths.txt")
+        git(root, "add", "--", *stand_ins)
+        git(root, "commit", "-q", "-m", "[M1][harness] Judge and push stand-ins", "--", *stand_ins)
+        git(shard, "merge", "-q", "main")
+        log = os.path.join(root, "harness", "state", "merge-log.jsonl")
+
+        def logged():
+            with open(log) as f:
+                return [(line["item"], line["status"]) for line in map(json.loads, f)]
+
+        def work(name):
+            with open(os.path.join(shard, name), "w") as f:
+                f.write(name + "\n")
+            git(shard, "add", "--", name)
+            git(shard, "commit", "-q", "-m", "[M1][harness] Add %s\n\nItem: M1/unit" % name, "--", name)
+
+        start, wait, show = self.merge_steps("task-loop", shard)
+        work("first.txt")
+        # The helper starts the merge and is lost before it reads anything; the merge goes on and reaches main.
+        self.assertEqual(self.shell(start, root, timeout=30).stdout, "start=ok\n")
+        self.assertEqual(self.shell(wait, root, timeout=120).stdout, "state=exited\n")
+        self.assertEqual(git(root, "show", "main:first.txt"), "first.txt\n", self.shell(show, root).stderr)
+        self.assertEqual(logged(), [("M1/unit", "merged")])
+        # The second helper of the same workflow run starts nothing and relays that merge: the unit is merged.
+        self.assertEqual(self.shell(start, root, timeout=30).stdout, "start=merged\n")
+        self.assertEqual(self.shell(wait, root, timeout=120).stdout, "state=exited\n")
+        lines = self.shell(show, root).stdout.splitlines()
+        self.assertEqual(lines[-1], "exit=0")
+        printed = json.loads("\n".join(lines[:-1]))
+        relayed = dict({key: printed[key] for key in ("merged", "status", "judged", "reason")}, exitStatus=0, printedJson=True)
+        self.assertEqual(relayed, MERGED)
+        self.assertEqual(logged(), [("M1/unit", "merged")], "harness/merge-request ran again on the merged unit")
+        args, answers, _ = CASES["task-loop"]
+        result, _ = self.workflow("task-loop", args, answers + [["merge ", None], ["merge-again ", relayed], ["revert ", REVERTED]] + HAS_DIFF)
+        self.assertEqual(result[0]["status"], "merged")
+        # Work committed under the same id afterwards is not covered by that merge: it gets a merge of its own.
+        work("second.txt")
+        self.assertEqual(self.shell(start, root, timeout=30).stdout, "start=ok\n")
+        self.assertEqual(self.shell(wait, root, timeout=120).stdout, "state=exited\n")
+        self.assertEqual(self.shell(show, root).stdout.splitlines()[-1], "exit=0")
+        self.assertEqual(git(root, "show", "main:second.txt"), "second.txt\n")
+        self.assertEqual(logged(), [("M1/unit", "merged")] * 2)
+
     def test_the_helpers_are_told_to_wait(self):
         for name in ("nashi-helper", "nashi-helper-critical"):
             with open(os.path.join(ROOT, ".claude", "agents", name + ".md")) as f:
@@ -2164,10 +2343,18 @@ class WorkflowGoldenCheckTest(NodeTest):
                 self.assertEqual(self.reviewers(calls), [])
 
     def test_the_result_of_a_lost_unit_names_no_golden(self):
-        result, _ = self.baseline([["goldens review again ", UNCOMMITTED], ["goldens review ", UNCOMMITTED],
-                                   ["golden-commit ", {"committed": False, "summary": "nothing"}]])
-        self.assertEqual(result["stage"], "golden-check")
-        self.assertNotRegex(result["reason"], r"\.json|held|shift_basic")
+        # What git status prints names the goldens, the holdout's among them; a helper that relays it must not reach the result.
+        printed = ("?? conformance/goldens/_holdout/Foundation/IndexSet/held_shift_basic.json\n"
+                   " M conformance/goldens/Foundation/IndexSet/shift_basic.json\nexit=0")
+        for committed in (True, False):
+            with self.subTest(committed=committed):
+                result, calls = self.baseline([["goldens review again ", UNCOMMITTED], ["goldens review ", UNCOMMITTED],
+                                               ["golden-commit ", {"committed": committed, "summary": printed, "rootCause": printed}]])
+                self.assertEqual((result["status"], result["stage"]), ("lost", "golden-check"))
+                self.assertIn("2 goldens of Foundation/IndexSet are still uncommitted", result["reason"])
+                self.assertNotRegex(json.dumps(result), r"\.json|held|shift_basic")
+                self.assertIn("say in summary only how many lines it printed before its last line: no path and no name of a file",
+                              self.one(calls, "golden-commit ")["prompt"])
 
     def test_the_oracle_and_the_author_of_rejected_probes_are_told_to_leave_no_golden_uncommitted(self):
         rejected = dict(ORACLE_DONE, rejected=[{"probe": "Foundation/IndexSet/x", "reason": "build error"}])
