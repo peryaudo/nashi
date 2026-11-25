@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_fraction_four_digits_cut_or_rounded",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 487526400.123
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef809c85bd37d9476ffbd10c9ca883e5918017bd7601142f12dbbbe9301c914e"
+}

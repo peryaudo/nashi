@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/timeZone_named_zone_offset_with_seconds",
+  "records": [
+    {
+      "key": "zoneOffset",
+      "kind": "value",
+      "value": 19270
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1880-06-01T17:21:10+05:21:10"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cccaf040c3af61ee054694f3c0648fc4dd78fe467c0b167003e52eed9c52d6df"
+}

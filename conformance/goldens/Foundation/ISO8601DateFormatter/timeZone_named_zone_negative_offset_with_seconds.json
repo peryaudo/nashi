@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/timeZone_named_zone_negative_offset_with_seconds",
+  "records": [
+    {
+      "key": "zoneOffset",
+      "kind": "value",
+      "value": -2670
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1970-06-01T11:15:30-00:44:30"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97d28271e341ce19ef0f67e2071a76305e2ba7dd07a3789eef6e91778ed82573"
+}

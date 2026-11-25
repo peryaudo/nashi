@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_time_colons_with_fraction_when_options_have_none",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a898edba53d25a13c4d3f6623ed4a0ae8d2deca960a80780abacc7e0107e4efe"
+}

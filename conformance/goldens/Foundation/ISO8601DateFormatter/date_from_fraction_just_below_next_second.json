@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_fraction_just_below_next_second",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 487526400.999
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5d11a3a245aba518ef625d33069c01f84026c43a627af5181fed2a94ee26cba"
+}

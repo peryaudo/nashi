@@ -4,10 +4,10 @@
     {
       "key": "text",
       "kind": "value",
-      "value": "0001-01-02T00:00:00Z"
+      "value": "0001-12-31T00:00:00Z"
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f978da62525a144b621d9d4419ebba5b85d5825465a934d215e9691a9c645281"
+  "source_sha256": "afd38684bfcefbb4fc85fa7bd4ee2264a796e84e63dd55d1326c5eeed1ed1360"
 }

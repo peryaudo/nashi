@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/string_from_second_year_before_year_one",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "0002-11-28T00:00:00Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "235e425839a6a61cac5af51f8e91dc4f6b02ae22282a08ae1180b478ce7d6d33"
+}
