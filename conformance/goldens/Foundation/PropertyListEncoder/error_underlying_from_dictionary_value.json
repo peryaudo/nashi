@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/PropertyListEncoder/error_underlying_from_dictionary_value",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "Unable to encode the given top-level value as a property list"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "underlying",
+      "kind": "value",
+      "value": "own"
+    },
+    {
+      "key": "ownCode",
+      "kind": "value",
+      "value": 21
+    },
+    {
+      "key": "underlying.debugDescription",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "underlying.path",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "underlying.hasUnderlyingError",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "underlying.cocoaCode",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "852ab4095f473c9d7214b1877433b57c7029a94f66bb4c4d9a9c05273977ed59"
+}

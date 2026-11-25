@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/binary_bytes_other_three_keys_unordered",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": "62706c6973743030d3010203040506516e51795162100010011002080f1113151719000000000000010100000000000000070000000000000000000000000000001b"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81e9fa431949391f48a3f9f7d791766c1c73a3309498b7536f07e8b358e59cfa"
+}

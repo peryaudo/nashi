@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/PropertyListEncoder/top_level_error_underlying_nil",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "Unable to encode the given top-level value as a property list"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "underlying",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "ownCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "underlying.debugDescription",
+      "kind": "value",
+      "value": "Top-level Optional<Int> encoded as string property list fragment."
+    },
+    {
+      "key": "underlying.path",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "underlying.hasUnderlyingError",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "underlying.cocoaCode",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc9244b1f54612a763e45edc50fbe6d591e6e3efd3575a1ae1ac2279ce9f28d3"
+}

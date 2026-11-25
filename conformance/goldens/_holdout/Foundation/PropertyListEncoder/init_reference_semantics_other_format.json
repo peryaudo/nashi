@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/init_reference_semantics_other_format",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "binary"
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81f14ece221e63c13f83bc9d673b4387c5a771a685fd88d3e09b9901d5e7062c"
+}

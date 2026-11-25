@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/PropertyListEncoder/configuration_instance_openstep_other_factor",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "Unable to encode the given top-level value as a property list"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hasOutput",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4343b65ec0b2f173cee976abbff6ba00d06cceab1edfc88b16f5254472e69d7a"
+}

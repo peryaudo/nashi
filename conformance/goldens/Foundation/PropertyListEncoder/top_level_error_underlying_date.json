@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/PropertyListEncoder/top_level_error_underlying_date",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "Unable to encode the given top-level value as a property list"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "underlying",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "ownCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "underlying.debugDescription",
+      "kind": "value",
+      "value": "Top-level Date encoded as date property list fragment."
+    },
+    {
+      "key": "underlying.path",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "underlying.hasUnderlyingError",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "underlying.cocoaCode",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0c660f7545020a32e7a8553ad34da7928aea457aaca4652734e1f7d30c2e174"
+}

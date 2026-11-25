@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/binary_bytes_three_keys_descending",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": "62706c6973743030d3010203040506517a516d5161100010011002080f1113151719000000000000010100000000000000070000000000000000000000000000001b"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d264c3d53423bea0e9e195a9be5f150fcbd678bc457deb263e0bfafe8bfb05f6"
+}

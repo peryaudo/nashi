@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/binary_bytes_nan_beside_number",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": "62706c6973743030a20102234004000000000000237ff8000000000000080b14000000000000010100000000000000030000000000000000000000000000001d"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4160845b8021ede0f741fdb5e03c47266ea084acced853cd6f77ebc1d5b00d2c"
+}
