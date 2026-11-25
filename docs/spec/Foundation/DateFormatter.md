@@ -222,7 +222,7 @@ Patterns [DFG]
 
 Symbols [sym]
 - `amSymbol` and `pmSymbol` are read-write implicitly unwrapped optional strings; the other
-  twenty are read-write implicitly unwrapped optional arrays of strings.
+  eighteen are read-write implicitly unwrapped optional arrays of strings.
 - They hold the receiver's names for AM and PM, weekdays (full, short, very short, and the
   standalone form of each), months (the same six), quarters (full, short, and the standalone
   form of each), and eras (`eraSymbols`, `longEraSymbols`).
@@ -250,17 +250,26 @@ Pattern letters in `string(from:)` (the standard [DFG] refers to is not a source
 - Whether the numeric weekday follows the locale's first weekday:
   `string_from_weekday_numbers`, `string_from_weekday_numbers_monday_first_locale`.
 - The four hour cycles and the AM/PM field at midnight and at noon:
-  `string_from_hour_cycles_at_midnight`, `string_from_hour_cycles_at_noon`; minutes and seconds:
+  `string_from_hour_cycles_at_midnight`, `string_from_hour_cycles_at_noon`; the same fields in
+  the afternoon: `string_from_hour_cycles_in_afternoon`; minutes and seconds:
   `string_from_minute_second_widths`.
-- Whether fractional seconds are cut off or rounded, and what is written past the millisecond:
-  `string_from_fraction_truncates_or_rounds`, `string_from_fraction_beyond_milliseconds`,
+- Whether fractional seconds are cut off, rounded to the millisecond and then cut to the field's
+  width, or rounded at each width: `string_from_fraction_rounding_per_width` formats a fraction
+  of .5678 with one, two, and three `S`, for which the three answers are 5/56/567, 5/56/568,
+  and 6/57/568. Whether a fraction just below a whole second carries into the seconds:
+  `string_from_fraction_truncates_or_rounds`.
+- What is written past the millisecond, the instant's own digits or zeros:
+  `string_from_fraction_beyond_milliseconds` formats a fraction of .140625, which a `Double`
+  holds exactly, with four, six, and nine `S`. The milliseconds-in-day field:
   `string_from_milliseconds_in_day`.
 - Quoting: a quoted word, a doubled apostrophe inside and outside quotes, and characters that
   are not letters: `string_from_quoted_literals`, `string_from_punctuation_passthrough`,
   `dateFormat_non_ascii_literals`, `dateFormat_unterminated_quote`.
 - Zone fields, as offsets and as names, in standard and daylight time and at UTC:
   `string_from_zone_offsets`, `string_from_zone_offsets_utc`, `string_from_zone_names`,
-  `string_from_zone_names_daylight`, `timeZone_fixed_offset_names`.
+  `string_from_zone_names_daylight`, `timeZone_fixed_offset_names`. Whether the one-letter `X`
+  and `x` fields, which write hours alone for a whole-hour offset, write the minutes of an
+  offset that has them: `string_from_zone_offsets_minutes` (an offset of +05:45).
 - Era fields for a year before the common era and for a leap day in 1600:
   `string_from_era_before_common_era`, `string_from_year_1600_leap_day`.
 - Digits in a locale with its own numerals: `string_from_native_digits`,
@@ -295,14 +304,20 @@ Pattern letters in `string(from:)` (the standard [DFG] refers to is not a source
   `date_from_month_name_other_case`, `date_from_month_name_french`,
   `date_from_month_name_wrong_locale`, `date_from_full_name_for_short_pattern`.
 - A weekday name that contradicts the date: `date_from_weekday_contradicts_date`.
-- AM/PM text and its letter case: `date_from_am_pm`, `date_from_am_pm_lowercase`.
-- Fractional seconds, also with more digits than the pattern: `date_from_fraction`,
-  `date_from_fraction_more_digits_than_pattern`.
+- AM/PM text and its letter case: `date_from_am_pm`, `date_from_am_pm_lowercase`. What hour 12
+  means with each marker: `date_from_hour_twelve_am`, `date_from_hour_twelve_pm`.
+- Fractional seconds, with three and with two fraction letters: `date_from_fraction`,
+  `date_from_fraction_two_digits`. More digits in the text than letters in the pattern, whether
+  they are kept, cut off, or rounded: `date_from_fraction_more_digits_than_pattern` parses
+  ".1239" against three letters, for which the answers are .1239, .123, and .124.
+- A digit more than the last field of the pattern needs, with nothing in between:
+  `date_from_extra_digit_after_last_field`.
 - Native and ASCII digits in a locale with its own numerals: `date_from_native_digits`,
   `date_from_ascii_digits_in_native_digit_locale`.
 - Years read in the formatter's calendar ([DFG] gives the Buddhist case), era text, and a
   negative year: `date_from_buddhist_calendar_year`, `calendar_used_for_parsing`,
-  `date_from_era_before_common_era`, `date_from_negative_year`.
+  `date_from_era_before_common_era`, `date_from_negative_year`. An era name with a year counted
+  from that era, in a calendar with many eras: `date_from_japanese_era_text`.
 - Week-based fields as input: `date_from_week_based_fields`.
 - Parsing with neither style nor format, with a style, and with text in another style than the
   one set: `date_from_no_format_and_no_style`, `date_from_medium_style_text`,
@@ -363,9 +378,13 @@ Pattern letters in `string(from:)` (the standard [DFG] refers to is not a source
 - Assigning `nil`, with and without styles set before: `dateFormat_set_nil`,
   `dateFormat_set_nil_returns_to_styles`.
 - Whether a format survives a change of locale, and is then filled with the new locale's names:
-  `dateFormat_kept_after_locale_change`.
-- Whether `en_US_POSIX` leaves a 24-hour pattern as given (the rewriting [DFG] describes
-  depends on a user setting the probes cannot set): `locale_posix_keeps_24_hour_pattern`.
+  `dateFormat_kept_after_locale_change`. Whether it survives the assignment of another
+  calendar, and is then filled with that calendar's fields:
+  `dateFormat_kept_after_calendar_replaced`.
+- A 24-hour pattern under `en_US_POSIX` reads back and formats as given with the simulator's
+  settings: `locale_posix_keeps_24_hour_pattern`. This settles nothing about the rewriting
+  [DFG] describes, which is listed under "Not probed": with these settings no locale rewrites
+  the pattern, so the record would be the same for any other locale.
 
 `setLocalizedDateFormatFromTemplate(_:)`
 - The resulting `dateFormat`: `setLocalizedDateFormatFromTemplate_sets_dateFormat`.
@@ -399,8 +418,12 @@ Pattern letters in `string(from:)` (the standard [DFG] refers to is not a source
 - A locale that names a calendar: `dateFormatFromTemplate_locale_calendar_keyword`.
 - Whether the order of the template's letters matters:
   `dateFormatFromTemplate_template_order_ignored`.
-- A `nil` locale (recorded as: is the result `nil`, and does it equal the result for the current
-  locale): `dateFormatFromTemplate_nil_locale`.
+- A `nil` locale: [tmpl] does not say which locale stands in for it.
+  `dateFormatFromTemplate_nil_locale` records whether the result is `nil`, the pattern itself,
+  and whether it equals the result for the root locale (the empty identifier) and for
+  `en_US_POSIX`. The first oracle run showed that the result is neither `nil` nor the pattern
+  of the current locale; the probe no longer compares with the current locale, because that
+  comparison depends on the machine (PROMPT.md §7.1).
 - That the result works as a `dateFormat`: `dateFormatFromTemplate_result_formats_date`.
 
 `formattingContext`
@@ -413,8 +436,14 @@ Pattern letters in `string(from:)` (the standard [DFG] refers to is not a source
 - Output that starts with a digit, a locale that already capitalizes, and a style in place of a
   format: `formattingContext_beginningOfSentence_digit_first`,
   `formattingContext_beginningOfSentence_en_US`,
-  `formattingContext_beginningOfSentence_with_style`.
-- Whether the context changes the symbol arrays: `formattingContext_leaves_symbols`.
+  `formattingContext_beginningOfSentence_with_style`. A weekday name in place of a month name
+  at the start: `formattingContext_beginningOfSentence_weekday_fr_FR`.
+- Whether the context changes the symbol arrays. `formattingContext_leaves_symbols` records the
+  first French month name of a formatter without a context next to that of one set to
+  `beginningOfSentence`; the oracle shows that the context does change the array ("Janvier"
+  where the plain array has "janvier"), so the probe's name states the question, not the
+  answer. Each of the six contexts, for month, short month, standalone month, weekday, short
+  weekday, and quarter names: `formattingContext_symbol_arrays_per_context`.
 
 `calendar`
 - Reading back an assigned calendar: `calendar_set_get`.
@@ -477,7 +506,9 @@ Pattern letters in `string(from:)` (the standard [DFG] refers to is not a source
 
 `gregorianStartDate`
 - The default instant, and under a calendar that is not Gregorian: `gregorianStartDate_default`,
-  `gregorianStartDate_with_non_gregorian_calendar`.
+  `gregorianStartDate_with_non_gregorian_calendar`. Whether the default differs by locale, as
+  [gs] suggests when it says locales switched at different times:
+  `gregorianStartDate_default_de_DE` against the `en_US_POSIX` value of the first probe.
 - Reading back: `gregorianStartDate_set_get`.
 - The dates written just before and at the switch, by default and after assigning another
   switch date: `gregorianStartDate_default_days_before_cutover`,
@@ -492,16 +523,18 @@ Pattern letters in `string(from:)` (the standard [DFG] refers to is not a source
 - Whether setting `behavior10_4` changes the output: `formatterBehavior_10_4_formats_like_unset`.
 - The type property's value and its relation to a new formatter's:
   `defaultFormatterBehavior_value`, `defaultFormatterBehavior_matches_new_formatter`.
-- Assigning the type property: the probe assigns the value it read, so that it changes nothing
-  for the probes that run after it in the same process:
-  `defaultFormatterBehavior_set_to_own_value`.
+- Assigning the type property the value it holds: `defaultFormatterBehavior_set_to_own_value`.
+  Assigning it the other case, whether that reads back, and what a formatter made afterwards
+  reads: `defaultFormatterBehavior_set_other_value`, which puts the old value back before it
+  returns so that the probes that run after it in the same process see no change.
 
 `isLenient`
 - The default and reading back: `isLenient_default`, `isLenient_set_get`.
 - What the heuristics accept and what they make of it: `isLenient_day_past_month_end`,
   `isLenient_month_thirteen`, `isLenient_hour_twenty_five`, `isLenient_other_separator`,
   `isLenient_missing_separator_space`, `isLenient_trailing_text`,
-  `isLenient_month_name_for_numeric_month`, `isLenient_unparsable_text`.
+  `isLenient_month_name_for_numeric_month`, `isLenient_unparsable_text`. A value below a
+  field's range (day 0): `isLenient_day_below_range`.
 - That it does not change formatting: `isLenient_does_not_change_formatting`.
 
 `doesRelativeDateFormatting`
@@ -512,7 +545,8 @@ Pattern letters in `string(from:)` (the standard [DFG] refers to is not a source
   does to them: with styles, with a format string, with neither:
   `doesRelativeDateFormatting_distant_date_with_styles`,
   `doesRelativeDateFormatting_distant_date_with_dateFormat`,
-  `doesRelativeDateFormatting_distant_date_without_styles`.
+  `doesRelativeDateFormatting_distant_date_without_styles`. With a time style next to the date
+  style: `doesRelativeDateFormatting_distant_date_with_both_styles`.
 - Whether the flag changes the style properties or parsing:
   `doesRelativeDateFormatting_keeps_styles`, `doesRelativeDateFormatting_parses_distant_date`.
 
@@ -525,7 +559,7 @@ Pattern letters in `string(from:)` (the standard [DFG] refers to is not a source
 
 Symbols
 - The values for `en_US` and one other locale per property, with the Gregorian calendar. For
-  each property `P` of the twenty arrays: `P_en_US` and `P_<locale>`, where the locale is
+  each property `P` of the eighteen arrays: `P_en_US` and `P_<locale>`, where the locale is
   `fr_FR` for `weekdaySymbols`, `shortMonthSymbols`, `quarterSymbols`, `eraSymbols`; `ja_JP` for
   `shortWeekdaySymbols`, `veryShortMonthSymbols`, `shortStandaloneQuarterSymbols`; `es_ES` for
   `veryShortWeekdaySymbols`, `standaloneQuarterSymbols`; `ru_RU` for `standaloneWeekdaySymbols`,
@@ -534,7 +568,7 @@ Symbols
   `veryShortStandaloneWeekdaySymbols`; `fi_FI` for `shortStandaloneMonthSymbols`. For the two
   strings: `amSymbol_en_US`, `amSymbol_ja_JP`, `pmSymbol_en_US`, `pmSymbol_es_ES`.
 - Whether an assigned value reads back and is what the matching pattern field writes: for each
-  of the twenty-two properties, `P_custom_used_in_format`.
+  of the twenty properties, `P_custom_used_in_format`.
 - Whether assigned names are also what parsing accepts, and whether the locale's names still
   parse: `amSymbol_custom_used_in_parse`, `pmSymbol_custom_replaces_default_in_parse`,
   `monthSymbols_custom_used_in_parse`, `shortWeekdaySymbols_custom_used_in_parse`.
@@ -565,18 +599,21 @@ Symbols
 
 Conformances of the class (no member pages under [DF])
 - `NSCopying`: whether a copy carries the settings, is another object, and is independent:
-  `copy_keeps_settings`, `copy_is_distinct_object`, `copy_is_independent`.
+  `copy_keeps_settings`, `copy_is_distinct_object`, `copy_is_independent`; styles and assigned
+  symbols on the copy: `copy_keeps_styles`, `copy_keeps_custom_symbols`.
 - `Equatable`: whether two formatters with the same settings are equal, or only one object with
   itself: `equal_same_instance`, `equal_distinct_with_same_settings`,
   `equal_distinct_with_other_format`, `equal_copy`, `equal_fresh_formatters`.
 - `Hashable`: whether the hash follows the settings; only comparisons of hash values are
   recorded, never a hash value: `hash_unchanged_by_setting_change`,
-  `hash_set_distinct_with_same_settings`, `hash_set_same_instance_twice`, `hash_dictionary_key`.
+  `hash_set_distinct_with_same_settings`, `hash_set_same_instance_twice`, `hash_dictionary_key`,
+  and for a formatter and its copy `hash_copy`.
 - `NSCoding`: what a keyed archive round trip keeps: `coding_round_trip_dateFormat`,
   `coding_round_trip_locale_and_zone`, `coding_round_trip_output`, `coding_round_trip_styles`,
-  `coding_round_trip_custom_symbols`.
+  `coding_round_trip_custom_symbols`, `coding_round_trip_non_gregorian_calendar`.
 - `CustomStringConvertible`, `CustomDebugStringConvertible`: the text holds an address, so the
-  probes record its shape and how the two relate, never the text: `description_shape`,
+  probes record its shape, the class name that follows the opening bracket (the text up to
+  the first colon or space), and how the two relate, never the whole text: `description_shape`,
   `description_matches_string_describing`, `description_differs_between_instances`,
   `debugDescription_matches_description`, `debugDescription_matches_string_reflecting`,
   `debugDescription_shape`.
@@ -587,11 +624,9 @@ Conformances of the class (no member pages under [DF])
   one for tomorrow: they depend on the current locale, time zone, and date (PROMPT.md §7.1).
 - The defaults of `locale`, `timeZone`, and `calendar` as values, for the same reason; only the
   comparisons named above are recorded.
-- The rewriting of a format string under the user's 12-hour or 24-hour setting [DFG]: a probe
-  cannot change a user setting.
+- The rewriting of a format string under the user's 12-hour or 24-hour setting [DFG], and with
+  it whether `en_US_POSIX` is exempt from it: a probe cannot change a user setting.
 - The instant of the default `twoDigitStartDate`.
-- Assigning `defaultFormatterBehavior` another value than the one it holds: it would change the
-  process for every probe that runs afterwards.
 - Thread safety [DF].
 - Dates that are not finite. If a probe for one ended the process it would get no golden
   (PROMPT.md §7.2), and no page says what should happen.
@@ -600,12 +635,16 @@ Conformances of the class (no member pages under [DF])
 
 ## Probes
 
-548 probes: 444 public and 104 holdout (19.0%). Every entry of `api-docs` for the area names one
+567 probes: 463 public and 104 holdout (18.3%). Every entry of `api-docs` for the area names one
 of the 68 public compile probes (`compile_*`, PROMPT.md §7.5 item 2) under `compileProbe`: one
 per member, case, type, and class conformance, and one per enumeration for its conformances. A
 property's compile probe binds a `ReferenceWritableKeyPath` of the documented value type, which
-checks both the type and that the property can be assigned; an implicitly unwrapped optional
-shows there as an optional. The type property's probe reads and assigns it inside closures of
+checks both the type and that the property can be assigned. An implicitly unwrapped optional
+shows there as an optional, so the compile probe of each of the 24 properties `api-docs`
+records as implicitly unwrapped (`dateFormat`, `amSymbol`, `pmSymbol`, `calendar`, `locale`,
+`timeZone`, and the eighteen arrays) also returns the property from a closure whose result
+type is not optional, which builds only for the implicitly unwrapped form; the closure is
+never called. The type property's probe reads and assigns it inside closures of
 the expected types. A compile probe records one value because a probe that records nothing
 stops the run.
 
@@ -615,8 +654,23 @@ public behavior probes (normal, boundary, interaction). The cases of `Style` are
 style probes and the `Style_*` probes, the cases of `Behavior` by the `formatterBehavior_*` and
 `Behavior_*` probes. `Formatter` and `Formatter.Context` have only their compile probe.
 
-The holdout repeats the public groups with other locales, time zones, calendars, instants, and
+The holdout repeats public probes with other locales, time zones, calendars, instants, and
 texts, and holds four compile probes that bind the same members through other expressions.
+It was read probe by probe against the public set (RULEBOOK R60). The behaviors that only the
+holdout observed got a public probe with other inputs: minutes in the short `X`/`x` fields
+(`string_from_zone_offsets_minutes`), era text of the Japanese calendar as input
+(`date_from_japanese_era_text`), hour 12 with AM and PM as input (`date_from_hour_twelve_am`,
+`date_from_hour_twelve_pm`), a lenient value below its range (`isLenient_day_below_range`), a
+format after the calendar is replaced (`dateFormat_kept_after_calendar_replaced`), the default
+`gregorianStartDate` of a second locale (`gregorianStartDate_default_de_DE`), the hour fields
+after noon (`string_from_hour_cycles_in_afternoon`), a fraction field narrower than three
+letters as input (`date_from_fraction_two_digits`), digits right after the last field
+(`date_from_extra_digit_after_last_field`), styles and symbols on a copy (`copy_keeps_styles`,
+`copy_keeps_custom_symbols`), the hash of a copy (`hash_copy`), an archive of a formatter with
+a calendar that is not Gregorian (`coding_round_trip_non_gregorian_calendar`), a relative
+formatter with a time style (`doesRelativeDateFormatting_distant_date_with_both_styles`), and
+a weekday name under a capitalization context
+(`formattingContext_beginningOfSentence_weekday_fr_FR`).
 
 Every probe that formats or parses assigns the formatter a locale, a Gregorian (or other named)
 calendar carrying that locale and time zone, and the time zone, in that order, so that no result
