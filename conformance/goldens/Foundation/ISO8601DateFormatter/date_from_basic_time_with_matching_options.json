@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_basic_time_with_matching_options",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": -31622400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28edb07a34fd415bf52eb961ef094bff3c21783abc6d41916e0cc748745e65aa"
+}

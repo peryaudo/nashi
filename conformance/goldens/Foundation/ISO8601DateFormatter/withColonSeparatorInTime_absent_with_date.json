@@ -4,10 +4,10 @@
     {
       "key": "text",
       "kind": "value",
-      "value": "2016-06-13T16:00:00Z"
+      "value": "2016-06-13T160000Z"
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "48bcf7bfdae51f4fc743b7bc3e97bcc0b300392b1c76430217d52efd7511c21c"
+  "source_sha256": "9c0f13e2d04f9799327ac4eb0682ab777fd1380517b114355cb60e5f2345b97a"
 }

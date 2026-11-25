@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withTimeZone_zero_offset_without_colon",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "160000Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0458013108c54d6a0cf3d9d69ceb957b7f6d8857108feeab4d313040a2b00165"
+}
