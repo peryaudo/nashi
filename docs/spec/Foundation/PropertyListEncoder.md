@@ -5,9 +5,11 @@ Spec memo for the class `PropertyListEncoder` (PROMPT.md §7.6 step 2). Every st
 own-words summary of the cited page; nothing is quoted. "Unspecified" marks what the pages do
 not say; each such item names the public probes that ask the oracle. Probe names are relative
 to `conformance/probes/Foundation/PropertyListEncoder/`; holdout probes are counted but never
-named here (RULEBOOK R56). The pinned oracle is iOS 26.2 (`oracle/ORACLE_ENV.json`). No golden
-of this area exists yet: nothing below is an oracle observation, and every "Unspecified" item
-is open until the oracle has run its probes.
+named here (RULEBOOK R56). The pinned oracle is iOS 26.2 (`oracle/ORACLE_ENV.json`). The oracle
+has written goldens for the first 259 public probes; the statements marked "Observed" below are
+taken from those goldens and name the one they rest on (RULEBOOK R1). The probes added after
+the first review (see "After the first review") have no golden yet, and the items that name
+them are open until the oracle has run them.
 
 `Foundation/PropertyListEncoder` is a baseline area (PROMPT_AMENDMENTS item 24): `Package.swift`
 has no `Foundation` target, `import Foundation` in a probe is the toolchain's module, and this
@@ -81,6 +83,11 @@ Encoding [enc] [EE] [EC]
   `EncodingError.invalidValue` when the value cannot be written as a property list.
 - `invalidValue` carries the value that was tried and a context [EE]; a context has a coding
   path, a debug description, and an optional underlying error [EC].
+- Observed (golden of `error_from_value`, and likewise `error_from_value_binary`,
+  `error_from_dictionary_value`, `error_from_nested_value`, `configuration_instance_error`,
+  `configuration_type_error`): the error a value throws does not come out of `encode(_:)` as
+  itself, as [enc] reads; the call throws `invalidValue` with an empty coding path. The
+  golden decides (RULEBOOK R2). What that error keeps of the value's own error is U43.
 
 Encoding with a configuration [encP] [encV]
 - Two overloads for values of `EncodableWithConfiguration` types, both iOS 17.0, both returning
@@ -122,7 +129,12 @@ The format `openStep`
   `format_openstep_encode_string`, `format_openstep_encode_empty_array`, and
   `configuration_instance_openstep` record the kind of the error, its debug description and
   coding path or its Cocoa error code, and whether there was output;
-  `format_openstep_then_xml` records what output there is.
+  `format_openstep_then_xml` records what output there is. Observed (golden of
+  `format_openstep_encode_array`): `invalidValue` with the same description as for a value
+  that is no container (U6) and no output. `format_openstep_error_underlying_array` and
+  `format_openstep_error_underlying_dictionary` record the underlying error of that context
+  (its kind, and its description, coding path, or Cocoa code), which is what can tell this
+  error from the one of U6.
 - U4. Whether the property keeps `openStep` when it is set: `format_set_and_read_back_openstep`.
 
 Values that are not an array or a dictionary
@@ -137,7 +149,16 @@ Values that are not an array or a dictionary
 - U6. What such an error carries: `top_level_error_details_int`,
   `top_level_error_details_string`, `top_level_error_details_date`,
   `top_level_error_details_nil` record the description, the length of the coding path, whether
-  there is an underlying error, and the type and text of the attached value.
+  there is an underlying error, and the type and text of the attached value. Observed (their
+  goldens): one description for all four, an empty path, and an underlying error, so the
+  specific reason, if it is stated anywhere, is in the underlying error. What that is:
+  `top_level_error_underlying_int`, `top_level_error_underlying_string`,
+  `top_level_error_underlying_date`, `top_level_error_underlying_nil`, and
+  `top_level_error_underlying_int_binary` record its kind (the probe's own error, an
+  `EncodingError` and its case, a `CocoaError`, or another), and for an `EncodingError` its
+  description, its coding path, and whether it names a further error, for a `CocoaError` its
+  code. The inputs differ in kind (integer, string, date, nil) so that a description that
+  names the kind shows it.
 - U7. A value whose `encode(to:)` asks for no container, or asks for one and writes nothing, as
   the whole value and as an element: `container_value_encodes_nothing`,
   `container_value_encodes_nothing_binary`, `container_value_encodes_nothing_in_array`,
@@ -169,7 +190,11 @@ The XML format
   `xml_empty_struct`, `xml_array_empty_nested`, `xml_string_empty`, `xml_key_empty`.
 - U13. The order of the keys: as declared or written, or sorted, and sorted how.
   `xml_struct_key_order` declares `zeta`, `alpha`, `mid`; `xml_key_order_written_order` writes
-  `m`, `z`, `a`; `dict_two_string_keys` has `b` before `a`. The sort: `xml_key_order_case`
+  `m`, `z`, `a`. Observed (golden of `xml_key_order_written_order`): the keys come out `a`,
+  `m`, `z`, so XML output is sorted and not in writing order. `dict_two_string_keys` does
+  not bear on this item: a Swift dictionary has no writing order (its iteration order follows
+  the hash seed of the process), so that probe shows only that two keys of a dictionary come
+  out in one fixed order, which holds because the output is sorted. The sort: `xml_key_order_case`
   (both cases of two letters), `xml_key_order_digits` (`10`, `9`, `1`: as numbers or as text),
   `xml_key_order_non_ascii`, `xml_key_order_prefixes`. Each key's value is its place in the
   writing order, so the text shows which key went where.
@@ -189,7 +214,11 @@ The XML format
   `xml_double_negative_zero`, `xml_double_limits`.
 - U18. Infinities and NaN, for which this encoder has no strategy: an error or a text, and
   which: `xml_double_infinity`, `xml_double_nan`, `xml_float_infinity_nan`,
-  `binary_infinity_nan`.
+  `binary_infinity_nan`. The text of `binary_infinity_nan` is what `PropertyListSerialization`
+  writes for what it read (see "Probes"), not what the encoder stored. The stored bytes, which
+  show the width and the bit pattern of the NaN: `binary_bytes_infinity`,
+  `binary_bytes_negative_infinity`, `binary_bytes_nan`, `binary_bytes_float_infinity`,
+  `binary_bytes_float_nan`.
 - U19. Whether a `Float` gets its own shortest digits or those of the `Double` it widens to:
   `xml_float_values` (0.1 as a float differs from 0.1 as a double from the eighth digit on).
 - U20. Booleans: `xml_bool_values`, `xml_struct_basic`.
@@ -212,6 +241,10 @@ Dictionaries
 - U24. Keys that are not strings: integers (and their order, and a negative one), a
   string-backed enumeration, doubles: `dict_int_keys`, `dict_int_keys_order`,
   `dict_negative_int_key`, `dict_enum_keys`, `dict_double_keys`, `dict_int_keys_binary`.
+  `dict_int_keys_order` hands the encoder its two keys in an order that differs from process
+  to process, like every dictionary of more than one key; its recorded text is fixed only
+  where the output is sorted, and it shows how integer keys sort (10 and 9: as numbers or as
+  text), not a writing order.
 
 The binary format
 - U25. The bytes at the head: `format_binary_header`, `binary_bytes_empty_array`.
@@ -229,8 +262,15 @@ The binary format
   `binary_bytes_repeated_ints`, `binary_bytes_repeated_doubles`,
   `binary_bytes_key_equal_to_value`. The output is shorter when they are.
 - U30. Whether a date keeps its fraction of a second: `binary_bytes_date`.
-- U31. The order of the keys in the bytes: `binary_bytes_two_key_dictionary` writes `b` before
-  `a`.
+- U31. The order of the keys in the bytes: writing order, ascending, descending, or another
+  fixed order. `binary_bytes_two_key_dictionary` writes `b` before `a`. Observed (its golden):
+  `b` is stored before `a`, which rules out the ascending sort of XML output but not a
+  descending sort. `binary_bytes_three_keys_unordered` writes `m`, `z`, `a`,
+  `binary_bytes_three_keys_ascending` writes `a`, `m`, `z`, and
+  `binary_bytes_three_keys_descending` writes `z`, `m`, `a`: writing order gives three
+  different key sequences, either sort gives one, and each value is the key's place in the
+  writing order. The `binary_*` probes without `bytes` in their name do not show the order,
+  because the XML they record is sorted by `PropertyListSerialization`.
 - U32. The remaining shapes, in bytes: `binary_bytes_bool`, `binary_bytes_data`,
   `binary_bytes_data_long`, `binary_bytes_empty_dictionary`,
   `binary_bytes_one_key_dictionary`, `binary_bytes_long_array`, `binary_bytes_nested_array`.
@@ -257,6 +297,15 @@ The encoder a value is handed
 Errors and reuse
 - U40. Whether a failed call leaves output or changes the encoder: `error_from_nested_value`,
   `error_after_partial_output`, `error_leaves_encoder_usable`.
+- U43. [enc] says the value's error is thrown; the goldens show `invalidValue` instead (see
+  "Documented behavior"). Whether the context of that error names the value's own error as
+  its underlying error, and the very same one, or drops it, and what the description and the
+  coding path are when the value that threw was an element or a dictionary value:
+  `error_underlying_from_value`, `error_underlying_from_value_binary`,
+  `error_underlying_from_nested_value`, `error_underlying_from_dictionary_value`,
+  `error_underlying_configuration_instance`, `error_underlying_configuration_type`. The
+  probe's error carries a number, each probe throws another one, and the probe records the
+  number found in the underlying error, so an error that was dropped or replaced shows.
 
 User info
 - U41. Whether the encoder a value is handed holds exactly the caller's entries (the value
@@ -296,23 +345,23 @@ that is recorded.
 
 ## Probes
 
-326 probes: 259 public and 67 holdout (20.6%).
+380 probes: 280 public and 100 holdout (26.3%).
 
 | Group | Public | Holdout | What |
 |---|---|---|---|
 | `compile_*` | 7 | 0 | one per `api-docs` entry or shared, see below |
-| `init_*` | 7 | 1 | defaults, reference semantics |
-| `format_*` | 13 | 2 | `outputFormat` read back, on the output, `openStep` |
-| `xml_*` | 76 | 23 | the text of XML output for each kind of value |
-| `nil_*` | 17 | 4 | nil in every place it can be written |
-| `top_*` | 18 | 5 | values that are not an array or a dictionary, and their errors |
-| `container_*` | 26 | 6 | the encoder and the containers a value is handed |
+| `init_*` | 7 | 2 | defaults, reference semantics |
+| `format_*` | 15 | 5 | `outputFormat` read back, on the output, `openStep` |
+| `xml_*` | 76 | 29 | the text of XML output for each kind of value |
+| `nil_*` | 17 | 8 | nil in every place it can be written |
+| `top_*` | 23 | 7 | values that are not an array or a dictionary, and their errors |
+| `container_*` | 26 | 8 | the encoder and the containers a value is handed |
 | `dict_*` | 10 | 3 | dictionaries and their keys |
-| `error_*` | 6 | 2 | errors thrown by the value |
-| `binary_*` | 47 | 13 | binary output: its bytes (`binary_bytes_*`) and its values read back |
+| `error_*` | 12 | 5 | errors thrown by the value, and what comes out of them |
+| `binary_*` | 55 | 16 | binary output: its bytes (`binary_bytes_*`) and its values read back |
 | `reuse_*` | 4 | 1 | one encoder used again |
-| `userinfo_*` | 15 | 3 | `userInfo` |
-| `configuration_*` | 13 | 4 | both `encode(_:configuration:)` overloads |
+| `userinfo_*` | 15 | 7 | `userInfo` |
+| `configuration_*` | 13 | 9 | both `encode(_:configuration:)` overloads |
 
 - Every `api-docs` entry has a compile probe (PROMPT.md §7.5 item 2), named under
   `compileProbe`; all 7 are public since `api-docs` names them. A compile probe binds the
@@ -322,6 +371,13 @@ that is recorded.
   alias of [alias] and again under the enumeration's own name, so the build shows that the
   two are one type.
 - What the compile probes cannot show: `@preconcurrency` on `userInfo`. It rests on [info].
+  Nor do they show `throws` on the three `encode` methods: `compile_encode`,
+  `compile_encode_configuration_instance`, and `compile_encode_configuration_type` call the
+  member with `try` inside a local generic function, and `try` before a call that cannot
+  throw is only a warning; a build that passes cannot show the opposite either, since a
+  function that does not throw converts to a throwing function type. That the methods throw
+  rests on [enc], [encP], [encV] and on the behavior probes whose goldens record a thrown
+  error (`top_level_int`, `configuration_instance_error`, `configuration_type_error`).
 - Every member has at least three behavior probes: a normal case, a boundary (an empty
   container, a value that is no container, nil, the limits of the number types, `openStep`),
   and an interaction with another member (the format together with user info, a configuration
@@ -335,7 +391,18 @@ that is recorded.
   as XML, so that the kinds of the values (integer, real, boolean, string, date, data) show as
   element names without the probe asking an `NSNumber` what it is (RULEBOOK R58). Such a probe
   therefore also depends on those two methods; the `binary_bytes_*` probes do not, they record
-  the output as hexadecimal digits.
+  the output as hexadecimal digits. Only the `binary_bytes_*` probes are evidence of what the
+  encoder stored (widths, bit patterns, the order of keys); a `binary_*` probe without `bytes`
+  in its name shows which values and kinds a reader finds in the output, and a failure of one
+  may lie in `PropertyListSerialization`.
+- Some probes of the first set record more than one thing under separate keys:
+  `reuse_same_result` and `reuse_same_result_binary` (whether two outputs are equal, and the
+  text of a third), `userinfo_remove_all` and `userinfo_survives_format_change` (the property
+  and what an encode sees), `error_leaves_encoder_usable` (the failed call and the next one),
+  `xml_small_integer_types` (six integer types). They keep their goldens; a difference names
+  the key that differs, and each of those behaviors also has a probe of its own
+  (`reuse_two_encoders_same_output`, `userinfo_remove`, `userinfo_set_and_read_back`,
+  `error_from_value`, `xml_integer_small`).
 - Key names that a struct could not have, and keys in a chosen writing order, are encoded by a
   type that writes the given names through a keyed container with the index of each name as
   its value.
@@ -343,19 +410,30 @@ that is recorded.
   turn out not to be fixed (see "Not probed"), those probes go the way of the key-order probes
   and the single-key probes still cover the forms; most probes have one key or none for that
   reason.
-- Holdout: the 67 holdout probes are each made of the statements of one public probe of the
-  same group with other literal values of the same kind (other integers, other strings, other
-  key names, another date with the same fraction, another provider with another factor). No
-  holdout probe calls a member, uses a format, or builds a shape that its public probe does
+- Holdout: each of the 100 holdout probes is made of the statements of one public probe of
+  the same group with other literal values of the same kind (other integers, other strings,
+  other key names, another date with the same fraction, another provider with another factor,
+  another optional type for a nil, one element more in an array, the same assignments in
+  another order). No holdout probe calls a member or uses a format that its public probe does
   not (RULEBOOK R60). The public probes that have such a counterpart include boundary and
-  "Unspecified" cases: nil in an array, in a dictionary, and through `encodeNil`; values that
-  are not containers, in both formats, and the details of their error; `openStep`; key order
-  by case and by digits, in XML and in the binary bytes; escapes in strings and keys; a
-  control character; a `UInt64` above `Int64`; float digits; date fractions; long data;
+  "Unspecified" cases: `outputFormat` and `userInfo` read back, also after a whole dictionary
+  was assigned; two references to one encoder; nil in an array, in a dictionary, through
+  `encodeNil`, through `encodeIfPresent`, as a struct member, as the whole value, and in the
+  binary bytes; values that are not containers, in both formats, and the details and the
+  underlying error of their error; `openStep`, its underlying error, `openStep` followed by
+  `xml`, and `openStep` through a configuration; key order by case and by digits, in XML and
+  in the binary bytes with two and with three keys; escapes in strings and keys; a control
+  character; a `UInt64` above `Int64`; float digits; the infinities in XML and in the binary
+  bytes, and a NaN in the binary bytes; date fractions on both sides of the reference date
+  and a year of five digits; data padding, a data slice, long data; empty arrays in an array;
   integer widths, repeated strings, and float width in the binary bytes; duplicate keys;
-  `superEncoder()`; errors after partial output; and both configuration overloads with their
-  errors. The public probes without a counterpart are the compile probes and the rest of each
-  group.
+  `superEncoder()` in a keyed and an unkeyed container and unused; user info at the top,
+  below it, and in `superEncoder()`; errors after partial output and the underlying error of
+  an error the value threw; and both configuration overloads in both formats, with user
+  info, with a value that is no container, and with their errors. The public probes without
+  a counterpart are the compile probes and the rest of each group; among them are the probes
+  that have no input to vary (the defaults of a new encoder, a value that encodes nothing at
+  the top, unused containers, the empty containers at the top, negative zero).
 - No probe depends on the clock, the default locale, the default time zone, the network, or
   the file system. Dates are built from fixed intervals; the one locale used (for parsing a
   `Decimal`) is `en_US_POSIX`.
@@ -369,6 +447,16 @@ answered `NO_GOLDEN` for all 326 probes (259 public, 67 holdout). The runner wro
 document with status `ran` for each of the 326; none failed to build and none ended the
 process. No probe was changed after that run. What the toolchain's Foundation recorded is not
 a source of this memo (RULEBOOK R1) and nothing above is taken from it.
+
+## After the first review
+
+The review of the first 326 probes and their goldens found items the goldens did not settle.
+54 probes were added for them, 21 public and 33 holdout, and none was changed or removed: the
+underlying error of an `invalidValue` (U3, U6, U43), three keys in the binary bytes (U31), the
+infinities and NaN in the binary bytes (U18), and holdout counterparts for public probes that
+had none. `tools/conform --no-write --holdout --filter Foundation/PropertyListEncoder` built
+and ran all 380 on Linux on 2026-11-24 and answered `NO_GOLDEN` for exactly these 54; they
+wait for the oracle. What that run recorded for them is not a source of this memo.
 
 ## Declarations: none
 
