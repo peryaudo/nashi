@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_extra_digit_after_last_field",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c22aa3d64084873fbbee0c33d4cd2e0bb7146c76a9cd0e98a2607528c9d3d32"
+}

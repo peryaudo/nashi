@@ -2,6 +2,11 @@
   "probe": "Foundation/DateFormatter/formattingContext_leaves_symbols",
   "records": [
     {
+      "key": "firstMonthWithoutContext",
+      "kind": "value",
+      "value": "janvier"
+    },
+    {
       "key": "firstMonth",
       "kind": "value",
       "value": "Janvier"
@@ -9,5 +14,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ecef62072ccb646110723ebe99eb7519dcf680de2ff0f34ecec6e0a647f7eca2"
+  "source_sha256": "98ddc5ec1ceb8341d94d516e7ed6fa5597febb68633d8b751486097d50ec16e9"
 }

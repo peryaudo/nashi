@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_fraction_two_digits",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 97445.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc01baeb6310d062a4e3304de6d08792a513210bf678e0fb6bf126062d022e1f"
+}

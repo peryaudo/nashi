@@ -12,6 +12,11 @@
       "value": true
     },
     {
+      "key": "classToken",
+      "kind": "value",
+      "value": "NSDateFormatter"
+    },
+    {
       "key": "namesDateFormatter",
       "kind": "value",
       "value": true
@@ -24,5 +29,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "fe7aaf0ab799b503fb1435b08ef095a20fc3f8eb3cd5467e1a35793de26daf68"
+  "source_sha256": "764b9b9ed17dd38b2dc854a0469db8b63156a5ec99f8f6043f0468130cf85e3e"
 }

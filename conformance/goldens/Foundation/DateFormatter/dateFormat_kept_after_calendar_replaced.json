@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/dateFormat_kept_after_calendar_replaced",
+  "records": [
+    {
+      "key": "dateFormat",
+      "kind": "value",
+      "value": "G y MMM d"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "Heisei 13 Jan 2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e7acd91d6503956c0c0a5a45bfd808039151095fee68e911d9ab38cb81043ba"
+}

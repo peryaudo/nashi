@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateFormatter/defaultFormatterBehavior_set_other_value",
+  "records": [
+    {
+      "key": "assignedRawValue",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "readBackRawValue",
+      "kind": "value",
+      "value": 1040
+    },
+    {
+      "key": "newFormatterRawValue",
+      "kind": "value",
+      "value": 1040
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d03cb55446bd6ca67da9b572fa17fab1f63b7bc935c6ab7138da20a223c26a9"
+}

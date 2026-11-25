@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateFormatter/coding_round_trip_non_gregorian_calendar",
+  "records": [
+    {
+      "key": "calendarIsBuddhist",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "BE 2553 July 4 15:30"
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": "BE 2553 July 4 15:30"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a93713a1bbfdae341823223e9e861f8a43f359056e12860c400e87b34008f892"
+}

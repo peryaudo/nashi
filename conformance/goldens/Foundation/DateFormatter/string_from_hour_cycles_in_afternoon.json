@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_hour_cycles_in_afternoon",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "3|03|15|15|3|03|15|15|PM"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a444f607a6f23fb953f1abae59a73d59885e8eb038d04d9425954f4eadb1497"
+}

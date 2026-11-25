@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateFormatter/copy_keeps_styles",
+  "records": [
+    {
+      "key": "dateStyleIsFull",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "timeStyleIsMedium",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameOutput",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3d2be65bbebb127cc652acb1bb15ef5bf7861f2b6ab42b029eea242fb6c680c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/formattingContext_beginningOfSentence_weekday_fr_FR",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "Dimanche 4 juillet"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64ceec22029932c6d4bb318bfef0614279bcbacc6df4c0ed29dafd1bd34e4dc3"
+}

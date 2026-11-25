@@ -7,12 +7,22 @@
       "value": false
     },
     {
-      "key": "equalsCurrentLocale",
+      "key": "pattern",
+      "kind": "value",
+      "value": "y MMMM d"
+    },
+    {
+      "key": "equalsRootLocale",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsPosixLocale",
       "kind": "value",
       "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a885375d637d044dc76714692020b5bb88d30f3118ce1ff302d722c5576e92dd"
+  "source_sha256": "bf4939ac645948d651f4ad96956fb263a47efc810d6a0d0de912486ecfe9542d"
 }

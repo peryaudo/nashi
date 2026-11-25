@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/isLenient_day_below_range",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 5011200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f06c441aeff116e272dce5b8a688ec91a68c1f801c28b1087b1e578ee15b7d0e"
+}

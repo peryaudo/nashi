@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/doesRelativeDateFormatting_distant_date_with_both_styles",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": "Jan 2, 2001 at 3:04:05 AM"
+    },
+    {
+      "key": "relative",
+      "kind": "value",
+      "value": "Jan 2, 2001 at 3:04:05 AM"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95b8119ef0bed0481a9789a36d4581c73a3ffd604bda5c304289dea824c39108"
+}
