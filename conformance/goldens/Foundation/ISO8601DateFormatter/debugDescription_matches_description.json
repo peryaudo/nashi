@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/debugDescription_matches_description",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb1b7cccf974e6f48c884d7210466558f8eb930f1a8c3b75243cb8350df433d4"
+}

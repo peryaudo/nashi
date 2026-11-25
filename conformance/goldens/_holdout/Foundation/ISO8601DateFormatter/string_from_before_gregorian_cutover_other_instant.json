@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/string_from_before_gregorian_cutover_other_instant",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1200-07-03T12:00:00Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69a3983a5203d2fc80034e16f76ab713003cf05bc3b89cc0a7ff85aa2aec0734"
+}

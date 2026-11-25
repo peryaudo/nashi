@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/init_default_formatOptions_members",
+  "records": [
+    {
+      "key": "withInternetDateTime",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "withDashSeparatorInDate",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "withColonSeparatorInTime",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "withTimeZone",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19db5728ac116479475b69663ce5a6ac7ee9073e9a858953e309044f97fd1e21"
+}

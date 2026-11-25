@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_offset_hours_only",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 487526400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc6a8e806f52ff371ab56ca8cf6ddd3cf96ba3b2492764acb6c04c60a02224c0"
+}

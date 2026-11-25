@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/compile_Options_withFractionalSeconds",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "173ed54082649131b627ab977acc9e1a74c5a38f4b31153149ee855341b59d17"
+}

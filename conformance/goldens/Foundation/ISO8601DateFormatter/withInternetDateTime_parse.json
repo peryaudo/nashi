@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withInternetDateTime_parse",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 487526400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12c383070e637e0adef364f432ae6b17fdc86360360cba7deae536e3f4386a6e"
+}

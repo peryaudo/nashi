@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/classString_week_date",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-W24-01"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bbab36258355e868aff0867c5bf31edc7f990fa2a9e07032bcd1d3e55fb236a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/hash_set_distinct_with_same_settings_other_settings",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "hashValuesEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8b0858b646aece0b1fae9b9546487648fd43b97bdb7d2b49f901bf4358a30e6"
+}

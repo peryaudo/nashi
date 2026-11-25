@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/copy_is_distinct_object",
+  "records": [
+    {
+      "key": "isFormatter",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "162d827c3ad812017197765f30bd41efb1961ed1867dedac55de325ff46bd2bd"
+}

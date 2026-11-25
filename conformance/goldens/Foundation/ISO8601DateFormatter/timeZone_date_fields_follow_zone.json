@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/timeZone_date_fields_follow_zone",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-W24-01"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7174e703d39eced2166e2801a2644a536be6491e96f8a87d5a186391d51a128"
+}

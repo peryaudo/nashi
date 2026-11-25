@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_date_only_other_date",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 594604800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "566f6d9984f595eebc8f422676c41c4bbb544aa8ccf08eabdb1edb7ee972344e"
+}

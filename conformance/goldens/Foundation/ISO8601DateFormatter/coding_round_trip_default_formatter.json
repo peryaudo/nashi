@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/coding_round_trip_default_formatter",
+  "records": [
+    {
+      "key": "optionsEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zoneOffset",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-06-13T16:00:00Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67a22d01e93b7e7fea5eef6315df6f81f542bf2395d3e106de84073ca9fc2244"
+}

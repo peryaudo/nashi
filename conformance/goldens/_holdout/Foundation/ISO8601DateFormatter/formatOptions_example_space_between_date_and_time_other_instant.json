@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/formatOptions_example_space_between_date_and_time_other_instant",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2019-11-05 08:30:15Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b6478ef3aa61af56ae129f63e83cea51a91613241810dfea95f3df6bc6a6ce8"
+}

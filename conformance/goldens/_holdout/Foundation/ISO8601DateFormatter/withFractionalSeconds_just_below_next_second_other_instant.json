@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withFractionalSeconds_just_below_next_second_other_instant",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2019-11-05T08:30:16.000Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e9af61beb999dbb7246441b9fdbb5d38357ab1bada04b1bcb891255b41f8db1"
+}

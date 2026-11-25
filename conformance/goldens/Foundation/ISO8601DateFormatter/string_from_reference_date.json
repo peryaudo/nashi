@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/string_from_reference_date",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2001-01-01T00:00:00Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77109d8ccb6af74ae30af651cda6015ea6d67e244f6a2f7cdac1e87aaa3d1ed3"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/string_from_day_before_year_one",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "0001-01-02T00:00:00Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f978da62525a144b621d9d4419ebba5b85d5825465a934d215e9691a9c645281"
+}

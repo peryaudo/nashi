@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_ordinal_day_366_leap_year",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 504835200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2148c9f00b91071bde1ffac38396e1207b87d211ab31316d01b3255c497692c0"
+}

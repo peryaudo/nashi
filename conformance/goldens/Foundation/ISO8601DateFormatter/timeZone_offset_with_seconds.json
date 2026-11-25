@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/timeZone_offset_with_seconds",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-06-13T17:02:00+01:02"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b95d17dfcc664b3fc97b89fee61b7ad57e4e702926c8fec2e7f5580d54e678b"
+}

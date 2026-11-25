@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_february_29_other_common_year",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 573121815.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "020a88ce8ab0699ab1b2f67885f00965166f29b0511e3c7d3c9022acbb56e595"
+}

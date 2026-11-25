@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_week_53_of_53_week_year",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 473299200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63699d5e96f7770920ad3b0acf9ea257b79a2935d0afa01ac22203c25356c7be"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/formatOptions_example_date_with_dashes_other_instant",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2019-11-05"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2cb24ed0bcaa23537b3872ca7ae7c28135d1e43070ee45bb00bc8822f743323a"
+}

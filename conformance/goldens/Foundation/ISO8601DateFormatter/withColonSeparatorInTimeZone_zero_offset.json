@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withColonSeparatorInTimeZone_zero_offset",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f9da1f699e46e82dce39de38145d2b9f64f0bbd476b793fffbde7610dbfccce"
+}

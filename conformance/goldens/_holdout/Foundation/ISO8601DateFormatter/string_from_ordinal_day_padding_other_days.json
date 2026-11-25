@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/string_from_ordinal_day_padding_other_days",
+  "records": [
+    {
+      "key": "oneDigit",
+      "kind": "value",
+      "value": "2019-009"
+    },
+    {
+      "key": "twoDigits",
+      "kind": "value",
+      "value": "2019-080"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80d6154108d8722d8a535b87a5d427f70c65d97b6f50940ce160cbbf2eb307d8"
+}

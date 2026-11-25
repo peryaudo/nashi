@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_offset_without_colon_matching_options",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b8fb833ddef6c24795ecfe515755c8598fa2c7b382111f757c47820fc5ae507"
+}

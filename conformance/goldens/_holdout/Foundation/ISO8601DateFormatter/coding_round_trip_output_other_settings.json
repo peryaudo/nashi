@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/coding_round_trip_output_other_settings",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "2019-11-05T14:00:15.250+05:30"
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": "2019-11-05T14:00:15.250+05:30"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "caa9248854408d2309b338eccd9ed888bf31c2fc6e7b4c6ccceea6ef0fc3f2f8"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/string_from_round_trips_week_date",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-W24-03"
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": 487641600.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "553ae812315d5451e551a8218b722acb973e6125747cf5d940b1515927a86aae"
+}

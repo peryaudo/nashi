@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/timeZone_ignored_when_text_has_offset",
+  "records": [
+    {
+      "key": "z",
+      "kind": "value",
+      "value": 487526400.0
+    },
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": 487526400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce38c77b7baf108bd18bfa80ccc9cb05c1a7c8774680984b16f6fde8f4285629"
+}

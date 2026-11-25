@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_offset_negative_zero",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 487526400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3c4b23c70cb3d88e396da56ad563d4001a62097e10cf9d0d3af569237c40015"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/string_from_before_reference_date",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1969-07-20T20:17:40Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec1568a820d4b228bccb673d5e3be9a3b0786e14a9513adecf60a388a07e2809"
+}

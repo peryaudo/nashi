@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/hash_dictionary_key",
+  "records": [
+    {
+      "key": "sameInstance",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "otherInstance",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ed1b69919e6fbafb0d18fbfb7e4cd1590edaf155d74c0a04b1ee9771580a014"
+}

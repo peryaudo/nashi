@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/copy_keeps_settings",
+  "records": [
+    {
+      "key": "optionsEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zone",
+      "kind": "value",
+      "value": "Europe/Paris"
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "2016-W24-01"
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": "2016-W24-01"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcbeaabd36cb9e40265e282f102b8ea042179d101d399ead96efca646e2bb2f2"
+}

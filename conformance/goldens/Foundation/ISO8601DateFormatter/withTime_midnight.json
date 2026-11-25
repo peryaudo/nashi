@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withTime_midnight",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "00:00:00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6eef9800021525cde7ad791706abd6390054704c4591dc58afc13701ae5ce7d7"
+}

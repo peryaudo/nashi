@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_week_without_w_prefix",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96a6d297a08b415f156954586b7e2796cec5be45e42e9c1d984c3ff941c4d2de"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/debugDescription_shape",
+  "records": [
+    {
+      "key": "startsWithAngleBracket",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "endsWithAngleBracket",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "namesISO8601DateFormatter",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "namesTimeZone",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24588ea2f8b68bd2385f5c27476f40d764519780079abaec603c1f85cd33c32d"
+}

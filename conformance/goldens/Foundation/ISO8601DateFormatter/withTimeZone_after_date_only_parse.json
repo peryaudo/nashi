@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withTimeZone_after_date_only_parse",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 487522800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fdbb211de9e3fed56260056b27924827ab942a2d484d0d82ebd08556b276840"
+}

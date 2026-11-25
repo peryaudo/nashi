@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withDay_with_month_is_day_of_month",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "0603"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a933727331ad2645e81bb01f1c22ea2f98f94e19b472e86baa7771dd1c593708"
+}

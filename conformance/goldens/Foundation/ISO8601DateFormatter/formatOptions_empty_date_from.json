@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/formatOptions_empty_date_from",
+  "records": [
+    {
+      "key": "emptyText",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "internetText",
+      "kind": "value",
+      "value": -31622400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "069ec1b2da44d48aabd40ea9fa32685063e19112fd1c416efc07bd34a7483a9c"
+}

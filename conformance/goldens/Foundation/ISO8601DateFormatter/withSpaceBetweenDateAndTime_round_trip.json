@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withSpaceBetweenDateAndTime_round_trip",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-06-14 01:00:00+09:00"
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": 487526400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60fcece0bd833a6425a229c5db2a36280ba1b1a8fbed9e06e89492c55d5d2bd3"
+}

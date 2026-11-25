@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/string_from_ordinal_day_last_of_leap_year",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-366"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c489ed43a56e2825c208a76310ec6070158b2c49e793dd8a320160a945f3387a"
+}

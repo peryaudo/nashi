@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/formatOptions_set_get",
+  "records": [
+    {
+      "key": "readsBack",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rawValueEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e360539e9fcfffa547f94d5aa13979d4d56f42a1585bb51ece0dd3586e35694e"
+}

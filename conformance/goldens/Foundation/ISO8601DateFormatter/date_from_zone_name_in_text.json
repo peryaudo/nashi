@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_zone_name_in_text",
+  "records": [
+    {
+      "key": "gmt",
+      "kind": "value",
+      "value": 487526400.0
+    },
+    {
+      "key": "utc",
+      "kind": "value",
+      "value": 487526400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35cae17822f10944b29c5d6172fd3d79b2cd1d312375ef8dd02ccb5a0a7ae1ba"
+}

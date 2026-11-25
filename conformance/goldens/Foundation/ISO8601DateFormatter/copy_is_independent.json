@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/copy_is_independent",
+  "records": [
+    {
+      "key": "originalOptionsKept",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "originalZone",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "copyZone",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a21db59639e86a7e366a17a4eca801ccd35c6aad44b2c5f765b1520bc33a9415"
+}

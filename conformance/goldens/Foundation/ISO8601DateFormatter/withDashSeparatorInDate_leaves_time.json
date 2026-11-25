@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withDashSeparatorInDate_leaves_time",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-06-13T160000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cbb13a188ee885d949be2ecc80392a5d6a81898c5561800a8d04f4026765cfc"
+}

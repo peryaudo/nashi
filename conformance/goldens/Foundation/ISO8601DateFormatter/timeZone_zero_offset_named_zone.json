@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/timeZone_zero_offset_named_zone",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-01-15T12:00:00Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88e6e4a403e2f77ccec34651ce3d595042b386030c0219eb76c572e18c06c5b1"
+}

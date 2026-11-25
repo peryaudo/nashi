@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_colons_when_options_have_none",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 487526400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63f5462b30d9ec06ed5338a3a4b8935598200fed9ecc5885de00cc7ade9cdcaf"
+}

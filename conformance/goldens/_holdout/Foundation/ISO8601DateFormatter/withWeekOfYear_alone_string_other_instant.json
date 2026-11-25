@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withWeekOfYear_alone_string_other_instant",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6203b2e346c2f5d125ef7a46a14b2d04fd510e54e9cbfe2c768e2e3c93389183"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/hash_set_same_instance_twice",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61ecfea78d03ec11ee2259be74bbff564776b888b571680013f2f8eda016f3c6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withWeekOfYear_without_dash_parse",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 487468800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "945568f121a17f69ee4c75b0c60346cd59a8596f47f9f6976c49c5a49fea3008"
+}

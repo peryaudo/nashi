@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_weekday_zero",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 487987200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1bfd78b3d8e13895ba87093b0678b2356f30c088f9c0a0b77b00438fe91a17a8"
+}

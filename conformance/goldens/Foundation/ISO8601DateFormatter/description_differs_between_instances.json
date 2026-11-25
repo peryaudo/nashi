@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/description_differs_between_instances",
+  "records": [
+    {
+      "key": "differs",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2fe22a32d68730890a2f44af0e95e859e7365a3584f0b19020f679223adb47ed"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/equal_fresh_formatters",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e0d9b8bde74e201fe3bc42bdaa6231b1d653c824409a44110aedf68fde33c4b"
+}

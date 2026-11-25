@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/Options_init_rawValue_all_bits",
+  "records": [
+    {
+      "key": "rawValueKept",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "containsInternetDateTime",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "containsFractionalSeconds",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0811a0b477cb6732ccb64535f22a70573fd35c5e66dfe1f6ee7225ef8b6fffe4"
+}

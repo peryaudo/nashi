@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/string_from_fraction_dropped_without_option",
+  "records": [
+    {
+      "key": "low",
+      "kind": "value",
+      "value": "2016-06-13T16:00:00Z"
+    },
+    {
+      "key": "high",
+      "kind": "value",
+      "value": "2016-06-13T16:00:00Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c8bf733048d64884249eb35acd3955be9bbba25efcc8b0e91b8e8cda159efe2"
+}

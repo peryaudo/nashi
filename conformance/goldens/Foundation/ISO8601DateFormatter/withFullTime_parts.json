@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withFullTime_parts",
+  "records": [
+    {
+      "key": "equalsListed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "withTime",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "withTimeZone",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "withColonSeparatorInTime",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "withColonSeparatorInTimeZone",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "withFractionalSeconds",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "068d65442773967e04a4a3d009bdf11ca81b165993421e9020221dcbe2ddba9d"
+}

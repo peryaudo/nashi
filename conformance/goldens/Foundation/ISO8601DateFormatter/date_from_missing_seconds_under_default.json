@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_missing_seconds_under_default",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1435cd6254ce224d86a6e5fbd0ee226e744200b49b575f1c51e2dfb1195ffdca"
+}

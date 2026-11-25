@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/string_from_leap_day",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-02-29T12:00:00Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6cc0dc3a787363b60f37ef2423f8a6e42fefe8bc57750e8f1806462a3a57066"
+}

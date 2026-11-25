@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withFractionalSeconds_before_reference_date",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2000-12-31T00:00:00.250Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b26a723b8e93b5e50ee41657dcf48b01e7dd179f547028b72a8201a458cbc87"
+}

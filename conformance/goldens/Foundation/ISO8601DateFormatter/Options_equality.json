@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/Options_equality",
+  "records": [
+    {
+      "key": "sameMembersOtherOrder",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fewerMembers",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7f138548773f266e790f40dd47b3ea03f3963443e4410b1c3ed2963f6d9c3ef"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_offset_beyond_a_day",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 487519200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23a6564564cfa16d7e0672125651d8969f745b5e320ca200611134339635b640"
+}

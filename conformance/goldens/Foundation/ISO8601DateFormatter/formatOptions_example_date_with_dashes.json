@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/formatOptions_example_date_with_dashes",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-06-13"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bcb3130d194822dba8b8f95071fe506484d63dab6fc8f6c9be5bc382432c7b4"
+}

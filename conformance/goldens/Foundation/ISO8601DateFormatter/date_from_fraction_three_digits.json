@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_fraction_three_digits",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 487526400.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45646eb6bbb652c87578db56d2e542e151eacfca2245bca2487b16b92971d94e"
+}

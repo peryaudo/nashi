@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withDashSeparatorInDate_text_without_dashes_parse",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "532a071d88b4e78a5c480ba2658b7af167fb56792515604c6a3d1c16704db9a6"
+}

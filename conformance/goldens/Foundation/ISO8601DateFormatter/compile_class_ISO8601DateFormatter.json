@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/compile_class_ISO8601DateFormatter",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a949f2fb9eab50d9bd8cd5175c5c8da0e959ae8b961d4cbca7992546417ef2d5"
+}

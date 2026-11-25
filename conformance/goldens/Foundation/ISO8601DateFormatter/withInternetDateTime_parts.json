@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withInternetDateTime_parts",
+  "records": [
+    {
+      "key": "equalsListed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "withFullDate",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "withFullTime",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "withDashSeparatorInDate",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "withColonSeparatorInTime",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "withColonSeparatorInTimeZone",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "withTimeZone",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "withTime",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "withSpaceBetweenDateAndTime",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "withFractionalSeconds",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "withWeekOfYear",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66b7d14038a9c5c18b31c224648a91370b0b7a8cb686bafe86061f4b9cea0a5f"
+}

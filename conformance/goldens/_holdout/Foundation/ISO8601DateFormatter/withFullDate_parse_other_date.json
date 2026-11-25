@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withFullDate_parse_other_date",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fcff4ff309d62d5f62c9057d4a01f3fee220b33f88165fd76b52b963b3a7a09"
+}

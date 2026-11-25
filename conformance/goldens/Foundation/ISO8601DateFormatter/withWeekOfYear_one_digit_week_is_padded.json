@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withWeekOfYear_one_digit_week_is_padded",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-W01"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a96e08ae6debf588e02aff372dda20f93a846b80fea3cfea4152a73ed1d6636c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_before_gregorian_cutover",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": -15804115200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87f22a2980446e0be4e0254780bddffdb3d2e471e4a79c352442b111a846516b"
+}

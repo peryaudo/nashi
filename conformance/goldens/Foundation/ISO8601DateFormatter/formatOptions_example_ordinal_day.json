@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/formatOptions_example_ordinal_day",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-165"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "778f8f98aad2cd71533744d86d1cac7f99d34b5a06b5e48587ed8b47958519a3"
+}

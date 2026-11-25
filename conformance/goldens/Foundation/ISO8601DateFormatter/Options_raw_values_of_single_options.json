@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/Options_raw_values_of_single_options",
+  "records": [
+    {
+      "key": "withYear",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "withMonth",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "withWeekOfYear",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "withDay",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "withTime",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "withTimeZone",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "withSpaceBetweenDateAndTime",
+      "kind": "value",
+      "value": 128
+    },
+    {
+      "key": "withDashSeparatorInDate",
+      "kind": "value",
+      "value": 256
+    },
+    {
+      "key": "withColonSeparatorInTime",
+      "kind": "value",
+      "value": 512
+    },
+    {
+      "key": "withColonSeparatorInTimeZone",
+      "kind": "value",
+      "value": 1024
+    },
+    {
+      "key": "withFractionalSeconds",
+      "kind": "value",
+      "value": 2048
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "226f0da7d1a6037af1568026808391f05933a54ea165c790eff2b093f18595dc"
+}

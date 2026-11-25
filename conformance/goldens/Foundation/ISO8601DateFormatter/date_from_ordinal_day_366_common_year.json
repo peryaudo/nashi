@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_ordinal_day_366_common_year",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 473299200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b43baafa9c730e0512a75395d1806d2787bcee1b91f4a6bbf92b8397e3865e8"
+}

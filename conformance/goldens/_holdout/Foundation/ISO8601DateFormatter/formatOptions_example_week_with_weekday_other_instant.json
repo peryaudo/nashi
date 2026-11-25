@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/formatOptions_example_week_with_weekday_other_instant",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2019-W45-02"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12c3f832baacf2c80d00a950ea873475aa9cf0c544792c308de43e2154b805b7"
+}

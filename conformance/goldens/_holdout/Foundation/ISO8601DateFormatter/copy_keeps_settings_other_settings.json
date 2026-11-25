@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/copy_keeps_settings_other_settings",
+  "records": [
+    {
+      "key": "optionsEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zone",
+      "kind": "value",
+      "value": "Asia/Kolkata"
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "2019-11-05T14:00:15.250+05:30"
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": "2019-11-05T14:00:15.250+05:30"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "409f8891fe4ade1f5e8360aa5c34c0f285b0bd8c248b53d8293cb8ddfd3932b6"
+}

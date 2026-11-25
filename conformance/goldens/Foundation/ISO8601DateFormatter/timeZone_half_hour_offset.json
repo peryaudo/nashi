@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/timeZone_half_hour_offset",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-06-13T21:30:00+05:30"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39483e82dd89e8369554022d4d69a63ee36f23fd5300980e0288a32fb10592cc"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withMonth_with_year_without_dash_other_instant",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "201911"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c57ad5a7a8fb4d34be8353aa991b611dfdf3e37ee9d3ce8453b5d6c5fea4a635"
+}

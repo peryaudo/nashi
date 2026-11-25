@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/string_from_fraction_before_reference_date_without_option",
+  "records": [
+    {
+      "key": "low",
+      "kind": "value",
+      "value": "2000-12-31T00:00:00Z"
+    },
+    {
+      "key": "high",
+      "kind": "value",
+      "value": "2000-12-31T00:00:00Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b63f30c363a5437de010745388d1916fd49551df4701bf811324242045601d4"
+}

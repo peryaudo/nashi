@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/timeZone_set_get",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e65409164d850b3255f549221abcabdfc3d8266ce782e9230494627c283dd09a"
+}

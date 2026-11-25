@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_year_five_digits_other_year",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 568020241815.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a4506eb6bfc1a713c141dda460111bbe5f9e9078c9965bd0a86999f04b8f9ce"
+}

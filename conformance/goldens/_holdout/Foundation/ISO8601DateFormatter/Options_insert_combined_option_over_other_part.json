@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/Options_insert_combined_option_over_other_part",
+  "records": [
+    {
+      "key": "inserted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "memberAfterInsertRawValueEqualsArgument",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "containsArgumentAfterwards",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9601c53eb4d372fbaeb725346da649ac4125bf401ae5147d827d0f17deb34f35"
+}

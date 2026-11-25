@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/string_from_matches_iso8601_format_style",
+  "records": [
+    {
+      "key": "formatter",
+      "kind": "value",
+      "value": "2016-06-13T16:00:00Z"
+    },
+    {
+      "key": "formatStyle",
+      "kind": "value",
+      "value": "2016-06-13T16:00:00Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e511f3262f44a396e404b4dc57558d244af0305179a20b5ca741b234e75e9e03"
+}

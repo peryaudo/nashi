@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/string_from_round_trips_through_date_from_other_zone",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2019-11-05T03:30:15-05:00"
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": 594635415.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d91b205c2a80b6f9b22f37d54cb79cd98fada74d9e29c33604c751dad6325a66"
+}

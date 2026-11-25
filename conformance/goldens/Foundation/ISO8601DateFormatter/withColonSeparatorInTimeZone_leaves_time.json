@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withColonSeparatorInTimeZone_leaves_time",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "010000+09:00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c77f080e8d79230e348dcec89ad1ffa6fdea1b2b5bb923b89dd936c5fa9d6290"
+}

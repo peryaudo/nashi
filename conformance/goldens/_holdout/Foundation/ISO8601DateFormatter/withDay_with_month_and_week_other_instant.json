@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withDay_with_month_and_week_other_instant",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2019-11-W45-05"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7062f9ae7a429264ce4e0e37639c418c1f6611d5ab7bd8ce0309084f78b79ce2"
+}

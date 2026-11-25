@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/string_from_fraction_dropped_without_option_other_fractions",
+  "records": [
+    {
+      "key": "low",
+      "kind": "value",
+      "value": "2019-11-05T08:30:15Z"
+    },
+    {
+      "key": "high",
+      "kind": "value",
+      "value": "2019-11-05T08:30:15Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "194fa7e43cf97596a56afa9ccb8808b4ae284f1001a14313acfc2e856215a648"
+}

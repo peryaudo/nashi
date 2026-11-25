@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withDashSeparatorInDate_absent_other_instant",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2019-11-05"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1aa8779dfef2a51f4e391720c062b6185c7e7db3409a055e263c8a4808086a03"
+}

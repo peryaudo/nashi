@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/secureCoding_round_trip_other_settings",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2019-11-05T14:00:15.250+05:30"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4b526a12fae484e19ceedcd356890c3a319c2f75e12d21093578a69cfbf934d"
+}

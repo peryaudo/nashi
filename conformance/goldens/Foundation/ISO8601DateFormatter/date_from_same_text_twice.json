@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_same_text_twice",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 487526400.0
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d196f99e51e979429aeff52062c2120c45563c2b5cc47186168a45642f7fd796"
+}

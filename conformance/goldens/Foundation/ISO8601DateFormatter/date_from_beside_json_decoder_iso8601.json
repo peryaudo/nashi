@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_beside_json_decoder_iso8601",
+  "records": [
+    {
+      "key": "formatter",
+      "kind": "value",
+      "value": 487526400.0
+    },
+    {
+      "key": "decoder",
+      "kind": "value",
+      "value": 487526400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef81b42cf1925d6608fba61e39e47abce6ff7b2fd79b5e532854e927b272dc62"
+}

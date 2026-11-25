@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/string_from_round_trips_through_date_from",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-06-14T01:00:00+09:00"
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": 487526400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "901b08512c301c4620cf9ab2594040f084a5b4b1493773f276cedecf4d33144d"
+}

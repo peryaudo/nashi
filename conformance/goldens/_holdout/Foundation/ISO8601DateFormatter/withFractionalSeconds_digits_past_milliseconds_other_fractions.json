@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withFractionalSeconds_digits_past_milliseconds_other_fractions",
+  "records": [
+    {
+      "key": "below",
+      "kind": "value",
+      "value": "2019-11-05T08:30:15.456Z"
+    },
+    {
+      "key": "above",
+      "kind": "value",
+      "value": "2019-11-05T08:30:15.457Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4404a5470cf18515f8656d1faa6d008667718e49fdfb867512ab737dd4b384d"
+}

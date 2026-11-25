@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_day_past_month_end_other_month",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 583662615.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e8865401ed1af0eedff8ac3e9e93977e897bc533a04de7c817ea373c85f8f1a"
+}
