@@ -416,16 +416,17 @@ class MissingRepository(Case):
 
 
 class DirtyCheckout(Case):
-    def dirty(self, change, expected):
+    def dirty(self, change, expected, message="is dirty: 1 changed or untracked path (%r)"):
         self.fetched()
         path = os.path.join(self.dir, "swift")
         change(path)
+        message = message % expected
         before = self.tree(self.dir)
         for run in (lambda: self.tool("--check"), self.fetch):
             status, out, err, calls = run()
             self.assertEqual(status, 1, out)
             self.assertIn("swift: FAILED:", self.line(out, "swift"))
-            self.assertIn("is dirty: 1 changed or untracked path (%r)" % expected, self.line(out, "swift"))
+            self.assertIn(message, self.line(out, "swift"))
             self.assertIn("1 of 5 repositories failed", err)
             self.assertEqual(self.line(out, "cmark"), "cmark: present")
             self.assertEqual(self.networked(calls), [])
@@ -459,6 +460,83 @@ class DirtyCheckout(Case):
             os.unlink(os.path.join(path, "file.txt"))
             os.symlink(".gitignore", os.path.join(path, "file.txt"))
         self.dirty(change, "file.txt")
+
+    def test_a_renamed_tracked_file_is_reported_under_both_names(self):
+        self.dirty(lambda path: real_git("mv", "file.txt", "moved.txt", cwd=path), ("file.txt", "moved.txt"),
+                   "is dirty: 2 changed or untracked paths (%r, %r)")
+
+    def test_a_replacement_ref_for_the_pinned_commit_does_not_hide_a_change(self):
+        def change(path):
+            with open(os.path.join(path, "file.txt"), "w") as f:
+                f.write("EVIL\n")
+            real_git("add", "file.txt", cwd=path)
+            other = real_git("commit-tree", "-m", "x", real_git("write-tree", cwd=path), cwd=path)
+            real_git("replace", self.commits["swift"][1], other, cwd=path)
+            self.assertEqual(real_git("status", "--porcelain", cwd=path), "")  # hidden from plain git
+        self.dirty(change, "file.txt")
+
+    def test_an_index_entry_marked_to_hide_changes_fails(self):
+        for flag in ("--assume-unchanged", "--skip-worktree"):
+            with self.subTest(flag=flag):
+                shutil.rmtree(self.dir, ignore_errors=True)
+
+                def change(path):
+                    with open(os.path.join(path, "file.txt"), "a") as f:
+                        f.write("patched\n")
+                    real_git("update-index", flag, "file.txt", cwd=path)
+                    self.assertEqual(real_git("status", "--porcelain", cwd=path), "")
+                self.dirty(change, "file.txt", "has 1 index entry marked assume-unchanged or skip-worktree, "
+                                               "which hide changes (%r)")
+
+    def stray(self, path):
+        with open(os.path.join(path, "stray.c"), "w") as f:
+            f.write("x\n")
+
+    def test_the_users_ignore_file_does_not_hide_an_untracked_file(self):
+        config = os.path.join(self.tmp, "home", ".config", "git")
+        os.makedirs(config)
+        with open(os.path.join(config, "ignore"), "w") as f:
+            f.write("stray*\n")
+        self.dirty(self.stray, "stray.c")
+
+    def test_the_users_configuration_does_not_hide_an_untracked_file(self):
+        home = os.path.join(self.tmp, "home")
+        os.makedirs(home)
+        with open(os.path.join(home, "ignored-everywhere"), "w") as f:
+            f.write("stray*\n")
+        with open(os.path.join(home, ".gitconfig"), "w") as f:
+            f.write("[core]\n\texcludesFile = %s\n" % os.path.join(home, "ignored-everywhere"))
+        self.dirty(self.stray, "stray.c")
+
+    def test_the_checkouts_own_configuration_and_exclude_file_do_not_hide_an_untracked_file(self):
+        def by_exclude(path):
+            self.stray(path)
+            with open(os.path.join(path, ".git", "info", "exclude"), "a") as f:
+                f.write("stray*\n")
+
+        def by_config(path):
+            self.stray(path)
+            listed = os.path.join(self.tmp, "listed")
+            with open(listed, "w") as f:
+                f.write("stray*\n")
+            real_git("config", "core.excludesFile", listed, cwd=path)
+        for change in (by_exclude, by_config):
+            with self.subTest(change=change.__name__):
+                shutil.rmtree(self.dir, ignore_errors=True)
+
+                def checked(path):
+                    change(path)
+                    self.assertEqual(real_git("status", "--porcelain", cwd=path), "")
+                self.dirty(checked, "stray.c")
+
+    def test_an_untracked_gitignore_hides_nothing_and_fails_itself(self):
+        def change(path):
+            os.makedirs(os.path.join(path, "lib"))
+            self.stray(os.path.join(path, "lib"))
+            with open(os.path.join(path, "lib", ".gitignore"), "w") as f:
+                f.write("*\n")
+            self.assertEqual(real_git("status", "--porcelain", cwd=path), "")
+        self.dirty(change, "lib/.gitignore")
 
     def test_a_clean_checkout_with_an_ignored_file_passes(self):
         self.fetched()
