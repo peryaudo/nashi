@@ -163,11 +163,23 @@
   "fails": 0,
   "moved": 0
  },
+ "M2/objc4-license-files": {
+  "fails": 0,
+  "moved": 0
+ },
  "M2/objc4-vendor": {
   "fails": 0,
   "moved": 0
  },
+ "M2/toolchain-build-stock": {
+  "fails": 0,
+  "moved": 0
+ },
  "M2/toolchain-pins": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M3/combine-target": {
   "fails": 0,
   "moved": 0
  }
