@@ -2,10 +2,40 @@
 # SPDX-License-Identifier: Apache-2.0
 """Cross-checks dependencies against THIRD_PARTY_NOTICES.md and the license allowlist
 (PROMPT.md §2.2). Fails on unrecorded dependencies, missing license files, licenses
-outside the allowlist, and conditional licenses used outside their conditions."""
+outside the allowlist, and conditional licenses used outside their conditions.
+
+    tools/license-check               run the unit tests, then check this tree (make check)
+    tools/license-check --self-test   run the unit tests only
+    tools/license-check --root DIR    check the tree at DIR only
+
+Exit status: 0 nothing found, 1 violations or failed tests, 2 the check itself could not run.
+
+APSL 2.0 (§2.2 item 4) is accepted for the directories named in APSL_DIRECTORIES and nowhere
+else. Every file git lists for the tree (tracked, or untracked and not ignored) is read:
+
+  - outside those directories, a file that carries the Apple license header, an APSL SPDX
+    line, or the license text, or whose content equals a file inside one of them, fails;
+  - inside them, a file with Nashi's own `SPDX-License-Identifier: Apache-2.0` line fails
+    (`Apache-2.0 WITH <exception>`, which upstream LLVM files carry, is another license);
+  - a symbolic link inside them, a symbolic link elsewhere that leads to them, a directory
+    whose files git does not list, and any other entry that is not a regular file fail;
+  - a tracked file that was deleted from the working tree has no content and is not read.
+
+Such a directory also needs the APPLE_LICENSE text, a VERSION file (`repository:`, `tag:`,
+`commit:`, `tree:`; the first two equal to the origin and version of its row), an origin in
+apple-oss-distributions, and a mention in NOTICE."""
+import contextlib
+import hashlib
+import io
 import os
 import re
+import shutil
+import stat
+import subprocess
 import sys
+import tempfile
+import unittest
+import unittest.mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALLOWED = {
@@ -23,24 +53,162 @@ CONDITIONAL = {
     "OFL-1.1": {"test-only"},
 }
 KINDS = {"toolchain", "system", "system-optional", "vendored", "vendored-apple-oss", "package", "test-only"}
+# §2.2 item 4: the only directories under ThirdParty/ that may hold APSL 2.0 code.
+APSL_DIRECTORIES = {"objc4"}
+APSL_ORIGIN = "https://github.com/apple-oss-distributions/"
+APSL_NAME = "Apple Public " + "Source License"
+# What marks a file as APSL. Written in pieces so that this file does not carry them itself.
+APSL_MARKERS = (
+    ("the APSL license text", re.compile(APSL_NAME.upper().encode())),
+    ("the Apple license header", re.compile(rb"@APPLE_LICENSE_" + rb"HEADER_START@")),
+    ("the Apple license header", re.compile(rb"subject[\s*/#]+to[\s*/#]+the[\s*/#]+Apple[\s*/#]+Public[\s*/#]+" + rb"Source[\s*/#]+License")),
+    ("an APSL SPDX line", re.compile(rb"SPDX-License-" + rb"Identifier:[ \t]*APSL")),
+)
+OWN_SPDX = re.compile(rb"SPDX-License-" + rb"Identifier:[ \t]*Apache-2\.0(?![\w.+-])(?![ \t]+WITH\b)")
+VERSION_KEYS = ("repository", "tag", "commit", "tree")
 LICENSE_FILES = ("LICENSE", "LICENSE.txt", "LICENSE.md", "COPYING", "COPYING.txt", "LICENCE", "APPLE_LICENSE", "NOTICE")
 
 
-def notices():
+class CannotCheck(Exception):
+    """The check itself could not run (exit status 2)."""
+
+
+def notices(root, errors):
     rows = {}
-    with open(os.path.join(ROOT, "THIRD_PARTY_NOTICES.md")) as f:
-        for line in f:
+    with open(os.path.join(root, "THIRD_PARTY_NOTICES.md")) as f:
+        for number, line in enumerate(f, 1):
             if not line.startswith("|"):
                 continue
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            if len(cells) == 6 and cells[0] not in {"Name", ""} and not set(cells[0]) <= {"-"}:
+            if len(cells) != 6:
+                errors.append("THIRD_PARTY_NOTICES.md:%d: a table row must have 6 columns, found %d" % (number, len(cells)))
+            elif cells[0] not in {"Name", ""} and not set(cells[0]) <= {"-"}:
+                if cells[0] in rows:
+                    errors.append("THIRD_PARTY_NOTICES.md:%d: %s is recorded twice" % (number, cells[0]))
                 rows[cells[0]] = dict(zip(("name", "version", "license", "kind", "origin", "purpose"), cells))
     return rows
 
 
-def main():
+def listed_files(root):
+    """Every path git lists for the tree at root: tracked, or untracked and not ignored."""
+    environment = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+
+    def git(*arguments):
+        try:
+            run = subprocess.run(["git", "-C", root] + list(arguments), capture_output=True, env=environment)
+        except OSError as error:
+            raise CannotCheck("could not run git: %s" % error)
+        if run.returncode != 0:
+            raise CannotCheck("git %s failed (exit %d): %s" % (arguments[0], run.returncode, os.fsdecode(run.stderr).strip()))
+        return run.stdout
+
+    top = os.fsdecode(git("rev-parse", "--show-toplevel")).rstrip("\n")
+    if os.path.realpath(top) != os.path.realpath(root):
+        raise CannotCheck("%s is not the top of a git working tree, so its files cannot be listed" % root)
+    return sorted(set(p for p in git("ls-files", "-z", "--cached", "--others", "--exclude-standard").split(b"\0") if p))
+
+
+def apsl_isolation(root, apsl, errors):
+    """§2.2 item 4 over every listed file; apsl is the set of accepted names under ThirdParty/."""
+    prefixes = {name: os.fsencode("ThirdParty/%s/" % name) for name in sorted(apsl)}
+    homes = {name: os.path.realpath(os.path.join(root, "ThirdParty", name)) for name in apsl}
+    inside, outside = {}, []
+    for path in listed_files(root):
+        shown = os.fsdecode(path)
+        full = os.path.join(os.fsencode(root), path)
+        owner = next((name for name, prefix in prefixes.items() if path.startswith(prefix)), None)
+        try:
+            status = os.lstat(full)
+        except FileNotFoundError:
+            continue
+        if stat.S_ISLNK(status.st_mode):
+            if owner:
+                errors.append("%s: a symbolic link inside ThirdParty/%s" % (shown.rstrip("/"), owner))
+                continue
+            target = os.fsdecode(os.path.realpath(full))
+            for name, home in sorted(homes.items()):
+                if (target + os.sep).startswith(home + os.sep) or (home + os.sep).startswith(target.rstrip(os.sep) + os.sep):
+                    errors.append("%s: a symbolic link that leads to ThirdParty/%s" % (shown, name))
+            continue
+        if stat.S_ISDIR(status.st_mode):
+            errors.append("%s: a directory whose files git does not list (a repository of its own?), so they cannot be checked" % shown.rstrip("/"))
+            continue
+        if not stat.S_ISREG(status.st_mode):
+            errors.append("%s: not a regular file" % shown)
+            continue
+        with open(full, "rb") as f:
+            content = f.read()
+        digest = hashlib.sha256(content).digest()
+        if owner:
+            if OWN_SPDX.search(content):
+                errors.append("%s: carries an Apache-2.0 SPDX line inside ThirdParty/%s, which holds APSL code only" % (shown, owner))
+            if content:
+                inside.setdefault(digest, shown)
+            continue
+        found = next((what for what, marker in APSL_MARKERS if marker.search(content)), None)
+        if found:
+            errors.append("%s: carries %s; APSL code is accepted only in %s" % (
+                shown, found, ", ".join("ThirdParty/%s/" % n for n in sorted(APSL_DIRECTORIES))))
+        else:
+            outside.append((shown, digest))
+    for shown, digest in outside:
+        if digest in inside:
+            errors.append("%s: has the same content as %s; APSL code stays in its directory" % (shown, inside[digest]))
+
+
+def apsl_directory(root, name, row, errors):
+    """What a directory accepted for APSL must hold besides its source."""
+    where = "ThirdParty/%s" % name
+    directory = os.path.join(root, "ThirdParty", name)
+    if not row["origin"].startswith(APSL_ORIGIN) or len(row["origin"]) == len(APSL_ORIGIN):
+        errors.append("%s: APSL-2.0 is limited to Apple's official OSS, so the origin must begin with %s" % (name, APSL_ORIGIN))
+    text = regular_file(os.path.join(directory, "APPLE_LICENSE"), where + "/APPLE_LICENSE", errors)
+    if text is not None and (APSL_NAME.upper().encode() + b"\nVersion 2.0") not in text:
+        errors.append("%s/APPLE_LICENSE is not the text of the APSL 2.0" % where)
+    text = regular_file(os.path.join(directory, "VERSION"), where + "/VERSION", errors)
+    if text is not None:
+        values, good = {}, True
+        for line in text.decode("utf-8", "replace").splitlines():
+            key, colon, value = line.partition(": ")
+            if not colon or key not in VERSION_KEYS or key in values or not value or value != value.strip():
+                errors.append("%s/VERSION: unreadable or repeated line %r; the lines are %s" % (where, line, ", ".join("`%s: <value>`" % k for k in VERSION_KEYS)))
+                good = False
+            values[key] = value
+        for key in VERSION_KEYS:
+            if good and key not in values:
+                errors.append("%s/VERSION: no `%s:` line" % (where, key))
+                good = False
+        if good:
+            for key in ("commit", "tree"):
+                if not re.fullmatch(r"[0-9a-f]{40}", values[key]):
+                    errors.append("%s/VERSION: %s must be a full 40-digit hash" % (where, key))
+            if values["repository"] != row["origin"]:
+                errors.append("%s/VERSION: repository %s differs from the origin recorded in THIRD_PARTY_NOTICES.md" % (where, values["repository"]))
+            if values["tag"] != row["version"]:
+                errors.append("%s/VERSION: tag %s differs from the version recorded in THIRD_PARTY_NOTICES.md" % (where, values["tag"]))
+    notice = regular_file(os.path.join(root, "NOTICE"), "NOTICE", errors)
+    if notice is not None and (("ThirdParty/%s/" % name).encode() not in notice or APSL_NAME.encode() not in notice):
+        errors.append("NOTICE does not name %s/ and the %s" % (where, APSL_NAME))
+
+
+def regular_file(path, shown, errors):
+    """The bytes of a regular file, or None after reporting what is there instead."""
+    try:
+        status = os.lstat(path)
+    except FileNotFoundError:
+        errors.append("%s is missing" % shown)
+        return None
+    if not stat.S_ISREG(status.st_mode):
+        errors.append("%s is not a regular file" % shown)
+        return None
+    with open(path, "rb") as f:
+        return f.read()
+
+
+def check(root):
     errors = []
-    rows = notices()
+    rows = notices(root, errors)
+    apsl = set()
     for name, row in rows.items():
         license_id, kind = row["license"], row["kind"]
         if kind not in KINDS:
@@ -51,18 +219,23 @@ def main():
             continue  # not part of the product (§2.2 item 9); fonts are still checked below
         if license_id in ALLOWED:
             continue
+        if license_id == "APSL-2.0":
+            if name not in APSL_DIRECTORIES:
+                errors.append("%s: APSL-2.0 is accepted only for %s" % (name, ", ".join("ThirdParty/%s/" % n for n in sorted(APSL_DIRECTORIES))))
+            elif kind in CONDITIONAL[license_id]:
+                apsl.add(name)
         if license_id in CONDITIONAL:
             if kind not in CONDITIONAL[license_id]:
                 errors.append("%s: %s may only be used as %s" % (name, license_id, sorted(CONDITIONAL[license_id])))
         else:
             errors.append("%s: license %r is not on the allowlist" % (name, license_id))
-    fonts = os.path.join(ROOT, "conformance", "fonts")
+    fonts = os.path.join(root, "conformance", "fonts")
     if os.path.isdir(fonts) and any(f.lower().endswith((".ttf", ".otf", ".ttc")) for f in os.listdir(fonts)):
         if not os.path.exists(os.path.join(fonts, "OFL.txt")):
             errors.append("conformance/fonts/ holds fonts without OFL.txt")
         if not any(r["license"] == "OFL-1.1" and r["kind"] == "test-only" for r in rows.values()):
             errors.append("the test fonts are not recorded as OFL-1.1 test-only")
-    third_party = os.path.join(ROOT, "ThirdParty")
+    third_party = os.path.join(root, "ThirdParty")
     if os.path.isdir(third_party):
         for name in sorted(os.listdir(third_party)):
             path = os.path.join(third_party, name)
@@ -77,7 +250,7 @@ def main():
     for name, row in rows.items():
         if row["kind"].startswith("vendored") and not os.path.isdir(os.path.join(third_party, name)):
             errors.append("%s is recorded as vendored but ThirdParty/%s does not exist" % (name, name))
-    with open(os.path.join(ROOT, "Package.swift")) as f:
+    with open(os.path.join(root, "Package.swift")) as f:
         manifest = f.read()
     for url in re.findall(r"\.package\(\s*url:\s*\"([^\"]+)\"", manifest):
         name = url.rstrip("/").split("/")[-1].removesuffix(".git")
@@ -87,15 +260,398 @@ def main():
         if name not in rows or not rows[name]["kind"].startswith("system"):
             errors.append("pkg-config dependency %s is not recorded with kind system" % name)
     for required in ("LICENSE", "NOTICE"):
-        if not os.path.exists(os.path.join(ROOT, required)):
+        if not os.path.exists(os.path.join(root, required)):
             errors.append("%s is missing" % required)
-    with open(os.path.join(ROOT, "LICENSE")) as f:
+    with open(os.path.join(root, "LICENSE")) as f:
         if "Apache License" not in f.read(200):
             errors.append("LICENSE is not the Apache License")
+    for name in sorted(apsl):
+        if os.path.isdir(os.path.join(third_party, name)):
+            apsl_directory(root, name, rows[name], errors)
+    apsl_isolation(root, apsl, errors)
+    return errors
+
+
+def main(argv):
+    if argv not in ([], ["--self-test"]) and not (len(argv) == 2 and argv[0] == "--root"):
+        print("usage: tools/license-check [--self-test | --root DIR]", file=sys.stderr)
+        return 2
+    if argv[:1] != ["--root"]:
+        suite = unittest.defaultTestLoader.loadTestsFromTestCase(SelfTest)
+        result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)
+        if not result.wasSuccessful() or result.skipped or result.testsRun == 0:
+            print("license-check: the self-test failed")
+            return 1
+        if argv:
+            return 0
+    try:
+        errors = check(os.path.abspath(argv[1]) if argv else ROOT)
+    except CannotCheck as error:
+        print("license-check: cannot check: %s" % error)
+        return 2
+    except Exception as error:
+        print("license-check: cannot check: %s: %s" % (type(error).__name__, error))
+        return 2
     for error in errors:
         print("license-check: " + error)
     return 1 if errors else 0
 
 
+H1 = "@APPLE_LICENSE_" + "HEADER_START@"
+H2 = "subject to the Apple Public " + "Source License"
+TITLE = "APPLE PUBLIC " + "SOURCE LICENSE"
+SPDX = "SPDX-License-" + "Identifier: "
+OBJC4_ROW = ("objc4", "objc4-1", "APSL-2.0", "vendored-apple-oss", "https://github.com/apple-oss-distributions/objc4", "runtime")
+VERSION_TEXT = "repository: https://github.com/apple-oss-distributions/objc4\ntag: objc4-1\ncommit: %s\ntree: %s\n" % ("a" * 40, "b" * 40)
+ONLY = "; APSL code is accepted only in ThirdParty/objc4/"
+MARKED = "/* %s */\n" % H1
+MARKED_ERROR = ": carries the Apple license header" + ONLY
+
+
+class SelfTest(unittest.TestCase):
+    """Each case builds a small tree that is right except for one thing and names every error."""
+
+    def setUp(self):
+        holder = tempfile.TemporaryDirectory()
+        self.addCleanup(holder.cleanup)
+        self.root = os.path.join(holder.name, "tree")
+        os.mkdir(self.root)
+        self.git("init", "-q")
+        self.rows = [OBJC4_ROW]
+        self.write("LICENSE", "                                 Apache License\n")
+        self.write("NOTICE", "Fixture\n\nobjc4 (ThirdParty/objc4/): Apple Public " + "Source License Version 2.0\n")
+        self.write("Package.swift", "// swift-tools-version:6.0\n")
+        self.write("Sources/Own.swift", "// " + SPDX + "Apache-2.0\nlet own = 1\n")
+        self.write("ThirdParty/objc4/APPLE_LICENSE", TITLE + "\nVersion 2.0 - August 6, 2003\n\nTerms.\n")
+        self.write("ThirdParty/objc4/VERSION", VERSION_TEXT)
+        self.write("ThirdParty/objc4/runtime/objc.mm", "/*\n * %s\n * as defined in and that are %s\n */\nint runtime;\n" % (H1, H2))
+        self.write("ThirdParty/objc4/test/plain.m", "int main(void) { return 0; }\n")
+
+    def git(self, *arguments):
+        environment = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        subprocess.run(["git", "-C", self.root] + list(arguments), check=True, capture_output=True, env=environment)
+
+    def path(self, relative):
+        return os.path.join(self.root, relative)
+
+    def write(self, relative, content):
+        os.makedirs(os.path.dirname(self.path(relative)), exist_ok=True)
+        with open(self.path(relative), "w", newline="") as f:
+            f.write(content)
+
+    def remove(self, relative):
+        """Removes the file and the directories it leaves empty."""
+        os.remove(self.path(relative))
+        try:
+            os.removedirs(os.path.dirname(self.path(relative)))
+        except OSError:
+            pass
+
+    def errors(self):
+        table = "| Name | Version | License | Kind | Origin | Purpose |\n|---|---|---|---|---|---|\n"
+        self.write("THIRD_PARTY_NOTICES.md", table + "".join("| %s |\n" % " | ".join(row) for row in self.rows))
+        return check(self.root)
+
+    def run_main(self, argv):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            status = main(argv)
+        return status, out.getvalue()
+
+    # The accepted case.
+
+    def test_apsl_in_its_directory_is_accepted(self):
+        self.assertEqual(self.errors(), [])
+        self.assertEqual(self.run_main(["--root", self.root]), (0, ""))
+
+    # An APSL file anywhere else.
+
+    def test_apsl_file_elsewhere_fails_for_each_mark(self):
+        marks = {
+            MARKED: "the Apple license header",
+            " * as defined in and that are %s\n" % H2: "the Apple license header",
+            " * as defined in and that are subject to the Apple\n * Public " + "Source\n * License Version 2.0\n": "the Apple license header",
+            "// " + SPDX + "APSL-2.0\n": "an APSL SPDX line",
+            TITLE + "\nVersion 2.0 - August 6, 2003\n": "the APSL license text",
+        }
+        places = ("Sources/Runtime/copied.mm", "copied.h", "ThirdParty/objc4.h", "ThirdParty/objc4x/copied.h", "thirdparty/objc4/copied.h",
+                  "ThirdParty/OBJC4/copied.h", "ThirdParty/objc4 /copied.h", "tools/.hidden")
+        self.rows.append(("objc4x", "1", "MIT", "vendored", "https://example.org/x", "x"))
+        self.write("ThirdParty/objc4x/LICENSE", "MIT\n")
+        for place in places:
+            for text, what in marks.items():
+                with self.subTest(place=place, text=text):
+                    self.write(place, text)
+                    found = self.errors()
+                    self.remove(place)
+                    expected = ["%s: carries %s%s" % (place, what, ONLY)]
+                    for other in ("OBJC4", "objc4 "):
+                        if place.startswith("ThirdParty/%s/" % other):
+                            expected = ["ThirdParty/%s is not recorded in THIRD_PARTY_NOTICES.md" % other, "ThirdParty/%s has no license file" % other] + expected
+                    self.assertEqual(found, expected)
+        self.assertEqual(self.errors(), [])
+
+    def test_real_objc4_files_elsewhere_fail(self):
+        # Holds the marks to Apple's own text, not to the fixtures of this test.
+        for name, what in (("APPLE_LICENSE", "the APSL license text"), ("runtime/objc-runtime.mm", "the Apple license header")):
+            with open(os.path.join(ROOT, "ThirdParty", "objc4", name), "rb") as f:
+                content = f.read()
+            with self.subTest(name):
+                os.makedirs(self.path("Sources/Runtime"), exist_ok=True)
+                with open(self.path("Sources/Runtime/moved"), "wb") as f:
+                    f.write(content)
+                self.assertEqual(self.errors(), ["Sources/Runtime/moved: carries %s%s" % (what, ONLY)])
+                self.assertEqual([bool(marker.search(content)) for _, marker in APSL_MARKERS],
+                                 [True, False, True, False] if name == "APPLE_LICENSE" else [False, True, True, False])
+
+    def test_copy_of_an_unmarked_file_elsewhere_fails(self):
+        self.write("Sources/plain.m", "int main(void) { return 0; }\n")
+        self.assertEqual(self.errors(), ["Sources/plain.m: has the same content as ThirdParty/objc4/test/plain.m; APSL code stays in its directory"])
+        self.write("Sources/plain.m", "int main(void) { return 1; }\n")
+        self.assertEqual(self.errors(), [])
+
+    def test_empty_files_are_not_copies_of_each_other(self):
+        self.write("ThirdParty/objc4/test/empty.h", "")
+        self.write("Sources/empty.h", "")
+        self.assertEqual(self.errors(), [])
+
+    def test_apsl_under_another_name_fails(self):
+        self.rows.append(("libother", "1", "APSL-2.0", "vendored-apple-oss", "https://github.com/apple-oss-distributions/libother", "x"))
+        self.write("ThirdParty/libother/APPLE_LICENSE", "license\n")
+        self.write("ThirdParty/libother/a.c", MARKED)
+        self.assertEqual(self.errors(), ["libother: APSL-2.0 is accepted only for ThirdParty/objc4/", "ThirdParty/libother/a.c" + MARKED_ERROR])
+
+    def test_objc4_recorded_with_another_kind_is_not_an_apsl_directory(self):
+        self.rows = [OBJC4_ROW[:3] + ("vendored",) + OBJC4_ROW[4:]]
+        self.assertEqual(self.errors(), ["objc4: APSL-2.0 may only be used as ['vendored-apple-oss']",
+                                         "ThirdParty/objc4/APPLE_LICENSE: carries the APSL license text" + ONLY,
+                                         "ThirdParty/objc4/runtime/objc.mm" + MARKED_ERROR])
+
+    def test_objc4_recorded_with_another_license_is_not_an_apsl_directory(self):
+        self.rows = [OBJC4_ROW[:2] + ("MIT",) + OBJC4_ROW[3:]]
+        self.assertEqual(self.errors(), ["ThirdParty/objc4/APPLE_LICENSE: carries the APSL license text" + ONLY,
+                                         "ThirdParty/objc4/runtime/objc.mm" + MARKED_ERROR])
+
+    def test_directory_without_row_fails(self):
+        self.rows = []
+        self.assertEqual(self.errors(), ["ThirdParty/objc4 is not recorded in THIRD_PARTY_NOTICES.md",
+                                         "ThirdParty/objc4/APPLE_LICENSE: carries the APSL license text" + ONLY,
+                                         "ThirdParty/objc4/runtime/objc.mm" + MARKED_ERROR])
+
+    def test_row_without_directory_fails(self):
+        shutil.rmtree(self.path("ThirdParty/objc4"))
+        self.assertEqual(self.errors(), ["objc4 is recorded as vendored but ThirdParty/objc4 does not exist"])
+
+    def test_ignored_files_are_not_read_and_others_are(self):
+        self.write(".gitignore", ".build/\n")
+        self.write(".build/copied.h", MARKED)
+        self.assertEqual(self.errors(), [])
+        self.write(".gitignore", "other/\n")
+        self.assertEqual(self.errors(), [".build/copied.h" + MARKED_ERROR])
+
+    def test_tracked_file_is_read_even_when_ignored(self):
+        self.write("copied.h", MARKED)
+        self.git("add", "copied.h")
+        self.write(".gitignore", "copied.h\n")
+        self.assertEqual(self.errors(), ["copied.h" + MARKED_ERROR])
+
+    # An Apache-2.0 SPDX line inside.
+
+    def test_own_spdx_line_inside_fails(self):
+        for line in ("// " + SPDX + "Apache-2.0\n", "/* " + SPDX + "Apache-2.0 */\n", "# " + SPDX + "\tApache-2.0\r\n", SPDX + "Apache-2.0",
+                     SPDX.rstrip() + "Apache-2.0\n", "// " + SPDX + "Apache-2.0 OR MIT\n", "int x;\n// " + SPDX + "Apache-2.0\n"):
+            for place in ("ThirdParty/objc4/runtime/port.mm", "ThirdParty/objc4/port.swift", "ThirdParty/objc4/VERSION"):
+                with self.subTest(line=line, place=place):
+                    before = VERSION_TEXT if place.endswith("VERSION") else ""
+                    self.write(place, before + line)
+                    found = self.errors()
+                    self.write(place, before) if before else self.remove(place)
+                    expected = "%s: carries an Apache-2.0 SPDX line inside ThirdParty/objc4, which holds APSL code only" % place
+                    self.assertEqual([e for e in found if "VERSION: unreadable" not in e], [expected])
+        self.assertEqual(self.errors(), [])
+
+    def test_other_spdx_lines_inside_are_upstream_s_own(self):
+        self.write("ThirdParty/objc4/runtime/llvm.h", "// " + SPDX + "Apache-2.0 WITH LLVM-exception\n// " + SPDX + "APSL-2.0\n// Apache-2.0\n")
+        self.assertEqual(self.errors(), [])
+
+    def test_own_spdx_line_outside_is_what_nashi_files_carry(self):
+        self.write("ThirdParty/objc4x.swift", "// " + SPDX + "Apache-2.0\n")
+        self.assertEqual(self.errors(), [])
+
+    # What the directory must hold.
+
+    def test_origin_outside_apple_oss_fails(self):
+        for origin in ("https://github.com/someone/objc4", "https://github.com/apple-oss-distributions/", "https://example.org/https://github.com/apple-oss-distributions/objc4"):
+            with self.subTest(origin):
+                self.rows = [OBJC4_ROW[:4] + (origin, "runtime")]
+                self.write("ThirdParty/objc4/VERSION", VERSION_TEXT.replace("https://github.com/apple-oss-distributions/objc4", origin))
+                self.assertEqual(self.errors(), ["objc4: APSL-2.0 is limited to Apple's official OSS, so the origin must begin with https://github.com/apple-oss-distributions/"])
+
+    def test_license_text_missing_or_replaced_fails(self):
+        where = "ThirdParty/objc4/APPLE_LICENSE"
+        self.remove(where)
+        self.assertEqual(self.errors(), ["ThirdParty/objc4 has no license file", where + " is missing"])
+        self.write("ThirdParty/objc4/LICENSE", "another license\n")
+        self.assertEqual(self.errors(), [where + " is missing"])
+        self.remove("ThirdParty/objc4/LICENSE")
+        self.write(where, "Apache License\nVersion 2.0\n")
+        self.assertEqual(self.errors(), [where + " is not the text of the APSL 2.0"])
+        self.write(where, TITLE + "\nVersion 1.1\n")
+        self.assertEqual(self.errors(), [where + " is not the text of the APSL 2.0"])
+        self.remove(where)
+        os.mkdir(self.path(where))
+        self.assertEqual(self.errors(), [where + " is not a regular file"])
+
+    def test_version_file_is_held_to_its_form(self):
+        where = "ThirdParty/objc4/VERSION"
+        lines = VERSION_TEXT.splitlines(keepends=True)
+        form = "; the lines are `repository: <value>`, `tag: <value>`, `commit: <value>`, `tree: <value>`"
+        self.remove(where)
+        self.assertEqual(self.errors(), [where + " is missing"])
+        os.symlink("APPLE_LICENSE", self.path(where))
+        self.assertEqual(self.errors(), [where + " is not a regular file", where + ": a symbolic link inside ThirdParty/objc4"])
+        self.remove(where)
+        self.write(where, "")
+        self.assertEqual(self.errors(), [where + ": no `repository:` line"])
+        for index, key in enumerate(VERSION_KEYS):
+            with self.subTest(missing=key):
+                self.write(where, "".join(lines[:index] + lines[index + 1:]))
+                self.assertEqual(self.errors(), ["%s: no `%s:` line" % (where, key)])
+        for bad in ("tag: objc4-1\n", "note: x\n", "plain\n", "tag:\n", "tag: \n", "tag:  objc4-1\n", "\n"):
+            with self.subTest(bad=bad):
+                self.write(where, VERSION_TEXT + bad)
+                self.assertEqual(self.errors(), ["%s: unreadable or repeated line %r%s" % (where, bad.rstrip("\n"), form)])
+        for key, value in (("commit", "a" * 39), ("commit", "A" * 40), ("commit", "objc4-1"), ("tree", "b" * 41), ("tree", "g" * 40)):
+            with self.subTest(key=key, value=value):
+                self.write(where, "".join("%s: %s\n" % (key, value) if line.startswith(key) else line for line in lines))
+                self.assertEqual(self.errors(), ["%s: %s must be a full 40-digit hash" % (where, key)])
+        self.write(where, VERSION_TEXT.replace("objc4-1", "objc4-2"))
+        self.assertEqual(self.errors(), [where + ": tag objc4-2 differs from the version recorded in THIRD_PARTY_NOTICES.md"])
+        self.write(where, VERSION_TEXT.replace("/objc4\n", "/objc5\n"))
+        self.assertEqual(self.errors(), [where + ": repository https://github.com/apple-oss-distributions/objc5 differs from the origin recorded in THIRD_PARTY_NOTICES.md"])
+
+    def test_notice_must_name_the_directory_and_the_license(self):
+        expected = ["NOTICE does not name ThirdParty/objc4/ and the Apple Public " + "Source License"]
+        for text in ("Fixture\n", "objc4 (ThirdParty/objc4/)\n", "Apple Public " + "Source License\n", ""):
+            with self.subTest(text):
+                self.write("NOTICE", text)
+                self.assertEqual(self.errors(), expected)
+
+    # The table.
+
+    def test_repeated_and_malformed_rows_fail(self):
+        self.rows.append(OBJC4_ROW)
+        self.assertEqual(self.errors(), ["THIRD_PARTY_NOTICES.md:4: objc4 is recorded twice"])
+        self.rows = [OBJC4_ROW, ("short", "1", "MIT", "system", "https://example.org")]
+        self.assertEqual(self.errors(), ["THIRD_PARTY_NOTICES.md:4: a table row must have 6 columns, found 5"])
+        self.rows = [OBJC4_ROW[:5] + ("runtime | more",)]
+        self.assertEqual(self.errors()[:2], ["THIRD_PARTY_NOTICES.md:3: a table row must have 6 columns, found 7",
+                                             "ThirdParty/objc4 is not recorded in THIRD_PARTY_NOTICES.md"])
+
+    # Entries that are not regular files.
+
+    def test_symbolic_link_inside_fails(self):
+        os.symlink("plain.m", self.path("ThirdParty/objc4/test/link.m"))
+        os.symlink("../../Sources", self.path("ThirdParty/objc4/own"))
+        self.assertEqual(self.errors(), ["ThirdParty/objc4/own: a symbolic link inside ThirdParty/objc4",
+                                         "ThirdParty/objc4/test/link.m: a symbolic link inside ThirdParty/objc4"])
+
+    def test_symbolic_link_that_leads_to_the_directory_fails(self):
+        os.symlink("ThirdParty/objc4/test", self.path("hop"))
+        for target in ("../ThirdParty/objc4/runtime/objc.mm", "../ThirdParty/objc4/runtime", "../ThirdParty/objc4", "../ThirdParty", "..", "/",
+                       self.path("ThirdParty/objc4/test"), "../hop/plain.m"):
+            with self.subTest(target):
+                os.symlink(target, self.path("Sources/link"))
+                found = self.errors()
+                self.remove("Sources/link")
+                self.assertEqual(found, ["Sources/link: a symbolic link that leads to ThirdParty/objc4", "hop: a symbolic link that leads to ThirdParty/objc4"])
+
+    def test_other_symbolic_links_pass(self):
+        os.symlink("Own.swift", self.path("Sources/link"))
+        os.symlink("nowhere", self.path("Sources/dangling"))
+        os.symlink("../ThirdParty/objc4x", self.path("Sources/sibling"))
+        os.symlink("link2", self.path("Sources/link1"))
+        os.symlink("link1", self.path("Sources/link2"))
+        self.assertEqual(self.errors(), [])
+
+    def test_the_directory_as_a_symbolic_link_fails(self):
+        os.rename(self.path("ThirdParty/objc4"), self.path("moved"))
+        os.symlink("../moved", self.path("ThirdParty/objc4"))
+        self.assertEqual(self.errors(), ["ThirdParty/objc4: a symbolic link that leads to ThirdParty/objc4",
+                                         "moved/APPLE_LICENSE: carries the APSL license text" + ONLY,
+                                         "moved/runtime/objc.mm" + MARKED_ERROR])
+
+    def test_fifo_in_place_of_a_tracked_file_fails_without_being_opened(self):
+        for place in ("Sources/Own.swift", "ThirdParty/objc4/test/plain.m"):
+            with self.subTest(place):
+                self.git("add", place)
+                os.remove(self.path(place))
+                os.mkfifo(self.path(place))
+                found = self.errors()
+                os.remove(self.path(place))
+                self.assertEqual(found, [place + ": not a regular file"])
+
+    def test_deleted_tracked_file_has_nothing_to_read(self):
+        self.git("add", "Sources/Own.swift", "ThirdParty/objc4/test/plain.m")
+        self.remove("Sources/Own.swift")
+        self.remove("ThirdParty/objc4/test/plain.m")
+        self.assertEqual(self.errors(), [])
+
+    def test_nested_repository_fails_because_its_files_are_not_listed(self):
+        for place in ("Sources/nested", "ThirdParty/objc4/nested"):
+            with self.subTest(place):
+                self.write(place + "/copied.h", MARKED)
+                self.git("init", "-q", place)
+                self.git("-C", place, "add", "copied.h")
+                found = self.errors()
+                shutil.rmtree(self.path(place))
+                self.assertEqual(found, [place + ": a directory whose files git does not list (a repository of its own?), so they cannot be checked"])
+
+    # The check itself.
+
+    def test_git_variables_of_the_caller_do_not_choose_the_tree(self):
+        with tempfile.TemporaryDirectory() as elsewhere:
+            with unittest.mock.patch.dict(os.environ, {"GIT_DIR": elsewhere, "GIT_WORK_TREE": elsewhere, "GIT_INDEX_FILE": os.path.join(elsewhere, "i")}):
+                self.assertEqual(self.errors(), [])
+                self.write("copied.h", MARKED)
+                self.assertEqual(self.errors(), ["copied.h" + MARKED_ERROR])
+
+    def test_tree_that_git_cannot_list_stops_the_check(self):
+        self.errors()
+        inner = self.path("Sources")
+        for name in ("LICENSE", "NOTICE", "Package.swift", "THIRD_PARTY_NOTICES.md"):
+            os.link(self.path(name), os.path.join(inner, name))
+        self.assertEqual(self.run_main(["--root", inner]),
+                         (2, "license-check: cannot check: %s is not the top of a git working tree, so its files cannot be listed\n" % inner))
+        shutil.rmtree(self.path(".git"))
+        status, out = self.run_main(["--root", self.root])
+        self.assertEqual(status, 2)
+        self.assertTrue(out.startswith("license-check: cannot check: git rev-parse failed (exit 128): ")
+                        or out == "license-check: cannot check: %s is not the top of a git working tree, so its files cannot be listed\n" % self.root, out)
+
+    def test_failing_git_stops_the_check(self):
+        self.errors()
+        with open(self.path(".git/index"), "wb") as f:
+            f.write(b"not an index")
+        status, out = self.run_main(["--root", self.root])
+        self.assertEqual(status, 2)
+        self.assertTrue(out.startswith("license-check: cannot check: git ls-files failed (exit 128): "), out)
+
+    def test_missing_table_stops_the_check(self):
+        status, out = self.run_main(["--root", self.root])
+        self.assertEqual(status, 2)
+        self.assertTrue(out.startswith("license-check: cannot check: FileNotFoundError: "), out)
+
+    def test_violations_exit_1_and_are_printed(self):
+        self.errors()
+        self.write("copied.h", MARKED)
+        self.assertEqual(self.run_main(["--root", self.root]), (1, "license-check: copied.h" + MARKED_ERROR + "\n"))
+
+    def test_unknown_arguments_are_refused(self):
+        for argv in (["--bogus"], ["--root"], ["--root", self.root, "x"], ["--self-test", "x"], [self.root]):
+            with self.subTest(argv):
+                self.assertEqual(self.run_main(argv), (2, ""))
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

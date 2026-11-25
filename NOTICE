@@ -10,6 +10,15 @@ Apple Inc.
 Third-party components and their licenses are listed in
 THIRD_PARTY_NOTICES.md.
 
+Third-party source kept in this repository under its own license, apart
+from Nashi's Apache-2.0 code:
+  objc4, the Objective-C runtime (ThirdParty/objc4/),
+  Copyright Apple Inc., with the years and other holders its files state.
+  Apple Public Source License Version 2.0
+  (ThirdParty/objc4/APPLE_LICENSE). Origin, tag, and commit are in
+  ThirdParty/objc4/VERSION. Some of its files come from the LLVM Project
+  and carry that project's license notices.
+
 Test fonts (conformance/fonts/, not part of the product):
   BIZ UDGothic, Copyright 2022 The BIZ UDGothic Project Authors,
   SIL Open Font License 1.1 (conformance/fonts/OFL.txt).
