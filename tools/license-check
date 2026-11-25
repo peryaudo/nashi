@@ -22,9 +22,10 @@ else. Every file git lists for the tree (tracked, or untracked and not ignored) 
   - inside them, a file may name the license of its directory's row and the license the
     file list gives it, and no other: every SPDX line must hold exactly one of the two, and
     each license notice of FILE_MARKERS must belong to one of the two;
-  - anywhere, an SPDX line that names `Apache-2.0 WITH <exception>` and the two headers of
-    LLVM's files (University of Illinois, Apache with LLVM Exceptions) fail unless the file list gives the file that license, or the file lies
-    in a vendored directory whose row has it;
+  - anywhere, an SPDX line that names `Apache-2.0 WITH <exception>` and the headers of LLVM's
+    files (University of Illinois, alone or dual with MIT; Apache with LLVM Exceptions) fail
+    unless the file list gives the file that license, or the file lies in a vendored
+    directory whose row has it;
   - a symbolic link inside them, a symbolic link elsewhere that leads to them, a directory
     whose files git does not list, and any other entry that is not a regular file fail;
   - a tracked file that was deleted from the working tree has no content and is not read.
@@ -42,7 +43,11 @@ license must be on the allowlist, or in UPSTREAM_ONLY for a file of an APSL dire
 never Nashi's own Apache-2.0 there. A line in another form, a file given twice, a file that
 is not a regular file of the tree, a file that does not name the license it is given, and a
 license NOTICE does not name fail. The notices this reads are the SPDX line and the texts
-of FILE_MARKERS; a license stated in other words is not seen."""
+of FILE_MARKERS, in the comment frame of any language; a license stated in other words is
+not seen. Each notice stands for the one license it states: the plain Apache notice never
+for Apache with an exception, the MIT permission notice for NCSA only in a file that also
+names the University of Illinois license, the BSD notice for the 3-clause license with the
+endorsement clause and the 2-clause license without it."""
 import contextlib
 import hashlib
 import io
@@ -94,27 +99,47 @@ NOT_GIVEN = "%s: carries %s, a license that THIRD_PARTY_NOTICES.md does not give
 
 
 def notice_text(*words):
-    """The words in a row, whatever comment marks and line breaks lie between them."""
-    return re.compile(b"(?i)" + rb"[\s*/#]+".join(re.escape(word.encode()) for word in words))
+    """The words in a row, whatever lies between them but letters, digits, and commas: line
+    breaks and the comment frame of any language. A comma belongs to the word before it."""
+    return re.compile(b"(?i)" + rb"[^A-Za-z0-9,]+".join(re.escape(word.encode()) for word in words))
 
 
-# (what the file carries, its text, the licenses it may stand for, whether it is also looked
-# for outside the APSL directories). Each text is given word by word, so it is not in this file.
+# Each text is given word by word, so it is not in this file.
+NCSA_HEADER_TEXT = notice_text("University", "of", "Illinois", "Open", "Source", "License")
+NCSA_NAME_TEXT = notice_text("University", "of", "Illinois", "NCSA", "Open", "Source", "License")
+ENDORSEMENT_CLAUSE = notice_text("endorse", "or", "promote", "products")
+ADVERTISING_CLAUSE = notice_text("advertising", "materials", "mentioning", "features")
+
+
+def permission_notice(content):
+    """The grant that the MIT license and the NCSA license both begin with."""
+    return {"MIT", "NCSA"} if NCSA_HEADER_TEXT.search(content) or NCSA_NAME_TEXT.search(content) else {"MIT"}
+
+
+def redistribution_notice(content):
+    """The BSD license with four clauses is none that a file may be given."""
+    if ADVERTISING_CLAUSE.search(content):
+        return set()
+    return {"BSD-3-Clause"} if ENDORSEMENT_CLAUSE.search(content) else {"BSD-2-Clause"}
+
+
+# (what the file carries, its text, the licenses it stands for or a function that tells them
+# from the content, whether it is also looked for outside the APSL directories).
 FILE_MARKERS = (
-    ("the University of Illinois license header",
-     notice_text("distributed", "under", "the", "University", "of", "Illinois", "Open", "Source", "License"), {"NCSA"}, True),
+    ("the University of Illinois license header", NCSA_HEADER_TEXT, {"NCSA"}, True),
+    ("the University of Illinois license name", NCSA_NAME_TEXT, {"NCSA"}, False),
     ("the Apache License with LLVM Exceptions header",
      notice_text("Apache", "License", "v2.0", "with", "LLVM", "Exceptions"), {"Apache-2.0 WITH LLVM-exception"}, True),
-    ("the Apache License notice", notice_text("Licensed", "under", "the", "Apache", "License"),
-     {"Apache-2.0", "Apache-2.0 WITH LLVM-exception", "Apache-2.0 WITH Swift-exception"}, False),
+    ("the Apache License notice", notice_text("Licensed", "under", "the", "Apache", "License"), {"Apache-2.0"}, False),
     ("a GNU license notice", notice_text("GNU", "General", "Public", "License"), set(), False),
     ("a GNU license notice", notice_text("GNU", "Lesser", "General", "Public", "License"), set(), False),
     ("a GNU license notice", notice_text("GNU", "Library", "General", "Public", "License"), set(), False),
     ("a GNU license notice", notice_text("GNU", "Affero", "General", "Public", "License"), set(), False),
     ("the Mozilla Public License notice", notice_text("Mozilla", "Public", "License"), {"MPL-2.0"}, False),
-    ("the MIT permission notice", notice_text("Permission", "is", "hereby", "granted,", "free", "of", "charge"), {"MIT", "NCSA"}, False),
+    ("the MIT permission notice", notice_text("Permission", "is", "hereby", "granted,", "free", "of", "charge"), permission_notice, False),
+    ("the ISC permission notice", notice_text("Permission", "to", "use,", "copy,", "modify,"), {"ISC"}, False),
     ("the BSD redistribution notice", notice_text("Redistribution", "and", "use", "in", "source", "and", "binary", "forms"),
-     {"BSD-2-Clause", "BSD-3-Clause"}, False),
+     redistribution_notice, False),
 )
 VERSION_KEYS = ("repository", "tag", "commit", "tree")
 LICENSE_FILES = ("LICENSE", "LICENSE.txt", "LICENSE.md", "COPYING", "COPYING.txt", "LICENCE", "APPLE_LICENSE", "NOTICE")
@@ -196,12 +221,13 @@ def license_marks(content):
     whether it is Nashi's own SPDX line, whether it is also looked for outside)."""
     marks = []
     for line in SPDX_LINE.finditer(content):
-        expression = re.sub(r"\s*(\*/|-->)?\s*$", "", line.group(1).decode("utf-8", "replace"))
+        expression = re.sub(r"\s*(\*/|-->|\*\|)?\s*$", "", line.group(1).decode("utf-8", "replace"))
         expression = " ".join(expression.split())
         marks.append(("an SPDX line that names `%s`" % expression, {expression.casefold()},
                       bool(OWN_SPDX.search(line.group(0))), bool(WITH_SPDX.search(line.group(1)))))
     for what, text, licenses, anywhere in FILE_MARKERS:
         if text.search(content):
+            licenses = licenses(content) if callable(licenses) else licenses
             marks.append((what, {license_id.casefold() for license_id in licenses}, False, anywhere))
     return marks
 
@@ -428,9 +454,23 @@ ONLY = "; APSL code is accepted only in ThirdParty/objc4/"
 MARKED = "/* %s */\n" % H1
 MARKED_ERROR = ": carries the Apple license header" + ONLY
 WITH_LLVM = "Apache-2.0 WITH LLVM-exception"
-NCSA_HEADER = "// This file is distributed under the University of " + "Illinois Open Source\n// License. See LICENSE.TXT for details.\n"
+def say(words):
+    """The words with spaces for the commas, so that no notice stands in this file."""
+    return words.replace(",", " ")
+
+
+ILLINOIS = say("University,of,Illinois,Open,Source")
+NCSA_HEADER = "// This file is distributed under the " + ILLINOIS + "\n// License. See LICENSE.TXT for details.\n"
+NCSA_BOXED = "|* This file is distributed under the " + ILLINOIS + "     *|\n|* License. See LICENSE.TXT for details.   *|\n"
+NCSA_DUAL = "// This file is dual licensed under the MIT and the " + say("University,of,Illinois,Open") + "\n// Source Licenses. See LICENSE.TXT for details.\n"
+NCSA_NAME = "// Released under the " + say("University,of,Illinois/NCSA,Open,Source,License") + ".\n"
+NCSA_NAME_WHAT = "the University of Illinois license name"
 NCSA_WHAT = "the University of Illinois license header"
-LLVM_HEADER = "// Part of the LLVM Project, under the Apache License v2.0 with " + "LLVM Exceptions.\n"
+LLVM_HEADER = "// Part of the LLVM Project, under the " + say("Apache,License,v2.0,with,LLVM,Exceptions") + ".\n"
+LLVM_BOXED = "|* Part of the LLVM Project, under the " + say("Apache,License,v2.0,with,LLVM") + "          *|\n|* Exceptions.   *|\n"
+MIT_NOTICE = " * Permission is hereby granted, free of charge, to any person\n"
+BSD_NOTICE = " * Redistribution and use in source and binary forms, with or without\n"
+BSD_ENDORSE = " * 3. Neither the name of the holder may be used to endorse or\n *    promote products derived from this software\n"
 LLVM_WHAT = "the Apache License with LLVM Exceptions header"
 
 
@@ -660,9 +700,22 @@ class SelfTest(unittest.TestCase):
     def test_license_inside_that_the_list_does_not_give_fails(self):
         texts = {
             NCSA_HEADER: NCSA_WHAT,
-            "/*\n * distributed under the\n * University of " + "Illinois\n * Open Source License\n */\n": NCSA_WHAT,
-            "# DISTRIBUTED UNDER THE UNIVERSITY OF " + "ILLINOIS OPEN SOURCE LICENSE\n": NCSA_WHAT,
+            "/*\n * distributed under the\n" + say(",*,University,of,Illinois\n,*,Open,Source,License") + "\n */\n": NCSA_WHAT,
+            "# DISTRIBUTED UNDER THE " + ILLINOIS.upper() + " LICENSE\n": NCSA_WHAT,
+            NCSA_BOXED: NCSA_WHAT,
+            NCSA_HEADER.replace("//", ";"): NCSA_WHAT,
+            NCSA_HEADER.replace("//", "(*").replace("\n", " *)\n"): NCSA_WHAT,
+            NCSA_HEADER.replace("//", "--"): NCSA_WHAT,
+            NCSA_HEADER.replace("//", "%"): NCSA_WHAT,
+            NCSA_HEADER.replace("//", "'"): NCSA_WHAT,
+            NCSA_DUAL: NCSA_WHAT,
+            NCSA_NAME: NCSA_NAME_WHAT,
             LLVM_HEADER: LLVM_WHAT,
+            LLVM_BOXED: LLVM_WHAT,
+            LLVM_HEADER.replace("//", ";"): LLVM_WHAT,
+            "/* " + SPDX + WITH_LLVM + "   *|\n": spdx_what(WITH_LLVM),
+            " * Permission to use, copy, modify, and/or distribute this software\n": "the ISC permission notice",
+            " * Permission to use, copy, modify, and distribute this software\n": "the ISC permission notice",
             "// " + SPDX + WITH_LLVM + "\n": spdx_what(WITH_LLVM),
             "// " + SPDX + "Apache-2.0  WITH\tSwift-exception\r\n": spdx_what("Apache-2.0 WITH Swift-exception"),
             "// " + SPDX + "MIT\n": spdx_what("MIT"),
@@ -676,8 +729,8 @@ class SelfTest(unittest.TestCase):
             "// the GNU Library General Public License\n": "a GNU license notice",
             "// the GNU Affero General Public License\n": "a GNU license notice",
             "// subject to the terms of the Mozilla Public\n// License, v. 2.0\n": "the Mozilla Public License notice",
-            " * Permission is hereby granted, free of charge, to any person\n": "the MIT permission notice",
-            " * Redistribution and use in source and binary forms, with or without\n": "the BSD redistribution notice",
+            MIT_NOTICE: "the MIT permission notice",
+            BSD_NOTICE: "the BSD redistribution notice",
             "// Licensed under the Apache License, Version 2.0\n": "the Apache License notice",
         }
         for place in ("ThirdParty/objc4/runtime/llvm-new.h", "ThirdParty/objc4/test/deep/case.c", "ThirdParty/objc4/README"):
@@ -741,10 +794,14 @@ class SelfTest(unittest.TestCase):
         self.assertEqual(self.errors(), [])
 
     def test_headers_of_llvm_files_elsewhere_fail(self):
-        for text, what in ((NCSA_HEADER, NCSA_WHAT), (LLVM_HEADER, LLVM_WHAT)):
-            with self.subTest(what):
-                self.write("Sources/Runtime/DenseMap.h", "// " + SPDX + "Apache-2.0\n" + text + "int changed;\n")
-                self.assertEqual(self.errors(), [NOT_GIVEN % ("Sources/Runtime/DenseMap.h", what)])
+        for text, what in ((NCSA_HEADER, NCSA_WHAT), (LLVM_HEADER, LLVM_WHAT), (NCSA_BOXED, NCSA_WHAT), (LLVM_BOXED, LLVM_WHAT),
+                           (NCSA_HEADER.replace("//", ";"), NCSA_WHAT), (LLVM_HEADER.replace("//", ";"), LLVM_WHAT), (NCSA_DUAL, NCSA_WHAT)):
+            for first in ("// " + SPDX + "Apache-2.0\n", ""):
+                with self.subTest(text=text, first=first):
+                    self.write("Sources/Runtime/DenseMap.h", first + text + "int changed;\n")
+                    self.assertEqual(self.errors(), [NOT_GIVEN % ("Sources/Runtime/DenseMap.h", what)])
+        self.write("Sources/Runtime/DenseMap.h", "// " + SPDX + "Apache-2.0\n" + NCSA_NAME + MIT_NOTICE + BSD_NOTICE + "// University, of Illinois, Open Source License\n")
+        self.assertEqual(self.errors(), [])
         self.write("Sources/Runtime/DenseMap.h", "// " + SPDX + "Apache-2.0\n// Licensed under the Apache License\n// Apache-2.0 WITH LLVM-exception\n// " + SPDX + "MIT WITHOUT\n")
         self.assertEqual(self.errors(), [])
 
@@ -879,6 +936,35 @@ class SelfTest(unittest.TestCase):
                 line = self.give(where, license_id)
                 self.assertEqual(self.errors(), ["%s: %s is given %s, which the file does not name" % (line, where, license_id)])
 
+    def test_listed_file_that_names_a_license_close_to_its_own_fails(self):
+        where = "ThirdParty/objc4/runtime/llvm-a.h"
+        swift = "Apache-2.0 WITH Swift-exception"
+        self.name_in_notice("NCSA", WITH_LLVM, swift, "MIT", "BSD-2-Clause", "BSD-3-Clause", "ISC")
+        apache, mit, bsd = "the Apache License notice", "the MIT permission notice", "the BSD redistribution notice"
+        advertising = " * 3. All advertising materials mentioning features or use of this software\n"
+        for text, license_id, what in (
+                ('// Licensed under the Apache License, Version 2.0 (the "License");\n', WITH_LLVM, apache),
+                ('// Licensed under the Apache License, Version 2.0 (the "License");\n', swift, apache),
+                (MIT_NOTICE, "NCSA", mit), (MIT_NOTICE, "ISC", mit), (MIT_NOTICE, "BSD-2-Clause", mit),
+                (BSD_NOTICE, "BSD-3-Clause", bsd), (BSD_NOTICE + BSD_ENDORSE, "BSD-2-Clause", bsd), (BSD_NOTICE, "MIT", bsd),
+                (BSD_NOTICE + advertising + BSD_ENDORSE, "BSD-3-Clause", bsd), (BSD_NOTICE + advertising, "BSD-2-Clause", bsd)):
+            with self.subTest(text=text, license_id=license_id):
+                self.write(where, text)
+                self.given = []
+                line = self.give(where, license_id)
+                self.assertEqual(self.errors(), [NOT_GIVEN % (where, what), "%s: %s is given %s, which the file does not name" % (line, where, license_id)])
+        for text, license_id in ((MIT_NOTICE, "MIT"), (NCSA_NAME + MIT_NOTICE, "NCSA"), (NCSA_HEADER + MIT_NOTICE, "NCSA"),
+                                 (BSD_NOTICE, "BSD-2-Clause"), (BSD_NOTICE + BSD_ENDORSE, "BSD-3-Clause"), (LLVM_HEADER, WITH_LLVM)):
+            with self.subTest(text=text, license_id=license_id):
+                self.write(where, text)
+                self.given = []
+                self.give(where, license_id)
+                self.assertEqual(self.errors(), [])
+        self.write(where, NCSA_NAME + MIT_NOTICE)
+        self.given = []
+        line = self.give(where, "MIT")
+        self.assertEqual(self.errors(), [NOT_GIVEN % (where, NCSA_NAME_WHAT)])
+
     def test_notice_must_name_the_licenses_of_the_file_list(self):
         self.write("ThirdParty/objc4/runtime/llvm-a.h", NCSA_HEADER)
         self.write("ThirdParty/objc4/runtime/llvm-b.h", "// " + SPDX + WITH_LLVM + "\n")
@@ -893,6 +979,10 @@ class SelfTest(unittest.TestCase):
         self.name_in_notice("ncsa", "Apache-2.0 with LLVM-exception")
         self.assertEqual(self.errors(), [llvm, ncsa])
         self.name_in_notice("NCSA", WITH_LLVM)
+        self.assertEqual(self.errors(), [])
+
+    def test_own_spdx_line_outside_is_what_nashi_files_carry(self):
+        self.write("ThirdParty/objc4x.swift", "// " + SPDX + "Apache-2.0\n")
         self.assertEqual(self.errors(), [])
 
     # What the directory must hold.
