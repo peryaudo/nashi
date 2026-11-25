@@ -64,8 +64,13 @@ Not in this area, and absent from `api-docs`:
 
 - `DateFormatter.Behavior.behavior10_0` [Be]: its page lists macOS as the only platform, so it
   does not exist on iOS and a probe naming it could not build on the oracle.
-- `SendableMetatype`, which [DF], [St], and [Be] also list: a marker protocol without members,
-  left out as in the other Foundation areas.
+- `SendableMetatype`, which [DF], [St], and [Be] also list. It meets the criterion above and
+  `Foundation/NumberFormatter` records it; it is not recorded here yet because each entry names
+  a compile probe and none of this area's compile probes binds it. Open: the entries
+  `DateFormatter:SendableMetatype`, `DateFormatter.Style:SendableMetatype`, and
+  `DateFormatter.Behavior:SendableMetatype` with a compile probe.
+- The availability of each conformance entry copies the availability of its type; the pages do
+  not state one per conformance.
 - The members `DateFormatter` inherits: `init()` from `NSObject`, and `string(for:)`,
   `attributedString(for:withDefaultAttributes:)`, `editingString(for:)`,
   `getObjectValue(_:for:errorDescription:)`, the two `isPartialStringValid` methods, and
@@ -628,8 +633,10 @@ Conformances of the class (no member pages under [DF])
   it whether `en_US_POSIX` is exempt from it: a probe cannot change a user setting.
 - The instant of the default `twoDigitStartDate`.
 - Thread safety [DF].
-- Dates that are not finite. If a probe for one ended the process it would get no golden
-  (PROMPT.md §7.2), and no page says what should happen.
+- Dates that are not finite (a NaN or infinite `timeIntervalSinceReferenceDate`), formatted or
+  received from parsing. No page says what should happen and no probe has been written or run
+  for it yet, so the item is open: it needs a public probe per value (NaN, +infinity,
+  -infinity) queued to the oracle, discarded only if the oracle reports a crash (§7.2).
 - `CVarArg`, `NSObjectProtocol`, `Sendable`, and for the enumerations `BitwiseCopyable` and
   `Sendable`, have a compile probe only: they add no behavior of this class's own.
 
@@ -650,12 +657,27 @@ stops the run.
 
 Every member, the two enumerations, and the conformances `NSCopying`, `NSCoding`, `Equatable`,
 `Hashable`, `CustomStringConvertible`, and `CustomDebugStringConvertible` have at least three
-public behavior probes (normal, boundary, interaction). The cases of `Style` are covered by the
+public behavior probes. Not every member has a boundary probe among them: nil, empty, and
+wrong-count assignment are probed only for `monthSymbols` and `amSymbol`, so `pmSymbol` and the
+weekday, quarter, and era arrays have none, and eleven arrays (`veryShortWeekdaySymbols`, the
+three standalone weekday arrays, `shortMonthSymbols`, `veryShortMonthSymbols`, the short and
+very short standalone month arrays, `shortQuarterSymbols`, `standaloneQuarterSymbols`,
+`shortStandaloneQuarterSymbols`) have only `P_en_US`, `P_<locale>`, and
+`P_custom_used_in_format`. The second-locale goldens of `shortQuarterSymbols_de_DE` and
+`shortStandaloneQuarterSymbols_ja_JP` equal the en_US values. Open: boundary probes for those
+properties (for example `weekdaySymbols = nil`, `eraSymbols = []`, `pmSymbol = nil`, a
+one-element `shortWeekdaySymbols` with `EEE`) and second locales whose quarter names differ. The cases of `Style` are covered by the
 style probes and the `Style_*` probes, the cases of `Behavior` by the `formatterBehavior_*` and
 `Behavior_*` probes. `Formatter` and `Formatter.Context` have only their compile probe.
 
-The holdout repeats public probes with other locales, time zones, calendars, instants, and
+The holdout repeats some public probes with other locales, time zones, calendars, instants, and
 texts, and holds four compile probes that bind the same members through other expressions.
+It does not cover every public group: it has no probe that assigns nil to a property, parses
+with custom symbols, parses zone text, passes a null out-pointer to `getObjectValue` or reads
+its results after a failure, reads a default other than `gregorianStartDate` and
+`defaultFormatterBehavior`, decides between a style and a format or follows a locale change,
+or uses an empty, non-letter, literal-text, or nonzero-options template. Open: holdout probes
+for those groups.
 It was read probe by probe against the public set (RULEBOOK R60). The behaviors that only the
 holdout observed got a public probe with other inputs: minutes in the short `X`/`x` fields
 (`string_from_zone_offsets_minutes`), era text of the Japanese calendar as input
