@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/string_from_year_five_digits_other_year",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "20000-11-05T08:30:15Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "359d1f5c932fa618803efc12d40ed86cf848cae5677cfbedadd4f0b0c9ed9e6e"
+}

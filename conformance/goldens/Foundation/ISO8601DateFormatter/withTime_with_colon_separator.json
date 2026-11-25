@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withTime_with_colon_separator",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "16:00:00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21d1748e590d8653e56ae84ff332eafbb54b7dc9b448bece8ad1b81c2bbd902a"
+}

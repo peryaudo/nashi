@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/Options_init_then_insert_builds_default",
+  "records": [
+    {
+      "key": "equalsFormatterDefault",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "294ab6a2a296dd6294b1cd38feaaf3a67f0e448ea27a24e8fb2fe07b0ec0a591"
+}

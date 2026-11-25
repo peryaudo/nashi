@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withMonth_with_year_without_dash",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "201606"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d57e617169a0247427c640629cd6d78563151ccd6c2394e63f9ce5600b3b9b88"
+}

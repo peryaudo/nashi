@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withFullTime_alone_string_gmt",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "16:00:00Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d604653df399f776e04697d8f009e444419a590a100c43fbff84a9be07cd271b"
+}

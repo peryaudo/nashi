@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/compile_conforms_Hashable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d87e206f7b09c4bd99e9e438be5fa2ecd3efe263ead393257fa664b6801d1b09"
+}

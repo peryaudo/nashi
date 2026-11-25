@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_february_29_leap_year",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 478454400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f73187f5b6af644f235c35d9414ed8a797bd72594868a8ee54f1f9ce5fd54c5"
+}

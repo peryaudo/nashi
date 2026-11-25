@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withFractionalSeconds_quarter_second",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2019-11-05T08:30:15.250Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60759c4710c4c23b1e07c11281d897e6a09bfd454e87b9a8479a5a5e8190fa85"
+}

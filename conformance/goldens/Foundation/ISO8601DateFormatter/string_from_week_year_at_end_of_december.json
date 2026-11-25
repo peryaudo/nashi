@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/string_from_week_year_at_end_of_december",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2019-W01-01"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c3cfe54a5b612ad95252ddac5e733fe72ee09117712510398359ded24128b21"
+}

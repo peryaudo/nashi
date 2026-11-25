@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withTime_alone_string_other_instant",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9d9c04431e394dacc15422e644e6df9204c0f2c8eaf4b9a25b27003d4e44be9"
+}

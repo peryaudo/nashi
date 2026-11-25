@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withTime_follows_formatter_zone",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "01:00:00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "792b1c84baf0fc967f21fd4b2839dfc91fda9fedb8a940b709a06cd3d5b8fdb6"
+}

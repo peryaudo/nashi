@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/timeZone_date_only_parse_is_start_of_day_in_zone",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 487436400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee9eab44f736fecb44336633302be7999b1a3da6691bbd7fa059176c9ff3dff0"
+}

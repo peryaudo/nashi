@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/classString_matches_configured_formatter",
+  "records": [
+    {
+      "key": "instance",
+      "kind": "value",
+      "value": "2016-06-13T16:00:00Z"
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "2016-06-13T16:00:00Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c6206e40d38717c733b4949b0906ee1d48de9c4e49e14e46bd486068127d991"
+}

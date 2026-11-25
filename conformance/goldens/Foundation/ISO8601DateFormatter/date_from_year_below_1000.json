@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_year_below_1000",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": -31984185600.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c8e5773d2b55850c12fa323807d2f82636db8443757a94368401c87ef94b743"
+}

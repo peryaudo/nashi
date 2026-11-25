@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withFullTime_with_both_colon_separators",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "01:00:00+09:00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5946b1d71d53983ac0be84db0fbf9e089fea9b96658ef05a20f398644af805b7"
+}

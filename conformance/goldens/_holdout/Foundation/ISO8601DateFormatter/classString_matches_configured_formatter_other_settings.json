@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/classString_matches_configured_formatter_other_settings",
+  "records": [
+    {
+      "key": "instance",
+      "kind": "value",
+      "value": "2019-W45-02"
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "2019-W45-02"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcef536ed78ba3b13b75b730a8567fb656e5d32c78ef281dbf93733558580d37"
+}

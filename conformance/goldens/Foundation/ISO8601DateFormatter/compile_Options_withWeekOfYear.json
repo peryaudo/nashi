@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/compile_Options_withWeekOfYear",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e6ff0355bdbca198e56a1e83d74bfaae6a51c4da402a32fc355d27de5d3f4fd"
+}

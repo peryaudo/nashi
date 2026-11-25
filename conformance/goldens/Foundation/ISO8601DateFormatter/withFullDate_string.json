@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withFullDate_string",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-06-14"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b0cb34882c9e386286efd9e3ddd6c030ba9e957a73894e711d81e4c21ac9dfb"
+}

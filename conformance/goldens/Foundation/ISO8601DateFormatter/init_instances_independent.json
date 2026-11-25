@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/init_instances_independent",
+  "records": [
+    {
+      "key": "secondOptionsUnchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondZone",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "secondString",
+      "kind": "value",
+      "value": "2016-06-13T16:00:00Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc541022fee87a68fce9a271cf620cb00b4b425a983276552b5a3ff269eb33bc"
+}

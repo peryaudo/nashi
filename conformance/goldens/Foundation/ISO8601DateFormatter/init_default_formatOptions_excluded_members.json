@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/init_default_formatOptions_excluded_members",
+  "records": [
+    {
+      "key": "withFractionalSeconds",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "withSpaceBetweenDateAndTime",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "withWeekOfYear",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dacf0c0cc481e52106750e56793ec010afa1d287e7c908af90962a5a292ba95f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withMonth_alone_parse",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": -31622400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e8ad18c0f14eaf7868d5adb3c17af4f5f8f591e0bab7fa049f604af76490589"
+}

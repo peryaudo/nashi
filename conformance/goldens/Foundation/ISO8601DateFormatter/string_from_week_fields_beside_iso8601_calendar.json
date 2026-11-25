@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/string_from_week_fields_beside_iso8601_calendar",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-W52-07"
+    },
+    {
+      "key": "yearForWeekOfYear",
+      "kind": "value",
+      "value": 2016
+    },
+    {
+      "key": "weekOfYear",
+      "kind": "value",
+      "value": 52
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7616a5ed024a6de9dc9b9555ef3014eb9f11151c2a06c12a7ba7a6c395054d4a"
+}

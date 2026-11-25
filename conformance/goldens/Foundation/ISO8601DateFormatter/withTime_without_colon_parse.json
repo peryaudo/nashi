@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withTime_without_colon_parse",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3833ba34f432ec4443654c8e7d1c4ba3ed6e0d0b05fdc1fa278d16fa579c7649"
+}

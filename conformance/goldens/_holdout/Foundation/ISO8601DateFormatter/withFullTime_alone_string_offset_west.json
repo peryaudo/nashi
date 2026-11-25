@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withFullTime_alone_string_offset_west",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "01:30:15-07:00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b68d055955daeca6d89bf27fe279b861a2de7470d5da65a65460a0240f36709"
+}

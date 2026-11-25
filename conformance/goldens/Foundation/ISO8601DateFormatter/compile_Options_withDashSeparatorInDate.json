@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/compile_Options_withDashSeparatorInDate",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97aca9a0e42744c2d25a1573e884da519fb3a0433ea2f0313d16eee3a10a8ab4"
+}

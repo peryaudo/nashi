@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withYear_alone_string",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73e0f27c3c6250ec77e9778de09637c12485ccec84e6d1ade7a2d04ac44998b0"
+}

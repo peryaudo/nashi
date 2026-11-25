@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/string_from_weekday_sunday_other_week",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2019-W45-07"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c964b77c85bdcf9f84b83e0a61f6434e38e808a2fe0dfa2f15cb2fc39db76155"
+}

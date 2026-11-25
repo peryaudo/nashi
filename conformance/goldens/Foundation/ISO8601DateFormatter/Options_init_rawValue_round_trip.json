@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/Options_init_rawValue_round_trip",
+  "records": [
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 275
+    },
+    {
+      "key": "isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSameRawValue",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c11be1d8d607eb3bc0ca97c9f71ecf06c96dd8f288f27f2ec56cf12cb54c2d7f"
+}

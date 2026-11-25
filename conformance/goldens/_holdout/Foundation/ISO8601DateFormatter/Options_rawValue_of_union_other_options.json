@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/Options_rawValue_of_union_other_options",
+  "records": [
+    {
+      "key": "rawValueIsBitwiseOr",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unionEqualsLiteral",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7dc0dad4b71f6f57d33949ef3bf82be330ebcbe236b3b5b60ef735f257af4850"
+}

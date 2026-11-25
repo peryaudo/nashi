@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/string_from_week_year_at_new_year",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2015-W53-05"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c13fc0e25c4e3abbd23a57f7fe7fd938e654450c0fa71bb931e084666559221"
+}

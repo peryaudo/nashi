@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/Options_raw_values_of_combined_options",
+  "records": [
+    {
+      "key": "withFullDate",
+      "kind": "value",
+      "value": 275
+    },
+    {
+      "key": "withFullTime",
+      "kind": "value",
+      "value": 1632
+    },
+    {
+      "key": "withInternetDateTime",
+      "kind": "value",
+      "value": 1907
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ccaa81db3378e293b27992675aa907c5be7cfec62eaef76c4c58aecafe138e5"
+}

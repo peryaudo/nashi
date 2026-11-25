@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/equal_copy",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa58df3549bc79d4756532c16e46a4796960212f8f6793ecbbb22476ab6d9c04"
+}

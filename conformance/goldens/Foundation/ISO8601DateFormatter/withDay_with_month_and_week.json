@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withDay_with_month_and_week",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-06-W24-03"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2ed94e7b660a41cea90f59df99f8a9ec02d17eb19c814be37ca0a8037fdd5ba"
+}

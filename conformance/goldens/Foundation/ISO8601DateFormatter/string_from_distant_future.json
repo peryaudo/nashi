@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/string_from_distant_future",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "4001-01-01T00:00:00Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07b34fcf8a44f75decc986167303b6115d96d143087965d07cd525b8b941b10e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/compile_conforms_NSSecureCoding",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae328d635a1227ff42feb9848de3b5010d70565d4e8ebb6d3f58ae3b7d110bc4"
+}

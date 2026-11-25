@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withTimeZone_absent_leaves_no_designator",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-06-14T01:00:00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e3eac3de0dd05f8568d6f8d65c4d2425055052bdf721dc3354898e83950a8f7"
+}

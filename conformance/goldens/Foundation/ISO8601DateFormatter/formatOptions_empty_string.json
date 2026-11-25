@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/formatOptions_empty_string",
+  "records": [
+    {
+      "key": "readsBackEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1feb6de4e4c25922e4327b76a4ab88dc12638409b91b8dcb54b11772cacd5fe"
+}

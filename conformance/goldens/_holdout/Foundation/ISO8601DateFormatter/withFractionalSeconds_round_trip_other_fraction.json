@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withFractionalSeconds_round_trip_other_fraction",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2019-11-05T08:30:15.375Z"
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": 594635415.375
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f421d035c03e08f67bd984b07e69f5e805e355007c8906122203425674c9597b"
+}

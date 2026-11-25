@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withYear_without_week_is_calendar_year",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-002"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d57ed22aca549347841fc0bad5887463a21c9258e1d03d870ec037bc3c2ab321"
+}

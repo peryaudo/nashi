@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withTime_after_date_has_t",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-06-13T160000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e0fe592ef0e1ec61c00f469e83883def038832fbf13112cf471bc93fc242946"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_day_thirty_two",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21bd2b1ba833ccb53796c0d1cba53312f8c76f02dad769bd2fe533b4344ddb88"
+}

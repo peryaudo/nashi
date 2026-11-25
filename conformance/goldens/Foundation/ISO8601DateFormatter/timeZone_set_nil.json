@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/timeZone_set_nil",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secondsFromGMT",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-06-13T16:00:00Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "367ae2331f96da7674aa24d31ac478ca0ac5927ce40c53ec66285c85b7d67f55"
+}

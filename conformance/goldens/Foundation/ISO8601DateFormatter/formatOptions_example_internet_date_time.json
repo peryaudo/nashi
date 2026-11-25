@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/formatOptions_example_internet_date_time",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-06-13T16:00:00Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a9038ce5e850d4d5179cb183f593961feb570857d55bf3d1cdf644a862dc079"
+}

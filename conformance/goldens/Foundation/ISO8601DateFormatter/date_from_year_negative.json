@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_year_negative",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": -63163094400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf6642169a484b6520e105959d738625c63f16bb45438aa736a2ccee2c5030d3"
+}

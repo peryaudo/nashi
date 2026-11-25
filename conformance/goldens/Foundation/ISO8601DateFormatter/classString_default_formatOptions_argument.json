@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/classString_default_formatOptions_argument",
+  "records": [
+    {
+      "key": "omitted",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "explicitEmpty",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f473f966db6baa2e7d5f3f8370e56ed22a54fea93d1c8771babfd3f8a82096a"
+}

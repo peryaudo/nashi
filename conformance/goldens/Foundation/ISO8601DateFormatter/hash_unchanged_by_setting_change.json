@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/hash_unchanged_by_setting_change",
+  "records": [
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7245b651770496a288ea771cf0a08cf287ad7d3483b765f97eae63795cd40b94"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/secureCoding_decoding_as_other_class_fails",
+  "records": [
+    {
+      "key": "decodedAsDateFormatter",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e605c6ba305a47e078bb69106571acfa3c61009eb8f57536d199a18b780d06b"
+}

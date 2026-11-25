@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_time_only_with_zone",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": -31651200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d5e0b8e5ed6abcdabe80b69dabaf0d1d0dc53f703081bc929e4a92a09d30b2c"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/Options_init_rawValue_unlisted_bit",
+  "records": [
+    {
+      "key": "rawValueKept",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "containsYear",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "insideInternetDateTime",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c15754ab0eaa8a0d9132cb08a7b8fb517747526f206907e5f9f217b9c4dcb57"
+}

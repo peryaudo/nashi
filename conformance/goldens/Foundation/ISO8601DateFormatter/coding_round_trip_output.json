@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/coding_round_trip_output",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "2016-W24-01"
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": "2016-W24-01"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abe9138cd6c0e5c07350dab2f130d179ed9b18ad21a659cfd333bd9a799d891d"
+}

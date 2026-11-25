@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withSpaceBetweenDateAndTime_alone_string",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f42dd6ed00022ba026b5ca4e1983053873064173eb5a1b1f1f078c6c879577bb"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/timeZone_shifts_wall_clock_west",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2019-11-05T01:30:15-07:00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9240e2277d42fe749624e06eb86ad990ff335216d6980b1e540d457fc7ad9bc8"
+}

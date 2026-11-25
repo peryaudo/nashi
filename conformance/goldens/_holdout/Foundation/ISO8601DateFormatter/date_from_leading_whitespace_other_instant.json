@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_leading_whitespace_other_instant",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 594635415.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82a00c2bc7308c4adacbcd336cca6c542aa5430b2a086473fe952c8eba40dccc"
+}

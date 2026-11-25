@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/string_from_last_second_of_year",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-12-31T23:59:59Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de8ad8e9304ba7a4077540a19824025d28ce4b33cf50098fb84c1a6b2e5d0914"
+}

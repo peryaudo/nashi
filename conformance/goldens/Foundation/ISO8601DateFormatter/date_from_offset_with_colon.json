@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_offset_with_colon",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": 487526400.0
+    },
+    {
+      "key": "west",
+      "kind": "value",
+      "value": 487526400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "880a555afdac7f5e14cad339b46b120d3334cf0ed62d12199a24f33d4569a1a0"
+}

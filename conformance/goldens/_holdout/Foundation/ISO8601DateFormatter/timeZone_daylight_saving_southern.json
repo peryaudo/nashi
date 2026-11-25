@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/timeZone_daylight_saving_southern",
+  "records": [
+    {
+      "key": "summer",
+      "kind": "value",
+      "value": "2019-01-15T23:00:00+11:00"
+    },
+    {
+      "key": "winter",
+      "kind": "value",
+      "value": "2019-07-04T22:00:00+10:00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0b22e016e636f3a271c87788fe2558e421c34efb2b401ef58fa52050b6e8f9b"
+}

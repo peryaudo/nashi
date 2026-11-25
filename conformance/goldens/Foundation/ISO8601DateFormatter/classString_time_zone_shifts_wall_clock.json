@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/classString_time_zone_shifts_wall_clock",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-06-14T01:00:00+09:00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ccc00f4eb0348f08b394c2fa3d07aa4ce999477f9c58d1a2d8e54bc9bc7bf88"
+}

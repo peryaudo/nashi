@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withColonSeparatorInTimeZone_alone_string",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2197f1355f4fc2025a7d11eea604000fddba3353370a4f6ca11c06b1a9d9aca9"
+}

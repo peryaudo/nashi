@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withYear_with_week_is_week_year",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2015W53"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e313924ef5ce9cebe68b719e58f1f88c9571c09955505d3bde63ee11fd210080"
+}

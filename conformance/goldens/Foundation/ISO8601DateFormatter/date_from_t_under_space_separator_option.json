@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_t_under_space_separator_option",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "def56ef42e34ea9c2d7d19b123d9f83f3af23947f80d13ee0aca877138fb36d4"
+}

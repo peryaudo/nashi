@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/hash_matches_nsobject_hash",
+  "records": [
+    {
+      "key": "hashValueStable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasherStable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashValueEqualsHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "331bc9ebaea32aa322c64d23476d969302be002945bcccec59f05736ffcf9e32"
+}

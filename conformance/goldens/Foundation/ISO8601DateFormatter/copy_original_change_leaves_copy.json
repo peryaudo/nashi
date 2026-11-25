@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/copy_original_change_leaves_copy",
+  "records": [
+    {
+      "key": "copyOptionsKept",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copyZone",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2af878d99ed50e893cf82f227646f4aa94ab188a04efb4ef599f642fa3725db8"
+}

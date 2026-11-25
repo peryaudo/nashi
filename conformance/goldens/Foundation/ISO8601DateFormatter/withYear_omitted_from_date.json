@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withYear_omitted_from_date",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "06-13"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20f3c85379ad43ebc552a64c101f2370205b907410307156690d34878a140f7b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_ordinal_day_other_day",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 594604800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36c31c76aebf209f4dcc0f8c102419802af2154101148e936f743d0a4dbc6a7d"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/copy_is_independent_other_settings",
+  "records": [
+    {
+      "key": "originalOptionsKept",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "originalZone",
+      "kind": "value",
+      "value": "America/Phoenix"
+    },
+    {
+      "key": "copyZone",
+      "kind": "value",
+      "value": "America/Phoenix"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cdd39e0527f88a68a5d40e1846a08affc5fa8d91993e5ae6b492110d63c6b93"
+}

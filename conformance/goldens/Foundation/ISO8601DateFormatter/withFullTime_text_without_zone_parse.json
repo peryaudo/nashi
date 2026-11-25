@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withFullTime_text_without_zone_parse",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52ad0a51e0989e03f540e0ccc86e1c6405c8739f55cddad51a9ae1e62f412f78"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_hour_twenty_four",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 487555200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a850ff2e9ce19602ba5526d82179b73426fde9c8b4afb9e75ad1b8e6c90451cd"
+}

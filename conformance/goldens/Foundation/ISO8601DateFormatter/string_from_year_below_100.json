@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/string_from_year_below_100",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "0099-03-06T05:06:07Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20afac14a2684537fef1c7004f847322f52c6f9b86069841452ae5464f0142e7"
+}

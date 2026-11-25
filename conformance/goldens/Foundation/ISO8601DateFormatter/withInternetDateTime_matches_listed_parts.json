@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withInternetDateTime_matches_listed_parts",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-06-14T01:00:00+09:00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff1460ecfc7aafe58b7accdd107d126a041391cef1e4c4d04249f7d55f7c09b7"
+}

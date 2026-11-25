@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/Options_init_rawValue_from_constant_equals_constant",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "containsFullDate",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a057ec5542ad255a1f3d4f1a68632848504a106d23999fba6e8eb4c343cd43d9"
+}

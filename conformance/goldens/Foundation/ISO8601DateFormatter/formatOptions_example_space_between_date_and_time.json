@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/formatOptions_example_space_between_date_and_time",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-06-13 16:00:00Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "added541bcb586c2449667180a100d624549ecb46e115d159cbc8a20434f9807"
+}

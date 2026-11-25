@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/secureCoding_round_trip",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-W24-01"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c4fdc1417d3226594b0cade9904623d4ba3690205933c29ad2b40088a7e14cd"
+}

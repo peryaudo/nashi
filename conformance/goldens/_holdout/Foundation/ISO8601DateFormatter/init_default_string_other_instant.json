@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/init_default_string_other_instant",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2019-11-05T08:30:15Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e616cd5defbabe5f511c879371cb8c6d8e8c041b75b52078b4c46dc58e157a0"
+}

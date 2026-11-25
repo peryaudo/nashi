@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/equal_distinct_with_other_timeZone_other_settings",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9874e177ab642f5c1717c17a487f67e47472294cc23fac1f703e6379caf9c73e"
+}

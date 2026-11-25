@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/string_from_round_trips_ordinal_date",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-167"
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": 487641600.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a85531b3971e642645f2f74d487575763394040423b4f8a07395143a212db9a"
+}

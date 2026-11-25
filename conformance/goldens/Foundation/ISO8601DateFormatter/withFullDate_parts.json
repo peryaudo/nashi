@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withFullDate_parts",
+  "records": [
+    {
+      "key": "equalsListed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "withYear",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "withMonth",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "withDay",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "withWeekOfYear",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "withDashSeparatorInDate",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "811c57f25b7a254ab1b6c853697391e6fa30da53d2e4c67a63b4fd2067595788"
+}

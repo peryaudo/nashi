@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/timeZone_leaves_formatOptions",
+  "records": [
+    {
+      "key": "optionsKept",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11a94d74b28be45b9252c1d4ce7e6e25bc542d1514164c404c4edeba71fc2c1c"
+}

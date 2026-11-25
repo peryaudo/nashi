@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_trailing_text_other_text",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 594635415.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "716c5cd7adc9fe44febd81de28e6cfca3e65683aac37a1d40846193bcac7e10a"
+}

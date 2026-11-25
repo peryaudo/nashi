@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/coding_round_trip_formatOptions_other_settings",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "optionsEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "284027b43bd79aba5e1e719dfbfeb553d323cf58900828258d65176745859a25"
+}

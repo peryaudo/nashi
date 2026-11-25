@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/coding_round_trip_timeZone",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zone",
+      "kind": "value",
+      "value": "Europe/Paris"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75ec3d0b33c76bd818e5fc3323f2ff572d8a587b0b85c3bc5bc1042eef3f06eb"
+}

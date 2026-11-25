@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/init_default_timeZone",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "secondsFromGMT",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e9aeb6c872b67ee74e0192b9741956a405a9ebdba4aa627360b5c18571466e3"
+}

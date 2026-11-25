@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/Options_single_options_are_distinct_bits",
+  "records": [
+    {
+      "key": "overlaps",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bitCounts",
+      "kind": "value",
+      "value": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ce2dfb7f27f68fd0def28e7f11c6df12b55c7fc0a29e53f109419a38798e3ce"
+}

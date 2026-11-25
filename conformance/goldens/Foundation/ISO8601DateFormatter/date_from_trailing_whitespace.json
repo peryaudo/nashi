@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_trailing_whitespace",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 487526400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5eacc48153c22ef9fdaf0ffbaf6146e0a29fba489b54d65d9bd8f3f9510643b6"
+}

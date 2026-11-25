@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/secureCoding_supportsSecureCoding",
+  "records": [
+    {
+      "key": "supportsSecureCoding",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1362980c37933d703548015d2a6e9c5ef42fd2945be93c987606df182b95823f"
+}

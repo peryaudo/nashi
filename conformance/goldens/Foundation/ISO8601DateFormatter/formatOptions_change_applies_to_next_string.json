@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/formatOptions_change_applies_to_next_string",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": "2016-06-13"
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": "2016-165"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c220872d1b9488764a29d262d01b04412b814581fd97887b8a8292e9716913d"
+}

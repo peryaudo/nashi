@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_daylight_gap_without_zone",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 479547000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7bc8440f68215f526b6b22c6804471c74be57906e98332ff3117da22fa9e214"
+}

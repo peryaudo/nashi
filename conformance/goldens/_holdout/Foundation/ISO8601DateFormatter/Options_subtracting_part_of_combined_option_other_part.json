@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/Options_subtracting_part_of_combined_option_other_part",
+  "records": [
+    {
+      "key": "restContainsPart",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restPlusPartIsWhole",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "intersectionIsPart",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35203f278694e1e01380e63565a76b78e0f6c449f0073f7d08419516655abaac"
+}

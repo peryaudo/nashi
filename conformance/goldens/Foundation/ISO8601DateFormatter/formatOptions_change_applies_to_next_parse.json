@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/formatOptions_change_applies_to_next_parse",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 487468800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7078221c0f4dd60fa8a573ee478c291edc96db5fc1e469be197a2a71c25cb07"
+}

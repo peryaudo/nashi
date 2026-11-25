@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_no_fraction_under_fractional_option",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa131fa44ba7c68a88a4c1670850730a43aae5bcc0eec242b03170304619db28"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/classString_date_only_in_zone",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-06-14"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e18ae77b2f6586b511a5612b83666cbf5e65f086e292038f127abcb737ee63d4"
+}

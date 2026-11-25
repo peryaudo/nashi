@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/equal_distinct_with_same_settings",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0295190d574e8cdd7a7c29481ba72b498245ad7cd42dfb0d30885ebc942f2ef9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/string_from_before_gregorian_cutover",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1500-02-20T00:00:00Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85c204e242fafb1942351786fe34cde71fc23a5d189fca36e2433634a089f00d"
+}

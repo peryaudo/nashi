@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/init_default_formatOptions_equals_documented_list",
+  "records": [
+    {
+      "key": "equalsListed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsInternetDateTimeAlone",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 1907
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f03a270cf2d1291d287f2b6b6fdc5c78c83a1e64df4f7e36bbeb8b805264be2f"
+}

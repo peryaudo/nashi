@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_daylight_overlap_without_zone_europe",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 593832600.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67b256959b6508123c54a5ce64b9ff9a1bf1f7f2e27b562f1b33ff03d75127fe"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/formatOptions_set_get_week_date",
+  "records": [
+    {
+      "key": "readsBack",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rawValueEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51dd21e1641e7c50499e93671c49de8587139e3d44b70ccdc515f8c694dd3d43"
+}

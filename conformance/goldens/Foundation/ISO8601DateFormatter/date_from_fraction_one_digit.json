@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_fraction_one_digit",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 487526400.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2836534feb0eb0d0d6e9a0af30f1ecdcee5f02e3a2ee2b7995745e00f7db106"
+}

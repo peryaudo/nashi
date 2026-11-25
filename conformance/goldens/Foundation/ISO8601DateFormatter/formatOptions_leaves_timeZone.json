@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/formatOptions_leaves_timeZone",
+  "records": [
+    {
+      "key": "zone",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7efb9d77962b992f529faf456612bfd4f6b0fb0605a56b8fc1225532be11e544"
+}

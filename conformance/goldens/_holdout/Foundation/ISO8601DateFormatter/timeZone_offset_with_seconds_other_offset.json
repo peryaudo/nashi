@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/timeZone_offset_with_seconds_other_offset",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2019-11-05T21:05:15+12:35"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6036b7e13e9fe53c29d88d7e4ee4035475e9ec063e4256ed30dfe682df94353"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/string_from_same_instant_two_zones",
+  "records": [
+    {
+      "key": "east",
+      "kind": "value",
+      "value": "2016-06-14T01:00:00+09:00"
+    },
+    {
+      "key": "west",
+      "kind": "value",
+      "value": "2016-06-13T09:00:00-07:00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56774e404281b7bb81c75b44aa0e76547b320cfe8e43ea5b5b33fc1755f53fd2"
+}

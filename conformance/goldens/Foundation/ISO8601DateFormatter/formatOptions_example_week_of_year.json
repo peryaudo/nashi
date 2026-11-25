@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/formatOptions_example_week_of_year",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-W24"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ce970b89fa96e7093f707076033cb4b2e7442102257473c940544e4020d285f"
+}

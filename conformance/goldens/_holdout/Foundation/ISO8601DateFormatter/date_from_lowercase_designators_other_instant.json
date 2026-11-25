@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_lowercase_designators_other_instant",
+  "records": [
+    {
+      "key": "t",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "z",
+      "kind": "value",
+      "value": 594635415.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f713cebbb69870d11006c744de842a813e5717fb2f1adeb2d8fc48f6a0df4b0"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withInternetDateTime_string_offset_west",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2019-11-05T01:30:15-07:00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b2f9db9b0de8cdfad159b2565f29da58ba2d1d60c2091e74f2a2c2d94f123e9"
+}

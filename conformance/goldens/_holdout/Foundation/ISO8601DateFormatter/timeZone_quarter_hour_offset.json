@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/timeZone_quarter_hour_offset",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2019-11-05T14:15:15+05:45"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8dbed9899381a89e56a75e4ee2dbeb3d37ec1b0d764aa8d5bc83fb5176a094d3"
+}

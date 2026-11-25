@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withFractionalSeconds_whole_second",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2016-06-13T16:00:00.000Z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e939a09e5ea874f59e4377ef2e40e3073ab7d31977642bc910e45c96252d7300"
+}

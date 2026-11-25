@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/timeZone_daylight_saving_northern",
+  "records": [
+    {
+      "key": "summer",
+      "kind": "value",
+      "value": "2016-07-04T08:00:00-04:00"
+    },
+    {
+      "key": "winter",
+      "kind": "value",
+      "value": "2016-01-15T07:00:00-05:00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "787e485d234ae39d5d40f0775998d9a0d022d9d5d1e51d86442fcbcda76b25a4"
+}

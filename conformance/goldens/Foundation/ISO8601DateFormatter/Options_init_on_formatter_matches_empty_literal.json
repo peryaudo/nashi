@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/Options_init_on_formatter_matches_empty_literal",
+  "records": [
+    {
+      "key": "sameText",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameOptions",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df4efc72ed53947afc4298b1d5ce5ac7ab4380fbf0f24a27edec648a81f9090a"
+}
