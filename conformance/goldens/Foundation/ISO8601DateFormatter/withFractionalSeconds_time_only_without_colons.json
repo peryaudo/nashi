@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/withFractionalSeconds_time_only_without_colons",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "010000.500"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "579a81e7a223aa66893dbd5bda654750b854e3d7527ede968e383109916de23d"
+}
