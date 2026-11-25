@@ -6,7 +6,8 @@ No compiler is built here. Every test runs the tool as a command on a checkout t
 toolchain/fetch made from fixture repositories; the fixture `swift` repository carries a stand-in
 for upstream's `utils/build-script` (STANDIN below) that records how it was called, works through
 numbered steps it marks in the build tree, and leaves a stand-in `swiftc`. `df` and `du` on PATH
-are stand-ins that answer from files, so that the disk rule is tried at its boundary. Nothing here
+are stand-ins that answer from files, so that the disk rule is tried at its boundary, and `clang`
+is a stand-in that records how the tool looked for libuuid and answers from a file. Nothing here
 touches the real checkout or the real build tree.
 """
 import importlib.machinery
@@ -57,7 +58,8 @@ if plan.get("child"):
 with open(os.path.join(d, "calls.jsonl"), "a") as f:
     f.write(json.dumps({"argv": argv, "pid": os.getpid(), "child": child, "limits": limits, "cwd": os.getcwd(),
                         "env": {k: os.environ.get(k) for k in ("SWIFT_BUILD_ROOT", "SWIFT_SOURCE_ROOT",
-                                                               "PYTHONDONTWRITEBYTECODE")}}) + "\n")
+                                                               "PYTHONDONTWRITEBYTECODE")},
+                        "cmake": [os.environ.get(k) for k in ("CMAKE_INCLUDE_PATH", "CMAKE_LIBRARY_PATH")]}) + "\n")
 for i in range(1, plan.get("steps", 1) + 1):
     mark = os.path.join(tree, "step-%d" % i)
     if os.path.exists(mark):
@@ -119,6 +121,23 @@ if [ -f "$STANDIN_DIR/du" ]; then
   exit 0
 fi
 printf '4096\t%s\n' "$last"
+'''
+
+FAKE_CLANG = r'''#!/usr/bin/env python3
+import json, os, signal, sys
+d = os.environ["STANDIN_DIR"]
+with open(os.path.join(d, "clang-calls.jsonl"), "a") as f:
+    f.write(json.dumps({"argv": sys.argv[1:], "stdin": sys.stdin.read(),
+                        "env": {k: os.environ.get(k) for k in ("CPATH", "C_INCLUDE_PATH", "LIBRARY_PATH")}}) + "\n")
+try:
+    with open(os.path.join(d, "clang")) as f:
+        answer = f.read().strip()
+except FileNotFoundError:
+    sys.exit(0)
+if answer == "killed":
+    os.kill(os.getpid(), signal.SIGKILL)
+print("<stdin>:1:10: fatal error: 'uuid/uuid.h' file not found\n1 error generated.", file=sys.stderr)
+sys.exit(int(answer))
 '''
 
 
@@ -206,8 +225,8 @@ class Case(unittest.TestCase):
         os.unlink(os.path.join(cls.template, ".nashi-fetch.lock"))
         cls.bin = os.path.join(cls.base, "bin")
         os.mkdir(cls.bin)
-        for name, text in (("df", FAKE_DF), ("du", FAKE_DU)) + tuple(
-                (tool, "#!/bin/sh\nexit 0\n") for tool in ("cmake", "ninja", "clang", "clang++", "swiftc")):
+        for name, text in (("df", FAKE_DF), ("du", FAKE_DU), ("clang", FAKE_CLANG)) + tuple(
+                (tool, "#!/bin/sh\nexit 0\n") for tool in ("cmake", "ninja", "clang++", "swiftc")):
             with open(os.path.join(cls.bin, name), "w") as f:
                 f.write(text)
             os.chmod(os.path.join(cls.bin, name), 0o755)
@@ -256,9 +275,9 @@ class Case(unittest.TestCase):
     def df(self, size, available):
         self.put("df", "%s %s\n" % (size, available))
 
-    def calls(self):
+    def calls(self, name="calls.jsonl"):
         try:
-            with open(os.path.join(self.standin, "calls.jsonl")) as f:
+            with open(os.path.join(self.standin, name)) as f:
                 return [json.loads(line) for line in f]
         except FileNotFoundError:
             return []
@@ -515,6 +534,53 @@ class Background(Case):
                 self.assertFalse(os.path.exists(os.path.join(self.build, "nashi", "step-1")))
                 os.unlink(os.path.join(self.standin, "waiting-1"))
 
+    def test_asking_whether_a_job_runs_takes_no_lock(self):
+        self.assertEqual(self.run_to_end()[0], 0)
+        ended = self.log_lines()[-2] + "\n"
+        # What --status does, held open: neither another --status nor a start may take it for a job.
+        probe = TOOL_MODULE.open_regular(os.path.join(self.build, "nashi-build.lock"), os.O_RDONLY)
+        self.addCleanup(os.close, probe)
+        self.assertIs(TOOL_MODULE.locked(probe), False)
+        self.assertEqual(self.status(), (0, ended))
+        self.put("gate-1")
+        os.unlink(os.path.join(self.build, "nashi", "step-1"))
+        pid = self.start()
+        self.assertIs(TOOL_MODULE.locked(probe), True)
+        self.waiting(1)
+        self.assertEqual(self.status(), (4, "toolchain/build: running, pid %d; log %s\n" % (pid, self.log)))
+        os.unlink(os.path.join(self.standin, "gate-1"))
+        self.assertEqual(self.finish()[0], 0)
+        self.assertIs(TOOL_MODULE.locked(probe), False)
+
+    def test_status_calls_beside_each_other_and_beside_a_start_see_no_job_that_does_not_run(self):
+        self.assertEqual(self.run_to_end()[0], 0)
+        ended = self.log_lines()[-2] + "\n"
+
+        def poll(count):
+            return [subprocess.Popen((TOOL, "--status"), env=self.env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                     stderr=subprocess.PIPE, text=True) for _ in range(count)]
+
+        def answers(polls):
+            return [(p.communicate(timeout=60), p.returncode) for p in polls]
+
+        for _ in range(4):
+            self.assertEqual(answers(poll(12)), [((ended, ""), 0)] * 12)
+        self.put("gate-1")
+        os.unlink(os.path.join(self.build, "nashi", "step-1"))
+        polls = poll(12)
+        pid = self.start()
+        for (out, err), code in answers(polls):
+            self.assertEqual(err, "")
+            self.assertIn(code, (0, 4), out)
+            if code == 0:
+                self.assertEqual(out, ended)
+            else:
+                self.assertRegex(out, r"\Atoolchain/build: running, pid (unknown|%d); log " % pid)
+        self.waiting(1)
+        self.assertEqual(answers(poll(12)), [(("toolchain/build: running, pid %d; log %s\n" % (pid, self.log), ""), 4)] * 12)
+        os.unlink(os.path.join(self.standin, "gate-1"))
+        self.assertEqual(self.finish()[0], 0)
+
     def test_a_finished_build_can_be_run_again(self):
         self.assertEqual(self.run_to_end(steps=2)[0], 0)
         self.assertEqual(self.run_to_end(steps=2)[0], 0)
@@ -671,6 +737,71 @@ class Refusals(Case):
                         os.symlink(shutil.which(name, path=self.env["PATH"]), os.path.join(narrow, name))
                 error = self.refused(env=dict(self.env, PATH=narrow))
                 self.assertIn("not on PATH: %s " % tool, error)
+
+    def test_a_host_without_libuuid_is_refused_before_anything_is_started(self):
+        self.put("clang", "1\n")
+        error = self.refused()
+        self.assertIn("the host lacks the development files of libuuid", error)
+        self.assertIn("CMAKE_INCLUDE_PATH and CMAKE_LIBRARY_PATH", error)
+        self.assertIn("clang exited with status 1: <stdin>:1:10: fatal error: 'uuid/uuid.h' file not found", error)
+        self.assertFalse(os.path.exists(self.build), "a refused start made the build directory")
+        os.unlink(os.path.join(self.standin, "clang"))
+        self.assertEqual(self.run_to_end()[0], 0)
+
+    def test_a_compiler_that_dies_while_looking_for_libuuid_stops_the_tool_with_status_3(self):
+        self.put("clang", "killed\n")
+        self.assertIn("cannot look for libuuid: clang was ended by signal 9", self.refused(status=3))
+
+    def test_libuuid_is_looked_for_where_the_builds_cmake_will_look(self):
+        env = dict(self.env, CMAKE_INCLUDE_PATH="/inc/one:/inc/two", CMAKE_LIBRARY_PATH="/lib/one",
+                   CPATH="/stray", C_INCLUDE_PATH="/stray", LIBRARY_PATH="/stray")
+        run = self.tool("--pins", self.pins, env=env)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertEqual(self.finish()[0], 0)
+        (call,) = self.calls("clang-calls.jsonl")
+        argv = call["argv"]
+        self.assertEqual(argv[:4], ["-x", "c", "-", "-o"])
+        self.assertEqual(argv[5:], ["-I/inc/one", "-I/inc/two", "-L/lib/one", "-luuid"])
+        self.assertIn("#include <uuid/uuid.h>", call["stdin"])
+        self.assertIn("uuid_generate(", call["stdin"])
+        self.assertEqual(call["env"], {"CPATH": None, "C_INCLUDE_PATH": None, "LIBRARY_PATH": None})
+        self.assertFalse(os.path.exists(os.path.dirname(argv[4])), "the program of the libuuid check was left behind")
+        self.assertEqual(self.calls()[0]["cmake"], ["/inc/one:/inc/two", "/lib/one"])
+
+    def test_without_the_cmake_variables_no_directory_is_added(self):
+        env = {k: v for k, v in self.env.items() if k not in ("CMAKE_INCLUDE_PATH", "CMAKE_LIBRARY_PATH")}
+        run = self.tool("--pins", self.pins, env=env)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertEqual(self.finish()[0], 0)
+        (call,) = self.calls("clang-calls.jsonl")
+        self.assertEqual(call["argv"][5:], ["-luuid"])
+
+    def test_a_real_clang_finds_a_libuuid_named_by_the_cmake_variables(self):
+        clang = shutil.which("clang")
+        if clang is None:
+            self.skipTest("no clang on PATH: the libuuid check is tried with the stand-in only")
+        include, library = os.path.join(self.dir, "include"), os.path.join(self.dir, "lib")
+        os.makedirs(os.path.join(include, "uuid"))
+        os.mkdir(library)
+        with open(os.path.join(include, "uuid", "uuid.h"), "w") as f:
+            f.write("typedef unsigned char uuid_t[16];\nvoid uuid_generate(uuid_t out);\n")
+        made = subprocess.run((clang, "-shared", "-fPIC", "-x", "c", "-", "-o", os.path.join(library, "libuuid.so")),
+                              input="void uuid_generate(unsigned char *out) { out[0] = 0; }\n", capture_output=True, text=True)
+        self.assertEqual(made.returncode, 0, made.stderr)
+        real = os.path.join(self.dir, "bin-with-clang")
+        os.mkdir(real)
+        os.symlink(clang, os.path.join(real, "clang"))
+        path = real + os.pathsep + self.env["PATH"]
+        wrong = os.path.join(self.dir, "wrong")
+        os.makedirs(os.path.join(wrong, "uuid"))
+        with open(os.path.join(wrong, "uuid", "uuid.h"), "w") as f:
+            f.write("#error not the header\n")
+        error = self.refused(env=dict(self.env, PATH=path, CMAKE_INCLUDE_PATH=wrong, CMAKE_LIBRARY_PATH=library))
+        self.assertIn("the host lacks the development files of libuuid", error)
+        self.assertIn("not the header", error)
+        run = self.tool("--pins", self.pins, env=dict(self.env, PATH=path, CMAKE_INCLUDE_PATH=include, CMAKE_LIBRARY_PATH=library))
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertEqual(self.finish()[0], 0)
 
     def test_a_build_path_that_is_no_directory_is_refused(self):
         elsewhere = os.path.join(self.dir, "elsewhere")
