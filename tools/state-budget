@@ -4,7 +4,7 @@
 
 Every cycle reads these files, so what is stale in them is paid for in context each time.
 Prints one line per file over its budget and exits with 1 when there is one, otherwise prints
-nothing and exits with 0. harness/CYCLE.md step 10 says what to prune and where it goes.
+nothing and exits with 0. harness/CYCLE.md step 10 says what to prune; pruned content stays in git history only.
 """
 import os
 import sys
