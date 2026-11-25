@@ -30,6 +30,14 @@ no implementer, a reviewer that reads the spec and probe commits, probe findings
 author and back to the oracle and never to the fixer, a golden with a must-fix finding that the
 oracle writes again, a merge through the baseline gate, the failing
 public probes in the result, and a retry that continues from the commits an earlier run left.
+
+WorkflowLongCommandTest covers the helpers that run a judge (harness/merge-request, tools/conform):
+their prompts hold three commands that start the judge in the background, wait for its exit, and read
+what it printed, and the commands are taken from the prompts and run against a judge that does not end
+until the test lets it, against one that is killed, and against the real harness/merge-request.
+WorkflowGoldenCheckTest covers the check that no golden of the area is uncommitted before the review,
+with its `git status` command run in a real repository. SpecAuthorRulesTest covers RULEBOOK R59 to
+R61 in the spec author's prompts.
 """
 import importlib.machinery
 import importlib.util
@@ -252,7 +260,9 @@ class WorkflowMergeTest(unittest.TestCase):
         self.assertIn("cd %s and run: harness/merge-request --item M1/unit --reviewers %d" % (SHARD, REVIEWERS[name]), merge["prompt"])
         # The whole command, with the area of the workflows that have one and the exit status after it.
         self.assertIn("cd %s and run: %s. Set exitStatus to the number after" % (SHARD, MERGE_COMMANDS[name]), merge["prompt"])
-        self.assertEqual(merge["prompt"].count("harness/merge-request"), 1)
+        # Once where the prompt says what to run and once in the step that starts it in the background.
+        self.assertEqual(merge["prompt"].count("harness/merge-request"), 2)
+        self.assertEqual(merge["prompt"].count(MERGE_COMMANDS[name]), 2)
         for field in ("status,", "judged,", "printedJson to true", "printedJson to false", "exitStatus to the number"):
             self.assertIn(field, merge["prompt"])
         self.assertNotIn("nothingToMerge", merge["prompt"])
@@ -1342,14 +1352,16 @@ class WorkflowBaselineTest(unittest.TestCase):
 
     def test_a_baseline_area_runs_no_implementer_and_merges_through_the_baseline_gate(self):
         result, calls = self.launch([])
-        self.assertEqual(self.labels(calls), ["commits held " + AREA, "spec " + AREA, "oracle " + AREA, "commits review " + AREA,
-                                              "review1 " + AREA, "failing " + AREA, "merge " + AREA])
+        self.assertEqual(self.labels(calls), ["commits held " + AREA, "spec " + AREA, "oracle " + AREA, "goldens review " + AREA,
+                                              "commits review " + AREA, "review1 " + AREA, "failing " + AREA, "merge " + AREA])
         self.assert_no_implementer(calls)
         self.assertEqual((result["status"], result["baseline"], result["module"], result["reviewers"]), ("merged", True, "Foundation", 1))
         merge = self.one(calls, "merge ")
         self.assertIn("cd %s and run: %s. Set exitStatus to the number after" % (SHARD, BASELINE_MERGE), merge["prompt"])
-        self.assertEqual(merge["prompt"].count("harness/merge-request"), 1)
-        self.assertEqual(merge["prompt"].count("--baseline"), 1)
+        # Once where the prompt says what to run and once in the step that starts it in the background.
+        self.assertEqual(merge["prompt"].count("harness/merge-request"), 2)
+        self.assertEqual(merge["prompt"].count(BASELINE_MERGE), 2)
+        self.assertEqual(merge["prompt"].count("--baseline"), 2)
 
     def test_an_area_that_is_not_a_baseline_area_is_judged_as_it_was(self):
         for item in ({"baseline": False}, None):
@@ -1364,7 +1376,8 @@ class WorkflowBaselineTest(unittest.TestCase):
                 self.assertEqual(proc.returncode, 0, proc.stderr)
                 out = json.loads(proc.stdout)
                 result, calls = out["result"][0], out["calls"]
-                self.assertEqual(self.labels(calls), ["spec " + AREA, "oracle " + AREA, "commits before " + AREA, "impl " + AREA, "commits after " + AREA,
+                self.assertEqual(self.labels(calls), ["spec " + AREA, "oracle " + AREA, "goldens implement " + AREA, "commits before " + AREA, "impl " + AREA,
+                                                      "commits after " + AREA,
                                                       "review1 " + AREA, "fix " + AREA, "merge " + AREA])
                 self.assertEqual(result["status"], "merged")
                 self.assertNotIn("baseline", result)
@@ -1464,8 +1477,9 @@ class WorkflowBaselineTest(unittest.TestCase):
     def test_probe_findings_go_to_the_spec_author_and_the_rest_to_the_fixer(self):
         found = [PUBLIC_PROBE, MEMO, HELD_PROBE, GOLDEN, API_DOCS, MISSING_PROBE]
         result, calls = self.launch([["review1 ", {"findings": found}], ["probe-review ", PROBE_FIXED], ["oracle-again ", ORACLE_DONE], ["fix ", FIXED, "Fix"]])
-        self.assertEqual(self.labels(calls), ["commits held " + AREA, "spec " + AREA, "oracle " + AREA, "commits review " + AREA, "review1 " + AREA,
-                                              "probe-review " + AREA, "oracle-again " + AREA, "fix " + AREA, "failing " + AREA, "merge " + AREA])
+        self.assertEqual(self.labels(calls), ["commits held " + AREA, "spec " + AREA, "oracle " + AREA, "goldens review " + AREA,
+                                              "commits review " + AREA, "review1 " + AREA, "probe-review " + AREA, "oracle-again " + AREA,
+                                              "goldens merge " + AREA, "fix " + AREA, "failing " + AREA, "merge " + AREA])
         author, fixer = self.one(calls, "probe-review "), self.one(calls, "fix ")
         self.assertEqual((author["agentType"], author["phase"]), ("nashi-spec-author", "Fix"))
         self.assertEqual((fixer["agentType"], fixer["phase"]), ("nashi-fixer", "Fix"))
@@ -1539,7 +1553,8 @@ class WorkflowBaselineTest(unittest.TestCase):
                 with self.subTest(answer=answer, found=found):
                     result, calls = self.launch([["review1 ", {"findings": found}], ["probe-review ", answer], ["oracle-again ", ORACLE_DONE]])
                     labels = self.labels(calls)
-                    self.assertEqual(labels[-4:], ["probe-review " + AREA, "oracle-again " + AREA, "failing " + AREA, "merge " + AREA])
+                    self.assertEqual(labels[-5:], ["probe-review " + AREA, "oracle-again " + AREA, "goldens merge " + AREA, "failing " + AREA,
+                                                   "merge " + AREA])
                     again = self.one(calls, "oracle-again ")
                     self.assertEqual((again["agentType"], again["phase"]), ("nashi-helper", "Oracle"))
                     self.assertIn("has a golden that the review found not to be the oracle's", again["prompt"])
@@ -1693,7 +1708,7 @@ class WorkflowBaselineTest(unittest.TestCase):
 
     def test_a_retry_whose_spec_and_goldens_are_committed_writes_neither_again(self):
         result, calls = self.launch([], base=self.RETRY)
-        self.assertEqual(self.labels(calls), ["commits held " + AREA, "state " + AREA, "commits review " + AREA, "review1 " + AREA,
+        self.assertEqual(self.labels(calls), ["commits held " + AREA, "state " + AREA, "goldens review " + AREA, "commits review " + AREA, "review1 " + AREA,
                                               "failing " + AREA, "merge " + AREA])
         for call in calls:
             self.assertNotEqual(call["agentType"], "nashi-spec-author", call["label"])
@@ -1723,7 +1738,7 @@ class WorkflowBaselineTest(unittest.TestCase):
         for counts in (dict(public_without=2), dict(holdout_without=1), dict(public_without=4, holdout_without=1)):
             with self.subTest(counts=counts):
                 result, calls = self.launch([["state ", state(**counts)], ["oracle ", ORACLE_DONE]], base=self.RETRY)
-                self.assertEqual(self.labels(calls), ["commits held " + AREA, "state " + AREA, "oracle " + AREA, "commits review " + AREA,
+                self.assertEqual(self.labels(calls), ["commits held " + AREA, "state " + AREA, "oracle " + AREA, "goldens review " + AREA, "commits review " + AREA,
                                                       "review1 " + AREA, "failing " + AREA, "merge " + AREA])
                 self.assertEqual(result["status"], "merged")
                 oracle = self.one(calls, "oracle ")
@@ -1784,6 +1799,494 @@ class WorkflowBaselineTest(unittest.TestCase):
         for phrase in ("items: [{id, module, critical, reviewers, sampled, baseline}]", "An item with baseline true is a baseline area",
                        "PROMPT_AMENDMENTS item 24", "no implementer runs", "failingPublicProbes"):
             self.assertIn(phrase, usage[0])
+
+
+# ---- Judges that outlast a foreground command, goldens left uncommitted, the spec author's rules ----
+STEP_HEADS = ("Step 1, start it in the background:", "Step 2, wait for its exit:",
+              'Step 3, once step 2 has printed "state=exited", read what the command printed:')
+LONG_COMMAND = re.compile(r"and run: ((?:harness/merge-request|tools/conform|make) [^\n]*?; echo \"exit=\$\?\")\. Set exitStatus")
+HOOK = os.path.join(ROOT, ".claude", "hooks", "pretool.py")
+
+
+def steps_of(prompt):
+    """The three commands a prompt gives for a command that must not run in the foreground, or None."""
+    lines = prompt.split("\n")
+    if not any(head in lines for head in STEP_HEADS):
+        return None
+    found = []
+    for head in STEP_HEADS:
+        if lines.count(head) != 1:
+            raise AssertionError("the prompt does not hold %r exactly once" % head)
+        found.append(lines[lines.index(head) + 1])
+    return tuple(found)
+
+
+def hook_allows(command, role, cwd):
+    event = {"tool_name": "Bash", "tool_input": {"command": command}, "agent_type": role, "cwd": cwd}
+    proc = subprocess.run([sys.executable, "-B", HOOK], input=json.dumps(event), text=True, capture_output=True, timeout=60)
+    return proc.returncode == 0, proc.stderr
+
+
+class NodeTest(unittest.TestCase):
+    """Runs a workflow in node with the stand-ins of RUNNER."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.node = shutil.which("node")
+        if not cls.node:
+            raise AssertionError("node is not installed; the workflow scripts cannot be tested")
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.tmp.cleanup)
+        cls.runner = os.path.join(cls.tmp.name, "runner.js")
+        with open(cls.runner, "w") as f:
+            f.write(RUNNER)
+
+    def workflow(self, name, args, answers):
+        """Returns (the workflow's result, the calls)."""
+        proc = subprocess.run([self.node, self.runner, os.path.join(WORKFLOWS, name + ".js"), json.dumps(args), json.dumps(answers)],
+                              text=True, capture_output=True, timeout=60)
+        self.assertEqual(proc.returncode, 0, "%s: %s" % (name, proc.stderr))
+        out = json.loads(proc.stdout)
+        return out["result"], out["calls"]
+
+    def baseline(self, extra, base=None, shard=SHARD, item=None):
+        """area-loop on the baseline area; returns (its result, the calls)."""
+        args = {"milestone": "M1", "shardDir": shard, "items": [dict(BASELINE_ITEM, **(item or {}))]}
+        result, calls = self.workflow("area-loop", args, extra + (WorkflowBaselineTest.FRESH if base is None else base))
+        self.assertEqual(len(result), 1)
+        return result[0], calls
+
+    def plain(self, extra, shard=SHARD):
+        """area-loop on the same area as an ordinary one; returns (its result, the calls)."""
+        item = {key: value for key, value in BASELINE_ITEM.items() if key != "baseline"}
+        answers = extra + [["spec ", SPEC_DONE], ["oracle ", ORACLE_DONE], ["merge ", MERGED], ["revert ", REVERTED]] + HAS_DIFF
+        result, calls = self.workflow("area-loop", {"milestone": "M1", "shardDir": shard, "items": [item]}, answers)
+        self.assertEqual(len(result), 1)
+        return result[0], calls
+
+    def one(self, calls, prefix):
+        found = [c for c in calls if c["label"].startswith(prefix)]
+        self.assertEqual(len(found), 1, "%s: %s" % (prefix, [c["label"] for c in calls]))
+        return found[0]
+
+
+class WorkflowLongCommandTest(NodeTest):
+    """A helper that runs harness/merge-request or tools/conform starts it in the background and
+    answers only after its exit line (cycle 14: three units lost at the 600 s foreground limit).
+    The three commands are taken from the prompts and run for real."""
+
+    def all_calls(self, shard=SHARD):
+        """Every agent of every workflow that merges, and of area-loop on a retried baseline area."""
+        calls = []
+        for name in sorted(CASES):
+            args, answers, _ = CASES[name]
+            calls += [(name, c) for c in self.workflow(name, dict(args, shardDir=shard), answers + [["merge ", MERGED], ["revert ", REVERTED]] + HAS_DIFF)[1]]
+        calls += [("area-loop", c) for c in self.baseline([], base=WorkflowBaselineTest.RETRY, shard=shard)[1]]
+        return calls
+
+    def test_every_helper_that_runs_a_judge_is_given_the_steps_and_no_other_agent_is(self):
+        judges = {}
+        for name, call in self.all_calls():
+            commands = LONG_COMMAND.findall(call["prompt"])
+            steps = steps_of(call["prompt"])
+            if not commands:
+                self.assertIsNone(steps, call["label"])
+                self.assertNotRegex(call["prompt"], r"and run: (harness/merge-request|tools/conform)", call["label"])
+                continue
+            self.assertEqual(len(commands), 1, call["label"])
+            self.assertIsNotNone(steps, "%s of %s runs %s in the foreground" % (call["label"], name, commands[0]))
+            start, wait, show = steps
+            self.assertEqual(start.count("bash -c '"), 2, start)
+            self.assertIn("; %s' > " % commands[0], start, "the step starts another command than the prompt names")
+            self.assertTrue(start.startswith("cd %s && " % SHARD), start)
+            self.assertIn("setsid ", start)
+            self.assertIn("< /dev/null &", start)
+            self.assertRegex(wait, r"^timeout 100 tail --pid=")
+            for phrase in ("Never run it in the foreground", "600 seconds", 'for as long as it prints "state=running"', "do not answer, start the command again, or stop it",
+                           'is "exit=<status>" only when the command ran to its end', "you do not start it again", 'or "start=busy"'):
+                self.assertIn(phrase, call["prompt"], call["label"])
+            self.assertLess(call["prompt"].index(STEP_HEADS[0]), call["prompt"].index("and run: " + commands[0]))
+            self.assertIn(call["agentType"], ("nashi-helper", "nashi-helper-critical"), call["label"])
+            judges.setdefault(call["label"].split(" ")[0], set()).add(name)
+        self.assertEqual(judges, {"merge": set(CASES), "state": {"area-loop"}, "failing": {"area-loop"}})
+
+    def test_the_runs_of_one_shard_do_not_share_their_files(self):
+        # The state, the failing probes, and the merge of one area each have a directory of their own under .harness/long/.
+        _, calls = self.baseline([], base=WorkflowBaselineTest.RETRY)
+        directories = {}
+        for prefix in ("state ", "failing ", "merge "):
+            steps = " ".join(steps_of(self.one(calls, prefix)["prompt"]))
+            files = set(re.findall(r"%s/\.harness/long/[^/\s\"')]+/[a-z]+" % re.escape(SHARD), steps))
+            found = {os.path.dirname(file) for file in files}
+            self.assertEqual(len(found), 1, prefix)
+            directory = found.pop()
+            self.assertEqual(files, {directory + "/" + name for name in ("pid", "out", "err")}, prefix)
+            self.assertEqual(steps.count(".harness"), len(re.findall(re.escape(directory) + r"(?=[/ ])", steps)), "%sa file outside its directory" % prefix)
+            self.assertRegex(os.path.basename(directory), r"^[a-z]+-Foundation_IndexSet$")
+            directories[prefix] = directory
+        self.assertEqual(len(set(directories.values())), 3, directories)
+        # git ignores the directory in a shard, so the files are in the way of no unit (harness/merge-request refuses
+        # a unit whose paths hold untracked files that are not ignored).
+        ignored = subprocess.run(["git", "-C", ROOT, "check-ignore", "-q", "--no-index", ".harness/long/merge-M1_unit/out"], env=GIT_ENV)
+        self.assertEqual(ignored.returncode, 0)
+
+    def test_the_hooks_let_a_helper_run_the_steps(self):
+        shard = os.path.join(ROOT, ".worktrees", "shard-9")
+        checked = 0
+        for name, call in self.all_calls(shard):
+            steps = steps_of(call["prompt"])
+            for command in steps or ():
+                allowed, why = hook_allows(command, call["agentType"], shard)
+                self.assertTrue(allowed, "%s: %s: %s" % (call["label"], command, why))
+                checked += 1
+        self.assertEqual(checked, 3 * (len(CASES) + 3))
+        allowed, why = hook_allows("git push", "nashi-helper", shard)
+        self.assertFalse(allowed, "the hook was not asked: it lets everything through")
+
+    # The steps run for real
+
+    def shell(self, command, cwd, timeout=60):
+        return subprocess.run(["bash", "-c", command], cwd=cwd, env=dict(GIT_ENV, PYTHONDONTWRITEBYTECODE="1"), text=True, capture_output=True, timeout=timeout)
+
+    def stop(self, pid_file):
+        try:
+            with open(pid_file) as f:
+                os.killpg(int(f.read()), 9)
+        except (OSError, ValueError):
+            pass
+
+    def gated_judge(self, name):
+        """A shard whose tools/conform prints a result and exits with 1 only once the file `release` is there,
+        and the steps area-loop gives the helper that reads the state of a retry in it."""
+        shard = os.path.join(self.tmp.name, name)
+        os.makedirs(os.path.join(shard, "tools"))
+        with open(os.path.join(shard, "tools", "conform"), "w") as f:
+            f.write('#!/bin/bash\necho "$*" >> "%s/ran"\nuntil [ -e "%s/release" ]; do sleep 0.05; done\n'
+                    'echo \'{"areas": {}}\'\necho "a diagnostic" >&2\nexit 1\n' % (shard, shard))
+        os.chmod(os.path.join(shard, "tools", "conform"), 0o755)
+        _, calls = self.baseline([], base=WorkflowBaselineTest.RETRY, shard=shard)
+        steps = steps_of(self.one(calls, "state ")["prompt"])
+        directory = os.path.join(shard, ".harness", "long", "state-Foundation_IndexSet")
+        self.addCleanup(self.stop, os.path.join(directory, "pid"))
+        return shard, steps, directory
+
+    def test_the_command_goes_on_after_the_call_that_started_it_and_its_exit_line_is_read_only_at_its_end(self):
+        shard, (start, wait, show), directory = self.gated_judge("gated")
+        elsewhere = self.tmp.name
+        # Step 1 returns although the judge has not finished; a foreground run would not return at all.
+        started = self.shell(start, elsewhere, timeout=30)
+        self.assertEqual((started.stdout, started.returncode), ("start=ok\n", 0), started.stderr)
+        with open(os.path.join(directory, "pid")) as f:
+            pid = f.read()
+        # Step 2 returns while the judge runs and says so; here after one second instead of 100.
+        self.assertEqual(wait.count("timeout 100 "), 1)
+        waited = self.shell(wait.replace("timeout 100 ", "timeout 1 "), elsewhere)
+        self.assertEqual(waited.stdout, "state=running\n")
+        self.assertNotIn("exit=", self.shell(show, elsewhere).stdout, "the exit line is there before the command ended")
+        # A second start does not disturb the run that is going.
+        again = self.shell(start, elsewhere, timeout=30)
+        self.assertEqual(again.stdout, "start=busy\n")
+        with open(os.path.join(directory, "pid")) as f:
+            self.assertEqual(f.read(), pid)
+        with open(os.path.join(shard, "ran")) as f:
+            self.assertEqual(f.read(), "--holdout --no-write --json --filter Foundation/IndexSet\n", "the judge was started twice, or with other arguments")
+        # Once the judge ends, step 2 says so and step 3 prints what a foreground run would have printed.
+        open(os.path.join(shard, "release"), "w").close()
+        waited = self.shell(wait, elsewhere)
+        self.assertEqual(waited.stdout, "state=exited\n")
+        shown = self.shell(show, elsewhere)
+        self.assertEqual((shown.stdout, shown.stderr), ('{"areas": {}}\nexit=1\n', "a diagnostic\n"))
+        foreground = self.shell(STATE_COMMAND, shard)
+        self.assertEqual((shown.stdout, shown.stderr), (foreground.stdout, foreground.stderr))
+        # After the run that an earlier helper left has ended, the command is started anew and its old output is gone.
+        os.remove(os.path.join(shard, "release"))
+        anew = self.shell(start, elsewhere, timeout=30)
+        self.assertEqual(anew.stdout, "start=ok\n")
+        self.assertEqual(self.shell(show, elsewhere).stdout, "")
+        with open(os.path.join(directory, "pid")) as f:
+            self.assertNotEqual(f.read(), pid)
+
+    def test_a_command_that_was_killed_has_no_exit_line_and_the_unit_is_lost(self):
+        shard, (start, wait, show), directory = self.gated_judge("killed")
+        self.assertEqual(self.shell(start, shard, timeout=30).stdout, "start=ok\n")
+        self.stop(os.path.join(directory, "pid"))
+        self.assertEqual(self.shell(wait, shard).stdout, "state=exited\n")
+        shown = self.shell(show, shard)
+        self.assertEqual(shown.stdout, "")
+        # What a helper that follows the prompt relays of it: no exit line, no JSON object.
+        relayed = state(exitStatus=-1, printedJson=False, public=0, holdout=0)
+        result, calls = self.baseline([["state ", relayed]], base=WorkflowBaselineTest.RETRY)
+        self.assertEqual((result["status"], result["stage"]), ("lost", "state"))
+        self.assertEqual([c for c in calls if "harness/oracle-request" in c["prompt"] or c["label"].startswith("merge ")], [])
+
+    def test_waiting_before_anything_was_started_does_not_hang_or_invent_a_result(self):
+        shard, (start, wait, show), directory = self.gated_judge("unstarted")
+        waited = self.shell(wait, shard)
+        self.assertEqual(waited.stdout, "state=exited\n")
+        self.assertEqual(self.shell(show, shard).stdout, "")
+
+    def test_the_real_merge_request_run_through_the_steps_prints_what_it_prints_in_the_foreground(self):
+        git = lambda repo, *args: WorkflowExitStatusTest.git(self, repo, *args)
+        self.git = git
+        root, shard = WorkflowExitStatusTest.repository(self, "long-merge")
+        for name in sorted(CASES):
+            with self.subTest(workflow=name):
+                args, answers, _ = CASES[name]
+                _, calls = self.workflow(name, dict(args, shardDir=shard), answers + [["merge ", MERGED], ["revert ", REVERTED]] + HAS_DIFF)
+                start, wait, show = steps_of(self.one(calls, "merge ")["prompt"])
+                self.addCleanup(self.stop, os.path.join(shard, ".harness", "long", "merge-M1_unit", "pid"))
+                self.assertEqual(self.shell(start, root, timeout=30).stdout, "start=ok\n")
+                self.assertEqual(self.shell(wait, root, timeout=120).stdout, "state=exited\n")
+                shown = self.shell(show, root)
+                lines = shown.stdout.splitlines()
+                self.assertEqual(lines[-1], "exit=1", shown.stderr)
+                printed = json.loads("\n".join(lines[:-1]))
+                self.assertEqual((printed["status"], printed["judged"], printed["reason"]), ("lost", False, NO_COMMITS["reason"]))
+                foreground = self.shell(MERGE_COMMANDS[name], shard)
+                self.assertEqual(json.loads("\n".join(foreground.stdout.splitlines()[:-1])), printed)
+                self.assertEqual(foreground.stdout.splitlines()[-1], lines[-1])
+
+    def test_the_helpers_are_told_to_wait(self):
+        for name in ("nashi-helper", "nashi-helper-critical"):
+            with open(os.path.join(ROOT, ".claude", "agents", name + ".md")) as f:
+                text = f.read()
+            for phrase in ("600 seconds", "start a command in the background", "keep waiting however long it takes",
+                           "never answer, start the command a second time, or run it in the foreground before it has exited"):
+                self.assertIn(phrase, text, name)
+
+
+UNCOMMITTED = {"exitStatus": 0, "uncommitted": 2}
+CLEAN = {"exitStatus": 0, "uncommitted": 0}
+COMMITTED = {"committed": True, "summary": 'exit=0'}
+GOLDEN_STATUS = ('git status --porcelain --untracked-files=all -- conformance/goldens/Foundation/IndexSet '
+                 'conformance/goldens/_holdout/Foundation/IndexSet; echo "exit=$?"')
+
+
+class WorkflowGoldenCheckTest(NodeTest):
+    """area-loop checks with git status that no golden of the area is uncommitted before the review
+    (cycle 14: the reviewer read a unit without goldens and the gate answered NO_GOLDEN)."""
+
+    def labels(self, calls):
+        return [c["label"] for c in calls]
+
+    def reviewers(self, calls):
+        return [c for c in calls if c["agentType"] == "nashi-reviewer"]
+
+    def test_the_check_runs_git_status_over_both_golden_directories_and_relays_only_a_count(self):
+        _, calls = self.baseline([])
+        helper = self.one(calls, "goldens review ")
+        self.assertEqual((helper["agentType"], helper["phase"]), ("nashi-helper", "Oracle"))
+        self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, GOLDEN_STATUS), helper["prompt"])
+        for phrase in ("Set uncommitted to the number of lines it printed before that line", "Report no path and no name of a file",
+                       "Do not edit anything, do not commit, and do not retry"):
+            self.assertIn(phrase, helper["prompt"])
+        self.assertEqual(sorted(helper["schema"]["properties"]), ["detail", "exitStatus", "uncommitted"])
+        self.assertEqual(sorted(helper["schema"]["required"]), ["exitStatus", "uncommitted"])
+        _, critical = self.baseline([], item={"critical": True})
+        self.assertEqual(self.one(critical, "goldens review ")["agentType"], "nashi-helper-critical")
+
+    def test_it_comes_after_the_oracle_and_before_the_reviewer_also_on_a_retry_that_asks_no_oracle(self):
+        for base, before in ((None, "oracle "), (WorkflowBaselineTest.RETRY, "state ")):
+            with self.subTest(retry=base is not None):
+                result, calls = self.baseline([], base=base)
+                labels = self.labels(calls)
+                at = labels.index("goldens review " + AREA)
+                self.assertEqual(labels[at - 1], before + AREA)
+                self.assertEqual(labels[at + 1:at + 3], ["commits review " + AREA, "review1 " + AREA])
+                self.assertEqual(result["status"], "merged")
+                self.assertEqual([l for l in labels if l.startswith("golden-commit ")], [])
+
+    def test_an_ordinary_area_is_checked_before_its_implementer(self):
+        result, calls = self.plain([])
+        labels = self.labels(calls)
+        at = labels.index("goldens implement " + AREA)
+        self.assertEqual((labels[at - 1], labels[at + 1], labels[at + 2]), ("oracle " + AREA, "commits before " + AREA, "impl " + AREA))
+        self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, GOLDEN_STATUS), calls[at]["prompt"])
+        self.assertEqual(result["status"], "merged")
+        result, calls = self.plain([["goldens implement again ", UNCOMMITTED], ["goldens implement ", UNCOMMITTED], ["golden-commit ", COMMITTED]])
+        self.assertEqual((result["status"], result["stage"]), ("lost", "golden-check"))
+        self.assertEqual(self.labels(calls)[-1], "goldens implement again " + AREA)
+        self.assertEqual([c for c in calls if c["label"].startswith(("impl ", "review", "merge "))], [])
+
+    def test_the_goldens_the_second_oracle_pass_wrote_are_checked_before_the_merge(self):
+        review = [["review1 ", {"findings": [PUBLIC_PROBE]}], ["probe-review ", PROBE_FIXED], ["oracle-again ", ORACLE_DONE]]
+        result, calls = self.baseline(review)
+        labels = self.labels(calls)
+        self.assertEqual(labels[labels.index("oracle-again " + AREA) + 1], "goldens merge " + AREA)
+        self.assertEqual(result["status"], "merged")
+        result, calls = self.baseline(review + [["goldens merge again ", UNCOMMITTED], ["goldens merge ", UNCOMMITTED], ["golden-commit ", COMMITTED]])
+        self.assertEqual((result["status"], result["stage"]), ("lost", "golden-check"))
+        self.assertEqual([c for c in calls if c["label"].startswith(("merge ", "failing "))], [])
+        # Without a second oracle pass nothing new was written, and the check is not repeated.
+        _, calls = self.baseline([["review1 ", {"findings": [MEMO]}], ["fix ", FIXED, "Fix"]])
+        self.assertEqual([l for l in self.labels(calls) if l.startswith("goldens merge")], [])
+
+    def test_uncommitted_goldens_are_committed_by_a_helper_and_checked_again(self):
+        result, calls = self.baseline([["goldens review again ", CLEAN], ["goldens review ", UNCOMMITTED], ["golden-commit ", COMMITTED]])
+        labels = self.labels(calls)
+        at = labels.index("goldens review " + AREA)
+        self.assertEqual(labels[at:at + 5], ["goldens review " + AREA, "golden-commit review " + AREA, "goldens review again " + AREA,
+                                             "commits review " + AREA, "review1 " + AREA])
+        self.assertEqual(result["status"], "merged")
+        helper = self.one(calls, "golden-commit ")
+        self.assertEqual((helper["agentType"], helper["phase"]), ("nashi-helper", "Oracle"))
+        for phrase in ("Run: %s. Commit every file it lists, by explicit path and exactly as it is in the shard" % GOLDEN_STATUS,
+                       "Never edit, move, or delete a golden, and commit nothing else", 'the trailer "Item: %s"' % AREA,
+                       "Work only inside the shard worktree %s" % SHARD):
+            self.assertIn(phrase, helper["prompt"])
+        again = self.one(calls, "goldens review again ")
+        self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, GOLDEN_STATUS), again["prompt"])
+
+    def test_goldens_still_uncommitted_lose_the_unit_before_any_reviewer(self):
+        cases = [
+            ("still there", [["goldens review again ", {"exitStatus": 0, "uncommitted": 1}], ["goldens review ", UNCOMMITTED], ["golden-commit ", COMMITTED]],
+             "1 goldens of Foundation/IndexSet are still uncommitted"),
+            ("nobody committed", [["goldens review ", UNCOMMITTED], ["golden-commit ", None]], "the helper that commits them gave no answer"),
+            ("second check unknown", [["goldens review again ", None], ["goldens review ", UNCOMMITTED], ["golden-commit ", COMMITTED]], "gave no answer"),
+        ]
+        for what, answers, reason in cases:
+            with self.subTest(what=what):
+                result, calls = self.baseline(answers)
+                self.assertEqual((result["status"], result["stage"]), ("lost", "golden-check"), result)
+                self.assertIn(reason, result["reason"])
+                self.assertEqual(self.reviewers(calls), [])
+                self.assertEqual([c for c in calls if "harness/merge-request" in c["prompt"] or "harness/item revert" in c["prompt"]], [])
+
+    def test_a_check_that_gave_no_usable_count_loses_the_unit_and_commits_nothing(self):
+        unusable = [None, {"exitStatus": 128, "uncommitted": 0}, {"exitStatus": -1, "uncommitted": 0}, {"exitStatus": "0", "uncommitted": 0},
+                    {"exitStatus": 0, "uncommitted": -1}, {"exitStatus": 0, "uncommitted": 1.5}, {"exitStatus": 0, "uncommitted": "0"}, {"exitStatus": 0}]
+        for answer in unusable:
+            with self.subTest(answer=answer):
+                result, calls = self.baseline([["goldens review ", answer]])
+                self.assertEqual((result["status"], result["stage"]), ("lost", "golden-check"), result)
+                self.assertTrue(result["reason"])
+                self.assertEqual(self.labels(calls)[-1], "goldens review " + AREA)
+                self.assertEqual(self.reviewers(calls), [])
+
+    def test_the_result_of_a_lost_unit_names_no_golden(self):
+        result, _ = self.baseline([["goldens review again ", UNCOMMITTED], ["goldens review ", UNCOMMITTED],
+                                   ["golden-commit ", {"committed": False, "summary": "nothing"}]])
+        self.assertEqual(result["stage"], "golden-check")
+        self.assertNotRegex(result["reason"], r"\.json|held|shift_basic")
+
+    def test_the_oracle_and_the_author_of_rejected_probes_are_told_to_leave_no_golden_uncommitted(self):
+        rejected = dict(ORACLE_DONE, rejected=[{"probe": "Foundation/IndexSet/x", "reason": "build error"}])
+        _, calls = self.baseline([["oracle ", rejected], ["probe-fix ", ORACLE_DONE]])
+        for prefix in ("oracle ", "probe-fix "):
+            prompt = self.one(calls, prefix)["prompt"]
+            self.assertIn("Before you answer, run in the shard: %s. It must print nothing before its last line: commit every file it lists, unchanged and by explicit path"
+                          % GOLDEN_STATUS, prompt, prefix)
+
+    def test_the_hooks_let_a_helper_run_the_check(self):
+        shard = os.path.join(ROOT, ".worktrees", "shard-9")
+        for role in ("nashi-helper", "nashi-helper-critical"):
+            allowed, why = hook_allows("cd %s && %s" % (shard, GOLDEN_STATUS), role, shard)
+            self.assertTrue(allowed, why)
+
+    # The command run for real
+
+    def git(self, repo, *args):
+        proc = subprocess.run(GIT + list(args), cwd=repo, env=GIT_ENV, text=True, capture_output=True, timeout=60)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        return proc.stdout
+
+    def write(self, repo, path, content):
+        os.makedirs(os.path.dirname(os.path.join(repo, path)), exist_ok=True)
+        with open(os.path.join(repo, path), "w") as f:
+            f.write(content)
+
+    def relayed(self, repo):
+        """What a helper that follows the prompt relays after running the command in repo."""
+        proc = subprocess.run(["bash", "-c", GOLDEN_STATUS], cwd=repo, env=GIT_ENV, text=True, capture_output=True, timeout=60)
+        lines = proc.stdout.splitlines()
+        status = re.fullmatch(r"exit=(-?[0-9]+)", lines[-1]) if lines else None
+        return {"exitStatus": int(status.group(1)) if status else -1, "uncommitted": len(lines) - 1}
+
+    def test_the_command_counts_every_golden_of_the_area_that_is_not_committed_and_no_other_file(self):
+        repo = os.path.join(self.tmp.name, "goldens")
+        os.makedirs(repo)
+        self.git(repo, "init", "-q", "-b", "main")
+        public, held = "conformance/goldens/Foundation/IndexSet/", "conformance/goldens/_holdout/Foundation/IndexSet/"
+        self.write(repo, "README.md", "x\n")
+        self.git(repo, "add", "--", "README.md")
+        self.git(repo, "commit", "-q", "-m", "[M1][harness] Start", "--", "README.md")
+        self.assertEqual(self.relayed(repo), CLEAN, "an area without goldens has none uncommitted")
+        # What belongs to other areas and other kinds of file is not counted.
+        self.write(repo, "conformance/goldens/Foundation/IndexSetOther/a.json", "{}\n")
+        self.write(repo, "conformance/goldens/_holdout/Foundation/Data/a.json", "{}\n")
+        self.write(repo, "conformance/probes/Foundation/IndexSet/a.swift", "\n")
+        self.assertEqual(self.relayed(repo), CLEAN)
+        # Untracked goldens, each file counted, in both sets.
+        self.write(repo, public + "a.json", "{}\n")
+        self.write(repo, public + "b.json", "{}\n")
+        self.assertEqual(self.relayed(repo), {"exitStatus": 0, "uncommitted": 2})
+        self.write(repo, held + "h.json", "{}\n")
+        self.assertEqual(self.relayed(repo), {"exitStatus": 0, "uncommitted": 3})
+        # Staged is not committed.
+        self.git(repo, "add", "--", public + "a.json")
+        self.assertEqual(self.relayed(repo), {"exitStatus": 0, "uncommitted": 3})
+        # What the helper is told to do clears it: each listed path added and committed.
+        paths = [public + "a.json", public + "b.json", held + "h.json"]
+        self.git(repo, "add", "--", *paths)
+        self.git(repo, "commit", "-q", "-m", "[M1][Foundation] Goldens", "--", *paths)
+        self.assertEqual(self.relayed(repo), CLEAN)
+        # A golden the oracle wrote again, and one that is gone, are uncommitted too.
+        self.write(repo, public + "a.json", '{"v": 2}\n')
+        os.remove(os.path.join(repo, held + "h.json"))
+        self.assertEqual(self.relayed(repo), {"exitStatus": 0, "uncommitted": 2})
+        # Outside a repository git fails, which is not a count of 0.
+        proc = subprocess.run(["bash", "-c", GOLDEN_STATUS], cwd=repo, env=dict(GIT_ENV, GIT_DIR=os.path.join(repo, "no-such-git-dir")), text=True, capture_output=True)
+        self.assertRegex(proc.stdout.splitlines()[-1], r"^exit=[1-9][0-9]*$")
+        result, _ = self.baseline([["goldens review ", {"exitStatus": int(proc.stdout.splitlines()[-1][5:]), "uncommitted": 0}]])
+        self.assertEqual((result["status"], result["stage"]), ("lost", "golden-check"))
+
+
+class SpecAuthorRulesTest(NodeTest):
+    """R59 to R61 stand in the spec author's prompt (holdout-only behaviors were found again in all
+    five areas of cycle 14)."""
+
+    # (rule, what RULEBOOK.md says under that number, what the prompt says of it)
+    RULES = (("R59", 'For every "Unspecified" item of the spec memo, write a public probe', 'whose inputs make the answers the memo leaves open come out differently'),
+             ("R60", "Give every behavior a holdout probe observes a public probe", "name the public probe of each"),
+             ("R61", "In a baseline area write only the spec memo", "nothing under Sources/"))
+
+    def test_the_numbers_still_name_these_rules(self):
+        with open(os.path.join(ROOT, "RULEBOOK.md"), encoding="utf-8") as f:
+            rulebook = f.read()
+        for number, text, _ in self.RULES:
+            self.assertEqual(len(re.findall(r"(?m)^- %s\. %s" % (number, re.escape(text)), rulebook)), 1, number)
+
+    def test_the_agent_definition_states_the_three_rules(self):
+        with open(os.path.join(ROOT, ".claude", "agents", "nashi-spec-author.md"), encoding="utf-8") as f:
+            text = f.read()
+        for number, _, said in self.RULES:
+            lines = [line for line in text.splitlines() if line.startswith("- %s: " % number)]
+            self.assertEqual(len(lines), 1, number)
+            self.assertIn(said.replace("Sources/", "`Sources/`"), lines[0])
+        self.assertIn("a behavior only the holdout observes is a defect of the unit", text)
+
+    def assert_rules(self, prompt, numbers, label):
+        for number, _, said in self.RULES:
+            if number in numbers:
+                self.assertEqual(prompt.count(" %s: " % number), 1, label)
+                self.assertIn(said, prompt, label)
+            else:
+                self.assertNotIn(number, prompt, label)
+
+    def test_every_prompt_in_which_the_spec_author_writes_probes_states_them(self):
+        review = [["review1 ", {"findings": [PUBLIC_PROBE]}], ["probe-review ", PROBE_FIXED], ["oracle-again ", ORACLE_DONE]]
+        _, calls = self.baseline(review)
+        for prefix in ("spec ", "probe-review "):
+            call = self.one(calls, prefix)
+            self.assertEqual(call["agentType"], "nashi-spec-author")
+            self.assert_rules(call["prompt"], ("R59", "R60", "R61"), prefix)
+        _, calls = self.plain([])
+        # An ordinary area has declarations under Sources/, so R61 is not said of it.
+        self.assert_rules(self.one(calls, "spec ")["prompt"], ("R59", "R60"), "spec of an ordinary area")
+        # The rules come before the instruction to commit.
+        for calls in (self.baseline(review)[1], self.plain([])[1]):
+            prompt = self.one(calls, "spec ")["prompt"]
+            self.assertLess(prompt.index(" R60: "), prompt.rindex("Commit."))
 
 
 if __name__ == "__main__":
