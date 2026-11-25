@@ -16,8 +16,17 @@ from Nashi's Apache-2.0 code:
   Copyright Apple Inc., with the years and other holders its files state.
   Apple Public Source License Version 2.0
   (ThirdParty/objc4/APPLE_LICENSE). Origin, tag, and commit are in
-  ThirdParty/objc4/VERSION. Some of its files come from the LLVM Project
-  and carry that project's license notices.
+  ThirdParty/objc4/VERSION.
+  Six files of objc4 come from the LLVM Project, Copyright University of
+  Illinois at Urbana-Champaign and the LLVM Team, and keep the license
+  notices of their headers:
+    runtime/llvm-AlignOf.h, runtime/llvm-DenseMap.h,
+    runtime/llvm-DenseMapInfo.h, runtime/llvm-DenseSet.h, and
+    runtime/llvm-MathExtras.h under the University of Illinois/NCSA
+    Open Source License (NCSA);
+    runtime/llvm-type_traits.h under the Apache License, version 2.0,
+    with the LLVM exceptions (Apache-2.0 WITH LLVM-exception),
+    https://llvm.org/LICENSE.txt.
 
 Test fonts (conformance/fonts/, not part of the product):
   BIZ UDGothic, Copyright 2022 The BIZ UDGothic Project Authors,

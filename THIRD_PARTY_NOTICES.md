@@ -17,5 +17,25 @@ inside it, where they show as a diff against the release placed there unmodified
 |---|---|---|---|---|---|
 | swift-toolchain | 6.4.3 | Apache-2.0 | toolchain | https://www.swift.org/install/linux/ | Official Swift compiler, standard library, SwiftPM |
 | swift-syntax | as shipped in swift-toolchain 6.4.3 | Apache-2.0 WITH Swift-exception | toolchain | The toolchain's `usr/lib/swift/host` (upstream https://github.com/swiftlang/swift-syntax) | Swift parser for `tools/api-usage`; linked from the toolchain, not vendored, not part of the product (ADR-0019) |
-| objc4 | objc4-951.7 | APSL-2.0 | vendored-apple-oss | https://github.com/apple-oss-distributions/objc4 | Objective-C runtime, the source to be ported to ELF and glibc as a shared library of its own (PROMPT.md §6.1); placed unmodified at commit ebfe77e64331034c867285a95d3ac205203291d5, not built yet; its `runtime/llvm-*.h` files come from the LLVM Project under the licenses their headers state (University of Illinois/NCSA, Apache-2.0 WITH LLVM-exception) |
+| objc4 | objc4-951.7 | APSL-2.0 | vendored-apple-oss | https://github.com/apple-oss-distributions/objc4 | Objective-C runtime, the source to be ported to ELF and glibc as a shared library of its own (PROMPT.md §6.1); placed unmodified at commit ebfe77e64331034c867285a95d3ac205203291d5, not built yet; six of its files come from the LLVM Project under licenses of their own, listed below |
 | BIZ-UDGothic | 1.05 | OFL-1.1 | test-only | Ubuntu package fonts-morisawa-bizud-gothic 1.05-2 (upstream https://github.com/googlefonts/morisawa-biz-ud-gothic) | Test fonts (Regular/Bold) in `conformance/fonts/` |
+
+## Files under a license of their own
+
+A file of a vendored directory whose header names another license than the row of its directory is
+listed here, one line per file in the form the lines below have; `tools/license-check` reads every
+line that begins like them. A file of `ThirdParty/objc4/` that names a license this list does not
+give it fails the check, and so does `Apache-2.0 WITH <exception>` in any file that neither this
+list nor the row of its vendored directory gives it.
+
+The six files below are LLVM's and are part of objc4 as Apple releases it (ADR-0024). `NCSA` is the
+University of Illinois/NCSA Open Source License, which is not on the allowlist of PROMPT.md §2.2
+item 3: it is accepted for these files of Apple's official OSS only, where they stay with their
+original headers.
+
+- `ThirdParty/objc4/runtime/llvm-AlignOf.h`: NCSA
+- `ThirdParty/objc4/runtime/llvm-DenseMap.h`: NCSA
+- `ThirdParty/objc4/runtime/llvm-DenseMapInfo.h`: NCSA
+- `ThirdParty/objc4/runtime/llvm-DenseSet.h`: NCSA
+- `ThirdParty/objc4/runtime/llvm-MathExtras.h`: NCSA
+- `ThirdParty/objc4/runtime/llvm-type_traits.h`: Apache-2.0 WITH LLVM-exception

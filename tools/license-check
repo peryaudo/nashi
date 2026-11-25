@@ -19,13 +19,30 @@ else. Every file git lists for the tree (tracked, or untracked and not ignored) 
   - inside them, a file with an SPDX line that names Nashi's own Apache-2.0 anywhere in its
     expression fails (`Apache-2.0 WITH <exception>`, which upstream LLVM files carry, is
     another license); the SPDX tag, the license names, and WITH are read in any case;
+  - inside them, a file may name the license of its directory's row and the license the
+    file list gives it, and no other: every SPDX line must hold exactly one of the two, and
+    each license notice of FILE_MARKERS must belong to one of the two;
+  - anywhere, an SPDX line that names `Apache-2.0 WITH <exception>` and the two headers of
+    LLVM's files (University of Illinois, Apache with LLVM Exceptions) fail unless the file list gives the file that license, or the file lies
+    in a vendored directory whose row has it;
   - a symbolic link inside them, a symbolic link elsewhere that leads to them, a directory
     whose files git does not list, and any other entry that is not a regular file fail;
   - a tracked file that was deleted from the working tree has no content and is not read.
 
 Such a directory also needs the APPLE_LICENSE text, a VERSION file (`repository:`, `tag:`,
 `commit:`, `tree:`; the first two equal to the origin and version of its row), an origin in
-apple-oss-distributions, and a mention in NOTICE."""
+apple-oss-distributions, and a mention in NOTICE.
+
+The file list is every line of THIRD_PARTY_NOTICES.md that begins with "- `", in the form
+
+    - `ThirdParty/<name>/<path>`: <license>
+
+It gives one file of a recorded vendored directory a license besides that of the row. The
+license must be on the allowlist, or in UPSTREAM_ONLY for a file of an APSL directory, and
+never Nashi's own Apache-2.0 there. A line in another form, a file given twice, a file that
+is not a regular file of the tree, a file that does not name the license it is given, and a
+license NOTICE does not name fail. The notices this reads are the SPDX line and the texts
+of FILE_MARKERS; a license stated in other words is not seen."""
 import contextlib
 import hashlib
 import io
@@ -67,6 +84,38 @@ APSL_MARKERS = (
     ("an APSL SPDX line", re.compile(rb"(?i)SPDX-License-" + rb"Identifier[ \t]*:[^\r\n]*?(?<![A-Za-z0-9])APSL")),
 )
 OWN_SPDX = re.compile(rb"(?i)SPDX-License-" + rb"Identifier[ \t]*:[^\r\n]*?(?<![\w.+-])Apache-2\.0\+?(?![\w.+-])(?![ \t]+WITH\b)")
+SPDX_LINE = re.compile(rb"(?i)SPDX-License-" + rb"Identifier[ \t]*:[ \t]*([^\r\n]*)")
+WITH_SPDX = re.compile(rb"(?i)(?<![\w.+-])Apache-2\.0\+?[ \t]+WITH\b")
+# ADR-0024: licenses outside the allowlist that files of Apple's official OSS carry upstream.
+# The file list may give them to files of an APSL directory and to nothing else.
+UPSTREAM_ONLY = {"NCSA"}
+LIST_FORM = "- `ThirdParty/<name>/<path>`: <license>"
+NOT_GIVEN = "%s: carries %s, a license that THIRD_PARTY_NOTICES.md does not give this file"
+
+
+def notice_text(*words):
+    """The words in a row, whatever comment marks and line breaks lie between them."""
+    return re.compile(b"(?i)" + rb"[\s*/#]+".join(re.escape(word.encode()) for word in words))
+
+
+# (what the file carries, its text, the licenses it may stand for, whether it is also looked
+# for outside the APSL directories). Each text is given word by word, so it is not in this file.
+FILE_MARKERS = (
+    ("the University of Illinois license header",
+     notice_text("distributed", "under", "the", "University", "of", "Illinois", "Open", "Source", "License"), {"NCSA"}, True),
+    ("the Apache License with LLVM Exceptions header",
+     notice_text("Apache", "License", "v2.0", "with", "LLVM", "Exceptions"), {"Apache-2.0 WITH LLVM-exception"}, True),
+    ("the Apache License notice", notice_text("Licensed", "under", "the", "Apache", "License"),
+     {"Apache-2.0", "Apache-2.0 WITH LLVM-exception", "Apache-2.0 WITH Swift-exception"}, False),
+    ("a GNU license notice", notice_text("GNU", "General", "Public", "License"), set(), False),
+    ("a GNU license notice", notice_text("GNU", "Lesser", "General", "Public", "License"), set(), False),
+    ("a GNU license notice", notice_text("GNU", "Library", "General", "Public", "License"), set(), False),
+    ("a GNU license notice", notice_text("GNU", "Affero", "General", "Public", "License"), set(), False),
+    ("the Mozilla Public License notice", notice_text("Mozilla", "Public", "License"), {"MPL-2.0"}, False),
+    ("the MIT permission notice", notice_text("Permission", "is", "hereby", "granted,", "free", "of", "charge"), {"MIT", "NCSA"}, False),
+    ("the BSD redistribution notice", notice_text("Redistribution", "and", "use", "in", "source", "and", "binary", "forms"),
+     {"BSD-2-Clause", "BSD-3-Clause"}, False),
+)
 VERSION_KEYS = ("repository", "tag", "commit", "tree")
 LICENSE_FILES = ("LICENSE", "LICENSE.txt", "LICENSE.md", "COPYING", "COPYING.txt", "LICENCE", "APPLE_LICENSE", "NOTICE")
 
@@ -110,8 +159,59 @@ def listed_files(root):
     return sorted(set(p for p in git("ls-files", "-z", "--cached", "--others", "--exclude-standard").split(b"\0") if p))
 
 
-def apsl_isolation(root, apsl, errors):
-    """§2.2 item 4 over every listed file; apsl is the set of accepted names under ThirdParty/."""
+def file_licenses(root, rows, apsl, errors):
+    """The file list of THIRD_PARTY_NOTICES.md: path -> (license, line number)."""
+    given = {}
+    with open(os.path.join(root, "THIRD_PARTY_NOTICES.md")) as f:
+        for number, line in enumerate(f, 1):
+            if not line.startswith("- `"):
+                continue
+            where = "THIRD_PARTY_NOTICES.md:%d" % number
+            entry = re.fullmatch(r"- `([^`\s]+)`: (\S(?:.*\S)?)\n?", line)
+            if not entry:
+                errors.append("%s: a line of the file list must read %s" % (where, LIST_FORM))
+                continue
+            path, license_id = entry.groups()
+            parts = path.split("/")
+            name = parts[1] if len(parts) > 2 and parts[0] == "ThirdParty" else None
+            if name not in rows or not rows[name]["kind"].startswith("vendored"):
+                errors.append("%s: %s is not in a recorded vendored directory, and the file list gives licenses only there" % (where, path))
+            elif license_id not in ((ALLOWED - {"Apache-2.0"}) | UPSTREAM_ONLY if name in apsl else ALLOWED):
+                errors.append("%s: the file list may not give %s the license %r" % (where, path, license_id))
+            elif path in given:
+                errors.append("%s: %s is given a license twice" % (where, path))
+            else:
+                given[path] = (license_id, number)
+    if given and os.path.isfile(os.path.join(root, "NOTICE")):
+        with open(os.path.join(root, "NOTICE"), "rb") as f:
+            notice = f.read()
+        for license_id in sorted(set(license_id for license_id, _ in given.values())):
+            if license_id.encode() not in notice:
+                errors.append("NOTICE does not name %s, which THIRD_PARTY_NOTICES.md gives to files" % license_id)
+    return given
+
+
+def license_marks(content):
+    """What in a file names a license: (what, the licenses it may stand for in lower case,
+    whether it is Nashi's own SPDX line, whether it is also looked for outside)."""
+    marks = []
+    for line in SPDX_LINE.finditer(content):
+        expression = re.sub(r"\s*(\*/|-->)?\s*$", "", line.group(1).decode("utf-8", "replace"))
+        expression = " ".join(expression.split())
+        marks.append(("an SPDX line that names `%s`" % expression, {expression.casefold()},
+                      bool(OWN_SPDX.search(line.group(0))), bool(WITH_SPDX.search(line.group(1)))))
+    for what, text, licenses, anywhere in FILE_MARKERS:
+        if text.search(content):
+            marks.append((what, {license_id.casefold() for license_id in licenses}, False, anywhere))
+    return marks
+
+
+def apsl_isolation(root, apsl, errors, rows=None, given=None):
+    """§2.2 item 4 over every listed file; apsl is the set of accepted names under ThirdParty/,
+    rows the table, and given the file list."""
+    rows, given = rows or {}, given or {}
+    vendored = {os.fsencode("ThirdParty/%s/" % name): row["license"] for name, row in rows.items() if row["kind"].startswith("vendored")}
+    named = {}
     prefixes = {name: os.fsencode("ThirdParty/%s/" % name) for name in sorted(apsl)}
     homes = {name: os.path.realpath(os.path.join(root, "ThirdParty", name)) for name in apsl}
     inside, outside = {}, []
@@ -141,9 +241,23 @@ def apsl_isolation(root, apsl, errors):
         with open(full, "rb") as f:
             content = f.read()
         digest = hashlib.sha256(content).digest()
+        marks = license_marks(content)
+        allowed = {license_id.casefold() for prefix, license_id in vendored.items() if path.startswith(prefix)}
+        if shown in given:
+            allowed.add(given[shown][0].casefold())
+            named[shown] = set().union(*(licenses for _, licenses, _, _ in marks))
+        reported = []
+        for what, licenses, own, anywhere in marks:
+            if owner and own:
+                error = "%s: carries an Apache-2.0 SPDX line inside ThirdParty/%s, which holds APSL code only" % (shown, owner)
+            elif (owner or anywhere) and not licenses & allowed:
+                error = NOT_GIVEN % (shown, what)
+            else:
+                continue
+            if error not in reported:
+                reported.append(error)
+        errors.extend(reported)
         if owner:
-            if OWN_SPDX.search(content):
-                errors.append("%s: carries an Apache-2.0 SPDX line inside ThirdParty/%s, which holds APSL code only" % (shown, owner))
             if content:
                 inside.setdefault(digest, shown)
             continue
@@ -156,6 +270,11 @@ def apsl_isolation(root, apsl, errors):
     for shown, digest in outside:
         if digest in inside:
             errors.append("%s: has the same content as %s; APSL code stays in its directory" % (shown, inside[digest]))
+    for shown, (license_id, number) in sorted(given.items()):
+        if shown not in named:
+            errors.append("THIRD_PARTY_NOTICES.md:%d: %s is given a license but is not a regular file of the tree" % (number, shown))
+        elif license_id.casefold() not in named[shown]:
+            errors.append("THIRD_PARTY_NOTICES.md:%d: %s is given %s, which the file does not name" % (number, shown, license_id))
 
 
 def apsl_directory(root, name, row, errors):
@@ -270,7 +389,7 @@ def check(root):
     for name in sorted(apsl):
         if os.path.isdir(os.path.join(third_party, name)):
             apsl_directory(root, name, rows[name], errors)
-    apsl_isolation(root, apsl, errors)
+    apsl_isolation(root, apsl, errors, rows, file_licenses(root, rows, apsl, errors))
     return errors
 
 
@@ -308,6 +427,15 @@ VERSION_TEXT = "repository: https://github.com/apple-oss-distributions/objc4\nta
 ONLY = "; APSL code is accepted only in ThirdParty/objc4/"
 MARKED = "/* %s */\n" % H1
 MARKED_ERROR = ": carries the Apple license header" + ONLY
+WITH_LLVM = "Apache-2.0 WITH LLVM-exception"
+NCSA_HEADER = "// This file is distributed under the University of " + "Illinois Open Source\n// License. See LICENSE.TXT for details.\n"
+NCSA_WHAT = "the University of Illinois license header"
+LLVM_HEADER = "// Part of the LLVM Project, under the Apache License v2.0 with " + "LLVM Exceptions.\n"
+LLVM_WHAT = "the Apache License with LLVM Exceptions header"
+
+
+def spdx_what(expression):
+    return "an SPDX line that names `%s`" % expression
 
 
 class SelfTest(unittest.TestCase):
@@ -320,6 +448,7 @@ class SelfTest(unittest.TestCase):
         os.mkdir(self.root)
         self.git("init", "-q")
         self.rows = [OBJC4_ROW]
+        self.given = []
         self.write("LICENSE", "                                 Apache License\n")
         self.write("NOTICE", "Fixture\n\nobjc4 (ThirdParty/objc4/): Apple Public " + "Source License Version 2.0\n")
         self.write("Package.swift", "// swift-tools-version:6.0\n")
@@ -351,8 +480,19 @@ class SelfTest(unittest.TestCase):
 
     def errors(self):
         table = "| Name | Version | License | Kind | Origin | Purpose |\n|---|---|---|---|---|---|\n"
-        self.write("THIRD_PARTY_NOTICES.md", table + "".join("| %s |\n" % " | ".join(row) for row in self.rows))
+        self.write("THIRD_PARTY_NOTICES.md", table + "".join("| %s |\n" % " | ".join(row) for row in self.rows) + "\n" + "".join(self.given))
         return check(self.root)
+
+    def give(self, path, license_id):
+        """Adds a line to the file list and returns where it stands."""
+        self.given.append("- `%s`: %s\n" % (path, license_id))
+        return self.given_at(len(self.given) - 1)
+
+    def given_at(self, index):
+        return "THIRD_PARTY_NOTICES.md:%d" % (4 + len(self.rows) + index)
+
+    def name_in_notice(self, *licenses):
+        self.write("NOTICE", "Fixture\n\nobjc4 (ThirdParty/objc4/): Apple Public " + "Source License Version 2.0\n" + "".join("and %s\n" % l for l in licenses))
 
     def run_main(self, argv):
         out = io.StringIO()
@@ -488,16 +628,271 @@ class SelfTest(unittest.TestCase):
         self.assertEqual(self.errors(), [])
 
     def test_other_spdx_lines_inside_are_upstream_s_own(self):
-        self.write("ThirdParty/objc4/runtime/llvm.h", "// " + SPDX + "Apache-2.0 WITH LLVM-exception\n// " + SPDX + "APSL-2.0\n// Apache-2.0\n")
+        # Not Nashi's own line, so not the error above; whether the file may carry the license is the file list's matter.
+        where = "ThirdParty/objc4/runtime/llvm.h"
+        self.write(where, "// " + SPDX + "Apache-2.0 WITH LLVM-exception\n// " + SPDX + "APSL-2.0\n// Apache-2.0\n")
+        self.assertEqual(self.errors(), [NOT_GIVEN % (where, spdx_what(WITH_LLVM))])
+        self.give(where, WITH_LLVM)
+        self.name_in_notice(WITH_LLVM)
         self.assertEqual(self.errors(), [])
-        for line in ("(Apache-2.0 WITH LLVM-exception) OR MIT", "MIT OR Apache-2.0 WITH LLVM-exception", "apache-2.0 with llvm-exception",
-                     "Apache-2.0\tWITH Swift-exception", "Apache-2.01", "Apache-2.0.1", "LicenseRef-Apache-2.0", "Apache-1.1", "MIT\n// Apache-2.0"):
+        self.write(where, "// " + SPDX + "apache-2.0 with llvm-exception\n")
+        self.assertEqual(self.errors(), [])
+        self.given = []
+        for line, named in (("(Apache-2.0 WITH LLVM-exception) OR MIT", None), ("MIT OR Apache-2.0 WITH LLVM-exception", None),
+                            ("apache-2.0 with llvm-exception", None), ("Apache-2.0\tWITH Swift-exception", "Apache-2.0 WITH Swift-exception"),
+                            ("Apache-2.01", None), ("Apache-2.0.1", None), ("LicenseRef-Apache-2.0", None), ("Apache-1.1", None),
+                            ("MIT\n// Apache-2.0", "MIT")):
             with self.subTest(line):
-                self.write("ThirdParty/objc4/runtime/llvm.h", "// " + SPDX + line + "\n")
-                self.assertEqual(self.errors(), [])
+                self.write(where, "// " + SPDX + line + "\n")
+                self.assertEqual(self.errors(), [NOT_GIVEN % (where, spdx_what(named or line))])
 
-    def test_own_spdx_line_outside_is_what_nashi_files_carry(self):
-        self.write("ThirdParty/objc4x.swift", "// " + SPDX + "Apache-2.0\n")
+    # The licenses of single files (the file list).
+
+    def test_listed_upstream_files_inside_are_accepted(self):
+        self.write("ThirdParty/objc4/runtime/llvm-a.h", NCSA_HEADER + "int a;\n")
+        self.write("ThirdParty/objc4/runtime/llvm-b.h", LLVM_HEADER + "// " + SPDX + WITH_LLVM + "\nint b;\n")
+        self.give("ThirdParty/objc4/runtime/llvm-a.h", "NCSA")
+        self.give("ThirdParty/objc4/runtime/llvm-b.h", WITH_LLVM)
+        self.name_in_notice("NCSA", WITH_LLVM)
+        self.assertEqual(self.errors(), [])
+        self.assertEqual(self.run_main(["--root", self.root]), (0, ""))
+
+    def test_license_inside_that_the_list_does_not_give_fails(self):
+        texts = {
+            NCSA_HEADER: NCSA_WHAT,
+            "/*\n * distributed under the\n * University of " + "Illinois\n * Open Source License\n */\n": NCSA_WHAT,
+            "# DISTRIBUTED UNDER THE UNIVERSITY OF " + "ILLINOIS OPEN SOURCE LICENSE\n": NCSA_WHAT,
+            LLVM_HEADER: LLVM_WHAT,
+            "// " + SPDX + WITH_LLVM + "\n": spdx_what(WITH_LLVM),
+            "// " + SPDX + "Apache-2.0  WITH\tSwift-exception\r\n": spdx_what("Apache-2.0 WITH Swift-exception"),
+            "// " + SPDX + "MIT\n": spdx_what("MIT"),
+            "// " + SPDX + "NCSA\n": spdx_what("NCSA"),
+            "/* " + SPDX + "GPL-2.0-only */\n": spdx_what("GPL-2.0-only"),
+            "<!-- " + SPDX.lower() + "BSD-3-Clause -->\n": spdx_what("BSD-3-Clause"),
+            "// " + SPDX + "APSL-2.0 OR MIT\n": spdx_what("APSL-2.0 OR MIT"),
+            "// " + SPDX + "\n": spdx_what(""),
+            "// under the terms of the GNU General\n// Public License as published\n": "a GNU license notice",
+            "// the GNU Lesser General Public License\n": "a GNU license notice",
+            "// the GNU Library General Public License\n": "a GNU license notice",
+            "// the GNU Affero General Public License\n": "a GNU license notice",
+            "// subject to the terms of the Mozilla Public\n// License, v. 2.0\n": "the Mozilla Public License notice",
+            " * Permission is hereby granted, free of charge, to any person\n": "the MIT permission notice",
+            " * Redistribution and use in source and binary forms, with or without\n": "the BSD redistribution notice",
+            "// Licensed under the Apache License, Version 2.0\n": "the Apache License notice",
+        }
+        for place in ("ThirdParty/objc4/runtime/llvm-new.h", "ThirdParty/objc4/test/deep/case.c", "ThirdParty/objc4/README"):
+            for text, what in texts.items():
+                with self.subTest(place=place, text=text):
+                    self.write(place, "int before;\n" + text + "int after;\n")
+                    found = self.errors()
+                    self.remove(place)
+                    self.assertEqual(found, [NOT_GIVEN % (place, what)])
+        self.assertEqual(self.errors(), [])
+
+    def test_every_license_a_file_inside_names_must_be_given_to_it(self):
+        where = "ThirdParty/objc4/runtime/llvm-a.h"
+        self.name_in_notice("NCSA", WITH_LLVM, "MIT")
+        self.write(where, NCSA_HEADER + "// " + SPDX + WITH_LLVM + "\n// " + SPDX + WITH_LLVM + "\n")
+        self.assertEqual(self.errors(), [NOT_GIVEN % (where, spdx_what(WITH_LLVM)), NOT_GIVEN % (where, NCSA_WHAT)])
+        self.give(where, "NCSA")
+        self.assertEqual(self.errors(), [NOT_GIVEN % (where, spdx_what(WITH_LLVM))])
+        self.given = []
+        line = self.give(where, WITH_LLVM)
+        self.assertEqual(self.errors(), [NOT_GIVEN % (where, NCSA_WHAT)])
+        self.given = []
+        line = self.give(where, "MIT")
+        self.assertEqual(self.errors(), [NOT_GIVEN % (where, spdx_what(WITH_LLVM)), NOT_GIVEN % (where, NCSA_WHAT),
+                                         "%s: %s is given MIT, which the file does not name" % (line, where)])
+
+    def test_a_license_given_to_one_file_is_not_given_to_another(self):
+        self.write("ThirdParty/objc4/runtime/llvm-a.h", NCSA_HEADER)
+        self.write("ThirdParty/objc4/runtime/llvm-b.h", NCSA_HEADER + "int b;\n")
+        self.write("ThirdParty/objc4/runtime/sub/llvm-a.h", NCSA_HEADER + "int c;\n")
+        self.give("ThirdParty/objc4/runtime/llvm-a.h", "NCSA")
+        self.name_in_notice("NCSA")
+        self.assertEqual(self.errors(), [NOT_GIVEN % ("ThirdParty/objc4/runtime/llvm-b.h", NCSA_WHAT),
+                                         NOT_GIVEN % ("ThirdParty/objc4/runtime/sub/llvm-a.h", NCSA_WHAT)])
+        self.remove("ThirdParty/objc4/runtime/sub/llvm-a.h")
+        self.name_in_notice("NCSA", WITH_LLVM)
+        line = self.give("ThirdParty/objc4/runtime/llvm-b.h", WITH_LLVM)
+        self.assertEqual(self.errors(), [NOT_GIVEN % ("ThirdParty/objc4/runtime/llvm-b.h", NCSA_WHAT),
+                                         line + ": ThirdParty/objc4/runtime/llvm-b.h is given Apache-2.0 WITH LLVM-exception, which the file does not name"])
+
+    def test_apache_with_exception_elsewhere_fails(self):
+        self.rows.append(("objc4x", "1", "MIT", "vendored", "https://example.org/x", "x"))
+        self.write("ThirdParty/objc4x/LICENSE", "MIT\n")
+        lines = {
+            "// " + SPDX + WITH_LLVM + "\n": WITH_LLVM,
+            "// " + SPDX + "Apache-2.0 WITH Swift-exception\n": "Apache-2.0 WITH Swift-exception",
+            "/* " + SPDX.upper() + "apache-2.0 with llvm-exception */\n": "apache-2.0 with llvm-exception",
+            "# " + SPDX.rstrip(": ") + " :\tApache-2.0\tWITH LLVM-exception\r\n": WITH_LLVM,
+            "// " + SPDX + "MIT OR Apache-2.0 WITH LLVM-exception\n": "MIT OR Apache-2.0 WITH LLVM-exception",
+            "// " + SPDX + "(Apache-2.0 WITH LLVM-exception)\n": "(Apache-2.0 WITH LLVM-exception)",
+            "// " + SPDX + "Apache-2.0+ WITH Other-exception\n": "Apache-2.0+ WITH Other-exception",
+            "// " + SPDX + "Apache-2.0 WITH\n": "Apache-2.0 WITH",
+        }
+        for place in ("Sources/Runtime/traits.h", "traits.h", "tools/traits", "ThirdParty/traits.h", "ThirdParty/objc4x/traits.h", "docs/.hidden"):
+            for text, named in lines.items():
+                with self.subTest(place=place, text=text):
+                    self.write(place, "// " + SPDX + "Apache-2.0\n" + text)
+                    found = self.errors()
+                    self.remove(place)
+                    self.assertEqual(found, [NOT_GIVEN % (place, spdx_what(named))])
+        self.assertEqual(self.errors(), [])
+
+    def test_headers_of_llvm_files_elsewhere_fail(self):
+        for text, what in ((NCSA_HEADER, NCSA_WHAT), (LLVM_HEADER, LLVM_WHAT)):
+            with self.subTest(what):
+                self.write("Sources/Runtime/DenseMap.h", "// " + SPDX + "Apache-2.0\n" + text + "int changed;\n")
+                self.assertEqual(self.errors(), [NOT_GIVEN % ("Sources/Runtime/DenseMap.h", what)])
+        self.write("Sources/Runtime/DenseMap.h", "// " + SPDX + "Apache-2.0\n// Licensed under the Apache License\n// Apache-2.0 WITH LLVM-exception\n// " + SPDX + "MIT WITHOUT\n")
+        self.assertEqual(self.errors(), [])
+
+    def test_apache_with_exception_is_accepted_where_a_row_or_the_list_gives_it(self):
+        self.rows.append(("llvmish", "1", WITH_LLVM, "vendored", "https://example.org/l", "x"))
+        self.rows.append(("objc4x", "1", "MIT", "vendored", "https://example.org/x", "x"))
+        self.write("ThirdParty/llvmish/LICENSE", "license\n")
+        self.write("ThirdParty/objc4x/LICENSE", "MIT\n")
+        self.write("ThirdParty/llvmish/a.h", LLVM_HEADER + "// " + SPDX + WITH_LLVM + "\n")
+        self.assertEqual(self.errors(), [])
+        self.write("ThirdParty/llvmish/b.h", "// " + SPDX + "Apache-2.0 WITH Swift-exception\n")
+        self.assertEqual(self.errors(), [NOT_GIVEN % ("ThirdParty/llvmish/b.h", spdx_what("Apache-2.0 WITH Swift-exception"))])
+        self.remove("ThirdParty/llvmish/b.h")
+        self.write("ThirdParty/objc4x/a.h", "// " + SPDX + WITH_LLVM + "\n")
+        self.assertEqual(self.errors(), [NOT_GIVEN % ("ThirdParty/objc4x/a.h", spdx_what(WITH_LLVM))])
+        self.give("ThirdParty/objc4x/a.h", WITH_LLVM)
+        self.name_in_notice(WITH_LLVM)
+        self.assertEqual(self.errors(), [])
+
+    def test_real_llvm_files_of_objc4_are_held_to_the_list(self):
+        # Holds the marks to the text of the files themselves, not to the fixtures of this test.
+        self.name_in_notice("NCSA", WITH_LLVM)
+        for name, license_id, inside, outside in (
+                ("llvm-AlignOf.h", "NCSA", [NCSA_WHAT], [NCSA_WHAT]), ("llvm-DenseMap.h", "NCSA", [NCSA_WHAT], [NCSA_WHAT]),
+                ("llvm-DenseMapInfo.h", "NCSA", [NCSA_WHAT], [NCSA_WHAT]), ("llvm-DenseSet.h", "NCSA", [NCSA_WHAT], [NCSA_WHAT]),
+                ("llvm-MathExtras.h", "NCSA", [NCSA_WHAT], [NCSA_WHAT]),
+                ("llvm-type_traits.h", WITH_LLVM, [spdx_what(WITH_LLVM), LLVM_WHAT], [spdx_what(WITH_LLVM), LLVM_WHAT])):
+            with self.subTest(name):
+                with open(os.path.join(ROOT, "ThirdParty", "objc4", "runtime", name), "rb") as f:
+                    content = f.read()
+                for place, whats in (("ThirdParty/objc4/runtime/" + name, inside), ("Sources/Runtime/" + name, outside)):
+                    os.makedirs(os.path.dirname(self.path(place)), exist_ok=True)
+                    with open(self.path(place), "wb") as f:
+                        f.write(content)
+                    self.given = []
+                    self.assertEqual(self.errors(), [NOT_GIVEN % (place, what) for what in whats])
+                    if place.startswith("ThirdParty/"):
+                        self.give(place, license_id)
+                        self.assertEqual(self.errors(), [])
+                        self.given = []
+                    self.remove(place)
+
+    def test_file_list_is_held_to_its_form(self):
+        where = "ThirdParty/objc4/runtime/llvm-a.h"
+        self.write(where, NCSA_HEADER)
+        self.name_in_notice("NCSA", WITH_LLVM, "MIT")
+        unlisted = NOT_GIVEN % (where, NCSA_WHAT)
+        for line in ("- `%s` NCSA\n", "- `%s`:NCSA\n", "- `%s`: \n", "- `%s`:\n", "- `%s`\n", "- `%s: NCSA\n", "- `%s `: NCSA\n", "- ``: NCSA\n"):
+            with self.subTest(line=line):
+                self.given = [line % where if "%s" in line else line]
+                self.assertEqual(self.errors(), [self.given_at(0) + ": a line of the file list must read - `ThirdParty/<name>/<path>`: <license>", unlisted])
+        self.given = []
+        self.remove(where)
+        for path in ("Sources/Own.swift", "ThirdParty/nope/a.h", "ThirdParty/objc4", "ThirdParty/OBJC4/runtime/llvm-a.h", "/ThirdParty/objc4/a.h", "objc4/runtime/a.h"):
+            with self.subTest(path=path):
+                self.given = []
+                line = self.give(path, WITH_LLVM)
+                self.assertEqual(self.errors(), ["%s: %s is not in a recorded vendored directory, and the file list gives licenses only there" % (line, path)])
+        self.given = []
+        self.write("Sources/Own.swift", "// " + SPDX + WITH_LLVM + "\n")
+        line = self.give("Sources/Own.swift", WITH_LLVM)
+        self.assertEqual(self.errors(), [line + ": Sources/Own.swift is not in a recorded vendored directory, and the file list gives licenses only there",
+                                         NOT_GIVEN % ("Sources/Own.swift", spdx_what(WITH_LLVM))])
+
+    def test_file_list_gives_only_licenses_that_may_be_given(self):
+        where = "ThirdParty/objc4/runtime/llvm-a.h"
+        self.rows.append(("objc4x", "1", "MIT", "vendored", "https://example.org/x", "x"))
+        self.write("ThirdParty/objc4x/LICENSE", "MIT\n")
+        for license_id in ("GPL-2.0-only", "Apache-2.0", "APSL-2.0", "MPL-2.0", "LGPL-2.1-only", "OFL-1.1", "ncsa", "NCSA OR MIT", "Unknown"):
+            with self.subTest(license_id):
+                self.write(where, "// " + SPDX + license_id + "\n")
+                self.name_in_notice(license_id)
+                self.given = []
+                line = self.give(where, license_id)
+                expected = ["%s: the file list may not give %s the license %r" % (line, where, license_id)]
+                if license_id == "Apache-2.0":
+                    expected.append(where + ": carries an Apache-2.0 SPDX line inside ThirdParty/objc4, which holds APSL code only")
+                elif license_id != "APSL-2.0":
+                    expected.append(NOT_GIVEN % (where, spdx_what(license_id)))
+                self.assertEqual(self.errors(), expected)
+        self.remove(where)
+        self.given = []
+        self.name_in_notice("NCSA")
+        self.write("ThirdParty/objc4x/a.h", NCSA_HEADER)
+        line = self.give("ThirdParty/objc4x/a.h", "NCSA")
+        self.assertEqual(self.errors(), [line + ": the file list may not give ThirdParty/objc4x/a.h the license 'NCSA'", NOT_GIVEN % ("ThirdParty/objc4x/a.h", NCSA_WHAT)])
+
+    def test_file_given_a_license_twice_fails(self):
+        where = "ThirdParty/objc4/runtime/llvm-a.h"
+        self.write(where, NCSA_HEADER + "// " + SPDX + "MIT\n")
+        self.name_in_notice("NCSA", "MIT")
+        self.give(where, "NCSA")
+        for second in ("NCSA", "MIT"):
+            with self.subTest(second):
+                self.given = self.given[:1]
+                line = self.give(where, second)
+                self.assertEqual(self.errors(), ["%s: %s is given a license twice" % (line, where), NOT_GIVEN % (where, spdx_what("MIT"))])
+
+    def test_listed_file_that_is_not_there_fails(self):
+        where = "ThirdParty/objc4/runtime/llvm-a.h"
+        self.name_in_notice("NCSA")
+        line = self.give(where, "NCSA")
+        missing = ["%s: %s is given a license but is not a regular file of the tree" % (line, where)]
+        self.assertEqual(self.errors(), missing)
+        self.write(where + "/inner.h", "int inner;\n")
+        self.assertEqual(self.errors(), missing)
+        shutil.rmtree(self.path(where))
+        self.write("ThirdParty/objc4/runtime/real.h", NCSA_HEADER)
+        os.symlink("real.h", self.path(where))
+        self.assertEqual(self.errors(), [where + ": a symbolic link inside ThirdParty/objc4", NOT_GIVEN % ("ThirdParty/objc4/runtime/real.h", NCSA_WHAT)] + missing)
+        os.remove(self.path(where))
+        self.remove("ThirdParty/objc4/runtime/real.h")
+        self.write(where, NCSA_HEADER)
+        self.git("add", where)
+        self.assertEqual(self.errors(), [])
+        os.remove(self.path(where))
+        self.assertEqual(self.errors(), missing)
+        self.write(".gitignore", "*.gen.h\n")
+        self.write("ThirdParty/objc4/runtime/a.gen.h", NCSA_HEADER)
+        self.given = []
+        line = self.give("ThirdParty/objc4/runtime/a.gen.h", "NCSA")
+        self.git("rm", "-q", "--cached", where)
+        self.assertEqual(self.errors(), ["%s: ThirdParty/objc4/runtime/a.gen.h is given a license but is not a regular file of the tree" % line])
+
+    def test_listed_file_that_does_not_name_its_license_fails(self):
+        where = "ThirdParty/objc4/runtime/llvm-a.h"
+        self.name_in_notice("NCSA", WITH_LLVM, "MIT")
+        for text, license_id in (("int plain;\n", "NCSA"), ("", "NCSA"), ("// NCSA\n", "NCSA"), ("/* %s */\n" % H1, "MIT"), ("// " + WITH_LLVM + "\n", WITH_LLVM)):
+            with self.subTest(text=text, license_id=license_id):
+                self.write(where, text)
+                self.given = []
+                line = self.give(where, license_id)
+                self.assertEqual(self.errors(), ["%s: %s is given %s, which the file does not name" % (line, where, license_id)])
+
+    def test_notice_must_name_the_licenses_of_the_file_list(self):
+        self.write("ThirdParty/objc4/runtime/llvm-a.h", NCSA_HEADER)
+        self.write("ThirdParty/objc4/runtime/llvm-b.h", "// " + SPDX + WITH_LLVM + "\n")
+        self.give("ThirdParty/objc4/runtime/llvm-a.h", "NCSA")
+        self.give("ThirdParty/objc4/runtime/llvm-b.h", WITH_LLVM)
+        ncsa, llvm = ("NOTICE does not name %s, which THIRD_PARTY_NOTICES.md gives to files" % l for l in ("NCSA", WITH_LLVM))
+        self.assertEqual(self.errors(), [llvm, ncsa])
+        self.name_in_notice("NCSA")
+        self.assertEqual(self.errors(), [llvm])
+        self.name_in_notice(WITH_LLVM)
+        self.assertEqual(self.errors(), [ncsa])
+        self.name_in_notice("ncsa", "Apache-2.0 with LLVM-exception")
+        self.assertEqual(self.errors(), [llvm, ncsa])
+        self.name_in_notice("NCSA", WITH_LLVM)
         self.assertEqual(self.errors(), [])
 
     # What the directory must hold.
