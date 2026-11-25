@@ -15668,6 +15668,746 @@
       "url": "https://developer.apple.com/documentation/foundation/propertylistencoder/userinfo",
       "area": "Foundation/PropertyListEncoder",
       "compileProbe": "Foundation/PropertyListEncoder/compile_userInfo"
+    },
+    {
+      "name": "ISO8601DateFormatter",
+      "kind": "class",
+      "declaration": "class ISO8601DateFormatter",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_class_ISO8601DateFormatter"
+    },
+    {
+      "name": "ISO8601DateFormatter:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension ISO8601DateFormatter : CVarArg",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_conforms_CVarArg"
+    },
+    {
+      "name": "ISO8601DateFormatter:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension ISO8601DateFormatter : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_conforms_CustomDebugStringConvertible"
+    },
+    {
+      "name": "ISO8601DateFormatter:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension ISO8601DateFormatter : CustomStringConvertible",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_conforms_CustomStringConvertible"
+    },
+    {
+      "name": "ISO8601DateFormatter:Equatable",
+      "kind": "conformance",
+      "declaration": "extension ISO8601DateFormatter : Equatable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_conforms_Equatable"
+    },
+    {
+      "name": "ISO8601DateFormatter:Hashable",
+      "kind": "conformance",
+      "declaration": "extension ISO8601DateFormatter : Hashable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_conforms_Hashable"
+    },
+    {
+      "name": "ISO8601DateFormatter:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension ISO8601DateFormatter : NSCoding",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_conforms_NSCoding"
+    },
+    {
+      "name": "ISO8601DateFormatter:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension ISO8601DateFormatter : NSCopying",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_conforms_NSCopying"
+    },
+    {
+      "name": "ISO8601DateFormatter:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension ISO8601DateFormatter : NSObjectProtocol",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_conforms_NSObjectProtocol"
+    },
+    {
+      "name": "ISO8601DateFormatter:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension ISO8601DateFormatter : NSSecureCoding",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_conforms_NSSecureCoding"
+    },
+    {
+      "name": "ISO8601DateFormatter.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter/init()",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_init"
+    },
+    {
+      "name": "ISO8601DateFormatter.formatOptions",
+      "kind": "property",
+      "declaration": "var formatOptions: ISO8601DateFormatter.Options { get set }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter/formatoptions",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_formatOptions"
+    },
+    {
+      "name": "ISO8601DateFormatter.timeZone",
+      "kind": "property",
+      "declaration": "var timeZone: TimeZone! { get set }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter/timezone",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_timeZone"
+    },
+    {
+      "name": "ISO8601DateFormatter.string(from:)",
+      "kind": "method",
+      "declaration": "func string(from date: Date) -> String",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter/string(from:)",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_string_from"
+    },
+    {
+      "name": "ISO8601DateFormatter.date(from:)",
+      "kind": "method",
+      "declaration": "func date(from string: String) -> Date?",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter/date(from:)",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_date_from"
+    },
+    {
+      "name": "ISO8601DateFormatter.string(from:timeZone:formatOptions:)",
+      "kind": "method",
+      "declaration": "class func string(from date: Date, timeZone: TimeZone, formatOptions: ISO8601DateFormatter.Options = []) -> String",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter/string(from:timezone:formatoptions:)",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_string_from_timeZone_formatOptions"
+    },
+    {
+      "name": "ISO8601DateFormatter.Options",
+      "kind": "struct",
+      "declaration": "struct Options",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter/options",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_type_Options"
+    },
+    {
+      "name": "ISO8601DateFormatter.Options:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension ISO8601DateFormatter.Options : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter/options",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_conformances_Options"
+    },
+    {
+      "name": "ISO8601DateFormatter.Options:Equatable",
+      "kind": "conformance",
+      "declaration": "extension ISO8601DateFormatter.Options : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter/options",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_conformances_Options"
+    },
+    {
+      "name": "ISO8601DateFormatter.Options:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension ISO8601DateFormatter.Options : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter/options",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_conformances_Options"
+    },
+    {
+      "name": "ISO8601DateFormatter.Options:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension ISO8601DateFormatter.Options : OptionSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter/options",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_conformances_Options"
+    },
+    {
+      "name": "ISO8601DateFormatter.Options:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension ISO8601DateFormatter.Options : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter/options",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_conformances_Options"
+    },
+    {
+      "name": "ISO8601DateFormatter.Options:Sendable",
+      "kind": "conformance",
+      "declaration": "extension ISO8601DateFormatter.Options : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter/options",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_conformances_Options"
+    },
+    {
+      "name": "ISO8601DateFormatter.Options:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension ISO8601DateFormatter.Options : SetAlgebra",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter/options",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_conformances_Options"
+    },
+    {
+      "name": "ISO8601DateFormatter.Options.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter/options/init(rawvalue:)",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_Options_init_rawValue"
+    },
+    {
+      "name": "ISO8601DateFormatter.Options.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_Options_rawValue"
+    },
+    {
+      "name": "ISO8601DateFormatter.Options.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "requirementOf": "SetAlgebra",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/setalgebra/init()",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_Options_init"
+    },
+    {
+      "name": "ISO8601DateFormatter.Options.withYear",
+      "kind": "property",
+      "declaration": "static var withYear: ISO8601DateFormatter.Options { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter/options/withyear",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_Options_withYear"
+    },
+    {
+      "name": "ISO8601DateFormatter.Options.withMonth",
+      "kind": "property",
+      "declaration": "static var withMonth: ISO8601DateFormatter.Options { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter/options/withmonth",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_Options_withMonth"
+    },
+    {
+      "name": "ISO8601DateFormatter.Options.withWeekOfYear",
+      "kind": "property",
+      "declaration": "static var withWeekOfYear: ISO8601DateFormatter.Options { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter/options/withweekofyear",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_Options_withWeekOfYear"
+    },
+    {
+      "name": "ISO8601DateFormatter.Options.withDay",
+      "kind": "property",
+      "declaration": "static var withDay: ISO8601DateFormatter.Options { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter/options/withday",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_Options_withDay"
+    },
+    {
+      "name": "ISO8601DateFormatter.Options.withTime",
+      "kind": "property",
+      "declaration": "static var withTime: ISO8601DateFormatter.Options { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter/options/withtime",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_Options_withTime"
+    },
+    {
+      "name": "ISO8601DateFormatter.Options.withTimeZone",
+      "kind": "property",
+      "declaration": "static var withTimeZone: ISO8601DateFormatter.Options { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter/options/withtimezone",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_Options_withTimeZone"
+    },
+    {
+      "name": "ISO8601DateFormatter.Options.withSpaceBetweenDateAndTime",
+      "kind": "property",
+      "declaration": "static var withSpaceBetweenDateAndTime: ISO8601DateFormatter.Options { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter/options/withspacebetweendateandtime",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_Options_withSpaceBetweenDateAndTime"
+    },
+    {
+      "name": "ISO8601DateFormatter.Options.withDashSeparatorInDate",
+      "kind": "property",
+      "declaration": "static var withDashSeparatorInDate: ISO8601DateFormatter.Options { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter/options/withdashseparatorindate",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_Options_withDashSeparatorInDate"
+    },
+    {
+      "name": "ISO8601DateFormatter.Options.withColonSeparatorInTime",
+      "kind": "property",
+      "declaration": "static var withColonSeparatorInTime: ISO8601DateFormatter.Options { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter/options/withcolonseparatorintime",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_Options_withColonSeparatorInTime"
+    },
+    {
+      "name": "ISO8601DateFormatter.Options.withColonSeparatorInTimeZone",
+      "kind": "property",
+      "declaration": "static var withColonSeparatorInTimeZone: ISO8601DateFormatter.Options { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter/options/withcolonseparatorintimezone",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_Options_withColonSeparatorInTimeZone"
+    },
+    {
+      "name": "ISO8601DateFormatter.Options.withFullDate",
+      "kind": "property",
+      "declaration": "static var withFullDate: ISO8601DateFormatter.Options { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter/options/withfulldate",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_Options_withFullDate"
+    },
+    {
+      "name": "ISO8601DateFormatter.Options.withFullTime",
+      "kind": "property",
+      "declaration": "static var withFullTime: ISO8601DateFormatter.Options { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter/options/withfulltime",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_Options_withFullTime"
+    },
+    {
+      "name": "ISO8601DateFormatter.Options.withInternetDateTime",
+      "kind": "property",
+      "declaration": "static var withInternetDateTime: ISO8601DateFormatter.Options { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter/options/withinternetdatetime",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_Options_withInternetDateTime"
+    },
+    {
+      "name": "ISO8601DateFormatter.Options.withFractionalSeconds",
+      "kind": "property",
+      "declaration": "static var withFractionalSeconds: ISO8601DateFormatter.Options { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/iso8601dateformatter/options/withfractionalseconds",
+      "area": "Foundation/ISO8601DateFormatter",
+      "compileProbe": "Foundation/ISO8601DateFormatter/compile_Options_withFractionalSeconds"
     }
   ]
 }
