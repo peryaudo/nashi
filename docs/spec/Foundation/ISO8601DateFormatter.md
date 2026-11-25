@@ -231,8 +231,8 @@ U5. The width of the weekday. [Oc] gives `ee`, two digits; the table of [fo] sho
 
 U6. Which day of the week is number 1.
 - `string_from_weekday_sunday` formats a Sunday: 7 when weeks start on Monday, 1 when they
-  start on Sunday. `date_from_week_date_sunday` reads day 7 of a week, which is the day after
-  the Saturday under the first reading and not a valid day number under the second.
+  start on Sunday. `date_from_week_date_sunday` reads day 7 of a week, which is that week's
+  Sunday under the first reading and its Saturday under the second.
 
 U7. Which rule decides the week number and the year of the week.
 - `string_from_week_year_at_new_year` formats 1 January 2016, a Friday: week 53 of 2015 when
