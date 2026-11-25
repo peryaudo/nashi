@@ -202,10 +202,11 @@ probe does wrong is a `status`.
 ## Self-check
 
 No oracle judges the runner, so every run first gives the real host a plan of another stage,
-which it must refuse with status 64 and without output, and then runs the six probes of
+which it must refuse with status 64 and without output, and then runs the seven probes of
 `SelfProbes/` in it and requires of each exactly the outcome it was written for: `ok` (its three records, an
 integer array, a floating-point number, a string), `environment` (the locale and time zone the
-host journaled), `run_loop` (a block put on the main queue and one put on the run loop both run
+host journaled), `modules` (it imports the framework modules a probe may import, each a target of `Package.swift`
+and a dependency of `ProbeStage`, and records their names: `Combine`), `run_loop` (a block put on the main queue and one put on the run loop both run
 while the probe drives the run loop, on the main thread), `trap` (status `trap`, naming its API),
 `crash` (status `crash`, with its message and with the line it printed on standard output
 before), and `timeout` (status `timeout`, launched alone with 0.3 seconds). `crash` and `trap`
