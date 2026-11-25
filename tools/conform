@@ -33,7 +33,7 @@ Usage:
       oracle cache holds for it, its source, and its line of conformance/quarantine.txt.
       Refused with exit code 2, and nothing is changed, for a probe that is not quarantined,
       that has a golden, or that is listed as passing. Builds and runs nothing, judges nothing,
-      and leaves STATUS.json to the next recorded run. With --root it needs --oracle-daemon.
+      and leaves STATUS.json to the next recorded run. --root and --oracle-daemon go together.
   tools/conform --selftest
       Run the comparator's own tests, those of the Linux probe runner, and those of the
       verification of the judges.
@@ -276,6 +276,8 @@ def main():
         parser.error("--record belongs to a plain run that writes: not with --ratchet, --gate, --verify-judges, --selftest, --no-write, or --results")
     if args.oracle_daemon is not None and args.discard is None:
         parser.error("--oracle-daemon belongs to --discard")
+    if args.oracle_daemon is not None and args.root is None:
+        parser.error("--oracle-daemon belongs to --discard with --root: the oracle cache of this tree is the root worktree's, and no other daemon clears it")
     if args.discard is not None:
         others = [name for name in ("filter", "results") if getattr(args, name) is not None]
         others += [name for name in ("holdout", "ratchet", "gate", "baseline", "verify_judges", "selftest", "no_write", "record", "verbose", "json") if getattr(args, name)]
