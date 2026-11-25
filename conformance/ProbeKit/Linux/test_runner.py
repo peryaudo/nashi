@@ -42,7 +42,8 @@ KEPT = ("conform: STATUS.json and the lists of passing probes are tracked here a
 # each source says in a line `// behave: <word>`. Files directly in the stage are git's, not probes.
 # In the mode `first-error` it stops as the compiler does, at the first source with an error, and
 # names no other; `first-error until <n>` gives no answer from its call n + 1 on. A staged source
-# that holds NEEDS_API compiles only while Sources/Api.swift exists. In the mode `waves <n>` it
+# that holds NEEDS_API compiles only while Sources/Api.swift exists, and one that holds
+# NEEDS_DECLARATION only while another staged source holds PROVIDES_IT. In the mode `waves <n>` it
 # compiles as the compiler was seen to: the sources in the order of their paths, n at a time,
 # stopping after the first n that hold an error and naming the errors of those n and of no other.
 GATEWAY = r'''#!/usr/bin/env python3
@@ -66,6 +67,7 @@ if mode == "garbage":
 table = os.path.join(sealed, "RegisteredProbes.swift")
 rows = open(table).read().splitlines()
 diagnostics, behaviors, silent, sources = [], {}, mode == "silent-failure", {}
+provided = any("PROVIDES_IT" in open(path).read() for path in files if path.endswith(".swift"))
 if mode == "terminate":
     import signal
     os.kill(os.getppid(), signal.SIGTERM)
@@ -84,7 +86,8 @@ for path in sorted(files):
     if "LINKS_BADLY" in text:
         silent = True
     sources[relative] = True
-    if "DOES_NOT_COMPILE" in text or ("NEEDS_API" in text and not os.path.exists(os.path.join(root, "Sources", "Api.swift"))):
+    if "DOES_NOT_COMPILE" in text or ("NEEDS_API" in text and not os.path.exists(os.path.join(root, "Sources", "Api.swift"))) \
+            or ("NEEDS_DECLARATION" in text and not provided):
         diagnostics.append({"file": relative, "line": 2, "column": 5, "severity": "error", "message": "cannot find 'missingAPI' in scope"})
     elif "ROW_ERROR" in text:
         diagnostics.append({"file": os.path.relpath(table, root), "line": row[0] + 1, "column": 9, "severity": "error", "message": "cannot convert value"})
@@ -1018,7 +1021,8 @@ class EarlierExclusions(RunnerCase):
     def list(self):
         with open(self.tree.path(".build", "conform", "conformance", "holdout", "excluded.json")) as f:
             kept = json.load(f)
-        self.assertEqual(sorted(kept), ["cache", "earlier", "probes", "signature"])
+        self.assertEqual(sorted(kept), ["cache", "earlier", "found", "probes", "signature"])
+        self.assertEqual(sorted(kept["found"]), sorted(kept["probes"]))
         return sorted(kept["probes"]), kept["earlier"]
 
     def run_printing(self):
@@ -1121,12 +1125,12 @@ class EarlierExclusions(RunnerCase):
         self.tree.probe("Mod/Area/fine")
         self.tree.run()
         self.assertEqual(len(self.tree.gateway_calls()), 2)
-        self.tree.probe("Mod/Area/fine", extra="// edited")
+        self.change_the_package()
         self.tree.mode("gateway", "first-error until 4")
         self.assertEqual(self.tree.stop(self, runner.FAILED), "the build daemon did not answer")
         self.assertEqual([self.staged(call) for call in self.tree.gateway_calls()[2:]],
                          [([], broken + ["fine"]), (["b1", "b2", "b3"], ["fine"]), (["b2", "b3"], ["fine"])])
-        # Found on these sources are the two a build of this run named; the other two are only an earlier run's.
+        # Found on this package are the two a build of this run named; the other two are only an earlier run's.
         self.assertEqual(self.list(), (["Mod/Area/b0", "Mod/Area/b1"], ["Mod/Area/b2", "Mod/Area/b3"]))
         self.assertEqual(os.listdir(self.tree.runner.stage), [])
         self.tree.mode("gateway", "first-error")
@@ -1136,26 +1140,171 @@ class EarlierExclusions(RunnerCase):
         self.assertEqual(self.list(), (["Mod/Area/" + name for name in broken], []))
 
     def test_a_run_without_the_holdout_keeps_what_is_known_of_its_probes_for_the_run_that_builds_them(self):
+        """A merge runs the public probes and then both sets, on one tree: what either run
+        found holds for the other, and neither finds it again by a failed build."""
         self.tree.probe("Mod/Area/broken", extra="DOES_NOT_COMPILE")
         self.tree.probe("Mod/Area/fine")
         self.tree.probe("Mod/Area/" + SECRET, held=True, extra="DOES_NOT_COMPILE")
+        self.tree.probe("Mod/Area/held_fine", held=True)
+        both = (runner.PUBLIC, runner.HOLDOUT)
+        self.tree.mode("gateway", "first-error")
+        self.tree.run(kinds=both)
+        self.assertEqual(len(self.tree.gateway_calls()), 3)
+        self.assertEqual(self.list(), (["Mod/Area/broken", "Mod/Area/" + SECRET], []))
+        for kinds, held in ((None, 0), (both, 1), (None, 0), (both, 1)):
+            before = len(self.tree.gateway_calls())
+            for name in ("broken", "fine"):
+                os.unlink(self.tree.path(".build", "conform", "results", "Mod", "Area", name + ".json"))
+            self.assertEqual(self.run_printing() if kinds is None else self.printing(kinds), "")
+            calls = self.tree.gateway_calls()[before:]
+            self.assertEqual([(len([path for path in call if path.startswith("conformance/holdout/held_")]), self.staged(call)) for call in calls], [(held, ([], ["fine"]))])
+            self.assertEqual([path for call in calls for path in call if "again" in path], [])
+            self.assertEqual(self.list(), (["Mod/Area/broken", "Mod/Area/" + SECRET], []))
+            self.assertEqual(self.statuses(("broken", "fine")), {"broken": "build_error", "fine": "ok"})
+        self.assertEqual(self.tree.document("Mod/Area/" + SECRET, held=True)["status"], "build_error")
+        self.assertIn("cannot find 'missingAPI'", self.tree.document("Mod/Area/" + SECRET, held=True)["detail"])
+        self.assertNotIn("status", self.tree.document("Mod/Area/held_fine", held=True))
+
+    def printing(self, kinds):
+        import contextlib
+        import io
+        printed = io.StringIO()
+        with contextlib.redirect_stderr(printed):
+            self.tree.run(kinds=kinds)
+        return printed.getvalue()
+
+    def test_a_holdout_exclusion_is_tried_again_by_the_run_that_builds_it_after_the_package_changed(self):
+        self.tree.probe("Mod/Area/broken", extra="DOES_NOT_COMPILE")
+        self.tree.probe("Mod/Area/fine")
+        self.tree.probe("Mod/Area/" + SECRET, held=True, extra="NEEDS_API")
         both = (runner.PUBLIC, runner.HOLDOUT)
         self.tree.run(kinds=both)
         self.assertEqual(self.list(), (["Mod/Area/broken", "Mod/Area/" + SECRET], []))
+        # A run that builds no holdout probe cannot say what the change did to this one, and does not keep it as found.
+        self.change_the_package()
         self.tree.run()
-        calls = self.tree.gateway_calls()
-        self.assertEqual(len(calls), 4)
-        self.assertEqual([path for call in calls[2:] for path in call if "held_" in path or "again" in path], [])
         self.assertEqual(self.list(), (["Mod/Area/broken"], ["Mod/Area/" + SECRET]))
-        self.assertEqual(self.tree.document("Mod/Area/" + SECRET, held=True)["status"], "build_error")
-        # The run that builds it again tries it again: the failed build names it, and the public one is staged first.
-        self.tree.mode("gateway", "first-error")
+        self.tree.run()
+        self.assertEqual(self.list(), (["Mod/Area/broken"], ["Mod/Area/" + SECRET]))
+        before = len(self.tree.gateway_calls())
         self.tree.run(kinds=both)
-        self.assertEqual([(len([path for path in call if path.startswith("conformance/holdout/held_")]), self.staged(call)) for call in self.tree.gateway_calls()[4:]],
-                         [(1, ([], ["broken", "fine"])), (0, (["broken"], ["fine"])), (0, ([], ["fine"]))])
-        self.assertEqual(self.list(), (["Mod/Area/broken", "Mod/Area/" + SECRET], []))
-        self.assertEqual(self.tree.document("Mod/Area/" + SECRET, held=True)["status"], "build_error")
-        self.assertEqual(self.statuses(("broken", "fine")), {"broken": "build_error", "fine": "ok"})
+        self.assertEqual([len([path for path in call if path.startswith("conformance/holdout/held_")]) for call in self.tree.gateway_calls()[before:]], [1])
+        self.assertNotIn("status", self.tree.document("Mod/Area/" + SECRET, held=True))
+        self.assertEqual(self.list(), (["Mod/Area/broken"], []))
+
+    def many(self):
+        """48 probes of which six do not compile, found by a first run, with the build as the
+        compiler does it. Returns all names, the six, and the others."""
+        names = ["p%02d" % index for index in range(48)]
+        broken = [name for index, name in enumerate(names) if index % 8 == 3]
+        for name in names:
+            self.tree.probe("Mod/Area/" + name, extra="DOES_NOT_COMPILE" if name in broken else "")
+        self.tree.mode("gateway", "waves 8")
+        self.tree.run()
+        self.assertEqual(len(self.tree.gateway_calls()), 7)
+        return names, broken, [name for name in names if name not in broken]
+
+    def test_after_a_change_of_another_probe_the_exclusions_cost_one_failed_build(self):
+        """An area-loop commit changes probes and nothing the others are compiled against: on
+        main each of them was then found again, a few to a failed build."""
+        names, broken, fine = self.many()
+        self.tree.probe("Mod/Area/p00", extra="// edited")
+        self.tree.probe("Mod/Area/p99")
+        printed = self.run_printing()
+        # The first build tries every one, and gets to one of the six; the other five keep what the earlier run found.
+        self.assertEqual([self.staged(call) for call in self.tree.gateway_calls()[7:]], [([], names + ["p99"]), ([], fine + ["p99"])])
+        self.assertEqual(printed, "conform: build 1 failed; 6 of 49 probes are left out so far because they do not compile\n"
+                                  "conform: 5 of them were not named by this build and stay left out as an earlier run found them, "
+                                  "their sources and the package being as they were\n")
+        self.assertEqual(self.statuses(names + ["p99"]), dict({name: "ok" for name in fine + ["p99"]}, **{name: "build_error" for name in broken}))
+        for name in broken:
+            self.assertEqual(self.tree.document("Mod/Area/" + name)["detail"], "conformance/probes/Mod/Area/%s.swift:2:5: error: cannot find 'missingAPI' in scope" % name)
+        self.assertEqual(self.list(), (["Mod/Area/" + name for name in broken], []))
+        # The list is now of this tree: the next run stages none of them.
+        self.assertEqual(self.run_printing(), "")
+        self.assertEqual([self.staged(call) for call in self.tree.gateway_calls()[9:]], [([], fine + ["p99"])])
+
+    def test_a_kept_exclusion_whose_own_source_changed_is_tried_until_a_build_names_it_or_it_runs(self):
+        names, broken, fine = self.many()
+        # Two of the six are edited: one compiles now, one still does not. Neither may be taken from the list.
+        self.tree.probe("Mod/Area/" + broken[4])
+        self.tree.probe("Mod/Area/" + broken[5], extra="DOES_NOT_COMPILE // edited")
+        self.run_printing()
+        self.assertEqual([self.staged(call) for call in self.tree.gateway_calls()[7:]],
+                         [([], names), (broken[4:], fine), ([broken[4]], fine)])
+        self.assertEqual(self.statuses(names), dict({name: "ok" for name in fine + [broken[4]]}, **{name: "build_error" for name in broken[:4] + [broken[5]]}))
+        self.assertEqual(self.list(), (["Mod/Area/" + name for name in broken[:4] + [broken[5]]], []))
+
+    def test_every_kept_exclusion_runs_when_the_first_build_after_a_change_succeeds(self):
+        for name in ("b0", "b1"):
+            self.tree.probe("Mod/Area/" + name, extra="NEEDS_DECLARATION")
+        self.tree.probe("Mod/Area/fine")
+        self.tree.run()
+        self.assertEqual(self.list(), (["Mod/Area/b0", "Mod/Area/b1"], []))
+        self.assertEqual(self.statuses(("b0", "b1")), {"b0": "build_error", "b1": "build_error"})
+        # Another probe now declares what they lacked; their sources and the package are as they were.
+        self.tree.probe("Mod/Area/fine", extra="// PROVIDES_IT")
+        self.assertEqual(self.run_printing(), "")
+        self.assertEqual([self.staged(call) for call in self.tree.gateway_calls()[2:]], [([], ["b0", "b1", "fine"])])
+        self.assertEqual(self.statuses(("b0", "b1", "fine")), {"b0": "ok", "b1": "ok", "fine": "ok"})
+        self.assertEqual(self.list(), ([], []))
+
+    def test_a_kept_exclusion_that_only_another_probe_lets_compile_stays_until_a_build_gets_to_it(self):
+        """What README.md states as the one case in which the list decides for a probe that no
+        build of the run named."""
+        self.tree.probe("Mod/Area/a_broken", extra="DOES_NOT_COMPILE")
+        self.tree.probe("Mod/Area/b_needs", extra="NEEDS_DECLARATION")
+        self.tree.probe("Mod/Area/fine")
+        self.tree.mode("gateway", "first-error")
+        self.tree.run()
+        self.assertEqual(self.list(), (["Mod/Area/a_broken", "Mod/Area/b_needs"], []))
+        self.tree.probe("Mod/Area/fine", extra="// PROVIDES_IT")
+        self.run_printing()
+        self.assertEqual([self.staged(call) for call in self.tree.gateway_calls()[3:]], [([], ["a_broken", "b_needs", "fine"]), ([], ["fine"])])
+        self.assertEqual(self.statuses(("a_broken", "b_needs")), {"a_broken": "build_error", "b_needs": "build_error"})
+        # A change of its own source has it tried until a build names it, and none does.
+        self.tree.probe("Mod/Area/b_needs", extra="NEEDS_DECLARATION // edited")
+        self.run_printing()
+        self.assertEqual(self.statuses(("a_broken", "b_needs", "fine")), {"a_broken": "build_error", "b_needs": "ok", "fine": "ok"})
+        self.assertEqual(self.list(), (["Mod/Area/a_broken"], []))
+
+    def test_a_list_of_the_former_format_gives_the_probes_to_try_again(self):
+        names, broken, fine = self.many()
+        cache = self.tree.path(".build", "conform", "conformance", "holdout", "excluded.json")
+        with open(cache) as f:
+            kept = json.load(f)
+        for former in ({"cache": 1, "signature": kept["signature"], "probes": kept["probes"]},
+                       {"cache": 1, "signature": "x", "probes": {"Mod/Area/" + broken[0]: "old"}, "earlier": ["Mod/Area/" + name for name in broken[1:]]}):
+            with open(cache, "w") as f:
+                json.dump(former, f)
+            before = len(self.tree.gateway_calls())
+            printed = self.run_printing()
+            self.assertNotIn("ignored", printed)
+            # None is left out before a build names it, and the six take two failed builds, not six.
+            self.assertEqual([self.staged(call) for call in self.tree.gateway_calls()[before:]], [([], names), (broken[1:], fine), ([], fine)])
+            self.assertEqual(self.list(), (["Mod/Area/" + name for name in broken], []))
+            self.assertEqual(self.tree.document("Mod/Area/" + broken[0])["detail"],
+                             "conformance/probes/Mod/Area/%s.swift:2:5: error: cannot find 'missingAPI' in scope" % broken[0])
+        # A list that says it is of the former format and holds what only this one has is of neither.
+        with open(cache, "w") as f:
+            json.dump(dict(kept, cache=1), f)
+        self.assertIn("is not in the runner's format; it is ignored and written again\n", self.run_printing())
+
+    def test_a_probe_found_by_halving_is_kept_only_for_the_same_build(self):
+        """The compiler placed its error in no probe, so what it failed on is the whole build."""
+        self.tree.probe("Mod/Area/collides", extra="// UNPLACED HostError")
+        self.tree.probe("Mod/Area/fine")
+        self.tree.run()
+        first = len(self.tree.gateway_calls())
+        self.assertEqual(self.list(), (["Mod/Area/collides"], []))
+        self.tree.run()
+        self.assertEqual([self.staged(call) for call in self.tree.gateway_calls()[first:]], [([], ["fine"])])
+        # Another probe changed: nothing of the list holds for it, and it is searched for again.
+        self.tree.probe("Mod/Area/fine", extra="// edited")
+        self.assertEqual(self.run_printing(), "conform: build 3 failed; 1 of 2 probes are left out so far because they do not compile\n")
+        self.assertEqual(self.staged(self.tree.gateway_calls()[first + 1]), ([], ["collides", "fine"]))
+        self.assertEqual((first, len(self.tree.gateway_calls())), (4, 9))
+        self.assertEqual(self.statuses(("collides", "fine")), {"collides": "build_error", "fine": "ok"})
 
     def test_a_probe_that_left_the_tree_leaves_the_list(self):
         gone = self.tree.probe("Mod/Area/gone", extra="DOES_NOT_COMPILE")
@@ -1165,7 +1314,7 @@ class EarlierExclusions(RunnerCase):
         self.assertEqual(self.list(), (["Mod/Area/gone", "Mod/Area/stays", "Mod/Area/" + SECRET], []))
         os.unlink(gone)
         self.tree.run()
-        self.assertEqual(self.list(), (["Mod/Area/stays"], ["Mod/Area/" + SECRET]))
+        self.assertEqual(self.list(), (["Mod/Area/stays", "Mod/Area/" + SECRET], []))
         os.unlink(held)
         self.tree.run()
         self.assertEqual(self.list(), (["Mod/Area/stays"], []))
@@ -1801,13 +1950,15 @@ class Text(unittest.TestCase):
         self.assertIn("format %d" % runner.TABLE_FORMAT, self.readme)
 
     def test_the_list_of_probes_that_do_not_build_is_the_one_of_the_readme(self):
-        self.assertIn('`excluded.json` is `{"cache": %d, "signature", "probes", "earlier"}`' % runner.CACHE_VERSION, self.readme)
+        self.assertIn('`excluded.json` is `{"cache": %d, "signature", "probes", "found", "earlier"}`' % runner.CACHE_VERSION, self.readme)
         tree = Tree(self)
         tree.probe("Mod/Area/broken", extra="DOES_NOT_COMPILE")
         tree.run()
         with open(tree.path(".build", "conform", "conformance", "holdout", "excluded.json")) as f:
             kept = json.load(f)
-        self.assertEqual((kept["cache"], sorted(kept), kept["earlier"]), (runner.CACHE_VERSION, ["cache", "earlier", "probes", "signature"], []))
+        self.assertEqual((kept["cache"], sorted(kept), kept["earlier"]), (runner.CACHE_VERSION, ["cache", "earlier", "found", "probes", "signature"], []))
+        self.assertEqual(sorted(kept["found"]), ["Mod/Area/broken"])
+        self.assertRegex(kept["found"]["Mod/Area/broken"] + kept["signature"], r"\A[0-9a-f]{128}\Z")
         self.assertEqual(kept["probes"], {"Mod/Area/broken": "conformance/probes/Mod/Area/broken.swift:2:5: error: cannot find 'missingAPI' in scope"})
 
     def test_the_comparators_contract_still_says_what_the_runner_relies_on(self):
