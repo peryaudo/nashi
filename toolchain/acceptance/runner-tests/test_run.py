@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Tests of toolchain/acceptance/run, run by `make check`.
+"""Tests of toolchain/acceptance/run. `make check` does not run them yet: the Makefile has no line for this file.
 
 No compiler runs here. The toolchain is a stand-in: a directory whose usr/bin/swiftc and
 usr/bin/clang are the script STAND_IN below. It records every command line it gets, checks that
@@ -149,16 +149,16 @@ class RunnerCase(unittest.TestCase):
             if program is not None:
                 self.write(os.path.join(self.toolchain, "programs", module), program)
 
-    def run_runner(self, *args, env=None, timeout=120):
+    def run_runner(self, *args, env=None, timeout=120, encoding="utf-8"):
         environment = dict(os.environ, TMPDIR=self.scratch)
         environment.pop("NASHI_TOOLCHAIN_DIR", None)
         environment.update(env or {})
         result = subprocess.run([sys.executable, RUN] + list(args), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                                 stderr=subprocess.PIPE, env=environment, timeout=timeout)
         self.assertEqual(os.listdir(self.scratch), [], "the runner left files in its temporary directory")
-        out = result.stdout.decode("utf-8")
+        out = result.stdout.decode(encoding)
         self.assertTrue(out == "" or out.endswith("\n"), out)
-        return result.returncode, out.splitlines(), result.stderr.decode("utf-8", errors="replace")
+        return result.returncode, out.splitlines(), result.stderr.decode(encoding, errors="replace")
 
     def run_fixture(self, *args, **kwargs):
         return self.run_runner("--suite", self.suite, "--toolchain", self.toolchain, *args, **kwargs)
@@ -313,7 +313,69 @@ class Verdicts(RunnerCase):
 
     def test_missing_final_newline_fails(self):
         self.make_toolchain({"M1": "#!/bin/sh\nprintf one\n"})
-        self.assert_only_failure(self.run_fixture(), 1, "differs from expected.txt")
+        line, _ = self.assert_only_failure(self.run_fixture(), 1, "differs")
+        self.assertEqual(line, 'fail: the output differs from expected.txt at line 1: expected "one", '
+                               'got "one" without a newline at its end')
+
+    def test_missing_final_newline_of_a_later_line_fails(self):
+        self.make_toolchain({"M2": "#!/bin/sh\nprintf 'two\\nlines'\n"})
+        line, _ = self.assert_only_failure(self.run_fixture(), 2, "differs")
+        self.assertEqual(line, 'fail: the output differs from expected.txt at line 2: expected "lines", '
+                               'got "lines" without a newline at its end')
+
+    def test_extra_final_newline_fails(self):
+        self.make_toolchain({"M1": printing("one\n\n")})
+        line, _ = self.assert_only_failure(self.run_fixture(), 1, "differs")
+        self.assertEqual(line, "fail: the output differs from expected.txt at line 2: expected the end of the output, "
+                               "got an empty line")
+
+    def test_expected_blank_line_that_is_missing_fails(self):
+        self.write(os.path.join(self.suite, "t1", "expected.txt"), "one\n\n")
+        self.make_toolchain()
+        line, _ = self.assert_only_failure(self.run_fixture(), 1, "differs")
+        self.assertEqual(line, "fail: the output differs from expected.txt at line 2: expected an empty line, "
+                               "got the end of the output")
+
+    def test_expected_file_without_a_final_newline_is_compared_byte_for_byte(self):
+        self.write(os.path.join(self.suite, "t1", "expected.txt"), "one")
+        self.make_toolchain()
+        line, _ = self.assert_only_failure(self.run_fixture(), 1, "differs")
+        self.assertEqual(line, 'fail: the output differs from expected.txt at line 1: expected "one" without a newline '
+                               'at its end, got "one"')
+
+    def test_no_two_sides_of_a_difference_read_the_same(self):
+        for output in ("one", "one\n\n", "one\n\n\n", "\none\n", "\n", "one\none\n", "one\r\n"):
+            with self.subTest(output=output):
+                shutil.rmtree(self.toolchain, ignore_errors=True)
+                self.make_toolchain({"M1": "#!/bin/sh\nprintf '%s'\n" % output.replace("\n", "\\n").replace("\r", "\\r")})
+                line, _ = self.assert_only_failure(self.run_fixture(), 1, "differs")
+                match = re.match(r"fail: the output differs from expected\.txt at line \d+: expected (.+), got (.+)\Z", line)
+                self.assertIsNotNone(match, line)
+                self.assertNotEqual(match.group(1), match.group(2), line)
+
+    def test_difference_in_text_the_stream_cannot_encode_is_still_a_fail_line(self):
+        environments = {"ascii": {"PYTHONIOENCODING": "ascii"},
+                        "the C locale": {"LC_ALL": "C", "PYTHONUTF8": "0", "PYTHONCOERCECLOCALE": "0", "PYTHONIOENCODING": ""},
+                        "latin-1": {"PYTHONIOENCODING": "latin-1"}}
+        self.make_toolchain({"M3": printing("three 梨 é\n"), "M4": printing("for\n")})
+        for name, env in environments.items():
+            with self.subTest(stream=name):
+                code, lines, err = self.run_fixture(env=env, encoding="latin-1" if name == "latin-1" else "ascii")
+                kept = "é" if name == "latin-1" else "\\xe9"
+                self.assertEqual(lines, ["1 one: pass", "2 two: pass",
+                                         '3 three: fail: the output differs from expected.txt at line 1: '
+                                         'expected "three \\u68a8", got "three \\u68a8 %s"' % kept,
+                                         '4 four: fail: the output differs from expected.txt at line 1: '
+                                         'expected "four", got "for"', "5 five: pass"])
+                self.assertEqual(code, 1)
+                self.assertNotIn("Traceback", err)
+                self.assertIn("  | three \\u68a8 %s" % kept, err)
+
+    def test_text_the_stream_can_encode_is_not_escaped(self):
+        self.make_toolchain({"M3": printing("three 梨 é\n")})
+        line, err = self.assert_only_failure(self.run_fixture(env={"PYTHONIOENCODING": "utf-8"}), 3,
+                                             'expected "three 梨", got "three 梨 é"')
+        self.assertIn("  | three 梨 é", err)
 
     def test_trailing_space_fails(self):
         self.make_toolchain({"M1": printing("one \n")})
@@ -333,7 +395,7 @@ class Verdicts(RunnerCase):
 
     def test_output_on_standard_error_does_not_count(self):
         self.make_toolchain({"M1": "#!/bin/sh\necho one >&2\n"})
-        self.assert_only_failure(self.run_fixture(), 1, "differs from expected.txt")
+        self.assert_only_failure(self.run_fixture(), 1, 'at line 1: expected "one", got the end of the output')
 
     def test_compile_error_is_reported_with_the_compilers_diagnostic(self):
         self.make_toolchain()
@@ -342,6 +404,58 @@ class Verdicts(RunnerCase):
         line, err = self.assert_only_failure(self.run_fixture(), 4, "swiftc exited with status 1: A.swift:7:8: error: os(iOS) is false for this target")
         self.assertIn("  | main.swift:1:1: warning: unused", err)
         self.assertIn("  | note: more", err)
+
+    def test_error_after_more_warnings_than_are_shown_is_the_diagnostic(self):
+        self.make_toolchain()
+        warning = "x.swift:1:1: warning: w\n"
+        self.write(os.path.join(self.toolchain, "compile-error", "M1"),
+                   "first.swift:1:1: warning: the first line\n" + warning * 4000 + "x.swift:9:9: error: the real one\n"
+                   + "x.swift:9:9: note: beside the real one\n" + warning * 8000 + "last.swift:1:1: warning: the last line\n")
+        line, err = self.assert_only_failure(self.run_fixture(), 1, "swiftc exited")
+        self.assertEqual(line, "fail: swiftc exited with status 1: x.swift:9:9: error: the real one")
+        shown = [text for text in err.splitlines() if text.startswith("  | ")]
+        self.assertIn("  | first.swift:1:1: warning: the first line", shown)
+        self.assertIn("  | x.swift:9:9: error: the real one", shown)
+        self.assertIn("  | x.swift:9:9: note: beside the real one", shown)
+        self.assertIn("  | last.swift:1:1: warning: the last line", shown)
+        left_out = [int(re.match(r"  \| \.\.\. (\d+) bytes of the output are not shown here \.\.\.\Z", text).group(1))
+                    for text in shown if "are not shown here" in text]
+        self.assertEqual(len(left_out), 2, left_out)
+        size = os.path.getsize(os.path.join(self.toolchain, "compile-error", "M1"))
+        self.assertEqual(sum(left_out), size - 3 * 65536)
+        self.assertLess(len(err), 4 * 65536)
+
+    def test_error_far_into_one_endless_line_does_not_exhaust_memory_or_match(self):
+        self.make_toolchain()
+        self.write(os.path.join(self.toolchain, "compile-error", "M1"), "w" * 200000 + ": error: inside a line\n")
+        line, _ = self.assert_only_failure(self.run_fixture(), 1, "swiftc exited with status 1: www")
+        self.assertNotIn("inside a line", line)
+
+    def test_warning_is_not_taken_for_the_error(self):
+        self.make_toolchain()
+        for text in ("errors.swift:1:1: warning: unused\nb.swift:2:2: error: the real one\n",
+                     "a.swift:1:1: warning: this will be an error: in Swift 7\nb.swift:2:2: error: the real one\n",
+                     "a.swift:1:1: note: error: quoted\nb.swift:2:2: error: the real one\n",
+                     "an error occurred, see below\nb.swift:2:2: error: the real one\n",
+                     "warning: w\nerror: the real one\n",
+                     "warning: w\nclang: error: the real one\n",
+                     "warning: w\nb.h:1:10: fatal error: the real one\n"):
+            with self.subTest(text=text):
+                self.write(os.path.join(self.toolchain, "compile-error", "M1"), text)
+                line, _ = self.assert_only_failure(self.run_fixture(), 1, "swiftc exited")
+                self.assertEqual(line, "fail: swiftc exited with status 1: " + text.splitlines()[1])
+
+    def test_failed_build_without_an_error_line_reports_its_first_line(self):
+        self.make_toolchain()
+        self.write(os.path.join(self.toolchain, "compile-error", "M1"), "\n  errors.swift:1:1: warning: only this\nmore\n")
+        line, _ = self.assert_only_failure(self.run_fixture(), 1, "swiftc exited")
+        self.assertEqual(line, "fail: swiftc exited with status 1: errors.swift:1:1: warning: only this")
+
+    def test_failed_build_that_prints_nothing_says_so(self):
+        self.make_toolchain()
+        self.write(os.path.join(self.toolchain, "compile-error", "M1"), "")
+        line, _ = self.assert_only_failure(self.run_fixture(), 1, "swiftc exited")
+        self.assertEqual(line, "fail: swiftc exited with status 1: it printed no diagnostic")
 
     def test_compile_error_of_the_mixed_test_is_reported(self):
         self.make_toolchain()
@@ -739,9 +853,13 @@ class Manifests(RunnerCase):
         self.assert_no_verdict(self.changed(lambda m: m["tests"][4].update(id=4)), "the id 4 occurs twice")
 
     def test_ids_outside_one_to_five(self):
-        for number in (0, 6, -1, True, 1.0, "1", None, 1e400):
+        for number in (0, 6, -1, True, 1.0, 5.5, 1e300, "1", None, [1]):
             with self.subTest(id=number):
-                self.assert_no_verdict(self.changed(lambda m: m["tests"][0].update(id=number)), "is not")
+                self.assert_no_verdict(self.changed(lambda m: m["tests"][0].update(id=number)),
+                                       "test #1: the id %r is not one of [1, 2, 3, 4, 5]" % (number,))
+
+    def test_infinite_id(self):
+        self.assert_no_verdict(self.changed(lambda m: m["tests"][0].update(id=1e400)), "Infinity is not a JSON value")
 
     def test_sixth_test(self):
         def add(manifest):
@@ -813,6 +931,15 @@ class CommandLine(RunnerCase):
 
     def test_unknown_option(self):
         self.assert_usage("--skip", "3")
+
+    def test_help_is_not_a_verdict(self):
+        for option in ("--help", "-h"):
+            with self.subTest(option=option):
+                code, lines, err = self.run_fixture(option)
+                self.assertEqual(code, 2)
+                self.assertEqual([line for line in lines if LINE.match(line)], [])
+                self.assertIn("usage:", "\n".join(lines))
+                self.assertFalse(os.path.exists(os.path.join(self.toolchain, "log.jsonl")))
 
     def test_positional_argument(self):
         self.assert_usage("3")
