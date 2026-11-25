@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyListEncoder/xml_key_order_prefixes",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "text"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>a</key>\n\t<integer>2</integer>\n\t<key>ab</key>\n\t<integer>1</integer>\n\t<key>abc</key>\n\t<integer>0</integer>\n</dict>\n</plist>\n"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d29b9f3173204eda772dcf54fc4d7c2583e11291791b5092a99f9dde6b9c1eb"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/binary_bytes_array_other_small_ints",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": "62706c6973743030a2010210031004080b0d000000000000010100000000000000030000000000000000000000000000000f"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3eab0c0e3f10a3bfb2b5728415b9045a827b4bd1f4e7ab28d54dd2fc6bfd64b1"
+}

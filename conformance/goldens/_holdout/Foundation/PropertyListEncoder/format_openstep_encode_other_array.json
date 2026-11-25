@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/PropertyListEncoder/format_openstep_encode_other_array",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "Unable to encode the given top-level value as a property list"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hasOutput",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4bfdedfda9bffa1da954add1297acf9c699b496ae410563f7002abf5d92fbaf0"
+}

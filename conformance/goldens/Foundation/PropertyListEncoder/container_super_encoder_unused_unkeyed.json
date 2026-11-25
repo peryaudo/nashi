@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyListEncoder/container_super_encoder_unused_unkeyed",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "text"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<integer>1</integer>\n\t<dict/>\n\t<integer>2</integer>\n</array>\n</plist>\n"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "148a54b3703332e9688e0ae19b2cfb63d662d67da7f6e2329bbe0a10e7b04df9"
+}

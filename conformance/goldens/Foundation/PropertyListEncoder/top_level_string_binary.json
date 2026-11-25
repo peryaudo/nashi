@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyListEncoder/top_level_string_binary",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d7ed93609b768954d59d0d3f9c7da43c0691a66a7b4eac99cd6421e434063c3"
+}

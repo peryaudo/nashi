@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/binary_bytes_empty_dictionary",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": "62706c6973743030d0080000000000000101000000000000000100000000000000000000000000000009"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22289c72228dd039c1a79935ef2823a0c60dbe0d8d6d8bd643a0fc594c35ced4"
+}

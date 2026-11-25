@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyListEncoder/top_level_date",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec6452c438a42ed90fbf3aa1698255759186d40cf41d09747986850f3bfdac5e"
+}

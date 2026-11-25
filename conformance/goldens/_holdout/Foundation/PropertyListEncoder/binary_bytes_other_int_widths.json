@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/binary_bytes_other_int_widths",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": "62706c6973743030a601020304050610fe11010111fffe120001000112fffffffe130000000100000001080f1114171c21000000000000010100000000000000070000000000000000000000000000002a"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5dc425ee9268236ef8c9cb03d51fee13294c844a73a86d4f1e36226bbe3eb5f0"
+}

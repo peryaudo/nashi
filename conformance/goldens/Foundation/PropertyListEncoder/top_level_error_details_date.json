@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/PropertyListEncoder/top_level_error_details_date",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "Unable to encode the given top-level value as a property list"
+    },
+    {
+      "key": "pathCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "hasUnderlyingError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "valueType",
+      "kind": "value",
+      "value": "Date"
+    },
+    {
+      "key": "valueText",
+      "kind": "value",
+      "value": "2001-01-01 00:00:00 +0000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5d9e0f04c6ab54613ed982b580ab5f0b42d2e05ad01e9c4f4f8dc28c43f318b"
+}

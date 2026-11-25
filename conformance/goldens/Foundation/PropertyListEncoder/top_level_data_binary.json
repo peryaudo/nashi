@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyListEncoder/top_level_data_binary",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<data>\nAQID\n</data>\n</plist>\n"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45078bc84d2b4f69518f5f1a1c23e57d2866a59d1acf3cfad602b42e1f560e3c"
+}

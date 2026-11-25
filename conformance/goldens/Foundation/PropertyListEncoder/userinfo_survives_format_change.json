@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/PropertyListEncoder/userinfo_survives_format_change",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "stays"
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<string>stays</string>\n\t<integer>1</integer>\n</array>\n</plist>\n"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eab29fed467760259e9b4a84698fc19b4dedf86c5cc4c16364a07697d793f6d1"
+}

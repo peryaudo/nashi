@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyListEncoder/binary_enum_with_payload",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<dict>\n\t\t<key>circle</key>\n\t\t<dict>\n\t\t\t<key>radius</key>\n\t\t\t<integer>2</integer>\n\t\t</dict>\n\t</dict>\n</array>\n</plist>\n"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21bd45ba484bf59b7f2061779f04ad2ac1ab3a139382dffb17dab02ef54fc68f"
+}

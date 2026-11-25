@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/init_default_user_info",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "isEmpty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51c6779dc744bdb496e8fdbf4ab6a0d66867ff0fffea396f66e4e81c3a9c4084"
+}

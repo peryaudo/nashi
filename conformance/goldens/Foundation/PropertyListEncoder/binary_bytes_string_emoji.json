@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/binary_bytes_string_emoji",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": "62706c6973743030a10162d83dde00080a000000000000010100000000000000020000000000000000000000000000000f"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3c4f4cd4c09ad1629cc091a49b5edc0bb1b5c10e945ea035db45c7c956df1d6"
+}

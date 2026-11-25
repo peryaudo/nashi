@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyListEncoder/container_nested_in_unkeyed",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "text"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<dict>\n\t\t<key>inner</key>\n\t\t<string>v</string>\n\t</dict>\n\t<array>\n\t\t<integer>1</integer>\n\t</array>\n\t<integer>2</integer>\n</array>\n</plist>\n"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f549edebf10cd6b0db0537ef8233bf2376ba40a3f67fb707461675067f4e022"
+}

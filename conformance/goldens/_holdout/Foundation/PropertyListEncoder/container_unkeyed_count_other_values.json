@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyListEncoder/container_unkeyed_count_other_values",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "text"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<string>p</string>\n\t<string>q</string>\n\t<array>\n\t\t<integer>0</integer>\n\t\t<integer>1</integer>\n\t\t<integer>2</integer>\n\t</array>\n</array>\n</plist>\n"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24865997db004550b33f9a99b4ac278baabec29b4a575d785436bcb2897d48db"
+}

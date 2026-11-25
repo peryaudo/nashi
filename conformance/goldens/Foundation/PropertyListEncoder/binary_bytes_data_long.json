@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/binary_bytes_data_long",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": "62706c6973743030a1014f1010abababababababababababababababab080a000000000000010100000000000000020000000000000000000000000000001d"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22e5dc0de9a48f4250d1204c1438271243797a3b85acaea25f5ff3edd67429cc"
+}

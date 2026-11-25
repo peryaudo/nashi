@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/binary_bytes_top_level_string",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "encodingError"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5261dbedcdacff1d3e728c013cf9f39fdd89fc0fa19e7ef51f92fecfe36607b9"
+}

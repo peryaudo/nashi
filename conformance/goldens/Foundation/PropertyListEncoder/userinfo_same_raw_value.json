@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/userinfo_same_raw_value",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "second"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3440e80a9e48637ea0c0b7cae1abdd9b56d370007626f7f6fe8df4201d0173ba"
+}

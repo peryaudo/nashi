@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/binary_bytes_nested_array",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": "62706c6973743030a20103a1021001a1041002080b0d0f110000000000000101000000000000000500000000000000000000000000000013"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed71ea833ec221c49ec05c3a77bc314df5383658159ee166cc5a6fd50a288102"
+}

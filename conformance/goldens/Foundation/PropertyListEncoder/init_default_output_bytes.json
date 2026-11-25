@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/init_default_output_bytes",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": "62706c6973743030a0080000000000000101000000000000000100000000000000000000000000000009"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "881b4bf4e71bd3d06a17e8b5d9a4f0fb8c64cd6da168f25cc9f3d4d0def461b7"
+}

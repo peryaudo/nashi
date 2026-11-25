@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/configuration_type_matches_instance",
+  "records": [
+    {
+      "key": "bothEncoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49a1f01d1759c44064eca111380efdeb1637744d1f3dfe095d618a5f49b27404"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/PropertyListEncoder/userinfo_remove_other_text",
+  "records": [
+    {
+      "key": "before.format",
+      "kind": "value",
+      "value": "text"
+    },
+    {
+      "key": "before.text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<string>here</string>\n\t<integer>1</integer>\n</array>\n</plist>\n"
+    },
+    {
+      "key": "before.error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "before.path",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "after.format",
+      "kind": "value",
+      "value": "text"
+    },
+    {
+      "key": "after.text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<string>&lt;none&gt;</string>\n\t<integer>0</integer>\n</array>\n</plist>\n"
+    },
+    {
+      "key": "after.error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "after.path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abcae91bde31eb931c5b39f13633b170e01491b85cdacb63eca3d4ff25234de8"
+}

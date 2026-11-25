@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyListEncoder/format_set_twice_read_back",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "xml"
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": "binary"
+    },
+    {
+      "key": "third",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51f76df17725c07c7d85f85b0a59c40653ec986f24d0530cd77e9bea7c3b6fcd"
+}

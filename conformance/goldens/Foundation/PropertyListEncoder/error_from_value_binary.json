@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyListEncoder/error_from_value_binary",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b5c043e717772b16796f61155d3e58340c8b821636a8c92379c53eca5b95d74"
+}

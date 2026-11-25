@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/PropertyListEncoder/reuse_same_other_result",
+  "records": [
+    {
+      "key": "bothEncoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "text"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>j</key>\n\t<array>\n\t\t<integer>3</integer>\n\t\t<integer>4</integer>\n\t</array>\n</dict>\n</plist>\n"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff1fe3c1ac52917443018d486fb9080ef47f448dd4e1bab4f6569d4978c522e3"
+}

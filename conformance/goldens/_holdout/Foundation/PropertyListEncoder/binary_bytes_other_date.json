@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/binary_bytes_other_date",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": "62706c6973743030a101334025800000000000080a0000000000000101000000000000000200000000000000000000000000000013"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fea4786bebc450a1bed69473a646ade3c6d33f6fe228a0d7ae417ac5e58c8e95"
+}

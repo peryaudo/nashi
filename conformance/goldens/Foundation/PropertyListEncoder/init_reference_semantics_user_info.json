@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/init_reference_semantics_user_info",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "shared"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "596b29ea5fb44aaf505043c314bf303d0ed3e9d96531476390594bd275c498b1"
+}

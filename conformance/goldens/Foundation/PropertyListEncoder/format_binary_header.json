@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/format_binary_header",
+  "records": [
+    {
+      "key": "head",
+      "kind": "value",
+      "value": "bplist00"
+    },
+    {
+      "key": "longerThanHeader",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60fe0b158214d92f405062b55b233d59524ab064398b47c477df0b4dc5720c31"
+}

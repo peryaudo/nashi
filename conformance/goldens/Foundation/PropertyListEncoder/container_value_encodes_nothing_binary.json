@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyListEncoder/container_value_encodes_nothing_binary",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e91e02d7e12d108e84837863b24176a448d814bfa88105a091a5e3d142a77969"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/userinfo_int_value",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "asString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a6fbf93e60d0bd3cf125103afb65c3d73330a879d159cb7e1d8a5312f0f6f4d"
+}
