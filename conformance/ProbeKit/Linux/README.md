@@ -70,9 +70,8 @@ sets. The comparator then judges the directory the run wrote, in place of `.buil
 A probe known not to compile is not staged again while nothing it was compiled from or against
 has changed: `excluded.json` keeps the diagnostics together with a signature of the package's
 sources (`Package.swift`, `Sources/`, `ThirdParty/`, `toolchain/`, ProbeKit, the host; by path,
-size, and modification time, which is what the build goes by) and of every probe source. Any
-change makes the next run try all of them again. A list that cannot be read is ignored, said so,
-and written again.
+size, and modification time, which is what the build goes by) and of every probe source of the
+build. A list that cannot be read is ignored, said so, and written again.
 
 The compiler stops at the first sources it cannot compile, so one failed build names some of the
 probes that do not compile and not all of them, and how many it names depends on how its jobs
@@ -81,11 +80,34 @@ probe that was staged, and writes `excluded.json` after every failed build, so a
 stopped keeps what it found. After every failed build it prints one line on standard error with
 the number of builds asked for and the number of probes left out so far, and no name.
 
+After any change the probes an earlier run left out are tried again, every one, and none of
+them is `build_error` in a run before a build of that run has named it; what the list says of
+them decides only where they are staged, so it can hide no probe that compiles again, whatever
+has changed (its source, ProbeKit, the package, another probe whose declaration it met or
+used). The first build stages them where every probe lies. When it fails and names probes, the
+earlier ones it did not name are staged first from then on, once in a run (`Stage/again/`, and
+`again_` in place of `held_` for a holdout probe): the compiler takes the sources in the order
+of their paths, 25 to a job, and a failed build names the errors of the jobs that ran, so it
+names the earlier ones about 50 at a time, wherever they lie in the tree, where it otherwise
+names a few of them in each of many builds (on the 6,018 public probes of cycle 14: 181 that do
+not compile, 25 failed builds from nothing, 6 with the list of an earlier run). One that no
+build names is in the build that succeeds, and runs. A second line on standard error gives the
+number of probes staged first, and no name. A build that fails without an error placed in a
+probe (the search by halving) moves none.
+
+`excluded.json` is `{"cache": 1, "signature", "probes", "earlier"}`: `probes` maps the id of each
+probe found not to compile on the sources of `signature` to its diagnostics, and `earlier` lists
+the ids an earlier run found on other sources and no build has settled since: the probes of a
+run that was stopped before it got to them, and the holdout probes while runs without the
+holdout build none of them. A list without `earlier` has none. A probe that has left the tree
+leaves the list.
+
 One run asks for at most 200 builds, counting those of the search by halving, and for none once
 3600 seconds have passed since it asked for the first; a build already asked for is waited for.
 A run that needs more ends with status 3 and a message that gives the builds asked for, the
 seconds, the number of probes left out so far, and both limits. The next run goes on from the
-probes the stopped one kept, as long as no source has changed. The budget bounds what a cause
+probes the stopped one kept: as they are while no source has changed, and otherwise by trying
+them again as said above. The budget bounds what a cause
 shared by many probes costs (a ProbeKit name every probe calls, say, would otherwise take one
 build for every few probes, with `runner.lock` and the merge queue held); it is not a limit on
 how many probes may fail to compile.
@@ -127,10 +149,11 @@ nowhere else. Standard error names a holdout probe only as "a holdout probe of `
 | `.build/conform/results/<id>.json` | the same documents of the public probes, for people to read |
 | `.build/conform/conformance/holdout/launch/<n>/` | plan, output, and log of every launch of the last run |
 | `.build/conform/conformance/holdout/tree/` | the copy of the staged probes `tools/gen-registry` reads |
-| `.build/conform/conformance/holdout/excluded.json`, `table.json`, `gen-registry.txt` | the probes that do not build; the table of the whole tree; what `tools/gen-registry` said when it refused |
+| `.build/conform/conformance/holdout/excluded.json`, `table.json`, `gen-registry.txt` | the probes that do not build, of both sets; the table of the whole tree; what `tools/gen-registry` said when it refused |
 | `.build/conform/self-check/<n>/` | the launches of the self-check, which hold nothing of a probe of the tree |
 | `Stage/probes/<function>.swift` | during a run: a staged public probe; the compiler takes no two files of one name, so the file is named after the function |
-| `Stage/conformance/holdout/` | during a run: the staged holdout probes, under names that say nothing, the table, and `Staged.swift` |
+| `Stage/again/<function>.swift` | during a run: a public probe that an earlier run left out, staged first ("What a run does") |
+| `Stage/conformance/holdout/` | during a run: the staged holdout probes, under names that say nothing (`held_<hash>.swift`, staged first `again_<hash>.swift`), the table, and `Staged.swift` |
 
 The runner writes only through real directories. A symbolic link, a FIFO, or a file where a
 result goes is replaced by the result and never written through; a directory there, anything but
