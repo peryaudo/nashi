@@ -7,9 +7,14 @@ toolchain/fetch made from fixture repositories; the fixture `swift` repository c
 for upstream's `utils/build-script` (STANDIN below) that records how it was called, works through
 numbered steps it marks in the build tree, and leaves a stand-in `swiftc`. `df` and `du` on PATH
 are stand-ins that answer from files, so that the disk rule is tried at its boundary, and `clang`
-is a stand-in that records how the tool looked for libuuid and answers from a file. Nothing here
-touches the real checkout or the real build tree.
+is a stand-in that records how the tool looked for libuuid and answers from a file. The patch
+series are `git format-patch` files made from commits on the fixture `swift` repository. Nothing
+here touches the real checkout or the real build tree.
+
+`make check` runs this file, and with it the tests of test_target.py, which try the compiler
+that the real build left.
 """
+import hashlib
 import importlib.machinery
 import importlib.util
 import json
@@ -58,7 +63,9 @@ if plan.get("child"):
 with open(os.path.join(d, "calls.jsonl"), "a") as f:
     f.write(json.dumps({"argv": argv, "pid": os.getpid(), "child": child, "limits": limits, "cwd": os.getcwd(),
                         "env": {k: os.environ.get(k) for k in ("SWIFT_BUILD_ROOT", "SWIFT_SOURCE_ROOT",
-                                                               "PYTHONDONTWRITEBYTECODE")},
+                                                               "PYTHONDONTWRITEBYTECODE", "SWIFT_REPO_NAME")},
+                        "script": os.path.abspath(__file__),
+                        "readme": open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "README")).read(),
                         "cmake": [os.environ.get(k) for k in ("CMAKE_INCLUDE_PATH", "CMAKE_LIBRARY_PATH")]}) + "\n")
 for i in range(1, plan.get("steps", 1) + 1):
     mark = os.path.join(tree, "step-%d" % i)
@@ -200,12 +207,16 @@ class Case(unittest.TestCase):
                 with open(script, "w") as f:
                     f.write(STANDIN)
                 os.chmod(script, 0o755)
+                with open(os.path.join(work, "KEPT"), "w") as f:
+                    f.write("no patch touches this file\n")
             real_git("add", "-A", cwd=work)
             real_git("commit", "-q", "-m", "fixture", cwd=work)
             real_git("tag", RELEASE, cwd=work)
             bare = os.path.join(mirror, "swiftlang", remote + ".git")
             os.makedirs(os.path.dirname(bare), exist_ok=True)
             real_git("clone", "-q", "--bare", work, bare)
+            if name == "swift":
+                cls.make_patches(work)
             entries.append({"name": name, "repository": "https://github.com/swiftlang/%s.git" % remote, "tag": RELEASE,
                             "commit": real_git("rev-parse", "HEAD", cwd=work)})
         cls.pins = os.path.join(cls.base, "pins", "PINS.json")
@@ -232,6 +243,45 @@ class Case(unittest.TestCase):
             os.chmod(os.path.join(cls.bin, name), 0o755)
 
     @classmethod
+    def make_patches(cls, work):
+        """The pool of patch files, cls.pool[<series>] = [paths in order], from commits on the fixture swift.
+
+        `two`: README gains the line `one`, then that line becomes `one two`. `three`: the same and a
+        new file NEW. `solo`: README gains `solo`. `second-alone`: the second patch of `two` as a
+        series of its own, which does not apply to the pinned commit.
+        """
+        def commit(subject, readme=None, new=None):
+            if readme is not None:
+                with open(os.path.join(work, "README"), "w") as f:
+                    f.write(readme)
+            if new is not None:
+                with open(os.path.join(work, "NEW"), "w") as f:
+                    f.write(new)
+            real_git("add", "README", *(["NEW"] if new is not None else []), cwd=work)
+            real_git("commit", "-q", "-m", subject + "\n\nThe one purpose of this change.", cwd=work)
+
+        def export(series, *range_):
+            out = os.path.join(cls.base, "pool", series)
+            real_git("format-patch", "-q", "--zero-commit", "--no-signature", "-o", out, *range_, cwd=work)
+            cls.pool[series] = [os.path.join(out, name) for name in sorted(os.listdir(out))]
+
+        cls.pool = {}
+        commit("fixture: add the line one", readme="swift\none\n")
+        commit("fixture: make it one two", readme="swift\none two\n")
+        export("two", RELEASE + "..HEAD")
+        export("second-alone", "-1", "HEAD")
+        commit("fixture: add the file NEW", new="new\n")
+        export("three", RELEASE + "..HEAD")
+        real_git("checkout", "-q", "--detach", RELEASE, cwd=work)
+        commit("fixture: add the line solo", readme="swift\nsolo\n")
+        export("solo", "-1", "HEAD")
+        real_git("checkout", "-q", "--detach", RELEASE, cwd=work)
+        cls.patches = os.path.join(cls.base, "patches")
+        os.makedirs(os.path.join(cls.patches, "swift"))
+        for path in cls.pool["two"]:
+            shutil.copy(path, os.path.join(cls.patches, "swift"))
+
+    @classmethod
     def tearDownClass(cls):
         shutil.rmtree(cls.base, ignore_errors=True)
 
@@ -241,6 +291,8 @@ class Case(unittest.TestCase):
         shutil.copytree(self.template, self.root, symlinks=True)
         self.build = os.path.join(self.root, "build")
         self.log = os.path.join(self.build, "nashi-build.log")
+        self.copy = os.path.join(self.root, "swift-nashi")
+        self.series = self.patches
         self.standin = os.path.join(self.dir, "standin")
         os.mkdir(self.standin)
         self.env = dict(os.environ, NASHI_TOOLCHAIN_DIR=self.root, STANDIN_DIR=self.standin,
@@ -288,7 +340,7 @@ class Case(unittest.TestCase):
 
     def start(self, *args):
         """Start a job that must be accepted; its pid."""
-        run = self.tool("--pins", self.pins, *args)
+        run = self.tool("--pins", self.pins, "--patches", self.series, *args)
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         match = re.match(r"toolchain/build: started, pid ([0-9]+), ([0-9]+) compile jobs; log (\S+)\n\Z", run.stdout)
         self.assertIsNotNone(match, run.stdout)
@@ -299,7 +351,7 @@ class Case(unittest.TestCase):
     def refused(self, *args, status=1, env=None):
         """Try to start a job that must not be accepted; what the tool wrote."""
         before = len(self.calls())
-        run = self.tool("--pins", self.pins, *args, env=env)
+        run = self.tool("--pins", self.pins, "--patches", self.series, *args, env=env)
         self.assertEqual(run.returncode, status, run.stdout + run.stderr)
         self.assertNotIn("started", run.stdout)
         time.sleep(0.3)
@@ -358,7 +410,7 @@ class Building(Case):
         self.assertEqual(text, "built %s; the hello-world ran" % compiler)
         lines = self.log_lines()
         self.assertRegex(lines[0], r"\Atoolchain/build: start [0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]{8}Z pid [0-9]+ jobs [0-9]+: "
-                         + re.escape(os.path.join(self.root, "swift", "utils", "build-script")) + " ")
+                         + re.escape(os.path.join(self.root, "swift-nashi", "utils", "build-script")) + " ")
         self.assertEqual(lines[1:3], ["standin: step 1 done", "standin: step 2 done"])
         self.assertEqual(self.exit_line()[1], "4096")
         with open(os.path.join(self.build, "nashi-hello", "hello.swift")) as f:
@@ -384,7 +436,7 @@ class Building(Case):
                          "--clean"):
             self.assertNotIn(unwanted, argv)
         self.assertEqual(call["env"], {"SWIFT_BUILD_ROOT": self.build, "SWIFT_SOURCE_ROOT": self.root,
-                                       "PYTHONDONTWRITEBYTECODE": "1"})
+                                       "PYTHONDONTWRITEBYTECODE": "1", "SWIFT_REPO_NAME": "swift-nashi"})
         self.assertIn("jobs %d: " % jobs, self.log_lines()[0])
 
     def test_jobs_option_sets_the_compile_jobs(self):
@@ -479,7 +531,7 @@ class Background(Case):
 
     def test_status_takes_no_other_argument(self):
         for args in (("--status", "--jobs", "1"), ("--status", "--pins", self.pins), ("--status", "x"), ("--frobnicate",),
-                     ("--jobs",), ("--pins",)):
+                     ("--jobs",), ("--pins",), ("--status", "--patches", self.patches), ("--patches",)):
             with self.subTest(args=args):
                 run = self.tool(*args)
                 self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
@@ -755,7 +807,7 @@ class Refusals(Case):
     def test_libuuid_is_looked_for_where_the_builds_cmake_will_look(self):
         env = dict(self.env, CMAKE_INCLUDE_PATH="/inc/one:/inc/two", CMAKE_LIBRARY_PATH="/lib/one",
                    CPATH="/stray", C_INCLUDE_PATH="/stray", LIBRARY_PATH="/stray")
-        run = self.tool("--pins", self.pins, env=env)
+        run = self.tool("--pins", self.pins, "--patches", self.series, env=env)
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         self.assertEqual(self.finish()[0], 0)
         (call,) = self.calls("clang-calls.jsonl")
@@ -770,7 +822,7 @@ class Refusals(Case):
 
     def test_without_the_cmake_variables_no_directory_is_added(self):
         env = {k: v for k, v in self.env.items() if k not in ("CMAKE_INCLUDE_PATH", "CMAKE_LIBRARY_PATH")}
-        run = self.tool("--pins", self.pins, env=env)
+        run = self.tool("--pins", self.pins, "--patches", self.series, env=env)
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         self.assertEqual(self.finish()[0], 0)
         (call,) = self.calls("clang-calls.jsonl")
@@ -799,7 +851,7 @@ class Refusals(Case):
         error = self.refused(env=dict(self.env, PATH=path, CMAKE_INCLUDE_PATH=wrong, CMAKE_LIBRARY_PATH=library))
         self.assertIn("the host lacks the development files of libuuid", error)
         self.assertIn("not the header", error)
-        run = self.tool("--pins", self.pins, env=dict(self.env, PATH=path, CMAKE_INCLUDE_PATH=include, CMAKE_LIBRARY_PATH=library))
+        run = self.tool("--pins", self.pins, "--patches", self.series, env=dict(self.env, PATH=path, CMAKE_INCLUDE_PATH=include, CMAKE_LIBRARY_PATH=library))
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         self.assertEqual(self.finish()[0], 0)
 
@@ -857,6 +909,483 @@ class Refusals(Case):
                 with open(self.log, "w") as f:
                     f.write("toolchain/build: exit 0 after 1 s, build tree 1 bytes: earlier\n" + "x" * 200000 + "\n" + last + "\n")
                 self.assertEqual(self.status(), (code, last + "\n"))
+
+
+class Patches(Case):
+    """The patch series: what is built is the pinned commit with toolchain/patches applied in order."""
+
+    def use(self, *paths, names=None):
+        """Make a patch directory of this test whose swift series is `paths`; its swift directory."""
+        self.series = os.path.join(self.dir, "patches-%d" % len(os.listdir(self.dir)))
+        swift = os.path.join(self.series, "swift")
+        os.makedirs(swift)
+        for index, path in enumerate(paths):
+            shutil.copy(path, os.path.join(swift, names[index] if names else os.path.basename(path)))
+        return swift
+
+    def readme(self):
+        with open(os.path.join(self.copy, "README")) as f:
+            return f.read()
+
+    def record(self):
+        with open(os.path.join(self.copy, ".git", "nashi-series.json")) as f:
+            return json.load(f)
+
+    def fetch_check(self):
+        run = subprocess.run((FETCH, "--check", "--pins", self.pins), env=self.env, capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+
+    def digest(self, path):
+        with open(path, "rb") as f:
+            return hashlib.sha256(f.read()).hexdigest()
+
+    def test_the_build_runs_from_a_copy_with_the_series_applied_and_the_checkout_stays_at_its_pins(self):
+        status, text = self.run_to_end()
+        self.assertEqual(status, 0, text)
+        (call,) = self.calls()
+        self.assertEqual(call["script"], os.path.join(self.copy, "utils", "build-script"))
+        self.assertEqual(call["readme"], "swift\none two\n")
+        self.assertEqual(call["env"]["SWIFT_REPO_NAME"], "swift-nashi")
+        self.assertEqual(call["env"]["SWIFT_SOURCE_ROOT"], self.root)
+        with open(os.path.join(self.root, "swift", "README")) as f:
+            self.assertEqual(f.read(), "swift\n")
+        self.fetch_check()
+        base = real_git("rev-parse", "HEAD", cwd=os.path.join(self.root, "swift"))
+        record = self.record()
+        self.assertEqual(record, {"schema": 1, "repository": "swift", "base": base, "head": real_git("rev-parse", "HEAD", cwd=self.copy),
+                                  "patches": [{"name": os.path.basename(p), "sha256": self.digest(p)} for p in self.pool["two"]]})
+        self.assertEqual(real_git("rev-list", "--count", base + "..HEAD", cwd=self.copy), "2")
+        self.assertEqual(real_git("log", "--format=%s", base + "..HEAD", cwd=self.copy).split("\n"),
+                         ["fixture: make it one two", "fixture: add the line one"])
+        self.assertEqual(real_git("status", "--porcelain", "--untracked-files=all", cwd=self.copy), "")
+
+    def test_the_patches_are_applied_in_the_order_of_their_numbers(self):
+        self.use(*self.pool["three"])
+        self.assertEqual(self.run_to_end()[0], 0)
+        self.assertEqual(self.readme(), "swift\none two\n")
+        with open(os.path.join(self.copy, "NEW")) as f:
+            self.assertEqual(f.read(), "new\n")
+        self.assertEqual([p["name"] for p in self.record()["patches"]], [os.path.basename(p) for p in self.pool["three"]])
+
+    def test_the_same_series_twice_gives_the_same_commit(self):
+        self.assertEqual(self.run_to_end()[0], 0)
+        first = self.record()["head"]
+        shutil.rmtree(self.copy)
+        self.assertEqual(self.run_to_end()[0], 0)
+        self.assertEqual(self.record()["head"], first)
+
+    def test_a_second_start_with_the_same_series_uses_the_copy_as_it_is(self):
+        self.assertEqual(self.run_to_end()[0], 0)
+        before = {name: os.stat(os.path.join(self.copy, name)).st_mtime_ns for name in ("README", "KEPT", ".git/nashi-series.json")}
+        inode = os.stat(self.copy).st_ino
+        head = real_git("rev-parse", "HEAD", cwd=self.copy)
+        self.assertEqual(self.run_to_end()[0], 0)
+        self.assertEqual({name: os.stat(os.path.join(self.copy, name)).st_mtime_ns for name in before}, before)
+        self.assertEqual(os.stat(self.copy).st_ino, inode)
+        self.assertEqual(real_git("rev-parse", "HEAD", cwd=self.copy), head)
+
+    def test_a_changed_series_is_applied_again_and_files_it_does_not_touch_keep_their_times(self):
+        self.assertEqual(self.run_to_end()[0], 0)
+        kept = os.stat(os.path.join(self.copy, "KEPT")).st_mtime_ns
+        for series, readme, new in (("three", "swift\none two\n", True), ("solo", "swift\nsolo\n", False), ("two", "swift\none two\n", False)):
+            with self.subTest(series=series):
+                self.use(*self.pool[series])
+                self.assertEqual(self.run_to_end()[0], 0)
+                self.assertEqual(self.readme(), readme)
+                self.assertEqual(self.calls()[-1]["readme"], readme)
+                self.assertEqual(os.path.exists(os.path.join(self.copy, "NEW")), new)
+                self.assertEqual([p["name"] for p in self.record()["patches"]], [os.path.basename(p) for p in self.pool[series]])
+                self.assertEqual(os.stat(os.path.join(self.copy, "KEPT")).st_mtime_ns, kept)
+                self.assertEqual(real_git("status", "--porcelain", "--untracked-files=all", cwd=self.copy), "")
+
+    def test_a_patch_with_the_same_name_and_other_content_is_another_series(self):
+        self.assertEqual(self.run_to_end()[0], 0)
+        name = os.path.basename(self.pool["two"][0])
+        swift = self.use(self.pool["solo"][0], names=[name])
+        self.assertEqual(self.run_to_end()[0], 0)
+        self.assertEqual(self.readme(), "swift\nsolo\n")
+        self.assertEqual(self.record()["patches"], [{"name": name, "sha256": self.digest(os.path.join(swift, name))}])
+
+    def test_a_patch_that_does_not_apply_is_refused_by_name_and_a_corrected_series_then_builds(self):
+        self.use(*self.pool["second-alone"])
+        error = self.refused()
+        self.assertIn("the patch %s does not apply to swift" % os.path.join(self.series, "swift", os.path.basename(self.pool["second-alone"][0])), error)
+        self.assertEqual(self.readme(), "swift\n")
+        self.assertFalse(os.path.exists(os.path.join(self.copy, ".git", "nashi-series.json")))
+        self.assertFalse(os.path.exists(os.path.join(self.copy, ".git", "rebase-apply")))
+        self.assertFalse(os.path.exists(self.log), "a job was started")
+        self.assertEqual(self.status()[0], 1)
+        self.use(*self.pool["two"])
+        self.assertEqual(self.run_to_end()[0], 0)
+        self.assertEqual(self.readme(), "swift\none two\n")
+
+    def test_a_series_whose_later_patch_does_not_apply_leaves_no_record(self):
+        self.assertEqual(self.run_to_end()[0], 0)
+        first, second = self.pool["two"]
+        # 1/2 of `two` followed by 2/2 made of `solo`'s change: the second cannot apply after the first.
+        with open(self.pool["solo"][0]) as f:
+            text = f.read().replace("Subject: [PATCH] ", "Subject: [PATCH 2/2] ")
+        swift = self.use(first)
+        with open(os.path.join(swift, "0002-solo.patch"), "w") as f:
+            f.write(text)
+        error = self.refused()
+        self.assertIn("0002-solo.patch does not apply to swift", error)
+        self.assertFalse(os.path.exists(os.path.join(self.copy, ".git", "nashi-series.json")))
+        self.assertEqual(self.readme(), "swift\none\n")
+        self.series = self.patches
+        self.assertEqual(self.run_to_end()[0], 0)
+        self.assertEqual(self.readme(), "swift\none two\n")
+
+    def test_a_copy_someone_changed_is_refused_and_left_as_it_is(self):
+        def edit():
+            with open(os.path.join(self.copy, "README"), "a") as f:
+                f.write("by hand\n")
+
+        def add():
+            with open(os.path.join(self.copy, "by-hand"), "w") as f:
+                f.write("x\n")
+
+        def commit():
+            edit()
+            real_git("commit", "-q", "-m", "by hand", "--", "README", cwd=self.copy)
+
+        for change, message in ((edit, "1 changed or untracked path that the patch series did not make (M README)"),
+                                (add, "1 changed or untracked path that the patch series did not make (?? by-hand)"),
+                                (commit, "not at ")):
+            with self.subTest(change=change.__name__):
+                shutil.rmtree(self.copy, ignore_errors=True)
+                self.series = self.patches
+                self.assertEqual(self.run_to_end()[0], 0)
+                change()
+                head = real_git("rev-parse", "HEAD", cwd=self.copy)
+                self.assertIn(message, self.refused())
+                kept = {edit: lambda: self.readme(), add: lambda: " ".join(os.listdir(self.copy)),
+                        commit: lambda: real_git("log", "-1", "--format=%s", cwd=self.copy)}[change]
+                self.assertRegex(kept(), "by.hand")
+                self.assertEqual(real_git("rev-parse", "HEAD", cwd=self.copy), head)
+                if change is not commit:
+                    # Nor is a changed copy taken back when the series changes as well.
+                    self.use(*self.pool["solo"])
+                    self.assertIn("that the patch series did not make", self.refused())
+                    self.assertNotIn("solo", self.readme())
+
+    def test_a_copy_without_its_record_is_made_again_from_the_pinned_commit(self):
+        self.assertEqual(self.run_to_end()[0], 0)
+        for damage in ("removed", "garbage", "a list", "another base"):
+            with self.subTest(damage=damage):
+                stamp = os.path.join(self.copy, ".git", "nashi-series.json")
+                record = self.record()
+                if damage == "removed":
+                    os.unlink(stamp)
+                else:
+                    with open(stamp, "w") as f:
+                        f.write({"garbage": "{", "a list": "[]",
+                                 "another base": json.dumps(dict(record, base="0" * 40))}[damage])
+                self.assertEqual(self.run_to_end()[0], 0)
+                self.assertEqual(self.record(), record)
+                self.assertEqual(self.readme(), "swift\none two\n")
+                self.assertEqual(real_git("rev-list", "--count", record["base"] + "..HEAD", cwd=self.copy), "2")
+
+    def test_what_a_start_that_was_cut_off_left_is_cleared(self):
+        os.makedirs(os.path.join(self.root, "swift-nashi.new", "half"))
+        self.assertEqual(self.run_to_end()[0], 0)
+        self.assertFalse(os.path.exists(os.path.join(self.root, "swift-nashi.new")))
+        self.assertEqual(self.readme(), "swift\none two\n")
+        # Cut off inside `git am`: the second patch of this series stops it, and the state is left behind.
+        os.unlink(os.path.join(self.copy, ".git", "nashi-series.json"))
+        real_git("checkout", "-q", "--detach", self.record_base(), cwd=self.copy)
+        stopped = subprocess.run((REAL_GIT, "-c", "user.name=t", "-c", "user.email=t@example.invalid", "am", "-q",
+                                  self.pool["two"][0], self.pool["solo"][0]), cwd=self.copy, capture_output=True)
+        self.assertNotEqual(stopped.returncode, 0)
+        self.assertTrue(os.path.exists(os.path.join(self.copy, ".git", "rebase-apply")))
+        self.assertEqual(self.run_to_end()[0], 0)
+        self.assertFalse(os.path.exists(os.path.join(self.copy, ".git", "rebase-apply")))
+        self.assertEqual(self.readme(), "swift\none two\n")
+        self.assertEqual(len(self.record()["patches"]), 2)
+
+    def record_base(self):
+        return real_git("rev-parse", "HEAD", cwd=os.path.join(self.root, "swift"))
+
+    def test_a_copy_path_that_is_no_directory_is_refused(self):
+        for make in ("file", "link", "dangling", "fifo"):
+            for name in ("swift-nashi", "swift-nashi.new"):
+                with self.subTest(make=make, name=name):
+                    path = os.path.join(self.root, name)
+                    elsewhere = os.path.join(self.dir, "elsewhere-%s-%s" % (make, name))
+                    if make == "file":
+                        open(path, "w").close()
+                    elif make == "link":
+                        os.mkdir(elsewhere)
+                        os.symlink(elsewhere, path)
+                    elif make == "dangling":
+                        os.symlink(elsewhere, path)
+                    else:
+                        os.mkfifo(path)
+                    self.assertIn("%s is not a directory; move it away" % path, self.refused())
+                    self.assertTrue(os.path.lexists(path))
+                    if make == "link":
+                        self.assertEqual(os.listdir(elsewhere), [])
+                    os.unlink(path)
+
+    def test_a_copy_of_another_pin_is_refused(self):
+        other = os.path.join(self.dir, "other")
+        os.mkdir(other)
+        real_git("init", "-q", other)
+        with open(os.path.join(other, "README"), "w") as f:
+            f.write("another history\n")
+        real_git("add", "README", cwd=other)
+        real_git("commit", "-q", "-m", "other", cwd=other)
+        os.rename(other, self.copy)
+        self.assertIn("was made from another pin and lacks commit %s" % self.record_base(), self.refused())
+        self.assertEqual(self.readme(), "another history\n")
+
+    def test_a_patch_directory_that_is_not_one_series_per_repository_is_refused(self):
+        first, second = self.pool["two"]
+        one, two = os.path.basename(first), os.path.basename(second)
+
+        def missing(swift):
+            shutil.rmtree(self.series)
+
+        def no_series(swift):
+            os.rmdir(swift)
+
+        def empty(swift):
+            pass
+
+        def a_file(swift):
+            os.rmdir(swift)
+            open(swift, "w").close()
+
+        def linked_series(swift):
+            os.rmdir(swift)
+            os.symlink(os.path.join(self.patches, "swift"), swift)
+
+        def linked_directory(swift):
+            shutil.rmtree(self.series)
+            os.symlink(self.patches, self.series)
+
+        def other_repository(swift):
+            self.fill(swift, first, second)
+            os.mkdir(os.path.join(self.series, "llvm-project"))
+
+        def stray_file(swift):
+            self.fill(swift, first, second)
+            open(os.path.join(self.series, "README.md"), "w").close()
+
+        def hidden_top(swift):
+            self.fill(swift, first, second)
+            open(os.path.join(self.series, ".hidden"), "w").close()
+
+        def other_case(swift):
+            os.rename(swift, os.path.join(self.series, "Swift"))
+
+        def hidden(swift):
+            self.fill(swift, first, second)
+            open(os.path.join(swift, ".0003-hidden.patch"), "w").close()
+
+        def not_a_patch_name(swift):
+            self.fill(swift, first, second)
+            open(os.path.join(swift, "notes.txt"), "w").close()
+
+        def suffix_case(swift):
+            self.fill(swift, first)
+            shutil.copy(second, os.path.join(swift, two[:-len(".patch")] + ".PATCH"))
+
+        def gap(swift):
+            self.fill(swift, first)
+            shutil.copy(second, os.path.join(swift, "0003" + two[4:]))
+
+        def from_two(swift):
+            shutil.copy(second, os.path.join(swift, two))
+
+        def twice(swift):
+            self.fill(swift, first, second)
+            shutil.copy(first, os.path.join(swift, "0001-again.patch"))
+
+        def short_number(swift):
+            shutil.copy(self.pool["solo"][0], os.path.join(swift, "1-solo.patch"))
+
+        def link(swift):
+            self.fill(swift, first)
+            os.symlink(second, os.path.join(swift, two))
+
+        def fifo(swift):
+            self.fill(swift, first)
+            os.mkfifo(os.path.join(swift, two))
+
+        def directory(swift):
+            self.fill(swift, first)
+            os.mkdir(os.path.join(swift, two))
+
+        def too_large(swift):
+            self.fill(swift, first)
+            with open(second) as f, open(os.path.join(swift, two), "w") as out:
+                out.write(f.read() + " \n" * (1 << 19) + " ")
+
+        def not_a_mail(swift):
+            self.fill(swift, first)
+            with open(os.path.join(swift, two), "w") as f:
+                f.write(real_git("diff", self.record_base(), cwd=self.template + "/swift") or "diff --git a/README b/README\n")
+
+        def wrong_place(swift):
+            shutil.copy(second, os.path.join(swift, one))
+            shutil.copy(first, os.path.join(swift, two))
+
+        def wrong_count(swift):
+            self.fill(swift, *self.pool["three"][:2])
+
+        def bare_subject_in_a_series(swift):
+            self.fill(swift, first)
+            shutil.copy(self.pool["solo"][0], os.path.join(swift, "0002-solo.patch"))
+
+        def no_message(swift):
+            with open(self.pool["solo"][0]) as f:
+                text = f.read()
+            self.assertIn("\n\nThe one purpose of this change.\n", text)
+            with open(os.path.join(swift, "0001-solo.patch"), "w") as f:
+                f.write(text.replace("\n\nThe one purpose of this change.\n", "\n\n"))
+
+        def no_change(swift):
+            with open(self.pool["solo"][0]) as f:
+                text = f.read()
+            with open(os.path.join(swift, "0001-solo.patch"), "w") as f:
+                f.write(text[:text.index("\ndiff --git ")] + "\n")
+
+        def empty_file(swift):
+            open(os.path.join(swift, "0001-empty.patch"), "w").close()
+
+        cases = ((missing, "there is no patch directory at"), (no_series, "there is no patch series of swift at"),
+                 (empty, "holds no patch"), (a_file, "is not a directory"), (linked_series, "is not a directory"),
+                 (linked_directory, "is not a directory"), (other_repository, "llvm-project: only the patches of swift can be built"),
+                 (stray_file, "README.md: only the patches of swift can be built"),
+                 (hidden_top, ".hidden: only the patches of swift can be built"), (other_case, "Swift: only the patches of swift can be built"),
+                 (hidden, ".0003-hidden.patch is not named like a patch"), (not_a_patch_name, "notes.txt is not named like a patch"),
+                 (suffix_case, ".PATCH is not named like a patch"), (gap, "this is number 2 in order"),
+                 (from_two, "this is number 1 in order"), (twice, "this is number 2 in order"),
+                 (short_number, "1-solo.patch is not named like a patch"), (link, "is not a regular file"),
+                 (fifo, "is not a regular file"), (directory, "is not a regular file"), (too_large, "is larger than 1048576 bytes"),
+                 (not_a_mail, "is not a `git format-patch` file"), (wrong_place, "the subject says patch 2 of 2, and the file is number 1 of 2"),
+                 (wrong_count, "the subject says patch 1 of 3, and the file is number 1 of 2"),
+                 (bare_subject_in_a_series, "the subject says patch 1 of 1, and the file is number 2 of 2"),
+                 (no_message, "the message says nothing after its subject"), (no_change, "changes no file"),
+                 (empty_file, "is not a `git format-patch` file"))
+        for damage, message in cases:
+            with self.subTest(damage=damage.__name__):
+                damage(self.use())
+                self.assertIn(message, self.refused())
+                self.assertFalse(os.path.exists(self.copy), "sources were prepared from a series that was refused")
+                self.assertFalse(os.path.exists(self.build))
+
+    def fill(self, swift, *paths):
+        for path in paths:
+            shutil.copy(path, swift)
+
+    def test_a_patch_that_is_exactly_the_largest_size_is_read(self):
+        first, second = self.pool["two"]
+        swift = self.use(first)
+        with open(second) as f:
+            text = f.read()
+        with open(os.path.join(swift, os.path.basename(second)), "w") as f:
+            f.write(text + " " * ((1 << 20) - len(text.encode())))
+        self.assertEqual(os.path.getsize(os.path.join(swift, os.path.basename(second))), 1 << 20)
+        self.assertEqual(self.run_to_end()[0], 0)
+
+    def test_a_swift_build_tree_configured_from_another_source_is_removed(self):
+        tree = os.path.join(self.build, "nashi", "swift-linux-" + platform.machine())
+        llvm = os.path.join(self.build, "nashi", "llvm-linux-" + platform.machine())
+        for home, kept in ((os.path.join(self.root, "swift"), False), (self.copy, True), (None, False)):
+            with self.subTest(home=home):
+                for directory in (tree, llvm):
+                    shutil.rmtree(directory, ignore_errors=True)
+                    os.makedirs(directory)
+                    with open(os.path.join(directory, "CMakeCache.txt"), "w") as f:
+                        f.write("# cache\nOTHER:STRING=x\n" + ("CMAKE_HOME_DIRECTORY:INTERNAL=%s\n" % home if home else ""))
+                    open(os.path.join(directory, "built-before"), "w").close()
+                lines = len(self.log_lines()) - 1 if os.path.exists(self.log) else 0
+                self.assertEqual(self.run_to_end()[0], 0)
+                self.assertEqual(os.path.exists(os.path.join(tree, "built-before")), kept)
+                self.assertTrue(os.path.exists(os.path.join(llvm, "built-before")))
+                said = [l for l in self.log_lines()[lines:] if l.startswith("toolchain/build: removing ")]
+                self.assertEqual(len(said), 0 if kept else 1, said)
+                if not kept:
+                    self.assertIn("removing %s: it was configured from %s, and swift is now built from %s"
+                                  % (tree, home or "no one source directory", self.copy), said[0])
+                    self.assertLess(self.log_lines().index(said[0]),
+                                    [i for i, l in enumerate(self.log_lines()) if l.startswith("toolchain/build: start ")][-1])
+
+    def test_a_swift_build_tree_that_is_no_directory_ends_the_job_with_exit_1(self):
+        tree = os.path.join(self.build, "nashi", "swift-linux-" + platform.machine())
+        os.makedirs(os.path.dirname(tree))
+        elsewhere = os.path.join(self.dir, "elsewhere")
+        os.mkdir(elsewhere)
+        os.symlink(elsewhere, tree)
+        self.start()
+        code, line = self.finish()
+        status, size, text = self.exit_line()
+        self.assertEqual((code, status, text), (1, 1, "%s is not a directory; move it away" % tree))
+        self.assertEqual(self.calls(), [])
+        self.assertEqual(os.listdir(elsewhere), [])
+
+    def test_the_built_record_names_the_series_of_the_compiler_at_hand_or_is_absent(self):
+        built = os.path.join(self.build, "nashi-built.json")
+        self.assertEqual(self.run_to_end()[0], 0)
+        with open(built) as f:
+            self.assertEqual(json.load(f), {"schema": 1, "sources": {"swift": self.record()}, "compiler": os.path.join(
+                self.build, "nashi", "swift-linux-" + platform.machine(), "bin", "swiftc")})
+        for plan in ({"exit": 3}, {"swiftc": "fails"}, {"swiftc": "wrong"}):
+            with self.subTest(plan=plan):
+                self.assertEqual(self.run_to_end()[0], 0)
+                self.assertTrue(os.path.exists(built))
+                self.assertEqual(self.run_to_end(**plan)[0], 1)
+                self.assertFalse(os.path.exists(built), "a failed job left the record of an earlier compiler")
+        self.use(*self.pool["solo"])
+        self.assertEqual(self.run_to_end()[0], 0)
+        with open(built) as f:
+            self.assertEqual([p["name"] for p in json.load(f)["sources"]["swift"]["patches"]],
+                             [os.path.basename(self.pool["solo"][0])])
+
+    def test_the_built_record_is_gone_while_a_job_runs(self):
+        built = os.path.join(self.build, "nashi-built.json")
+        self.assertEqual(self.run_to_end()[0], 0)
+        os.unlink(os.path.join(self.build, "nashi", "step-1"))
+        self.put("gate-1")
+        self.start()
+        self.waiting(1)
+        self.assertFalse(os.path.exists(built))
+        os.unlink(os.path.join(self.standin, "gate-1"))
+        self.assertEqual(self.finish()[0], 0)
+        self.assertTrue(os.path.exists(built))
+
+    def test_the_users_git_configuration_and_environment_do_not_reach_the_copy(self):
+        home = os.path.join(self.dir, "home")
+        os.mkdir(home)
+        with open(os.path.join(home, ".gitconfig"), "w") as f:
+            f.write("[core]\n\tautocrlf = true\n\thooksPath = %s\n[user]\n\tname = Somebody\n\temail = s@example.invalid\n"
+                    "[commit]\n\tgpgsign = true\n" % os.path.join(self.dir, "no-hooks"))
+        self.assertEqual(self.run_to_end()[0], 0)
+        plain = self.record()["head"]
+        shutil.rmtree(self.copy)
+        self.env = dict(self.env, HOME=home, GIT_COMMITTER_NAME="Other", GIT_COMMITTER_DATE="2001-01-01T00:00:00Z",
+                        GIT_DIR=os.path.join(self.dir, "nowhere"), GIT_WORK_TREE=self.dir)
+        self.assertEqual(self.run_to_end()[0], 0)
+        self.assertEqual(self.record()["head"], plain)
+        self.assertEqual(self.readme(), "swift\none two\n")
+
+    def test_the_real_series_is_well_formed(self):
+        series = TOOL_MODULE.series(os.path.join(ROOT, "toolchain", "patches"))
+        self.assertEqual(sorted(series), ["swift"])
+        self.assertTrue(series["swift"])
+        for name, path, digest in series["swift"]:
+            self.assertEqual(os.path.dirname(path), os.path.join(ROOT, "toolchain", "patches", "swift"))
+            self.assertEqual(digest, self.digest(path))
+
+
+def load_tests(loader, tests, pattern):
+    """`make check` runs this file: the tests of the compiler's target come with it."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import test_target
+    tests.addTests(loader.loadTestsFromModule(test_target))
+    return tests
 
 
 if __name__ == "__main__":

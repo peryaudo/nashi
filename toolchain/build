@@ -1,23 +1,58 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Build swiftc and the standard library from the pinned checkout, for the Linux host (PROMPT.md §6.1).
+"""Build Nashi's swiftc and the standard library of the Linux host from the pinned checkout and the
+patch series (PROMPT.md §6.1).
 
-    toolchain/build [--jobs <n>] [--pins <file>]   start the build as a background job
+    toolchain/build [--jobs <n>] [--pins <file>] [--patches <dir>]   start the build as a background job
     toolchain/build --status                       say what the last job did, or that one is running
 
 The sources are the checkout of toolchain/fetch in $NASHI_TOOLCHAIN_DIR (default
-~/.cache/nashi-toolchain), which must be exactly at its pins: this tool applies no patch. The
-build tree is $NASHI_TOOLCHAIN_DIR/build, shared by main and every shard and never in git. The
-build is upstream's own `swift/utils/build-script`, run with the options of `build_command` below;
-the compiler it leaves is
+~/.cache/nashi-toolchain), which must be exactly at its pins and is never written to, and the
+patch series in toolchain/patches (`--patches` names another directory). The build tree is
+$NASHI_TOOLCHAIN_DIR/build, shared by main and every shard and never in git. The build is
+upstream's own `utils/build-script` of the patched copy of swift, run with the options of
+`build_command` below; the compiler it leaves is
 
     $NASHI_TOOLCHAIN_DIR/build/nashi/swift-linux-<arch>/bin/swiftc
+
+The patch series
+----------------
+toolchain/patches/<repository>/ holds the patches of one pinned repository as `git format-patch`
+files, `<nnnn>-<words>.patch`, numbered from 0001 without a gap. Each is a mail whose subject
+carries its number and the length of the series (`[PATCH 2/3]`) and whose message says, after
+the subject, what the one change is for. Only the repositories of PATCHED can be built patched,
+and each of them needs at least one patch. Anything else in the directory is refused: a missing
+directory, another name, a link, a FIFO, a directory in a file's place, a hidden file, a number
+that is missing or used twice, a suffix in another case, a file over PATCH_BYTES.
+
+The checkout stays at its pins. A patched repository is built from a copy beside it,
+$NASHI_TOOLCHAIN_DIR/<repository>-nashi: a clone of the checkout at the pinned commit with the
+series applied in order by `git am`. The copy's `.git/nashi-series.json` (schema 1) records the
+pinned commit, the name and SHA-256 of every patch, and the commit the series ends at. At a start:
+
+- no copy: it is made;
+- a copy whose record is the series at hand, at that commit and without a changed or untracked
+  file: it is used as it is, so the build continues where it was;
+- a copy with another record or none (the series changed, or an earlier start was cut off): it is
+  taken back to the pinned commit and the series is applied again; files the change does not
+  touch keep their times, so only what depends on them is built again;
+- a copy with a changed or untracked file, one whose commit is not the recorded one, one that
+  lacks the pinned commit, or a path that is no directory: refused, and left as it is.
+
+A patch that does not apply is a refusal that names it; the copy is then left at the last patch
+that applied, without a record. A build tree of swift that was configured from another source
+directory is removed by the job before the build, which the log says.
+
+$NASHI_TOOLCHAIN_DIR/build/nashi-built.json (schema 1: `compiler`, and `sources` with the record
+of every patched repository) is written when a job ends with status 0 and removed when a job
+begins, so it names the series the compiler at hand was built from, or is absent.
 
 Starting
 --------
 Before anything is started the tool checks, and refuses (exit 1) when one does not hold:
 
 - `toolchain/fetch --check` passes (every pinned repository present, at its pin, unchanged);
+- the patch series is well formed, and, once the lock is held, it applies to the copy;
 - cmake, ninja, clang, clang++ and swiftc are on PATH (the compiler's own Swift sources are built
   with the official toolchain; `. harness/env.sh` puts it there);
 - clang compiles and links a program against libuuid, which Swift's configuration requires
@@ -69,6 +104,8 @@ Exit status: 0; 1 for a refusal or a failed check; 2 for a wrong command line or
 """
 import errno
 import fcntl
+import hashlib
+import json
 import os
 import platform
 import re
@@ -90,6 +127,18 @@ SUBDIR = "nashi"
 LOG_NAME = "nashi-build.log"
 LOCK_NAME = "nashi-build.lock"
 HELLO_NAME = "nashi-hello"
+BUILT_NAME = "nashi-built.json"
+PATCHES = os.path.join(HERE, "patches")
+PATCHED = ("swift",)  # the repositories that can be built from a patched copy
+COPY_SUFFIX = "-nashi"
+SERIES_NAME = "nashi-series.json"  # in the copy's .git
+PATCH_NAME = re.compile(r"([0-9]{4})-[A-Za-z0-9._-]+\.patch\Z")
+PATCH_BYTES = 1 << 20
+PATCH_FROM = re.compile(rb"From [0-9a-f]{40} Mon Sep 17 00:00:00 2001\n")
+PATCH_SUBJECT = re.compile(rb"^Subject: \[PATCH(?: ([0-9]+)/([0-9]+))?\] \S", re.M)
+GIT_SECONDS = 600
+GIT_IDENTITY = {"GIT_COMMITTER_NAME": "Nashi", "GIT_COMMITTER_EMAIL": "nashi@example.invalid",
+                "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1", "GIT_TERMINAL_PROMPT": "0"}
 HOST_TOOLS = ("cmake", "ninja", "clang", "clang++", "swiftc")
 # What Swift's configuration requires of the host (swift/lib/Basic: find_package(UUID REQUIRED)).
 UUID_PROGRAM = "#include <uuid/uuid.h>\nint main(void) { uuid_t u; uuid_generate(u); return 0; }\n"
@@ -285,6 +334,175 @@ def check_libuuid():
                      % (CMAKE_INCLUDE, CMAKE_LIBRARY, run.returncode, ": " + said[0].strip() if said else ""))
 
 
+# ---------------------------------------------------------------------------------- the series
+
+def series(directory):
+    """The patches of `directory` per repository of PATCHED, in order: {repository: [(name, path, sha256)]}."""
+    def entries(path, what):
+        mode = kind(path)
+        if mode is None:
+            raise Failed("there is no %s at %s" % (what, path))
+        if not stat.S_ISDIR(mode):
+            raise Failed("%s is not a directory: the %s must be one" % (path, what))
+        try:
+            return sorted(os.listdir(path))
+        except OSError as error:
+            raise Cannot("cannot list %s: %s" % (path, error))
+
+    names = entries(directory, "patch directory")
+    for name in names:
+        if name not in PATCHED:
+            raise Failed("%s: only the patches of %s can be built, each in a directory of that name"
+                         % (os.path.join(directory, name), " and ".join(PATCHED)))
+    result = {}
+    for repository in PATCHED:
+        patches = []
+        for name in entries(os.path.join(directory, repository), "patch series of %s" % repository):
+            path = os.path.join(directory, repository, name)
+            match = PATCH_NAME.match(name)
+            if match is None:
+                raise Failed("%s is not named like a patch (<nnnn>-<words>.patch)" % path)
+            if int(match.group(1)) != len(patches) + 1:
+                raise Failed("%s: the patches must be numbered from 0001 without a gap or a number used twice; "
+                             "this is number %d in order" % (path, len(patches) + 1))
+            try:
+                fd = open_regular(path, os.O_RDONLY)
+                with os.fdopen(fd, "rb") as f:
+                    content = f.read(PATCH_BYTES + 1)
+            except OSError as error:
+                raise Cannot("cannot read %s: %s" % (path, error))
+            if len(content) > PATCH_BYTES:
+                raise Failed("%s is larger than %d bytes" % (path, PATCH_BYTES))
+            patches.append((name, path, content))
+        if not patches:
+            raise Failed("%s holds no patch" % os.path.join(directory, repository))
+        for number, (name, path, content) in enumerate(patches, 1):
+            check_mail(path, content, number, len(patches))
+        result[repository] = [(name, path, hashlib.sha256(content).hexdigest()) for name, path, content in patches]
+    return result
+
+
+def check_mail(path, content, number, count):
+    """Fail unless `content` is a `git format-patch` mail that carries its place in the series and a message."""
+    head, mark, rest = content.partition(b"\n\n")
+    subject = PATCH_SUBJECT.search(head)
+    if not PATCH_FROM.match(head) or subject is None or not mark:
+        raise Failed("%s is not a `git format-patch` file (a mail that begins with `From <commit> Mon Sep 17 "
+                     "00:00:00 2001` and has a subject `[PATCH n/m] ...`)" % path)
+    stated = (int(subject.group(1)), int(subject.group(2))) if subject.group(1) else (1, 1)
+    if stated != (number, count):
+        raise Failed("%s: the subject says patch %d of %d, and the file is number %d of %d"
+                     % (path, stated[0], stated[1], number, count))
+    message, mark, diff = rest.partition(b"\ndiff --git ")
+    if not mark:
+        raise Failed("%s changes no file" % path)
+    said = message.split(b"\n")
+    if b"---" in said:  # what follows this line is the list of changed files, not the message
+        said = said[:said.index(b"---")]
+    if not [line for line in said if line.strip()]:
+        raise Failed("%s: the message says nothing after its subject; it must say what the one change is for" % path)
+
+
+def git(where, *args, check=True):
+    """Run git in the directory `where`, apart from the user's configuration; the finished process."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    env.update(GIT_IDENTITY, LC_ALL="C")
+    argv = ("git", "-c", "core.hooksPath=" + os.devnull, "-c", "commit.gpgsign=false", "-c", "advice.detachedHead=false",
+            "-c", "core.autocrlf=false", "-c", "core.fsmonitor=false") + args
+    try:
+        run = subprocess.run(argv, cwd=where, env=env, stdin=subprocess.DEVNULL, capture_output=True, timeout=GIT_SECONDS)
+    except subprocess.TimeoutExpired:
+        raise Cannot("cannot prepare the sources: git %s did not end within %d s" % (args[0], GIT_SECONDS))
+    except OSError as error:
+        raise Cannot("cannot run git: %s" % error)
+    if check and run.returncode != 0:
+        raise Cannot("cannot prepare the sources: git %s in %s exited with status %d%s"
+                     % (args[0], where, run.returncode, last_line(run.stderr)))
+    return run
+
+
+def last_line(output):
+    lines = output.decode("utf-8", "replace").strip().splitlines()
+    return ": " + lines[-1].strip() if lines else ""
+
+
+def why(output):
+    """The line of git's output that says why a patch did not apply."""
+    lines = [line.strip() for line in output.decode("utf-8", "replace").splitlines()]
+    said = [line for line in lines if line.startswith("error:")]
+    return ": " + said[0] if said else last_line(output)
+
+
+def copy_path(root, repository):
+    return os.path.join(root, repository + COPY_SUFFIX)
+
+
+def read_record(path):
+    """The record of a copy, or None when there is none that can be read as one."""
+    try:
+        with os.fdopen(open_regular(path, os.O_RDONLY), "rb") as f:
+            record = json.loads(f.read(PATCH_BYTES).decode("utf-8"))
+    except (OSError, ValueError, Failed):
+        return None
+    return record if isinstance(record, dict) else None
+
+
+def write_json(path, value):
+    with open(path + ".new", "w") as f:
+        json.dump(value, f, indent=1, sort_keys=True)
+        f.write("\n")
+    os.replace(path + ".new", path)
+
+
+def prepare_copy(root, repository, patches):
+    """Make $NASHI_TOOLCHAIN_DIR/<repository>-nashi the pinned commit with `patches` applied; its record."""
+    checkout, copy = os.path.join(root, repository), copy_path(root, repository)
+    base = git(checkout, "rev-parse", "--verify", "HEAD^{commit}").stdout.decode().strip()
+    wanted = {"schema": 1, "repository": repository, "base": base,
+              "patches": [{"name": name, "sha256": digest} for name, path, digest in patches]}
+    mode = kind(copy)
+    if mode is not None and not stat.S_ISDIR(mode):
+        raise Failed("%s is not a directory; move it away" % copy)
+    if mode is None:
+        fresh = copy + ".new"
+        if os.path.islink(fresh) or (os.path.lexists(fresh) and not os.path.isdir(fresh)):
+            raise Failed("%s is not a directory; move it away" % fresh)
+        if os.path.lexists(fresh):
+            shutil.rmtree(fresh)  # what a start that was cut off left of its clone
+        git(root, "clone", "--quiet", "--no-hardlinks", checkout, fresh)
+        os.rename(fresh, copy)
+    stamp = os.path.join(copy, ".git", SERIES_NAME)
+    record = read_record(stamp)
+    head = git(copy, "rev-parse", "--verify", "HEAD^{commit}").stdout.decode().strip()
+    if os.path.lexists(os.path.join(copy, ".git", "rebase-apply")):
+        git(copy, "am", "--abort")  # an earlier start was cut off inside `git am`
+        record = None
+    dirty = [entry for entry in git(copy, "status", "--porcelain=v1", "-z", "--untracked-files=all").stdout.split(b"\0") if entry]
+    if dirty:
+        raise Failed("%s has %d changed or untracked path%s that the patch series did not make (%s); undo them or "
+                     "move the directory away" % (copy, len(dirty), "" if len(dirty) == 1 else "s",
+                                                  dirty[0].decode("utf-8", "replace").strip()))
+    if record is not None and {key: record.get(key) for key in wanted} == wanted:
+        if record.get("head") != head:
+            raise Failed("%s is at commit %s, not at %s where its patch series ends; move the directory away"
+                         % (copy, head, record.get("head")))
+        return record
+    if git(copy, "cat-file", "-e", base + "^{commit}", check=False).returncode != 0:
+        raise Failed("%s was made from another pin and lacks commit %s; move the directory away" % (copy, base))
+    if os.path.lexists(stamp):
+        os.unlink(stamp)
+    git(copy, "checkout", "--quiet", "--force", "--detach", base)
+    for name, path, digest in patches:
+        run = git(copy, "am", "--quiet", "--committer-date-is-author-date", "--no-3way", path, check=False)
+        if run.returncode != 0:
+            git(copy, "am", "--abort", check=False)
+            raise Failed("the patch %s does not apply to %s at %s (git am exited with status %d%s)"
+                         % (path, repository, base, run.returncode, why(run.stderr + b"\n" + run.stdout)))
+    record = dict(wanted, head=git(copy, "rev-parse", "--verify", "HEAD^{commit}").stdout.decode().strip())
+    write_json(stamp, record)
+    return record
+
+
 def compiler_path(build):
     return os.path.join(build, SUBDIR, "swift-linux-%s" % platform.machine(), "bin", "swiftc")
 
@@ -292,7 +510,7 @@ def compiler_path(build):
 def build_command(root, jobs):
     """Upstream's build script, for swiftc and the standard library of the host and nothing else."""
     return [
-        os.path.join(root, "swift", "utils", "build-script"),
+        os.path.join(copy_path(root, "swift"), "utils", "build-script"),
         "--release", "--assertions", "--no-swift-stdlib-assertions", "--swift-enable-ast-verifier=0",
         "--build-subdir", SUBDIR,
         "--jobs", str(jobs),
@@ -308,6 +526,8 @@ def build_command(root, jobs):
 def build_environment(root, build, jobs):
     env = dict(os.environ)
     env.update(SWIFT_SOURCE_ROOT=root, SWIFT_BUILD_ROOT=build,
+               # The build script takes swift from the directory of this name below the source root.
+               SWIFT_REPO_NAME=os.path.basename(copy_path(root, "swift")),
                # Nothing may be written into the checkout: it must stay at its pins.
                PYTHONDONTWRITEBYTECODE="1",
                NASHI_MEM_MAX="%dK" % (max(memory_bytes() - RESERVED_BYTES, GIB) // 1024),
@@ -318,8 +538,9 @@ def build_environment(root, build, jobs):
 # ------------------------------------------------------------------------------------ the job
 
 class Job:
-    def __init__(self, root, build, log, lock, jobs):
+    def __init__(self, root, build, log, lock, jobs, sources):
         self.root, self.build, self.log, self.lock, self.jobs = root, build, log, lock, jobs
+        self.sources = sources
         self.started = time.monotonic()
         self.signal = None
 
@@ -349,6 +570,24 @@ class Job:
                     except ProcessLookupError:
                         return
                     time.sleep(0.1)
+
+    def retire(self):
+        """Remove the build tree of swift when it was configured from another source directory."""
+        tree = os.path.join(self.build, SUBDIR, "swift-linux-%s" % platform.machine())
+        cache, source = os.path.join(tree, "CMakeCache.txt"), copy_path(self.root, "swift")
+        if os.path.islink(tree) or (os.path.lexists(tree) and not os.path.isdir(tree)):
+            raise Failed("%s is not a directory; move it away" % tree)
+        try:
+            with os.fdopen(open_regular(cache, os.O_RDONLY), "r", errors="replace") as f:
+                homes = [line.split("=", 1)[1].strip() for line in f if line.startswith("CMAKE_HOME_DIRECTORY:INTERNAL=")]
+        except FileNotFoundError:
+            return
+        except OSError as error:
+            raise Cannot("cannot read %s: %s" % (cache, error))
+        if homes != [source]:
+            self.say("toolchain/build: removing %s: it was configured from %s, and swift is now built from %s"
+                     % (tree, homes[0] if len(homes) == 1 else "no one source directory", source))
+            shutil.rmtree(tree)
 
     def run_build(self):
         """Run the build to its end; the text of a failure, or None."""
@@ -417,13 +656,21 @@ class Job:
         return None
 
     def main(self):
+        built = os.path.join(self.build, BUILT_NAME)
         try:
+            if os.path.lexists(built):
+                os.unlink(built)  # from here on the compiler in the tree is not the one it names
+            self.retire()
             failure = self.run_build()
             if failure is None and self.signal is not None:
                 failure = "stopped by signal %d; run toolchain/build again to continue" % self.signal
             if failure is None:
                 failure = self.hello()
+            if failure is None:
+                write_json(built, {"schema": 1, "compiler": compiler_path(self.build), "sources": self.sources})
             status, text = (1, failure) if failure else (0, "built %s; the hello-world ran" % compiler_path(self.build))
+        except Failed as error:
+            status, text = 1, str(error)
         except Cannot as error:
             status, text = 3, str(error)
         except Exception as error:  # the machinery itself failed: never a verdict (R54)
@@ -483,6 +730,7 @@ def start(options):
     missing = [tool for tool in HOST_TOOLS if shutil.which(tool) is None]
     if missing:
         raise Failed("not on PATH: %s (the official toolchain is put there by `. harness/env.sh`)" % ", ".join(missing))
+    patches = series(options["patches"] if options["patches"] is not None else PATCHES)
     check_libuuid()
     jobs = options["jobs"] if options["jobs"] is not None else default_jobs()
     if jobs > cores():
@@ -501,10 +749,11 @@ def start(options):
     if not take_lock(lock):
         raise Failed("a build is already running in %s (pid %s); see toolchain/build --status" % (build, lock_pid(lock)))
     os.ftruncate(lock, 0)  # the pid of the last job is not the pid of this one
+    sources = {repository: prepare_copy(root, repository, patches[repository]) for repository in PATCHED}
     log_path = os.path.join(build, LOG_NAME)
     log = open_regular(log_path, os.O_RDWR | os.O_CREAT | os.O_APPEND)
     os.set_blocking(log, True)
-    pid = detach(Job(root, build, log, lock, jobs))
+    pid = detach(Job(root, build, log, lock, jobs, sources))
     print("toolchain/build: started, pid %d, %d compile jobs; log %s" % (pid, jobs, log_path))
     return 0
 
@@ -537,13 +786,13 @@ def status(options):
 
 
 def parse(argv):
-    options = {"status": False, "jobs": None, "pins": None}
+    options = {"status": False, "jobs": None, "pins": None, "patches": None}
     args = list(argv)
     while args:
         arg = args.pop(0)
         if arg == "--status":
             options["status"] = True
-        elif arg in ("--jobs", "--pins"):
+        elif arg in ("--jobs", "--pins", "--patches"):
             if not args:
                 raise Usage("%s needs a value" % arg)
             options[arg[2:]] = args.pop(0)
@@ -552,7 +801,7 @@ def parse(argv):
             raise SystemExit(0)
         else:
             raise Usage("unknown argument %s" % arg)
-    if options["status"] and (options["jobs"] is not None or options["pins"] is not None):
+    if options["status"] and not (options["jobs"] is options["pins"] is options["patches"] is None):
         raise Usage("--status takes no other option")
     if options["jobs"] is not None:
         if not re.match(r"[1-9][0-9]{0,3}\Z", options["jobs"]):
