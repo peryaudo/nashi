@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "tests": [
+    {
+      "id": 1,
+      "name": "selector-perform",
+      "dir": "1-selector-perform",
+      "module": "SelectorPerform",
+      "swift": ["main.swift"],
+      "expected": "expected.txt"
+    },
+    {
+      "id": 2,
+      "name": "objc-interop",
+      "dir": "2-objc-interop",
+      "module": "Interop",
+      "swift": ["main.swift", "SwiftDoubler.swift"],
+      "objc": ["NAObjCCounter.m"],
+      "headers": ["NAObjCCounter.h", "Bridging.h"],
+      "bridging_header": "Bridging.h",
+      "expected": "expected.txt"
+    },
+    {
+      "id": 3,
+      "name": "bridging",
+      "dir": "3-bridging",
+      "module": "Bridging",
+      "swift": ["main.swift"],
+      "expected": "expected.txt"
+    },
+    {
+      "id": 4,
+      "name": "ios-conditions",
+      "dir": "4-ios-conditions",
+      "module": "IOSConditions",
+      "swift": ["main.swift", "OSCondition.swift", "UIKitCondition.swift"],
+      "expected": "expected.txt"
+    },
+    {
+      "id": 5,
+      "name": "combine-piece",
+      "dir": "5-combine-piece",
+      "module": "CombinePiece",
+      "swift": ["main.swift", "MiniCombine.swift"],
+      "expected": "expected.txt"
+    }
+  ]
+}
