@@ -9,7 +9,7 @@
     {
       "key": "text",
       "kind": "value",
-      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<string>above</string>\n</array>\n</plist>\n"
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<array>\n\t\t<string>above</string>\n\t\t<integer>1</integer>\n\t</array>\n</array>\n</plist>\n"
     },
     {
       "key": "error",
@@ -24,5 +24,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b4dc1054a6ba2475e464ca282c9fa636869b5095cff57572f84b0400f900f83e"
+  "source_sha256": "c63170aad96999fe7f68d62ae93c7632c5f59e22686fc0893a05a2838b3a28f7"
 }
