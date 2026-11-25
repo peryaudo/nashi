@@ -127,6 +127,10 @@
   "fails": 0,
   "moved": 0
  },
+ "M1/quarantine-discard": {
+  "fails": 0,
+  "moved": 0
+ },
  "M1/ratchet-on-main": {
   "fails": 0,
   "moved": 0

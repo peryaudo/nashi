@@ -149,8 +149,8 @@
       "fail": 2,
       "no_golden": 0,
       "pass": 330,
-      "quarantined": 1,
-      "total": 333,
+      "quarantined": 0,
+      "total": 332,
       "trap": 0
      }
     },
@@ -274,8 +274,8 @@
    },
    "no_golden": 0,
    "pass": 6236,
-   "quarantined": 1,
-   "total": 6640,
+   "quarantined": 0,
+   "total": 6639,
    "trap": 0
   }
  },
@@ -283,8 +283,8 @@
   "fail": 403,
   "no_golden": 0,
   "pass": 6236,
-  "quarantined": 1,
-  "total": 6640,
+  "quarantined": 0,
+  "total": 6639,
   "trap": 0
  }
 }
