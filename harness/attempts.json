@@ -15,6 +15,10 @@
   "fails": 1,
   "moved": 0
  },
+ "Foundation/ISO8601DateFormatter": {
+  "fails": 0,
+  "moved": 0
+ },
  "Foundation/IndexSet": {
   "fails": 1,
   "moved": 0
@@ -32,6 +36,10 @@
   "moved": 0
  },
  "Foundation/NumberFormatter": {
+  "fails": 0,
+  "moved": 0
+ },
+ "Foundation/PropertyListEncoder": {
   "fails": 0,
   "moved": 0
  },
@@ -60,6 +68,10 @@
   "moved": 0
  },
  "M1/api-usage": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M1/area-loop-long-commands": {
   "fails": 0,
   "moved": 0
  },
@@ -120,6 +132,10 @@
   "moved": 0
  },
  "M1/rulebook-r53-step": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M1/runner-exclusion-reuse": {
   "fails": 0,
   "moved": 0
  },

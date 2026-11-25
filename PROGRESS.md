@@ -2,41 +2,33 @@
 
 Current milestone: M1 (judges and oracle infrastructure)
 Completed milestones: M0
-Last preflight: 2026-11-24
-Last updated: 2026-11-24 (cycle 14)
+Last preflight: 2026-11-25
+Last updated: 2026-11-25 (cycle 15)
 
 ## In progress
 
-- No workflow is running. `shard-0` is synced with main. It holds one unmerged unit,
-  `Foundation/DateFormatter` (one failure recorded, flag `sendback`): the gate answered NO_GOLDEN
-  because the oracle helper never committed the goldens the oracle wrote, and the workflow reverted
-  the unit. The supervisor put it back under its trailer with those goldens (`ca65f5c` in the
-  shard; no probe or golden edited; `7fdf964` and its exact revert pair off). It has NOT been
-  reviewed with its goldens: run `area-loop` on it, which finds the commits, skips spec and oracle,
-  and goes to review, fix, and merge. The 20 target-app clones (1.9 GB, gitignored) exist only
-  under `shard-0/apps/`.
+- No workflow is running. `shard-0` is synced with main and holds no unmerged unit. The 20
+  target-app clones (1.9 GB, gitignored) exist only under `shard-0/apps/`.
 
 ## Next three things
 
-0. First: `task-loop` on `M1/runner-exclusion-reuse` (top of the M1 backlog). The judges are now
-   too slow: `make check` on main takes 56 minutes, and the merge queue took 35, 44 and 68 minutes for
-   the last three areas, because every run finds the probes that do not compile again, a few per
-   failed build, and a filtered `tools/conform` builds the whole tree (6,925 probes). Until it
-   has merged, run `harness/merge-request` and `make check` in the background and wait; a helper
-   that waits in the foreground loses the unit after 600 s.
-1. M1 completion path: `area-loop` on `Foundation/DateFormatter` (see above), then
-   `ISO8601DateFormatter` and `PropertyListEncoder`; at most three areas in a run while the judges
-   are this slow. Then the completion check of CYCLE.md step 9: everything else holds on main
-   (judge verification (a), (b), (c) in `make check`; `area-loop` trialled; 5,574 public and
-   1,351 holdout probes, 5,276 public passing and listed by the ratchet; target-app clones;
-   `docs/api-usage.md`), then write the record and decompose M2.
-2. `task-loop` on `M1/area-loop-long-commands` (helpers wait for long judges; the oracle stage
-   checks that no golden is left uncommitted; R59-R61 in the spec author's prompt: holdout-only
-   behaviors were found in all five areas again).
+1. `task-loop` on `M1/quarantine-discard` (top of the M1 backlog, critical). It is the last open
+   M1 completion condition (ADR-0022): verification (a) in `make check` prints "does not hold"
+   while `Foundation/JSONEncoder/encode_struct_key_order_unsorted` is quarantined. After the
+   merge, run the new command on that probe, commit what it changed by explicit path, and
+   confirm that `make check` prints (a), (b) and (c) as holding.
+2. Then CYCLE.md step 9 in the same cycle: write the M1 completion record in `DECISIONS.md`
+   (everything else holds on main: `area-loop` trialled; fourteen Foundation areas, 6,640 public
+   and 1,638 holdout probes, 6,236 public passing and listed by the ratchet; target-app clones;
+   `docs/api-usage.md`), set the milestone lines here, run `tools/readme-status`, update
+   `README.md`, check the §3 rows (preflight on 2026-11-25: Xcode 26.3, iOS 26.2 and Swift 6.4.3
+   match the pins), and decompose M2 into `BACKLOG.md` under `## M2` with three small `trial`
+   items first (§4.6). Move the M1 rework lines that are still open under `## M2`, since
+   `tools/next-work` reads only the current milestone.
 3. Rework, one slot in three: `M1/implementer-commit-mark`, `M1/r2-exists-status`,
-   `M1/judge-hardening`. Open non-must-fix findings of `M1/check-probe-runs` are in
-   `harness/review-findings.jsonl` (a transient build failure can be cached as a probe's
-   build_error; the self-test guard keys on the default gateway and on any non-empty value).
+   `M1/judge-hardening`. `make check` takes about 19 minutes on an unchanged tree and about 58
+   after an area merge (new probes that do not compile are still found by failed builds, 32 of
+   them for 223 probes); run it and `harness/merge-request` in the background.
 
 ## How to resume
 
@@ -46,6 +38,19 @@ To stop cleanly, set `STOP_AFTER_MILESTONE` or `STOP_AFTER_DAYS` in `~/.nashi.en
 kill the `nashi-supervisor` window.
 
 ## Recently completed
+- 2026-11-25 (cycle 15, about 10.5 hours): three workflow runs, five units merged; `make check`
+  passed on main before the cycle, after the two tasks (19 minutes), and after the last merge
+  (58 minutes). `task-loop`: `M1/runner-exclusion-reuse` (7 findings, 3 must-fix; exclusions are
+  kept per probe, a filtered run still builds the whole tree, ADR-0022) and
+  `M1/area-loop-long-commands` (12, 3; helpers start long judges in the background). `area-loop`
+  on `Foundation/DateFormatter`, `ISO8601DateFormatter`, `PropertyListEncoder`: the first run
+  came back lost for all three (Claude Code refused the long-judge start command; fixed on main
+  by the overseeing session, `7ef4ee3`; nothing recorded), the second merged all three through
+  the baseline gate (43 findings, 10 must-fix). 106 more public probes fail on Linux
+  (DateFormatter 98, ISO8601DateFormatter 8): in `docs/known-gaps.md`, queued under `## M4`.
+  M1 is not recorded as complete: verification (a) does not hold while one probe is quarantined
+  (ADR-0022); queued `M1/quarantine-discard`.
+
 - 2026-11-24 (cycle 14, about 8 hours): two workflow runs, five units merged; `make check` passed
   on main before the cycle, after `M1/check-probe-runs`, after `Foundation/NumberFormatter`, and
   after the last merge (56 minutes). `task-loop`: `M1/check-probe-runs` (8 findings, 1 must-fix; the
