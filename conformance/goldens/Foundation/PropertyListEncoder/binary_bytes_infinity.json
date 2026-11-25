@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/binary_bytes_infinity",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": "62706c6973743030a101237ff0000000000000080a0000000000000101000000000000000200000000000000000000000000000013"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e82a60ab7517e7b99e91f6f43ebb821fe13ee82fb1082bfbd42e930f11c845f1"
+}

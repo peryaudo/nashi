@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/PropertyListEncoder/error_underlying_configuration_type",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "Unable to encode the given top-level value as a property list"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "underlying",
+      "kind": "value",
+      "value": "own"
+    },
+    {
+      "key": "ownCode",
+      "kind": "value",
+      "value": -6
+    },
+    {
+      "key": "underlying.debugDescription",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "underlying.path",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "underlying.hasUnderlyingError",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "underlying.cocoaCode",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4070de7fcf2971fe7440de3b1a2d857f4954ccc88844106fa02bc762f09121f2"
+}

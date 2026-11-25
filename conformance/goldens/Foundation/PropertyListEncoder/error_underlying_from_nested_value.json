@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/PropertyListEncoder/error_underlying_from_nested_value",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "Unable to encode the given top-level value as a property list"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "underlying",
+      "kind": "value",
+      "value": "own"
+    },
+    {
+      "key": "ownCode",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "underlying.debugDescription",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "underlying.path",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "underlying.hasUnderlyingError",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "underlying.cocoaCode",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66071395ea0d1f78556ad31f85d89b9130db3d3557022cc76fe3fc488a5830ca"
+}

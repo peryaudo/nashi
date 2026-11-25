@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/PropertyListEncoder/top_level_error_underlying_int",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "Unable to encode the given top-level value as a property list"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "underlying",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "ownCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "underlying.debugDescription",
+      "kind": "value",
+      "value": "Top-level Int encoded as number property list fragment."
+    },
+    {
+      "key": "underlying.path",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "underlying.hasUnderlyingError",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "underlying.cocoaCode",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b42b66a32bc52989a70a4a7b5492badfd02dcce2b99d6b3d4090e3f3f5c527f"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/nil_binary_bytes_other_element_type",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": "62706c6973743030a10155246e756c6c080a0000000000000101000000000000000200000000000000000000000000000010"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b08b296f7794a56cd150b3fcb52a8a19da6dfb4cd00bfc71a339bd42ba26b1ce"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyListEncoder/userinfo_assign_whole_other_dictionary",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "after"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d06adb3d1ae1d1b50fdcc54467f10aaa4dff5d0ba4ebf63dc29dd75e29192253"
+}
