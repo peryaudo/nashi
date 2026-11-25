@@ -13,10 +13,12 @@ Exit status: 0 nothing found, 1 violations or failed tests, 2 the check itself c
 APSL 2.0 (§2.2 item 4) is accepted for the directories named in APSL_DIRECTORIES and nowhere
 else. Every file git lists for the tree (tracked, or untracked and not ignored) is read:
 
-  - outside those directories, a file that carries the Apple license header, an APSL SPDX
-    line, or the license text, or whose content equals a file inside one of them, fails;
-  - inside them, a file with Nashi's own `SPDX-License-Identifier: Apache-2.0` line fails
-    (`Apache-2.0 WITH <exception>`, which upstream LLVM files carry, is another license);
+  - outside those directories, a file that carries the Apple license header, an SPDX line
+    that names APSL anywhere in its expression, or the license text, or whose content equals
+    a file inside one of them, fails;
+  - inside them, a file with an SPDX line that names Nashi's own Apache-2.0 anywhere in its
+    expression fails (`Apache-2.0 WITH <exception>`, which upstream LLVM files carry, is
+    another license); the SPDX tag, the license names, and WITH are read in any case;
   - a symbolic link inside them, a symbolic link elsewhere that leads to them, a directory
     whose files git does not list, and any other entry that is not a regular file fail;
   - a tracked file that was deleted from the working tree has no content and is not read.
@@ -62,9 +64,9 @@ APSL_MARKERS = (
     ("the APSL license text", re.compile(APSL_NAME.upper().encode())),
     ("the Apple license header", re.compile(rb"@APPLE_LICENSE_" + rb"HEADER_START@")),
     ("the Apple license header", re.compile(rb"subject[\s*/#]+to[\s*/#]+the[\s*/#]+Apple[\s*/#]+Public[\s*/#]+" + rb"Source[\s*/#]+License")),
-    ("an APSL SPDX line", re.compile(rb"SPDX-License-" + rb"Identifier:[ \t]*APSL")),
+    ("an APSL SPDX line", re.compile(rb"(?i)SPDX-License-" + rb"Identifier[ \t]*:[^\r\n]*?(?<![A-Za-z0-9])APSL")),
 )
-OWN_SPDX = re.compile(rb"SPDX-License-" + rb"Identifier:[ \t]*Apache-2\.0(?![\w.+-])(?![ \t]+WITH\b)")
+OWN_SPDX = re.compile(rb"(?i)SPDX-License-" + rb"Identifier[ \t]*:[^\r\n]*?(?<![\w.+-])Apache-2\.0\+?(?![\w.+-])(?![ \t]+WITH\b)")
 VERSION_KEYS = ("repository", "tag", "commit", "tree")
 LICENSE_FILES = ("LICENSE", "LICENSE.txt", "LICENSE.md", "COPYING", "COPYING.txt", "LICENCE", "APPLE_LICENSE", "NOTICE")
 
@@ -372,6 +374,13 @@ class SelfTest(unittest.TestCase):
             " * as defined in and that are %s\n" % H2: "the Apple license header",
             " * as defined in and that are subject to the Apple\n * Public " + "Source\n * License Version 2.0\n": "the Apple license header",
             "// " + SPDX + "APSL-2.0\n": "an APSL SPDX line",
+            "// " + SPDX + "(APSL-2.0)\n": "an APSL SPDX line",
+            "// " + SPDX + "MIT AND APSL-2.0\n": "an APSL SPDX line",
+            "// " + SPDX + "APSL-2.0 OR MIT\n": "an APSL SPDX line",
+            "// " + SPDX + "apsl-2.0\n": "an APSL SPDX line",
+            "// " + SPDX.lower() + "APSL-1.1\n": "an APSL SPDX line",
+            "/* " + SPDX.upper().rstrip() + "(MIT OR (Apsl-2.0)) */\r\n": "an APSL SPDX line",
+            "# " + SPDX.rstrip(": ") + " :\tLicenseRef-APSL\n": "an APSL SPDX line",
             TITLE + "\nVersion 2.0 - August 6, 2003\n": "the APSL license text",
         }
         places = ("Sources/Runtime/copied.mm", "copied.h", "ThirdParty/objc4.h", "ThirdParty/objc4x/copied.h", "thirdparty/objc4/copied.h",
@@ -389,6 +398,10 @@ class SelfTest(unittest.TestCase):
                         if place.startswith("ThirdParty/%s/" % other):
                             expected = ["ThirdParty/%s is not recorded in THIRD_PARTY_NOTICES.md" % other, "ThirdParty/%s has no license file" % other] + expected
                     self.assertEqual(found, expected)
+        self.assertEqual(self.errors(), [])
+
+    def test_spdx_lines_elsewhere_that_do_not_name_apsl_pass(self):
+        self.write("Sources/Runtime/own.mm", "// " + SPDX + "Apache-2.0\n// APSL-2.0\n// " + SPDX + "MIT\n// see APSL-2.0\n// " + SPDX + "CAPSL-1.0\n")
         self.assertEqual(self.errors(), [])
 
     def test_real_objc4_files_elsewhere_fail(self):
@@ -459,7 +472,11 @@ class SelfTest(unittest.TestCase):
 
     def test_own_spdx_line_inside_fails(self):
         for line in ("// " + SPDX + "Apache-2.0\n", "/* " + SPDX + "Apache-2.0 */\n", "# " + SPDX + "\tApache-2.0\r\n", SPDX + "Apache-2.0",
-                     SPDX.rstrip() + "Apache-2.0\n", "// " + SPDX + "Apache-2.0 OR MIT\n", "int x;\n// " + SPDX + "Apache-2.0\n"):
+                     SPDX.rstrip() + "Apache-2.0\n", "// " + SPDX + "Apache-2.0 OR MIT\n", "int x;\n// " + SPDX + "Apache-2.0\n",
+                     "// " + SPDX + "MIT OR Apache-2.0\n", "// " + SPDX + "(Apache-2.0)\n", "// " + SPDX + "apache-2.0\n",
+                     "// " + SPDX.lower() + "Apache-2.0\n", "// " + SPDX.upper() + "APACHE-2.0\n", "// " + SPDX + "APSL-2.0 AND (MIT OR Apache-2.0)\n",
+                     "// " + SPDX + "Apache-2.0 WITH LLVM-exception OR Apache-2.0\n", "// " + SPDX + "Apache-2.0 AND Apache-2.0 WITH LLVM-exception\n",
+                     "// " + SPDX + "Apache-2.0+\n", "// " + SPDX.rstrip(": ") + " : Apache-2.0\n", "// " + SPDX + "Apache-2.0 WITHOUT\n"):
             for place in ("ThirdParty/objc4/runtime/port.mm", "ThirdParty/objc4/port.swift", "ThirdParty/objc4/VERSION"):
                 with self.subTest(line=line, place=place):
                     before = VERSION_TEXT if place.endswith("VERSION") else ""
@@ -473,6 +490,11 @@ class SelfTest(unittest.TestCase):
     def test_other_spdx_lines_inside_are_upstream_s_own(self):
         self.write("ThirdParty/objc4/runtime/llvm.h", "// " + SPDX + "Apache-2.0 WITH LLVM-exception\n// " + SPDX + "APSL-2.0\n// Apache-2.0\n")
         self.assertEqual(self.errors(), [])
+        for line in ("(Apache-2.0 WITH LLVM-exception) OR MIT", "MIT OR Apache-2.0 WITH LLVM-exception", "apache-2.0 with llvm-exception",
+                     "Apache-2.0\tWITH Swift-exception", "Apache-2.01", "Apache-2.0.1", "LicenseRef-Apache-2.0", "Apache-1.1", "MIT\n// Apache-2.0"):
+            with self.subTest(line):
+                self.write("ThirdParty/objc4/runtime/llvm.h", "// " + SPDX + line + "\n")
+                self.assertEqual(self.errors(), [])
 
     def test_own_spdx_line_outside_is_what_nashi_files_carry(self):
         self.write("ThirdParty/objc4x.swift", "// " + SPDX + "Apache-2.0\n")
