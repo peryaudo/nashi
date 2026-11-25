@@ -38,7 +38,9 @@ TRAP_MARKER = "nashi: unimplemented API reached: "
 TRAP_END = " (declared at "
 SELF_MODULE = "ProbeKitSelfTest"
 SELF_AREA = "Host"
-SELF_PROBES = ("crash", "environment", "ok", "run_loop", "timeout", "trap")
+SELF_PROBES = ("crash", "environment", "modules", "ok", "run_loop", "timeout", "trap")
+# The framework modules the probe `modules` imports and names: the dependencies of ProbeStage.
+SELF_MODULES = ("Combine",)
 SELF_TRAP = "ProbeKitSelfTest.trap(_:with:)"
 SELF_CRASH = "ProbeKitSelfTest: this probe ends the host"
 SELF_PRINTED = "ProbeKitSelfTest: printed on standard output"
@@ -954,7 +956,7 @@ class Runner:
         if status != HOST_REFUSED or os.listdir(os.path.join(directory, "out")):
             raise Stop(FAILED, "the runner's self-check failed: the host did not refuse a plan of another stage than its own (status %d)" % status)
         # `crash` and `trap` end the host, so each leads a launch; no probe here leaves anything behind.
-        self.launch([own["crash"]] + [own[name] for name in ("environment", "ok", "run_loop")], token, self.self_check_timeout, timezone, [], parts, strict=True)
+        self.launch([own["crash"]] + [own[name] for name in ("environment", "modules", "ok", "run_loop")], token, self.self_check_timeout, timezone, [], parts, strict=True)
         self.launch([own["trap"]], token, self.self_check_timeout, timezone, [], parts, strict=True)
         self.launch([own["timeout"]], token, self.self_timeout, timezone, [], parts, strict=True)
 
@@ -972,6 +974,7 @@ class Runner:
         checks = {
             "ok": same(records("ok"), [value("values", [2, 4, 6]), value("sum", 0.3), value("text", "nashi")]),
             "environment": same(records("environment"), [value("locale", self.environment[0]), value("timezone", self.environment[1])]),
+            "modules": same(records("modules"), [value("imported", list(SELF_MODULES))]),
             "run_loop": same(records("run_loop"), [value("finished", True), value("ran", ["perform", "queue"]), value("main_thread", True)]),
             "trap": own["trap"].status == "trap" and own["trap"].trap == SELF_TRAP,
             "crash": own["crash"].status == "crash" and SELF_CRASH in own["crash"].detail and SELF_PRINTED in own["crash"].detail,

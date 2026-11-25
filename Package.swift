@@ -27,6 +27,8 @@ let package = Package(
     targets: [
         .target(name: "NashiRuntime"),
         .testTarget(name: "NashiRuntimeTests", dependencies: ["NashiRuntime"]),
+        // The framework modules, each named as Apple's is (PROMPT.md §6.1).
+        .target(name: "Combine", dependencies: ["NashiRuntime"]),
         .target(name: "ProbeKit", path: "conformance/ProbeKit/Sources"),
         .testTarget(name: "ProbeKitTests", dependencies: ["ProbeKit"], path: "conformance/ProbeKit/Tests"),
         .target(name: "OracleHostCore", dependencies: ["ProbeKit"], path: "oracle/OracleHost/Sources/Core"),
@@ -34,7 +36,7 @@ let package = Package(
         // The Linux probe host and its stage. conformance/ProbeKit/Linux/runner.py copies the probes
         // and their table into Stage for the one build it asks for and takes them away again;
         // every framework module a probe may import is a dependency of ProbeStage.
-        .target(name: "ProbeStage", dependencies: ["ProbeKit", "NashiRuntime"], path: "conformance/ProbeKit/Linux/Stage"),
+        .target(name: "ProbeStage", dependencies: ["ProbeKit", "NashiRuntime", "Combine"], path: "conformance/ProbeKit/Linux/Stage"),
         .executableTarget(name: "ProbeHost", dependencies: ["ProbeKit", "ProbeStage"], path: "conformance/ProbeKit/Linux/Host",
                           sources: ["main.swift"]),
         .target(name: "ApiUsageCore", path: "tools/api-usage/Sources/ApiUsageCore", swiftSettings: importsSwiftSyntax,

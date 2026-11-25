@@ -185,6 +185,7 @@ RECORDS = {
     "ok": [{"key": "k", "kind": "value", "value": 1}],
     "self-ok": [{"key": "values", "kind": "value", "value": [2, 4, 6]}, {"key": "sum", "kind": "value", "value": 0.3}, {"key": "text", "kind": "value", "value": "nashi"}],
     "self-environment": [{"key": "locale", "kind": "value", "value": "en_001"}, {"key": "timezone", "kind": "value", "value": "GMT"}],
+    "self-modules": [{"key": "imported", "kind": "value", "value": ["Combine"]}],
     "self-run_loop": [{"key": "finished", "kind": "value", "value": True}, {"key": "ran", "kind": "value", "value": ["perform", "queue"]},
                       {"key": "main_thread", "kind": "value", "value": True}],
 }
@@ -193,6 +194,8 @@ RECORDS["ends-the-next"] = RECORDS["exit-after"] = RECORDS["ok"]
 left_behind = False
 if mode == "break-self-ok":
     RECORDS["self-ok"] = [{"key": "values", "kind": "value", "value": [2, 4, 6]}, {"key": "sum", "kind": "value", "value": 0.3}, {"key": "text", "kind": "value", "value": "other"}]
+if mode == "break-self-modules":
+    RECORDS["self-modules"][0]["value"] = []
 if mode == "integer-sum":
     RECORDS["self-ok"][1]["value"] = 0
 for index, (identifier, digest) in enumerate(probes):
@@ -520,7 +523,7 @@ class Launch(RunnerCase):
     def test_the_self_check_runs_first_and_its_timeout_probe_alone(self):
         self.tree.run()
         plans = [[line.split(" ")[1].split("/")[2] for line in launch["plan"] if line.startswith("probe ")] for launch in self.tree.launches()]
-        self.assertEqual(plans, [["ok"], ["crash", "environment", "ok", "run_loop"], ["environment", "ok", "run_loop"], ["trap"], ["timeout"]])
+        self.assertEqual(plans, [["ok"], ["crash", "environment", "modules", "ok", "run_loop"], ["environment", "modules", "ok", "run_loop"], ["trap"], ["timeout"]])
         self.assertEqual(self.tree.launches()[0]["plan"][1], "stage " + "0" * 64)
         self.assertNotEqual(self.tree.launches()[1]["plan"][1], "stage " + "0" * 64)
         self.assertEqual(self.tree.launches()[-1]["plan"][2], "timeout_ms 300")
@@ -547,7 +550,8 @@ class Launch(RunnerCase):
 
     def test_a_failed_self_check_stops_the_run_and_writes_nothing(self):
         self.tree.probe("Mod/Area/fine")
-        for mode, name in (("break-self-ok", "ok is ok"), ("break-self-trap", "trap is crash"), ("integer-sum", "ok is ok"), ("drop-self-print", "crash is crash")):
+        for mode, name in (("break-self-ok", "ok is ok"), ("break-self-trap", "trap is crash"), ("integer-sum", "ok is ok"), ("drop-self-print", "crash is crash"),
+                           ("break-self-modules", "modules is ok")):
             self.tree.mode("host", mode)
             message = self.tree.stop(self, runner.FAILED)
             self.assertIn("self-check failed", message)
@@ -1985,7 +1989,8 @@ class Text(unittest.TestCase):
         self.assertEqual(sorted(os.listdir(os.path.join(HERE, "Host"))), ["main.swift"])
         with open(os.path.join(REPO, "Package.swift")) as f:
             package = f.read()
-        self.assertIn('.target(name: "ProbeStage", dependencies: ["ProbeKit", "NashiRuntime"], path: "conformance/ProbeKit/Linux/Stage")', package)
+        self.assertIn('.target(name: "ProbeStage", dependencies: %s, path: "conformance/ProbeKit/Linux/Stage")'
+                      % json.dumps(["ProbeKit", "NashiRuntime"] + list(runner.SELF_MODULES)), package)
         self.assertIn('dependencies: ["ProbeKit", "ProbeStage"], path: "conformance/ProbeKit/Linux/Host"', package)
         made = runner.Runner(REPO)
         self.assertEqual(made.stage, os.path.join(HERE, "Stage"))
@@ -2000,6 +2005,67 @@ class Text(unittest.TestCase):
         self.assertIn('fatalError("%s")' % runner.SELF_CRASH, source)
         self.assertLess(source.index('print("%s")' % runner.SELF_PRINTED), source.index("fatalError("))
         self.assertEqual(sorted(name[:-6] for name in os.listdir(os.path.join(HERE, "SelfProbes", runner.SELF_MODULE, runner.SELF_AREA))), sorted(runner.SELF_PROBES))
+
+
+class Package(unittest.TestCase):
+    """The framework modules of the repository's own Package.swift, as SwiftPM reads the manifest:
+    a probe that imports one builds only while the module is a target and the stage depends on it."""
+
+    @classmethod
+    def setUpClass(cls):
+        with tempfile.TemporaryDirectory(prefix="nashi-runner-package-") as scratch:
+            done = subprocess.run([judge.swift_command(), "package", "--package-path", REPO, "--scratch-path", scratch, "dump-package"],
+                                  stdin=subprocess.DEVNULL, capture_output=True, timeout=judge.PACKAGE_TIMEOUT)
+        if done.returncode != 0:
+            raise AssertionError("swift package dump-package failed on the repository: %s" % done.stderr.decode("utf-8", "replace"))
+        cls.targets = {target["name"]: target for target in json.loads(done.stdout)["targets"]}
+
+    def dependencies(self, name):
+        named = []
+        for dependency in self.targets[name]["dependencies"]:
+            self.assertEqual(list(dependency), ["byName"], "a dependency of %s is not a target named in the package" % name)
+            named.append(dependency["byName"][0])
+        return named
+
+    def test_combine_is_a_framework_module_of_the_self_check(self):
+        self.assertIn("Combine", runner.SELF_MODULES)
+        self.assertEqual(len(set(runner.SELF_MODULES)), len(runner.SELF_MODULES))
+
+    def test_every_framework_module_is_a_target_under_sources_that_the_stage_depends_on(self):
+        staged = self.dependencies("ProbeStage")
+        for module in runner.SELF_MODULES:
+            with self.subTest(module=module):
+                self.assertIn(module, self.targets)
+                target = self.targets[module]
+                self.assertEqual((target["type"], target.get("path")), ("regular", None), "the module is not a library target at Sources/%s" % module)
+                self.assertTrue(os.path.isdir(os.path.join(REPO, "Sources", module)) and not os.path.islink(os.path.join(REPO, "Sources", module)))
+                self.assertIn(module, staged, "a probe that imports %s is not built against it" % module)
+                self.assertNotIn("ProbeStage", self.dependencies(module))
+
+    def test_every_framework_module_has_its_list_of_public_symbols(self):
+        for module in runner.SELF_MODULES:
+            with self.subTest(module=module):
+                what = "api-docs/%s.json" % module
+                document = runner.strict_json(runner.read_regular(os.path.join(REPO, "api-docs", module + ".json"), what), what)
+                self.assertEqual(sorted(document), ["module", "symbols"])
+                self.assertEqual(document["module"], module)
+                self.assertIs(type(document["symbols"]), list)
+        self.assertIs(type(runner.Runner(REPO).public_classes()), list)
+
+    def test_a_framework_module_is_not_judged_by_the_baseline_gate(self):
+        for module in runner.SELF_MODULES:
+            with self.subTest(module=module):
+                with self.assertRaises(judge.ConformError) as caught:
+                    judge.check_baseline(REPO, module + "/Area")
+                self.assertIn("--baseline is refused: Package.swift has a target named %s" % module, str(caught.exception))
+
+    def test_the_self_check_imports_and_names_every_framework_module(self):
+        with open(os.path.join(HERE, "SelfProbes", runner.SELF_MODULE, runner.SELF_AREA, "modules.swift")) as f:
+            lines = f.read().splitlines()
+        self.assertEqual(sorted(line for line in lines if line.startswith("import ")), sorted("import " + name for name in runner.SELF_MODULES + ("ProbeKit",)))
+        self.assertIn("    r.record(\"imported\", %s)" % json.dumps(list(runner.SELF_MODULES)), lines)
+        with open(os.path.join(HERE, "README.md")) as f:
+            self.assertIn("records their names: %s)" % ", ".join("`%s`" % name for name in runner.SELF_MODULES), f.read())
 
 
 if __name__ == "__main__":
