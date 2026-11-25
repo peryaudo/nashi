@@ -7,7 +7,9 @@ Last updated: 2026-11-25 (cycle 15)
 
 ## In progress
 
-- No workflow is running. `shard-0` is synced with main and holds no unmerged unit. The 20
+- No workflow is running. `shard-0` is synced with main and holds no unmerged unit; its
+  `api-docs/Foundation.json` has the same entries as main's in another order (entry-wise merge
+  driver), which is no content difference. The 20
   target-app clones (1.9 GB, gitignored) exist only under `shard-0/apps/`.
 
 ## Next three things
