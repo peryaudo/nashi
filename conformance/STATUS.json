@@ -1,10 +1,10 @@
 {
  "holdout_total": {
-  "fail": 83,
+  "fail": 84,
   "no_golden": 0,
-  "pass": 1368,
+  "pass": 1450,
   "quarantined": 0,
-  "total": 1451,
+  "total": 1534,
   "trap": 0
  },
  "modules": {
@@ -61,6 +61,24 @@
       "pass": 226,
       "quarantined": 0,
       "total": 248,
+      "trap": 0
+     }
+    },
+    "ISO8601DateFormatter": {
+     "holdout": {
+      "fail": 1,
+      "no_golden": 0,
+      "pass": 82,
+      "quarantined": 0,
+      "total": 83,
+      "trap": 0
+     },
+     "public": {
+      "fail": 8,
+      "no_golden": 0,
+      "pass": 315,
+      "quarantined": 0,
+      "total": 323,
       "trap": 0
      }
     },
@@ -227,28 +245,28 @@
      }
     }
    },
-   "fail": 297,
+   "fail": 305,
    "holdout": {
-    "fail": 83,
+    "fail": 84,
     "no_golden": 0,
-    "pass": 1368,
+    "pass": 1450,
     "quarantined": 0,
-    "total": 1451,
+    "total": 1534,
     "trap": 0
    },
    "no_golden": 0,
-   "pass": 5556,
+   "pass": 5871,
    "quarantined": 1,
-   "total": 5854,
+   "total": 6177,
    "trap": 0
   }
  },
  "total": {
-  "fail": 297,
+  "fail": 305,
   "no_golden": 0,
-  "pass": 5556,
+  "pass": 5871,
   "quarantined": 1,
-  "total": 5854,
+  "total": 6177,
   "trap": 0
  }
 }
