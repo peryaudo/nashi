@@ -314,10 +314,8 @@ U17. The raw values, and whether the combined options are unions of the single o
 
 U18. Bits that no constant names.
 - `Options_init_rawValue_unlisted_bit`, `Options_init_rawValue_all_bits`: kept or dropped by
-  the option set. `formatOptions_unlisted_bit_on_formatter`: kept or dropped by the
-  formatter, and whether the text changes. If that assignment ends the process on the oracle,
-  the probe gets no golden and is discarded at step 5 of §7.6, and the item moves to
-  "Not probed".
+  the option set. Whether the formatter keeps such a bit is settled by oracle observation and
+  stands under "Not probed": the assignment ends the process.
 
 U19. What `date(from:)` accepts. [date] says only that the result is `nil` when no valid date
   is found. Each probe below records the instant or `nil`.
@@ -411,6 +409,12 @@ U22. Agreement with the neighbours that claim the same format.
 - Dates that are not finite. If a probe for one ended the process it would get no golden
   (PROMPT.md §7.2), and no page says what should happen.
 - The cost of assigning `formatOptions` or `timeZone` again [fo], [tz]: not a value.
+- Assigning `formatOptions` a value with a bit that no constant names. Oracle observation: the
+  probe `formatOptions_unlisted_bit_on_formatter` (the default options with bit 20 added)
+  ended the process in the simulator in oracle job `001795585648118-0ef9715b`, where the
+  setter raised an exception that says the value must be empty or made of the fourteen named
+  options only, so it got no golden and was discarded (PROMPT.md §7.2 item 5). The option set
+  itself keeps such a bit: `Options_init_rawValue_unlisted_bit`.
 - Thread safety, of which the pages say nothing.
 - The text of `description` beyond the yes/no facts named under U21.
 - `CVarArg`, `NSObjectProtocol`, and for `Options` `BitwiseCopyable` and `Sendable`, have a
@@ -419,7 +423,7 @@ U22. Agreement with the neighbours that claim the same format.
 
 ## Probes
 
-387 probes: 304 public and 83 holdout (21.4%). Every entry of `api-docs` for the area names one
+386 probes: 303 public and 83 holdout (21.5%). Every entry of `api-docs` for the area names one
 of the 35 public compile probes (`compile_*`, PROMPT.md §7.5 item 2) under `compileProbe`: one
 per member, constant, type, and class conformance, and one for the conformances of `Options`.
 A property's compile probe binds a `ReferenceWritableKeyPath` of the documented value type,
