@@ -1,0 +1,4 @@
+count after two perform(_:): 2
+count after perform(_:with:): 42
+perform(_:with:) returned the receiver: true
+the argument was left alone: 40

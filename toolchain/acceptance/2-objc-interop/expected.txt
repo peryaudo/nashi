@@ -1,0 +1,2 @@
+Objective-C called from Swift, total: 21
+Swift called from Objective-C, doubled: 42

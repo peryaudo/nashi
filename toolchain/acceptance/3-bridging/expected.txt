@@ -1,0 +1,7 @@
+NSString length in UTF-16 units: 10
+String came back equal: true
+String came back as: nashi 梨 🍐
+NSArray count: 3
+NSArray object(at: 1): 梨
+Array came back equal: true
+Array came back as: pear | 梨 | 🍐

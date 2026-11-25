@@ -1,0 +1,15 @@
+ok sink receives the values in the order sent
+ok map transforms each value, and maps chain
+ok completion arrives once and ends the values
+ok a failure passes through map
+ok cancel stops the values
+ok a held AnyCancellable keeps the subscription
+ok releasing the AnyCancellable cancels
+ok store(in:) keeps two subscriptions alive
+ok emptying the set cancels them
+ok AnyCancellable runs its closure once
+ok values beyond the demand are dropped
+ok a later request lets one more value through
+ok a late subscriber gets the completion at once
+ok demands add up, and stay unlimited
+14 checks, 0 failed
