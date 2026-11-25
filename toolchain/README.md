@@ -97,7 +97,8 @@ Status 0 means that the compiler was built and that a hello-world compiled with 
 printed what it should. `kill <pid>` stops a job together with its build (exit line with status
 1). A job that was stopped or killed, or a machine that went down, leaves the tree as it was:
 `toolchain/build` again continues with what is not built yet. A second job on the same tree is
-refused while any process of the first is alive.
+refused while any process of the first is alive. `--status` takes no lock, so it can be polled
+beside other calls and beside a start.
 
 Disk (PROMPT.md §4.5): a start is refused when the growth of the build tree to its full size
 (`TREE_BYTES` in `build`) would leave less than 10% of the file system available, and a running
@@ -124,13 +125,13 @@ still passes after the build: nothing is written into the checkout.
 
 ### What the host must have
 
-Besides cmake, ninja and the official toolchain: the development files of libuuid (Ubuntu:
-`uuid-dev`), of which Swift's configuration needs `uuid/uuid.h` and `libuuid.so`. The other
-libraries the configuration looks for (zlib, libxml2) were installed. On the machine of the first
-build `uuid-dev` was not installed and nothing was installed for it: the package was unpacked
-below `~/.cache/nashi-toolchain-host/uuid-dev` (`apt-get download uuid-dev`, `dpkg -x`), its
-`libuuid.so` link pointed at the system's `libuuid.so.1`, and job 2 was started with
-`CMAKE_INCLUDE_PATH` and `CMAKE_LIBRARY_PATH` naming its `usr/include` and
-`usr/lib/aarch64-linux-gnu`. CMake keeps what it found in the build tree, so later jobs on the
-same tree need neither variable, but the tree depends on that directory until `uuid-dev` is
-installed and Swift is configured again.
+cmake, ninja, the official toolchain, and the development files of libuuid (`uuid/uuid.h` and
+`libuuid.so`; Ubuntu: `uuid-dev`), which Swift's configuration requires. `build` refuses to start
+(exit 1) unless clang compiles and links a program against libuuid. Where the files are not
+installed in the system, name their directories at every start in `CMAKE_INCLUDE_PATH` and
+`CMAKE_LIBRARY_PATH`: the check and the build's CMake both read them.
+
+The measured machine has no `uuid-dev`, and job 1 predates the check. Job 2 was started with the
+two variables naming `usr/include` and `usr/lib/aarch64-linux-gnu` of the package unpacked below
+`~/.cache/nashi-toolchain-host/uuid-dev` (`apt-get download uuid-dev`, `dpkg -x`, and its
+`libuuid.so` link pointed at the system's `libuuid.so.1`).

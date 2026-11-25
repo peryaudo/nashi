@@ -20,6 +20,9 @@ Before anything is started the tool checks, and refuses (exit 1) when one does n
 - `toolchain/fetch --check` passes (every pinned repository present, at its pin, unchanged);
 - cmake, ninja, clang, clang++ and swiftc are on PATH (the compiler's own Swift sources are built
   with the official toolchain; `. harness/env.sh` puts it there);
+- clang compiles and links a program against libuuid, which Swift's configuration requires
+  (`uuid/uuid.h` and `libuuid.so`; Ubuntu: `uuid-dev`), looking also in the directories of
+  CMAKE_INCLUDE_PATH and CMAKE_LIBRARY_PATH, which the build's CMake reads as well;
 - `build`, its log and its lock are a directory and regular files, or absent, never a link;
 - no other job holds the lock of the build tree;
 - the disk keeps 10% free (PROMPT.md §4.5): with what the build tree still has to grow to reach
@@ -50,11 +53,13 @@ Resuming
 A job that was stopped, killed, or cut off by a reboot leaves the build tree as it was; a killed
 job leaves a log without an exit line. Running the tool again starts a new job on the same tree,
 and the build continues with what is not built yet. While any process of an earlier job is still
-alive the lock is held and a new job is refused.
+alive the lock is held and a new job is refused. The lock is an open-file-description lock on
+$NASHI_TOOLCHAIN_DIR/build/nashi-build.lock, which holds the job's pid.
 
 --status
 --------
-Writes nothing. Prints one line and exits with: 0 when the last job's exit line says 0; 1 when it
+Writes nothing and takes no lock: it only asks whether the lock is held, so any number of
+--status calls may run beside each other and beside a start. Prints one line and exits with: 0 when the last job's exit line says 0; 1 when it
 says another status, when the last job left no exit line (interrupted), or when no job was ever
 started; 4 while a job is running.
 
@@ -71,8 +76,10 @@ import shlex
 import shutil
 import signal
 import stat
+import struct
 import subprocess
 import sys
+import tempfile
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -84,6 +91,11 @@ LOG_NAME = "nashi-build.log"
 LOCK_NAME = "nashi-build.lock"
 HELLO_NAME = "nashi-hello"
 HOST_TOOLS = ("cmake", "ninja", "clang", "clang++", "swiftc")
+# What Swift's configuration requires of the host (swift/lib/Basic: find_package(UUID REQUIRED)).
+UUID_PROGRAM = "#include <uuid/uuid.h>\nint main(void) { uuid_t u; uuid_generate(u); return 0; }\n"
+UUID_SECONDS = 120
+CMAKE_INCLUDE, CMAKE_LIBRARY = "CMAKE_INCLUDE_PATH", "CMAKE_LIBRARY_PATH"
+COMPILER_PATH_VARIABLES = ("CPATH", "C_INCLUDE_PATH", "LIBRARY_PATH")  # read by clang, not by CMake
 ARCHITECTURES = ("aarch64", "x86_64")
 GIB = 1 << 30
 # What a finished build tree takes: 7.4 GiB measured (toolchain/README.md), rounded up.
@@ -215,10 +227,18 @@ def open_regular(path, flags):
     return fd
 
 
+def whole_file(kind):
+    """A `struct flock` of Linux for the whole file: l_type, l_whence, l_start, l_len, l_pid."""
+    return struct.pack("@hhqqi4x", kind, os.SEEK_SET, 0, 0, 0)
+
+
 def take_lock(fd):
-    """True when this process now holds the lock of the build tree."""
+    """True when the open file description of `fd` now holds the lock of the build tree.
+
+    The lock belongs to the description, so the job and the build that inherit `fd` keep it.
+    """
     try:
-        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        fcntl.fcntl(fd, fcntl.F_OFD_SETLK, whole_file(fcntl.F_WRLCK))
     except OSError as error:
         if error.errno not in (errno.EAGAIN, errno.EACCES):
             raise
@@ -226,9 +246,43 @@ def take_lock(fd):
     return True
 
 
+def locked(fd):
+    """True when another open file description holds the lock of the build tree; takes nothing."""
+    answer = fcntl.fcntl(fd, fcntl.F_OFD_GETLK, whole_file(fcntl.F_WRLCK))
+    return struct.unpack("@hhqqi4x", answer)[0] != fcntl.F_UNLCK
+
+
 def lock_pid(fd):
     text = os.pread(fd, 32, 0).decode("ascii", "replace").strip()
     return text if text.isdigit() else "unknown"
+
+
+def path_list(name):
+    return [entry for entry in os.environ.get(name, "").split(os.pathsep) if entry]
+
+
+def check_libuuid():
+    """Fail unless clang compiles and links a program that uses libuuid."""
+    env = {k: v for k, v in os.environ.items() if k not in COMPILER_PATH_VARIABLES}
+    with tempfile.TemporaryDirectory(prefix="nashi-build-uuid-") as work:
+        argv = (["clang", "-x", "c", "-", "-o", os.path.join(work, "uuid")]
+                + ["-I" + entry for entry in path_list(CMAKE_INCLUDE)]
+                + ["-L" + entry for entry in path_list(CMAKE_LIBRARY)] + ["-luuid"])
+        try:
+            run = subprocess.run(argv, input=UUID_PROGRAM.encode(), capture_output=True, env=env, cwd=work,
+                                 timeout=UUID_SECONDS)
+        except subprocess.TimeoutExpired:
+            raise Cannot("cannot look for libuuid: clang did not end within %d s" % UUID_SECONDS)
+        except OSError as error:
+            raise Cannot("cannot run clang: %s" % error)
+    if run.returncode < 0:
+        raise Cannot("cannot look for libuuid: clang was ended by signal %d" % -run.returncode)
+    if run.returncode != 0:
+        said = [line for line in run.stderr.decode("utf-8", "replace").splitlines() if "error" in line or "cannot find" in line]
+        raise Failed("the host lacks the development files of libuuid, which Swift's configuration requires (Ubuntu: "
+                     "uuid-dev); install them, or name the directories of uuid/uuid.h and libuuid.so in %s and %s "
+                     "(clang exited with status %d%s)"
+                     % (CMAKE_INCLUDE, CMAKE_LIBRARY, run.returncode, ": " + said[0].strip() if said else ""))
 
 
 def compiler_path(build):
@@ -429,6 +483,7 @@ def start(options):
     missing = [tool for tool in HOST_TOOLS if shutil.which(tool) is None]
     if missing:
         raise Failed("not on PATH: %s (the official toolchain is put there by `. harness/env.sh`)" % ", ".join(missing))
+    check_libuuid()
     jobs = options["jobs"] if options["jobs"] is not None else default_jobs()
     if jobs > cores():
         raise Usage("--jobs %d is more than the %d cores of this machine" % (jobs, cores()))
@@ -445,6 +500,7 @@ def start(options):
     lock = open_regular(os.path.join(build, LOCK_NAME), os.O_RDWR | os.O_CREAT)
     if not take_lock(lock):
         raise Failed("a build is already running in %s (pid %s); see toolchain/build --status" % (build, lock_pid(lock)))
+    os.ftruncate(lock, 0)  # the pid of the last job is not the pid of this one
     log_path = os.path.join(build, LOG_NAME)
     log = open_regular(log_path, os.O_RDWR | os.O_CREAT | os.O_APPEND)
     os.set_blocking(log, True)
@@ -461,7 +517,7 @@ def status(options):
         lock = open_regular(os.path.join(build, LOCK_NAME), os.O_RDONLY)
     except FileNotFoundError:
         lock = None
-    if lock is not None and not take_lock(lock):
+    if lock is not None and locked(lock):
         print("toolchain/build: running, pid %s; log %s" % (lock_pid(lock), log_path))
         return 4
     try:
