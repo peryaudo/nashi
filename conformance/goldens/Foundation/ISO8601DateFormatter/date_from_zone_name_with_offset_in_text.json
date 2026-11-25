@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_zone_name_with_offset_in_text",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4def1ea4ce0db179f03b237f35c9df0509bba7e41dcccf42ee05b688a4c7a31"
+}

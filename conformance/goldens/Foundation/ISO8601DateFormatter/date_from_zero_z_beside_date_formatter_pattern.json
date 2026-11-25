@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_zero_z_beside_date_formatter_pattern",
+  "records": [
+    {
+      "key": "iso",
+      "kind": "value",
+      "value": 487526400.0
+    },
+    {
+      "key": "pattern",
+      "kind": "value",
+      "value": 487526400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88917fbae199828e3ffe33966a70c1ba981a4bee0f83b4ebda97ca531de91d5a"
+}

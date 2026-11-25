@@ -2,6 +2,11 @@
   "probe": "Foundation/ISO8601DateFormatter/timeZone_negative_offset_with_seconds",
   "records": [
     {
+      "key": "zoneOffset",
+      "kind": "value",
+      "value": -3723
+    },
+    {
       "key": "text",
       "kind": "value",
       "value": "2016-06-13T14:58:00-01:02"
@@ -9,5 +14,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f1a095ee94baf500937e78f3b2e9214921111f868bd64c5395ade1bc1a13322f"
+  "source_sha256": "0b0bc15a4c0de79b791446dc2b33e9049a94cbd3565384db28793ff4ad44b2af"
 }

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_zone_name_in_text_under_other_zone",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 487526400.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54629ff6724d14508bad9798c48d9998b7df5b676f69d1170ff4c8efb116b36f"
+}
