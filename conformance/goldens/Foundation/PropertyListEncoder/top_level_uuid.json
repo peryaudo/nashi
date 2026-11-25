@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyListEncoder/top_level_uuid",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6d38732bc8355c7993fbe2420eb2da54dddbfa5cce49f68b076a60798ca3cae"
+}

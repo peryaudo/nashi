@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyListEncoder/xml_date_negative_fraction",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "text"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<date>2000-12-31T23:59:59Z</date>\n</array>\n</plist>\n"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "905fd4d125b2d7d3ed4ada3158a9ce2ed806a9b894e6f3ba4333548771e383b8"
+}

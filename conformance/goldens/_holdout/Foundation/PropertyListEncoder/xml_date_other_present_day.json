@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyListEncoder/xml_date_other_present_day",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "text"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<date>2020-09-13T12:26:40Z</date>\n</array>\n</plist>\n"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f91ea537d612996e4b5e3df30c90d6d35e67a83dfcd8404dea3e33154666f77"
+}

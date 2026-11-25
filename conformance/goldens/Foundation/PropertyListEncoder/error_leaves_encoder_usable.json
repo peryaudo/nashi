@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/PropertyListEncoder/error_leaves_encoder_usable",
+  "records": [
+    {
+      "key": "failed.format",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "failed.text",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "failed.error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "failed.path",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "next.format",
+      "kind": "value",
+      "value": "text"
+    },
+    {
+      "key": "next.text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<integer>1</integer>\n</array>\n</plist>\n"
+    },
+    {
+      "key": "next.error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "next.path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c66dd776b2edaf6d86048d9c4083640b657cc843be8fe1636bbf4a1d0fcdc8f1"
+}

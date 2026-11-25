@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyListEncoder/xml_string_other_non_ascii",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "text"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<string>naïve Ω 中文</string>\n</array>\n</plist>\n"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "194b2c2e4f0686fdc3ab30224d8fd2449d2ec6adb65a676b07f61559e26efd78"
+}

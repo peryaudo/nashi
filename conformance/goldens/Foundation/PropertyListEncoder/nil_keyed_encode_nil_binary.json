@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyListEncoder/nil_keyed_encode_nil_binary",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>gone</key>\n\t<string>$null</string>\n</dict>\n</plist>\n"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9207e40428e5783c48a335fce65d1fcfd8afdbd15f45fc88f4b664cf835cfcb2"
+}

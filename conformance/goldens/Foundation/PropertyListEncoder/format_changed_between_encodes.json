@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/PropertyListEncoder/format_changed_between_encodes",
+  "records": [
+    {
+      "key": "xml.format",
+      "kind": "value",
+      "value": "text"
+    },
+    {
+      "key": "xml.text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<string>a</string>\n\t<string>b</string>\n</array>\n</plist>\n"
+    },
+    {
+      "key": "xml.error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "xml.path",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "binary.format",
+      "kind": "value",
+      "value": "binary"
+    },
+    {
+      "key": "binary.text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<string>a</string>\n\t<string>b</string>\n</array>\n</plist>\n"
+    },
+    {
+      "key": "binary.error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "binary.path",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "again.format",
+      "kind": "value",
+      "value": "text"
+    },
+    {
+      "key": "again.text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<string>a</string>\n\t<string>b</string>\n</array>\n</plist>\n"
+    },
+    {
+      "key": "again.error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "again.path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b1f5c4aba9da27db9292f3fb22fddf65af604cf81af4384a7d69222c6dfd028"
+}

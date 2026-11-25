@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyListEncoder/compile_init",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a35b23703730f39a9cebf059b81017fdc977d0d9936f83269525166c4a981c4f"
+}

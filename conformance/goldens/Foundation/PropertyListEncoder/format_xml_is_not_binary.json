@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/format_xml_is_not_binary",
+  "records": [
+    {
+      "key": "startsWithBplist",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "startsWithXMLDeclaration",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "388e951bb0c18cec6e296b59d3dcf8811151b5fdf9e9f73381f8fb11d543c003"
+}

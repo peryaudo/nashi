@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyListEncoder/binary_data_other_bytes",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<data>\n\tCQgH\n\t</data>\n</array>\n</plist>\n"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "864ca4f32f4db6f41cb71555a8a3040fd6c72a5bb6b7db06fd5ece0e4e5005df"
+}

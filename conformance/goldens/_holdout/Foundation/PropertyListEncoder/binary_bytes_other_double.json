@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/binary_bytes_other_double",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": "62706c6973743030a101234004000000000000080a0000000000000101000000000000000200000000000000000000000000000013"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03945035e8fc3057cffe374158fc95d22fe5aa07606abe4c3e06318a64e91a34"
+}

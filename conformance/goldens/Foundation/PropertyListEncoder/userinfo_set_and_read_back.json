@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/userinfo_set_and_read_back",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "kept"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b29915a521762f80592f54d4c3edca7790e16c4d8f8d0a48e7875aa0ccd8498"
+}

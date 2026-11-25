@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/binary_bytes_other_two_key_dictionary",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": "62706c6973743030d2010203045164516310001001080d0f11130000000000000101000000000000000500000000000000000000000000000015"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "571d7b58db097fc88640caba7a7de194da4f165daddefba658ded10ad0f8187d"
+}

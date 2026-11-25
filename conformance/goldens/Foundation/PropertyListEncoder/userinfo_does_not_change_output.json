@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/userinfo_does_not_change_output",
+  "records": [
+    {
+      "key": "bothEncoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a37b5f462dd4c04dd5e59327a7678f3e9988c194f622cadd70ed8b6e2a6c3d9"
+}

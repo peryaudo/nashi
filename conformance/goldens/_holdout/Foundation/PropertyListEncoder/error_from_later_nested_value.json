@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyListEncoder/error_from_later_nested_value",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e69808cd50cf9d7d2f93501b7b6f341615230ecb7ac50ceb3b502e59dafefe0b"
+}

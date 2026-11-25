@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/init_reference_semantics",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "openStep"
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f8ae41e655e5a623de58065cdb3475dcfa34afa95da8526197718cc579c95dc"
+}

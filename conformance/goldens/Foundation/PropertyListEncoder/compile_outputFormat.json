@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyListEncoder/compile_outputFormat",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26c2a4790998858d936aef4a51b507031be366a23252fe503f8e566403f234bf"
+}

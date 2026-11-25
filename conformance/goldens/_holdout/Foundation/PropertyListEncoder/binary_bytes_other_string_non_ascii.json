@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/binary_bytes_other_string_non_ascii",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": "62706c6973743030a1016100fc080a000000000000010100000000000000020000000000000000000000000000000d"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6bc4105a13e62e2ad14011ef4aaf95726f9e2e215b72057f35aed8026ae161a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/binary_bytes_repeated_doubles",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": "62706c6973743030a20101234004000000000000080b0000000000000101000000000000000200000000000000000000000000000014"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68b760764669af02040460394be5441a448240bd084f35e389fdbe506121c068"
+}

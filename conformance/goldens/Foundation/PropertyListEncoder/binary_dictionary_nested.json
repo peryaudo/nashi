@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyListEncoder/binary_dictionary_nested",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>outer</key>\n\t<dict>\n\t\t<key>inner</key>\n\t\t<array>\n\t\t\t<integer>1</integer>\n\t\t\t<integer>2</integer>\n\t\t</array>\n\t</dict>\n</dict>\n</plist>\n"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1dd50da4397bd029244423f5d4866c3ca1835b0c928606aca3bd132e1a7e8f7"
+}

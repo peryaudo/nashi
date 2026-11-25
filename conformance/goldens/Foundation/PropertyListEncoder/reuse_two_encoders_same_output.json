@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/reuse_two_encoders_same_output",
+  "records": [
+    {
+      "key": "bothEncoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1c4a8910327229b88cf27ab7c735055d3de4682448dac1b9ae359aabde47e9a"
+}

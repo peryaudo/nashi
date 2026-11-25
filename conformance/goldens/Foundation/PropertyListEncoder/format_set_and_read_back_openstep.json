@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/format_set_and_read_back_openstep",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    },
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc572e26a5c7f537451f297f6a1997c0d7247c499ff5f7ca096c8c125153ed7c"
+}

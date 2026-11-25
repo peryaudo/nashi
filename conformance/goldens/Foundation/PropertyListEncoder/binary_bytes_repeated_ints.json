@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/binary_bytes_repeated_ints",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": "62706c6973743030a201011007080b000000000000010100000000000000020000000000000000000000000000000d"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86eeeb0aec2b4e093e1714d4cb83404f68bd1fae56c318d3408984ef7a297f86"
+}

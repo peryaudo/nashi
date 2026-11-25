@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/format_set_and_read_back_xml",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    },
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 100
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb1f1e9a94e8b5224c2f2adcfdaf752655d546f8949d7f3d9cf7efbeda4bc644"
+}

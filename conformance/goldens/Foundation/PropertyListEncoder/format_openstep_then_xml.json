@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/PropertyListEncoder/format_openstep_then_xml",
+  "records": [
+    {
+      "key": "openStep.format",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "openStep.text",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "openStep.error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "openStep.path",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "xml.format",
+      "kind": "value",
+      "value": "text"
+    },
+    {
+      "key": "xml.text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<string>a</string>\n</array>\n</plist>\n"
+    },
+    {
+      "key": "xml.error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "xml.path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a675e5b0f8777fdebd4fc9752ebe6623b498634f95f045658f20ba63fa9ad1a"
+}

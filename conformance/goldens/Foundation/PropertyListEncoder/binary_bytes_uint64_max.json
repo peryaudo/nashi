@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/binary_bytes_uint64_max",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": "62706c6973743030a101140000000000000000ffffffffffffffff080a000000000000010100000000000000020000000000000000000000000000001b"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38c4f87d42847effc7dca188f6b1126bbec9f21d8e44710074c73739f6a80f3e"
+}

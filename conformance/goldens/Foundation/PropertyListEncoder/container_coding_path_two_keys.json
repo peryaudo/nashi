@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyListEncoder/container_coding_path_two_keys",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "text"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>outer</key>\n\t<dict>\n\t\t<key>inner</key>\n\t\t<string>outer/-,inner/-</string>\n\t</dict>\n</dict>\n</plist>\n"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba4227e5feb7834e8ffa57b91be2435534aecce03c7ec3c46bc1983b02571896"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/binary_bytes_key_equal_to_value",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": "62706c6973743030d101015473616d65080b0000000000000101000000000000000200000000000000000000000000000010"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a0620dc816dc81cdc0f9e38a319866c54e4774ddf057e71286f5091b4de05ed"
+}

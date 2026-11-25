@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyListEncoder/init_default_output_format",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    },
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 200
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a21d6da936bbdfdcc4c2337a94f0cf05d1523f27c03b262d2f28518f2ede5c79"
+}

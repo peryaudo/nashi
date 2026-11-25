@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/PropertyListEncoder/top_level_error_details_string",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "Unable to encode the given top-level value as a property list"
+    },
+    {
+      "key": "pathCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "hasUnderlyingError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "valueType",
+      "kind": "value",
+      "value": "String"
+    },
+    {
+      "key": "valueText",
+      "kind": "value",
+      "value": "hello"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "769a55643abe90e5b8a02cc7f9daea9bdb70e814efc58ed71fd472e3a09f5df6"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyListEncoder/init_independent_instances",
+  "records": [
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": "openStep"
+    },
+    {
+      "key": "otherBefore",
+      "kind": "value",
+      "value": "binary"
+    },
+    {
+      "key": "otherAfter",
+      "kind": "value",
+      "value": "binary"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d458b884d018a89dd52c4664a4a2fa51c99ecbef5a77181678d1ae6b0487208a"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyListEncoder/configuration_type_error",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ca0fbe34e54b91357d028f0349a75cd533c71bda3d74cd25f5a14879bd11d8e"
+}

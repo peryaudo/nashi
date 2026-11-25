@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyListEncoder/container_unused_single",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01ded416948267aece60933ea208c833dfea1255c7ebee865a4497d5b0b853e7"
+}

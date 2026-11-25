@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyListEncoder/error_after_other_partial_output",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "051d7319f1d0c77eacfd9becec9bf9983837c7402b98fa8fe5e11f94d99736a9"
+}
