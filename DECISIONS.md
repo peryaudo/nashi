@@ -199,3 +199,21 @@ ADR-0002 is reserved for the means of realization adopted in M2 (PROMPT.md §9.1
 - Rationale: the judge's own line decides (item 14), and the conservative reading of a completion condition is the literal one (§3). A discard is the outcome §7.6 names for a probe that cannot be made deterministic.
 - Rejected alternatives: reading (a) as "every golden comes from three agreeing runs" and completing M1 now (looser than the text); deleting the probe and its quarantine line by hand (item 15); inverting the filter test by an amendment (no judge is wrong, and the build cache would then differ per filter).
 
+
+## ADR-0023 — M1 completion record; M2 is decomposed with shared sources outside the worktrees
+
+- Date: 2026-11-25 (supervisor cycle 16)
+- Completion conditions (§9.1 M1), all judged on main by `make check` after `622888c`:
+  - Work items: `ProbeKit`, `tools/gen-registry`, `oracle/OracleHost`, `oracle/run.sh`, the oracle daemon and cache, the comparator (`tools/conform`), the ratchet (`conformance/PASSING.txt`, 7,771 probes listed): on main.
+  - 300 value-type Foundation probes: 6,639 public and 1,638 holdout probes in fourteen areas, every one with the golden of three agreeing runs.
+  - Clones of `TARGET_APPS` (`apps/PINS.json`), `tools/api-usage`, `docs/api-usage.md` with the per-app counts of `@objc`, `#selector`, `#if os(iOS)` and ObjC sources: on main.
+  - Verification (a) all probes match across 3 Mac runs: holds, since `M1/quarantine-discard` merged (`2d1b2c9`, `5f9e7ac`) and `tools/conform --discard` removed the one quarantined probe, `Foundation/JSONEncoder/encode_struct_key_order_unsorted` (§7.6 step 5, ADR-0022).
+  - Verification (b) 10 kinds of broken implementation are each FAIL (an eleventh, the unimplemented trap, is TRAP): holds.
+  - Verification (c) a broken probe is a ratchet violation (rewritten, removed, made to fail, made to trap; public and holdout): holds.
+  - `area-loop` trialled on 3 areas: cycle 11 (`Foundation/IndexSet`, `URLComponents`, `Measurement`).
+- `STATUS.json` excerpt: Foundation, 6,639 public probes, 6,236 PASS (93.9%), 403 FAIL or TRAP, 0 quarantined; holdout 1,638, 1,535 PASS.
+- Unmet or open: nothing among the completion conditions. The 403 failing public probes are differences between the official toolchain's Foundation on Linux and iOS (baseline areas, ADR-0018); they are listed in `docs/known-gaps.md` and queued under `## M4`. Three harness rework lines (`M1/implementer-commit-mark`, `M1/r2-exists-status`, `M1/judge-hardening`) are carried into `## M2`.
+- §3 rows checked on completion: preflight of 2026-11-25 finds Xcode 26.3, iOS 26.2 and Swift 6.4.3 as pinned, no newer official runtime on the Mac; the models are unchanged (Fable 5.2, Opus 5.5).
+- Decision for M2: the backlog starts with three small trial items (`M2/toolchain-pins`, `M2/objc4-vendor`, `M2/acceptance-tests`), none of which starts a compiler build. The sources and the build tree of the Swift fork lie in `$NASHI_TOOLCHAIN_DIR` outside every worktree; `toolchain/` in git holds pins, patches and scripts. objc4 is placed unmodified in `ThirdParty/objc4/` first and ported there, so the port is a readable diff inside the one APSL directory (§2.2.4).
+- Rationale: a checkout and build of swiftc is tens of gigabytes and hours on 6 cores; one per shard would not fit, and a merge queue that replays commits cannot carry it. ADR-0002 (the means of realization) is written when the acceptance tests pass, as §9.1 says.
+- Rejected alternatives: a checkout inside each worktree (disk, and every shard would build its own compiler); beginning M2 with the compiler build (a trial must be small, §4.6); starting M3 Combine areas in the same cycle (allowed in parallel by §9.1, left to the cycle after the M2 trial has been read).
