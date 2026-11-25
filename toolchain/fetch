@@ -1,0 +1,482 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Check out the sources of the Swift fork at the commits toolchain/PINS.json pins (PROMPT.md §6.1).
+
+    toolchain/fetch [<name>...]            check out the pinned repositories (all, or those named)
+    toolchain/fetch --check [<name>...]    verify the checkouts that are there, without the network
+    toolchain/fetch --check-pins           verify toolchain/PINS.json alone (what `make check` runs)
+    toolchain/fetch --pins <file>          use <file> instead of toolchain/PINS.json
+    toolchain/fetch --mirror <dir>         fetch <dir>/<owner>/<name>.git instead of github.com
+
+The sources go to $NASHI_TOOLCHAIN_DIR/<name>, by default ~/.cache/nashi-toolchain/<name>: one
+checkout shared by main and every shard, never inside a git worktree, never in this repository.
+The tool builds nothing.
+
+toolchain/PINS.json (schema 1)
+------------------------------
+This docstring is the one statement of the file's format, for this tool and for every reader
+(toolchain/build, toolchain/rebase); its number rises with every incompatible change.
+
+    {"schema": 1,
+     "swift_version": "<the content of toolchain/SWIFT_VERSION>",
+     "source": {"repository": ..., "tag": ..., "file": ..., "scheme": ...},
+     "repositories": [{"name": ..., "repository": ..., "tag": ..., "commit": ...}, ...]}
+
+`source` says where the list comes from: the file of the swift repository, at the release tag,
+that upstream's own checkout script reads, and the branch scheme of that file the release uses.
+`repositories` holds, with `swift` first, every repository of that scheme that is hosted by
+Apple's official organizations on GitHub (swiftlang and apple, PROMPT.md §2.1.4 and §2.2.8) and
+that upstream checks out on Linux. Per entry:
+
+- `name`: the directory below $NASHI_TOOLCHAIN_DIR, the name upstream's build scripts expect;
+- `repository`: https://github.com/swiftlang/<repo>.git or https://github.com/apple/<repo>.git;
+- `tag`: the tag the release was made from (the release tag, or the version tag the scheme names);
+- `commit`: the 40 lower-case hexadecimal digits of the commit that tag stands for.
+
+Verifying the file fails when it or the SWIFT_VERSION file beside it is missing, is not a regular
+file, is over 1 MiB, or is not the JSON described above (a repeated key, a missing or extra key, a
+wrong type, a name that is not a plain directory name or is `build`, two names that differ at
+most in case, a repository outside the two organizations, a malformed tag or commit); when
+`swift_version` is not the content of SWIFT_VERSION; when the tag of `swift` or of `source` is not
+`swift-<version>-RELEASE`; and when `swift`, `llvm-project`, `cmark` or `swift-syntax` is absent.
+
+Fetching
+--------
+What a run finds at $NASHI_TOOLCHAIN_DIR/<name> decides what it does. It never deletes or moves a
+checkout.
+
+- nothing, or an empty directory: fetch the pinned tag from the repository with depth 1 and no
+  other ref, fail unless the tag stands for exactly the pinned commit there, check that commit
+  out, and report `fetched`;
+- a repository with no commit checked out (an earlier run stopped midway): the same, reported
+  `completed`; files a stopped checkout left are overwritten;
+- a repository at the pin that records the pinned tag at that commit, with no tracked file
+  changed and no untracked file: `present`, with no network access;
+- a repository at another commit, one whose tag is missing or elsewhere, one with a changed or
+  untracked file: the repository fails; move the directory away and run again;
+- anything else (a symbolic link, a file, a directory that is no repository): it fails.
+
+One repository failing does not stop the others. A run that was interrupted is continued by
+running again: repositories already `present` are not fetched again. Two runs at once are refused
+(a lock file in the directory).
+
+--check
+-------
+Verifies without network access, and without writing, that every pinned repository (or every one
+named) is checked out as `present` above. A repository that is not there fails, as does one an
+interrupted run left, and so does a $NASHI_TOOLCHAIN_DIR that does not exist.
+
+Exit status: 0; 1 for a repository or a check that failed; 2 for a wrong command line or
+environment; 3 when the tool itself could not do its work (git missing, an unreadable directory),
+reported as `toolchain/fetch: cannot ...` or `toolchain/fetch: internal error (...)`, never as a
+verdict.
+"""
+import errno
+import fcntl
+import json
+import os
+import re
+import stat
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SCHEMA = 1
+MAX_BYTES = 1 << 20
+DEFAULT_DIR = os.path.join("~", ".cache", "nashi-toolchain")
+LOCK_NAME = ".nashi-fetch.lock"
+REQUIRED = ("swift", "llvm-project", "cmark", "swift-syntax")
+RESERVED = {"build"}
+NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}\Z")
+TAG = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}\Z")
+COMMIT = re.compile(r"[0-9a-f]{40}\Z")
+VERSION = re.compile(r"[0-9]+\.[0-9]+(\.[0-9]+)?\Z")
+REPOSITORY = re.compile(r"https://github\.com/(swiftlang|apple)/([A-Za-z0-9][A-Za-z0-9._-]{0,99})\.git\Z")
+TOP_KEYS = ("schema", "swift_version", "source", "repositories")
+SOURCE_KEYS = ("repository", "tag", "file", "scheme")
+ENTRY_KEYS = ("name", "repository", "tag", "commit")
+GIT_OPTIONS = ("-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false", "-c", "advice.detachedHead=false",
+               "-c", "submodule.recurse=false", "-c", "fetch.recurseSubmodules=false",
+               "-c", "http.lowSpeedLimit=1000", "-c", "http.lowSpeedTime=300")
+
+
+class Failed(Exception):
+    """A verdict: the pins or a checkout are not as they must be (exit 1)."""
+
+
+class Usage(Exception):
+    """A wrong command line or environment (exit 2)."""
+
+
+class Cannot(Exception):
+    """The tool could not do its work (exit 3)."""
+
+
+# ---------------------------------------------------------------------------------------- pins
+
+def read_regular(path, what):
+    """The bytes of a regular file of at most MAX_BYTES; anything else is a failed check."""
+    try:
+        info = os.lstat(path)
+    except FileNotFoundError:
+        raise Failed("%s is missing: %s" % (what, path))
+    if not stat.S_ISREG(info.st_mode):
+        raise Failed("%s is not a regular file: %s" % (what, path))
+    if info.st_size > MAX_BYTES:
+        raise Failed("%s is over 1 MiB: %s" % (what, path))
+    fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
+    with os.fdopen(fd, "rb") as f:
+        if not stat.S_ISREG(os.fstat(f.fileno()).st_mode):
+            raise Failed("%s is not a regular file: %s" % (what, path))
+        data = f.read(MAX_BYTES + 1)
+    if len(data) > MAX_BYTES:
+        raise Failed("%s is over 1 MiB: %s" % (what, path))
+    return data
+
+
+def no_repeats(pairs):
+    seen = {}
+    for key, value in pairs:
+        if key in seen:
+            raise ValueError("the key %r is repeated" % key)
+        seen[key] = value
+    return seen
+
+
+def no_constant(text):
+    raise ValueError("%s is not JSON" % text)
+
+
+def keys_of(value, keys, what):
+    if not isinstance(value, dict):
+        raise Failed("%s is not an object" % what)
+    if tuple(sorted(value)) != tuple(sorted(keys)):
+        missing = [k for k in keys if k not in value]
+        extra = [k for k in value if k not in keys]
+        raise Failed("%s has %s" % (what, "; ".join(
+            part for part in ("no key " + ", ".join(map(repr, missing)) if missing else "",
+                              "an unknown key " + ", ".join(map(repr, sorted(extra))) if extra else "") if part)))
+    for key in keys:
+        if key != "schema" and key != "repositories" and key != "source" and not isinstance(value[key], str):
+            raise Failed("%s: %r is not a string" % (what, key))
+
+
+def load_pins(path):
+    """The verified entries of the pins file, in its order."""
+    try:
+        text = read_regular(path, "the pins file").decode("utf-8")
+        doc = json.loads(text, object_pairs_hook=no_repeats, parse_constant=no_constant)
+    except (UnicodeDecodeError, ValueError, RecursionError) as error:
+        raise Failed("the pins file is not the JSON of schema %d: %s: %s" % (SCHEMA, path, error))
+    keys_of(doc, TOP_KEYS, "the pins file")
+    if type(doc["schema"]) is not int or doc["schema"] != SCHEMA:
+        raise Failed("the pins file has schema %r; this tool reads schema %d" % (doc["schema"], SCHEMA))
+
+    version_path = os.path.join(os.path.dirname(os.path.abspath(path)), "SWIFT_VERSION")
+    try:
+        version = read_regular(version_path, "SWIFT_VERSION").decode("ascii")
+    except UnicodeDecodeError:
+        raise Failed("SWIFT_VERSION is not a version number: %s" % version_path)
+    if version.endswith("\n"):
+        version = version[:-1]
+    if not VERSION.match(version):
+        raise Failed("SWIFT_VERSION is not a version number: %s" % version_path)
+    if doc["swift_version"] != version:
+        raise Failed("the pins are for Swift %r, but SWIFT_VERSION is %s" % (doc["swift_version"], version))
+    release = "swift-%s-RELEASE" % version
+
+    source = doc["source"]
+    keys_of(source, SOURCE_KEYS, "`source`")
+    if not REPOSITORY.match(source["repository"]) or source["tag"] != release:
+        raise Failed("`source` must name a repository of swiftlang or apple on github.com at the tag %s" % release)
+    if not source["file"] or not source["scheme"]:
+        raise Failed("`source` must name the file and the scheme the list was taken from")
+
+    entries = doc["repositories"]
+    if not isinstance(entries, list):
+        raise Failed("`repositories` is not a list")
+    names = {}
+    for index, entry in enumerate(entries):
+        what = "repository %d" % (index + 1)
+        keys_of(entry, ENTRY_KEYS, what)
+        name = entry["name"]
+        what = "%s (%r)" % (what, name)
+        if not NAME.match(name) or name.endswith(".lock") or ".." in name or name.lower() in RESERVED:
+            raise Failed("%s: the name is not a directory name this tool accepts" % what)
+        if name.lower() in names:
+            raise Failed("%s: the name is used twice" % what)
+        names[name.lower()] = entry
+        if not REPOSITORY.match(entry["repository"]):
+            raise Failed("%s: the repository must be https://github.com/swiftlang/<name>.git or "
+                         "https://github.com/apple/<name>.git (Apple's official OSS only)" % what)
+        if not TAG.match(entry["tag"]) or ".." in entry["tag"] or entry["tag"].endswith((".lock", ".")):
+            raise Failed("%s: the tag is not a tag name this tool accepts" % what)
+        if not COMMIT.match(entry["commit"]):
+            raise Failed("%s: the commit is not 40 lower-case hexadecimal digits" % what)
+    for name in REQUIRED:
+        if name not in names or names[name]["name"] != name:
+            raise Failed("the pins do not name the repository %r" % name)
+    if not entries or entries[0]["name"] != "swift":
+        raise Failed("the first repository of the pins must be `swift`")
+    if entries[0]["tag"] != release or entries[0]["repository"] != "https://github.com/swiftlang/swift.git":
+        raise Failed("`swift` must be pinned to https://github.com/swiftlang/swift.git at the tag %s" % release)
+    return entries
+
+
+# ----------------------------------------------------------------------------------------- git
+
+class Git:
+    def __init__(self, read_only):
+        self.env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        self.env.update(GIT_TERMINAL_PROMPT="0", GIT_LFS_SKIP_SMUDGE="1", LC_ALL="C")
+        if read_only:
+            self.env["GIT_OPTIONAL_LOCKS"] = "0"
+
+    def run(self, args, cwd=None):
+        try:
+            return subprocess.run(("git",) + GIT_OPTIONS + tuple(args), cwd=cwd, env=self.env,
+                                  stdin=subprocess.DEVNULL, capture_output=True)
+        except FileNotFoundError:
+            raise Cannot("cannot run git: it is not installed or not on PATH")
+
+    def at(self, path, *args):
+        """Run git on the repository whose worktree is `path` and nothing else."""
+        return self.run(("--git-dir", os.path.join(path, ".git"), "--work-tree", path) + args, cwd=path)
+
+
+def said(run):
+    """The last line a failed git command wrote, for a diagnostic."""
+    lines = [line for line in run.stderr.decode("utf-8", "replace").splitlines() if line.strip()]
+    return lines[-1].strip() if lines else "git exited with status %d" % run.returncode
+
+
+def need(run, doing):
+    if run.returncode != 0:
+        raise Failed("cannot %s: %s" % (doing, said(run)))
+    return run.stdout.decode("utf-8", "replace").strip()
+
+
+# States of a checkout path.
+ABSENT, EMPTY, UNBORN = "absent", "empty", "unborn"
+
+
+def state(git, path):
+    """ABSENT, EMPTY, UNBORN, or the commit that is checked out; Failed for anything else."""
+    try:
+        info = os.lstat(path)
+    except FileNotFoundError:
+        return ABSENT
+    if stat.S_ISLNK(info.st_mode):
+        raise Failed("is a symbolic link, not a checkout")
+    if not stat.S_ISDIR(info.st_mode):
+        raise Failed("is not a directory")
+    if not os.listdir(path):
+        return EMPTY
+    try:
+        dot_git = os.lstat(os.path.join(path, ".git"))
+    except FileNotFoundError:
+        raise Failed("is a directory that is not a git repository")
+    if not stat.S_ISDIR(dot_git.st_mode):
+        raise Failed("has a .git that is not a directory")
+    head = git.at(path, "rev-parse", "--quiet", "--verify", "HEAD^{commit}")
+    if head.returncode == 0:
+        commit = head.stdout.decode("ascii", "replace").strip()
+        if not COMMIT.match(commit):
+            raise Failed("is not a usable git repository: HEAD is %r" % commit)
+        return commit
+    if head.returncode == 1 and git.at(path, "symbolic-ref", "--quiet", "HEAD").returncode == 0:
+        return UNBORN
+    raise Failed("is not a usable git repository: %s" % said(head))
+
+
+def verify_present(git, path, entry, head):
+    """Fail unless the checkout at `head` is exactly the pin: commit, recorded tag, no changes."""
+    if head != entry["commit"]:
+        raise Failed("is at the commit %s, but the pin is %s; move the directory away and run toolchain/fetch"
+                     % (head, entry["commit"]))
+    tag = git.at(path, "rev-parse", "--quiet", "--verify", "refs/tags/%s^{commit}" % entry["tag"])
+    recorded = tag.stdout.decode("ascii", "replace").strip()
+    if tag.returncode != 0 or recorded != entry["commit"]:
+        raise Failed("does not record the tag %s at the pinned commit (%s); move the directory away and run "
+                     "toolchain/fetch" % (entry["tag"], recorded if tag.returncode == 0 else "the tag is missing"))
+    status = git.at(path, "status", "--porcelain=v1", "-z", "--untracked-files=all", "--ignore-submodules=none")
+    if status.returncode != 0:
+        raise Failed("cannot be compared with its commit: %s" % said(status))
+    changed = [item[3:].decode("utf-8", "replace") for item in status.stdout.split(b"\0") if item]
+    if changed:
+        raise Failed("is dirty: %d changed or untracked path%s (%s%s)" % (
+            len(changed), "" if len(changed) == 1 else "s", ", ".join(repr(p) for p in changed[:5]),
+            ", ..." if len(changed) > 5 else ""))
+
+
+def remote_of(entry, mirror):
+    if mirror is None:
+        return entry["repository"]
+    match = REPOSITORY.match(entry["repository"])
+    return "file://" + os.path.join(mirror, match.group(1), match.group(2) + ".git")
+
+
+def fetch_one(git, path, entry, mirror):
+    """Bring one repository to its pin; returns `present`, `fetched` or `completed`."""
+    found = state(git, path)
+    if found not in (ABSENT, EMPTY, UNBORN):
+        verify_present(git, path, entry, found)
+        return "present"
+    if found == UNBORN:
+        for lock in ("index.lock", "shallow.lock"):  # of a git process an earlier run was stopped in
+            try:
+                os.unlink(os.path.join(path, ".git", lock))
+            except FileNotFoundError:
+                pass
+    else:
+        os.makedirs(path, exist_ok=True)
+        need(git.run(("init", "--quiet", path)), "create the repository")
+    ref = "refs/tags/" + entry["tag"]
+    remote = remote_of(entry, mirror)
+    need(git.at(path, "fetch", "--quiet", "--depth", "1", "--no-tags", "--force", remote, "+%s:%s" % (ref, ref)),
+         "fetch the tag %s of %s" % (entry["tag"], remote))
+    got = need(git.at(path, "rev-parse", "--verify", ref + "^{commit}"), "read the fetched tag")
+    if got != entry["commit"]:
+        need(git.at(path, "update-ref", "-d", ref), "drop the fetched tag")
+        raise Failed("the tag %s of %s is the commit %s, but the pin is %s" % (entry["tag"], remote, got, entry["commit"]))
+    need(git.at(path, "checkout", "--quiet", "--force", "--detach", entry["commit"]), "check out the pinned commit")
+    now = state(git, path)
+    if now in (ABSENT, EMPTY, UNBORN):
+        raise Failed("has no commit checked out after the checkout")
+    verify_present(git, path, entry, now)
+    return "completed" if found == UNBORN else "fetched"
+
+
+def check_one(git, path, entry):
+    found = state(git, path)
+    if found in (ABSENT, EMPTY):
+        raise Failed("is not checked out; run toolchain/fetch")
+    if found == UNBORN:
+        raise Failed("has no commit checked out (an interrupted fetch); run toolchain/fetch")
+    verify_present(git, path, entry, found)
+    return "present"
+
+
+# ----------------------------------------------------------------------------------- directory
+
+def toolchain_dir(git):
+    """The absolute path of the checkout directory; refuses one inside a git worktree."""
+    value = os.environ.get("NASHI_TOOLCHAIN_DIR")
+    if value is None:
+        value = os.path.expanduser(DEFAULT_DIR)
+    if not os.path.isabs(value):
+        raise Usage("NASHI_TOOLCHAIN_DIR must be an absolute path, not %r" % value)
+    path = os.path.realpath(value)
+    ancestor = path
+    while not os.path.isdir(ancestor):
+        if os.path.lexists(ancestor):
+            raise Failed("%s is not a directory" % ancestor)
+        ancestor = os.path.dirname(ancestor)
+    inside = git.run(("rev-parse", "--show-toplevel"), cwd=ancestor)
+    if inside.returncode == 0:
+        raise Failed("%s lies inside the git worktree %s; the sources of the fork stay outside every worktree: "
+                     "set NASHI_TOOLCHAIN_DIR elsewhere" % (path, inside.stdout.decode("utf-8", "replace").strip()))
+    if b"not a git repository" not in inside.stderr:
+        raise Cannot("cannot tell whether %s lies inside a git worktree: %s" % (path, said(inside)))
+    return path
+
+
+def parse(argv):
+    options = {"check": False, "check_pins": False, "pins": os.path.join(HERE, "PINS.json"), "mirror": None, "names": []}
+    args = list(argv)
+    while args:
+        arg = args.pop(0)
+        if arg == "--check":
+            options["check"] = True
+        elif arg == "--check-pins":
+            options["check_pins"] = True
+        elif arg in ("--pins", "--mirror"):
+            if not args:
+                raise Usage("%s needs a path" % arg)
+            options[arg[2:]] = args.pop(0)
+        elif arg in ("-h", "--help"):
+            print(__doc__.strip())
+            raise SystemExit(0)
+        elif arg.startswith("-"):
+            raise Usage("unknown option %s" % arg)
+        else:
+            options["names"].append(arg)
+    if options["check"] and options["check_pins"]:
+        raise Usage("--check and --check-pins exclude each other")
+    if options["check_pins"] and options["names"]:
+        raise Usage("--check-pins takes no repository names")
+    if options["mirror"] is not None:
+        if options["check"] or options["check_pins"]:
+            raise Usage("--mirror is for fetching; a check uses no remote")
+        if not os.path.isabs(options["mirror"]) or not os.path.isdir(options["mirror"]):
+            raise Usage("--mirror needs the absolute path of a directory, not %r" % options["mirror"])
+    return options
+
+
+def run(argv):
+    options = parse(argv)
+    entries = load_pins(options["pins"])
+    if options["check_pins"]:
+        print("toolchain/fetch: %d repositories pinned in %s" % (len(entries), options["pins"]))
+        return 0
+    by_name = {entry["name"]: entry for entry in entries}
+    unknown = [name for name in options["names"] if name not in by_name]
+    if unknown:
+        raise Usage("not a pinned repository: %s" % ", ".join(unknown))
+    if len(set(options["names"])) != len(options["names"]):
+        raise Usage("a repository is named twice")
+    chosen = [entry for entry in entries if not options["names"] or entry["name"] in options["names"]]
+
+    git = Git(read_only=options["check"])
+    root = toolchain_dir(git)
+    lock = None
+    if options["check"]:
+        if not os.path.isdir(root):
+            raise Failed("there is no checkout at %s; run toolchain/fetch" % root)
+    else:
+        os.makedirs(root, exist_ok=True)
+        lock = os.open(os.path.join(root, LOCK_NAME), os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o644)
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as error:
+            if error.errno not in (errno.EAGAIN, errno.EACCES):
+                raise
+            raise Failed("another toolchain/fetch is running in %s" % root)
+
+    failed = 0
+    for entry in chosen:
+        path = os.path.join(root, entry["name"])
+        try:
+            outcome = check_one(git, path, entry) if options["check"] else fetch_one(git, path, entry, options["mirror"])
+            print("%s: %s" % (entry["name"], outcome), flush=True)
+        except Failed as error:
+            failed += 1
+            print("%s: FAILED: %s %s" % (entry["name"], path, error), flush=True)
+    if lock is not None:
+        os.close(lock)
+    if failed:
+        print("toolchain/fetch: %d of %d repositories failed in %s" % (failed, len(chosen), root), file=sys.stderr)
+        return 1
+    print("toolchain/fetch: %d repositories at their pins in %s" % (len(chosen), root))
+    return 0
+
+
+def main(argv):
+    try:
+        return run(argv)
+    except Failed as error:
+        print("toolchain/fetch: %s" % error, file=sys.stderr)
+        return 1
+    except Usage as error:
+        print("toolchain/fetch: %s (see toolchain/fetch --help)" % error, file=sys.stderr)
+        return 2
+    except Cannot as error:
+        print("toolchain/fetch: %s" % error, file=sys.stderr)
+        return 3
+    except Exception as error:  # the machinery itself failed: never a verdict (R54)
+        print("toolchain/fetch: internal error (%s: %s)" % (type(error).__name__, error), file=sys.stderr)
+        return 3
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
