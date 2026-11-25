@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_japanese_era_text",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": -812451600.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b024fe116839d4632b475a009af284b027de6c26709ba270bc1a4d2764dc57b3"
+}

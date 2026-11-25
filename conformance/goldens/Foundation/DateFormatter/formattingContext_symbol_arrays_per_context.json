@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/DateFormatter/formattingContext_symbol_arrays_per_context",
+  "records": [
+    {
+      "key": "unknown",
+      "kind": "value",
+      "value": ["janvier", "janv.", "janvier", "dimanche", "dim.", "1er trimestre"]
+    },
+    {
+      "key": "dynamic",
+      "kind": "value",
+      "value": ["janvier", "janv.", "janvier", "dimanche", "dim.", "1er trimestre"]
+    },
+    {
+      "key": "standalone",
+      "kind": "value",
+      "value": ["Janvier", "Janv.", "Janvier", "Dimanche", "Dim.", "1er trimestre"]
+    },
+    {
+      "key": "listItem",
+      "kind": "value",
+      "value": ["janvier", "janv.", "janvier", "dimanche", "dim.", "1er trimestre"]
+    },
+    {
+      "key": "beginningOfSentence",
+      "kind": "value",
+      "value": ["Janvier", "Janv.", "Janvier", "Dimanche", "Dim.", "1er trimestre"]
+    },
+    {
+      "key": "middleOfSentence",
+      "kind": "value",
+      "value": ["janvier", "janv.", "janvier", "dimanche", "dim.", "1er trimestre"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25598b0ab788863a93296502d458d2a3717b2532d965f88942864a9299377ccb"
+}

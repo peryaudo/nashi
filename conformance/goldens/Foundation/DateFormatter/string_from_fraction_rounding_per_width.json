@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_fraction_rounding_per_width",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "05.5|05.56|05.568"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "133c2208fd66cfd01bf37880a6e4de23abaeb967cc8ff4cfa290b48a4526e55a"
+}

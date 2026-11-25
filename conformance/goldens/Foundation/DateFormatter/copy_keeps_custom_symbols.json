@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/copy_keeps_custom_symbols",
+  "records": [
+    {
+      "key": "pmSymbol",
+      "kind": "value",
+      "value": "post"
+    },
+    {
+      "key": "firstShortWeekday",
+      "kind": "value",
+      "value": "D1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f13630135a737b3e38bd6eefd9fe6f1eae8ee5802a204357d40a563aa54c50f1"
+}

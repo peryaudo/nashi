@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/string_from_zone_offsets_minutes",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "+0545|GMT+05:45|+05:45|+0545|+0545|+05:45|+0545|+0545|+05:45"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6870557b9a6a9d87ce4cfae87e2e78b8633208d400429f44eec24b829ee813d"
+}
