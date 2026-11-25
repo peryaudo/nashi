@@ -109,6 +109,23 @@ workflows (their roles fix the models); never use built-in agent types.
     state files that changed, by explicit path: `PROGRESS.md BACKLOG.md DECISIONS.md NOTES_FOR_HUMAN.md
     README.md docs/known-gaps.md harness/usage.jsonl harness/attempts.json harness/review-yield.jsonl
     harness/review-findings.jsonl harness/concurrency.json harness/started_at`.
+    Before that commit, keep the state files to what is live (PROMPT_AMENDMENTS item 25): run
+    `tools/state-budget`, and prune every file it names; on milestone completion (step 9) prune all of
+    them whatever their size. What is pruned is moved, not rewritten, into `docs/archive/` (one file per
+    source and milestone, e.g. `docs/archive/BACKLOG-M1.md`), which no role reads; commit those files too.
+    - `BACKLOG.md`: move the sections of completed milestones and the `[x]` lines of the current one.
+      First carry every still-open line of an older section to the section it now belongs to.
+    - `PROGRESS.md`: keep the five newest lines of `Recently completed`; move the rest. `In progress`
+      and `Next three things` describe only the present; delete what no longer holds.
+    - `docs/known-gaps.md`: move entries that no longer hold (the gap is implemented, the probe passes,
+      the harness defect is fixed), after checking each on main. Never drop one that still holds.
+    - `DECISIONS.md`: move the ADRs of milestones before the previous one, leaving for each its heading
+      line and one sentence that states the decision; an ADR a rule or amendment cites stays whole.
+    - `harness/review-findings.jsonl`: move the lines of units merged before the previous milestone, and
+      of kinds that already have a RULEBOOK rule.
+    - `NOTES_FOR_HUMAN.md`: move only notes about something since resolved; a note the human still has
+      to act on stays.
+    Never prune `RULEBOOK.md`, `PROMPT_AMENDMENTS.md`, `conformance/PASSING.txt`, or a merge log this way.
 11. Last action: `harness/cycle-done <n>` (it also pushes `main` to `origin/main`; so does every merge). Add `--limit-wait <seconds>` with the time this session
     spent stopped waiting for a usage limit, and `--sleep-until <epoch>` when both models are at their
     limit and the reset time is known. Never substitute another model for a role that is waiting.
