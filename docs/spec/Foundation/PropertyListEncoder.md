@@ -1,0 +1,378 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Foundation/PropertyListEncoder
+
+Spec memo for the class `PropertyListEncoder` (PROMPT.md §7.6 step 2). Every statement is an
+own-words summary of the cited page; nothing is quoted. "Unspecified" marks what the pages do
+not say; each such item names the public probes that ask the oracle. Probe names are relative
+to `conformance/probes/Foundation/PropertyListEncoder/`; holdout probes are counted but never
+named here (RULEBOOK R56). The pinned oracle is iOS 26.2 (`oracle/ORACLE_ENV.json`). No golden
+of this area exists yet: nothing below is an oracle observation, and every "Unspecified" item
+is open until the oracle has run its probes.
+
+`Foundation/PropertyListEncoder` is a baseline area (PROMPT_AMENDMENTS item 24): `Package.swift`
+has no `Foundation` target, `import Foundation` in a probe is the toolchain's module, and this
+unit is the memo, the `api-docs` entries, the probes, and their goldens. Nothing is written
+under `Sources/` (RULEBOOK R61).
+
+## Sources
+
+Fetched 2026-11-24 from developer.apple.com, one page at a time, 1.5 seconds apart. `E/` stands
+for `https://developer.apple.com/documentation/foundation/propertylistencoder/`, `S/` for
+`https://developer.apple.com/documentation/foundation/propertylistserialization/`.
+
+| Tag | Page |
+|---|---|
+| [E] | https://developer.apple.com/documentation/foundation/propertylistencoder |
+| [init] | E/init() |
+| [enc] | E/encode(_:) |
+| [encP] | E/encode(_:configuration:)-4biuh (provider type) |
+| [encV] | E/encode(_:configuration:)-5ee8q (configuration value) |
+| [fmt] | E/outputformat |
+| [info] | E/userinfo |
+| [alias] | https://developer.apple.com/documentation/foundation/propertylistdecoder/propertylistformat |
+| [PF] | S/propertylistformat and below it `xml`, `binary`, `openstep`, `init(rawvalue:)` |
+| [PLS] | https://developer.apple.com/documentation/foundation/propertylistserialization |
+| [write] | S/data(frompropertylist:format:options:) |
+| [read] | S/propertylist(from:options:format:) |
+| [EE] | https://developer.apple.com/documentation/swift/encodingerror/invalidvalue(_:_:) |
+| [EC] | https://developer.apple.com/documentation/swift/encodingerror/context |
+
+The pages of `Encoder`, `EncodableWithConfiguration`, `EncodingConfigurationProviding`, and
+`CodingUserInfoKey` were read for `docs/spec/Foundation/JSONEncoder.md` (its tags [Enc], [EWC],
+[ECP], [CUK]); what is taken from them here is what that memo says of them.
+
+Where a golden and a page disagree, the golden will decide (RULEBOOK R2).
+
+## Scope
+
+- In: 8 entries of `api-docs/Foundation.json` with `"area": "Foundation/PropertyListEncoder"`:
+  the class and its `Sendable` conformance, `init()`, `encode(_:)`, the two
+  `encode(_:configuration:)` overloads, `outputFormat`, and `userInfo`.
+- The two `encode(_:configuration:)` overloads share a `name`; an entry is identified by `name`
+  together with `declaration` and `url`.
+- Out: `PropertyListDecoder.PropertyListFormat` [alias], the type alias under which [fmt] names
+  the type of `outputFormat`, and the enumeration `PropertyListSerialization.PropertyListFormat`
+  [PF] it stands for, with its three cases and `init(rawValue:)`. They belong to the areas of
+  `PropertyListDecoder` and `PropertyListSerialization`. The probes use the three cases and
+  `rawValue`, because the property cannot be exercised without them.
+- Out: `PropertyListSerialization` itself. The probes of binary output call
+  `propertyList(from:options:format:)` [read] and `data(fromPropertyList:format:options:)`
+  [write] to make the binary output readable (see "Probes"); what those two do is the business
+  of their own area.
+- Out: the conformances to `TopLevelEncoder` (Combine) and `NetworkEncoder` (Network), which
+  [E] lists. They need a module other than Foundation.
+- Not in `api-docs`: `Copyable`, `Escapable`, and `SendableMetatype`, which [E] lists under
+  "Conforms To"; the compiler derives them and there is nothing to declare.
+- Out: the protocols `Encoder`, the three container protocols, `CodingKey`, `EncodingError`,
+  `EncodableWithConfiguration`, and `EncodingConfigurationProviding`. The probes implement and
+  call them, because what the encoder hands to a value is observable only through them.
+- Nothing in this area is deprecated.
+
+## Documented behavior
+
+The type [E] [init]
+- A class whose instances turn values of `Encodable` types into a property list. Declared
+  `class PropertyListEncoder`, iOS 8.0; conforms to `Sendable`.
+- `init()` makes an encoder that can be used again and again, with the default formatting.
+
+Encoding [enc] [EE] [EC]
+- `encode(_:)` takes any `Encodable` value and returns the property list as `Data`.
+- It throws: whatever error the value or a nested value throws while encoding itself, and
+  `EncodingError.invalidValue` when the value cannot be written as a property list.
+- `invalidValue` carries the value that was tried and a context [EE]; a context has a coding
+  path, a debug description, and an optional underlying error [EC].
+
+Encoding with a configuration [encP] [encV]
+- Two overloads for values of `EncodableWithConfiguration` types, both iOS 17.0, both returning
+  `Data` and throwing. One takes the configuration value itself; the other takes the type of an
+  `EncodingConfigurationProviding` whose configuration type is the value's. Their pages have
+  no description.
+
+Output format [fmt] [alias] [PF]
+- `outputFormat` decides which property list format the encoder writes. Its type is written
+  `PropertyListDecoder.PropertyListFormat`, an alias of
+  `PropertyListSerialization.PropertyListFormat`.
+- That enumeration has three cases: `xml`, `binary`, and `openStep`, the old ASCII format.
+  [PF] says of `openStep` that it cannot be written, only read. Its raw value is a `UInt`.
+
+User info [info]
+- `userInfo` is a dictionary from `CodingUserInfoKey` to any sendable value with which the
+  caller hands context to the encoding; it is declared `@preconcurrency`. `Encoder` has a
+  property of the same name, which is where a value being encoded reads it.
+
+What a property list is [PLS]
+- [PLS] describes a property list as an array or a dictionary that holds only data, strings,
+  arrays, dictionaries, dates, and numbers. There is no kind for "no value".
+
+## Unspecified: confirm with a probe
+
+Each item is followed by the public probes that record it and by what in their inputs tells
+the open answers apart.
+
+A new encoder
+- U1. Which format a new encoder has ([init] says only "default"): `init_default_output_format`
+  records the case and the raw value of the property; `init_default_output_array` and
+  `init_default_output_bytes` record what the encoder then writes.
+- U2. Whether the user info of a new encoder is empty: `init_default_user_info`.
+
+The format `openStep`
+- U3. [PF] says the format cannot be written; no page says what `encode(_:)` does when the
+  property holds it: throw (and which error, with which description), write another format, or
+  write nothing. `format_openstep_encode_array`, `format_openstep_encode_dictionary`,
+  `format_openstep_encode_string`, `format_openstep_encode_empty_array`, and
+  `configuration_instance_openstep` record the kind of the error, its debug description and
+  coding path or its Cocoa error code, and whether there was output;
+  `format_openstep_then_xml` records what output there is.
+- U4. Whether the property keeps `openStep` when it is set: `format_set_and_read_back_openstep`.
+
+Values that are not an array or a dictionary
+- U5. [enc] says a value that cannot be a property list throws `invalidValue`, and [PLS] says a
+  property list is an array or a dictionary. Whether a number, a string, a boolean, a date,
+  data, a URL, or a UUID as the whole value throws, in either format: `top_level_int`,
+  `top_level_string`, `top_level_bool`, `top_level_double`, `top_level_date`, `top_level_data`,
+  `top_level_url`, `top_level_uuid`, and `top_level_int_binary`, `top_level_string_binary`,
+  `top_level_bool_binary`, `top_level_double_binary`, `top_level_date_binary`,
+  `top_level_data_binary`, `binary_bytes_top_level_string`. The same through the configuration
+  overloads: `configuration_instance_top_level_int`, `configuration_type_top_level_int`.
+- U6. What such an error carries: `top_level_error_details_int`,
+  `top_level_error_details_string`, `top_level_error_details_date`,
+  `top_level_error_details_nil` record the description, the length of the coding path, whether
+  there is an underlying error, and the type and text of the attached value.
+- U7. A value whose `encode(to:)` asks for no container, or asks for one and writes nothing, as
+  the whole value and as an element: `container_value_encodes_nothing`,
+  `container_value_encodes_nothing_binary`, `container_value_encodes_nothing_in_array`,
+  `container_value_encodes_nothing_in_dictionary`, `container_unused_keyed`,
+  `container_unused_unkeyed`, `container_unused_single`, `container_nested_unused`.
+
+No value
+- U8. A property list has no kind for nil. What is written for a nil element, a nil dictionary
+  value, `encodeNil` in each kind of container, an optional passed to `encode(_:forKey:)`, and
+  nil as the whole value: `nil_array_optionals`, `nil_array_optional_strings`,
+  `nil_array_optionals_binary`, `nil_binary_bytes`, `nil_dictionary_optional_values`,
+  `nil_keyed_encode_nil`, `nil_keyed_encode_nil_binary`, `nil_keyed_optional_encode`,
+  `nil_unkeyed_encode_nil`, `nil_single_value_in_array`, `nil_top_level`,
+  `nil_top_level_binary`.
+- U9. If nil is written as a marker string, whether a real string with the same text can be
+  told from it. `nil_beside_null_marker_string` puts the string `$null` beside a nil and
+  `nil_null_marker_string_alone` has the string without a nil. The text `$null` is a guess at
+  the marker; if the golden of `nil_array_optionals` shows another marker, or none, this item
+  needs a probe with that text and stays open until then.
+- U10. A nil member of a synthesized conformance, and `encodeIfPresent`:
+  `nil_struct_optional_nil`, `nil_struct_optional_present`, `nil_keyed_encode_if_present`.
+
+The XML format
+- U11. The exact text: the declaration and document type at the head, the indentation, the end
+  of the output, and the encoding of the bytes: `xml_array_ints`, `xml_array_nested`,
+  `xml_deep_nesting`, `xml_dictionary_nested`, `xml_dictionary_in_array`, `xml_struct_nested`,
+  `xml_output_bytes`, `xml_output_bytes_non_ascii`.
+- U12. Empty containers and the empty string: `xml_empty_array`, `xml_empty_dictionary`,
+  `xml_empty_struct`, `xml_array_empty_nested`, `xml_string_empty`, `xml_key_empty`.
+- U13. The order of the keys: as declared or written, or sorted, and sorted how.
+  `xml_struct_key_order` declares `zeta`, `alpha`, `mid`; `xml_key_order_written_order` writes
+  `m`, `z`, `a`; `dict_two_string_keys` has `b` before `a`. The sort: `xml_key_order_case`
+  (both cases of two letters), `xml_key_order_digits` (`10`, `9`, `1`: as numbers or as text),
+  `xml_key_order_non_ascii`, `xml_key_order_prefixes`. Each key's value is its place in the
+  writing order, so the text shows which key went where.
+- U14. Which characters of a string and of a key are escaped and how: `xml_string_escapes`,
+  `xml_string_quotes`, `xml_string_entity_like`, `xml_string_cdata_end`, `xml_key_escapes`.
+  Characters outside ASCII and outside the basic plane, a decomposed letter, and white space
+  at the ends: `xml_string_non_ascii`, `xml_string_emoji`, `xml_string_decomposed`,
+  `xml_string_whitespace`.
+- U15. A control character that XML 1.0 cannot hold: written raw, escaped, dropped, or an
+  error: `xml_string_control_character`.
+- U16. Integers: the limits of `Int64`, a `UInt64` above them, and the narrower types:
+  `xml_integer_small`, `xml_integer_limits`, `xml_uint64_above_int64`, `xml_uint64_max`,
+  `xml_small_integer_types`.
+- U17. How a `Double` is written: without a fraction, with one, with an exponent, with the
+  shortest digits or seventeen, negative zero, the limits: `xml_double_whole`,
+  `xml_double_fraction`, `xml_double_exponent`, `xml_double_precision`,
+  `xml_double_negative_zero`, `xml_double_limits`.
+- U18. Infinities and NaN, for which this encoder has no strategy: an error or a text, and
+  which: `xml_double_infinity`, `xml_double_nan`, `xml_float_infinity_nan`,
+  `binary_infinity_nan`.
+- U19. Whether a `Float` gets its own shortest digits or those of the `Double` it widens to:
+  `xml_float_values` (0.1 as a float differs from 0.1 as a double from the eighth digit on).
+- U20. Booleans: `xml_bool_values`, `xml_struct_basic`.
+- U21. Whether a `Date` becomes the format's own date or the number `Date` encodes itself as,
+  and what becomes of fractions of a second (0.75 s tells truncating from rounding, -0.75 s
+  tells truncating from rounding down): `xml_date_reference_zero`, `xml_date_fraction`,
+  `xml_date_negative_fraction`, `xml_date_before_reference`, `xml_date_epoch`,
+  `xml_date_present_day`, `xml_date_in_struct`. Years of five digits and before year 1:
+  `xml_date_year_ten_thousand`, `xml_date_before_year_one`.
+- U22. Whether `Data` becomes the format's own data or the array of bytes `Data` encodes
+  itself as, its Base-64 padding, and whether long data is broken into lines and how those are
+  indented: `xml_data_basic`, `xml_data_empty`, `xml_data_padding`, `xml_data_long`,
+  `xml_data_long_nested`, `xml_data_slice`, `xml_data_in_struct`; an array of `UInt8` for
+  contrast: `xml_byte_array`.
+- U23. The forms of `Decimal`, `URL` (also relative to a base), `UUID`, a set, a range, and
+  enumerations: `xml_decimal`, `xml_url`, `xml_url_relative`, `xml_uuid`, `xml_set_single`,
+  `xml_range`, `xml_enum_raw_string`, `xml_enum_raw_int`, `xml_enum_with_payload`.
+
+Dictionaries
+- U24. Keys that are not strings: integers (and their order, and a negative one), a
+  string-backed enumeration, doubles: `dict_int_keys`, `dict_int_keys_order`,
+  `dict_negative_int_key`, `dict_enum_keys`, `dict_double_keys`, `dict_int_keys_binary`.
+
+The binary format
+- U25. The bytes at the head: `format_binary_header`, `binary_bytes_empty_array`.
+- U26. How many bytes an integer takes (inputs on both sides of 2^8, 2^16, and 2^32), a
+  negative one, the least `Int64`, and the greatest `UInt64`: `binary_bytes_array_small_ints`,
+  `binary_bytes_int_widths`, `binary_bytes_negative_int`, `binary_bytes_int64_min`,
+  `binary_bytes_uint64_max`, with `binary_integer_limits` and `binary_uint64_max` for the
+  values read back.
+- U27. Whether a `Float` takes four bytes or eight: `binary_bytes_float` beside
+  `binary_bytes_double`.
+- U28. How strings are stored (ASCII, outside ASCII, outside the basic plane, empty, fifteen
+  characters and more): `binary_bytes_string_ascii`, `binary_bytes_string_non_ascii`,
+  `binary_bytes_string_emoji`, `binary_bytes_string_empty`, `binary_bytes_string_long`.
+- U29. Whether equal values are stored once: `binary_bytes_repeated_strings`,
+  `binary_bytes_repeated_ints`, `binary_bytes_repeated_doubles`,
+  `binary_bytes_key_equal_to_value`. The output is shorter when they are.
+- U30. Whether a date keeps its fraction of a second: `binary_bytes_date`.
+- U31. The order of the keys in the bytes: `binary_bytes_two_key_dictionary` writes `b` before
+  `a`.
+- U32. The remaining shapes, in bytes: `binary_bytes_bool`, `binary_bytes_data`,
+  `binary_bytes_data_long`, `binary_bytes_empty_dictionary`,
+  `binary_bytes_one_key_dictionary`, `binary_bytes_long_array`, `binary_bytes_nested_array`.
+- U33. Whether binary output holds the same values as XML output of the same input:
+  `format_same_value_both_formats`, and each `binary_*` probe without `bytes` in its name
+  beside the `xml_*` probe of the same input.
+
+The encoder a value is handed
+- U34. The coding path below a key and an array index, with the string and integer of the
+  index element: `container_coding_path_nested`, `container_coding_path_two_keys`,
+  `container_coding_path_top_level`, `container_coding_path_binary`.
+- U35. The same key written twice (the two values differ): `container_keyed_duplicate_key`.
+- U36. Which part of a coding key with an integer value becomes the key (the string is `name`,
+  the integer 7): `container_int_coding_key`.
+- U37. `superEncoder()`: the key it writes under, its place in an unkeyed container, and what
+  is left when it is never written to: `container_super_encoder_keyed`,
+  `container_super_encoder_keyed_binary`, `container_super_encoder_for_key`,
+  `container_super_encoder_unkeyed`, `container_super_encoder_unused`,
+  `container_super_encoder_unused_unkeyed`, `container_class_inheritance`.
+- U38. The count of an unkeyed container, and whether `encodeNil()` and a nested container
+  advance it: `container_unkeyed_count`, `container_unkeyed_count_after_nil_and_nested`.
+- U39. Two keyed containers asked of one encoder: `container_same_keyed_container_twice`.
+
+Errors and reuse
+- U40. Whether a failed call leaves output or changes the encoder: `error_from_nested_value`,
+  `error_after_partial_output`, `error_leaves_encoder_usable`.
+
+User info
+- U41. Whether the encoder a value is handed holds exactly the caller's entries (the value
+  records the count), also below the top and in `superEncoder()`: `userinfo_visible_in_encode`,
+  `userinfo_absent_in_encode`, `userinfo_visible_in_nested`,
+  `userinfo_visible_in_super_encoder`.
+
+Encoding with a configuration
+- U42. [encP] and [encV] have no description. That the value's
+  `encode(to:configuration:)` gets the configuration, that the provider overload uses the
+  provider's static value, and that format, user info, and errors behave as in `encode(_:)`:
+  `configuration_instance_basic`, `configuration_instance_zero`,
+  `configuration_instance_binary`, `configuration_instance_error`,
+  `configuration_instance_user_info`, `configuration_type_basic`, `configuration_type_binary`,
+  `configuration_type_error`, `configuration_type_user_info`,
+  `configuration_type_matches_instance`.
+
+## Not probed
+
+A probe that ends the process gets no golden (PROMPT.md §7.2), and a probe must give the same
+values on every run (PROMPT.md §7.1), so these stay open; an implementation may do whatever
+the documentation permits (PROMPT.md §3):
+
+- Misuse of the encoder a value is handed: a second value written into a single-value
+  container, or a container of another kind asked for after one was written to. The pages name
+  no outcome.
+- One encoder used from several threads at once, which `Sendable` permits.
+- Whether `PropertyListEncoder` can be subclassed: [E] shows `class` and says nothing about
+  `open`.
+- The conformances to `TopLevelEncoder` and `NetworkEncoder` (see "Scope").
+- A format made from a raw value that no case has: `init(rawValue:)` of the enumeration is
+  failable [PF], so there is no such value to assign.
+
+If the oracle's three runs of a key-order probe (U13, U31) do not agree, the order is not
+fixed and the probe is quarantined by the rules of PROMPT.md §7.2; this section is then where
+that is recorded.
+
+## Probes
+
+326 probes: 259 public and 67 holdout (20.6%).
+
+| Group | Public | Holdout | What |
+|---|---|---|---|
+| `compile_*` | 7 | 0 | one per `api-docs` entry or shared, see below |
+| `init_*` | 7 | 1 | defaults, reference semantics |
+| `format_*` | 13 | 2 | `outputFormat` read back, on the output, `openStep` |
+| `xml_*` | 76 | 23 | the text of XML output for each kind of value |
+| `nil_*` | 17 | 4 | nil in every place it can be written |
+| `top_*` | 18 | 5 | values that are not an array or a dictionary, and their errors |
+| `container_*` | 26 | 6 | the encoder and the containers a value is handed |
+| `dict_*` | 10 | 3 | dictionaries and their keys |
+| `error_*` | 6 | 2 | errors thrown by the value |
+| `binary_*` | 47 | 13 | binary output: its bytes (`binary_bytes_*`) and its values read back |
+| `reuse_*` | 4 | 1 | one encoder used again |
+| `userinfo_*` | 15 | 3 | `userInfo` |
+| `configuration_*` | 13 | 4 | both `encode(_:configuration:)` overloads |
+
+- Every `api-docs` entry has a compile probe (PROMPT.md §7.5 item 2), named under
+  `compileProbe`; all 7 are public since `api-docs` names them. A compile probe binds the
+  member to a function type, a key path, or a local generic function of the documented type
+  and records one value. The class and its `Sendable` conformance share
+  `compile_type_PropertyListEncoder`. `compile_outputFormat` binds the key path under the
+  alias of [alias] and again under the enumeration's own name, so the build shows that the
+  two are one type.
+- What the compile probes cannot show: `@preconcurrency` on `userInfo`. It rests on [info].
+- Every member has at least three behavior probes: a normal case, a boundary (an empty
+  container, a value that is no container, nil, the limits of the number types, `openStep`),
+  and an interaction with another member (the format together with user info, a configuration
+  together with the format and with user info, one encoder used with two formats).
+- Most probes record four values through one helper: `format`, which is `binary` when the
+  output starts with the bytes of `bplist`, `text` otherwise, and `none` without output;
+  `text`; `error`, one of `none`, `invalidValue`, `own` (the error the probe's own type
+  threw), `other`; and `path`, the string values of the coding path of an `invalidValue`.
+- `text` of XML output is the output itself as UTF-8. `text` of binary output is not the
+  encoder's: the probe has `PropertyListSerialization` read the output and write what it read
+  as XML, so that the kinds of the values (integer, real, boolean, string, date, data) show as
+  element names without the probe asking an `NSNumber` what it is (RULEBOOK R58). Such a probe
+  therefore also depends on those two methods; the `binary_bytes_*` probes do not, they record
+  the output as hexadecimal digits.
+- Key names that a struct could not have, and keys in a chosen writing order, are encoded by a
+  type that writes the given names through a keyed container with the index of each name as
+  its value.
+- Probes with more than one key record the order the encoder gives them. Should that order
+  turn out not to be fixed (see "Not probed"), those probes go the way of the key-order probes
+  and the single-key probes still cover the forms; most probes have one key or none for that
+  reason.
+- Holdout: the 67 holdout probes are each made of the statements of one public probe of the
+  same group with other literal values of the same kind (other integers, other strings, other
+  key names, another date with the same fraction, another provider with another factor). No
+  holdout probe calls a member, uses a format, or builds a shape that its public probe does
+  not (RULEBOOK R60). The public probes that have such a counterpart include boundary and
+  "Unspecified" cases: nil in an array, in a dictionary, and through `encodeNil`; values that
+  are not containers, in both formats, and the details of their error; `openStep`; key order
+  by case and by digits, in XML and in the binary bytes; escapes in strings and keys; a
+  control character; a `UInt64` above `Int64`; float digits; date fractions; long data;
+  integer widths, repeated strings, and float width in the binary bytes; duplicate keys;
+  `superEncoder()`; errors after partial output; and both configuration overloads with their
+  errors. The public probes without a counterpart are the compile probes and the rest of each
+  group.
+- No probe depends on the clock, the default locale, the default time zone, the network, or
+  the file system. Dates are built from fixed intervals; the one locale used (for parsing a
+  `Decimal`) is `en_US_POSIX`.
+
+## Linux, before the oracle
+
+`tools/conform --no-write --holdout --filter Foundation/PropertyListEncoder` built and ran the
+probes on Linux against the toolchain's Foundation on 2026-11-24, to see that the sources
+compile and end. That run was no judgment: it came before the goldens, and the comparator
+answered `NO_GOLDEN` for all 326 probes (259 public, 67 holdout). The runner wrote a result
+document with status `ran` for each of the 326; none failed to build and none ended the
+process. No probe was changed after that run. What the toolchain's Foundation recorded is not
+a source of this memo (RULEBOOK R1) and nothing above is taken from it.
+
+## Declarations: none
+
+`Package.swift` has no `Foundation` target, so this baseline area has no declarations
+(PROMPT_AMENDMENTS item 24, RULEBOOK R61). The declarations with
+`nashiUnimplemented("PropertyListEncoder.<member>")` bodies are due when `Sources/Foundation`
+becomes a target, and the area is then judged by the gate of item 14.

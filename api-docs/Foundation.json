@@ -15524,6 +15524,150 @@
       "area": "Foundation/URL",
       "compileProbe": "Foundation/URL/compile_URL_reference_type",
       "membersTranscribed": false
+    },
+    {
+      "name": "PropertyListEncoder",
+      "kind": "class",
+      "declaration": "class PropertyListEncoder",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistencoder",
+      "area": "Foundation/PropertyListEncoder",
+      "compileProbe": "Foundation/PropertyListEncoder/compile_type_PropertyListEncoder"
+    },
+    {
+      "name": "PropertyListEncoder:Sendable",
+      "kind": "conformance",
+      "declaration": "extension PropertyListEncoder : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistencoder",
+      "area": "Foundation/PropertyListEncoder",
+      "compileProbe": "Foundation/PropertyListEncoder/compile_type_PropertyListEncoder"
+    },
+    {
+      "name": "PropertyListEncoder.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistencoder/init()",
+      "area": "Foundation/PropertyListEncoder",
+      "compileProbe": "Foundation/PropertyListEncoder/compile_init"
+    },
+    {
+      "name": "PropertyListEncoder.encode(_:)",
+      "kind": "method",
+      "declaration": "func encode<Value>(_ value: Value) throws -> Data where Value : Encodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistencoder/encode(_:)",
+      "area": "Foundation/PropertyListEncoder",
+      "compileProbe": "Foundation/PropertyListEncoder/compile_encode"
+    },
+    {
+      "name": "PropertyListEncoder.encode(_:configuration:)",
+      "kind": "method",
+      "declaration": "func encode<T, C>(_ value: T, configuration: C.Type) throws -> Data where T : EncodableWithConfiguration, C : EncodingConfigurationProviding, T.EncodingConfiguration == C.EncodingConfiguration",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistencoder/encode(_:configuration:)-4biuh",
+      "area": "Foundation/PropertyListEncoder",
+      "compileProbe": "Foundation/PropertyListEncoder/compile_encode_configuration_type"
+    },
+    {
+      "name": "PropertyListEncoder.encode(_:configuration:)",
+      "kind": "method",
+      "declaration": "func encode<T>(_ value: T, configuration: T.EncodingConfiguration) throws -> Data where T : EncodableWithConfiguration",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistencoder/encode(_:configuration:)-5ee8q",
+      "area": "Foundation/PropertyListEncoder",
+      "compileProbe": "Foundation/PropertyListEncoder/compile_encode_configuration_instance"
+    },
+    {
+      "name": "PropertyListEncoder.outputFormat",
+      "kind": "property",
+      "declaration": "var outputFormat: PropertyListDecoder.PropertyListFormat { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistencoder/outputformat",
+      "area": "Foundation/PropertyListEncoder",
+      "compileProbe": "Foundation/PropertyListEncoder/compile_outputFormat"
+    },
+    {
+      "name": "PropertyListEncoder.userInfo",
+      "kind": "property",
+      "declaration": "@preconcurrency var userInfo: [CodingUserInfoKey : any Sendable] { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistencoder/userinfo",
+      "area": "Foundation/PropertyListEncoder",
+      "compileProbe": "Foundation/PropertyListEncoder/compile_userInfo"
     }
   ]
 }
