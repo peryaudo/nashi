@@ -84,7 +84,33 @@ const MERGE = {
   required: ['exitStatus', 'printedJson', 'merged', 'status', 'judged', 'reason'],
 }
 const mergeCommand = (unit, reviewerCount, area) => `harness/merge-request --item ${unit} --reviewers ${reviewerCount}${area ? ` --area ${area}` : ''} --json; echo "exit=$?"`
-const mergePrompt = command => `cd ${args.shardDir} and run: ${command}. Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line. If it printed a JSON object before that line, set printedJson to true and report merged, status, judged, reason, and detail exactly as that JSON printed them, changing and judging nothing. If it printed no JSON object, set printedJson to false, merged and judged to false, status to lost, and reason to what it printed instead. Do not edit anything and do not retry.`
+// A judge (harness/merge-request, tools/conform) can run past the 600 seconds an agent's foreground
+// command gets, and a helper whose command is cut off there has nothing to relay (cycle 14: three
+// units lost). longRun is the part of a helper's prompt that has it start such a command detached
+// from its own shell, wait for the command's exit in calls that each return, and only then read what
+// it printed. name tells the runs of one shard apart; the files lie under .harness/, which git
+// ignores, so that they are in the way of no unit. A run that an earlier helper left going was
+// started on an earlier state of the unit: it is waited for and never read (RULEBOOK R53).
+function longRun(name, command) {
+  const dir = `${args.shardDir}/.harness/long/${name.replace(/[^A-Za-z0-9_.-]/g, '_')}`
+  if (/['"$`\\\s]/.test(dir) || command.includes("'")) throw new Error(`the command or its directory cannot be quoted for a detached run: ${dir}: ${command}`)
+  const alive = `kill -0 "$(cat ${dir}/pid)" 2>/dev/null`
+  const start = `cd ${args.shardDir} && if [ -s ${dir}/pid ] && ${alive}; then echo "start=busy"; else rm -rf ${dir} && mkdir -p ${dir} && { setsid bash -c 'echo $$ > ${dir}/pid; ${command}' > ${dir}/out 2> ${dir}/err < /dev/null & } && timeout 10 bash -c 'until [ -s ${dir}/pid ]; do :; done' && echo "start=ok"; fi`
+  const wait = `timeout 100 tail --pid="$(cat ${dir}/pid)" -f /dev/null; if ${alive}; then echo "state=running"; else echo "state=exited"; fi`
+  const show = `cat ${dir}/out; cat ${dir}/err >&2`
+  return `The command of this prompt is a judge that can take longer than the 600 seconds a foreground command gets, and a command cut off there has printed nothing you could relay. Never run it in the foreground. Wherever this prompt says to run it, do these three steps, each as one call, with the commands exactly as written.
+Step 1, start it in the background:
+${start}
+It prints "start=ok", or "start=busy" when a run that an earlier helper started is still going in this shard. That run judged an earlier state and its result is not yours: repeat the command of step 2 until it prints "state=exited", then do step 1 again. If step 1 prints neither line, answer as for a command that printed nothing.
+Step 2, wait for its exit:
+${wait}
+Each call returns within 100 seconds. Repeat it for as long as it prints "state=running", however many calls that takes, and do not answer, start the command again, or stop it meanwhile.
+Step 3, once step 2 has printed "state=exited", read what the command printed:
+${show}
+What step 3 prints is what the command printed, standard output and standard error apart, and it is what the rest of this prompt reads. The last line of its standard output is "exit=<status>" only when the command ran to its end; when that line is missing the command was killed, and you do not start it again.
+`
+}
+const mergePrompt = (unit, command) => `${longRun(`merge-${unit}`, command)}cd ${args.shardDir} and run: ${command}. Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line. If it printed a JSON object before that line, set printedJson to true and report merged, status, judged, reason, and detail exactly as that JSON printed them, changing and judging nothing. If it printed no JSON object, set printedJson to false, merged and judged to false, status to lost, and reason to what it printed instead. Do not edit anything and do not retry.`
 // What harness/merge-request puts in front of every reason of a result no judge decided.
 const NOT_JUDGED = 'not judged (lost): '
 const refusal = merge => merge.status === 'lost' && merge.merged === false && merge.judged === false && typeof merge.reason === 'string' && merge.reason.startsWith(NOT_JUDGED)
@@ -234,7 +260,7 @@ Apply the review findings for ${what}: ${JSON.stringify(findings)}. Fix every mu
 async function mergeUnit(unit, critical, reviewerCount, area, baseline) {
   const merge = await agent(
     `${read('PROMPT.md §4.5')}
-${mergePrompt(baseline ? baselineMergeCommand(unit, reviewerCount, area) : mergeCommand(unit, reviewerCount, area))}`,
+${mergePrompt(unit, baseline ? baselineMergeCommand(unit, reviewerCount, area) : mergeCommand(unit, reviewerCount, area))}`,
     { label: `merge ${unit}`, phase: 'Judge', schema: MERGE, ...helperFor(critical) })
   return merge
 }
@@ -267,6 +293,10 @@ async function finish(unit, base, critical, reviewerCount, area, baseline) {
   return { ...base, status: 'lost', stage: 'merge', ...unmerged(merge) }
 }
 
+// What the reviews keep finding in new areas (cycles 11 and 14: behaviors that only a holdout probe
+// observed, in all five areas of cycle 14), said to the spec author where it writes the probes.
+const PROBE_RULES = ' Three rules of RULEBOOK.md decide whether the unit passes review, so check each before you commit. R59: every "Unspecified" item of the memo gets a public probe whose inputs make the answers the memo leaves open come out differently and which records the value that tells them apart, so that its golden settles the item. R60: every behavior a holdout probe observes is also observed by a public probe with other inputs, so that the holdout never holds the only answer to anything; go through the holdout probes one by one and name the public probe of each, and state in the memo only the holdout coverage the files show.'
+const BASELINE_RULE = ' R61: in a baseline area the unit is the spec memo, the api-docs entries, the probes, and their goldens, and nothing under Sources/.'
 const SPEC = {
   type: 'object',
   properties: {
@@ -288,6 +318,53 @@ const ORACLE = {
   required: ['goldens', 'quarantined', 'rejected', 'oracleReachable'],
 }
 
+// The goldens of an area are the oracle daemon's files under these two directories. Only commits are
+// replayed onto main and only commits are in harness/item diff, so a golden left uncommitted is
+// missing for the reviewer and for the gate, which then answers NO_GOLDEN (cycle 14).
+const goldenStatus = area => `git status --porcelain --untracked-files=all -- conformance/goldens/${area} conformance/goldens/_holdout/${area}; echo "exit=$?"`
+const leftover = area => ` Before you answer, run in the shard: ${goldenStatus(area)}. It must print nothing before its last line: commit every file it lists, unchanged and by explicit path, and run it again.`
+const GOLDENS = {
+  type: 'object',
+  properties: {
+    exitStatus: { type: 'integer', description: 'the number after "exit=" on the last line printed; -1 when there is no such line' },
+    uncommitted: { type: 'integer', description: 'how many lines git status printed before that line' },
+    detail: { type: 'string' },
+  },
+  required: ['exitStatus', 'uncommitted'],
+}
+
+// Checks with git status that no golden of the area is uncommitted: null, or the result of a lost
+// unit. What it finds uncommitted a helper commits once, and the check runs again. Only the count
+// leaves the helper, because the paths name holdout probes (RULEBOOK R56).
+async function goldensCommitted(area, base, critical, when) {
+  const command = goldenStatus(area)
+  const stage = 'golden-check'
+  const lost = reason => ({ ...base, status: 'lost', stage, ...reason })
+  const ask = round => agent(
+    `${read('PROMPT.md §4.5')}
+cd ${args.shardDir} and run: ${command}. Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line. Set uncommitted to the number of lines it printed before that line on standard output: each is one golden of the area ${area} that is modified, deleted, or untracked. Report no path and no name of a file. Put anything it printed on standard error in detail. Do not edit anything, do not commit, and do not retry.`,
+    { label: `goldens ${when}${round} ${area}`, phase: 'Oracle', schema: GOLDENS, ...helperFor(critical) })
+  const usable = answer => {
+    if (!answer) return { problem: { reason: `the helper that runs ${command} (${when}) gave no answer, so it is not known whether every golden of ${area} is committed` } }
+    const detail = typeof answer.detail === 'string' && answer.detail ? { detail: answer.detail } : {}
+    if (answer.exitStatus !== 0) return { problem: { reason: `${command} (${when}) did not exit with status 0 (relayed: ${JSON.stringify(answer.exitStatus)}), so it is not known whether every golden of ${area} is committed`, ...detail } }
+    if (!Number.isInteger(answer.uncommitted) || answer.uncommitted < 0) return { problem: { reason: `the number of uncommitted goldens of ${area} (${when}) was relayed as something other than a count`, ...detail } }
+    return { uncommitted: answer.uncommitted }
+  }
+  const first = usable(await ask(''))
+  if (first.problem) return lost(first.problem)
+  if (first.uncommitted === 0) return null
+  const committed = await agent(
+    `${read('PROMPT.md §2.3 and §4.5')}${where(area)}
+The oracle daemon wrote goldens of the area ${area} that nobody committed, so the reviewer and the merge queue would not see them. Run: ${command}. Commit every file it lists, by explicit path and exactly as it is in the shard: add each path with \`git add -- <paths>\` (a deleted one too) and commit those paths. Never edit, move, or delete a golden, and commit nothing else. Then run the command again and put what it printed in summary.`,
+    { label: `golden-commit ${when} ${area}`, phase: 'Oracle', schema: WORK, ...helperFor(critical) })
+  if (!committed) return lost({ reason: `${first.uncommitted} goldens of ${area} are uncommitted in the shard (${when}) and the helper that commits them gave no answer` })
+  const second = usable(await ask(' again'))
+  if (second.problem) return lost(second.problem)
+  if (second.uncommitted === 0) return null
+  return lost({ reason: `${second.uncommitted} goldens of ${area} are still uncommitted in the shard (${when}) after a helper was told to commit them, so the reviewer and the gate would judge the unit without them; commit what ${command.split(';')[0]} lists there, unchanged, before the item runs again`, detail: committed.summary })
+}
+
 // The oracle stage: {oracle} with the final counts, or {stop} with the result that ends the unit.
 // which names the probes to register; labels names the two agents, so that a second pass after the
 // review is told from the first.
@@ -295,14 +372,14 @@ async function oracleStage(area, base, critical, which, labels) {
   const lost = stage => ({ ...base, status: 'lost', stage })
   let oracle = await agent(
     `${read('PROMPT.md §7.2')}${where(area)}
-Register ${which} with harness/oracle-request and wait until the goldens are available. Commit the goldens the oracle daemon wrote, without changing them. Report how many goldens were produced, which probes were quarantined, and which were rejected (build error, crash, timeout) with the diagnostic for each. If the oracle cannot be reached, say so; the jobs stay queued.`,
+Register ${which} with harness/oracle-request and wait until the goldens are available. Commit the goldens the oracle daemon wrote, without changing them.${leftover(area)} Report how many goldens were produced, which probes were quarantined, and which were rejected (build error, crash, timeout) with the diagnostic for each. If the oracle cannot be reached, say so; the jobs stay queued.`,
     { label: `${labels.oracle} ${area}`, phase: 'Oracle', schema: ORACLE, ...helperFor(critical) })
   if (!oracle) return { stop: lost(labels.oracle) }
   if (!oracle.oracleReachable) return { stop: { ...base, status: 'waiting-for-oracle' } }
   if (oracle.rejected.length > 0) {
     oracle = await agent(
       `${read('PROMPT.md §7.1, §7.2, and §7.5–7.6')}${where(area)}
-The oracle rejected these probes of the area ${area}: ${JSON.stringify(oracle.rejected)}. A build error means the API name or type in the probe is wrong; a crash or timeout is an error in the probe. Fix each probe (and api-docs if a signature was wrong) or discard it, resubmit with harness/oracle-request until every remaining probe has a golden or is quarantined, and commit. Report the final counts; list under rejected only probes you could not repair and therefore deleted.`,
+The oracle rejected these probes of the area ${area}: ${JSON.stringify(oracle.rejected)}. A build error means the API name or type in the probe is wrong; a crash or timeout is an error in the probe. Fix each probe (and api-docs if a signature was wrong) or discard it, resubmit with harness/oracle-request until every remaining probe has a golden or is quarantined, and commit the probes and the goldens the oracle daemon wrote, never changing a golden.${leftover(area)} Report the final counts; list under rejected only probes you could not repair and therefore deleted.`,
       { label: `${labels.fix} ${area}`, phase: 'Oracle', schema: ORACLE, ...ROLES.spec })
     if (!oracle) return { stop: lost(labels.fix) }
     if (!oracle.oracleReachable) return { stop: { ...base, status: 'waiting-for-oracle' } }
@@ -352,7 +429,7 @@ async function stateOf(area, critical) {
   const command = stateCommand(area)
   const answer = await agent(
     `${read('PROMPT.md §7.3')}
-cd ${args.shardDir} and run: ${command}. Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line. If it printed a JSON object before that line, set printedJson to true and take four counts from the member "${area}" of its member "areas": publicProbes is public.total, publicWithoutGolden is public.no_golden, holdoutProbes is holdout.total, and holdoutWithoutGolden is holdout.no_golden; a member that is not there counts as 0 (an area without probes has no entry). Report nothing else of the holdout. If it printed no JSON object, set printedJson to false and every count to 0, and put what it printed in detail. Do not edit anything, do not commit, and do not retry.`,
+${longRun(`state-${area}`, command)}cd ${args.shardDir} and run: ${command}. Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line. If it printed a JSON object before that line, set printedJson to true and take four counts from the member "${area}" of its member "areas": publicProbes is public.total, publicWithoutGolden is public.no_golden, holdoutProbes is holdout.total, and holdoutWithoutGolden is holdout.no_golden; a member that is not there counts as 0 (an area without probes has no entry). Report nothing else of the holdout. If it printed no JSON object, set printedJson to false and every count to 0, and put what it printed in detail. Do not edit anything, do not commit, and do not retry.`,
     { label: `state ${area}`, phase: 'Spec and probes', schema: STATE, ...helperFor(critical) })
   if (!answer) return { problem: { reason: `the helper that runs ${command} gave no answer, so what the earlier run of the unit left is not known` } }
   const detail = typeof answer.detail === 'string' && answer.detail ? { detail: answer.detail } : {}
@@ -407,7 +484,7 @@ async function failingProbes(area, critical) {
   const command = failingCommand(area)
   const answer = await agent(
     `${read('PROMPT.md §7.3')}
-cd ${args.shardDir} and run: ${command}. Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line. Set failing to the probe ids of the lines of standard output that start, at the first column, with "FAIL " or "TRAP ": the id is the rest of such a line, exactly as printed and in order; an empty list when there is no such line. Lines that start with anything else, the indented lines among them, are not listed. Put the last line that starts with "conform:" in detail. Do not edit anything, do not commit, and do not retry.`,
+${longRun(`failing-${area}`, command)}cd ${args.shardDir} and run: ${command}. Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line. Set failing to the probe ids of the lines of standard output that start, at the first column, with "FAIL " or "TRAP ": the id is the rest of such a line, exactly as printed and in order; an empty list when there is no such line. Lines that start with anything else, the indented lines among them, are not listed. Put the last line that starts with "conform:" in detail. Do not edit anything, do not commit, and do not retry.`,
     { label: `failing ${area}`, phase: 'Judge', schema: FAILING, ...helperFor(critical) })
   if (!answer) return { problem: { reason: `the helper that runs ${command} gave no answer, so the public probes that fail on Linux are not known` } }
   const detail = typeof answer.detail === 'string' && answer.detail ? { detail: answer.detail } : {}
@@ -448,7 +525,7 @@ async function baselineArea(item) {
       : ''
     const spec = await agent(
       `${read('PROMPT.md §7.1 and §7.5–7.6')}${where(area)}
-Carry out steps 2–4 of PROMPT.md §7.6 for the baseline API area ${area} (PROMPT_AMENDMENTS item 24): the spec memo in docs/spec/, the api-docs entries, the compile probes, and the probes (about 20% of them in conformance/holdout/, at least one). The module ${item.module} has no target in Package.swift, so \`import ${item.module}\` in a probe is the toolchain's module: write no declarations and nothing under Sources/, and do not shape a probe so that it builds or passes on Linux, because the oracle's build decides whether its API names and types are right and the simulator decides its values.${earlier} Do not read implementation bodies. Commit.`,
+Carry out steps 2–4 of PROMPT.md §7.6 for the baseline API area ${area} (PROMPT_AMENDMENTS item 24): the spec memo in docs/spec/, the api-docs entries, the compile probes, and the probes (about 20% of them in conformance/holdout/, at least one). The module ${item.module} has no target in Package.swift, so \`import ${item.module}\` in a probe is the toolchain's module: write no declarations and nothing under Sources/, and do not shape a probe so that it builds or passes on Linux, because the oracle's build decides whether its API names and types are right and the simulator decides its values.${earlier}${PROBE_RULES}${BASELINE_RULE} Do not read implementation bodies. Commit.`,
       { label: `spec ${area}`, phase: 'Spec and probes', schema: SPEC, ...ROLES.spec })
     if (!spec) return lost('spec')
     if (spec.committed !== true && held.commits.length === 0) {
@@ -467,6 +544,9 @@ Carry out steps 2–4 of PROMPT.md §7.6 for the baseline API area ${area} (PROM
   }
 
   // The reviewers read harness/item diff, which is the spec, probe, and golden commits of the unit.
+  // Checked on every run: a retry that asks no oracle may hold the goldens an earlier run left uncommitted.
+  const uncommitted = await goldensCommitted(area, base, item.critical, 'review')
+  if (uncommitted) return uncommitted
   const toReview = await commitsOf(area, 'review', 'Review', item.critical)
   if (toReview.problem) return { ...lost('commit-check'), ...toReview.problem }
   if (toReview.commits.length === 0) {
@@ -501,7 +581,7 @@ Review the unit of the baseline API area ${area} (${memo}). Its module has no ta
   if (probeFindings.length > 0) {
     const repaired = await agent(
       `${read('PROMPT.md §2.3, §7.1, §7.2, and §7.5–7.6')}${where(area)}
-The review of the baseline API area ${area} (${memo}) found these in its probes and goldens: ${JSON.stringify(probeFindings)}. For every must-fix finding correct the probe or write the one that is missing, and correct the spec memo or the api-docs entry when the same mistake is there, or say under declined why it is not a defect. Correct a probe only so that it observes iOS as the documentation describes, never so that it passes on Linux: a probe that fails there stays failing (PROMPT_AMENDMENTS item 24). Never edit, add, or delete a golden, and delete no probe: the oracle writes the golden of a changed probe again, and it writes again every golden with a must-fix finding of its own whatever you answer, so such a finding is neither counted under fixed nor listed under declined. List under changedProbes the id <Module>/<Area>/<name> of every probe whose source you changed or added, public and holdout, and an empty list when there is none. Commit.`,
+The review of the baseline API area ${area} (${memo}) found these in its probes and goldens: ${JSON.stringify(probeFindings)}. For every must-fix finding correct the probe or write the one that is missing, and correct the spec memo or the api-docs entry when the same mistake is there, or say under declined why it is not a defect. Correct a probe only so that it observes iOS as the documentation describes, never so that it passes on Linux: a probe that fails there stays failing (PROMPT_AMENDMENTS item 24). Never edit, add, or delete a golden, and delete no probe: the oracle writes the golden of a changed probe again, and it writes again every golden with a must-fix finding of its own whatever you answer, so such a finding is neither counted under fixed nor listed under declined. List under changedProbes the id <Module>/<Area>/<name> of every probe whose source you changed or added, public and holdout, and an empty list when there is none.${PROBE_RULES}${BASELINE_RULE} Commit.`,
       { label: `probe-review ${area}`, phase: 'Fix', schema: PROBE_FIX, ...ROLES.spec })
     if (!repaired) return lost('probe-review')
     if (!Array.isArray(repaired.changedProbes) || !repaired.changedProbes.every(id => typeof id === 'string' && id.startsWith(`${area}/`))) {
@@ -519,6 +599,8 @@ The review of the baseline API area ${area} (${memo}) found these in its probes 
     if (again.length > 0) {
       const asked = await oracleStage(area, base, item.critical, `these probes of the area ${area}, each of which was changed after the review, so that its golden is of an earlier source, or has a golden that the review found not to be the oracle's, so that the oracle writes every one of these goldens again: ${JSON.stringify(again)}`, { oracle: 'oracle-again', fix: 'probe-refix' })
       if (asked.stop) return asked.stop
+      const left = await goldensCommitted(area, base, item.critical, 'merge')
+      if (left) return left
     }
   }
   if (otherFindings.length > 0) {
@@ -550,7 +632,7 @@ const results = await pipeline(args.items, async item => {
 
   const spec = await agent(
     `${read('PROMPT.md §7.1 and §7.5–7.6')}${where(area)}
-Carry out steps 2–4 of PROMPT.md §7.6 for the API area ${area}: the spec memo in docs/spec/, the api-docs entries, the public declarations with nashiUnimplemented("<Type.member>") bodies, the compile probes, and the probes (about 20% of them in conformance/holdout/, at least one). Do not read implementation bodies. Check that the declarations build with harness/build-request. Commit.`,
+Carry out steps 2–4 of PROMPT.md §7.6 for the API area ${area}: the spec memo in docs/spec/, the api-docs entries, the public declarations with nashiUnimplemented("<Type.member>") bodies, the compile probes, and the probes (about 20% of them in conformance/holdout/, at least one).${PROBE_RULES} Do not read implementation bodies. Check that the declarations build with harness/build-request. Commit.`,
     { label: `spec ${area}`, phase: 'Spec and probes', schema: SPEC, ...ROLES.spec })
   if (!spec) return lost('spec')
   if (spec.committed !== true) {
@@ -569,6 +651,8 @@ Carry out steps 2–4 of PROMPT.md §7.6 for the API area ${area}: the spec memo
 
   const registered = await oracleStage(area, base, item.critical, `every new probe of the area ${area} (public and holdout)`, { oracle: 'oracle', fix: 'probe-fix' })
   if (registered.stop) return registered.stop
+  const uncommitted = await goldensCommitted(area, base, item.critical, 'implement')
+  if (uncommitted) return uncommitted
 
   // Listed after the spec and oracle stages, whose commits carry the same trailer as the implementer's.
   const before = await commitsOf(area, 'before', 'Implement', item.critical)
