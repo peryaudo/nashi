@@ -11,15 +11,35 @@
   "fails": 0,
   "moved": 0
  },
+ "Foundation/DateFormatter": {
+  "fails": 1,
+  "moved": 0
+ },
  "Foundation/IndexSet": {
   "fails": 1,
+  "moved": 0
+ },
+ "Foundation/JSONDecoder": {
+  "fails": 0,
+  "moved": 0
+ },
+ "Foundation/JSONEncoder": {
+  "fails": 0,
   "moved": 0
  },
  "Foundation/Measurement": {
   "fails": 0,
   "moved": 0
  },
+ "Foundation/NumberFormatter": {
+  "fails": 0,
+  "moved": 0
+ },
  "Foundation/String": {
+  "fails": 0,
+  "moved": 0
+ },
+ "Foundation/URL": {
   "fails": 0,
   "moved": 0
  },
@@ -44,6 +64,10 @@
   "moved": 0
  },
  "M1/baseline-gate": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M1/check-probe-runs": {
   "fails": 0,
   "moved": 0
  },
