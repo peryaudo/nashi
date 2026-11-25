@@ -158,5 +158,17 @@
  "M1/workflows-one-reviewer": {
   "fails": 0,
   "moved": 0
+ },
+ "M2/acceptance-tests": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M2/objc4-vendor": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M2/toolchain-pins": {
+  "fails": 0,
+  "moved": 0
  }
 }
