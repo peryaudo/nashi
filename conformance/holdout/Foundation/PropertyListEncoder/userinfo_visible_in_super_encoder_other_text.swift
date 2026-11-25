@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// userInfo of the encoder superEncoder() returns, with another key and value.
+// userInfo of the encoder superEncoder() returns, entry and count, with another key and value.
 import Foundation
 import ProbeKit
 
@@ -56,8 +56,9 @@ private struct Sub: Encodable {
     func encode(to encoder: any Encoder) throws {
         var c = encoder.unkeyedContainer()
         let s = c.superEncoder()
-        var sc = s.singleValueContainer()
+        var sc = s.unkeyedContainer()
         try sc.encode(s.userInfo[CodingUserInfoKey(rawValue: "scope")!] as? String ?? "<none>")
+        try sc.encode(s.userInfo.count)
     }
 }
 

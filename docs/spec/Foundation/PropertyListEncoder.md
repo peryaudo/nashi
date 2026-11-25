@@ -311,7 +311,10 @@ User info
 - U41. Whether the encoder a value is handed holds exactly the caller's entries (the value
   records the count), also below the top and in `superEncoder()`: `userinfo_visible_in_encode`,
   `userinfo_absent_in_encode`, `userinfo_visible_in_nested`,
-  `userinfo_visible_in_super_encoder`.
+  `userinfo_visible_in_super_encoder`. The last one writes, through an unkeyed container of
+  the encoder `superEncoder()` returned, the string found under the caller's key and then
+  `userInfo.count` of that encoder, so an encoder with the entry and others beside it gives
+  another integer than one with the entry alone.
 
 Encoding with a configuration
 - U42. [encP] and [encV] have no description. That the value's
@@ -457,6 +460,27 @@ infinities and NaN in the binary bytes (U18), and holdout counterparts for publi
 had none. `tools/conform --no-write --holdout --filter Foundation/PropertyListEncoder` built
 and ran all 380 on Linux on 2026-11-24 and answered `NO_GOLDEN` for exactly these 54; they
 wait for the oracle. What that run recorded for them is not a source of this memo.
+
+## After the second review
+
+Two findings, neither marked must-fix.
+
+- `userinfo_visible_in_super_encoder` and its holdout counterpart recorded only the string
+  under the caller's key, although U41 says the count is recorded in `superEncoder()` too.
+  Both now also write `userInfo.count` of the encoder `superEncoder()` returned, the public
+  one with the key `context` and the holdout one with another key and text. Their sources
+  changed, so their goldens are the oracle's to write again.
+- The `binary_*` probes without `bytes` in the name, and every other probe whose output is
+  binary, record what `PropertyListSerialization` reads from the output and writes as XML.
+  That is left as it is and stays a known limit of those probes: their goldens also pin the
+  reader's and the XML writer's text (the digits of a real, the wrapping of data, the words
+  for the infinities), and when the reader refuses the output the probe records format
+  `binary` with a null `text`, the same as it would for an output it read but could not
+  turn into XML. What the encoder itself stored is pinned without the reader by the
+  `binary_bytes_*` probes, which record the bytes as hexadecimal digits for each kind of
+  property-list value (boolean, integer, real, string, date, data, array, dictionary). A
+  failing read-back probe beside passing `binary_bytes_*` probes of the same kinds may
+  have its cause in `PropertyListSerialization`.
 
 ## Declarations: none
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// The encoder that superEncoder() gives has the user info.
+// The encoder that superEncoder() gives has the user info: the caller's entry and no other.
 import Foundation
 import ProbeKit
 
@@ -56,8 +56,9 @@ private struct Sub: Encodable {
     func encode(to encoder: any Encoder) throws {
         var c = encoder.unkeyedContainer()
         let s = c.superEncoder()
-        var sc = s.singleValueContainer()
+        var sc = s.unkeyedContainer()
         try sc.encode(s.userInfo[CodingUserInfoKey(rawValue: "context")!] as? String ?? "<none>")
+        try sc.encode(s.userInfo.count)
     }
 }
 
