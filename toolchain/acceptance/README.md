@@ -78,16 +78,27 @@ Standard output carries exactly one line per test, in the order 1 to 5, in one o
 <id> <name>: not built
 ```
 
-The diagnostic is one line of at most 300 characters in which characters that are not printable
-are written as escapes: the first error line of the compiler, how the program ended, or the first
-line at which the output differs. The whole diagnostic (the command, the compiler's output, both
-outputs) goes to standard error, each line after `  | `.
+The diagnostic is one line of at most 300 characters in which characters that are not printable,
+or that the encoding of standard output cannot write, are written as escapes. It is one of:
+
+- the first error line of the compiler, wherever it stands in the compiler's output: the first line
+  whose first severity marker (`error:`, `warning:`, `note:`, `remark:` at the start of the line or
+  after `: `) is `error:` or `fatal error:`; when there is none, the first line that is not blank;
+- how the program ended;
+- the first line at which the output differs, with both texts. A side that has no such line is
+  `the end of the output`, a line that lacks its newline is quoted with `without a newline at its
+  end`, and a line with nothing on it is `an empty line`.
+
+The whole diagnostic (the command, the compiler's output, both outputs) goes to standard error,
+each line after `  | `. Of a compiler's output, or of what a program wrote to standard error, the
+first 64 KiB, the 64 KiB that begin at the compiler's first error line, and the last 64 KiB are
+shown, with a line that counts the bytes left out wherever something in between is left out.
 
 | status | meaning |
 |---|---|
 | 0 | tests 1-5 all pass |
 | 1 | at least one test failed |
-| 2 | no verdict: the command line or the suite itself is wrong, or the runner broke; no test line is printed for a wrong command line or suite |
+| 2 | no verdict: the command line or the suite itself is wrong, `--help` was given, or the runner broke; no test line is printed for a wrong command line, for `--help`, or for a wrong suite |
 | 3 | no test failed, and the toolchain is absent (`not built`) |
 
 ## The suite (`tests.json`, version 1)
@@ -121,6 +132,8 @@ manifest or caller would not survive raises the version.
 
 `runner-tests/test_run.py` drives the runner as a process with a stand-in toolchain (scripts in
 place of `swiftc` and `clang` that record their command lines and produce a program the test
-chose). `make check` runs it. It compiles nothing, so it does not show that the Swift and
-Objective-C sources here compile: only a run with a real toolchain does. The runner with a real
-toolchain is not part of `make check` until Nashi's toolchain exists.
+chose). No judge runs it yet: the `Makefile` has no line for it, so `make check` does not cover
+it, and it is run by hand with `python3 toolchain/acceptance/runner-tests/test_run.py`. It compiles
+nothing, so it does not show that the Swift and Objective-C sources here compile: only a run with
+a real toolchain does. The runner with a real toolchain is not part of `make check` until Nashi's
+toolchain exists.

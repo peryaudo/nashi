@@ -18,7 +18,7 @@ The whole diagnostic of a failure goes to standard error. The format of the suit
 and the lines are stated in README.md beside this file.
 
 Exit status: 0 all five pass; 1 at least one failed; 2 the command line or the suite itself is
-wrong, or the runner broke (no verdict); 3 nothing failed but the toolchain is absent.
+wrong, --help was given, or the runner broke (no verdict); 3 nothing failed but the toolchain is absent.
 """
 import argparse
 import errno
@@ -42,7 +42,7 @@ REQUIRED_IDS = [1, 2, 3, 4, 5]
 MANIFEST = "tests.json"
 MANIFEST_LIMIT = 1 << 20
 OUTPUT_LIMIT = 1 << 20  # the most a test program may write to one file, and the most an expected file may hold
-LOG_SHOWN = 1 << 16  # how much of a compiler's or a program's diagnostics is repeated
+LOG_SHOWN = 1 << 16  # how much of a compiler's or a program's diagnostics is repeated in one piece
 LINE_LIMIT = 300
 FILE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+-]*\Z")
 TEST_NAME = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*\Z")
@@ -50,6 +50,8 @@ MODULE_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*\Z")
 KEYS = {"id", "name", "dir", "module", "swift", "objc", "headers", "bridging_header", "expected"}
 REQUIRED_KEYS = {"id", "name", "dir", "module", "swift", "expected"}
 SUFFIX = {"swift": ".swift", "objc": ".m", "headers": ".h"}
+# The severity of a compiler's diagnostic: "a.swift:1:2: error: ...", "clang: error: ...", "error: ...".
+SEVERITY = re.compile(rb"(?:^|: )(fatal error|error|warning|note|remark): ")
 
 
 class SuiteError(Exception):
@@ -65,9 +67,16 @@ class Failure(Exception):
         self.detail = detail
 
 
-def printable(text):
-    """The text on one line: every character that is not printable is written as an escape."""
-    return "".join(c if c.isprintable() else c.encode("unicode_escape").decode("ascii") for c in text)
+def printable(text, encoding="utf-8"):
+    """The text on one line: every character that is not printable, or that `encoding` cannot write, is an escape."""
+    def writable(c):
+        try:
+            c.encode(encoding)
+        except (UnicodeError, LookupError):
+            return False
+        return c.isprintable()
+
+    return "".join(c if writable(c) else c.encode("unicode_escape", errors="backslashreplace").decode("ascii") for c in text)
 
 
 def shorten(text, limit=LINE_LIMIT):
@@ -268,8 +277,11 @@ def execute(what, command, cwd, out, err, timeout, limit=None):
     try:
         # Waits without reaping, so that the process keeps its id, and with it the id of its
         # session, until everything the command left running there has been killed.
-        while not finished and time.monotonic() < deadline:
+        while not finished:
+            late = time.monotonic() >= deadline  # read before the process is asked, so one that ended in time counts
             finished = os.waitid(os.P_PID, process.pid, os.WEXITED | os.WNOWAIT | os.WNOHANG) is not None
+            if late:
+                break
             if not finished:
                 time.sleep(0.01)
     finally:
@@ -281,10 +293,49 @@ def execute(what, command, cwd, out, err, timeout, limit=None):
     return status if finished else None
 
 
-def shown(path):
-    """The first part of a log file as text."""
+def first_error(path):
+    """(the first line of the log file that a compiler marks as an error, the offset of that line), or (None, None).
+
+    The whole file is read, in pieces of bounded size, so an error after any amount of warnings is found."""
+    offset = 0
+    at_line_start = True
     with open(path, "rb") as f:
-        return f.read(LOG_SHOWN).decode("utf-8", errors="replace")
+        while True:
+            piece = f.readline(LOG_SHOWN)
+            if not piece:
+                return None, None
+            if at_line_start:
+                severity = SEVERITY.search(piece)
+                if severity and severity.group(1) in (b"error", b"fatal error"):
+                    return piece.decode("utf-8", errors="replace").strip(), offset
+            at_line_start = piece.endswith(b"\n")
+            offset += len(piece)
+
+
+def shown(path, around=None):
+    """A log file as text: its beginning, its end and, when `around` is an offset, what starts there, each of at most
+    LOG_SHOWN bytes, with a line that counts the bytes left out wherever something between them is left out."""
+    with open(path, "rb") as f:
+        size = os.fstat(f.fileno()).st_size
+        starts = [0, max(0, size - LOG_SHOWN)] + ([around] if around is not None else [])
+        pieces = []
+        for start in sorted(starts):
+            end = min(size, start + LOG_SHOWN)
+            if pieces and start <= pieces[-1][1]:
+                pieces[-1][1] = max(pieces[-1][1], end)
+            else:
+                pieces.append([start, end])
+        text = ""
+        position = 0
+        for start, end in pieces:
+            if start > position:
+                if text and not text.endswith("\n"):
+                    text += "\n"
+                text += "... %d bytes of the output are not shown here ...\n" % (start - position)
+            f.seek(start)
+            text += f.read(end - start).decode("utf-8", errors="replace")
+            position = end
+        return text
 
 
 def how_it_ended(status):
@@ -296,12 +347,8 @@ def how_it_ended(status):
         return "was killed by signal %d" % -status
 
 
-def first_line(text, marker=None):
+def first_line(text):
     lines = [line.strip() for line in text.splitlines() if line.strip()]
-    if marker:
-        for line in lines:
-            if marker in line:
-                return line
     return lines[0] if lines else "it printed no diagnostic"
 
 
@@ -313,8 +360,10 @@ def step(what, command, build, number, options):
     if status is None:
         raise Failure("%s did not finish within %g seconds" % (what, options.build_timeout), "$ %s\n%s" % (command_line, shown(log)))
     if status != 0:
-        output = shown(log)
-        raise Failure("%s %s: %s" % (what, how_it_ended(status), first_line(output, "error")), "$ %s\n%s" % (command_line, output))
+        error, offset = first_error(log)
+        output = shown(log, offset)
+        raise Failure("%s %s: %s" % (what, how_it_ended(status), error if error is not None else first_line(output)),
+                      "$ %s\n%s" % (command_line, output))
 
 
 def build_test(suite, test, compilers, build, options):
@@ -358,14 +407,19 @@ def compare(expected, actual, name):
     """Raises Failure unless the two outputs are the same bytes."""
     if expected == actual:
         return
-    want = expected.split(b"\n")
-    got = actual.split(b"\n")
+    want = re.findall(rb"[^\n]*\n|[^\n]+", expected)
+    got = re.findall(rb"[^\n]*\n|[^\n]+", actual)
     line = next((i for i, (a, b) in enumerate(zip(want, got)) if a != b), min(len(want), len(got)))
 
     def quote(lines):
-        if line >= len(lines) or (line == len(lines) - 1 and lines[line] == b""):
+        if line >= len(lines):
             return "the end of the output"
-        return "\"%s\"" % shorten(printable(lines[line].decode("utf-8", errors="replace")), 100)
+        text = lines[line]
+        ending = "" if text.endswith(b"\n") else " without a newline at its end"
+        text = text[:-1] if text.endswith(b"\n") else text
+        if not text:
+            return "an empty line"
+        return "\"%s\"%s" % (shorten(printable(text.decode("utf-8", errors="replace")), 100), ending)
 
     raise Failure("the output differs from %s at line %d: expected %s, got %s" % (name, line + 1, quote(want), quote(got)),
                   "expected:\n%s\ngot:\n%s" % (expected.decode("utf-8", errors="replace"), actual.decode("utf-8", errors="replace")))
@@ -422,21 +476,30 @@ def default_toolchain():
     return os.path.join(base, "install")
 
 
+class HelpWithoutVerdict(argparse.Action):
+    """Status 0 says that tests 1-5 pass, so printing the help ends with the status of a run without a verdict."""
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        parser.print_help()
+        parser.exit(2)
+
+
 def report(test, verdict, summary="", detail=""):
     line = "%d %s: %s" % (test["id"], test["name"], verdict)
     if summary:
-        line += ": " + shorten(printable(summary))
+        line += ": " + shorten(printable(summary, sys.stdout.encoding))
     print(line, flush=True)
     if verdict == "fail":
-        print("%d %s: %s" % (test["id"], test["name"], printable(summary)), file=sys.stderr)
+        print("%d %s: %s" % (test["id"], test["name"], printable(summary, sys.stderr.encoding)), file=sys.stderr)
         for text in detail.splitlines():
             print("  | " + text, file=sys.stderr)
         sys.stderr.flush()
 
 
 def run(argv):
-    parser = argparse.ArgumentParser(prog="toolchain/acceptance/run", allow_abbrev=False,
+    parser = argparse.ArgumentParser(prog="toolchain/acceptance/run", allow_abbrev=False, add_help=False,
                                      description="Builds and runs acceptance tests 1-5 of M2 with a toolchain.")
+    parser.add_argument("-h", "--help", action=HelpWithoutVerdict, nargs=0, help="show this message and exit with status 2")
     parser.add_argument("--toolchain", metavar="<dir>")
     parser.add_argument("--target", metavar="<triple>")
     parser.add_argument("--swiftc-flag", action="append", default=[], metavar="<flag>")
@@ -481,6 +544,10 @@ def run(argv):
 
 
 def main(argv):
+    # A line that quotes text the stream's encoding cannot write (a path, a compiler's output) is
+    # written with escapes instead of ending the run without the verdicts of the remaining tests.
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(errors="backslashreplace")
     try:
         return run(argv)
     except SuiteError as error:
