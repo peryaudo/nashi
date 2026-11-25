@@ -7,5 +7,5 @@ func probe_Foundation_ISO8601DateFormatter_withFractionalSeconds_before_referenc
     let f = ISO8601DateFormatter()
     f.timeZone = TimeZone(identifier: "GMT")!
     f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-    r.record("text", f.string(from: Date(timeIntervalSinceReferenceDate: -172800.5)))
+    r.record("text", f.string(from: Date(timeIntervalSinceReferenceDate: -172800.25)))
 }

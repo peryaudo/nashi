@@ -6,6 +6,6 @@ import ProbeKit
 func probe_Foundation_ISO8601DateFormatter_withDashSeparatorInDate_absent_other_instant(_ r: Recorder) {
     let f = ISO8601DateFormatter()
     f.timeZone = TimeZone(identifier: "GMT")!
-    f.formatOptions = [.withFullDate]
+    f.formatOptions = [.withYear, .withMonth, .withDay]
     r.record("text", f.string(from: Date(timeIntervalSinceReferenceDate: 594635415)))  // 2019-11-05T08:30:15Z
 }
