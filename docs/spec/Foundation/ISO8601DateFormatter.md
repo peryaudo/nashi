@@ -247,7 +247,8 @@ U8. Field widths at the edges.
   `string_from_ordinal_day_last_of_leap_year`.
 - Years below 1000 and below 100 (zero padded, or as short as the number):
   `string_from_year_below_1000`, `string_from_year_below_100`; a year of five digits:
-  `string_from_year_five_digits`, `string_from_distant_future`.
+  `string_from_year_five_digits`. `string_from_distant_future` stays at four digits
+  (oracle observation: "4001-01-01T00:00:00Z").
 
 U9. Dates before the Gregorian calendar was introduced, and before year 1.
 - `string_from_before_gregorian_cutover` formats the instant that is 1 March 1500 when the
