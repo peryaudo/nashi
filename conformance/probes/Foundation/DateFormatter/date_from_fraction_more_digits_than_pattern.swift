@@ -13,5 +13,5 @@ func probe_Foundation_DateFormatter_date_from_fraction_more_digits_than_pattern(
     f.calendar = calendar
     f.timeZone = zone
     f.dateFormat = "yyyy-MM-dd HH:mm:ss.SSS"
-    r.record("date", f.date(from: "2001-01-02 03:04:05.123456")?.timeIntervalSinceReferenceDate)
+    r.record("date", f.date(from: "2001-01-02 03:04:05.1239")?.timeIntervalSinceReferenceDate)
 }

@@ -15,7 +15,9 @@ func probe_Foundation_DateFormatter_debugDescription_shape(_ r: Recorder) {
     f.dateFormat = "EEEE d MMMM yyyy HH:mm"
     f.isLenient = true
     let text = f.debugDescription
+    let token = String(text.dropFirst().prefix { $0 != ":" && $0 != " " && $0 != ">" })
     r.record("startsWithAngleBracket", text.hasPrefix("<"))
+    r.record("classToken", token)
     r.record("namesDateFormatter", text.contains("DateFormatter"))
     r.record("isEmpty", text.isEmpty)
 }
