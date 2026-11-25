@@ -1923,6 +1923,9 @@ class WorkflowLongCommandTest(NodeTest):
             self.assertIn("; %s' > " % commands[0], start, "the step starts another command than the prompt names")
             self.assertTrue(start.startswith("cd %s && " % SHARD), start)
             self.assertIn("setsid ", start)
+            # Claude Code refuses, in an unattended session, a command that removes files next to a
+            # shell -c script, so a helper could never start the judge (cycle 15).
+            self.assertNotRegex(start, r"\brm\b", call["label"])
             self.assertIn("< /dev/null &", start)
             self.assertRegex(wait, r"^timeout 100 tail --pid=")
             for phrase in ("Never run it in the foreground", "600 seconds", 'for as long as it prints "state=running"', "do not answer, start the command again, or stop it",
