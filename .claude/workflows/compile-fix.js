@@ -80,23 +80,27 @@ const MERGE = {
 }
 const mergeCommand = (unit, reviewerCount, area) => `harness/merge-request --item ${unit} --reviewers ${reviewerCount}${area ? ` --area ${area}` : ''} --json; echo "exit=$?"`
 // A judge (harness/merge-request, tools/conform) can run past the 600 seconds an agent's foreground
-// command gets, and a helper whose command is cut off there has nothing to relay (cycle 14: three
-// units lost). longRun is the part of a helper's prompt that has it start such a command detached
-// from its own shell, wait for the command's exit in calls that each return, and only then read what
-// it printed. name tells the runs of one shard apart; the files lie under .harness/, which git
-// ignores, so that they are in the way of no unit. A run that an earlier helper left going was
-// started on an earlier state of the unit: it is waited for and never read (RULEBOOK R53).
-function longRun(name, command) {
+// command gets (cycle 14: three units lost). longRun is the part of a helper's prompt that starts the
+// command detached, waits for its exit in calls that each return, and then reads what it printed
+// from files under .harness/, which git ignores. With unit it is a merge, which goes on and can merge
+// after its helper is gone: step 1 then starts nothing when the run it finds merged the unit and the
+// unit has no unmerged commit since, and that run is the one read (RULEBOOK R53).
+function longRun(name, command, unit) {
   const dir = `${args.shardDir}/.harness/long/${name.replace(/[^A-Za-z0-9_.-]/g, '_')}`
-  if (/['"$`\\\s]/.test(dir) || command.includes("'")) throw new Error(`the command or its directory cannot be quoted for a detached run: ${dir}: ${command}`)
+  if (/['"$`\\\s]/.test(dir) || command.includes("'") || (unit !== undefined && !/^[A-Za-z0-9_.\/+-]+$/.test(unit))) {
+    throw new Error(`the command or its directory cannot be quoted for a detached run: ${dir}: ${command}`)
+  }
   const alive = `kill -0 "$(cat ${dir}/pid)" 2>/dev/null`
-  const start = `cd ${args.shardDir} && if [ -s ${dir}/pid ] && ${alive}; then echo "start=busy"; else rm -rf ${dir} && mkdir -p ${dir} && { setsid bash -c 'echo $$ > ${dir}/pid; ${command}' > ${dir}/out 2> ${dir}/err < /dev/null & } && timeout 10 bash -c 'until [ -s ${dir}/pid ]; do :; done' && echo "start=ok"; fi`
+  const fresh = `rm -rf ${dir} && mkdir -p ${dir} && { setsid bash -c 'echo $$ > ${dir}/pid; ${command}' > ${dir}/out 2> ${dir}/err < /dev/null & } && timeout 10 bash -c 'until [ -s ${dir}/pid ]; do :; done' && echo "start=ok"`
+  const merged = unit === undefined ? '' : `elif [ "$(tail -n 1 ${dir}/out 2>/dev/null)" = "exit=0" ]; then left="$(harness/item commits ${unit})" && if [ -n "$left" ]; then fresh; else echo "start=merged"; fi; `
+  const start = `cd ${args.shardDir} && fresh() { ${fresh}; } && if [ -s ${dir}/pid ] && ${alive}; then echo "start=busy"; ${merged}else fresh; fi`
   const wait = `timeout 100 tail --pid="$(cat ${dir}/pid)" -f /dev/null; if ${alive}; then echo "state=running"; else echo "state=exited"; fi`
   const show = `cat ${dir}/out; cat ${dir}/err >&2`
+  const found = unit === undefined ? '' : ' It prints "start=merged" when a run of this command that an earlier helper started has merged the unit and the unit has no unmerged commit since: nothing is started, that run is the command of this prompt, and steps 2 and 3 read it.'
   return `The command of this prompt is a judge that can take longer than the 600 seconds a foreground command gets, and a command cut off there has printed nothing you could relay. Never run it in the foreground. Wherever this prompt says to run it, do these three steps, each as one call, with the commands exactly as written.
 Step 1, start it in the background:
 ${start}
-It prints "start=ok", or "start=busy" when a run that an earlier helper started is still going in this shard. That run judged an earlier state and its result is not yours: repeat the command of step 2 until it prints "state=exited", then do step 1 again. If step 1 prints neither line, answer as for a command that printed nothing.
+It prints "start=ok", or "start=busy" when a run of this command that an earlier helper started is still going in this shard: repeat the command of step 2 until it prints "state=exited", then do step 1 again.${found} If step 1 prints none of these lines, answer as for a command that printed nothing.
 Step 2, wait for its exit:
 ${wait}
 Each call returns within 100 seconds. Repeat it for as long as it prints "state=running", however many calls that takes, and do not answer, start the command again, or stop it meanwhile.
@@ -105,7 +109,7 @@ ${show}
 What step 3 prints is what the command printed, standard output and standard error apart, and it is what the rest of this prompt reads. The last line of its standard output is "exit=<status>" only when the command ran to its end; when that line is missing the command was killed, and you do not start it again.
 `
 }
-const mergePrompt = (unit, command) => `${longRun(`merge-${unit}`, command)}cd ${args.shardDir} and run: ${command}. Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line. If it printed a JSON object before that line, set printedJson to true and report merged, status, judged, reason, and detail exactly as that JSON printed them, changing and judging nothing. If it printed no JSON object, set printedJson to false, merged and judged to false, status to lost, and reason to what it printed instead. Do not edit anything and do not retry.`
+const mergePrompt = (unit, command) => `${longRun(`merge-${unit}`, command, unit)}cd ${args.shardDir} and run: ${command}. Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line. If it printed a JSON object before that line, set printedJson to true and report merged, status, judged, reason, and detail exactly as that JSON printed them, changing and judging nothing. If it printed no JSON object, set printedJson to false, merged and judged to false, status to lost, and reason to what it printed instead. Do not edit anything and do not retry.`
 // What harness/merge-request puts in front of every reason of a result no judge decided.
 const NOT_JUDGED = 'not judged (lost): '
 const refusal = merge => merge.status === 'lost' && merge.merged === false && merge.judged === false && typeof merge.reason === 'string' && merge.reason.startsWith(NOT_JUDGED)
@@ -190,10 +194,12 @@ Apply the review findings for ${what}: ${JSON.stringify(findings)}. Fix every mu
 // The merge queue is the judge: it replays only this unit's commits onto main, runs make check
 // (and the conformance gate for an area), and fast-forwards main only if everything passes.
 async function mergeUnit(unit, critical, reviewerCount, area) {
-  const merge = await agent(
-    `${read('PROMPT.md §4.5')}
-${mergePrompt(unit, mergeCommand(unit, reviewerCount, area))}`,
-    { label: `merge ${unit}`, phase: 'Judge', schema: MERGE, ...helperFor(critical) })
+  const prompt = `${read('PROMPT.md §4.5')}
+${mergePrompt(unit, mergeCommand(unit, reviewerCount, area))}`
+  // A merge helper that gave no answer may have left harness/merge-request going, so a second one is
+  // asked once: its step 1 waits for that run, reads it if it merged, and starts the command otherwise.
+  const merge = (await agent(prompt, { label: `merge ${unit}`, phase: 'Judge', schema: MERGE, ...helperFor(critical) }))
+    || (await agent(prompt, { label: `merge-again ${unit}`, phase: 'Judge', schema: MERGE, ...helperFor(critical) }))
   return merge
 }
 
