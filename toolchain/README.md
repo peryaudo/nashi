@@ -103,8 +103,12 @@ compiles a module named `Swift` from `tests/target/MinimalStdlib.swift` for that
 and so does `make check`, unless `build/nashi-built.json` says that the compiler at hand was built
 from the pinned commit and from a series that begins with every patch of this tree: after a
 change to `patches/`, and on a machine without a build, run `toolchain/build` to its exit line
-first. While a job runs, and after one that failed, there is no such record. The build tree is
-shared, so a build for one shard's series decides `make check` in every worktree until it ends.
+first. A longer series that was exported as below carries the same patches under other subjects
+(`[PATCH 1/4]` for `[PATCH 1/3]`), so the test compares each patch of this tree as
+`git format-patch` writes it in a series of the length that was built; a tree whose series is
+behind the one that was built is judged with that compiler. While a job runs, and after one that
+failed, there is no such record. The build tree is shared, so a build for one shard's series
+decides `make check` in every worktree until it ends.
 
 ## The patch series
 
@@ -129,11 +133,12 @@ and replace the files of `patches/swift/` with those of `<out>`. Then run `toolc
 At every start `build` compares the series with the record in the copy
 (`swift-nashi/.git/nashi-series.json`: the pinned commit, the name and SHA-256 of every patch,
 the commit the series ends at). The same series: the copy is used as it is and the build
-continues. Another series, or a copy an earlier start left unfinished: the copy is taken back to
-the pinned commit and the series is applied again with `git am`; files the change does not touch
-keep their times, so only what depends on the changed files is built again. A patch that does not
-apply is a refusal that names it. A copy with a changed or untracked file, or at a commit the
-record does not name, is refused and left as it is: undo the change or move the directory away.
+continues. Another series, or a copy an earlier start left unfinished and without a record: the
+copy is taken back to the pinned commit and the series is applied again with `git am`; files the
+change does not touch keep their times, so only what depends on the changed files is built again.
+A patch that does not apply is a refusal that names it. A copy with a changed or untracked file,
+or at a commit its record does not name, is refused and left as it is, whether or not the series
+changed as well: undo the change or move the directory away.
 The commits of the copy are the same for the same series on every machine (fixed committer, the
 dates of the patches).
 

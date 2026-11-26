@@ -10,14 +10,18 @@ OSCondition.swift) passes the type checker, which stops at its `#error` for a pl
 
 The compiler is tried only if toolchain/build's record of it (build/nashi-built.json) says that
 it was built from the pinned commit and from a series that begins with every patch of
-toolchain/patches as it is in this tree. Without such a compiler every test here fails: build
-it first (toolchain/README.md). A compiler built from a longer series is tried as it is, so that
-a tree whose series is behind the one that was built can still be judged.
+toolchain/patches as it is in this tree (`unusable` below decides that). Without such a compiler
+every test here fails: build it first (toolchain/README.md). A compiler built from a longer
+series is tried as it is, so that a tree whose series is behind the one that was built can still
+be judged. In the longer series the same patches have other subjects (`[PATCH 1/4]` for
+`[PATCH 1/3]`) and so other digests: the patches of this tree are compared as `git format-patch`
+writes them in a series of the length that was built (`renumbered` of toolchain/build).
 
 No standard library exists for the target yet, so the sources given to the frontend either need
 none (target/Conditions.swift, with -parse-stdlib) or are checked against a module named Swift
 that is compiled here from target/MinimalStdlib.swift.
 """
+import hashlib
 import importlib.machinery
 import importlib.util
 import json
@@ -60,6 +64,25 @@ def conditions_of(triple_os, arch, objc):
             "_endian(little)": True, "_pointerBitWidth(_64)": True}
 
 
+def unusable(tool, built, swiftc, pin, patches):
+    """Why the compiler `swiftc` with the record `built` cannot be tried in a tree whose swift series is
+    the directory `patches` on the pinned commit `pin`; None when it can.
+    """
+    if not isinstance(built, dict) or built.get("schema") != 1 or built.get("compiler") != swiftc:
+        return "the record is not the record of %s" % swiftc
+    source = built["sources"]["swift"]
+    if source["base"] != pin:
+        return "the compiler was built from swift at %s, and the pin is %s" % (source["base"], pin)
+    wanted = []
+    for name, path, digest in tool.series(patches)["swift"]:
+        with open(path, "rb") as f:
+            wanted.append({"name": name, "sha256": hashlib.sha256(tool.renumbered(f.read(), len(source["patches"]))).hexdigest()})
+    if len(source["patches"]) < len(wanted) or source["patches"][:len(wanted)] != wanted:
+        return ("the compiler was built from the series %s, which does not begin with the series of this tree, %s"
+                % ([p["name"] for p in source["patches"]], [p["name"] for p in wanted]))
+    return None
+
+
 class Target(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -75,15 +98,9 @@ class Target(unittest.TestCase):
             raise AssertionError("there is no %s: no compiler was built, the last job failed, or one is running%s" % (record, remedy))
         with open(PINS) as f:
             (pin,) = [entry["commit"] for entry in json.load(f)["repositories"] if entry["name"] == "swift"]
-        wanted = [{"name": name, "sha256": digest} for name, path, digest in tool.series(PATCHES)["swift"]]
-        if built.get("schema") != 1 or built.get("compiler") != cls.swiftc:
-            raise AssertionError("%s is not the record of %s%s" % (record, cls.swiftc, remedy))
-        source = built["sources"]["swift"]
-        if source["base"] != pin:
-            raise AssertionError("the compiler was built from swift at %s, and the pin is %s%s" % (source["base"], pin, remedy))
-        if source["patches"][:len(wanted)] != wanted:
-            raise AssertionError("the compiler was built from the series %s, which does not begin with the series of this tree, %s%s"
-                                 % ([p["name"] for p in source["patches"]], [p["name"] for p in wanted], remedy))
+        problem = unusable(tool, built, cls.swiftc, pin, PATCHES)
+        if problem is not None:
+            raise AssertionError("%s: %s%s" % (record, problem, remedy))
         if not os.access(cls.swiftc, os.X_OK):
             raise AssertionError("%s names a compiler that is not there%s" % (record, remedy))
         cls.work = tempfile.TemporaryDirectory(prefix="nashi-target-test-")
