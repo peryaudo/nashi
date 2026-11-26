@@ -1,26 +1,25 @@
 // SPDX-License-Identifier: Apache-2.0
 
-import NashiRuntime
-
 /// A publisher that publishes no element and may finish at once.
 public struct Empty<Output, Failure>: Publisher, Equatable where Failure: Error {
-    public var completeImmediately: Bool {
-        nashiUnimplemented("Empty.completeImmediately")
-    }
+    public let completeImmediately: Bool
 
     public init(completeImmediately: Bool = true) {
-        nashiUnimplemented("Empty.init(completeImmediately:)")
+        self.completeImmediately = completeImmediately
     }
 
     public init(completeImmediately: Bool = true, outputType: Output.Type, failureType: Failure.Type) {
-        nashiUnimplemented("Empty.init(completeImmediately:outputType:failureType:)")
+        self.init(completeImmediately: completeImmediately)
     }
 
     public func receive<S>(subscriber: S) where S: Subscriber, Failure == S.Failure, Output == S.Input {
-        nashiUnimplemented("Empty.receive(subscriber:)")
+        subscriber.receive(subscription: Subscriptions.empty)
+        if completeImmediately {
+            subscriber.receive(completion: .finished)
+        }
     }
 
     public static func == (lhs: Empty<Output, Failure>, rhs: Empty<Output, Failure>) -> Bool {
-        nashiUnimplemented("Empty.==(_:_:)")
+        lhs.completeImmediately == rhs.completeImmediately
     }
 }
