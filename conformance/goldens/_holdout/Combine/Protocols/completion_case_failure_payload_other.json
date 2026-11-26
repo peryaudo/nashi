@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/completion_case_failure_payload_other",
+  "records": [
+    {
+      "key": "case",
+      "kind": "value",
+      "value": "failure 31"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0b2d76e84ab9544fa5fc1beed638073b87582419880ad69fc56b1c76abf7de6"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Protocols/any_wrap_forwards_subscription",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription"]
+    },
+    {
+      "key": "sameSubscription",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "subscriptionCalls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de04e0648440457dbc7ba7e07443d22973cb71bafd59ce7fa7df243f81ca7433"
+}

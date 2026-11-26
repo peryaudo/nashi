@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Protocols/completion_dictionary_key",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": "done"
+    },
+    {
+      "key": "five",
+      "kind": "value",
+      "value": "five again"
+    },
+    {
+      "key": "six",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7478eb3016cde90a2c88d4150f376872567216be3271eebfd78cc32642d9c026"
+}

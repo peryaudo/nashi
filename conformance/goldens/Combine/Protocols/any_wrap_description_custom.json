@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/any_wrap_description_custom",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Zed"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc940f7686e978c2ba323b4343b570ba268bcdf8b62cb9243e876365d7b87f60"
+}

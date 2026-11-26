@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/identifier_init_unique_several",
+  "records": [
+    {
+      "key": "equalPairs",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1b6d181e743e26206ad95d3f19b23f9de1aeee8eaa0112e661e50d4eb0fe1a0"
+}

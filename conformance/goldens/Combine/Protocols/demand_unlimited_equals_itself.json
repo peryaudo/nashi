@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Protocols/demand_unlimited_equals_itself",
+  "records": [
+    {
+      "key": "equalsUnlimited",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsNone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsLargeFinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8336cc397554438574bc6dc3e7f47048a5b5a011c540f4d78ab7f48bea0791c6"
+}

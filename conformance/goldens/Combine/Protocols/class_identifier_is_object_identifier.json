@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/class_identifier_is_object_identifier",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameText",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b486d190e4873d114b9333a46bc154d727228cf6280776f66f6eb731d4fcfdf"
+}

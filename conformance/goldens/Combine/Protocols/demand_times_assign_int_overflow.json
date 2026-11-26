@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_times_assign_int_overflow",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "isUnlimited",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f246dff9d76e499479d89e4800def537c319d54ea069d7ab97d9af6227f44d2f"
+}

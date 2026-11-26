@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/any_wrap_returns_demand",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "isUnlimited",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf7ecbf79bf932aef86a2074f1b3c9f041deb3f57b6d52ad5d1532cc323eb742"
+}

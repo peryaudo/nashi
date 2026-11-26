@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/empty_as_cancellable",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33ed72cb3058a3f6816237b992a162771629d98942bd23f943a23b65310512ad"
+}

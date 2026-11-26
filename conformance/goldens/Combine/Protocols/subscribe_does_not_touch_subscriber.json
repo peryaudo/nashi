@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/subscribe_does_not_touch_subscriber",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "subscriptions",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eec6ccf64639a39724f0185e6641d82c6dd638e5657f3853b475dcc09619ff11"
+}

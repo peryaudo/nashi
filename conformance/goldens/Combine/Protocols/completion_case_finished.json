@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/completion_case_finished",
+  "records": [
+    {
+      "key": "case",
+      "kind": "value",
+      "value": "finished"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5642950a70a9bdc419d428b65bfc1dcb2af2856100eaa2d9af946b7d0bfaec36"
+}

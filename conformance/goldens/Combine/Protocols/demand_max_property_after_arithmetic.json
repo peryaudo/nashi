@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/demand_max_property_after_arithmetic",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c52760c5a571c0b4012d5ea35a0d4431a3ad76c4d140c2a30b271f49472addae"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/compile_Publisher_subscribe",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "590969e6b94ab04bf6ab1698197b11beaee5ad0dd3e087d187e683e8122e3211"
+}

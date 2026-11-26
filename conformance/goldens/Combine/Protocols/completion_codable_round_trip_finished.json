@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/completion_codable_round_trip_finished",
+  "records": [
+    {
+      "key": "decodedCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0931b5d09c02794ae1579e74defd9d87fdc74d0729689f9fe01a7a3c1683b15"
+}

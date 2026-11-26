@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/cancellable_struct",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a17832cf4729af8d96ee64945b584dd223744b3e523b59c5e8c565a17d3bf3d8"
+}

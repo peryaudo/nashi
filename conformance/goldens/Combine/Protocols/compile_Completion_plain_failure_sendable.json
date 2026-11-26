@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/compile_Completion_plain_failure_sendable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd94109d913426e2d0b3e90c3896fa28cffa0749f939bdab6c3207704d56e0c4"
+}

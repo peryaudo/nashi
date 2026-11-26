@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/compile_conformance_Demand_BitwiseCopyable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aefa56caf82063411a6849da81725d86359fb0525d4f630a462b4a585578071c"
+}

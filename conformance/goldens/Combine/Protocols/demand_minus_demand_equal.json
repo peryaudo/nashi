@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_minus_demand_equal",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "isUnlimited",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e060b120cab6ac3cb90dfcf829e03fc3f509a8f34a006ba15eaec283bf6c40d"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_none_as_identity_of_sum",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "isUnlimited",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3e9df4e68e484ecc751882a7e15b7b0c598062cfdfd5d6191cb3b610044e18a"
+}

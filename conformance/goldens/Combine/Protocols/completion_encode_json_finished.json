@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/completion_encode_json_finished",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[{\"success\":true}]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f7c3884d6056b0cdc2e48e54a48adac6a5b7356d44d8962ff6ec3fecabbd0df"
+}

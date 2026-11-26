@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Protocols/demand_not_equal_int_finite_other",
+  "records": [
+    {
+      "key": "smaller",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "larger",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80c481d4703975f266e7797a7cce4b27aa714977ed7a5520c698a9459522757d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/demand_encode_json_max",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[3]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f160a2e58a0af18d0a1be8cd0c10d29fab59af358d4c58681c349e080c3f3d8"
+}

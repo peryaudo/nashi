@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_not_equal_demand_filter",
+  "records": [
+    {
+      "key": "kept",
+      "kind": "value",
+      "value": [0, 1, 5, null]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5cf0fdd21699333c89228d15f553549da3c708c1d9e8ebaf1b3d9aceb0e9875"
+}

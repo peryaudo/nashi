@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/any_closure_description_other",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Anonymous AnySubscriber"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df6dff31556f351ca2fb8299f4c8c5f2925fb3797f1412bf870c2313b603d819"
+}

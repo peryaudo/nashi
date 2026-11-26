@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/empty_ignores_request_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "413868ee4df58b294bd9e8c899a99e3cb8770e511be0669df4590f8fd53d9b7e"
+}

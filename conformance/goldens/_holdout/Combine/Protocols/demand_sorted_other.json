@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/demand_sorted_other",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": [1, 2, 49, 50, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f21ead1f4287a472bdb1d029a8524d7382413ee2f6bfa04cd87d319c2af983c7"
+}

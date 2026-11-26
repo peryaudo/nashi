@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/receive_void_twice",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value ()", "value ()"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d69805aa34522bd29221c56204d97c6485438af0409fc2997237999ae3b88fa3"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_unlimited_in_collection",
+  "records": [
+    {
+      "key": "firstIndex",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e90be464c77318fbbf7eafe21ba8d54f77b163eda3555728d65739cde012697"
+}

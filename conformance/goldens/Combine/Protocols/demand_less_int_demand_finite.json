@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Protocols/demand_less_int_demand_finite",
+  "records": [
+    {
+      "key": "smaller",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "larger",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74d886b377076c7fff0017e70179e17b91bed74264997ed8fc7963cc47eea7d7"
+}

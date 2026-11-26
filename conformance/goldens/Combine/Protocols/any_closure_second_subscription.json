@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Protocols/any_closure_second_subscription",
+  "records": [
+    {
+      "key": "received",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "firstCalls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "secondCalls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0852cb2509ca70cd1dcb0f6a1a861e068b0025429fafaa58b88a13cea9c8f4a"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Protocols/identifier_description_object_text",
+  "records": [
+    {
+      "key": "foundAddressWithLetter",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isPointerText",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isUnpaddedLowercaseHex",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isUnpaddedUppercaseHex",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isDecimal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hasHexPrefix",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c499689ef7cabf95017c402869b99869c267110e6a77e1631cdda016d886122"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_times_int_unlimited",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "isUnlimited",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ee3d7b16693c83aff6365663ff2184dda3e5a97d6b5fb67b8b0021094a3a1ff"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_description_interpolation",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "max(2) then unlimited"
+    },
+    {
+      "key": "matchesDescription",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa714634b9c917bc44efda9626407b224c26912b0898a17ed0c236b5b13e8f23"
+}

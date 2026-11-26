@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/compile_Publisher_Failure",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "443926e515551a9815f4bb300330b12111945779ec19b78b74bc335c0fc639d3"
+}

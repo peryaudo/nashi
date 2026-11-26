@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/demand_description_max_other",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "max(17)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5d8bb040b7ce4e1a585b7c04f81deaeed63bcd7befe688daf53b02fdf84b13e"
+}

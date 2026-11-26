@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Protocols/any_wrap_mirror_custom_other",
+  "records": [
+    {
+      "key": "subjectType",
+      "kind": "value",
+      "value": "Reflected"
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["x", "y"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["10", "20"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5339dba16d495f544ae05bb2c7baf135c3b854930b7870e468b4724f34aac13"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/compile_Demand_init_from",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0ac809a0bc78238290cb8dcd98dfd61a862f986627b9d6b6aace6b6de4874f2"
+}

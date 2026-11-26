@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/any_closure_failure",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["failure 13"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a218649ddd76f25b3daf6da18fc0aa81c7d8ff6709250ff682a3c3985a94e03d"
+}

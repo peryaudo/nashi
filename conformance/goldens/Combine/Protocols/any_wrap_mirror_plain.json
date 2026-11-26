@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Protocols/any_wrap_mirror_plain",
+  "records": [
+    {
+      "key": "subjectType",
+      "kind": "value",
+      "value": "Plain"
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "116d2f16e3447f5d7e7a3dec9300f69ddf3406871ff7b7e05a7c3c8a048e9a10"
+}

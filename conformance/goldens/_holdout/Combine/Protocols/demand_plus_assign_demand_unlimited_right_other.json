@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_plus_assign_demand_unlimited_right_other",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "isUnlimited",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "812447d16668ea413329c916029b4ff6d3f962cd580aae5f6b411121deda0e9f"
+}

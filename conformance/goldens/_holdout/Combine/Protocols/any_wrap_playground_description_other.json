@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Protocols/any_wrap_playground_description_other",
+  "records": [
+    {
+      "key": "isString",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsDescription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Quux 7"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d56d369487bacbf4f0b769def0676a25e81660d2ecb4c4dec961aa26db1534c"
+}

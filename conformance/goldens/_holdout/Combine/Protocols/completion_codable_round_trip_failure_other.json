@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/completion_codable_round_trip_failure_other",
+  "records": [
+    {
+      "key": "decodedCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e3f43410eb409ea071820d39a8fdf8b1099c1f02e7741d986221c18c38de91a"
+}

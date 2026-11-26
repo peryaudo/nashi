@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/demand_description_unlimited",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "unlimited"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed13a7cc34d5da77c4c9d7471a7c9c28347a9c9e3d0e7651bf8ed416bb88ab49"
+}

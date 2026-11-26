@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/any_closure_finished",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "748ef36d973723e623c6097b571ec5222f2f897d2bc33e1ad3d16dc32bcc9253"
+}

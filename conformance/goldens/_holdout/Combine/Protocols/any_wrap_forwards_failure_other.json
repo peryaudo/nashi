@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/any_wrap_forwards_failure_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["failure Failed(code: 77)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea65eb29cf5071d13797da8d3e9427e18b425a1c65ce31469de764e4de59173b"
+}

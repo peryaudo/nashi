@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_codable_round_trip_max_other",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": [9]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d81fed1305aa375d4f84751a8bd451d8853454bf6b5eb1b7845097e1abf775d"
+}

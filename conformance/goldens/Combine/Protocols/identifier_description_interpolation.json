@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/identifier_description_interpolation",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "describing",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d8a9f4fb16e4e2ee2b3763d4f469263c992f0067e85c87a8576d72988f49ad2"
+}

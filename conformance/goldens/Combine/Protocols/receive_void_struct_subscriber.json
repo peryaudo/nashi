@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Protocols/receive_void_struct_subscriber",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "firstMax",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "secondMax",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "031771b3571fa47c32c6a125bef382c75cf095e67709c4a31f1ec3604471cef7"
+}

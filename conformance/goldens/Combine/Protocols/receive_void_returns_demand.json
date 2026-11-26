@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/receive_void_returns_demand",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "isUnlimited",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "569426e1a05348704f3c6896c15fbdb9c6521e619759f5b5d5be3b31f47ad8da"
+}

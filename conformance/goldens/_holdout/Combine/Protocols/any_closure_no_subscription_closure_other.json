@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/any_closure_no_subscription_closure_other",
+  "records": [
+    {
+      "key": "subscriptionCalls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a249f8eda1132f926b0bc71c2adb7b0916df908ff9d5c2a308312251ca40bebf"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Protocols/any_closure_playground_description",
+  "records": [
+    {
+      "key": "isString",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsDescription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Anonymous AnySubscriber"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6eb79878a16a08f80f06e18c982880960a7f11cd6e819fc24f2645cf3f3aea75"
+}

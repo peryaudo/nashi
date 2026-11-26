@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/completion_decode_json_integer",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isDecodingError",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f988839b7d7e23b2b88b54714401f8851dc202a07b8c7c6f0bd6799df78cdc2"
+}

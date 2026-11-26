@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/empty_same_object_after_use",
+  "records": [
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameIdentifier",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c6997cb5eb7215b26bfd011d6329a28405d740d55774f299be30d8f10f176e8"
+}

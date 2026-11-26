@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/compile_Demand_equal_int",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "edc927ebe8a658a10ea062f943b7239908e1240fefa9c1308f6cbdeba0430639"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/compile_Demand_minus_assign_demand",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32c1955aa9426fdf65999e823df75be75b24b18555019a69ad65eea3611db7dc"
+}

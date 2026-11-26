@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Protocols/demand_hash_set",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "containsUnlimited",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "containsTwo",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8e2fedb2775782dd3e28689a3c4d995ca6d45d5416af4f0266cbae070559e4e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/empty_identifier_is_object_identifier",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a20d5fd361d2cadbf8fa3b9562b5f078199af9973736de97a13f133a441f828"
+}

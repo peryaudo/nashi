@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Protocols/identifier_description_unique_format",
+  "records": [
+    {
+      "key": "hasHexPrefix",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isHexNumber",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isDecimalNumber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "differsFromNext",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyHasSameText",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8146c3c17a0e182dcd766fab45505ee52867a101a1c5a9da161e6a6ae83f347e"
+}

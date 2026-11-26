@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Protocols/demand_dictionary_key",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "none",
+      "kind": "value",
+      "value": "zero"
+    },
+    {
+      "key": "unlimited",
+      "kind": "value",
+      "value": "all"
+    },
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "263b836394abfedacd760589aef6b1f4eed337f09c89ede9964cb1a71fdbedc0"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/subscribe_struct_subscriber",
+  "records": [
+    {
+      "key": "sameIdentifier",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "sameType",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "159fe4942acf099b6d608763213e4b8d6490718526fb1b9c261515890df05891"
+}

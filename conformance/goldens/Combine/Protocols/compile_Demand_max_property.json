@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/compile_Demand_max_property",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c9af35dcb85a1621536cdda9e796ed68e9c2f88d1ebca3cef4b85c98979c71f"
+}

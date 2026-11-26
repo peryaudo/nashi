@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/compile_Demand_less_int",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e653db4b1438bbcf9d2823ee29ed1f6b16cf43c3e86146dac7ea2cf4fc71b212"
+}

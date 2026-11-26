@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Protocols/receive_void_any_subscriber",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "isUnlimited",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c90bc13ffc174e4fae37dc555dbd633349b76e80c31fd8743fee447695ef4bf8"
+}

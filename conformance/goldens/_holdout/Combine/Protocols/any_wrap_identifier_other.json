@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/any_wrap_identifier_other",
+  "records": [
+    {
+      "key": "equalsWrapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6881c7d5d2583942cb0e9134f0285a2e13d6e128a93fb5f1db75cdaa2bbceb75"
+}

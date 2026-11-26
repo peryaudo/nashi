@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Protocols/any_wrap_description_plain",
+  "records": [
+    {
+      "key": "isWrappedTypeName",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isWrappedQualifiedTypeName",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isWrappedInstanceText",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isErasedTypeName",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isBareName",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isClosureFormText",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lastDotComponent",
+      "kind": "value",
+      "value": "Plain"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96eb4d7a67a2ba70ca50d05d5a9e70873fa12cadca55bdc063c4548dd8a236fb"
+}

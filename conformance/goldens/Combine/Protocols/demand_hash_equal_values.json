@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Protocols/demand_hash_equal_values",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noneAndZeroSameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c95d0701700a23430c97124cb3a0d0c7da3f510892889eda6a3d2f0273c45fc"
+}

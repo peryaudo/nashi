@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/any_wrap_with_publisher",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 0", "value 1", "value 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa6bd6d92f62cd47e1ac9596bb308c1a090377fe6385af022b7db92c9e7202f7"
+}

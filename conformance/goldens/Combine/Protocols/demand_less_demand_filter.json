@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_less_demand_filter",
+  "records": [
+    {
+      "key": "kept",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce9d3e46f9bde3a18f7111bd030b414050d79eb32e49d12bdd7923932ff3f3cd"
+}

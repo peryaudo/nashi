@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_reduce_sum_with_unlimited",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "isUnlimited",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7bd1c6c294308009a4ca92126b0b5c9e84e2810a1711777eb8c3cb89810cc49f"
+}

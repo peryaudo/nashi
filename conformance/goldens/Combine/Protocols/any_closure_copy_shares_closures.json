@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/any_closure_copy_shares_closures",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81d40c7a4812e3b92aa32b4b84090af78c146b1e5c6c241f84b7f3420a8c170b"
+}

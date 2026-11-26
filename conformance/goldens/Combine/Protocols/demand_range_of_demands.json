@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Protocols/demand_range_of_demands",
+  "records": [
+    {
+      "key": "containsThree",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "containsFive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "containsSix",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "containsUnlimited",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a4e0dcc4d63a83b181288babaa3cca047b1e70d503050b3dafe9b76ead9acb5"
+}

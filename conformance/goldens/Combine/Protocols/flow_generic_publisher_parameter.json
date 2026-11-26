@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/flow_generic_publisher_parameter",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 0", "value 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c914b258fd67bcbb2d5d9a5075c50c940f08cca923a59c7548e26cdf3eae3b06"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/compile_conformances_Demand",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5166979ebd40f818b5f0abb45c430b144cc8997157348bef9083353985add63c"
+}

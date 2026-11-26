@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/subscription_existential_request",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["request 3", "request unlimited", "request 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22f103e66af5ed93ff2957cf408e43b568a7ad7336b96bcd56b97f5095a26dc1"
+}

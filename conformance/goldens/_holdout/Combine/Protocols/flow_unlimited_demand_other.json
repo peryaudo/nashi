@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/flow_unlimited_demand_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 7", "value 8", "value 9", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1db3ab93276796a8c0200a309a2893f2269e882db27d86fe634050da81dd56c6"
+}

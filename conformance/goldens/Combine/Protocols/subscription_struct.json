@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/subscription_struct",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["request", "cancel"]
+    },
+    {
+      "key": "identifierKept",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fb013282a8fe16a60e30d1a492342a6b92257137efc156c9ba53d3fc4c4c5ab"
+}

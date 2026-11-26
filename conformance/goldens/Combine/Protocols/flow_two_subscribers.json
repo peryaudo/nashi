@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Protocols/flow_two_subscribers",
+  "records": [
+    {
+      "key": "secondEvents",
+      "kind": "value",
+      "value": ["subscription", "value 0", "value 1", "value 2"]
+    },
+    {
+      "key": "sameSubscription",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af076cd8e7740c1da747a48dbc2a00110413581c712f3e2c7ece3db6cf11b924"
+}

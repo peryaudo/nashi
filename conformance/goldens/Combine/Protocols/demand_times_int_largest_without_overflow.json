@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_times_int_largest_without_overflow",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 9223372036854775806
+    },
+    {
+      "key": "isUnlimited",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45ad2f5a7b668d27582d9d7a1da02eaa3d0838c75777d48b63200424ff23c298"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/compile_Subscription_struct_conformance",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54425aba0bf9e14a236e51e6dfb7ab15c7efc44028b2e51ea5d6c675e8fca609"
+}

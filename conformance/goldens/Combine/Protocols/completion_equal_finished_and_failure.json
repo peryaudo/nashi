@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/completion_equal_finished_and_failure",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reversed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef551e475220872f7a3c565a9155b69dd4d15ee1612b0f1f196cc6506c0d45b9"
+}

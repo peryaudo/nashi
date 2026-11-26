@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/subscribe_passes_same_subscriber_other",
+  "records": [
+    {
+      "key": "sameIdentifier",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "sameType",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8d1bf0067c02aa641e90e3d3034d23ab9b3f82d66050448d3c5011a7c8fd51e"
+}

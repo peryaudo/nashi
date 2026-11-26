@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/flow_failure",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 0", "value 1", "failure Failed(code: 9)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2dab2b9ad44e37434d4b3948d6443db818fc8213ea9af6269252c6a0f296fba"
+}

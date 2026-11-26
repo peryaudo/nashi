@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/subscription_handed_to_subscriber",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["request 2", "request 1", "cancel"]
+    },
+    {
+      "key": "sameIdentifier",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfd3a289b26b7c714cb1ab826053fb6caac4f958288d2f84dee52b70f9248a06"
+}

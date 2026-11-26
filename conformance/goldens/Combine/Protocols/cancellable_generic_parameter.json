@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/cancellable_generic_parameter",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "816b068bc1834933504c3e88ae402bb9c651a76621e1fe5c5483ea7833509803"
+}

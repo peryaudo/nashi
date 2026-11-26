@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Protocols/demand_equal_demand_zero_other",
+  "records": [
+    {
+      "key": "noneAndZero",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noneAndOne",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "intMaxAndUnlimited",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efb544931e40f0120bb7ac2e362dcc14e9017fad8d03c137c92a48211f550442"
+}

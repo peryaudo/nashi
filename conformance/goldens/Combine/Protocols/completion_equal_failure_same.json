@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/completion_equal_failure_same",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f24ae237e9e43f653229739a9c5f07136a151703f6e116e79f5ed65c9176ea2d"
+}

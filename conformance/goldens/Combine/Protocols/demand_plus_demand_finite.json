@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_plus_demand_finite",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "isUnlimited",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a28f745121eb8463bfe147073e89d6f3b428ec3f7e8df1fad71a38a57063ee96"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/any_wrap_value_before_subscription",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value 0"]
+    },
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d11994fed2d452915e8a4e0ad497e15e0bb369829ca718c00516019dfa120b3"
+}

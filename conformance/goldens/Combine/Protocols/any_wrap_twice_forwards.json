@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/any_wrap_twice_forwards",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value 9", "finished"]
+    },
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45573eea1b2a55321516f497e9c43014ac75c6f5dc18c38f00be560140aacf71"
+}

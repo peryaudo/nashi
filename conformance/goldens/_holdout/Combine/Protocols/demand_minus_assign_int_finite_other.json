@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_minus_assign_int_finite_other",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "isUnlimited",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b24372186e586a22d3b36ae3c5aa393c788a635b6ee2e0a4460d62c7f1cea43"
+}

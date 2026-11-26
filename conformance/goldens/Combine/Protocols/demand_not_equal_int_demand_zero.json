@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Protocols/demand_not_equal_int_demand_zero",
+  "records": [
+    {
+      "key": "zeroAndNone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "oneAndZero",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "minusOneAndZero",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e739a421aee7c7d2dc7c28fc9d9984861362f0328a144b1fe7831fed993380b"
+}

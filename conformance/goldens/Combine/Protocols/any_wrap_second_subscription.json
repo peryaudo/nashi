@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Protocols/any_wrap_second_subscription",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "subscription"]
+    },
+    {
+      "key": "firstCalls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "secondCalls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50d1b2f06105ac4674081c4a02a02e79187ef302c1159f73c297615137e9d897"
+}
