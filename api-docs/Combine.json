@@ -1,4 +1,1870 @@
 {
   "module": "Combine",
-  "symbols": []
+  "symbols": [
+    {
+      "name": "Publisher",
+      "kind": "protocol",
+      "declaration": "protocol Publisher<Output, Failure>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_protocol_Publisher"
+    },
+    {
+      "name": "Publisher.Output",
+      "kind": "associatedtype",
+      "declaration": "associatedtype Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/output",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Publisher_Output"
+    },
+    {
+      "name": "Publisher.Failure",
+      "kind": "associatedtype",
+      "declaration": "associatedtype Failure : Error",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/failure",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Publisher_Failure"
+    },
+    {
+      "name": "Publisher.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Self.Failure == S.Failure, Self.Output == S.Input",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Publisher_receive_subscriber"
+    },
+    {
+      "name": "Publisher.subscribe(_:)",
+      "kind": "method",
+      "declaration": "func subscribe<S>(_ subscriber: S)",
+      "where": "S : Subscriber, Self.Failure == S.Failure, Self.Output == S.Input",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/subscribe(_:)-4u8kn",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Publisher_subscribe"
+    },
+    {
+      "name": "Subscriber",
+      "kind": "protocol",
+      "declaration": "protocol Subscriber<Input, Failure> : CustomCombineIdentifierConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscriber",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_protocol_Subscriber"
+    },
+    {
+      "name": "Subscriber.Input",
+      "kind": "associatedtype",
+      "declaration": "associatedtype Input",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscriber/input",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Subscriber_Input"
+    },
+    {
+      "name": "Subscriber.Failure",
+      "kind": "associatedtype",
+      "declaration": "associatedtype Failure : Error",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscriber/failure",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Subscriber_Failure"
+    },
+    {
+      "name": "Subscriber.receive(subscription:)",
+      "kind": "method",
+      "declaration": "func receive(subscription: any Subscription)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscriber/receive(subscription:)",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Subscriber_receive_subscription"
+    },
+    {
+      "name": "Subscriber.receive(_:)",
+      "kind": "method",
+      "declaration": "func receive(_ input: Self.Input) -> Subscribers.Demand",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscriber/receive(_:)",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Subscriber_receive_input"
+    },
+    {
+      "name": "Subscriber.receive(completion:)",
+      "kind": "method",
+      "declaration": "func receive(completion: Subscribers.Completion<Self.Failure>)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscriber/receive(completion:)",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Subscriber_receive_completion"
+    },
+    {
+      "name": "Subscriber.receive()",
+      "kind": "method",
+      "declaration": "func receive() -> Subscribers.Demand",
+      "where": "Input == ()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscriber/receive()",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Subscriber_receive_void"
+    },
+    {
+      "name": "Subscription",
+      "kind": "protocol",
+      "declaration": "protocol Subscription : Cancellable, CustomCombineIdentifierConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscription",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_protocol_Subscription"
+    },
+    {
+      "name": "Subscription.request(_:)",
+      "kind": "method",
+      "declaration": "func request(_ demand: Subscribers.Demand)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscription/request(_:)",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Subscription_request"
+    },
+    {
+      "name": "Cancellable",
+      "kind": "protocol",
+      "declaration": "protocol Cancellable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/cancellable",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_protocol_Cancellable"
+    },
+    {
+      "name": "Cancellable.cancel()",
+      "kind": "method",
+      "declaration": "func cancel()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/cancellable/cancel()",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Cancellable_cancel"
+    },
+    {
+      "name": "Subscribers",
+      "kind": "enum",
+      "declaration": "enum Subscribers",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_type_Subscribers"
+    },
+    {
+      "name": "Subscribers.Demand",
+      "kind": "struct",
+      "declaration": "@frozen struct Demand",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_type_Demand"
+    },
+    {
+      "name": "Subscribers.Demand:Comparable",
+      "kind": "conformance",
+      "declaration": "extension Subscribers.Demand : Comparable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_conformances_Demand"
+    },
+    {
+      "name": "Subscribers.Demand:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension Subscribers.Demand : CustomStringConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_conformances_Demand"
+    },
+    {
+      "name": "Subscribers.Demand:Decodable",
+      "kind": "conformance",
+      "declaration": "extension Subscribers.Demand : Decodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_conformances_Demand"
+    },
+    {
+      "name": "Subscribers.Demand:Encodable",
+      "kind": "conformance",
+      "declaration": "extension Subscribers.Demand : Encodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_conformances_Demand"
+    },
+    {
+      "name": "Subscribers.Demand:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Subscribers.Demand : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_conformances_Demand"
+    },
+    {
+      "name": "Subscribers.Demand:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Subscribers.Demand : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_conformances_Demand"
+    },
+    {
+      "name": "Subscribers.Demand:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Subscribers.Demand : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_conformances_Demand"
+    },
+    {
+      "name": "Subscribers.Demand:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension Subscribers.Demand : BitwiseCopyable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_conformance_Demand_BitwiseCopyable"
+    },
+    {
+      "name": "Subscribers.Demand.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "requirementOf": "CustomStringConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customstringconvertible/description",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_conformances_Demand"
+    },
+    {
+      "name": "Subscribers.Demand.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Subscribers.Demand, rhs: Subscribers.Demand) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_equal_demand"
+    },
+    {
+      "name": "Subscribers.Demand.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_conformances_Demand"
+    },
+    {
+      "name": "Subscribers.Demand.max(_:)",
+      "kind": "method",
+      "declaration": "static func max(_ value: Int) -> Subscribers.Demand",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/max(_:)",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_max_function"
+    },
+    {
+      "name": "Subscribers.Demand.unlimited",
+      "kind": "property",
+      "declaration": "static let unlimited: Subscribers.Demand",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/unlimited",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_unlimited"
+    },
+    {
+      "name": "Subscribers.Demand.none",
+      "kind": "property",
+      "declaration": "static let none: Subscribers.Demand",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/none",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_none"
+    },
+    {
+      "name": "Subscribers.Demand.max",
+      "kind": "property",
+      "declaration": "var max: Int? { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/max",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_max_property"
+    },
+    {
+      "name": "Subscribers.Demand.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/encode(to:)",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_encode"
+    },
+    {
+      "name": "Subscribers.Demand.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/init(from:)",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_init_from"
+    },
+    {
+      "name": "Subscribers.Demand.*(_:_:)",
+      "kind": "operator",
+      "declaration": "static func * (lhs: Subscribers.Demand, rhs: Int) -> Subscribers.Demand",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/*(_:_:)",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_times_int"
+    },
+    {
+      "name": "Subscribers.Demand.*=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func *= (lhs: inout Subscribers.Demand, rhs: Int)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/*=(_:_:)",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_times_assign_int"
+    },
+    {
+      "name": "Subscribers.Demand.+(_:_:)",
+      "kind": "operator",
+      "declaration": "static func + (lhs: Subscribers.Demand, rhs: Subscribers.Demand) -> Subscribers.Demand",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/+(_:_:)-2hdad",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_plus_demand"
+    },
+    {
+      "name": "Subscribers.Demand.+(_:_:)",
+      "kind": "operator",
+      "declaration": "static func + (lhs: Subscribers.Demand, rhs: Int) -> Subscribers.Demand",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/+(_:_:)-902we",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_plus_int"
+    },
+    {
+      "name": "Subscribers.Demand.+=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func += (lhs: inout Subscribers.Demand, rhs: Subscribers.Demand)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/+=(_:_:)-20lis",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_plus_assign_demand"
+    },
+    {
+      "name": "Subscribers.Demand.+=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func += (lhs: inout Subscribers.Demand, rhs: Int)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/+=(_:_:)-3k1hv",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_plus_assign_int"
+    },
+    {
+      "name": "Subscribers.Demand.-(_:_:)",
+      "kind": "operator",
+      "declaration": "static func - (lhs: Subscribers.Demand, rhs: Subscribers.Demand) -> Subscribers.Demand",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/-(_:_:)-1r0gm",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_minus_demand"
+    },
+    {
+      "name": "Subscribers.Demand.-(_:_:)",
+      "kind": "operator",
+      "declaration": "static func - (lhs: Subscribers.Demand, rhs: Int) -> Subscribers.Demand",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/-(_:_:)-6mw4s",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_minus_int"
+    },
+    {
+      "name": "Subscribers.Demand.-=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func -= (lhs: inout Subscribers.Demand, rhs: Subscribers.Demand)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/-=(_:_:)-1d0m9",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_minus_assign_demand"
+    },
+    {
+      "name": "Subscribers.Demand.-=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func -= (lhs: inout Subscribers.Demand, rhs: Int)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/-=(_:_:)-9pwnc",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_minus_assign_int"
+    },
+    {
+      "name": "Subscribers.Demand.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Int, rhs: Subscribers.Demand) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/==(_:_:)-4oy8i",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_equal_int_demand"
+    },
+    {
+      "name": "Subscribers.Demand.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Subscribers.Demand, rhs: Int) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/==(_:_:)-7246z",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_equal_int"
+    },
+    {
+      "name": "Subscribers.Demand.!=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func != (lhs: Int, rhs: Subscribers.Demand) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/!=(_:_:)-3j2h8",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_not_equal_int_demand"
+    },
+    {
+      "name": "Subscribers.Demand.!=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func != (lhs: Subscribers.Demand, rhs: Int) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/!=(_:_:)-2dj1p",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_not_equal_int"
+    },
+    {
+      "name": "Subscribers.Demand.<(_:_:)",
+      "kind": "operator",
+      "declaration": "static func < (lhs: Int, rhs: Subscribers.Demand) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/_(_:_:)-1wuod",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_less_int_demand"
+    },
+    {
+      "name": "Subscribers.Demand.<(_:_:)",
+      "kind": "operator",
+      "declaration": "static func < (lhs: Subscribers.Demand, rhs: Int) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/_(_:_:)-ciby",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_less_int"
+    },
+    {
+      "name": "Subscribers.Demand.<(_:_:)",
+      "kind": "operator",
+      "declaration": "static func < (lhs: Subscribers.Demand, rhs: Subscribers.Demand) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/_(_:_:)-8nf1g",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_less_demand"
+    },
+    {
+      "name": "Subscribers.Demand.<=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func <= (lhs: Int, rhs: Subscribers.Demand) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/_=(_:_:)-5f62z",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_less_or_equal_int_demand"
+    },
+    {
+      "name": "Subscribers.Demand.<=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func <= (lhs: Subscribers.Demand, rhs: Int) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/_=(_:_:)-2otvi",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_less_or_equal_int"
+    },
+    {
+      "name": "Subscribers.Demand.<=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func <= (lhs: Subscribers.Demand, rhs: Subscribers.Demand) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/_=(_:_:)-9cywv",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_less_or_equal_demand"
+    },
+    {
+      "name": "Subscribers.Demand.>(_:_:)",
+      "kind": "operator",
+      "declaration": "static func > (lhs: Int, rhs: Subscribers.Demand) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/_(_:_:)-35p6f",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_greater_int_demand"
+    },
+    {
+      "name": "Subscribers.Demand.>(_:_:)",
+      "kind": "operator",
+      "declaration": "static func > (lhs: Subscribers.Demand, rhs: Int) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/_(_:_:)-4k1xp",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_greater_int"
+    },
+    {
+      "name": "Subscribers.Demand.>(_:_:)",
+      "kind": "operator",
+      "declaration": "static func > (lhs: Subscribers.Demand, rhs: Subscribers.Demand) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/_(_:_:)-74yle",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_greater_demand"
+    },
+    {
+      "name": "Subscribers.Demand.>=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func >= (lhs: Int, rhs: Subscribers.Demand) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/_=(_:_:)-6lv9s",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_greater_or_equal_int_demand"
+    },
+    {
+      "name": "Subscribers.Demand.>=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func >= (lhs: Subscribers.Demand, rhs: Int) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/_=(_:_:)-28c1e",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_greater_or_equal_int"
+    },
+    {
+      "name": "Subscribers.Demand.>=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func >= (lhs: Subscribers.Demand, rhs: Subscribers.Demand) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/demand/_=(_:_:)-5xnt",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Demand_greater_or_equal_demand"
+    },
+    {
+      "name": "Subscribers.Completion",
+      "kind": "enum",
+      "declaration": "@frozen enum Completion<Failure> where Failure : Error",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/completion",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_type_Completion"
+    },
+    {
+      "name": "Subscribers.Completion.finished",
+      "kind": "case",
+      "declaration": "case finished",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/completion/finished",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Completion_finished"
+    },
+    {
+      "name": "Subscribers.Completion.failure(_:)",
+      "kind": "case",
+      "declaration": "case failure(Failure)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/completion/failure(_:)",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Completion_failure"
+    },
+    {
+      "name": "Subscribers.Completion:Decodable",
+      "kind": "conformance",
+      "declaration": "extension Subscribers.Completion : Decodable",
+      "where": "Failure : Decodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/completion",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_conformances_Completion"
+    },
+    {
+      "name": "Subscribers.Completion:Encodable",
+      "kind": "conformance",
+      "declaration": "extension Subscribers.Completion : Encodable",
+      "where": "Failure : Encodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/completion",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_conformances_Completion"
+    },
+    {
+      "name": "Subscribers.Completion:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Subscribers.Completion : Equatable",
+      "where": "Failure : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/completion",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_conformances_Completion"
+    },
+    {
+      "name": "Subscribers.Completion:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Subscribers.Completion : Hashable",
+      "where": "Failure : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/completion",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_conformances_Completion"
+    },
+    {
+      "name": "Subscribers.Completion:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Subscribers.Completion : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/completion",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_conformances_Completion"
+    },
+    {
+      "name": "Subscribers.Completion.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Subscribers.Completion<Failure>, rhs: Subscribers.Completion<Failure>) -> Bool",
+      "where": "Failure : Equatable",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_conformances_Completion"
+    },
+    {
+      "name": "Subscribers.Completion.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "where": "Failure : Hashable",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_conformances_Completion"
+    },
+    {
+      "name": "Subscribers.Completion.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "where": "Failure : Encodable",
+      "requirementOf": "Encodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_conformances_Completion"
+    },
+    {
+      "name": "Subscribers.Completion.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "where": "Failure : Decodable",
+      "requirementOf": "Decodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_conformances_Completion"
+    },
+    {
+      "name": "CombineIdentifier",
+      "kind": "struct",
+      "declaration": "struct CombineIdentifier",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/combineidentifier",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_type_CombineIdentifier"
+    },
+    {
+      "name": "CombineIdentifier.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/combineidentifier/init()",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_CombineIdentifier_init"
+    },
+    {
+      "name": "CombineIdentifier.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ obj: AnyObject)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/combineidentifier/init(_:)",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_CombineIdentifier_init_object"
+    },
+    {
+      "name": "CombineIdentifier.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/combineidentifier/description",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_CombineIdentifier_description"
+    },
+    {
+      "name": "CombineIdentifier:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CombineIdentifier : CustomStringConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/combineidentifier",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_conformances_CombineIdentifier"
+    },
+    {
+      "name": "CombineIdentifier:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CombineIdentifier : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/combineidentifier",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_conformances_CombineIdentifier"
+    },
+    {
+      "name": "CombineIdentifier:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CombineIdentifier : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/combineidentifier",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_conformances_CombineIdentifier"
+    },
+    {
+      "name": "CombineIdentifier.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CombineIdentifier, rhs: CombineIdentifier) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_conformances_CombineIdentifier"
+    },
+    {
+      "name": "CombineIdentifier.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_conformances_CombineIdentifier"
+    },
+    {
+      "name": "CustomCombineIdentifierConvertible",
+      "kind": "protocol",
+      "declaration": "protocol CustomCombineIdentifierConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/customcombineidentifierconvertible",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_protocol_CustomCombineIdentifierConvertible"
+    },
+    {
+      "name": "CustomCombineIdentifierConvertible.combineIdentifier",
+      "kind": "property",
+      "declaration": "var combineIdentifier: CombineIdentifier { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/customcombineidentifierconvertible/combineidentifier",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_CustomCombineIdentifierConvertible_combineIdentifier"
+    },
+    {
+      "name": "CustomCombineIdentifierConvertible.combineIdentifier",
+      "kind": "property",
+      "declaration": "var combineIdentifier: CombineIdentifier { get }",
+      "where": "Self : AnyObject",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/customcombineidentifierconvertible/combineidentifier-v253",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_CustomCombineIdentifierConvertible_class_default"
+    },
+    {
+      "name": "AnySubscriber",
+      "kind": "struct",
+      "declaration": "@frozen struct AnySubscriber<Input, Failure> where Failure : Error",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/anysubscriber",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_type_AnySubscriber"
+    },
+    {
+      "name": "AnySubscriber.init(_:)",
+      "kind": "init",
+      "declaration": "init<S>(_ s: S)",
+      "where": "Input == S.Input, Failure == S.Failure, S : Subscriber",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/anysubscriber/init(_:)-2dbfs",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_AnySubscriber_init_subscriber"
+    },
+    {
+      "name": "AnySubscriber.init(receiveSubscription:receiveValue:receiveCompletion:)",
+      "kind": "init",
+      "declaration": "init(receiveSubscription: ((any Subscription) -> Void)? = nil, receiveValue: ((Input) -> Subscribers.Demand)? = nil, receiveCompletion: ((Subscribers.Completion<Failure>) -> Void)? = nil)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/anysubscriber/init(receivesubscription:receivevalue:receivecompletion:)",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_AnySubscriber_init_closures"
+    },
+    {
+      "name": "AnySubscriber:CustomCombineIdentifierConvertible",
+      "kind": "conformance",
+      "declaration": "extension AnySubscriber : CustomCombineIdentifierConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/anysubscriber",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_conformances_AnySubscriber"
+    },
+    {
+      "name": "AnySubscriber:CustomPlaygroundDisplayConvertible",
+      "kind": "conformance",
+      "declaration": "extension AnySubscriber : CustomPlaygroundDisplayConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/anysubscriber",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_conformances_AnySubscriber"
+    },
+    {
+      "name": "AnySubscriber:CustomReflectable",
+      "kind": "conformance",
+      "declaration": "extension AnySubscriber : CustomReflectable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/anysubscriber",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_conformances_AnySubscriber"
+    },
+    {
+      "name": "AnySubscriber:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension AnySubscriber : CustomStringConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/anysubscriber",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_conformances_AnySubscriber"
+    },
+    {
+      "name": "AnySubscriber:Subscriber",
+      "kind": "conformance",
+      "declaration": "extension AnySubscriber : Subscriber",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/anysubscriber",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_conformances_AnySubscriber"
+    },
+    {
+      "name": "AnySubscriber.combineIdentifier",
+      "kind": "property",
+      "declaration": "var combineIdentifier: CombineIdentifier { get }",
+      "requirementOf": "CustomCombineIdentifierConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/customcombineidentifierconvertible/combineidentifier",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_AnySubscriber_requirements"
+    },
+    {
+      "name": "AnySubscriber.receive(subscription:)",
+      "kind": "method",
+      "declaration": "func receive(subscription: any Subscription)",
+      "requirementOf": "Subscriber",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscriber/receive(subscription:)",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_AnySubscriber_requirements"
+    },
+    {
+      "name": "AnySubscriber.receive(_:)",
+      "kind": "method",
+      "declaration": "func receive(_ value: Input) -> Subscribers.Demand",
+      "requirementOf": "Subscriber",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscriber/receive(_:)",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_AnySubscriber_requirements"
+    },
+    {
+      "name": "AnySubscriber.receive(completion:)",
+      "kind": "method",
+      "declaration": "func receive(completion: Subscribers.Completion<Failure>)",
+      "requirementOf": "Subscriber",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscriber/receive(completion:)",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_AnySubscriber_requirements"
+    },
+    {
+      "name": "AnySubscriber.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "requirementOf": "CustomStringConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customstringconvertible/description",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_AnySubscriber_requirements"
+    },
+    {
+      "name": "AnySubscriber.customMirror",
+      "kind": "property",
+      "declaration": "var customMirror: Mirror { get }",
+      "requirementOf": "CustomReflectable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customreflectable/custommirror",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_AnySubscriber_requirements"
+    },
+    {
+      "name": "AnySubscriber.playgroundDescription",
+      "kind": "property",
+      "declaration": "var playgroundDescription: Any { get }",
+      "requirementOf": "CustomPlaygroundDisplayConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customplaygrounddisplayconvertible/playgrounddescription",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_AnySubscriber_requirements"
+    },
+    {
+      "name": "Subscriptions",
+      "kind": "enum",
+      "declaration": "enum Subscriptions",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscriptions",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_type_Subscriptions"
+    },
+    {
+      "name": "Subscriptions.empty",
+      "kind": "property",
+      "declaration": "static var empty: any Subscription { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscriptions/empty",
+      "area": "Combine/Protocols",
+      "compileProbe": "Combine/Protocols/compile_Subscriptions_empty"
+    }
+  ]
 }
