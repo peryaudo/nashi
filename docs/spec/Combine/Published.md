@@ -10,8 +10,10 @@ names the public probe that asks the oracle. Probe names are relative to
 `conformance/probes/Combine/Published/`; holdout probes are counted but never named here
 (RULEBOOK R56).
 
-The oracle has not run a probe of this area yet: no statement below rests on an observation, and
-every body under `Sources/Combine/` that this area declares ends in `nashiUnimplemented`.
+The oracle has run every public probe of this area and each has a golden (commit 8b4e25a5). Each
+Unspecified item below states the answer the goldens give and the public probe that shows it;
+the implementation under `Sources/Combine/` follows those answers. No golden contradicts a
+documented statement of this memo.
 
 ## Sources
 
@@ -142,142 +144,159 @@ refused in a structure cannot be shown by a probe, since a probe must build.
 
 Each probe either collects what a `sink` receives, or attaches a subscriber that logs every
 call and requests what the probe says, or drives `assign(to:)` from a publisher written in the
-probe whose subscription logs every `request(_:)` and `cancel()`. The open answers differ in
-the recorded log, count, or flag named in the probe's header.
+probe whose subscription logs every `request(_:)` and `cancel()`. Each item states what the
+golden of the named public probe records.
 
 The published property
-- Whether a set to the value the property already has publishes again:
+- A set to the value the property already has publishes again, every time:
   `published_set_same_value_republishes` and a holdout probe.
-- What a change of one member of a structure the property holds publishes (the whole new value
-  or nothing), how often, and what the property reads meanwhile:
-  `published_struct_modify_in_place` and a holdout probe. What an `append` to an array the
-  property holds publishes: `published_array_append_in_place`.
-- Where the property's own `willSet` and `didSet` observers run relative to the publication:
+- A change of one member of a structure the property holds publishes the whole new value once,
+  while the property still reads the old structure: `published_struct_modify_in_place` and a
+  holdout probe. An `append` to an array publishes the whole new array once per append:
+  `published_array_append_in_place`.
+- The property's own observers: `willSet` runs first, then the publication, then the value is
+  stored, then `didSet`; `willSet` and the subscriber read the old value, `didSet` the new one:
   `published_property_observers_order` and a holdout probe.
-- Whether a copy of a `Published` value shares later values with the original: copied before
-  `projectedValue` was first read `published_copy_before_projection`; copied after
-  `published_copy_after_projection`. Each assigns a value into the original with `assign(to:)`
-  and records what a subscriber of each copy gets.
-- Whether a subscriber gets a completion when the object is deallocated:
+- A copy of a `Published` made before `projectedValue` was first read is independent of the
+  original, `published_copy_before_projection`; a copy made after it shares the original's
+  later values, `published_copy_after_projection`.
+- No completion is sent when the object is deallocated:
   `published_object_release_no_completion` and a holdout probe.
-- Whether a live subscription keeps the object alive `published_sink_does_not_retain_object`;
-  whether a publisher kept in a variable does `published_publisher_does_not_retain_object`;
-  what such a publisher gives a new subscriber after the object is gone (the last value, a
-  completion, or nothing) `published_publisher_after_object_release`.
+- Neither a live subscription `published_sink_does_not_retain_object` nor a publisher kept in a
+  variable `published_publisher_does_not_retain_object` keeps the object alive. Such a publisher
+  gives a new subscriber the last value the property had, and no completion:
+  `published_publisher_after_object_release`.
 
 `Published.Publisher` as a publisher
-- What a subscriber that requests nothing receives: `publisher_no_demand_no_value` and a
-  holdout probe.
-- Which value a first request delivers after two sets without demand (the value at
-  subscription, each set, or only the latest): `publisher_later_request_delivers_latest` and a
-  holdout probe.
-- Whether a second request, with the property unchanged, delivers the current value again:
+- A subscriber that requests nothing receives nothing, on subscription or on a set:
+  `publisher_no_demand_no_value` and a holdout probe.
+- After two sets without demand, the first request delivers only the latest value:
+  `publisher_later_request_delivers_latest` and a holdout probe.
+- A second request with the property unchanged delivers nothing:
   `publisher_request_again_without_change`.
-- Whether sets made while the demand was used up are buffered, dropped, or reduced to the
-  latest for a later request, and whether the rest of that request serves the next set:
+- Sets made while the demand was used up are dropped, except that a later request delivers the
+  value the property then holds; the rest of that request serves the next set:
   `publisher_demand_exhausted_then_request` and a holdout probe.
-- Whether the demand a subscriber returns from `receive(_:)` counts:
+- The demand a subscriber returns from `receive(_:)` is added to what it requested:
   `publisher_returned_demand_extends` and a holdout probe.
-- A request after `cancel()`: `publisher_request_after_cancel`.
-- A subscriber that cancels while it receives the current value:
+- A request after `cancel()` delivers nothing, at once or later:
+  `publisher_request_after_cancel`.
+- A subscriber that cancels while it receives the current value receives nothing more:
   `publisher_cancel_in_value` and a holdout probe.
-- One subscriber object attached twice (one stream or two):
+- One subscriber object attached twice gets two subscriptions and receives every value twice:
   `publisher_same_subscriber_twice`.
-- The subscription handed over: whether it has a text, a mirror, and a playground description
-  of its own `publisher_subscription_is_describable`; its text
-  `publisher_subscription_description` and a holdout probe; the child labels and display style
-  of its mirror `publisher_subscription_mirror`; its playground description
-  `publisher_subscription_playground_description`; whether two subscribers get subscriptions
-  with different identifiers `publisher_subscription_identifiers_distinct`.
-- Who keeps an attached subscriber alive: with its subscription still referred to
-  `publisher_keeps_subscriber_alive`; with neither the subscriber nor the subscription referred
-  to `publisher_subscriber_alive_without_subscription_reference`; after `cancel()`
-  `publisher_releases_subscriber_on_cancel` and a holdout probe. Each records whether a
-  subscriber that holds its subscription only weakly through a holder object is still alive.
+- The subscription handed over is `CustomStringConvertible`, `CustomReflectable`, and
+  `CustomPlaygroundDisplayConvertible`, `publisher_subscription_is_describable`; its text is
+  `PublishedSubject`, `publisher_subscription_description` and a holdout probe; its mirror has
+  the children `parent`, `downstream`, `demand`, `subject` and no display style,
+  `publisher_subscription_mirror`; its playground description is the string
+  `PublishedSubject`, `publisher_subscription_playground_description`; two subscribers get
+  subscriptions with different identifiers, `publisher_subscription_identifiers_distinct`.
+- The property keeps an attached subscriber alive whether its subscription is still referred to
+  `publisher_keeps_subscriber_alive` or not
+  `publisher_subscriber_alive_without_subscription_reference`; `cancel()` lets go of it:
+  `publisher_releases_subscriber_on_cancel` and a holdout probe.
 
 Setting the `$` property
-- What assigning the publisher of another object's property to `$property` does (nothing, a
-  copy of the other value, or a link to the other property):
-  `projected_set_from_other_object` and a holdout probe, which records the values of both
-  properties after each step and what a subscriber of the first receives.
-- Whether a subscriber attached before such an assignment still receives the sets of its
-  property: `projected_set_keeps_subscribers`.
-- The same assignment between two `Published` values outside a class: `projected_set_direct`.
+- Assigning the publisher of another object's property to `$property` changes nothing: the
+  first property keeps its value, is not linked to the other, and keeps publishing its own sets:
+  `projected_set_from_other_object` and a holdout probe.
+- A subscriber attached before such an assignment still receives the sets of its property:
+  `projected_set_keeps_subscribers`.
+- The same assignment between two `Published` values outside a class changes nothing either:
+  `projected_set_direct`.
 
 `assign(to:)`
-- The demand requested from the upstream publisher before the call returns:
-  `assign_to_requests` and a holdout probe. The demand returned for each value:
-  `assign_to_returned_demand`.
-- What is returned for a value that arrives after the object is gone:
-  `assign_to_value_after_release`.
-- Whether the upstream completion completes the `$` publisher, and whether the property still
-  publishes afterwards: `assign_to_upstream_finished_keeps_publishing` and a holdout probe.
-  Whether a value sent after the completion is still assigned:
-  `assign_to_value_after_completion`. Whether the object's deallocation cancels a subscription
-  that has completed: `assign_to_release_after_completion`.
-- Whether two upstream publishers assigned to one property both stay attached, and whether
-  both are cancelled with the object: `assign_to_two_upstreams` and a holdout probe (the log is
-  recorded sorted, since no page orders the two cancellations).
-- Whether an assigned value makes the object emit `objectWillChange`, in which order with the
-  publication, and what the property reads in each: `assign_to_fires_object_will_change` and a
-  holdout probe.
-- Whether assigning into a copy of the `$` publisher held in a variable sets the property:
+- It requests `unlimited` from the upstream publisher before it returns: `assign_to_requests`
+  and a holdout probe. It returns a demand of 0 for each value: `assign_to_returned_demand`.
+- For a value that arrives after the object is gone it also returns 0, the upstream
+  subscription having been cancelled with the object: `assign_to_value_after_release`.
+- The upstream completion does not complete the `$` publisher, and the property still
+  publishes afterwards: `assign_to_upstream_finished_keeps_publishing` and a holdout probe. A
+  value sent after the completion is still assigned: `assign_to_value_after_completion`. The
+  object's deallocation cancels a subscription that has completed:
+  `assign_to_release_after_completion`.
+- Two upstream publishers assigned to one property both stay attached and set it, and both are
+  cancelled with the object: `assign_to_two_upstreams` and a holdout probe.
+- An assigned value makes the object emit `objectWillChange` before the publication, and the
+  property reads the old value in both: `assign_to_fires_object_will_change` and a holdout
+  probe.
+- Assigning into a copy of the `$` publisher held in a variable sets the property:
   `assign_to_publisher_copy`.
-- Whether an object one of whose properties is assigned into another of its own is still
-  deallocated: `assign_to_between_properties_release`.
-- Whether letting go of a `Published` value outside a class cancels the upstream subscription:
+- An object one of whose properties is assigned into another of its own is still deallocated:
+  `assign_to_between_properties_release`.
+- Letting go of a `Published` value outside a class cancels the upstream subscription:
   `assign_to_struct_release_cancels`.
 
 `ObservableObjectPublisher`
-- Whether `send()` delivers to a subscriber that requested nothing: `object_publisher_no_demand`.
-- Whether a limited demand limits what is delivered: `object_publisher_demand_one` and a
-  holdout probe.
-- Whether sends made before any request are delivered by the first request, and what a send
-  after it delivers: `object_publisher_later_request` and a holdout probe.
-- A request after `cancel()`: `object_publisher_request_after_cancel`.
-- A subscriber that cancels while it receives an element: `object_publisher_cancel_in_value`
-  and a holdout probe.
-- One subscriber object attached twice: `object_publisher_same_subscriber_twice`.
-- Whether a subscriber gets a completion when the program lets go of the publisher:
-  `object_publisher_release_no_completion` and a holdout probe. Whether a live subscription
-  keeps the publisher alive: `object_publisher_subscription_keeps_publisher`.
-- Who keeps an attached subscriber alive: `object_publisher_keeps_subscriber_alive`,
-  `object_publisher_subscriber_alive_without_subscription_reference`, and after `cancel()`
+- `send()` delivers nothing to a subscriber that requested nothing:
+  `object_publisher_no_demand`.
+- Any positive demand lets every later `send()` through; a subscriber that requested one
+  element receives three: `object_publisher_demand_one` and a holdout probe.
+- Sends made before any request are not delivered by the first request; a send after it is:
+  `object_publisher_later_request` and a holdout probe.
+- A request after `cancel()` lets nothing through: `object_publisher_request_after_cancel`.
+- A subscriber that cancels while it receives an element receives nothing more:
+  `object_publisher_cancel_in_value` and a holdout probe.
+- One subscriber object attached twice gets two subscriptions and receives each send twice:
+  `object_publisher_same_subscriber_twice`.
+- No completion is sent when the program lets go of the publisher:
+  `object_publisher_release_no_completion` and a holdout probe. A live subscription does not
+  keep the publisher alive: `object_publisher_subscription_keeps_publisher`.
+- The publisher keeps an attached subscriber alive with `object_publisher_keeps_subscriber_alive`
+  and without `object_publisher_subscriber_alive_without_subscription_reference` a reference to
+  its subscription; after `cancel()` a subscription still referred to keeps it alive,
   `object_publisher_releases_subscriber_on_cancel`.
-- The subscription handed over: `object_publisher_subscription_is_describable`,
-  `object_publisher_subscription_description`, `object_publisher_subscription_mirror`,
-  `object_publisher_subscription_playground_description`, and
-  `object_publisher_subscription_identifiers_distinct`, as for `Published.Publisher`.
+- The subscription handed over is `CustomStringConvertible`, `CustomReflectable`, and
+  `CustomPlaygroundDisplayConvertible`, `object_publisher_subscription_is_describable`; its
+  text is `ObservableObjectPublisher`, `object_publisher_subscription_description`; its mirror
+  has the one child `downstream` and no display style, `object_publisher_subscription_mirror`;
+  its playground description is the string `ObservableObjectPublisher`,
+  `object_publisher_subscription_playground_description`; two subscribers get subscriptions with
+  different identifiers, `object_publisher_subscription_identifiers_distinct`.
 
 `ObservableObject` and the synthesized `objectWillChange`
-- Whether a set to the value the property already has emits:
+- A set to the value the property already has emits, every time:
   `observable_object_same_value_emits` and a holdout probe.
-- Whether `objectWillChange` emits before or after the `$` publisher of the property that is
-  set: `observable_object_order_with_property_publisher` and a holdout probe; the same when the
-  `$` publisher was subscribed before `objectWillChange` was first read:
+- `objectWillChange` emits before the `$` publisher of the property delivers:
+  `observable_object_order_with_property_publisher` and a holdout probe; also when the `$`
+  publisher was subscribed before `objectWillChange` was first read:
   `observable_object_property_subscribed_first`.
-- Whether two reads of `objectWillChange` give the same publisher object: for an object with a
-  published property `observable_object_publisher_identity_with_published`; for an object
-  without one `observable_object_publisher_identity_without_published` and a holdout probe.
-  Whether, without a published property, a `send()` on a later read reaches a subscriber of an
-  earlier read: `observable_object_without_published_send_reaches_subscriber`.
-- Class hierarchies. A published property added by a subclass of a conforming class:
-  `observable_object_subclass_property_emits` and a holdout probe. A published property of a
-  superclass that does not conform, seen from a conforming subclass:
-  `observable_object_conformance_in_subclass`. A published property of a subclass whose
-  conforming superclass has none: `observable_object_superclass_without_published`.
-- Whether a set of a published property emits on a publisher the class declares itself as
-  `objectWillChange`: of type `ObservableObjectPublisher`
-  `observable_object_custom_publisher_property` and a holdout probe; of another type
+- Two reads of `objectWillChange` give the same publisher object, for an object with a
+  published property `observable_object_publisher_identity_with_published` and for one without
+  `observable_object_publisher_identity_without_published` and a holdout probe. Without a
+  published property, a `send()` on a later read reaches a subscriber of an earlier read:
+  `observable_object_without_published_send_reaches_subscriber`.
+- Class hierarchies. A published property a subclass adds emits on the `objectWillChange` of the
+  conforming superclass: `observable_object_subclass_property_emits` and a holdout probe. A
+  published property of a superclass that does not conform emits on that of the conforming
+  subclass: `observable_object_conformance_in_subclass`. A published property of a subclass
+  whose conforming superclass has none emits, and each read gives the same publisher:
+  `observable_object_superclass_without_published`.
+- A set of a published property does not emit on a publisher the class declares itself as
+  `objectWillChange`, of type `ObservableObjectPublisher`
+  `observable_object_custom_publisher_property` and a holdout probe, or of another type
   `observable_object_custom_publisher_type`.
-- Whether a live subscription to `objectWillChange` keeps the object alive:
+- A live subscription to `objectWillChange` does not keep the object alive:
   `observable_object_subscription_does_not_retain_object` and a holdout probe.
-- Whether a subscriber gets a completion when the object is deallocated, and whether the
-  publisher kept in a variable still delivers a `send()`:
-  `observable_object_publisher_outlives_object` and a holdout probe.
-- How often `objectWillChange` emits for a change of one member of a structure the property
-  holds `observable_object_struct_modify_in_place`; for an `append` to an array
+- No completion is sent when the object is deallocated, and the publisher kept in a variable
+  still delivers a `send()`: `observable_object_publisher_outlives_object` and a holdout probe.
+- A change of one member of a structure the property holds emits once per change,
+  `observable_object_struct_modify_in_place`, and so does each `append` to an array,
   `observable_object_array_append_in_place`.
+
+## How the implementation follows the answers
+
+- `Published` refers to a `PublishedSubject` that holds the value, the subscriptions, the
+  upstream subscriptions of `assign(to:)`, and the object's `objectWillChange`. A set sends on
+  `objectWillChange`, delivers, and then stores. The first read (or set) of `projectedValue` on a
+  wrapper whose subject another copy shares gives it a subject of its own; after that copies
+  share it. Setting `projectedValue` does nothing else.
+- The synthesized `objectWillChange` reflects the object's stored properties, its superclasses'
+  included, and connects one `ObservableObjectPublisher` to every published property it finds;
+  an object without one gets its publisher from a table that holds the object weakly.
+- The subject cancels its upstream subscriptions when it is deinitialized, which happens with
+  the object as long as nothing else refers to the subject.
 
 ## Not probed
 
@@ -315,7 +334,24 @@ R62).
 - A class isolated to a global actor, and a published property of a class that descends from
   `NSObject` (M4).
 - A probe above that ends the process on the Mac gets no golden (PROMPT.md §7.2) and is
-  discarded in step 5; its item then moves here.
+  discarded in step 5; its item then moves here. The oracle run gave every public probe a
+  golden, so none moved.
+- Choices of the implementation that no golden decides, each taken as the least the pages
+  permit (RULEBOOK R62):
+  - A subscription to the `$` publisher refers to the property's subject, so while one is
+    attached the subject outlives the object, and the upstream of an `assign(to:)` into that
+    property is not cancelled with the object. Settled by `assign(to:)` from a hand-driven
+    publisher with a `sink` on the same `$` publisher still attached, the object released, and
+    the upstream's log recorded.
+  - The subscriber of `assign(to:)` cancels a subscription it receives after the property's
+    subject is gone. Settled by a publisher that hands over its subscription only after the
+    object was released, with a logging subscription.
+  - The synthesized `objectWillChange` finds published properties through `Mirror`, so a class
+    that is `CustomReflectable` and hides them from its mirror gets a publisher on which its
+    sets do not emit. Settled by such a class with one published property and a counting
+    `sink` on `objectWillChange`.
+  - Neither the table of publishers for objects without a published property nor any other
+    state of this area is guarded against use from several threads (see the first item).
 
 ## Probes
 
@@ -354,14 +390,13 @@ R62).
 
 The files show the pairing: each holdout header ends with the name of its public sibling.
 
-`tools/conform --filter Combine/Published --holdout --no-write` built and ran the probes on Linux
-against the declarations on 2026-11-26: every source of the area compiles, and it reported 147
-public and 37 holdout probes, all `NO_GOLDEN`, since the oracle has not run yet.
+`make conform FILTER=Combine/Published` compares the public probes on Linux with their goldens;
+its result for the implementation is in the commit message that brought it.
 
 ## Declarations
 
-`Sources/Combine/Published.swift` declares `Published`, its two members without a page,
-`Published.Publisher`, and `assign(to:)`; `Sources/Combine/ObservableObject.swift` the protocol
-and the `objectWillChange` it supplies; `Sources/Combine/ObservableObjectPublisher.swift` the
-class. Every body is `nashiUnimplemented("<Type.member>")`. `Published` has no stored property
-yet; its storage is the implementer's choice.
+`Sources/Combine/Published.swift` declares and implements `Published`, its two members without
+a page, `Published.Publisher`, and `assign(to:)`, with the internal `PublishedSubject` and
+`PublishedSubscriber`; `Sources/Combine/ObservableObject.swift` the protocol and the
+`objectWillChange` it supplies; `Sources/Combine/ObservableObjectPublisher.swift` the class. No
+body of this area is `nashiUnimplemented` any longer.
