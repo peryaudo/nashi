@@ -1,0 +1,52 @@
+// SPDX-License-Identifier: Apache-2.0
+// Two subscribers of a PassthroughSubject each receive the values and the completion.
+import Combine
+import ProbeKit
+
+func probe_Combine_Subjects_passthrough_two_subscribers(_ r: Recorder) {
+    final class Log {
+        var events: [String] = []
+    }
+    final class Sub<Input, Failure: Error>: Subscriber {
+        let log: Log
+        let initial: Subscribers.Demand?
+        let each: Subscribers.Demand
+        var subscription: (any Subscription)?
+        var onSubscription: ((any Subscription) -> Void)?
+        var onValue: ((Input) -> Void)?
+        init(_ log: Log, initial: Subscribers.Demand? = .unlimited, each: Subscribers.Demand = .none) {
+            self.log = log
+            self.initial = initial
+            self.each = each
+        }
+        func receive(subscription: any Subscription) {
+            log.events.append("subscription")
+            self.subscription = subscription
+            onSubscription?(subscription)
+            if let initial { subscription.request(initial) }
+        }
+        func receive(_ input: Input) -> Subscribers.Demand {
+            log.events.append("value \(input)")
+            onValue?(input)
+            return each
+        }
+        func receive(completion: Subscribers.Completion<Failure>) {
+            switch completion {
+            case .finished: log.events.append("finished")
+            case .failure(let error): log.events.append("failure \(error)")
+            }
+        }
+    }
+    let log = Log()
+    let subject = PassthroughSubject<Int, Never>()
+    let first = Log()
+    let second = Log()
+    subject.subscribe(Sub<Int, Never>(first))
+    subject.subscribe(Sub<Int, Never>(second))
+    subject.send(1)
+    subject.send(2)
+    subject.send(completion: .finished)
+    r.record("first", first.events)
+    r.record("second", second.events)
+    withExtendedLifetime(log) {}
+}

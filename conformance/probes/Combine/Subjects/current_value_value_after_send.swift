@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: Apache-2.0
+// send(_:) changes value of a CurrentValueSubject.
+import Combine
+import ProbeKit
+
+func probe_Combine_Subjects_current_value_value_after_send(_ r: Recorder) {
+    final class Log {
+        var events: [String] = []
+    }
+    let log = Log()
+    let subject = CurrentValueSubject<Int, Never>(0)
+    subject.send(1)
+    subject.send(2)
+    r.record("value", subject.value)
+    withExtendedLifetime(log) {}
+}
