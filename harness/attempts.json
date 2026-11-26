@@ -7,6 +7,10 @@
   "fails": 0,
   "moved": 0
  },
+ "Combine/Subjects": {
+  "fails": 0,
+  "moved": 0
+ },
  "Foundation/Calendar": {
   "fails": 0,
   "moved": 0
@@ -176,6 +180,10 @@
   "moved": 0
  },
  "M2/check-during-build": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M2/judges-by-change": {
   "fails": 0,
   "moved": 0
  },

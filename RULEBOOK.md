@@ -26,6 +26,8 @@ parentheses is where the rule comes from.
 - R15. Record every new dependency in `THIRD_PARTY_NOTICES.md` and an ADR before using it (§2.2.7).
 - R16. Until M2 is complete, write only pure Swift that builds with the unmodified official toolchain (§6.3).
 - R17. Drive time only through the virtual clock; never read the wall clock in framework code (§8 L3).
+- R62. Where the code must behave in a way that neither a cited source nor a golden decides (the value of a mirror child, a description, a branch no public probe reaches, a call the memo lists as not probed), take the behavior the documentation permits that assumes the least, and name the case under "Not probed" in the spec memo with the inputs that would settle it, so that the choice is on record as unobserved and the next run of the area can probe it (trial findings of cycles 19 to 21, §2.3.2, R59).
+- R63. Before review, the implementer brings the spec memo up to date with the oracle run: each "Unspecified" item whose answer the implementation uses states that answer and the public probe whose golden shows it, a documented statement the simulator contradicts says so, and no line still describes the state before the run (trial findings of cycles 20 and 21, R1, R2).
 
 ## Probes
 
