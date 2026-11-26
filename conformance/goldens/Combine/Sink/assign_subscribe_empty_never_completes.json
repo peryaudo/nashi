@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sink/assign_subscribe_empty_never_completes",
+  "records": [
+    {
+      "key": "object is set",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "sets",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb33e40c09353d2de2457db2262fcd08a9c65330c8bd0ab75bb0fa82e7af0139"
+}

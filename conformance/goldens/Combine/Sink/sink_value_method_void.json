@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/sink_value_method_void",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8d2f6e44b3daee6ffbd8f55f28cd896fdc07369322286184ab8c307e9dae00c"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sink/any_cancellable_store_through_generic_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "stores the instance",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cancels after removal",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9beb94c7e9c1012ae0a6a39ca5c1e3a0434e5165a6f7d8f156537d59c670e02d"
+}

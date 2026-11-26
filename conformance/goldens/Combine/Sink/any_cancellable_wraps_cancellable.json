@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/any_cancellable_wraps_cancellable",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e98ccc0753adc0f382e928dd37bafa69b60d68ffe289624b663361fdde25316"
+}

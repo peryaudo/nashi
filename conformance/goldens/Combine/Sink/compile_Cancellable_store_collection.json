@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/compile_Cancellable_store_collection",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4de484467428735c6acfa342d02fbfa8e42bdbe318a3380bcf3808326be3dae5"
+}

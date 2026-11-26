@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/compile_Fail_init_error",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcc21b69db1ec88dd1979c4f69fc49343a406d5669f4b9fa1710ee149fcaca91"
+}

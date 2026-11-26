@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/compile_Sink_receiveValue",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb104b3249abac1d89c53996fdca1d5793c1adbce4b748dda1c14dc871a09455"
+}

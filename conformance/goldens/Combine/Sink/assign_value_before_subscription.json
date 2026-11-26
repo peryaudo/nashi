@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Sink/assign_value_before_subscription",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "sets",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "demand",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "400ac841621182123f7967c6df33668ef1f3c69986a915253034555966ca565e"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/sink_releases_closures_after_failure",
+  "records": [
+    {
+      "key": "alive before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alive after",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a4fcf3d4478462d10f2ca1b16fc53677b6e4c3468ebd9e963c3dccc432f5588"
+}

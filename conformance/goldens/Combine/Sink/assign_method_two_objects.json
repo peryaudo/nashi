@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sink/assign_method_two_objects",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "distinct cancellables",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a14a94924b5442e66401218aecc9ce413cf84681cc08c2f727d15b35f5901abb"
+}

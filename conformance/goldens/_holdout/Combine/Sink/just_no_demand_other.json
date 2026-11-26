@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/just_no_demand_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a51cd19cbaf843d9193f75dc6a65e3a99cbbfad2cbeefdb4ad339da6b4d4b20d"
+}

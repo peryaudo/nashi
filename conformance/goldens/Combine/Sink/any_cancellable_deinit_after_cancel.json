@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/any_cancellable_deinit_after_cancel",
+  "records": [
+    {
+      "key": "after cancel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "after release",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7488579d9defb52f2488634b7fbca35e589b49b429843dfc80f7bd5ec47bb591"
+}

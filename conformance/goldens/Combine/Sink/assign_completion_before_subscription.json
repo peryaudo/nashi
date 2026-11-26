@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Sink/assign_completion_before_subscription",
+  "records": [
+    {
+      "key": "object is nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["late request unlimited"]
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "sets",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c24f3d24978b83f9bad113fe5f16882eccd4b301b81debfb62d13befbf826d3"
+}

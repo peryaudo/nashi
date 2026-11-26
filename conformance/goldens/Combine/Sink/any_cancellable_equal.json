@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sink/any_cancellable_equal",
+  "records": [
+    {
+      "key": "same instance",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two instances",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "not equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a46de0ba6aaf55b736b54a1e97d5ee6a91730a3556f39deaade06dd7f6f1df6"
+}

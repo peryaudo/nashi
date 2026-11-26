@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/empty_finishes_without_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea665f569609c4bf1d86f7b820b9a46869f35da4a15c68b2fd6b19e0c450f4eb"
+}

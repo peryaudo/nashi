@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/compile_Assign_receive_subscription",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f527e742facd9f65f387b1636337ee83f8126d22cec6db592adb00eefac2c81"
+}

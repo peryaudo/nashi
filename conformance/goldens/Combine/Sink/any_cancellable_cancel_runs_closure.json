@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/any_cancellable_cancel_runs_closure",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["made", "closure", "cancelled"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5e0fbe83cf38e651b9d9a227d0410d25a6a0aacb5b4314dffcac645be86504c"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/fail_equal_in_collection",
+  "records": [
+    {
+      "key": "contains low",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains high",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b2e4e585a70d3eebac34384a607431ed52653afc4ceb6092f19c88682afad02"
+}

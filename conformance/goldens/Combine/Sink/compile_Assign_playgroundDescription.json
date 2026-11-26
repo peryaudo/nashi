@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/compile_Assign_playgroundDescription",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6117861c5831d6bfdd0db9dad917686acbb9000aa215c7f257364601ff2c9747"
+}

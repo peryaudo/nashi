@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/sink_void_input",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "demand",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abd1b4ad6324eca4a5e5cd038f8d57c512f2fb98ca1b0dddc9d464bb9aa52ab5"
+}

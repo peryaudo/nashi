@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sink/assign_receive_returns_demand_other",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af5227b99f5c9dca58f2f1aee61cd896d28f14db47ebc7100ddde6085a37e44c"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/fail_error_property",
+  "records": [
+    {
+      "key": "init(error:)",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "init(outputType:failure:)",
+      "kind": "value",
+      "value": 9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6754882f0992310816c28acdd4383fe9ae8117fa7c7e1582fbaad5897f847c37"
+}

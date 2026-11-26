@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/sink_subscription_after_completion",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["first request unlimited", "finished", "second cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "488a9de2ec2273b20b65443900a1f184ade5c78352141c736ab790d9ca9f4836"
+}

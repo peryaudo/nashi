@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sink/just_subscription_identifier_other",
+  "records": [
+    {
+      "key": "both set",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first is empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "184e7ea4c02b217ad3e98b3dd2d71111347961137f600fcbbe1f68ca993a9577"
+}

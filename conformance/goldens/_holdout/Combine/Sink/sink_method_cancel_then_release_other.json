@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/sink_method_cancel_then_release_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream request unlimited", "upstream cancel", "cancelled", "released"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a967a8a31ca7ce030c5c532de224fa0cdd037221fe380c7ff346e708df8b860"
+}

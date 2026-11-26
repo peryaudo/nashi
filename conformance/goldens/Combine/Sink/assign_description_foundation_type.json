@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/assign_description_foundation_type",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Assign JSONEncoder."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3627a65b24177ad5759908e81fd09f2bf98b5d58bfe9aa62fd346fa29185099"
+}

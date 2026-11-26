@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/sink_subscribe_just",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value 7", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b480b945a431d7d7452640446ca172fc91ae01071163b6b782da9cfb9170f962"
+}

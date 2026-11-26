@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sink/assign_method_cancel_stops_assignment",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream request unlimited", "upstream cancel"]
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "sets",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4783e16e851bf76a678132ca85fd6d2bb068716ea7ffd884c47fc7671ba690e8"
+}

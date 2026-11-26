@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/compile_Just_output",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2db3c627f3360bf0ad3e8c744a7a0c66f03d03c52c3b2a7565c6e713863ca9a8"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/fail_subscription_is_empty",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is empty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9f12924c5d45d8408e1ed67dcdb758d9ec85c7d65b585b81fc77ac4eaea488f"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Sink/assign_method_store_in_set",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream request unlimited", "upstream cancel"]
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "sets",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "effaaa459dd1779e368febc81dc80217a1b289b1d74b4e87a6e73005b3f2343b"
+}

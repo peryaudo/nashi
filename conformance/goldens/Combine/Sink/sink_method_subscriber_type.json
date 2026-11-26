@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/sink_method_subscriber_type",
+  "records": [
+    {
+      "key": "types",
+      "kind": "value",
+      "value": ["Sink<Int, Never>"]
+    },
+    {
+      "key": "descriptions",
+      "kind": "value",
+      "value": ["Sink"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d6f2d76a159175276b12451365cd8475f7e58826dceea69b91c6a2616598061"
+}

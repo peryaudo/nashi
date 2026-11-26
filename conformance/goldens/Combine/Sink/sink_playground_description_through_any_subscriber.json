@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/sink_playground_description_through_any_subscriber",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a59ef9686606b22944a163a8b9e18d11b092793c28ecf201ef1cbc6f3f2bce50"
+}

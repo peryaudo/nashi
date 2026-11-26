@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/any_cancellable_hash_matches_object_identifier",
+  "records": [
+    {
+      "key": "hash(into:) matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashValue matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7647ad1f3cde1789d49f05e53c4dba300dc658bc505a30f1b23d5370a5569636"
+}

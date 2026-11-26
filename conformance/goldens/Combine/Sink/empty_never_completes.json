@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/empty_never_completes",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61b0c002d42533c125b2df1d9aca60ea1cd618c79b7ca48528e10c7c71119cb7"
+}

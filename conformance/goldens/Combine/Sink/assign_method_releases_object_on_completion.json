@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/assign_method_releases_object_on_completion",
+  "records": [
+    {
+      "key": "alive while attached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alive after",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fc9b9528e9437b08b7ea5eb8415a76e00b36db2eec475d7f1a16bb01347447d"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/sink_value_after_cancel_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription request unlimited", "subscription cancel"]
+    },
+    {
+      "key": "demand",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d3d1b6db012e1102fa80799802a46af77ae882d00f3940c7253d5afc1569cd7"
+}

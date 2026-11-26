@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/assign_playground_description",
+  "records": [
+    {
+      "key": "is string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals description",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "737092c3a4ebcf458774859f07014bccb333c145a0f1f5462a3ae37d8d99a514"
+}

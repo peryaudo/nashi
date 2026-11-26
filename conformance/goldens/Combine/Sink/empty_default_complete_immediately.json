@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/empty_default_complete_immediately",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "default with types",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b4c3f067dca3816daeabeffef6723a3f0f4e60468cc95418419fc0b9bf5ca41"
+}

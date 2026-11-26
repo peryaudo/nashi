@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/fail_equal_output_not_equatable",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "different",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d89bf21db453905a190ee6e60380352397b3bbcc02d2233fe7be4a8dc1d4566a"
+}

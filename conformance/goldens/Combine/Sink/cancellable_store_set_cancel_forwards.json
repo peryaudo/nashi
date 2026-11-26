@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/cancellable_store_set_cancel_forwards",
+  "records": [
+    {
+      "key": "cancels",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc51696604a041311129aa19f23c1d4734c0288e9d33ad91ba6c26fbdf5192cd"
+}

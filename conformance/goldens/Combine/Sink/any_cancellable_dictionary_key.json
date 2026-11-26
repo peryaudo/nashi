@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sink/any_cancellable_dictionary_key",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "again"
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": "second"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fde14e01371d2302bdb6d058a69593c2d2f812ec881d9af8e3cf39599da74aa"
+}

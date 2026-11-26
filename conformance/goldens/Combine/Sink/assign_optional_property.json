@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/assign_optional_property",
+  "records": [
+    {
+      "key": "after value",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "after nil",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eaf297fced88e501f12944ad312350930919d57ed664f397a9bf67edafde5be0"
+}

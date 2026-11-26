@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/compile_conformances_AnyCancellable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a6f954c7fbf1aadd4b9980f447a533d8786588cccc1b90557e96842695f6a2a"
+}

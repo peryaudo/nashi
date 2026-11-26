@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/sink_value_after_completion_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription request unlimited", "value a", "failure Failed(code: 4)"]
+    },
+    {
+      "key": "demand",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46f1319f657876f5c53d4a1000336732935a4a787b5a2d796c09002a63174ba2"
+}

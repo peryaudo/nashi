@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/assign_object_before_completion",
+  "records": [
+    {
+      "key": "same before subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same after value",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8fa140b860027126d7a5888d3503a437a7844019000f14170a587352cd0292c"
+}

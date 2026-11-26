@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/just_subscription_description",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Just"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4f455718c478d7df496789c174e8530872f917d46826bce31d9b0b70a489968"
+}

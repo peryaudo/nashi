@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/fail_without_demand_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "failure high"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3acf1fefe7cfb624a1af221b4995f9a5d4bb1a537a418a1b7596c1f129386086"
+}

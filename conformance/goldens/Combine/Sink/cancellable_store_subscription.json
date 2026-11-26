@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/cancellable_store_subscription",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["stored 1", "subscription cancel", "emptied"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d40190410f80a86aab4c7fcd2e45a8a8b233457da94bcb65e1291b62a43da64"
+}

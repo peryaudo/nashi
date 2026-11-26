@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/assign_struct_root",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "object is set",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4328fe9196b395af7236945935f3eaf2c190eab793f7bac2a1f53bf90db796ab"
+}

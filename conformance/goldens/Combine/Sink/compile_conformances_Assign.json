@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/compile_conformances_Assign",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2fb6129f14065a2cbb7fc0e91815aca8ac02302f32ae4c2b24e238dbacc63906"
+}

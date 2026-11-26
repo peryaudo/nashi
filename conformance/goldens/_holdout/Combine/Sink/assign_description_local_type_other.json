@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Sink/assign_description_local_type_other",
+  "records": [
+    {
+      "key": "is Assign",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "starts with Assign",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "names the root",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "names the input",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "names the property",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "interpolation is description",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d325ea66f1a21c36c27b71fa5b97408aa3cd50565c3017591e2febef14ec4178"
+}

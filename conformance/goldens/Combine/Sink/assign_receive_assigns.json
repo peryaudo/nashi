@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/assign_receive_assigns",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "sets",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d045cf92ef7765378c6e529d2bbc83db38e3db2740a41c650110fccdd963d01a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/sink_method_subscriber_type_other",
+  "records": [
+    {
+      "key": "types",
+      "kind": "value",
+      "value": ["Sink<String, Failed>"]
+    },
+    {
+      "key": "descriptions",
+      "kind": "value",
+      "value": ["Sink"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "424719e21181ba03cbc4a2a53ecdc6c24feeaba58a00245060b9677a33597479"
+}

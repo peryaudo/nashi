@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sink/empty_complete_immediately_property",
+  "records": [
+    {
+      "key": "true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "false with types",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "164457d0301933d11ec0c5ceb40b6673721e5e34932691e7be5ba3ce88f9446c"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/empty_equal_in_collection",
+  "records": [
+    {
+      "key": "contains finishing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains waiting",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b5dda3c4c798a4d0ff190cdb0dc8abc2d1f451c3b65f4578be6c5a3ed2b8a9f"
+}

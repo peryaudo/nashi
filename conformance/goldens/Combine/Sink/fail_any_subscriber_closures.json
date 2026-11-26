@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/fail_any_subscriber_closures",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "failure Failed(code: 21)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10ba93331f1451b6c8b1d896094df6cd717cbbbac4ba9447cc15680a9c75c5af"
+}

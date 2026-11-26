@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sink/any_cancellable_store_set_keeps_alive",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "while stored",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after removal",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcdd68483268e7be0372ff41854e4f5bfbce84f9491dbdc11eeced347e012889"
+}

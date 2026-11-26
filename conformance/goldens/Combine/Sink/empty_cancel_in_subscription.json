@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/empty_cancel_in_subscription",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2574db4cfdf737c9d9161ca7216aaa93cc34bef80cd9517ecf041794064ac85f"
+}

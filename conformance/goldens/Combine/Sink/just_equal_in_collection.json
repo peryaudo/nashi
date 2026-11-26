@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sink/just_equal_in_collection",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eae650cf91bb3a90dd1edcc7db8de9a379d600474687a6f01207cb130b505168"
+}

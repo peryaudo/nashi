@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/sink_identifier_distinct",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "792b47c053e055c21a8df4b3bd57c1c917e7460695fdb6fa5ff9548757d7fe59"
+}

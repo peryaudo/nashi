@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/sink_property_call_does_not_complete",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription request unlimited", "finished", "value 7", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d253b5b33e23d0e7f95f4776f3a0eae5935c7170aa3f1e176f869e3e23d6e65b"
+}

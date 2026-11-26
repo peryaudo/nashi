@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/compile_Assign_object",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8468f9591b60361e38b90718a7f217edf90715d4925e0d92d1319e7224046153"
+}

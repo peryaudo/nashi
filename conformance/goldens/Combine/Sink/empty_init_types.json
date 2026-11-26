@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/empty_init_types",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0c53b8e6847a172461544912e13c62316925a4eb4fa98123bcbed0a607bb47c"
+}

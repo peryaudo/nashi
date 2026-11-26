@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/assign_playground_description_foundation_type",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Assign JSONEncoder."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09127ae0d4e7779bfda502b205e9a547d8414bf0571dbe3a7d2bcd6f14336543"
+}

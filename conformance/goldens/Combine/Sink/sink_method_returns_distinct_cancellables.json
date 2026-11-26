@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sink/sink_method_returns_distinct_cancellables",
+  "records": [
+    {
+      "key": "first equals first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first equals second",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subscribers",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12961906746d176b347766662df35e1b7b8854861d29176a6a7a3bef9ed4a42b"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/sink_mirror_after_completion",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45d70f04d22877efc0673c95c57cc58152d812a7c00098ce9a341745c388c337"
+}

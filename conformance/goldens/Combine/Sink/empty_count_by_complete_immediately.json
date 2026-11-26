@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/empty_count_by_complete_immediately",
+  "records": [
+    {
+      "key": "flags",
+      "kind": "value",
+      "value": [true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdb2fe4c8f47c2844232314a23ff56cde067c88929dc1f40780943260cb2c3c5"
+}

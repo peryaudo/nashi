@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/assign_equal_values_assign_again",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "sets",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19d67a6f24b6788177e86a18583558c93da00a3d2b2ba7fe5f72d5ede7fd6492"
+}

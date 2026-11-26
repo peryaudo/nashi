@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/assign_key_path_after_completion",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2971aaecf6169277f2f93b6b32f847d65aefc832b8dc0594955a36475388e058"
+}

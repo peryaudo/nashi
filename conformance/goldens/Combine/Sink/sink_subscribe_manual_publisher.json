@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/sink_subscribe_manual_publisher",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream request unlimited", "value 7", "value 8", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d323c31e32fd4a1b07d5f75e96729e8a79827352c85f4dfbd61bf455a2162480"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/sink_receive_returns_demand",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf43180b63dde2b828584f6f7079c5ba14212e48632ca27af727de35ce2a5055"
+}

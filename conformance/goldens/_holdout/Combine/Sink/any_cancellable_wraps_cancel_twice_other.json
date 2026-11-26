@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/any_cancellable_wraps_cancel_twice_other",
+  "records": [
+    {
+      "key": "cancels",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31a7f4cb67ff2bb34ac903cfe094dcca18346461225758638364c96df41c5152"
+}

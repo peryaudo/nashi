@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/fail_init_output_type",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "failure Failed(code: 2)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2493b641b97cb27c5ff9cd016b8e81a90b7a2beed9753b15235c4b63dd9f66d4"
+}

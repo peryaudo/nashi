@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/sink_method_store_in_set",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream request unlimited", "value 7", "stored 1", "upstream cancel", "emptied"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9d8290dbb2d118c875a11911206b8f10caa76142936ce5dc28b1286f20da0bf"
+}

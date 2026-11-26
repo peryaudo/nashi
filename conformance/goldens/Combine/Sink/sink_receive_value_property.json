@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/sink_receive_value_property",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value 7", "value 8"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab805aa132545a8394da14e511842809c2f71b355068764acafd27da41cc97c6"
+}

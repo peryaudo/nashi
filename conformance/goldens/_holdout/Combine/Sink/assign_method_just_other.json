@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/assign_method_just_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "p"
+    },
+    {
+      "key": "sets",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f36db903ceb4c744e5a5e26afb85ba13bb741ddf1dbcd5fdc623a038fb43a651"
+}

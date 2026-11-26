@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/sink_method_two_sinks",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["first value 7", "first finished", "second value 7", "second finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e9d351dac2e448262c702395e6feb16a7f19667744dd7f93b85be49e95a80e6"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/any_cancellable_store_array_twice",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "all the instance",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34aa94a58b0e7c2f0c1554863985e8c393755aae79639804b8eb404cdde90439"
+}

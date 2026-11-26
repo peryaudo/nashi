@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/assign_object_nil_after_completion_other",
+  "records": [
+    {
+      "key": "is nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5e61d73a19e88972811a8602df8ffc5a5c17eae3925b249e21e4fbd49aa46ac"
+}
