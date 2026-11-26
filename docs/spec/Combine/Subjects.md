@@ -5,7 +5,8 @@ Spec memo for the protocol `Subject`, the classes `PassthroughSubject` and
 `CurrentValueSubject`, the structure `AnyPublisher` with `eraseToAnyPublisher()`, and the two
 members that take a subject: `subscribe(_:)` of `Publisher` and `AnySubscriber.init(_:)`
 (PROMPT.md §7.6 step 2). Every statement under "Documented behavior" is an own-words summary
-of the cited page; nothing is quoted. "Unspecified" marks what the pages do not say; each such
+of the cited page, except the one bullet marked "Oracle:", which records where a golden
+contradicts the page; nothing is quoted. "Unspecified" marks what the pages do not say; each such
 item names the public probe that asks the oracle and states the answer its golden records.
 Probe names are relative to `conformance/probes/Combine/Subjects/`; holdout probes are counted
 but never named here (RULEBOOK R56).
@@ -28,7 +29,7 @@ as the page data the documentation site renders
 | [PSub] | https://developer.apple.com/documentation/combine/publisher/subscribe(_:)-3fk20 |
 | [ASub] | https://developer.apple.com/documentation/combine/anysubscriber/init(_:)-3t3eh |
 
-The oracle has run every probe of the area, and every one has a golden in
+The oracle has run the probes of the area, and every public probe has a golden in
 `conformance/goldens/Combine/Subjects/`. Where a golden settles an item the documentation
 leaves open, the item below names the public probe and states its answer, and that golden is
 the source (RULEBOOK R1, R63). Statements about `Subscriptions.empty`, `CombineIdentifier`,
@@ -85,15 +86,13 @@ rest on `docs/spec/Combine/Sink.md`.
 - `init(_:)` takes the initial value to publish.
 - `value` can be read and set. `send(_:)` also updates it, which the page calls equivalent to
   setting `value` directly; setting `value` publishes the new element.
-- The simulator contradicts the equivalence once the subject has completed: `send(_:)` after
-  `.finished` or after a failure leaves `value` as it was
+- Oracle: the simulator contradicts the equivalence once the subject has completed. `send(_:)`
+  after `.finished` or after a failure leaves `value` as it was
   (`current_value_value_after_send_after_finished` records 1 after `send(1)`, `.finished`,
   `send(2)`; `current_value_value_after_send_after_failure` records the initial 0), while
   setting `value` after `.finished` still changes it (`current_value_value_set_after_finished`
-  records 1). Nashi does what the simulator does (RULEBOOK R2).
-- "Whenever the value changes" is narrower than what the simulator does: setting `value` or
-  sending the value the subject already has publishes it again
-  (`current_value_value_set_same_republishes`, `current_value_send_same_republishes`).
+  records 1). Nashi does what the simulator does (RULEBOOK R2). Setting `value` after a failure
+  is not probed; see "Not probed".
 
 `AnyPublisher` [AnyP]
 - A frozen structure, generic over `Output` and a `Failure` that is an `Error`, that is a
@@ -246,8 +245,9 @@ in `receive(subscription:)`, a `PassthroughSubject` is sent 1, 2, ... and a
 - When the subject asks a subscription it was sent before any subscriber for values: when a
   subscriber attaches, or when it requests: `passthrough_send_subscription_then_demand` and a
   holdout probe; `current_value_send_subscription_then_demand`. The oracle: a
-  `PassthroughSubject` asks for unlimited values at the first request of a subscriber (not when
-  it attaches) and never again; a `CurrentValueSubject` asked for unlimited when it was sent the
+  `PassthroughSubject` asks for unlimited values at the first request of a subscriber, which is
+  a finite `.max(2)` (not when it attaches), and never again, also not at a second request of
+  `.max(1)`; a `CurrentValueSubject` asked for unlimited when it was sent the
   subscription and never again.
 - Whether the subject asks every subscription it was sent for values once a subscriber requests:
   `passthrough_two_upstream_subscriptions`; `current_value_two_upstream_subscriptions`. The
@@ -366,7 +366,7 @@ in `receive(subscription:)`, a `PassthroughSubject` is sent 1, 2, ... and a
 - When a PassthroughSubject attached to a publisher requests values from it: at once, when a
   subscriber attaches, or when the subscriber requests:
   `subscribe_subject_demand_from_passthrough`. The oracle: unlimited, at the subscriber's first
-  request, and never again.
+  request (`.max(2)`), and never again.
 - When a CurrentValueSubject attached to a publisher requests values from it: at once, when a
   subscriber attaches, or when the subscriber requests:
   `subscribe_subject_demand_from_current_value` and a holdout probe. The oracle: unlimited, at
@@ -443,7 +443,10 @@ case says what it does, which is the reading that assumes the least, and the inp
 settle it (RULEBOOK R62).
 
 - Thread safety of any member; every probe runs on one thread. The implementation takes no
-  lock. Settled by sending to one subject from two threads while a subscriber logs.
+  lock. A log of values sent from two threads has no fixed order, so it gives no stable golden
+  (RULEBOOK R19, R20); what can be recorded is a count: two threads each send 1000 values to
+  one subject whose subscriber counts what it receives, and the probe records the count after
+  both threads have joined (2000 if sends are serialized).
 - The order in which several subscribers of one subject receive one value, and the order in
   which a subject asks several subscriptions it was sent: no page promises one, so probes with
   two subscribers give each its own log, and `*_two_upstream_subscriptions` records the sorted
@@ -454,15 +457,46 @@ settle it (RULEBOOK R62).
   `docs/spec/Combine/Sink.md` records that such a request on the subscription of `Just` ended
   the oracle host's process; no probe of this area makes one. The implementation adds nothing
   to the demand: a `PassthroughSubject` does not ask its upstream subscriptions for values, and
-  a `CurrentValueSubject` does not deliver its value. Settled by a subscriber that asks for
-  nothing and then makes `request(.none)`, with a subscription sent to the subject beforehand.
+  a `CurrentValueSubject` does not deliver its value. The `Just` observation points to a trap
+  rather than to this; the implementation does not trap because no observation of a subject
+  shows one, and this is open. A probe whose process ends gets no golden, so the case is
+  settled as `Sink.md` settled it: by running a probe that makes `request(.none)` on the
+  subscription of a `PassthroughSubject` after recording a marker, and noting whether the
+  oracle reports the process ended (a trap) or the probe's later records (what the request did,
+  read from a subscription sent to the subject beforehand).
 - Calls back into a subject from inside the subscriber's `receive(_:)` or
-  `receive(completion:)` (a `send`, a new `subscribe`, a `request`, reading `value`): an
-  implementation that locks may never return, and a probe that hangs gets no golden. Only
-  `cancel()` from inside `receive(_:)` and from inside `receive(subscription:)` is probed. The
-  implementation sends each value to the subscribers attached when `send` began; one that
-  attaches during the delivery misses that value. Settled by a subscriber that attaches a
-  second one from inside `receive(_:)` and logs what the second gets.
+  `receive(completion:)`: an implementation that locks may never return, and a probe that
+  hangs gets no golden. Only `cancel()` from inside `receive(_:)` and from inside
+  `receive(subscription:)` is probed. What the implementation does, each with the input that
+  would settle it:
+  - A new `subscribe` from inside `receive(_:)`: each value goes to the subscribers attached
+    when `send` began; one that attaches during the delivery misses that value (a
+    `CurrentValueSubject` still gives it its current value at its first request). Settled by
+    a subscriber that attaches a second one from inside `receive(_:)` and logs what the second
+    gets.
+  - A nested `send` from inside `receive(_:)`: delivered at once, recursively, not queued. The
+    nested value reaches every subscriber with demand before the outer `send` goes on, so a
+    subscriber attached after the one that sends receives 2 before 1, and the one that sends
+    receives 2 inside its `receive` of 1, with the demand that remains after 1 was counted.
+    Settled by two subscribers with unlimited demand writing to one shared log, the first of
+    which calls `send(2)` while it receives 1.
+  - A `request` from inside `receive(_:)`: added to the demand at once, so the next value can
+    be delivered; for a `CurrentValueSubject` it does not deliver the current value again. For
+    a `PassthroughSubject`, if it is the first positive request of any subscriber, the subject
+    asks its upstream subscriptions for unlimited values during the call. Settled by a
+    subscriber that asks for one value and requests `.max(1)` inside `receive(_:)`, with a
+    logging subscription sent to the subject, logging the values and the upstream requests.
+  - Reading `value` of a `CurrentValueSubject` from inside `receive(_:)`: the value being
+    delivered, since `value` is set before any subscriber is called (after a nested `send`, the
+    newer value). Settled by a subscriber that records `value` inside `receive(_:)` for
+    `send(1)` and for `value = 2`.
+  - Anything from inside `receive(completion:)`: the subject has recorded its completion and
+    let go of every subscriber before the first is called, so a `send` or `send(completion:)`
+    does nothing, a `request` or `cancel()` on the finished subscription does nothing, a new
+    `subscribe` gets `Subscriptions.empty` and the completion at once, and `value` reads the
+    last value. Settled by a subscriber that, inside `receive(completion:)`, sends a value,
+    attaches a second subscriber, and requests, with a second subscriber already attached and
+    logging.
 - `send(subscription:)` to a `PassthroughSubject` after `.finished` when no subscriber ever
   requested values: the probe of that item had a subscriber with unlimited demand. The
   implementation asks such a subscription for nothing. Settled by finishing a fresh subject
@@ -476,8 +510,18 @@ settle it (RULEBOOK R62).
   implementation cancels them on deallocation in both cases. Settled by sending `.finished`
   before the subject is released.
 - `cancel()` of the subscription of a subject after the subject finished its subscriber: the
-  implementation does nothing. Settled by cancelling after `.finished` and attaching a second
-  subscriber that then receives a value.
+  implementation does nothing; it does not cancel a subscription sent to the subject, and the
+  subject and the subscriber stay released. A late subscriber cannot tell the readings apart,
+  since after `.finished` it gets `Subscriptions.empty` and `.finished` whatever `cancel()`
+  did. Settled by sending the subject a logging subscription, attaching a subscriber, sending
+  `.finished`, calling `cancel()` on the subscriber's subscription, and recording the log of
+  the logging subscription (whether it got a `cancel`) and, through a weak reference, whether
+  the subject is still alive while only the subscription holds it.
+- Setting `value` of a `CurrentValueSubject` after a failure: the implementation does what the
+  golden of `current_value_value_set_after_finished` shows for `.finished`: `value` takes the
+  new value and nothing is published, since no subscriber is attached any more. Settled by a
+  subject whose subscriber logs: `send(completion: .failure(e))`, then `value = 1`, recording
+  `value` and the subscriber's log, and a subscriber attached afterwards logging what it gets.
 - The mirror of the subscription of a subject after its subscriber cancelled or was finished:
   the probes read it while the subscriber is attached. The implementation reflects an absent
   subject then, so the mirror has no child. Settled by recording the labels after `cancel()`.
@@ -496,6 +540,15 @@ settle it (RULEBOOK R62).
   subject, the subscription it holds (or none) for `upstreamSubscription`, and the subject for
   the `some` child of the mirror of a subject's subscription. Settled by recording whether each
   child value is the subject or the subscription.
+- The mirror of an `AnySubscriber` made of a subject once the subject is deallocated or the
+  `AnySubscriber` has been given a completion. The `AnySubscriber` does not keep the subject
+  alive (`any_subscriber_subject_keeps_subject`), and the implementation holds it weakly: once
+  the subject is gone, `downstreamSubject` and `subject` are empty optionals; after a
+  completion they are still the subject while it lives, and `upstreamSubscription` is empty
+  (as before any subscription). The three labels stay in every case. Settled by making an
+  `AnySubscriber` of a `PassthroughSubject` held in an optional variable, setting the variable
+  to `nil`, and recording for each child whether its value is `nil`; and, for the completion,
+  giving it a subscription and `.finished` and recording the same.
 - What the pages do not let a source that must build show: that a structure cannot conform to
   `Subject`, and that `send()` does not exist where `Output` is not `Void`.
 
@@ -537,7 +590,9 @@ a line-by-line comparison of the 57 pairs found no difference other than types a
 inputs.
 
 `make conform FILTER=Combine/Subjects` on 2026-11-26, against the implementation below,
-reported `Combine/Subjects: public 227/227 PASS`.
+reported `Combine/Subjects: public 227/227 PASS`; `make conform` with the filters
+`Combine/Protocols` and `Combine/Sink`, the areas this one builds on, reported
+`Combine/Protocols: public 356/356 PASS` and `Combine/Sink: public 255/255 PASS`.
 
 ## Implementation
 
