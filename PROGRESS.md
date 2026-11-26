@@ -3,7 +3,7 @@
 Current milestone: M2 (toolchain and ObjC runtime)
 Completed milestones: M0, M1
 Last preflight: 2026-11-25
-Last updated: 2026-11-25 (cycle 19)
+Last updated: 2026-11-26 (cycle 20)
 
 ## In progress
 
@@ -13,40 +13,41 @@ Last updated: 2026-11-25 (cycle 19)
   `<arch>-nashi-linux-gnu`: platform name `nashi`, `os(iOS)` true, ObjC interop on by default);
   `toolchain/build` applies them to a copy `$NASHI_TOOLCHAIN_DIR/swift-nashi` and builds from it
   (`~/.cache/nashi-toolchain`, record `build/nashi-built.json`). No standard library for the
-  target yet. The host has no `uuid-dev`: every start of `toolchain/build` needs
-  `CMAKE_INCLUDE_PATH` and `CMAKE_LIBRARY_PATH` naming `usr/include` and
-  `usr/lib/aarch64-linux-gnu` below `~/.cache/nashi-toolchain-host/uuid-dev`
-  (`toolchain/README.md`, "What the host must have"). Say so in the description of every item
-  that starts a build.
-- While any `toolchain/build` job runs, and after a failed or killed one, `make check` fails in
-  every worktree, main included (`test_target.py` needs `nashi-built.json`). Until
-  `M2/check-during-build` has merged, run no other unit and no `make check` during a build.
-- M3 beside M2: `Combine/Protocols` is merged (356 public probes on the ratchet list); the
-  trial areas `Combine/Sink` and `Combine/Subjects` build on it.
+  target yet. `uuid-dev` is installed on the host since 2026-11-26: a start of `toolchain/build`
+  needs no `CMAKE_INCLUDE_PATH` or `CMAKE_LIBRARY_PATH`.
+- A job of `toolchain/build` now keeps a copy of the last good compiler (`build/nashi-kept/<n>`)
+  and the record names it, so `make check` no longer fails while a job runs or after a failed
+  one. No job has yet run on the real tree since that change: the first one makes the first
+  copy (about 0.5 GiB), and ends without building if it cannot. Open edges are in
+  `docs/known-gaps.md` (Harness); the one that matters in practice: do not start two jobs
+  during one `make check`.
+- M3 beside M2: `Combine/Protocols` (356 public probes) and `Combine/Sink` (255) are merged and
+  on the ratchet list (6,847 lines); the last trial area is `Combine/Subjects`.
 
 ## Next three things
 
-1. `M2/check-during-build` (`task-loop`, alone: it removes the false fail above), then
-   `M2/acceptance-in-check`. Toolchain items share paths (`toolchain/build`,
-   `toolchain/tests/**`, `toolchain/patches/**`): one at a time.
-2. The rest of the Combine trial (section 4.6): `area-loop` on `Combine/Sink` and
-   `Combine/Subjects`, milestone `M3`, ordinary gate, `baseline: false`. Whether the two can
-   share the shard in one run is not known: each runs judges there, so run them one after the
-   other unless a build is the only judge in flight. The oracle answers; a first run that
-   returns `waiting-for-oracle` leaves its job in `oracle/queue/`: wait until the daemon has
-   emptied the queue, then launch `area-loop` again as a fresh run (a resume replays the cached
-   answer). In cycle 19 this took two runs and the area merged. After the trial, read the three
-   areas' findings and amend `RULEBOOK.md` and the prompts before the rollout; the recurring
-   kind so far is behavior chosen by the implementation where no probe observes it.
-3. Then `M2/objc4-elf`, `M2/target-availability`, `M2/blocks-runtime` (the last two overlap
-   others in `toolchain/patches/**` and `ThirdParty/**`: narrow the paths or run one at a
-   time). Rework takes one slot in three: `M1/implementer-commit-mark`, `M1/r2-exists-status`,
-   `M1/judge-hardening`. `make check` takes about 20 minutes; run it in the background. Two
-   units of one shard must not run at once when each runs `make check` there. Reword license
-   markers quoted in findings before appending them to the log (`docs/known-gaps.md`,
-   Harness). `rule-amend` has not run since before cycle 16; only catch-all kinds are over five
-   (PROMPT_AMENDMENTS item 22(c)). A run cut off by a usage limit is `lost`: resume it with
-   `resumeFromRunId` once the limit is reset; implement and review come from the cache.
+1. `M2/judges-by-change` (`task-loop`, critical, first in the queue; instruction of the human on
+   2026-11-26 about slow progress): `make check` and the merge queue rerun only what a unit's
+   paths can affect, with the cycle's one full run on main kept. Already in force
+   (`harness/CYCLE.md` step 7): a `make check` the merge queue ran on the merged tree is not
+   repeated on main for the same commit. Run this item alone: it changes the judges.
+2. `Combine/Subjects` (`area-loop`, milestone `M3`, ordinary gate, `baseline: false`), the last
+   of the three trial areas (section 4.6). In cycle 20 `Combine/Sink` merged in one run of
+   2 h 24 min; a run that returns `waiting-for-oracle` leaves its job in `oracle/queue/`: wait
+   until the daemon has emptied the queue, then launch a fresh run (a resume replays the cached
+   answer). After it, read the three areas' findings and amend `RULEBOOK.md` and the prompts
+   before the rollout; the recurring kind is behavior chosen by the implementation where no
+   probe observes it (mirrors, playground descriptions, traps after a discarded probe).
+3. Then `M2/target-availability`, `M2/objc4-elf`, `M2/blocks-runtime` (toolchain items share
+   `toolchain/patches/**`, `toolchain/tests/**`, `ThirdParty/**`: narrow the paths or run one
+   at a time). Rework takes one slot in three: `M1/implementer-commit-mark`,
+   `M1/r2-exists-status`, `M1/judge-hardening`. Two units of one shard must not run at once
+   when each runs `make check` there. Reword license markers quoted in findings before
+   appending them to the log. `rule-amend` has not run since
+   before cycle 16; only catch-all kinds are over five (PROMPT_AMENDMENTS item 22(c)). A run
+   cut off by a usage limit is `lost`: resume it with `resumeFromRunId` after the reset. When
+   `tools/state-budget` names a file that the criteria of step 10 cannot bring under budget,
+   ADR-0025 says what else may go.
 
 ## How to resume
 
@@ -56,6 +57,18 @@ To stop cleanly, set `STOP_AFTER_MILESTONE` or `STOP_AFTER_DAYS` in `~/.nashi.en
 kill the `nashi-supervisor` window.
 
 ## Recently completed
+- 2026-11-26 (cycle 20, about 6.5 hours, no stop at a usage limit): three workflow runs, three
+  units merged with one reviewer each (23 findings, 1 must-fix, fixed).
+  `M2/check-during-build` (`task-loop`; 10, 1): a job keeps the last good compiler and its
+  record usable until the new build has ended with status 0. `M2/acceptance-in-check`
+  (`task-loop`; 6, 0): `make check` runs the acceptance runner's tests, and test 5 is really
+  built with the official toolchain. `Combine/Sink` (`area-loop`; 7, 0): `Subscribers.Sink`,
+  `Subscribers.Assign`, `AnyCancellable`, `Just`, `Empty`, `Fail`; 255 public probes pass
+  through the ordinary gate; one probe that ended the oracle process was discarded.
+  `make check` passed on main before the cycle and in the merge queue for each unit. On the
+  overseeing session's notes: uuid-dev wording corrected, three state files pruned (ADR-0025),
+  `M2/judges-by-change` queued and `harness/CYCLE.md` step 7 amended.
+
 - 2026-11-25 (cycle 19, about 9.5 hours, of which about 3 stopped at the Fable usage limit):
   four workflow runs for two units, both merged (18 findings, 3
   must-fix, all fixed). `M2/toolchain-target` (`task-loop`; 9, 2): the Nashi target as three
@@ -96,17 +109,3 @@ kill the `nashi-supervisor` window.
   on main before the cycle and after the discard, printing verification (a), (b) and (c) as
   holding: 6,639 public and 1,638 holdout probes, 7,771 listed by the ratchet. M2 decomposed
   under `## M2` with three trial lines; the three open M1 rework lines moved there.
-
-
-- 2026-11-25 (cycle 15, about 10.5 hours): three workflow runs, five units merged; `make check`
-  passed on main before the cycle, after the two tasks (19 minutes), and after the last merge
-  (58 minutes). `task-loop`: `M1/runner-exclusion-reuse` (7 findings, 3 must-fix; exclusions are
-  kept per probe, a filtered run still builds the whole tree, ADR-0022) and
-  `M1/area-loop-long-commands` (12, 3; helpers start long judges in the background). `area-loop`
-  on `Foundation/DateFormatter`, `ISO8601DateFormatter`, `PropertyListEncoder`: the first run
-  came back lost for all three (Claude Code refused the long-judge start command; fixed on main
-  by the overseeing session, `7ef4ee3`; nothing recorded), the second merged all three through
-  the baseline gate (43 findings, 10 must-fix). 106 more public probes fail on Linux
-  (DateFormatter 98, ISO8601DateFormatter 8): in `docs/known-gaps.md`, queued under `## M4`.
-  M1 is not recorded as complete: verification (a) does not hold while one probe is quarantined
-  (ADR-0022); queued `M1/quarantine-discard`.

@@ -3,6 +3,10 @@
   "fails": 0,
   "moved": 0
  },
+ "Combine/Sink": {
+  "fails": 0,
+  "moved": 0
+ },
  "Foundation/Calendar": {
   "fails": 0,
   "moved": 0
@@ -163,7 +167,15 @@
   "fails": 0,
   "moved": 0
  },
+ "M2/acceptance-in-check": {
+  "fails": 0,
+  "moved": 0
+ },
  "M2/acceptance-tests": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M2/check-during-build": {
   "fails": 0,
   "moved": 0
  },

@@ -39,7 +39,10 @@ workflows (their roles fix the models); never use built-in agent types.
    mark those BACKLOG lines `trial`, read the findings, amend `RULEBOOK.md` and the workflow prompts,
    and only then roll out. Trial output may be thrown away.
 7. When a workflow returns, verify before recording (§4.2 step 5): `git log main` shows the unit's
-   commits, `harness/state/merge-log.jsonl` shows the merge, and `make check` passes on main. Then per item:
+   commits, `harness/state/merge-log.jsonl` shows the merge, and `make check` passes on main. The
+   merge queue ran `make check` on the merged tree: when the item's merge-log line has `merged: true`
+   and its `main` is the commit main is at, that run is the check, and it is not repeated on main for
+   the same commit; run it again only after a commit the merge queue did not judge. Then per item:
    - `merged`: `tools/next-work --record <id> ok`.
    - `sendback` (judged and failed): `tools/next-work --record <id> fail`, and add the flag `sendback`
      to the BACKLOG line (it still has one reviewer, PROMPT_AMENDMENTS item 23). If the reason is that critical-path files
