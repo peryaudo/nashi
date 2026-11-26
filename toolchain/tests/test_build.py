@@ -1557,30 +1557,73 @@ class Patches(Case):
         self.assertIn("toolchain/build: kept the compiler that %s names as %s"
                       % (os.path.join(self.build, "nashi-built.json"), self.kept(1)), self.log_lines())
 
-    def test_such_a_record_is_removed_when_no_copy_of_its_compiler_can_be_kept(self):
+    def test_a_job_that_cannot_keep_the_compiler_of_such_a_record_ends_without_building_and_the_record_stays(self):
         path = os.path.join(self.build, "nashi-built.json")
         tree = os.path.join(self.build, "nashi", "swift-linux-" + platform.machine())
-        for kind, said in (("dangling", "cannot keep a copy of the compiler in"),
-                           ("kept-fails", "the kept copy of the compiler did not compile the hello-world: status 1")):
-            with self.subTest(kind=kind):
+        home = os.path.join(self.build, "nashi-kept")
+        hello = os.path.join(self.build, "nashi-hello")
+        frontend = os.path.join(tree, "bin", "swift-frontend")
+
+        def dangling():
+            os.symlink(os.path.join(self.dir, "absent"), os.path.join(tree, "lib", "swift", "gone"))
+            return lambda: os.unlink(os.path.join(tree, "lib", "swift", "gone"))
+
+        def no_room():  # the copy cannot be written: a directory that takes no entry
+            os.mkdir(home, 0o555)
+            return lambda: os.chmod(home, 0o755)
+
+        def copy_fails():  # the compiler of the tree works under its own path and not under the copy's
+            with open(frontend) as f:
+                lines = f.read().split("\n")
+            with open(frontend, "w") as f:
+                f.write("\n".join(lines[:2] + ['case "$0" in */nashi-kept/*) exit 1 ;; esac'] + lines[2:]))
+            def restore():
+                with open(frontend, "w") as f:
+                    f.write("\n".join(lines))
+            return restore
+
+        def hello_is_a_file():
+            shutil.rmtree(hello)
+            open(hello, "w").close()
+            return lambda: os.unlink(hello)
+
+        unchanged = "; nothing was built, and %s and the compiler it names, %s, are as they were" % (path, self.tree_swiftc())
+        for obstacle, status, said in (
+                (dangling, 3, "cannot keep a copy of the compiler in %s: " % home),
+                (no_room, 3, "cannot keep a copy of the compiler in %s: " % home),
+                (copy_fails, 1, "the kept copy of the compiler did not compile the hello-world: status 1"),
+                (hello_is_a_file, 1, "%s is not a directory; move it away" % hello)):
+            with self.subTest(obstacle=obstacle.__name__):
+                if os.geteuid() == 0 and obstacle is no_room:
+                    self.skipTest("root writes into a directory without the write bit")
                 self.assertEqual(self.run_to_end(layout="links", mark="a")[0], 0)
-                self.strip_kept()
-                if kind == "dangling":
-                    os.symlink(os.path.join(self.dir, "absent"), os.path.join(tree, "lib", "swift", "gone"))
-                else:
-                    with open(os.path.join(tree, "bin", "swift-frontend"), "w") as f:
-                        f.write('#!/bin/sh\ncase "$0" in */nashi-kept/*) exit 1 ;; esac\n')
+                legacy = self.strip_kept()
+                clear = obstacle()
                 self.assertEqual(self.to_try(), (self.tree_swiftc(), None))
-                lines = len(self.log_lines())
-                self.assertEqual(self.run_to_end(layout="links", mark="b", exit=5)[0], 1)
-                self.assertFalse(os.path.lexists(path), "the record still names a compiler that the job changed")
-                self.assertEqual(os.listdir(os.path.join(self.build, "nashi-kept")), [])
-                removing = [l for l in self.log_lines()[lines - 1:] if l.startswith("toolchain/build: removing %s, " % path)]
-                self.assertEqual(len(removing), 1, removing)
-                self.assertIn(said, removing[0])
-                self.assertIn("there is no ", self.to_try()[1])
-                if kind == "dangling":
-                    os.unlink(os.path.join(tree, "lib", "swift", "gone"))
+                self.assertTrue(self.compiles_hello(self.tree_swiftc()))
+                builds, lines = len(self.calls()), len(self.log_lines())
+                # A build that ran would leave a compiler with mark b that prints something else.
+                got, text = self.run_to_end(layout="links", mark="b", swiftc="wrong")
+                self.assertEqual(got, status, text)
+                self.assertTrue(text.startswith(said), text)
+                self.assertTrue(text.endswith(unchanged), text)
+                self.assertEqual(len(self.calls()), builds, "the job built although it could not keep the last good compiler")
+                self.assertEqual(self.built_record(), legacy)
+                self.assertEqual(self.mark(frontend), "# mark a")
+                self.assertEqual(self.to_try(), (self.tree_swiftc(), None))
+                self.assertTrue(self.compiles_hello(self.tree_swiftc()))
+                self.assertEqual([l for l in self.log_lines()[lines - 1:] if l.startswith("toolchain/build: removing ")], [])
+                self.assertEqual(self.status()[0], 1)
+                # With the obstacle cleared the next job keeps the copy, and only then builds.
+                clear()
+                self.assertEqual(self.run_to_end(layout="links", mark="b")[0], 0)
+                self.assertEqual(len(self.calls()), builds + 1)
+                self.assertEqual(sorted(os.listdir(home)), ["1", "2"])
+                self.assertEqual((self.mark(os.path.join(home, "1", "bin", "swift-frontend")),
+                                  self.mark(os.path.join(home, "2", "bin", "swift-frontend"))), ("# mark a", "# mark b"))
+                self.assertEqual(self.to_try(), (self.kept(2), None))
+                shutil.rmtree(home)
+                os.unlink(path)
 
     def test_a_kept_compiler_that_is_gone_or_cannot_be_run_is_not_tried(self):
         self.assertEqual(self.run_to_end()[0], 0)

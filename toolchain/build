@@ -62,8 +62,10 @@ job that ended with status 0. `good_compiler` below reads the record.
 A record without `kept` was written before the tool kept copies, by a job that removed the
 record when it began: it names the compiler in the tree. A job that begins on such a record
 keeps a copy of that compiler first, tries it with the hello-world, and adds `kept` to the
-record. A record that names no compiler that is there, in either form, is removed when a job
-begins, which the log says. A job that begins also removes from nashi-kept everything but the
+record. When the copy cannot be made (exit 3) or does not compile and run the hello-world
+(exit 1), the job ends there: it builds nothing, so the record and the compiler in the tree
+stay as they were, and the exit line says so. A record that names no compiler that is there,
+in either form, is removed when a job begins, which the log says. A job that begins also removes from nashi-kept everything but the
 copy the record names: the copy of the record before, and what a job that was cut off left of
 a copy. A reader that took the path from the record therefore keeps its compiler until the job
 after the next one begins.
@@ -707,25 +709,37 @@ class Job:
 
     def begin(self):
         """Leave of the last good build what stays true while this job changes the tree: a record
-        that names a kept copy, and that copy.
+        that names a kept copy, and that copy. Raises, so that the job ends before it builds, when
+        a good record of the tool before it kept copies cannot be given one.
         """
-        path, home = os.path.join(self.build, BUILT_NAME), os.path.join(self.build, KEPT_NAME)
+        path = os.path.join(self.build, BUILT_NAME)
         check_tree(self.build)
         try:
             swiftc, record = good_compiler(self.build)
-            if "kept" not in record:  # of the tool before it kept one: the compiler is the one in the tree
-                swiftc = self.keep()
-                failure = self.hello(swiftc, "the kept copy of the compiler")
-                if failure is not None:
-                    raise Failed(failure)
-                write_json(path, dict(record, kept=swiftc))
-                self.say("toolchain/build: kept the compiler that %s names as %s" % (path, swiftc))
-        except (Failed, Cannot) as error:
+        except Failed as error:
             swiftc = None
             if os.path.lexists(path):
                 self.say("toolchain/build: removing %s, which names no compiler that stays as it is during this job: %s"
                          % (path, error))
                 os.unlink(path)
+        self.clear_kept(swiftc if swiftc is not None and "kept" in record else None)
+        if swiftc is None or "kept" in record:
+            return
+        # Of the tool before it kept one: the compiler is the one in the tree, which the build changes.
+        unchanged = "nothing was built, and %s and the compiler it names, %s, are as they were" % (path, swiftc)
+        try:
+            kept = self.keep()
+        except Cannot as error:
+            raise Cannot("%s; %s" % (error, unchanged))
+        failure = self.hello(kept, "the kept copy of the compiler")
+        if failure is not None:
+            raise Failed("%s; %s" % (failure, unchanged))
+        write_json(path, dict(record, kept=kept))
+        self.say("toolchain/build: kept the compiler that %s names as %s" % (path, kept))
+
+    def clear_kept(self, swiftc):
+        """Remove every entry of the directory of kept compilers but the copy that holds `swiftc`."""
+        home = os.path.join(self.build, KEPT_NAME)
         named = os.path.basename(os.path.dirname(os.path.dirname(swiftc))) if swiftc else None
         for name in sorted(os.listdir(home)) if os.path.lexists(home) else ():
             if name == named:
