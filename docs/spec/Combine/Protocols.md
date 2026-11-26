@@ -1,0 +1,293 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Combine/Protocols
+
+Spec memo for the protocols `Publisher`, `Subscriber`, `Subscription`, `Cancellable`, and
+`CustomCombineIdentifierConvertible`, the value types `Subscribers.Demand`,
+`Subscribers.Completion`, `CombineIdentifier`, and `AnySubscriber`, and `Subscriptions.empty`
+(PROMPT.md §7.6 step 2). Every statement is an own-words summary of the cited page; nothing is
+quoted. "Unspecified" marks what the pages do not say; each such item names the public probe
+that asks the oracle. Probe names are relative to `conformance/probes/Combine/Protocols/`;
+holdout probes are counted but never named here (RULEBOOK R56).
+
+## Sources
+
+Fetched 2026-11-25 from developer.apple.com, one page at a time, more than one second apart,
+as the page data the documentation site renders
+(`https://developer.apple.com/tutorials/data/documentation/<path>.json` for the page
+`https://developer.apple.com/documentation/<path>`). The exact URL of each symbol is in
+`api-docs/Combine.json` under `url`.
+
+| Tag | Page |
+|---|---|
+| [Pub] | https://developer.apple.com/documentation/combine/publisher and its member pages `output`, `failure`, `receive(subscriber:)`, `subscribe(_:)-4u8kn` |
+| [Sub] | https://developer.apple.com/documentation/combine/subscriber and its member pages `input`, `failure`, `receive(subscription:)`, `receive(_:)`, `receive(completion:)`, `receive()` |
+| [Sn] | https://developer.apple.com/documentation/combine/subscription and `request(_:)` |
+| [Can] | https://developer.apple.com/documentation/combine/cancellable and `cancel()` |
+| [Subs] | https://developer.apple.com/documentation/combine/subscribers |
+| [Dem] | https://developer.apple.com/documentation/combine/subscribers/demand and its 32 member pages (`max(_:)`, `unlimited`, `none`, `max`, `encode(to:)`, `init(from:)`, and the 26 operator pages) |
+| [Com] | https://developer.apple.com/documentation/combine/subscribers/completion and `finished`, `failure(_:)` |
+| [Id] | https://developer.apple.com/documentation/combine/combineidentifier and `init()`, `init(_:)`, `description` |
+| [CId] | https://developer.apple.com/documentation/combine/customcombineidentifierconvertible, `combineidentifier`, and the default implementation `combineidentifier-v253` |
+| [Any] | https://developer.apple.com/documentation/combine/anysubscriber, `init(_:)-2dbfs`, `init(receivesubscription:receivevalue:receivecompletion:)` |
+| [Sns] | https://developer.apple.com/documentation/combine/subscriptions and `empty` |
+| [Art] | https://developer.apple.com/documentation/combine/processing-published-elements-with-subscribers |
+
+No fact in this memo comes from an oracle observation yet; the goldens will be the first.
+
+## Scope
+
+- In: the 102 entries `api-docs/Combine.json` lists under the area `Combine/Protocols`: 67
+  symbols with a page of their own, 21 conformances, and 14 members that a conformance requires
+  and that have no page under the type (recorded with `requirementOf` and the protocol's page:
+  `description`, `==`, and `hash(into:)` of `Demand`; `==`, `hash(into:)`, `encode(to:)`, and
+  `init(from:)` of `Completion`; `==` and `hash(into:)` of `CombineIdentifier`; the three
+  `receive` methods, `combineIdentifier`, `description`, `customMirror`, and
+  `playgroundDescription` of `AnySubscriber`).
+- Overloads share a `name` (`Subscribers.Demand.+(_:_:)`, ...); an entry is identified by
+  `name`, `declaration`, and `where`. The two entries of
+  `CustomCombineIdentifierConvertible.combineIdentifier` are the requirement and the default
+  implementation; they differ in `where`.
+- Out, left to `Combine/Sink`: the two `Cancellable.store(in:)` methods [Can], which need
+  `AnyCancellable`.
+- Out, left to `Combine/Subjects`: `Publisher.subscribe(_:)` taking a `Subject` and
+  `AnySubscriber.init(_:)` taking a `Subject` (`init(_:)-3t3eh`), which need `Subject`.
+- Out: every operator [Pub] lists (each has its own area), `Subscribers.Sink` and
+  `Subscribers.Assign` [Subs], and `Cancellable.storeWhileEntityActive(_:)`, which [Can] lists
+  but which belongs to RealityKit.
+- Not in `api-docs`: `Copyable`, `Escapable`, and `SendableMetatype`, which [Dem] and [Com] list
+  under "Conforms To"; they are marker protocols the compiler derives. `BitwiseCopyable` of
+  `Demand` is recorded, because a generic constraint can ask for it.
+
+## Documented behavior
+
+`Publisher` [Pub]
+- A protocol with the primary associated types `Output` and `Failure`; `Failure` is an `Error`,
+  and `Never` stands for a publisher that cannot fail.
+- `receive(subscriber:)` is the one requirement: it attaches a subscriber whose `Input` and
+  `Failure` equal the publisher's `Output` and `Failure`.
+- `subscribe(_:)` is provided by the protocol, has the same constraints, and calls
+  `receive(subscriber:)`; callers are told to use `subscribe(_:)`.
+- After that the publisher may call the subscriber's `receive(subscription:)`, `receive(_:)`,
+  and `receive(completion:)`. That contract binds the publisher's author, not this area's code.
+
+`Subscriber` [Sub]
+- A protocol with the primary associated types `Input` and `Failure` (an `Error`) that inherits
+  `CustomCombineIdentifierConvertible`.
+- Three requirements: `receive(subscription:)` hands over the subscription,
+  `receive(_:)` delivers one element and returns the additional demand,
+  `receive(completion:)` ends the stream.
+- `receive()` exists where `Input` is `Void` and returns a demand; it tells the subscriber that
+  a publisher of `Void` produced an element.
+
+`Subscription` and `Cancellable` [Sn] [Can]
+- `Cancellable` requires `cancel()`.
+- `Subscription` inherits `Cancellable` and `CustomCombineIdentifierConvertible` and requires
+  `request(_:)`, by which a subscriber allows more elements.
+- What a subscription or a `cancel()` must do (thread safety, cancel once, take effect quickly,
+  drop references) is asked of whoever implements one.
+
+Demand [Dem] [Art]
+- `Subscribers.Demand` is a frozen structure that is `Comparable`, `Hashable`, `Codable`,
+  `Sendable`, `BitwiseCopyable`, and `CustomStringConvertible`.
+- `max(_:)` makes a demand for at most the given count; a negative count is a fatal error.
+  `none` is the same as `max(0)`. `unlimited` asks for everything.
+- `max` is the count, and `nil` for `unlimited`.
+- Addition (`+`, `+=`, with a demand or an integer): anything plus `unlimited` is `unlimited`.
+- Multiplication (`*`, `*=`, by an integer): anything times `unlimited` is `unlimited`, and a
+  product that overflows is `unlimited`.
+- Subtraction of a demand (`-`, `-=`): `unlimited` minus anything, `unlimited` included, stays
+  `unlimited`; a finite demand minus `unlimited` is `max(0)`; a result below zero becomes
+  `max(0)`.
+- Subtraction of an integer: `unlimited` stays `unlimited`. The page of `-=` says a result below
+  zero becomes `max(0)`; the page of `-` says a negative demand is possible (see Unspecified).
+- Comparison with an integer (`==`, `!=`, `<`, `<=`, `>`, `>=`, either side): `unlimited` equals
+  no integer, is greater than every integer, and no integer is greater than or equal to it;
+  otherwise the demand's `max` is compared with the integer.
+- Comparison of two demands (`<`, `<=`, `>`, `>=`): two `unlimited` are equal (neither less nor
+  greater); `unlimited` is greater than every finite demand; otherwise the `max` values are
+  compared.
+- Demand is additive, and delivering an element is the only thing that lowers what is still
+  owed [Art]; that is the publisher's bookkeeping, done with these operators.
+
+Completion [Com]
+- `Subscribers.Completion<Failure>` is a frozen enumeration over an `Error` with the cases
+  `finished` and `failure(Failure)`.
+- The page lists `Equatable`, `Hashable`, `Encodable`, `Decodable`, and `Sendable` without
+  conditions (see Unspecified for the conditions declared).
+
+Identifiers [Id] [CId]
+- `CombineIdentifier` is a structure that is `Hashable` and `CustomStringConvertible`.
+  `init()` makes a unique identifier; `init(_:)` makes one from the bit pattern of an object.
+- `CustomCombineIdentifierConvertible` requires `combineIdentifier`. A class gets an
+  implementation from Combine; a structure is told to store a `CombineIdentifier()`.
+
+`AnySubscriber` [Any]
+- A frozen structure, generic over `Input` and `Failure`, that is a `Subscriber` and is
+  `CustomStringConvertible`, `CustomReflectable`, and `CustomPlaygroundDisplayConvertible`.
+- `init(_:)` wraps a subscriber with the same `Input` and `Failure`.
+- `init(receiveSubscription:receiveValue:receiveCompletion:)` makes a subscriber of three
+  optional closures, each `nil` by default, run when the subscription, a value, or the
+  completion arrives.
+
+`Subscriptions.empty` [Sns]
+- A static property of the namespace `Subscriptions` whose value is a subscription that ignores
+  requests and cancellation.
+
+## Unspecified: confirm with a probe
+
+Demand
+- The sum of two finite demands, or of a demand and an integer, beyond `Int.max` (only the
+  product is documented): `demand_plus_demand_overflow`, `demand_plus_demand_overflow_double`,
+  `demand_plus_assign_demand_overflow`, `demand_plus_int_overflow`,
+  `demand_plus_assign_int_overflow`, and a holdout probe.
+- Whether `max(Int.max)` is a finite demand or `unlimited`: `demand_max_int_max`.
+- Adding a negative integer: one that leaves a positive count `demand_plus_int_negative`,
+  `demand_plus_assign_int_negative`, and a holdout probe; one larger than the demand
+  `demand_plus_int_negative_below_zero`.
+- Multiplying by a negative integer: `demand_times_int_negative`.
+- `-` with an integer larger than the demand, where the two pages disagree:
+  `demand_minus_int_below_zero`, `demand_minus_int_below_zero_from_none`, and a holdout probe.
+  The in-place form, which is documented, is `demand_minus_assign_int_below_zero`.
+- Subtracting a negative integer: `demand_minus_int_negative`,
+  `demand_minus_assign_int_negative`.
+- The text of `description`: `demand_description_max`, `demand_description_none`,
+  `demand_description_unlimited`, and a holdout probe.
+- The encoded form: `demand_encode_json_max`, `demand_encode_json_none`,
+  `demand_encode_json_unlimited`, and a holdout probe. What decodes: a bare integer
+  `demand_decode_json_integer` and a holdout probe, a string `demand_decode_json_string`, an
+  empty object `demand_decode_json_object`.
+
+Completion
+- The encoded form: `completion_encode_json_finished`, `completion_encode_json_failure`, and a
+  holdout probe. What decoding another shape does: `completion_decode_json_integer`,
+  `completion_decode_json_empty_object`.
+- The conditions of the conformances. The declarations make `Equatable`, `Hashable`,
+  `Encodable`, and `Decodable` depend on the same conformance of `Failure`, because a
+  completion of an arbitrary `Error` has nothing to compare or encode, and make `Sendable`
+  unconditional, because every `Error` is `Sendable`. `compile_conformances_Completion` and
+  `compile_Completion_plain_failure_sendable` build on the Mac only if the real conformances
+  hold under those conditions. That they do not hold without them cannot be shown by a source
+  that must build.
+
+Identifiers
+- How the text of an object's identifier relates to the object's address:
+  `identifier_description_object_format` compares it with the pointer's text, the unpadded
+  hexadecimal address in both cases, and the decimal address. The text itself differs from run
+  to run and is not recorded.
+- The form of the text of an identifier made by `init()`:
+  `identifier_description_unique_format`.
+- Whether the identifier a class gets from Combine is the one `CombineIdentifier(_:)` makes of
+  that object: `class_identifier_is_object_identifier`, `flow_subscription_identifier`, and a
+  holdout probe.
+
+`Publisher.subscribe(_:)`
+- Whether `receive(subscriber:)` gets the subscriber itself or a wrapper around it:
+  `subscribe_passes_same_subscriber`, `subscribe_struct_subscriber`, and a holdout probe.
+- Whether `subscribe(_:)` calls anything on the subscriber when the publisher does not:
+  `subscribe_does_not_touch_subscriber` and a holdout probe.
+
+`Subscriber.receive()`
+- Whether it calls `receive(_:)` and returns that call's demand: `receive_void_returns_demand`,
+  `receive_void_returns_unlimited`, `receive_void_returns_none`, and a holdout probe; the calls
+  are counted by `receive_void_calls_receive_input`.
+
+`Subscription`
+- Whether a structure can conform: the overview calls the protocol class constrained, the
+  declaration has no such constraint. `compile_Subscription_struct_conformance` and
+  `subscription_struct` build on the Mac only if it can.
+
+`AnySubscriber` around a subscriber
+- Its `combineIdentifier`: the wrapped subscriber's or its own `any_wrap_identifier`,
+  `any_wrap_identifier_struct`, and a holdout probe; of two erasures of one subscriber
+  `any_wrap_two_erasures_identifier`; of an erasure of an erasure `any_wrap_twice_identifier`.
+- Its `description`: when the wrapped subscriber has one `any_wrap_description_custom` and a
+  holdout probe; when it has none `any_wrap_description_plain`, which compares the text with
+  the wrapped type's name, its qualified name, the instance's text, the erased type's name,
+  the bare name, and the text of the closure form, and records what follows the last dot of
+  the text; the whole text is not recorded, since the type is local to the probe and its
+  qualified name differs between the platforms.
+- Its `customMirror`: `any_wrap_mirror_custom`, `any_wrap_mirror_plain`, and a holdout probe.
+- Its `playgroundDescription`: `any_wrap_playground_description` and a holdout probe.
+- Whether it still forwards after it forwarded a completion: `any_wrap_value_after_completion`.
+- What it does with a second subscription: `any_wrap_second_subscription`.
+
+`AnySubscriber` made of closures
+- The demand `receive(_:)` returns without a value closure:
+  `any_closure_no_value_closure_demand` and a holdout probe.
+- Whether it requests from or cancels a subscription without a subscription closure:
+  `any_closure_no_subscription_closure` and a holdout probe.
+- Its `combineIdentifier`: of two such subscribers `any_closure_identifier_distinct` and a
+  holdout probe; of a copy `any_closure_identifier_copy`.
+- Its `description` `any_closure_description` and a holdout probe, its `customMirror`
+  `any_closure_mirror`, its `playgroundDescription` `any_closure_playground_description`.
+- Whether the closures still run after a completion: `any_closure_value_after_completion` and a
+  holdout probe.
+- What it does with a second subscription: `any_closure_second_subscription` and a holdout
+  probe.
+
+`Subscriptions.empty`
+- Whether every read gives the same object: `empty_same_object` and a holdout probe.
+- Whether its identifier is the one made of that object:
+  `empty_identifier_is_object_identifier`.
+
+## Not probed
+
+A probe that ends the process gets no golden (PROMPT.md §7.2), so these stay open; the
+implementation may do whatever the documentation permits (PROMPT.md §3):
+
+- `max(_:)` with a negative count, which [Dem] calls a fatal error.
+- Decoding a demand from a negative integer.
+- The text `String(describing:)` gives for `Subscriptions.empty`: its type is not public.
+- Thread safety of any member; every probe runs on one thread.
+
+`demand_plus_int_negative_below_zero` and `demand_times_int_negative` ask about results that
+would be negative; if the simulator ends the process there, the oracle step discards them and
+the two cases move to this list.
+
+## Probes
+
+460 probes: 361 public and 99 holdout (21.5%).
+
+- 74 compile probes, `compile_*`, all public, since `api-docs` names them under
+  `compileProbe` (PROMPT.md §7.5 item 2). Each binds the member to a closure or function value
+  of the documented type, or uses it from a local generic function with the documented
+  constraints, and calls nothing of Combine, so it does not reach an unimplemented body; it
+  records one value because a probe that records nothing stops the run. The conformances of a
+  type and the members they require share one compile probe, except `BitwiseCopyable` of
+  `Demand` and `==` of two demands, which have their own. Two compile probes belong to no
+  entry: `compile_Subscription_struct_conformance` and
+  `compile_Completion_plain_failure_sendable` settle the two items above.
+- 287 public behavior probes. Every operator of `Demand` has a probe of finite counts, one of
+  `unlimited`, one at zero or at the largest count, and one that uses it with a collection or
+  in a longer expression. `Publisher`, `Subscriber`, `Subscription`, and `Cancellable` have no
+  behavior of their own beyond `subscribe(_:)`, `receive()`, and the identifier of a class, so
+  their probes drive a publisher, subscribers, and subscriptions written in the probe
+  (`flow_*`, `subscription_*`, `cancellable_*`); those record what the hand-written types saw,
+  which depends on Combine through `subscribe(_:)`, the demand operators, `AnySubscriber`, and
+  the default identifier.
+- Every holdout probe is a sibling of one public probe: the same statements with other inputs
+  of the same kind (other counts, another element or failure type, another number of calls),
+  and its header names that public probe. No behavior is observed by the holdout alone; the
+  holdout has a sibling for 22 of the 57 public probes that settle an Unspecified item, as the
+  list above says item by item, and for 77 other public probes.
+- Types a probe needs (a logging subscriber, a logging subscription, a counting publisher, an
+  error) are declared inside the probe function, because all probes are compiled into one
+  module. A demand is recorded as its `max` and whether it equals `unlimited`. Hash values and
+  identifier texts are never recorded, only whether two of them are equal. JSON is encoded
+  with `.sortedKeys` inside an array.
+- No probe depends on the locale, the time zone, the clock, the run loop, or the file system.
+
+`tools/conform --filter Combine/Protocols --holdout --no-write` built and ran the probes on
+Linux against these declarations on 2026-11-25. That run is no judgment (there are no goldens
+yet: it printed 460 `NO_GOLDEN`), but it shows that every source compiles and ends. Of the 361
+public probes 279 reached an unimplemented body and 82 ran to their end: the 74 compile probes
+and 8 probes that use only the protocols `Cancellable` and `Subscription` or the cases of
+`Completion`, which have no body to reach. `any_wrap_description_plain` got one more record
+after that run.
+
+## Declarations
+
+`Sources/Combine/` declares every entry of the area, one file per type, each body
+`nashiUnimplemented("<Type.member>")`. The cases of `Completion` are the only declarations
+without a body. `==`, `hash(into:)`, and the coding members are written out with trapping
+bodies and not left to the compiler, which would otherwise derive real ones.
