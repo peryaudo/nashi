@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/assign_to_object_release_cancels_upstream_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream request unlimited", "release", "upstream cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5dcdba9415ee73f3f9c3be63d75a4e53751d5a8805b08274e191ea625a68332"
+}

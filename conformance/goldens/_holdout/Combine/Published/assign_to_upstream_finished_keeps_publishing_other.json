@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/assign_to_upstream_finished_keeps_publishing_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value x", "value y", "value z"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4ccd62362e2a38910249d1ab453d68f38aaf4412bb36df7f1599c12880611a9"
+}

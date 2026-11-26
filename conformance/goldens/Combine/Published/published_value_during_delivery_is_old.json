@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/published_value_during_delivery_is_old",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["received 1, property 1", "received 2, property 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "750deb3bb3dd67409c05d847d5f1dfc3f0f3071559461370f43c56ba5e9f0385"
+}

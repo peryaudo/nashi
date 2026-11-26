@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/object_publisher_subscription_keeps_publisher",
+  "records": [
+    {
+      "key": "publisher alive",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60f5dd62d3742e2c36505c4b4e84102dc430a5a887d503da03c2081ba6568e97"
+}

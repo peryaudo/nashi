@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/assign_to_release_after_completion",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream request unlimited", "release", "upstream cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ea59eda3efb18e2930efd67d376a47cc8f8b3294b12f91f70966774773aa342"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Published/assign_to_between_properties",
+  "records": [
+    {
+      "key": "after assign",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "after set",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "690724951f0d81da0bde3d5435abaacebbd67cdf9b1c421a6910c9234be2fb0c"
+}

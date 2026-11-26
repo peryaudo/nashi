@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/published_property_observers_order",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["received 1, property 1", "set", "willSet 2, property 1", "received 2, property 1", "didSet 1, property 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ded303154c705486f1bad8c580fec2c328044a0f50a1384e9320a4586262dda9"
+}

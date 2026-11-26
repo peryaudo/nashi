@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/observable_object_assign_to_on",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "property",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3621e3da518886ec1180fad0d0a39416ac2fe479d772ff494cc6f1e8a1c03aaa"
+}

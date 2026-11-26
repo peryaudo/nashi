@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/published_publisher_after_object_release",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4237aded2adda2e4c65a5e303e3d41722ff5cb6cb376673185acfb0ed89c9e15"
+}

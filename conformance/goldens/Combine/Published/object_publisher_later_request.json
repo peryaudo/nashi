@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/object_publisher_later_request",
+  "records": [
+    {
+      "key": "after request",
+      "kind": "value",
+      "value": ["subscription", "request"]
+    },
+    {
+      "key": "after send",
+      "kind": "value",
+      "value": ["subscription", "request", "value ()"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61a42b471e8f7279ee92f2dc311cf5c54315fd30ce2bb294f6f6f2aa8187bca2"
+}

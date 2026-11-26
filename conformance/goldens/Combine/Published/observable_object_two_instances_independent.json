@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Published/observable_object_two_instances_independent",
+  "records": [
+    {
+      "key": "ones",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "twos",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "same publisher",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9faaa089b04ad002054977e3bb5ef4ad49b9aad2976859c0214d102fcac984c"
+}

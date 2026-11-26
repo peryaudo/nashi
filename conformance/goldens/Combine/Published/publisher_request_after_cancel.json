@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/publisher_request_after_cancel",
+  "records": [
+    {
+      "key": "after request",
+      "kind": "value",
+      "value": ["subscription"]
+    },
+    {
+      "key": "after set",
+      "kind": "value",
+      "value": ["subscription"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "810d74dcfc56e155e98c5f6daa356c030ccaa9adfed3483fa314e3865e55078b"
+}

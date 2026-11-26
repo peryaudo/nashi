@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/publisher_subscription_identifiers_distinct",
+  "records": [
+    {
+      "key": "both present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf79374fe1bf3be33065b62ac6ccab0c7e80d3e37362c1a886d1e8a2d4ffd9ca"
+}

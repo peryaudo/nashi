@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/published_object_release_no_completion",
+  "records": [
+    {
+      "key": "object alive",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d25089a88b9a0e68d0fc0088cfa7892d1b039b520baa042b2303db609969762d"
+}

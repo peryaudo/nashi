@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/object_publisher_send_without_subscribers",
+  "records": [
+    {
+      "key": "after subscribe",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after send",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65994d502062902afe3f178e07e2f173a1173701165e6371c890c2e623326459"
+}

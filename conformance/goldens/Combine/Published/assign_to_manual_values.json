@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Published/assign_to_manual_values",
+  "records": [
+    {
+      "key": "after first",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "after second",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e6e3649dda3f9403328f3b81898dfddd2b1235c378a6c111ee4f54d5646663b"
+}

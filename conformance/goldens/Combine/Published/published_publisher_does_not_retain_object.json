@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/published_publisher_does_not_retain_object",
+  "records": [
+    {
+      "key": "object alive",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a72a9d827ca22295b9f9e8b36d4e0a83ae53c0152d378cdbfdeafdd04b41a02"
+}

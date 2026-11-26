@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/observable_object_property_subscribed_first",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["received 1", "set", "objectWillChange", "received 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a29cf2adf231d7bf0897d23aec87faec8e9051d536ff73c2835d1a2e75e2116a"
+}

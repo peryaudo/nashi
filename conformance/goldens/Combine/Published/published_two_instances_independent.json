@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/published_two_instances_independent",
+  "records": [
+    {
+      "key": "ones",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "twos",
+      "kind": "value",
+      "value": [2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a9b3164b6acd4be6989e988247f5deabee4b4f8111b29454d15f3a2ef458659"
+}

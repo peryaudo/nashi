@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Published/observable_object_nested_object",
+  "records": [
+    {
+      "key": "outer after the inner change",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "inner after the inner change",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "outer after the replacement",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae5e423b807e20a686471aacab59f7a5144a7bcb9ea76b4f7f56867993bec128"
+}

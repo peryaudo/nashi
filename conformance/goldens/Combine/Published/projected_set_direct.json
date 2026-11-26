@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/projected_set_direct",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcd22434b0ca6ca1a401a557f8c8d49fb1931905d26a914f9b77f6847108acf5"
+}

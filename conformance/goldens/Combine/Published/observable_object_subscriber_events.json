@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/observable_object_subscriber_events",
+  "records": [
+    {
+      "key": "after subscribe",
+      "kind": "value",
+      "value": ["subscription"]
+    },
+    {
+      "key": "after set",
+      "kind": "value",
+      "value": ["subscription", "value ()"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7e6435931059950d4851b188cb77f3d7b5ca9a889715f891e642abcbc984621"
+}

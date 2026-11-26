@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/observable_object_publisher_identity_without_published",
+  "records": [
+    {
+      "key": "same object",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b06d95eb99db7e0154d82c7bd1f793d89450cf073aa6ce82237a052c1483f17c"
+}

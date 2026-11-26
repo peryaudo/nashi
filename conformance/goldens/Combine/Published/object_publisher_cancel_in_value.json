@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/object_publisher_cancel_in_value",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value ()"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ab5ae7bc3197f2833db7ac95bafd794e4afb962c8042847ac768b9b30a33efd"
+}

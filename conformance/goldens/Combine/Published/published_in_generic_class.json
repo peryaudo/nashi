@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/published_in_generic_class",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "property",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91b304389fe7f19e2a85f8be78a0799796dc6c9d2fabde202eb53060b08d253d"
+}

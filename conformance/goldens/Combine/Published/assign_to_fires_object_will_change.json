@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/assign_to_fires_object_will_change",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["received 1, property 1", "send", "objectWillChange, property 1", "received 2, property 1"]
+    },
+    {
+      "key": "property",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ed40f878f5eedbd559afaae7ee735cef11e7f8717509f99f79ef6b7c9412d66"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/observable_object_superclass_without_published",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "same object",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a977400c5d172f324faa565fd66d600cda128a6fe196a94d682de3990f73014a"
+}

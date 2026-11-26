@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/object_publisher_subscriber_alive_without_subscription_reference",
+  "records": [
+    {
+      "key": "subscriber alive",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7bcf9716a4ad1f839eff567d1568d6af38165c875aedc97b77bfa3df9b2f8c8d"
+}

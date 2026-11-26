@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Published/projected_set_from_other_object_other",
+  "records": [
+    {
+      "key": "first after the set",
+      "kind": "value",
+      "value": "x"
+    },
+    {
+      "key": "first after the other changed",
+      "kind": "value",
+      "value": "x"
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["x", "w"]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "w"
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": "z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17826b65ea9e2eb5b082f26a49f19c0a01ae562d3d4105aa9a200be26d9a5afb"
+}

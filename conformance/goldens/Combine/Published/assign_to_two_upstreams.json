@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Published/assign_to_two_upstreams",
+  "records": [
+    {
+      "key": "after first",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "after second",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "after first again",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "sorted events",
+      "kind": "value",
+      "value": ["first cancel", "first request unlimited", "second cancel", "second request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a94f373a1eeb1ff459e7c8157a2e157103e7d7c4dabf97a4bbfd335edfa0288"
+}

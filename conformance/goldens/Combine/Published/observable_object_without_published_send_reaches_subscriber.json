@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/observable_object_without_published_send_reaches_subscriber",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4003485ebbef8d42a66ae9cfa4eacb2a31b3c44e155940daae8eb54f99df8cdc"
+}

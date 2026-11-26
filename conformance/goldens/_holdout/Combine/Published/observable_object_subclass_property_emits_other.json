@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/observable_object_subclass_property_emits_other",
+  "records": [
+    {
+      "key": "after the superclass property",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "after the subclass property",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c23d6aa3910721d3eb1b6e22aaf5718b5496d836d23b2edbfd04e1f7fe2012f"
+}

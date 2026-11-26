@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/publisher_releases_subscriber_on_cancel_other",
+  "records": [
+    {
+      "key": "subscriber alive",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fc93cd5988d323e351b540af6217b5b0344f85638a129fcf32d249edd0a16d8"
+}

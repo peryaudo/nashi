@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Published/published_value_after_set_is_new",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dde943902a4c0352374a3895f96ad771d101313a7b9e64f018077db6ccc37b4c"
+}

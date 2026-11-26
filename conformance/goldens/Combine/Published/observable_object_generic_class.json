@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/observable_object_generic_class",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9bab2f450e4932550db8e4abb5bc0920a4056dc180a1835400c77d761b13010"
+}

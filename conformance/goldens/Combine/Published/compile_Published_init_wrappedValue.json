@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/compile_Published_init_wrappedValue",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0abafc6d006f476a8d81541f1c8da836560d9d97f9d1e46d345ebebde7d246f"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/publisher_two_subscribers",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["subscription", "value 1", "value 2"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["subscription", "value 1", "value 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2ff64023c4a8586677194ce73ef1df3fb319251cdc12991ffbe302bd72306f6"
+}

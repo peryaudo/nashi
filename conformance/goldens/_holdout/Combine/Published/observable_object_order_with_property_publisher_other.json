@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/observable_object_order_with_property_publisher_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["received x", "set", "objectWillChange", "received y"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79359e46987c0ef1c03b8b18d0bd47b24a7a13b6a4006b50553d8dbdae58747f"
+}

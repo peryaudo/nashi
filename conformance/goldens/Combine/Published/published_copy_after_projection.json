@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/published_copy_after_projection",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": [2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be1357d04a1e55fe7d40e6d85d4a383e2b79bae5cd43439013cb314859809454"
+}

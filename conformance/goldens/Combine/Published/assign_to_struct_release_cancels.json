@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/assign_to_struct_release_cancels",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream request unlimited", "release", "upstream cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "937d9c0695272557a2f2195e82966e49c4d374d9ac437411543fa6827536a2dd"
+}

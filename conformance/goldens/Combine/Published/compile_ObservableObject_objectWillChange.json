@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/compile_ObservableObject_objectWillChange",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fc44e4b31676fb84d1b8571346948cfd16b1a88eeb3de85213f4a1f51bc59f1"
+}

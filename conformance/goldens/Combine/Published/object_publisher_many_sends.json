@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/object_publisher_many_sends",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84b1e3a4eba9f0efeeb7bfefb64c25c15eb7af04ebffde8c7c1ed49a4a15ee16"
+}

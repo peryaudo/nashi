@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/published_sink_does_not_retain_object",
+  "records": [
+    {
+      "key": "object alive",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97e08c309c0cad46c12a068e76b6d9d5a9d8c3cb9dffea264173fe127a97223b"
+}

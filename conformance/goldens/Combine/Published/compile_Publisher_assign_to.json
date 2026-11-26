@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/compile_Publisher_assign_to",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "738b9888a2eecb77a4b1eab5883e9ef6b05bfe3f99446bf1ce550ad29d60bfae"
+}

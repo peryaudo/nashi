@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/observable_object_cancel_stops",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "property",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "319d604ae05cfbc34d516bd14fd5cf87d4f4be74b7c573f29924badb01868136"
+}

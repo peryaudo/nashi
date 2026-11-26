@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/publisher_two_projections_same_stream",
+  "records": [
+    {
+      "key": "early",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "late",
+      "kind": "value",
+      "value": [2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7886a497d1f6d3376cf71c56146262a57070760055ccb67e3a8daa513cbf70a9"
+}

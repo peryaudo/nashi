@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/observable_object_struct_modify_in_place",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["will change, property 1 2", "will change, property 3 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "964cbcc419899ea50e59aedb28721928be4e525f15992db57f15649ef131e475"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/publisher_demand_two_limits",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 1", "value 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "466eb95bc1aad0fb2c42628b12972ca9cec0a149ca24073950308a1574a4b1dc"
+}

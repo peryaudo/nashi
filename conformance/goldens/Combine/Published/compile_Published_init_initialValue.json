@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/compile_Published_init_initialValue",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "edb552dbd3b0c02ccc7a170d9ce83ad032948f85efb012fd25604577cfc64ea7"
+}

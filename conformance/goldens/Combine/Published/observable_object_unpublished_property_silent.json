@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/observable_object_unpublished_property_silent",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c625aba32e12e28158b64cd017f2e105969b5cbaccf9af0a7ad623560430aa5"
+}

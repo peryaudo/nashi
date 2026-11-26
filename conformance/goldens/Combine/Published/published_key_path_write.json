@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/published_key_path_write",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "read through the key path",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da2e481c48e2539e29c4a6fa7d441cec27123dc243fd853f8c9946434130a8c9"
+}

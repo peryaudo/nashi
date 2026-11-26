@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/published_set_publishes_new_value_other",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["x", "y", "z"]
+    },
+    {
+      "key": "property",
+      "kind": "value",
+      "value": "z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e5f0bc259a0d5cf526668344714b113e45a37765b4a90868d1c84fa5414b505"
+}

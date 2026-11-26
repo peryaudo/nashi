@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/observable_object_array_append_in_place",
+  "records": [
+    {
+      "key": "item counts when emitted",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "740a5d0209347e008c42ba05dc81b990ec1e4b6d51a5108ff33033caa57da0bb"
+}

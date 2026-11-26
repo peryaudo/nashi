@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/published_assign_to_on",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "property",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "890a6f1784b3b0c7b774bf986fb99106c727f12867f226759296ae21d72e2ef6"
+}

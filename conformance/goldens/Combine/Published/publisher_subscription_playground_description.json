@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Published/publisher_subscription_playground_description",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "PublishedSubject"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "daddfb3b89b60dc694aff23073678da5f3396a620d647abe1c6a00ffd35316d5"
+}

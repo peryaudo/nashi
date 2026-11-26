@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/assign_to_value_after_completion",
+  "records": [
+    {
+      "key": "property",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70550f0165c94e4c17d91a2c4bd4efc280c6d005aa7c3733606bd4a78d38bdc1"
+}

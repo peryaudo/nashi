@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/observable_object_same_value_emits",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ed363e7c2d54a3a396a390cbe08facbf6d6ecee558701e217fa138718f8700b"
+}
