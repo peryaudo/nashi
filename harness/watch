@@ -21,8 +21,9 @@ while [ "$(date +%s)" -lt "$deadline" ]; do
   else
     prompts=0
   fi
-  # A usage limit leaves the session idle with one line and no prompt.
-  if [ -n "$window" ] && tmux capture-pane -p -t "$window" | grep -qE "hit your .* limit|usage limit"; then
+  # A usage limit leaves the session idle with one line and no prompt. Only the foot of the pane
+  # counts: the session's own text about an earlier limit stays on screen above it.
+  if [ -n "$window" ] && tmux capture-pane -p -t "$window" | grep -v '^ *$' | tail -8 | grep -q "You've hit your .* limit"; then
     reason="usage limit in $window"
     tmux capture-pane -p -t "$window" | grep -E "limit" | tail -2
     break
