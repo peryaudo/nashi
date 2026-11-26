@@ -1,7 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
 
-import NashiRuntime
-
 /// A type that receives the elements and life cycle events of a publisher.
 public protocol Subscriber<Input, Failure>: CustomCombineIdentifierConvertible {
     associatedtype Input
@@ -14,6 +12,6 @@ public protocol Subscriber<Input, Failure>: CustomCombineIdentifierConvertible {
 
 extension Subscriber where Self.Input == () {
     public func receive() -> Subscribers.Demand {
-        nashiUnimplemented("Subscriber.receive()")
+        receive(())
     }
 }

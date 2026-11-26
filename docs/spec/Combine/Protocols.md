@@ -305,7 +305,17 @@ has no compile probe. `identifier_init_unique_several` was added after that run.
 
 ## Declarations
 
-`Sources/Combine/` declares every entry of the area, one file per type, each body
-`nashiUnimplemented("<Type.member>")`. The cases of `Completion` are the only declarations
-without a body. `==`, `hash(into:)`, and the coding members are written out with trapping
-bodies and not left to the compiler, which would otherwise derive real ones.
+`Sources/Combine/` declares every entry of the area, one file per type, and implements each
+one by the behavior above and the goldens; `make conform FILTER=Combine/Protocols` gave 356 of
+356 public probes PASS on 2026-11-25. Choices that no page or probe settles:
+
+- A demand holds its count as an unsigned integer, with `unlimited` one above `Int.max`, which
+  is the number the oracle encoded for it; decoding a larger number throws
+  `DecodingError.dataCorrupted`, and decoding a negative one fails as decoding `UInt` does.
+- `*` by a negative factor ends the process only for a demand above zero, the case the oracle
+  observed; `max(0)` gives `max(0)` and `unlimited` gives `unlimited`, as [Dem] says of
+  `unlimited`.
+- An identifier made by `init()` takes the next value of a process-wide atomic counter.
+  `Subscriptions.empty` is a structure whose values share one such identifier, because the
+  oracle saw two reads give different objects and equal identifiers, neither the identifier of
+  the object.

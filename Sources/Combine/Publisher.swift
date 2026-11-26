@@ -1,7 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
 
-import NashiRuntime
-
 /// A type that delivers a sequence of values over time to its subscribers.
 public protocol Publisher<Output, Failure> {
     associatedtype Output
@@ -12,6 +10,6 @@ public protocol Publisher<Output, Failure> {
 
 extension Publisher {
     public func subscribe<S>(_ subscriber: S) where S: Subscriber, Self.Failure == S.Failure, Self.Output == S.Input {
-        nashiUnimplemented("Publisher.subscribe(_:)")
+        receive(subscriber: subscriber)
     }
 }
