@@ -1,48 +1,64 @@
 // SPDX-License-Identifier: Apache-2.0
 
-import NashiRuntime
-
 extension Subscribers {
     /// A subscriber that requests an unlimited number of values and runs closures.
     public final class Sink<Input, Failure>: Subscriber, Cancellable, CustomStringConvertible, CustomReflectable, CustomPlaygroundDisplayConvertible where Failure: Error {
-        public var receiveValue: (Input) -> Void {
-            nashiUnimplemented("Subscribers.Sink.receiveValue")
-        }
+        public private(set) var receiveValue: (Input) -> Void
 
-        public var receiveCompletion: (Subscribers.Completion<Failure>) -> Void {
-            nashiUnimplemented("Subscribers.Sink.receiveCompletion")
-        }
+        public private(set) var receiveCompletion: (Subscribers.Completion<Failure>) -> Void
+
+        private var status = SubscriptionStatus.awaitingSubscription
 
         public init(receiveCompletion: @escaping (Subscribers.Completion<Failure>) -> Void, receiveValue: @escaping (Input) -> Void) {
-            nashiUnimplemented("Subscribers.Sink.init(receiveCompletion:receiveValue:)")
+            self.receiveCompletion = receiveCompletion
+            self.receiveValue = receiveValue
         }
 
         public func receive(subscription: any Subscription) {
-            nashiUnimplemented("Subscribers.Sink.receive(subscription:)")
+            guard case .awaitingSubscription = status else {
+                subscription.cancel()
+                return
+            }
+            status = .subscribed(subscription)
+            subscription.request(.unlimited)
         }
 
         public func receive(_ value: Input) -> Subscribers.Demand {
-            nashiUnimplemented("Subscribers.Sink.receive(_:)")
+            if case .terminal = status { return .none }
+            receiveValue(value)
+            return .none
         }
 
         public func receive(completion: Subscribers.Completion<Failure>) {
-            nashiUnimplemented("Subscribers.Sink.receive(completion:)")
+            if case .terminal = status { return }
+            status = .terminal
+            let body = receiveCompletion
+            releaseClosures()
+            body(completion)
         }
 
         public func cancel() {
-            nashiUnimplemented("Subscribers.Sink.cancel()")
+            guard case .subscribed(let subscription) = status else { return }
+            status = .terminal
+            releaseClosures()
+            subscription.cancel()
+        }
+
+        private func releaseClosures() {
+            receiveValue = { _ in }
+            receiveCompletion = { _ in }
         }
 
         public var description: String {
-            nashiUnimplemented("Subscribers.Sink.description")
+            "Sink"
         }
 
         public var customMirror: Mirror {
-            nashiUnimplemented("Subscribers.Sink.customMirror")
+            Mirror(self, children: [:])
         }
 
         public var playgroundDescription: Any {
-            nashiUnimplemented("Subscribers.Sink.playgroundDescription")
+            description
         }
     }
 }
@@ -50,13 +66,15 @@ extension Subscribers {
 extension Publisher {
     /// Attaches a sink made of the two closures and returns its cancellable.
     public func sink(receiveCompletion: @escaping (Subscribers.Completion<Failure>) -> Void, receiveValue: @escaping (Output) -> Void) -> AnyCancellable {
-        nashiUnimplemented("Publisher.sink(receiveCompletion:receiveValue:)")
+        let sink = Subscribers.Sink<Output, Failure>(receiveCompletion: receiveCompletion, receiveValue: receiveValue)
+        subscribe(sink)
+        return AnyCancellable(sink)
     }
 }
 
 extension Publisher where Failure == Never {
     /// Attaches a sink made of the value closure to a publisher that cannot fail.
     public func sink(receiveValue: @escaping (Output) -> Void) -> AnyCancellable {
-        nashiUnimplemented("Publisher.sink(receiveValue:)")
+        sink(receiveCompletion: { _ in }, receiveValue: receiveValue)
     }
 }
