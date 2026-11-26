@@ -30,8 +30,9 @@ as the page data the documentation site renders
 | [Emp] | https://developer.apple.com/documentation/combine/empty and its member pages `init(completeimmediately:)`, `init(completeimmediately:outputtype:failuretype:)`, `completeimmediately`, `==(_:_:)` |
 | [Fail] | https://developer.apple.com/documentation/combine/fail and its member pages `init(error:)`, `init(outputtype:failure:)`, `error`, `==(_:_:)`, `equatable-implementations` |
 
-The area has no oracle observation yet: its probes have no goldens (PROMPT.md §7.6 step 5 comes
-after this memo). Statements about `Subscriptions.empty`, `CombineIdentifier`, and
+The oracle has run every probe of the area except `just_request_none` (see Not probed); where
+a golden settles an item the documentation leaves open, the item names the probe, and that
+golden is the source. Statements about `Subscriptions.empty`, `CombineIdentifier`, and
 `AnySubscriber` rest on `docs/spec/Combine/Protocols.md`.
 
 ## Scope
@@ -354,8 +355,17 @@ golden for each of them except `just_request_none`, which was discarded (see Not
 
 `Sources/Combine/` declares every entry of the area in `SubscribersSink.swift`,
 `SubscribersAssign.swift`, `AnyCancellable.swift`, `Just.swift`, `Empty.swift`, and
-`Fail.swift`, each body `nashiUnimplemented("<Type.member>")`. The stored constants the pages
-show (`Assign.keyPath`, `Just.output`, `Empty.completeImmediately`, `Fail.error`) are declared
-as read-only computed properties until the implementation gives them storage; a source that
-only reads them cannot tell the two apart. `harness/build-request` built the declarations on
-2026-11-26 with 0 errors and 0 warnings.
+`Fail.swift`. Commit 2e97c3cd implemented them: the stored constants the pages show
+(`Assign.keyPath`, `Just.output`, `Empty.completeImmediately`, `Fail.error`) are stored `let`
+properties, and the behavior follows the pages and, where they are silent, the goldens named
+above.
+
+Oracle answers that narrow the pages:
+- `Assign` does not clear `object` on a completion that arrives before any subscription:
+  `assign_completion_before_subscription` records `object is nil` as false.
+
+Not observed, so the implementation's choice has no source yet: the labels and values of the
+mirror of the `Just` subscription and its `playgroundDescription`; the values (not the labels)
+of the children of `Assign.customMirror`; `request(.none)` on a `Just` subscription that has
+delivered or been cancelled; whether that subscription releases its output after delivery;
+and calls from more than one thread at once.
