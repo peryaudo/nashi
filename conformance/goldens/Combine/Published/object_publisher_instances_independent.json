@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Published/object_publisher_instances_independent",
+  "records": [
+    {
+      "key": "ones",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "twos",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "same object",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8471b9d729b1644c96f257c733dc4b5d5b665ee312027d5d711fa0b87c7e1cf2"
+}

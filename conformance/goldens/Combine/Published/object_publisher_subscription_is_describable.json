@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Published/object_publisher_subscription_is_describable",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CustomReflectable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CustomPlaygroundDisplayConvertible",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "419bcd5c2273434e2513205222f08a6e518d6c6c9604d676bc9e31ce8e60bf2e"
+}

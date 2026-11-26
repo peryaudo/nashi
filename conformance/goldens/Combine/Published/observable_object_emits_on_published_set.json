@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/observable_object_emits_on_published_set",
+  "records": [
+    {
+      "key": "after subscribe",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after set",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e350efcc76f15646170d654b4e0ec0e30b7e0a370679aa9bc357bd525ae1f75"
+}

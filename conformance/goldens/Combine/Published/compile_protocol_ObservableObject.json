@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/compile_protocol_ObservableObject",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d723b41bc5a1f4de1a508ea978e7e64b846841073ae8b4f289b1a8316f2eac73"
+}

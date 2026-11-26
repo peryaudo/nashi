@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Published/published_set_without_projection",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "after first",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "after second",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b858d7141fe90ef8d4057114b057c71496f672ea86a1baa4a47aee8483c9569a"
+}

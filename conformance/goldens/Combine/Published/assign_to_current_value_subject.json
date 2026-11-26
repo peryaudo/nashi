@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Published/assign_to_current_value_subject",
+  "records": [
+    {
+      "key": "after assign",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "after send",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "after value set",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c556abfc5ffc1be7650331d915ea6593aa9e0af22e8de5b0ac56bad652d0550"
+}

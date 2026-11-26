@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/compile_ObservableObjectPublisher_send",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04464aea3c6563619252c14f4c58a4fd9d89a9bb3ad4d08ed3185a95b8dee5f2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/publisher_request_again_without_change",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 1", "request"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eda4217516441267612f4eea1c955206cee9969e7f4bd6323efacd1d70c207fa"
+}

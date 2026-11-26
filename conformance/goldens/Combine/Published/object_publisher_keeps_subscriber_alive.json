@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/object_publisher_keeps_subscriber_alive",
+  "records": [
+    {
+      "key": "subscriber alive",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ad581cd84af5ba3808f4c857056b2c7cacdd0da353c62a11129c8039eadcd0d"
+}

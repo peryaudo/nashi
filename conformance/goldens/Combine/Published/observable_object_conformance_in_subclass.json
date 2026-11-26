@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/observable_object_conformance_in_subclass",
+  "records": [
+    {
+      "key": "after the subclass property",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "after the superclass property",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ce9c3bc0e31d6eff3188b7e0e4cdcc34a572ad95f56c584c41fafe8e59a4c6a"
+}

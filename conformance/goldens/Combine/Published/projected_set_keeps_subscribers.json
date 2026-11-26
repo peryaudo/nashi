@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/projected_set_keeps_subscribers",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4cbf990d5c2b7547d0d8be74616b9434f7990571772b93c34a974ed15932aad"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Published/observable_object_each_property_emits_other",
+  "records": [
+    {
+      "key": "after number",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "after other",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "after number again",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "029045528ce53d6dc6795aff2121732477b5e8edd4cbf87d881c32a05e326780"
+}

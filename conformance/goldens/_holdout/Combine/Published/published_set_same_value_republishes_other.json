@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/published_set_same_value_republishes_other",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["x", "x", "x"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60962bcf6301c3ba636e2ff9e8dd984e088a4be3dd608ba6ee533b7077009a57"
+}

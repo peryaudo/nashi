@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/assign_to_just",
+  "records": [
+    {
+      "key": "property",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2db22166bb1d47d72e5fe827d80670646336525b7a6c5785c6d554613c640b06"
+}

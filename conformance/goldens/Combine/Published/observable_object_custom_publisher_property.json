@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/observable_object_custom_publisher_property",
+  "records": [
+    {
+      "key": "after set",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after send",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a46fb03cf5cc544b1ddce410c841b26ee05b8d2de7e9a2e8a005fdd66a000c7c"
+}

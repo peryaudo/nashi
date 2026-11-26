@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/object_publisher_cancel_stops_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value ()", "value ()"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d93211f5b8365f7092774c97fef6e46be09113352f17298de640c1b302b8e949"
+}

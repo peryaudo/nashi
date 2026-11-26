@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/published_two_properties_independent",
+  "records": [
+    {
+      "key": "numbers",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "others",
+      "kind": "value",
+      "value": [2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2156167bd257c9ddd1383f6d371c3b2cd4300c949d0a247f9243df9221b6617"
+}

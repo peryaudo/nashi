@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/assign_to_does_not_retain_object",
+  "records": [
+    {
+      "key": "object alive",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ece7c2aacf540077e7c5357bfbacd928c1128432ce47bf1199ef69916f421c43"
+}

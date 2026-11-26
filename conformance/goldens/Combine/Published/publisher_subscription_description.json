@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/publisher_subscription_description",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "PublishedSubject"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "404c4a6155da7f27aa63f00bc05593565d4d98c15eea834b36ca634c5a1d92c1"
+}

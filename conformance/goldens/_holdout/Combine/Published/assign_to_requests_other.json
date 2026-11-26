@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/assign_to_requests_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream request unlimited", "returned from assign"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe182451d644d7f1a326c25d5c96a1ac4844ba5d6e071f48ad46709bcebd52ff"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/compile_Published_projectedValue",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "907a2284437c2194985ec3691a8c028844ab46d616e5f053c607b792373e655f"
+}

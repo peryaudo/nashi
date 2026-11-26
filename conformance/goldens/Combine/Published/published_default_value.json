@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/published_default_value",
+  "records": [
+    {
+      "key": "property",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58f601acf45d2fb6d7a9970734adc7d7d78f42449026178631ea7bd268b1ec91"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/object_publisher_subscribe_events",
+  "records": [
+    {
+      "key": "after subscribe",
+      "kind": "value",
+      "value": ["subscription"]
+    },
+    {
+      "key": "after send",
+      "kind": "value",
+      "value": ["subscription", "value ()"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7eaaf51f905360290af26d80ca0333a6bfe0e904d748b55fadaa9d11ae0235c"
+}

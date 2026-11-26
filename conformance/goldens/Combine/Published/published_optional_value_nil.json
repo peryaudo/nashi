@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/published_optional_value_nil",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["nil", "Optional(1)", "nil"]
+    },
+    {
+      "key": "property is nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3d484ea0b54c9b12b9f2242736bd31eb399801667ddb765f57d4e6f5053b9bd"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/publisher_erase_to_any_publisher",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6bff7aea01048fba7a6fe9d1981736244e3d68c506abbc973c7855a1256715dd"
+}

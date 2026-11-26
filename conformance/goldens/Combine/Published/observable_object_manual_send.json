@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/observable_object_manual_send",
+  "records": [
+    {
+      "key": "after send",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "after set",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffb9e4ca96e2ed70b956f92441a92499937df3f2a190dea5a746963839d37429"
+}

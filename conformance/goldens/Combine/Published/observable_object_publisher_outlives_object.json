@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/observable_object_publisher_outlives_object",
+  "records": [
+    {
+      "key": "after release",
+      "kind": "value",
+      "value": ["value"]
+    },
+    {
+      "key": "after send",
+      "kind": "value",
+      "value": ["value", "value"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfd4fffb63e6cdf90531efefd26e12b4883725b853c60c6f0e8c471ce3962f8c"
+}

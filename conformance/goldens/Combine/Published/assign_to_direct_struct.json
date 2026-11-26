@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/assign_to_direct_struct",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cc78a2c53bbfd24ff4ec45bd2aacdcb09b06f3a67cb7e60561872b70bf6fdbc"
+}

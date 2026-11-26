@@ -1,0 +1,22 @@
+{
+  "probe": "Combine/Published/published_array_append_in_place",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [
+        [1],
+        [1, 2],
+        [1, 2, 3]
+      ]
+    },
+    {
+      "key": "property",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b062ebb37bb35b26b5428b6916e4dcc0c4f0c7e70bd28778f6ba4f6b5b7c2575"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/assign_to_empty",
+  "records": [
+    {
+      "key": "after assign",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fea972ade8130c2164464ac1a915cff99a82d75db9f63b7998b2273e1295c00"
+}

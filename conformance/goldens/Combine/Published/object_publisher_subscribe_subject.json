@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/object_publisher_subscribe_subject",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "edeb11feb57b2af7b0d3a5d4eb92b47e16db5f4e8777e84af3555d1557d9aab1"
+}

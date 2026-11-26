@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/assign_to_returned_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream request unlimited", "returned 0", "returned 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da67d3fb2b4f64f576a80b2eee911e98504315a45160c606d1bdf7378c13578a"
+}

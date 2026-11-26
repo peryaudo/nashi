@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/observable_object_subscription_does_not_retain_object",
+  "records": [
+    {
+      "key": "object alive",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63ea585ca1c23369f9e58ce8851c2b03cb3740458377cf7f24097ad5a1506716"
+}

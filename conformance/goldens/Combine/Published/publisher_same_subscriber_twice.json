@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/publisher_same_subscriber_twice",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 1", "subscription", "value 1", "set", "value 2", "value 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6179267270eecebced3f4ffa9e363d2312de0d478d6c2e757669469f65e3d26a"
+}

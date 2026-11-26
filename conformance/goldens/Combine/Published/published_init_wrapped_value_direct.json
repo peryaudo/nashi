@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/published_init_wrapped_value_direct",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69b32760a236ccf61ccdb144f194ffcfbb2c956e0e692a484a52155b42a3977e"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Published/object_publisher_subscription_playground_description",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "ObservableObjectPublisher"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b274c4390c34ef622968924195bd686e0c51c3165597d15a7ec310620f3dd8e7"
+}

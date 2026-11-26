@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/object_publisher_subscription_description",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "ObservableObjectPublisher"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e78254ad323d1b13b8363eafc372952f53802f8c35d375240ec0178fafdfcd41"
+}

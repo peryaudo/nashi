@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/published_struct_modify_in_place",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["received 1 2, property 1 2", "received 3 2, property 1 2"]
+    },
+    {
+      "key": "property",
+      "kind": "value",
+      "value": "3 2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20c6b91978826154936b912113a2d5735dc959aaa7645beb52efd428b46f3b69"
+}

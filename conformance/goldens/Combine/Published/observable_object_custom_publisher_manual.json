@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/observable_object_custom_publisher_manual",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "same object",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13000db7864508a2449e9cd3e2384045c1cfd0c64887e3892b725c3a1b0bfc79"
+}

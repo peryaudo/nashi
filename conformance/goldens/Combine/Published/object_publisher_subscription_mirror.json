@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Published/object_publisher_subscription_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["downstream"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26af6f45177f3565f5f0b2060f8cfa5494dc7d6b13540abd3639a7315c84921c"
+}

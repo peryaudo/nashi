@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/publisher_independent_demands",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["subscription", "value 1"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["subscription", "value 1", "value 2", "value 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "625431b3837adbc50d7cee03e97873d7021ddb0b01bfbdcde9b9c980fd8d8a57"
+}

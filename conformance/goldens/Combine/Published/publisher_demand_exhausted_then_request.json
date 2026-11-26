@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Published/publisher_demand_exhausted_then_request",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 1", "request", "value 3"]
+    },
+    {
+      "key": "after one more set",
+      "kind": "value",
+      "value": ["subscription", "value 1", "request", "value 3", "value 4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3de350ea3f41ee28147656a50a8294ba928df4303b0d9da0ef53ad1ccf9de46c"
+}

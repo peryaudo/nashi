@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/observable_object_emits_before_change",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["will change, property 1", "after, property 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0998656fa767ed62d9832e1daa1448454a5b25dd59b326b8dd07ae572bb32cae"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Published/assign_to_between_properties_release",
+  "records": [
+    {
+      "key": "object alive",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa91bbfe85d094aaed161678600a3403036ff5c4f78008cd2f8a32a557cfb09f"
+}
