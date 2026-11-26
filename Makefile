@@ -32,6 +32,7 @@ lint:
 	python3 oracle/OracleHost/pytests/test_run.py
 	python3 toolchain/tests/test_fetch.py
 	python3 toolchain/tests/test_build.py
+	python3 toolchain/acceptance/runner-tests/test_run.py
 	@for f in tools/* harness/* .claude/hooks/*; do \
 		[ -f "$$f" ] || continue; \
 		if head -1 "$$f" | grep -q '^#!' && [ ! -x "$$f" ]; then echo "lint: $$f has a shebang but is not executable"; exit 1; fi; \

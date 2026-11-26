@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Tests of toolchain/acceptance/run. `make check` does not run them yet: the Makefile has no line for this file.
+"""Tests of toolchain/acceptance/run. `make check` runs them: the `lint` target of the Makefile has a line for this file.
 
-No compiler runs here. The toolchain is a stand-in: a directory whose usr/bin/swiftc and
-usr/bin/clang are the script STAND_IN below. It records every command line it gets, checks that
-the files it is given exist, and "builds" by copying the program the test prepared for the module,
-so each test decides what the built program prints and how it ends. The runner is always driven
-as a process, through its command line, against README.md beside it.
+Except in OfficialToolchain no compiler runs. The toolchain is a stand-in: a directory whose
+usr/bin/swiftc and usr/bin/clang are the script STAND_IN below. It records every command line it
+gets, checks that the files it is given exist, and "builds" by copying the program the test
+prepared for the module, so each test decides what the built program prints and how it ends. The
+runner is always driven as a process, through its command line, against README.md beside it.
+
+OfficialToolchain gives the runner the pinned official Swift toolchain (toolchain/SWIFT_VERSION,
+where harness/env.sh looks for it) and judges test 5 alone, which imports nothing: its
+expected.txt is what a real build of its sources prints. The verdicts of tests 1-4 with that
+toolchain are not judged here; their expected files are predictions until Nashi's toolchain exists.
 """
 import json
 import os
@@ -278,6 +283,94 @@ class RealSuite(RunnerCase):
                     self.assertEqual(f.readline(), "// SPDX-License-Identifier: Apache-2.0\n", name)
                 checked += 1
         self.assertEqual(checked, 12)
+
+
+class OfficialToolchain(RunnerCase):
+    """Test 5 of the repository, built and run by the runner with the pinned official toolchain."""
+
+    BUILD_TIMEOUT = 900
+
+    def setUp(self):
+        super().setUp()
+        with open(os.path.join(os.path.dirname(SUITE), "SWIFT_VERSION"), encoding="utf-8") as f:
+            self.version = f.read().strip()
+        self.assertRegex(self.version, r"\A[0-9]+(\.[0-9]+)+\Z")
+        home = os.environ.get("NASHI_TOOLCHAIN_DIR") or os.path.join(os.path.expanduser("~"), ".local", "toolchains")
+        self.official = os.path.join(home, "swift-%s-RELEASE-ubuntu24.04-%s" % (self.version, os.uname().machine))
+        self.swiftc = os.path.join(self.official, "usr", "bin", "swiftc")
+        self.assertTrue(os.path.isfile(self.swiftc) and os.access(self.swiftc, os.X_OK),
+                        "the pinned official toolchain is not installed: no executable %s" % self.swiftc)
+
+    def run_official(self, *args):
+        code, lines, err = self.run_runner("--toolchain", self.official, *args, timeout=self.BUILD_TIMEOUT)
+        self.assertNotIn("Traceback", err)
+        return code, self.verdicts(lines), err
+
+    def copy_of_the_suite(self):
+        """A copy of the repository's suite in which a test may change test 5; returns the directory of test 5."""
+        with open(os.path.join(SUITE, "tests.json"), encoding="utf-8") as f:
+            manifest = json.load(f)
+        os.mkdir(self.suite)
+        shutil.copyfile(os.path.join(SUITE, "tests.json"), os.path.join(self.suite, "tests.json"))
+        for test in manifest["tests"]:
+            os.mkdir(os.path.join(self.suite, test["dir"]))
+            for name in test["swift"] + test.get("objc", []) + test.get("headers", []) + [test["expected"]]:
+                shutil.copyfile(os.path.join(SUITE, test["dir"], name), os.path.join(self.suite, test["dir"], name))
+        return os.path.join(self.suite, manifest["tests"][4]["dir"])
+
+    def test_the_compiler_is_the_pinned_release(self):
+        result = subprocess.run([self.swiftc, "--version"], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                stderr=subprocess.PIPE, timeout=120)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertRegex(result.stdout.decode("utf-8", errors="replace"),
+                         r"Swift version %s \(swift-%s-RELEASE\)" % (re.escape(self.version), re.escape(self.version)))
+
+    def test_test_5_builds_and_prints_its_expected_file(self):
+        code, verdicts, err = self.run_official()
+        self.assertEqual(verdicts[5], "pass", err)
+        self.assertIn(code, (0, 1), err)
+        self.assertNotIn("5 combine-piece", err)
+
+    def test_the_copy_of_the_suite_passes_test_5_unchanged(self):
+        self.copy_of_the_suite()
+        _, verdicts, err = self.run_official("--suite", self.suite)
+        self.assertEqual(verdicts[5], "pass", err)
+
+    def test_another_expected_file_fails_the_real_build_of_test_5(self):
+        expected = os.path.join(self.copy_of_the_suite(), "expected.txt")
+        with open(expected, encoding="utf-8") as f:
+            lines = f.read().splitlines(keepends=True)
+        self.assertEqual(lines[-1], "14 checks, 0 failed\n")
+        changes = {"a failed check": lines[:-1] + ["14 checks, 1 failed\n"], "the first line removed": lines[1:],
+                   "one line more": lines + ["ok one check more\n"]}
+        for name, changed in changes.items():
+            with self.subTest(changed=name):
+                self.write(expected, "".join(changed))
+                code, verdicts, err = self.run_official("--suite", self.suite)
+                self.assertEqual(code, 1, err)
+                self.assertTrue(verdicts[5].startswith("fail: "), verdicts)
+                self.assertIn("differs from expected.txt", verdicts[5])
+
+    def test_a_source_of_test_5_that_does_not_compile_fails_it(self):
+        directory = self.copy_of_the_suite()
+        with open(os.path.join(directory, "MiniCombine.swift"), "a", encoding="utf-8") as f:
+            f.write("let notAnInteger: Int = \"text\"\n")
+        code, verdicts, err = self.run_official("--suite", self.suite)
+        self.assertEqual(code, 1, err)
+        self.assertTrue(verdicts[5].startswith("fail: swiftc exited with status 1"), verdicts)
+        self.assertIn("MiniCombine.swift", verdicts[5])
+        self.assertIn("error:", verdicts[5])
+
+
+class Wiring(unittest.TestCase):
+    def test_make_check_runs_this_file(self):
+        root = os.path.dirname(os.path.dirname(SUITE))
+        for target in ("lint", "check"):
+            with self.subTest(target=target):
+                result = subprocess.run(["make", "--no-print-directory", "-n", target], cwd=root, stdin=subprocess.DEVNULL,
+                                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn("python3 toolchain/acceptance/runner-tests/test_run.py", result.stdout.decode("utf-8").splitlines())
 
 
 class Verdicts(RunnerCase):
