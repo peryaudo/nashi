@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // The demand a type-erased subscriber without a value closure returns.
-// The public set observes the same behavior with other inputs in any_closure_no_value_closure_demand.
+// The public set observes the same behavior with other inputs in any_closure_no_value_closure_demand_with_others.
 import Combine
 import ProbeKit
 

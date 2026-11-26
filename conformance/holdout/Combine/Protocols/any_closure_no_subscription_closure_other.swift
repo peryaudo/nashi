@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Whether a type-erased subscriber without a subscription closure requests from or cancels the subscription.
-// The public set observes the same behavior with other inputs in any_closure_no_subscription_closure.
+// The public set observes the same behavior with other inputs in any_closure_no_subscription_closure_with_others.
 import Combine
 import ProbeKit
 
