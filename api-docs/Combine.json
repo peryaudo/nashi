@@ -1865,6 +1865,1382 @@
       "url": "https://developer.apple.com/documentation/combine/subscriptions/empty",
       "area": "Combine/Protocols",
       "compileProbe": "Combine/Protocols/compile_Subscriptions_empty"
+    },
+    {
+      "name": "Subscribers.Sink",
+      "kind": "class",
+      "declaration": "final class Sink<Input, Failure> where Failure : Error",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/sink",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_type_Sink"
+    },
+    {
+      "name": "Subscribers.Sink.init(receiveCompletion:receiveValue:)",
+      "kind": "init",
+      "declaration": "init(receiveCompletion: @escaping (Subscribers.Completion<Failure>) -> Void, receiveValue: @escaping (Input) -> Void)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/sink/init(receivecompletion:receivevalue:)",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Sink_init"
+    },
+    {
+      "name": "Subscribers.Sink.receiveValue",
+      "kind": "property",
+      "declaration": "final var receiveValue: (Input) -> Void { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/sink/receivevalue",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Sink_receiveValue"
+    },
+    {
+      "name": "Subscribers.Sink.receiveCompletion",
+      "kind": "property",
+      "declaration": "final var receiveCompletion: (Subscribers.Completion<Failure>) -> Void { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/sink/receivecompletion",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Sink_receiveCompletion"
+    },
+    {
+      "name": "Subscribers.Sink:Subscriber",
+      "kind": "conformance",
+      "declaration": "extension Subscribers.Sink : Subscriber",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/sink",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_conformances_Sink"
+    },
+    {
+      "name": "Subscribers.Sink:Cancellable",
+      "kind": "conformance",
+      "declaration": "extension Subscribers.Sink : Cancellable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/sink",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_conformances_Sink"
+    },
+    {
+      "name": "Subscribers.Sink:CustomCombineIdentifierConvertible",
+      "kind": "conformance",
+      "declaration": "extension Subscribers.Sink : CustomCombineIdentifierConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/sink",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_conformances_Sink"
+    },
+    {
+      "name": "Subscribers.Sink:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension Subscribers.Sink : CustomStringConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/sink",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_conformances_Sink"
+    },
+    {
+      "name": "Subscribers.Sink:CustomReflectable",
+      "kind": "conformance",
+      "declaration": "extension Subscribers.Sink : CustomReflectable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/sink",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_conformances_Sink"
+    },
+    {
+      "name": "Subscribers.Sink:CustomPlaygroundDisplayConvertible",
+      "kind": "conformance",
+      "declaration": "extension Subscribers.Sink : CustomPlaygroundDisplayConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/sink",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_conformances_Sink"
+    },
+    {
+      "name": "Subscribers.Sink.receive(subscription:)",
+      "kind": "method",
+      "declaration": "final func receive(subscription: any Subscription)",
+      "requirementOf": "Subscriber",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscriber/receive(subscription:)",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Sink_requirements"
+    },
+    {
+      "name": "Subscribers.Sink.receive(_:)",
+      "kind": "method",
+      "declaration": "final func receive(_ value: Input) -> Subscribers.Demand",
+      "requirementOf": "Subscriber",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscriber/receive(_:)",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Sink_requirements"
+    },
+    {
+      "name": "Subscribers.Sink.receive(completion:)",
+      "kind": "method",
+      "declaration": "final func receive(completion: Subscribers.Completion<Failure>)",
+      "requirementOf": "Subscriber",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscriber/receive(completion:)",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Sink_requirements"
+    },
+    {
+      "name": "Subscribers.Sink.cancel()",
+      "kind": "method",
+      "declaration": "final func cancel()",
+      "requirementOf": "Cancellable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/cancellable/cancel()",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Sink_requirements"
+    },
+    {
+      "name": "Subscribers.Sink.description",
+      "kind": "property",
+      "declaration": "final var description: String { get }",
+      "requirementOf": "CustomStringConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customstringconvertible/description",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Sink_requirements"
+    },
+    {
+      "name": "Subscribers.Sink.customMirror",
+      "kind": "property",
+      "declaration": "final var customMirror: Mirror { get }",
+      "requirementOf": "CustomReflectable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customreflectable/custommirror",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Sink_requirements"
+    },
+    {
+      "name": "Subscribers.Sink.playgroundDescription",
+      "kind": "property",
+      "declaration": "final var playgroundDescription: Any { get }",
+      "requirementOf": "CustomPlaygroundDisplayConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customplaygrounddisplayconvertible/playgrounddescription",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Sink_requirements"
+    },
+    {
+      "name": "Subscribers.Assign",
+      "kind": "class",
+      "declaration": "final class Assign<Root, Input>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/assign",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_type_Assign"
+    },
+    {
+      "name": "Subscribers.Assign.init(object:keyPath:)",
+      "kind": "init",
+      "declaration": "init(object: Root, keyPath: ReferenceWritableKeyPath<Root, Input>)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/assign/init(object:keypath:)",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Assign_init"
+    },
+    {
+      "name": "Subscribers.Assign.object",
+      "kind": "property",
+      "declaration": "final var object: Root? { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/assign/object",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Assign_object"
+    },
+    {
+      "name": "Subscribers.Assign.keyPath",
+      "kind": "property",
+      "declaration": "final let keyPath: ReferenceWritableKeyPath<Root, Input>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/assign/keypath",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Assign_keyPath"
+    },
+    {
+      "name": "Subscribers.Assign.receive(_:)",
+      "kind": "method",
+      "declaration": "final func receive(_ value: Input) -> Subscribers.Demand",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/assign/receive(_:)",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Assign_receive_input"
+    },
+    {
+      "name": "Subscribers.Assign.receive(subscription:)",
+      "kind": "method",
+      "declaration": "final func receive(subscription: any Subscription)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/assign/receive(subscription:)",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Assign_receive_subscription"
+    },
+    {
+      "name": "Subscribers.Assign.receive(completion:)",
+      "kind": "method",
+      "declaration": "final func receive(completion: Subscribers.Completion<Never>)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/assign/receive(completion:)",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Assign_receive_completion"
+    },
+    {
+      "name": "Subscribers.Assign.cancel()",
+      "kind": "method",
+      "declaration": "final func cancel()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/assign/cancel()",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Assign_cancel"
+    },
+    {
+      "name": "Subscribers.Assign.description",
+      "kind": "property",
+      "declaration": "final var description: String { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/assign/description",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Assign_description"
+    },
+    {
+      "name": "Subscribers.Assign.customMirror",
+      "kind": "property",
+      "declaration": "final var customMirror: Mirror { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/assign/custommirror",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Assign_customMirror"
+    },
+    {
+      "name": "Subscribers.Assign.playgroundDescription",
+      "kind": "property",
+      "declaration": "final var playgroundDescription: Any { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/assign/playgrounddescription",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Assign_playgroundDescription"
+    },
+    {
+      "name": "Subscribers.Assign:Subscriber",
+      "kind": "conformance",
+      "declaration": "extension Subscribers.Assign : Subscriber",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/assign",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_conformances_Assign"
+    },
+    {
+      "name": "Subscribers.Assign:Cancellable",
+      "kind": "conformance",
+      "declaration": "extension Subscribers.Assign : Cancellable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/assign",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_conformances_Assign"
+    },
+    {
+      "name": "Subscribers.Assign:CustomCombineIdentifierConvertible",
+      "kind": "conformance",
+      "declaration": "extension Subscribers.Assign : CustomCombineIdentifierConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/assign",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_conformances_Assign"
+    },
+    {
+      "name": "Subscribers.Assign:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension Subscribers.Assign : CustomStringConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/assign",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_conformances_Assign"
+    },
+    {
+      "name": "Subscribers.Assign:CustomReflectable",
+      "kind": "conformance",
+      "declaration": "extension Subscribers.Assign : CustomReflectable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/assign",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_conformances_Assign"
+    },
+    {
+      "name": "Subscribers.Assign:CustomPlaygroundDisplayConvertible",
+      "kind": "conformance",
+      "declaration": "extension Subscribers.Assign : CustomPlaygroundDisplayConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscribers/assign",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_conformances_Assign"
+    },
+    {
+      "name": "Subscribers.Assign.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Never",
+      "requirementOf": "Subscriber",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/subscriber/failure",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_conformances_Assign"
+    },
+    {
+      "name": "AnyCancellable",
+      "kind": "class",
+      "declaration": "final class AnyCancellable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/anycancellable",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_type_AnyCancellable"
+    },
+    {
+      "name": "AnyCancellable.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ cancel: @escaping () -> Void)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/anycancellable/init(_:)-3icn3",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_AnyCancellable_init_closure"
+    },
+    {
+      "name": "AnyCancellable.init(_:)",
+      "kind": "init",
+      "declaration": "init<C>(_ canceller: C)",
+      "where": "C : Cancellable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/anycancellable/init(_:)-48fh3",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_AnyCancellable_init_cancellable"
+    },
+    {
+      "name": "AnyCancellable.store(in:)",
+      "kind": "method",
+      "declaration": "final func store<C>(in collection: inout C)",
+      "where": "C : RangeReplaceableCollection, C.Element == AnyCancellable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/anycancellable/store(in:)-6cr9i",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_AnyCancellable_store_collection"
+    },
+    {
+      "name": "AnyCancellable.store(in:)",
+      "kind": "method",
+      "declaration": "final func store(in set: inout Set<AnyCancellable>)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/anycancellable/store(in:)-3hyxs",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_AnyCancellable_store_set"
+    },
+    {
+      "name": "AnyCancellable.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: AnyCancellable, rhs: AnyCancellable) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/anycancellable/==(_:_:)",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_AnyCancellable_equal"
+    },
+    {
+      "name": "AnyCancellable:Cancellable",
+      "kind": "conformance",
+      "declaration": "extension AnyCancellable : Cancellable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/anycancellable",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_conformances_AnyCancellable"
+    },
+    {
+      "name": "AnyCancellable:Equatable",
+      "kind": "conformance",
+      "declaration": "extension AnyCancellable : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/anycancellable",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_conformances_AnyCancellable"
+    },
+    {
+      "name": "AnyCancellable:Hashable",
+      "kind": "conformance",
+      "declaration": "extension AnyCancellable : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/anycancellable",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_conformances_AnyCancellable"
+    },
+    {
+      "name": "AnyCancellable.cancel()",
+      "kind": "method",
+      "declaration": "final func cancel()",
+      "requirementOf": "Cancellable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/cancellable/cancel()",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_conformances_AnyCancellable"
+    },
+    {
+      "name": "AnyCancellable.hash(into:)",
+      "kind": "method",
+      "declaration": "final func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_conformances_AnyCancellable"
+    },
+    {
+      "name": "Cancellable.store(in:)",
+      "kind": "method",
+      "declaration": "func store<C>(in collection: inout C)",
+      "where": "C : RangeReplaceableCollection, C.Element == AnyCancellable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/cancellable/store(in:)-35vnt",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Cancellable_store_collection"
+    },
+    {
+      "name": "Cancellable.store(in:)",
+      "kind": "method",
+      "declaration": "func store(in set: inout Set<AnyCancellable>)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/cancellable/store(in:)-95sfl",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Cancellable_store_set"
+    },
+    {
+      "name": "Just",
+      "kind": "struct",
+      "declaration": "struct Just<Output>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/just",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_type_Just"
+    },
+    {
+      "name": "Just.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ output: Output)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/just/init(_:)",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Just_init"
+    },
+    {
+      "name": "Just.output",
+      "kind": "property",
+      "declaration": "let output: Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/just/output",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Just_output"
+    },
+    {
+      "name": "Just.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Just<Output>, rhs: Just<Output>) -> Bool",
+      "where": "Output : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/just/==(_:_:)",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Just_equal"
+    },
+    {
+      "name": "Just:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Just : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/just",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_conformances_Just"
+    },
+    {
+      "name": "Just:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Just : Equatable",
+      "where": "Output : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/just",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_conformances_Just"
+    },
+    {
+      "name": "Just.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Never",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/failure",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_conformances_Just"
+    },
+    {
+      "name": "Just.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "Output == S.Input, S : Subscriber, S.Failure == Never",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_conformances_Just"
+    },
+    {
+      "name": "Empty",
+      "kind": "struct",
+      "declaration": "struct Empty<Output, Failure> where Failure : Error",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/empty",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_type_Empty"
+    },
+    {
+      "name": "Empty.init(completeImmediately:)",
+      "kind": "init",
+      "declaration": "init(completeImmediately: Bool = true)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/empty/init(completeimmediately:)",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Empty_init"
+    },
+    {
+      "name": "Empty.init(completeImmediately:outputType:failureType:)",
+      "kind": "init",
+      "declaration": "init(completeImmediately: Bool = true, outputType: Output.Type, failureType: Failure.Type)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/empty/init(completeimmediately:outputtype:failuretype:)",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Empty_init_types"
+    },
+    {
+      "name": "Empty.completeImmediately",
+      "kind": "property",
+      "declaration": "let completeImmediately: Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/empty/completeimmediately",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Empty_completeImmediately"
+    },
+    {
+      "name": "Empty.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Empty<Output, Failure>, rhs: Empty<Output, Failure>) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/empty/==(_:_:)",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Empty_equal"
+    },
+    {
+      "name": "Empty:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Empty : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/empty",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_conformances_Empty"
+    },
+    {
+      "name": "Empty:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Empty : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/empty",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_conformances_Empty"
+    },
+    {
+      "name": "Empty.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "Output == S.Input, Failure == S.Failure, S : Subscriber",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_conformances_Empty"
+    },
+    {
+      "name": "Fail",
+      "kind": "struct",
+      "declaration": "struct Fail<Output, Failure> where Failure : Error",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/fail",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_type_Fail"
+    },
+    {
+      "name": "Fail.init(error:)",
+      "kind": "init",
+      "declaration": "init(error: Failure)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/fail/init(error:)",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Fail_init_error"
+    },
+    {
+      "name": "Fail.init(outputType:failure:)",
+      "kind": "init",
+      "declaration": "init(outputType: Output.Type, failure: Failure)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/fail/init(outputtype:failure:)",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Fail_init_output_type"
+    },
+    {
+      "name": "Fail.error",
+      "kind": "property",
+      "declaration": "let error: Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/fail/error",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Fail_error"
+    },
+    {
+      "name": "Fail.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Fail<Output, Failure>, rhs: Fail<Output, Failure>) -> Bool",
+      "where": "Failure : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/fail/==(_:_:)",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Fail_equal"
+    },
+    {
+      "name": "Fail:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Fail : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/fail",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_conformances_Fail"
+    },
+    {
+      "name": "Fail:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Fail : Equatable",
+      "where": "Failure : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/fail",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_conformances_Fail"
+    },
+    {
+      "name": "Fail.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "Output == S.Input, Failure == S.Failure, S : Subscriber",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_conformances_Fail"
+    },
+    {
+      "name": "Publisher.sink(receiveCompletion:receiveValue:)",
+      "kind": "method",
+      "declaration": "func sink(receiveCompletion: @escaping (Subscribers.Completion<Self.Failure>) -> Void, receiveValue: @escaping (Self.Output) -> Void) -> AnyCancellable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/sink(receivecompletion:receivevalue:)",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Publisher_sink_completion_value"
+    },
+    {
+      "name": "Publisher.sink(receiveValue:)",
+      "kind": "method",
+      "declaration": "func sink(receiveValue: @escaping (Self.Output) -> Void) -> AnyCancellable",
+      "where": "Self.Failure == Never",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/sink(receivevalue:)",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Publisher_sink_value"
+    },
+    {
+      "name": "Publisher.assign(to:on:)",
+      "kind": "method",
+      "declaration": "func assign<Root>(to keyPath: ReferenceWritableKeyPath<Root, Self.Output>, on object: Root) -> AnyCancellable",
+      "where": "Self.Failure == Never",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/assign(to:on:)",
+      "area": "Combine/Sink",
+      "compileProbe": "Combine/Sink/compile_Publisher_assign"
     }
   ]
 }
