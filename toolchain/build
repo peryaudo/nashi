@@ -33,11 +33,13 @@ pinned commit, the name and SHA-256 of every patch, and the commit the series en
 - no copy: it is made;
 - a copy whose record is the series at hand, at that commit and without a changed or untracked
   file: it is used as it is, so the build continues where it was;
-- a copy with another record or none (the series changed, or an earlier start was cut off): it is
-  taken back to the pinned commit and the series is applied again; files the change does not
-  touch keep their times, so only what depends on them is built again;
-- a copy with a changed or untracked file, one whose commit is not the recorded one, one that
-  lacks the pinned commit, or a path that is no directory: refused, and left as it is.
+- a copy at the commit its record names, when the record is of another series or pin (the series
+  changed), and a copy without a record (an earlier start was cut off): it is taken back to the
+  pinned commit and the series is applied again; files the change does not touch keep their
+  times, so only what depends on them is built again;
+- a copy with a changed or untracked file, one whose commit is not the one its record names,
+  whatever series the record is of, one that lacks the pinned commit, or a path that is no
+  directory: refused, and left as it is.
 
 A patch that does not apply is a refusal that names it; the copy is then left at the last patch
 that applied, without a record. A build tree of swift that was configured from another source
@@ -403,6 +405,23 @@ def check_mail(path, content, number, count):
         raise Failed("%s: the message says nothing after its subject; it must say what the one change is for" % path)
 
 
+def renumbered(content, count):
+    """The bytes of the patch `content` as `git format-patch` writes it in a series of `count` patches.
+
+    Only the subject differs: `[PATCH]` for a series of one, else `[PATCH n/count]` with n padded
+    with zeros to the width of count. A longer series therefore holds the patches of a shorter
+    one under other digests, and this says which.
+    """
+    head, mark, rest = content.partition(b"\n\n")
+    subject = PATCH_SUBJECT.search(head)
+    if subject is None:
+        raise Failed("the patch has no subject `[PATCH n/m] ...`")
+    number = int(subject.group(1)) if subject.group(1) else 1
+    tag = "[PATCH]" if count == 1 else "[PATCH %0*d/%d]" % (len(str(count)), number, count)
+    start = subject.start() + len(b"Subject: ")
+    return head[:start] + tag.encode() + head[head.index(b"]", start) + 1:] + mark + rest
+
+
 def git(where, *args, check=True):
     """Run git in the directory `where`, apart from the user's configuration; the finished process."""
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
@@ -438,13 +457,13 @@ def copy_path(root, repository):
 
 
 def read_record(path):
-    """The record of a copy, or None when there is none that can be read as one."""
+    """The record of a copy, or None when there is none that can be read as one and names a commit."""
     try:
         with os.fdopen(open_regular(path, os.O_RDONLY), "rb") as f:
             record = json.loads(f.read(PATCH_BYTES).decode("utf-8"))
     except (OSError, ValueError, Failed):
         return None
-    return record if isinstance(record, dict) else None
+    return record if isinstance(record, dict) and isinstance(record.get("head"), str) else None
 
 
 def write_json(path, value):
@@ -482,10 +501,10 @@ def prepare_copy(root, repository, patches):
         raise Failed("%s has %d changed or untracked path%s that the patch series did not make (%s); undo them or "
                      "move the directory away" % (copy, len(dirty), "" if len(dirty) == 1 else "s",
                                                   dirty[0].decode("utf-8", "replace").strip()))
+    if record is not None and record.get("head") != head:
+        raise Failed("%s is at commit %s, not at %s where its patch series ends; move the directory away"
+                     % (copy, head, record.get("head")))
     if record is not None and {key: record.get(key) for key in wanted} == wanted:
-        if record.get("head") != head:
-            raise Failed("%s is at commit %s, not at %s where its patch series ends; move the directory away"
-                         % (copy, head, record.get("head")))
         return record
     if git(copy, "cat-file", "-e", base + "^{commit}", check=False).returncode != 0:
         raise Failed("%s was made from another pin and lacks commit %s; move the directory away" % (copy, base))

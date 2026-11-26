@@ -158,6 +158,8 @@ def load_tool():
 
 
 TOOL_MODULE = load_tool()
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import test_target  # noqa: E402
 TREE_BYTES = TOOL_MODULE.TREE_BYTES
 
 
@@ -1063,15 +1065,17 @@ class Patches(Case):
                         commit: lambda: real_git("log", "-1", "--format=%s", cwd=self.copy)}[change]
                 self.assertRegex(kept(), "by.hand")
                 self.assertEqual(real_git("rev-parse", "HEAD", cwd=self.copy), head)
-                if change is not commit:
-                    # Nor is a changed copy taken back when the series changes as well.
-                    self.use(*self.pool["solo"])
-                    self.assertIn("that the patch series did not make", self.refused())
-                    self.assertNotIn("solo", self.readme())
+                # Nor is a changed copy taken back when the series changes as well.
+                self.use(*self.pool["solo"])
+                self.assertIn(message, self.refused())
+                self.assertNotIn("solo", self.readme())
+                self.assertRegex(kept(), "by.hand")
+                self.assertEqual(real_git("rev-parse", "HEAD", cwd=self.copy), head)
+                self.assertEqual([p["name"] for p in self.record()["patches"]], [os.path.basename(p) for p in self.pool["two"]])
 
     def test_a_copy_without_its_record_is_made_again_from_the_pinned_commit(self):
         self.assertEqual(self.run_to_end()[0], 0)
-        for damage in ("removed", "garbage", "a list", "another base"):
+        for damage in ("removed", "garbage", "a list", "another base", "no commit"):
             with self.subTest(damage=damage):
                 stamp = os.path.join(self.copy, ".git", "nashi-series.json")
                 record = self.record()
@@ -1079,7 +1083,7 @@ class Patches(Case):
                     os.unlink(stamp)
                 else:
                     with open(stamp, "w") as f:
-                        f.write({"garbage": "{", "a list": "[]",
+                        f.write({"garbage": "{", "a list": "[]", "no commit": json.dumps(dict(record, head=None)),
                                  "another base": json.dumps(dict(record, base="0" * 40))}[damage])
                 self.assertEqual(self.run_to_end()[0], 0)
                 self.assertEqual(self.record(), record)
@@ -1379,11 +1383,90 @@ class Patches(Case):
             self.assertEqual(os.path.dirname(path), os.path.join(ROOT, "toolchain", "patches", "swift"))
             self.assertEqual(digest, self.digest(path))
 
+    # Which compilers test_target.py tries: those built from a series that begins with the tree's.
+
+    def built(self, series):
+        """Build from the series `series` of the pool; (the record of the compiler, its path)."""
+        self.use(*self.pool[series])
+        self.assertEqual(self.run_to_end()[0], 0)
+        with open(os.path.join(self.build, "nashi-built.json")) as f:
+            return json.load(f), TOOL_MODULE.compiler_path(self.build)
+
+    def unusable(self, built, swiftc, series, pin=None):
+        return test_target.unusable(TOOL_MODULE, built, swiftc, pin or self.record_base(), os.path.dirname(self.use(*self.pool[series])))
+
+    def test_a_compiler_built_from_the_series_of_the_tree_is_tried(self):
+        for series in ("two", "three", "solo"):
+            with self.subTest(series=series):
+                self.assertIsNone(self.unusable(*self.built(series), series))
+
+    def test_a_compiler_built_from_a_longer_series_that_begins_with_the_trees_is_tried(self):
+        built, swiftc = self.built("three")
+        self.assertEqual(len(built["sources"]["swift"]["patches"]), 3)
+        self.assertNotEqual(self.digest(self.pool["two"][0]), self.digest(self.pool["three"][0]))
+        self.assertIsNone(self.unusable(built, swiftc, "two"))
+
+    def test_a_compiler_built_from_a_shorter_or_another_series_is_not_tried(self):
+        built, swiftc = self.built("two")
+        self.assertIn("does not begin with the series of this tree", self.unusable(built, swiftc, "three"))
+        self.assertIn("does not begin with the series of this tree", self.unusable(built, swiftc, "solo"))
+        built, swiftc = self.built("solo")
+        self.assertIn("does not begin with the series of this tree", self.unusable(built, swiftc, "two"))
+        # The same names in the same places, and another change in the first of them.
+        with open(self.pool["solo"][0]) as f:
+            text = f.read().replace("Subject: [PATCH] ", "Subject: [PATCH 1/3] ")
+        built, swiftc = self.built("three")
+        swift = self.use(*self.pool["three"])
+        with open(os.path.join(swift, os.path.basename(self.pool["three"][0])), "w") as f:
+            f.write(text)
+        self.assertIn("does not begin with the series of this tree",
+                      test_target.unusable(TOOL_MODULE, built, swiftc, self.record_base(), os.path.dirname(swift)))
+
+    def test_a_record_of_another_pin_compiler_or_schema_is_not_tried(self):
+        built, swiftc = self.built("two")
+        self.assertIsNone(self.unusable(built, swiftc, "two"))
+        self.assertIn("and the pin is " + "0" * 40, self.unusable(built, swiftc, "two", pin="0" * 40))
+        self.assertIn("is not the record of", self.unusable(built, swiftc + "x", "two"))
+        self.assertIn("is not the record of", self.unusable(dict(built, schema=2), swiftc, "two"))
+        self.assertIn("is not the record of", self.unusable([], swiftc, "two"))
+
+    def test_renumbered_gives_the_bytes_git_writes_for_a_series_of_that_length(self):
+        work = os.path.join(self.dir, "ten")
+        real_git("clone", "-q", os.path.join(self.root, "swift"), work)
+        for number in range(1, 11):
+            with open(os.path.join(work, "README"), "a") as f:
+                f.write("line %d\n" % number)
+            real_git("commit", "-q", "-m", "fixture: add line %d\n\nThe one purpose of this change." % number, "--", "README", cwd=work)
+        files = {}
+        for count in (1, 2, 10):
+            out = os.path.join(self.dir, "ten-%d" % count)
+            real_git("format-patch", "-q", "--zero-commit", "--no-signature", "-o", out, "HEAD~10..HEAD~%d" % (10 - count), cwd=work)
+            files[count] = []
+            for name in sorted(os.listdir(out)):
+                with open(os.path.join(out, name), "rb") as f:
+                    files[count].append((name, f.read()))
+            self.assertEqual(len(files[count]), count)
+        self.assertIn(b"Subject: [PATCH] fixture", files[1][0][1])
+        self.assertIn(b"Subject: [PATCH 01/10] fixture", files[10][0][1])
+        for short in (1, 2, 10):
+            for long in (1, 2, 10):
+                for index in range(min(short, long)):
+                    with self.subTest(short=short, long=long, index=index):
+                        self.assertEqual(files[short][index][0], files[long][index][0])
+                        self.assertEqual(TOOL_MODULE.renumbered(files[short][index][1], long), files[long][index][1])
+        with self.assertRaises(TOOL_MODULE.Failed):
+            TOOL_MODULE.renumbered(b"From x\n\nno subject\n", 2)
+
+    def test_the_real_series_is_what_renumbered_gives_for_its_own_length(self):
+        series = TOOL_MODULE.series(os.path.join(ROOT, "toolchain", "patches"))["swift"]
+        for name, path, digest in series:
+            with open(path, "rb") as f:
+                content = f.read()
+            self.assertEqual(TOOL_MODULE.renumbered(content, len(series)), content, name)
+
 
 def load_tests(loader, tests, pattern):
     """`make check` runs this file: the tests of the compiler's target come with it."""
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import test_target
     tests.addTests(loader.loadTestsFromModule(test_target))
     return tests
 
