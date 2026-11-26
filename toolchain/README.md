@@ -11,10 +11,10 @@ tree of the fork are never in git and never inside a worktree. They lie in `$NAS
 | `PINS.json` | Every source repository of that release, with URL, tag and commit. |
 | `fetch` | Checks the pinned repositories out, and verifies a checkout. |
 | `patches/<repository>/` | The patch series of the fork: `git format-patch` files, applied in order by `build`. |
-| `build` | Applies the series to a copy of the checkout and builds swiftc and the standard library from it, as a background job. |
+| `build` | Applies the series to a copy of the checkout and builds swiftc and the standard library from it, as a background job; keeps the compiler of the last job that ended with status 0. |
 | `tests/test_fetch.py` | Tests of `fetch` and `PINS.json`; `make check` runs them. |
 | `tests/test_build.py` | Tests of `build`, with a stand-in for the compiler build; `make check` runs them, and through this file `tests/test_target.py`. |
-| `tests/test_target.py` | Tests of the target, with the compiler that `build` left; sources for them in `tests/target/`. |
+| `tests/test_target.py` | Tests of the target, with the compiler that `build` kept of the last good build; sources for them in `tests/target/`. |
 
 ## The pins
 
@@ -94,21 +94,23 @@ compile for the target yet), the Objective-C metadata the compiler emits for ELF
 is false for the target, although the oracle is a simulator: nothing in PROMPT.md asks for it, and
 it would need the triple's environment, which says `gnu`.
 
-`tests/test_target.py` holds the target to this with the compiler that `build` left: the
+`tests/test_target.py` holds the target to this with the compiler that `build` kept of the last
+job that ended with status 0 ("While a job runs" below): the
 conditions of both triples and of the triples that must not change, the platform name, an ELF
 object file for each architecture, and the `os(iOS)` part of acceptance test 4
 (`acceptance/4-ios-conditions/OSCondition.swift`), which passes the type checker for the target
 and stops at its `#error` for plain Linux. Until the target has a standard library the test
 compiles a module named `Swift` from `tests/target/MinimalStdlib.swift` for that. The tests fail,
-and so does `make check`, unless `build/nashi-built.json` says that the compiler at hand was built
+and so does `make check`, unless `build/nashi-built.json` says that the compiler it names was built
 from the pinned commit and from a series that begins with every patch of this tree: after a
 change to `patches/`, and on a machine without a build, run `toolchain/build` to its exit line
-first. A longer series that was exported as below carries the same patches under other subjects
+with status 0 first. A longer series that was exported as below carries the same patches under other subjects
 (`[PATCH 1/4]` for `[PATCH 1/3]`), so the test compares each patch of this tree as
 `git format-patch` writes it in a series of the length that was built; a tree whose series is
-behind the one that was built is judged with that compiler. While a job runs, and after one that
-failed, there is no such record. The build tree is shared, so a build for one shard's series
-decides `make check` in every worktree until it ends.
+behind the one that was built is judged with that compiler. The build tree is shared, but a job
+in it changes what `make check` says in no worktree before it has ended with status 0: until
+then the tests try the compiler of the last good build. The failure of the tests says whether a
+job is running (wait for it) or not (start one).
 
 ## The patch series
 
@@ -174,13 +176,43 @@ another number) and one link job at a time. It writes everything to
 toolchain/build: exit <status> after <seconds> s, build tree <bytes> bytes: <what happened>
 ```
 
-Status 0 means that the compiler was built and that a hello-world compiled with it ran and
-printed what it should; the job then writes `build/nashi-built.json` with the series the compiler
-was built from, which a job removes when it begins. `kill <pid>` stops a job together with its build (exit line with status
-1). A job that was stopped or killed, or a machine that went down, leaves the tree as it was:
+Status 0 means that the compiler was built, that a hello-world compiled with it ran and printed
+what it should, and that the copy the job kept of the compiler (below) did the same; the job then
+writes `build/nashi-built.json` with the copy and the series it was built from. `kill <pid>` stops
+a job together with its build (exit line with status 1). A job that was stopped or killed, or a machine that went down, leaves the tree as it was:
 `toolchain/build` again continues with what is not built yet. A second job on the same tree is
 refused while any process of the first is alive. `--status` takes no lock, so it can be polled
 beside other calls and beside a start.
+
+### While a job runs
+
+A job builds in place: from its start to its end the compiler in the build tree
+(`build/nashi/swift-linux-<arch>/bin/swiftc`) is not one that any series is known to have built,
+and nothing should run it. What can be used at every moment is the compiler of the last job that
+ended with status 0:
+
+- Such a job copies the compiler out of the tree, to `build/nashi-kept/<n>/`: the program under
+  every name it has in `bin` (`swiftc`, `swift`, `swift-frontend`, ...) and `lib/swift` with its
+  links followed, so that the copy needs nothing of the tree. It compiles and runs the
+  hello-world with the copy, and then replaces `build/nashi-built.json` in one step. The record
+  (schema 1) holds `kept`, the `swiftc` of the copy; `sources`, the pinned commit and the series
+  it was built from; and `compiler`, where in the tree it was built.
+- While a job runs, and after a job that failed, was stopped or was killed, the record and the
+  copy are those of the last job that ended with status 0. `tests/test_target.py`, and so
+  `make check` in every worktree, keeps judging with that compiler and gives the same answer as
+  before the job. A job for a changed series therefore turns the tests of the trees that carry
+  the change from failing to passing only when it has ended with status 0.
+- When there has never been such a job, there is no record, and the tests fail and say so.
+- A job that begins removes from `build/nashi-kept` everything but the copy the record names, so
+  the tree holds at most two copies (0.5 GiB each), and whoever took the path of a compiler from
+  the record keeps that compiler until the job after the next one begins.
+- A record without `kept` is of the tool before it kept copies, when a job removed the record as
+  it began; it stands for the compiler in the tree. The first job that begins on it keeps a copy
+  of that compiler before the build changes it and adds `kept` to the record. A record that
+  names no compiler that is there is removed by the job that begins, which the log says.
+
+Take the compiler from the record (`good_compiler` in `build` reads and checks it), never from
+its place in the tree.
 
 Disk (PROMPT.md §4.5): a start is refused when the growth of the build tree to its full size
 (`TREE_BYTES` in `build`) would leave less than 10% of the file system available, and a running
@@ -208,7 +240,9 @@ unpatched checkout, and swiftc and the standard library were built again (1720 s
 cmark were kept. The tree then takes 7,918,157,824 bytes.
 
 The build tree of the unpatched build takes 7,917,219,840 bytes (7.4 GiB by `du`): 4.8 GiB for LLVM, 2.6 GiB for
-Swift, the rest for cmark. `TREE_BYTES` is that, rounded up to 10 GiB. `toolchain/fetch --check`
+Swift, the rest for cmark. A kept copy of the compiler of the patched build takes 503,472,128
+bytes (0.24 GiB for `swift-frontend`, the rest for `lib/swift`), and the tree holds at most two.
+`TREE_BYTES` is the tree with two copies, rounded up to 10 GiB. `toolchain/fetch --check`
 still passes after the build: nothing is written into the checkout.
 
 ### What the host must have

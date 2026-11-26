@@ -45,9 +45,28 @@ A patch that does not apply is a refusal that names it; the copy is then left at
 that applied, without a record. A build tree of swift that was configured from another source
 directory is removed by the job before the build, which the log says.
 
-$NASHI_TOOLCHAIN_DIR/build/nashi-built.json (schema 1: `compiler`, and `sources` with the record
-of every patched repository) is written when a job ends with status 0 and removed when a job
-begins, so it names the series the compiler at hand was built from, or is absent.
+The last good build
+-------------------
+A job builds in place, so from its start to its end the compiler in the build tree is not one
+that any series is known to have built. A job that ends with status 0 therefore copies the
+compiler out of the tree, to $NASHI_TOOLCHAIN_DIR/build/nashi-kept/<n>/ (<n> counts up): the
+file `bin/swiftc` stands for with every name that is a link to it, and `lib/swift` with its links
+followed, so that nothing in the copy points back into the tree. It compiles and runs the
+hello-world with the copy as well, and only then writes
+$NASHI_TOOLCHAIN_DIR/build/nashi-built.json (schema 1): `kept`, the swiftc of the copy;
+`sources`, the record of every patched repository it was built from; `compiler`, where in the
+build tree it was built. The record is replaced in one step. While a job runs, and after one
+that failed, was stopped or was killed, the record and the copy it names are those of the last
+job that ended with status 0. `good_compiler` below reads the record.
+
+A record without `kept` was written before the tool kept copies, by a job that removed the
+record when it began: it names the compiler in the tree. A job that begins on such a record
+keeps a copy of that compiler first, tries it with the hello-world, and adds `kept` to the
+record. A record that names no compiler that is there, in either form, is removed when a job
+begins, which the log says. A job that begins also removes from nashi-kept everything but the
+copy the record names: the copy of the record before, and what a job that was cut off left of
+a copy. A reader that took the path from the record therefore keeps its compiler until the job
+after the next one begins.
 
 Starting
 --------
@@ -60,7 +79,8 @@ Before anything is started the tool checks, and refuses (exit 1) when one does n
 - clang compiles and links a program against libuuid, which Swift's configuration requires
   (`uuid/uuid.h` and `libuuid.so`; Ubuntu: `uuid-dev`), looking also in the directories of
   CMAKE_INCLUDE_PATH and CMAKE_LIBRARY_PATH, which the build's CMake reads as well;
-- `build`, its log and its lock are a directory and regular files, or absent, never a link;
+- `build` and `build/nashi-kept` are directories, and the log, the lock and the record of the
+  build tree regular files, or absent, never a link;
 - no other job holds the lock of the build tree;
 - the disk keeps 10% free (PROMPT.md §4.5): with what the build tree still has to grow to reach
   TREE_BYTES, the space `df` reports as available stays at or above a tenth of the file system.
@@ -70,7 +90,8 @@ harness/limited (a cgroup that bounds memory to all but 2 GiB of the machine and
 compile jobs), with at most `--jobs` compile jobs (default: one per 3 GiB of memory, at most the
 number of cores) and one link job at a time. Every DISK_PERIOD seconds it reads `df` again and
 stops the build when less than 10% is available. When the build succeeds it compiles a
-hello-world with the built swiftc, runs it, and compares what it printed.
+hello-world with the built swiftc, runs it, and compares what it printed, keeps a copy of the
+compiler (above), and does the same with the copy.
 
 The log
 -------
@@ -80,10 +101,10 @@ two lines of its own, and its exit line is the last line of the log:
     toolchain/build: start <UTC time> pid <pid> jobs <n>: <the build command>
     toolchain/build: exit <status> after <seconds> s, build tree <bytes> bytes: <what happened>
 
-<status> is 0 when the compiler was built and the hello-world ran; 1 when the build failed, the
-hello-world failed, the disk ran low, or the job was told to stop (SIGTERM or SIGINT, which also
-stop the build); 3 when the job itself could not do its work. <bytes> is what `du` counts for the
-build tree, or `unknown`.
+<status> is 0 when the compiler was built, the hello-world ran, and the copy was kept and ran it
+too; 1 when the build failed, a hello-world failed, the disk ran low, or the job was told to stop
+(SIGTERM or SIGINT, which also stop the build); 3 when the job itself could not do its work, for
+example could not copy the compiler. <bytes> is what `du` counts for the build tree, or `unknown`.
 
 Resuming
 --------
@@ -130,6 +151,8 @@ LOG_NAME = "nashi-build.log"
 LOCK_NAME = "nashi-build.lock"
 HELLO_NAME = "nashi-hello"
 BUILT_NAME = "nashi-built.json"
+KEPT_NAME = "nashi-kept"
+KEPT_NUMBER = re.compile(r"[1-9][0-9]*\Z")
 PATCHES = os.path.join(HERE, "patches")
 PATCHED = ("swift",)  # the repositories that can be built from a patched copy
 COPY_SUFFIX = "-nashi"
@@ -149,7 +172,8 @@ CMAKE_INCLUDE, CMAKE_LIBRARY = "CMAKE_INCLUDE_PATH", "CMAKE_LIBRARY_PATH"
 COMPILER_PATH_VARIABLES = ("CPATH", "C_INCLUDE_PATH", "LIBRARY_PATH")  # read by clang, not by CMake
 ARCHITECTURES = ("aarch64", "x86_64")
 GIB = 1 << 30
-# What a finished build tree takes: 7.4 GiB measured (toolchain/README.md), rounded up.
+# What a finished build tree takes: 7.4 GiB measured, and two kept copies of the compiler of
+# 0.5 GiB each (toolchain/README.md), rounded up.
 TREE_BYTES = 10 * GIB
 FREE_FRACTION = 10  # percent of the file system that stays available (PROMPT.md §4.5)
 DISK_PERIOD = 5
@@ -254,11 +278,14 @@ def kind(path):
 
 
 def check_tree(build):
-    """Fail unless the build directory, its log and its lock are a directory and regular files, or absent."""
-    mode = kind(build)
-    if mode is not None and not stat.S_ISDIR(mode):
-        raise Failed("%s is not a directory; move it away" % build)
-    for name in (LOG_NAME, LOCK_NAME):
+    """Fail unless the build directory and its directory of kept compilers are directories, and its log, its
+    lock and its record regular files, or absent.
+    """
+    for path in (build, os.path.join(build, KEPT_NAME)):
+        mode = kind(path)
+        if mode is not None and not stat.S_ISDIR(mode):
+            raise Failed("%s is not a directory; move it away" % path)
+    for name in (LOG_NAME, LOCK_NAME, BUILT_NAME):
         mode = kind(os.path.join(build, name))
         if mode is not None and not stat.S_ISREG(mode):
             raise Failed("%s is not a regular file; move it away" % os.path.join(build, name))
@@ -473,6 +500,39 @@ def write_json(path, value):
     os.replace(path + ".new", path)
 
 
+def good_compiler(build):
+    """(the compiler of the last job that ended with status 0, the record that names it) for the
+    build tree `build`: the copy the job kept or, for a record of the tool before it kept one, the
+    compiler in the tree. Failed says why there is none.
+    """
+    path = os.path.join(build, BUILT_NAME)
+    try:
+        with os.fdopen(open_regular(path, os.O_RDONLY), "rb") as f:
+            record = json.loads(f.read(PATCH_BYTES + 1).decode("utf-8"))
+    except FileNotFoundError:
+        raise Failed("there is no %s: no job has ended with status 0 in this build tree" % path)
+    except OSError as error:
+        raise Failed("cannot read %s: %s" % (path, error))
+    except ValueError as error:
+        raise Failed("%s is not JSON (%s)" % (path, error))
+    if not isinstance(record, dict) or record.get("schema") != 1:
+        raise Failed("%s is not a record of schema 1" % path)
+    if "kept" in record:
+        swiftc, home = record["kept"], os.path.join(build, KEPT_NAME)
+        number = os.path.basename(os.path.dirname(os.path.dirname(swiftc))) if isinstance(swiftc, str) else ""
+        if not KEPT_NUMBER.match(number) or swiftc != os.path.join(home, number, "bin", "swiftc"):
+            raise Failed("%s names the kept compiler %r, which is not %s" % (path, swiftc, os.path.join(home, "<n>", "bin", "swiftc")))
+        if not stat.S_ISDIR(kind(home) or 0):
+            raise Failed("%s names the kept compiler %s, which is not there" % (path, swiftc))
+    else:
+        swiftc = compiler_path(build)
+        if record.get("compiler") != swiftc:
+            raise Failed("%s names the compiler %r, which is not %s" % (path, record.get("compiler"), swiftc))
+    if not os.path.isfile(swiftc) or not os.access(swiftc, os.X_OK):
+        raise Failed("%s names the compiler %s, which is not there" % (path, swiftc))
+    return swiftc, record
+
+
 def prepare_copy(root, repository, patches):
     """Make $NASHI_TOOLCHAIN_DIR/<repository>-nashi the pinned commit with `patches` applied; its record."""
     checkout, copy = os.path.join(root, repository), copy_path(root, repository)
@@ -645,9 +705,66 @@ class Job:
             return "the build ended with status %d" % status
         return None
 
-    def hello(self):
-        """Compile and run a hello-world with the built compiler; the text of a failure, or None."""
-        swiftc = compiler_path(self.build)
+    def begin(self):
+        """Leave of the last good build what stays true while this job changes the tree: a record
+        that names a kept copy, and that copy.
+        """
+        path, home = os.path.join(self.build, BUILT_NAME), os.path.join(self.build, KEPT_NAME)
+        check_tree(self.build)
+        try:
+            swiftc, record = good_compiler(self.build)
+            if "kept" not in record:  # of the tool before it kept one: the compiler is the one in the tree
+                swiftc = self.keep()
+                failure = self.hello(swiftc, "the kept copy of the compiler")
+                if failure is not None:
+                    raise Failed(failure)
+                write_json(path, dict(record, kept=swiftc))
+                self.say("toolchain/build: kept the compiler that %s names as %s" % (path, swiftc))
+        except (Failed, Cannot) as error:
+            swiftc = None
+            if os.path.lexists(path):
+                self.say("toolchain/build: removing %s, which names no compiler that stays as it is during this job: %s"
+                         % (path, error))
+                os.unlink(path)
+        named = os.path.basename(os.path.dirname(os.path.dirname(swiftc))) if swiftc else None
+        for name in sorted(os.listdir(home)) if os.path.lexists(home) else ():
+            if name == named:
+                continue
+            if stat.S_ISDIR(os.lstat(os.path.join(home, name)).st_mode):
+                shutil.rmtree(os.path.join(home, name))
+            else:
+                os.unlink(os.path.join(home, name))
+
+    def keep(self):
+        """Copy the built compiler out of the tree the next job builds in; the swiftc of the copy."""
+        tree = os.path.dirname(os.path.dirname(compiler_path(self.build)))
+        home = os.path.join(self.build, KEPT_NAME)
+        try:
+            os.makedirs(home, exist_ok=True)
+            numbers = [int(name) for name in os.listdir(home) if KEPT_NUMBER.match(name)]
+            copy = os.path.join(home, str(max(numbers, default=0) + 1))
+            os.makedirs(os.path.join(copy, "bin"))
+            swiftc = os.path.join(tree, "bin", "swiftc")
+            name = os.readlink(swiftc) if os.path.islink(swiftc) else os.sep
+            if os.sep in name or not stat.S_ISREG(os.lstat(os.path.join(tree, "bin", name)).st_mode):
+                shutil.copy2(swiftc, os.path.join(copy, "bin", "swiftc"))
+            else:  # swiftc is one of several names of one file in bin; the program acts by its name
+                shutil.copy2(os.path.join(tree, "bin", name), os.path.join(copy, "bin", name), follow_symlinks=False)
+                for entry in sorted(os.listdir(os.path.join(tree, "bin"))):
+                    path = os.path.join(tree, "bin", entry)
+                    if os.path.islink(path) and os.readlink(path) == name:
+                        os.symlink(name, os.path.join(copy, "bin", entry))
+            if os.path.lexists(os.path.join(tree, "lib", "swift")):
+                shutil.copytree(os.path.join(tree, "lib", "swift"), os.path.join(copy, "lib", "swift"), symlinks=False)
+        except shutil.Error as error:
+            source, target, said = error.args[0][0]
+            raise Cannot("cannot keep a copy of the compiler in %s: %s (%d files in all)" % (home, said, len(error.args[0])))
+        except OSError as error:
+            raise Cannot("cannot keep a copy of the compiler in %s: %s" % (home, error))
+        return os.path.join(copy, "bin", "swiftc")
+
+    def hello(self, swiftc, who):
+        """Compile and run a hello-world with the compiler `swiftc`; the text of a failure, or None."""
         if not os.path.isfile(swiftc) or not os.access(swiftc, os.X_OK):
             return "the build ended with status 0 but left no compiler at %s" % swiftc
         work = os.path.join(self.build, HELLO_NAME)
@@ -665,28 +782,30 @@ class Job:
                 run = subprocess.run(argv, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=self.log,
                                      cwd=work, timeout=seconds)
             except subprocess.TimeoutExpired:
-                return "the built compiler did not %s: no end after %d s" % (doing, seconds)
+                return "%s did not %s: no end after %d s" % (who, doing, seconds)
             except OSError as error:
-                return "the built compiler did not %s: %s" % (doing, error)
+                return "%s did not %s: %s" % (who, doing, error)
             if run.returncode != 0:
-                return "the built compiler did not %s: status %d" % (doing, run.returncode)
+                return "%s did not %s: status %d" % (who, doing, run.returncode)
         if run.stdout != HELLO_OUTPUT:
-            return "the hello-world printed %r, not %r" % (run.stdout[:200], HELLO_OUTPUT)
+            return "the hello-world printed %r, not %r, compiled by %s" % (run.stdout[:200], HELLO_OUTPUT, who)
         return None
 
     def main(self):
-        built = os.path.join(self.build, BUILT_NAME)
         try:
-            if os.path.lexists(built):
-                os.unlink(built)  # from here on the compiler in the tree is not the one it names
+            self.begin()
             self.retire()
             failure = self.run_build()
             if failure is None and self.signal is not None:
                 failure = "stopped by signal %d; run toolchain/build again to continue" % self.signal
             if failure is None:
-                failure = self.hello()
+                failure = self.hello(compiler_path(self.build), "the built compiler")
             if failure is None:
-                write_json(built, {"schema": 1, "compiler": compiler_path(self.build), "sources": self.sources})
+                kept = self.keep()
+                failure = self.hello(kept, "the kept copy of the compiler")
+            if failure is None:
+                write_json(os.path.join(self.build, BUILT_NAME),
+                           {"schema": 1, "compiler": compiler_path(self.build), "kept": kept, "sources": self.sources})
             status, text = (1, failure) if failure else (0, "built %s; the hello-world ran" % compiler_path(self.build))
         except Failed as error:
             status, text = 1, str(error)
