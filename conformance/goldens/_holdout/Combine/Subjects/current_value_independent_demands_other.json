@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/current_value_independent_demands_other",
+  "records": [
+    {
+      "key": "limited",
+      "kind": "value",
+      "value": ["subscription", "value z", "value a"]
+    },
+    {
+      "key": "unlimited",
+      "kind": "value",
+      "value": ["subscription", "value z", "value a", "value b", "value c", "value d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d0d03db0d712f94253a4c4ff20a3e12443f1df10f4853b073ecde9b766010ea"
+}

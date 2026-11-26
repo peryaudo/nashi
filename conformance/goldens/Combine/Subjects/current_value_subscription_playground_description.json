@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/current_value_subscription_playground_description",
+  "records": [
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "CurrentValueSubject"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a805759372ecb96c997a6253d1a7caa94a0e3b84f901ad92103162683265925e"
+}

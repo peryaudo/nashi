@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/passthrough_late_subscriber_misses_values",
+  "records": [
+    {
+      "key": "early",
+      "kind": "value",
+      "value": ["subscription", "value 1", "value 2"]
+    },
+    {
+      "key": "late",
+      "kind": "value",
+      "value": ["subscription", "value 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ee874ca0b1e41c4172ce639cd17da7d6b1d652984bcdf59f1b3fe0f0d17fcb6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/passthrough_subscribe_after_failure",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "failure Failed(code: 7)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9e931c2fdd2bdeb9dd33df0e346cb36c4574526244fcbe109dcea6c3a9616f1"
+}

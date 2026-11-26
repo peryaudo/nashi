@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/passthrough_receive_demand_none_stops",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a34454fe51a4d6bff363d85e464f6848b6d139c7a38800ceed5f351f4b47a363"
+}

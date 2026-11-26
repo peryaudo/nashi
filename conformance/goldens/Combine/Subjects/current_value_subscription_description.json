@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/current_value_subscription_description",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "CurrentValueSubject"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb0f2e37776f0aacb3425836be06350ca0c070866f1c9a9f3b539e9ab2262a80"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/any_subscriber_subject_mirror",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["downstreamSubject", "upstreamSubscription", "subject"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fcf299ae8020c295f609a3772612bc6288bcba4a188eea7b003747d6958200c"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Subjects/erase_hides_type",
+  "records": [
+    {
+      "key": "subject casts to its type",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "erased casts to the subject type",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "erased is an AnyPublisher",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65206256b3cf15e59578d02c188fba82849a7b592fa1dbcf5c2e39af21402692"
+}

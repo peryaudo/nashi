@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/subscribe_subject_forwards_failure",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["send subscription", "send failure Failed(code: 7)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a0ca2ce5971c8e077b32905b13089c270bf621a31c54b63bbc9b1b3f3dd5dd4"
+}

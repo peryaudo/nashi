@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Subjects/any_subscriber_subject_identifier_other",
+  "records": [
+    {
+      "key": "two erasures share an identifier",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identifier of the subject object",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "differs for another subject",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba02336d8520282582a49a4b997e30915bdbf4a2bce303292574859cd094f806"
+}

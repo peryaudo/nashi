@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/passthrough_releases_subscriber_on_cancel",
+  "records": [
+    {
+      "key": "subscriber alive after cancel",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb43f8bd8b4db9d2a7409e6c012777f632b0a5041702e04fc1caec853905f39f"
+}

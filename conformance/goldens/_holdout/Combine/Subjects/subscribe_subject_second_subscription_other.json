@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/subscribe_subject_second_subscription_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["send subscription", "right cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a766c81cde6121a4798e7f2625e5c31537596e749887d133f73f6ba200095701"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/passthrough_any_subscriber_closures",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 1", "completion"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46ebf6c0cbca2ac4f3d662afaaa468dcc76a0c7bd5c0c557be7ff168c880eab1"
+}

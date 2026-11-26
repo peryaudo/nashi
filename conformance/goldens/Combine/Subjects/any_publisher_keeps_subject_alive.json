@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/any_publisher_keeps_subject_alive",
+  "records": [
+    {
+      "key": "subject alive",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f462773ccd44b74e1fbc3aa286ab5e3270b55e0300e114781f94ecfd28a438f2"
+}

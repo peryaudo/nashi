@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/current_value_subscribe_is_synchronous_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value z"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d6fa8f09f1c75d3d4e12ec99b653814c83775bae71e3b810328220dc1fd227e"
+}

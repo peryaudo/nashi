@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/passthrough_optional_output",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value nil", "value Optional(1)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb957dd729d0053e772dcb426e561cb1c3a53f40f4c25545fbfa881d31dd150f"
+}

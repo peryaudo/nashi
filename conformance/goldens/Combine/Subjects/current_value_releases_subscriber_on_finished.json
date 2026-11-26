@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/current_value_releases_subscriber_on_finished",
+  "records": [
+    {
+      "key": "subscriber alive after finished",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3090e7dfea3f184cf4bff629ce8c6571614cdfe820989aa42b7396bee3f4e9b9"
+}

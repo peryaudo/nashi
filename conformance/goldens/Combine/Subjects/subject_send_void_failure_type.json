@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/subject_send_void_failure_type",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["send ()", "send failure Failed(code: 7)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "689d9fd42e105d94eb9e37e899444f5429af908a051ecf066be9138f17fa4f0e"
+}

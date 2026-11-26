@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/passthrough_cancel_twice",
+  "records": [
+    {
+      "key": "cancelled",
+      "kind": "value",
+      "value": ["subscription"]
+    },
+    {
+      "key": "other",
+      "kind": "value",
+      "value": ["subscription", "value 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d80f914b6e4792fbf141f23e1ed16dde2afe5c6d2b3b660fb2d1a183b06995b1"
+}

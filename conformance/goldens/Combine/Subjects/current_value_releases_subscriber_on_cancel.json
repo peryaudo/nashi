@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/current_value_releases_subscriber_on_cancel",
+  "records": [
+    {
+      "key": "subscriber alive after cancel",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2b08bdbb9db51e20d998e486413f21b9a2ec34330622e2b01f06bf0cebb16e2"
+}

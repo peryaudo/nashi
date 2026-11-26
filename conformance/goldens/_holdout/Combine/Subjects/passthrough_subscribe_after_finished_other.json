@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/passthrough_subscribe_after_finished_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "finished"]
+    },
+    {
+      "key": "subscription is Subscriptions.empty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff4b28c6686d9784871fa5d8fb46b515ed7aef7664b8bed661c33428e93ab9b3"
+}

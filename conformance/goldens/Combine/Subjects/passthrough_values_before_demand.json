@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Subjects/passthrough_values_before_demand",
+  "records": [
+    {
+      "key": "before the request",
+      "kind": "value",
+      "value": ["subscription"]
+    },
+    {
+      "key": "after the request",
+      "kind": "value",
+      "value": ["subscription"]
+    },
+    {
+      "key": "after later values",
+      "kind": "value",
+      "value": ["subscription", "value 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58a30d89e1c0c83bab2352985eb44f343b70cd67a3f4ff6b0d80844f47c3783f"
+}

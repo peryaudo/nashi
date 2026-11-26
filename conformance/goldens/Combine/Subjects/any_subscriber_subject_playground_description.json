@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/any_subscriber_subject_playground_description",
+  "records": [
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals description",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67550db0919994fc3e7ffb6924e27f890f85cf2f071077c7c5cd8cda65f061a1"
+}

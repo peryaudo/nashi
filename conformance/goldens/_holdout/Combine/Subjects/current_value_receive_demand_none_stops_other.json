@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/current_value_receive_demand_none_stops_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value z"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe9b5ea1140e759e87e758e2defefb5a96c67cf6ba6a1708555ef9ce4537e0f1"
+}

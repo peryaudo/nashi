@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/current_value_value_after_send",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f70a19d411d144d6872a540e4432f5e1e4c0e1034984ffcb5671752f11ab3e3"
+}

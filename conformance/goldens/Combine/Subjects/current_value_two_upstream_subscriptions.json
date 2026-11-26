@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/current_value_two_upstream_subscriptions",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["first request unlimited", "second request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70b779338796d31d1b0334ceb8a65fd51e82492d4b69f2485afb02a381085786"
+}

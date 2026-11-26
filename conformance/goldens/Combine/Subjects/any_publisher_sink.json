@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/any_publisher_sink",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value 1", "completion"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c255e611f538d6ce61ed51b0a8c50158b329320a59a100501b1821778a3c867c"
+}

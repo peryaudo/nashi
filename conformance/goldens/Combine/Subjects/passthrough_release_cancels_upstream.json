@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/passthrough_release_cancels_upstream",
+  "records": [
+    {
+      "key": "while the subject lives",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "after the subject is gone",
+      "kind": "value",
+      "value": ["upstream cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "694be2d3c944756c1b98a7d571ee10fa9fec03f49d41a53118cb69c08949c9f7"
+}

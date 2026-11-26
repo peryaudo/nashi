@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/erase_fail",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "failure Failed(code: 7)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c786ef2cdb6773946ab6619ef4983110fd1f2d144d8f146e15c76818f13c0f6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/current_value_demand_accumulates",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 0", "value 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd5ab462aff05943c467c1aa69409b74cf417aec7dba3f894d0cf19cd1aa4e88"
+}

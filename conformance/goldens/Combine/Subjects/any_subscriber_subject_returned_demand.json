@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/any_subscriber_subject_returned_demand",
+  "records": [
+    {
+      "key": "demands",
+      "kind": "value",
+      "value": ["0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75c1673dcab5a1d7e582bea4d8c14ed821e765192f8cf75b9a1c3058272b9ce4"
+}

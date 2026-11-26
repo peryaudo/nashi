@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/current_value_value_set_after_finished",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61245cf95b4578d8d577239f397ae826b6800a89bacf0c50f246041d5870ef06"
+}

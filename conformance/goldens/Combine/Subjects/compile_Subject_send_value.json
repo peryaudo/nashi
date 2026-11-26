@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/compile_Subject_send_value",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf7f223a51f9cd169c030462dc0674b0c5c7fca4572203a4b282f722b486f0fc"
+}

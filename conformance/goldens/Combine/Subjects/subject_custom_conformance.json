@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/subject_custom_conformance",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["send 1", "send 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e832fd487ea5bb4bca6179a300b89cfcd9e50dfb73eb702fdcc523540d4ad405"
+}

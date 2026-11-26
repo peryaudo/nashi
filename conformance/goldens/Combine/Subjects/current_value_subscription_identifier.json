@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Subjects/current_value_subscription_identifier",
+  "records": [
+    {
+      "key": "both have a subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "the two differ",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differs from Subscriptions.empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differs from the subject",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9bdd5948835ecafd216ee19f7c6262a10add6b688cf383795a0ed80db09124b"
+}

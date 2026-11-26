@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/erase_twice",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 1", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "544d14c0ef325ddd5bc26cb00158375a2b40ad15e07b34d2a91d497e6898fb8d"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Subjects/any_publisher_description_same_for_publishers",
+  "records": [
+    {
+      "key": "same for another wrapped publisher",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same for other types",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "interpolation gives the description",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddede7f8a6ed5929832c797970cdcc17c638d8fb2cc6339e7c6083a49eac8e13"
+}

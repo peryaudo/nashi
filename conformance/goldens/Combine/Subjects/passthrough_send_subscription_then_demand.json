@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Subjects/passthrough_send_subscription_then_demand",
+  "records": [
+    {
+      "key": "after send(subscription:)",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "after a subscriber without demand",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "after the first request",
+      "kind": "value",
+      "value": ["upstream request unlimited"]
+    },
+    {
+      "key": "after the second request",
+      "kind": "value",
+      "value": ["upstream request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48e7502fe9f7c3fc6f6664a5446818ea10cfa65d59b72f4256347abb3ac29afc"
+}

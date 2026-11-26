@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/any_publisher_forwards_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "upstream request unlimited", "value 1", "value 2", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5981ebb4e382ae8507232c7e3c382b680e6e61460c291c734748ff688304abbc"
+}

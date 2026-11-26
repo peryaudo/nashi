@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/current_value_assign",
+  "records": [
+    {
+      "key": "history",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "859ed669d2f61fd363921a7500963275503e83bca4e5b4c7891bb7c8383bc159"
+}

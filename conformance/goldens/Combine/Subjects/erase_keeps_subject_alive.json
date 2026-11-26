@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/erase_keeps_subject_alive",
+  "records": [
+    {
+      "key": "subject alive",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7bbeb29420e2e8a992147a18016d94a36e2d7c7203bbd40c43c6fe183042d68"
+}

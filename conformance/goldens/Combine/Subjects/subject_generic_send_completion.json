@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/subject_generic_send_completion",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["send finished", "send failure Failed(code: 7)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6dc7e7019410b45852f573013fad4ca5d67f8e37b048e96002d5038f5ecb1ffc"
+}

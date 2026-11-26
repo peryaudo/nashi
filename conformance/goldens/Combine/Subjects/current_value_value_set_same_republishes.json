@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/current_value_value_set_same_republishes",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 0", "value 0", "value 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95b297b002de17f8ada523d1cce1691f3173e785267f619fc36db53c2bf14895"
+}

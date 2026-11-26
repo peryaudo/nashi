@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/passthrough_demand_limits_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 1", "value 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee07856e40285dc5b1a9f6973a53ea24df7e1aa1cfffb9cb8676055d34178b2a"
+}

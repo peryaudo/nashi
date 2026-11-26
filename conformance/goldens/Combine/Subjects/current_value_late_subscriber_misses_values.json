@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/current_value_late_subscriber_misses_values",
+  "records": [
+    {
+      "key": "early",
+      "kind": "value",
+      "value": ["subscription", "value 0", "value 1", "value 2"]
+    },
+    {
+      "key": "late",
+      "kind": "value",
+      "value": ["subscription", "value 1", "value 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "811713dcac341682c1172861dc7b2d494da0db93e0a86dc6ab0b15e3156a6856"
+}

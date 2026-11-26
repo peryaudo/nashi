@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/passthrough_send_subscription_without_subscribers_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fea6c5ec1b538e47fceb2c188ac242aebfd9db288f0560e40944d3b4f46185c5"
+}

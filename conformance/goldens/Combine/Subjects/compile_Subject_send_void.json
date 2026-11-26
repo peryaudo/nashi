@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/compile_Subject_send_void",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45500e13dc6ed89b87fac47f5f82543a1d4f92ffc3586cd842bd6602433bcd76"
+}

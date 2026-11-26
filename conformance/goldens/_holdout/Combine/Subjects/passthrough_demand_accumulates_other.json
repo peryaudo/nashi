@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/passthrough_demand_accumulates_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value a", "value b", "value c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95c37d94043864e896f72ed0170c1d3cdc0c4373aa55a9d01f79f9046429acf3"
+}

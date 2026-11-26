@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/passthrough_cancel_stops_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "038a8f18de35bd0afd7a2ef04483d635056b0c7d291bc65688d54596a3ac4b00"
+}

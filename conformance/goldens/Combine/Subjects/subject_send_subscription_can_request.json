@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/subject_send_subscription_can_request",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["send subscription", "upstream request 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e933c7e296d20b7f64e026c498887bee8aad29b705a07be205b3d94e6e8fc786"
+}

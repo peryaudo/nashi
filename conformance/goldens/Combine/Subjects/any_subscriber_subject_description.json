@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/any_subscriber_subject_description",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Subject"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd25dc85443886c50acfbef2a6be3095fa85088a9b0e5b0a7476ae37f747766a"
+}

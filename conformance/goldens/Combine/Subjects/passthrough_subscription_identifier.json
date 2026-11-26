@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Subjects/passthrough_subscription_identifier",
+  "records": [
+    {
+      "key": "both have a subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "the two differ",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differs from Subscriptions.empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differs from the subject",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4da17518a0810a8e95fc510ba8fb89a39e11db4fa89c935abc308c294cc0c2c"
+}

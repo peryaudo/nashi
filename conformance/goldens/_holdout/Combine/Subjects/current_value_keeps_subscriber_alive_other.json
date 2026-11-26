@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/current_value_keeps_subscriber_alive_other",
+  "records": [
+    {
+      "key": "subscriber alive",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a84ea557fb2359745df1ccea65c2ab83d9699133a689b1a4e6b07c2d0be7b1e"
+}

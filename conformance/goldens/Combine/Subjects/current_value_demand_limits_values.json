@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/current_value_demand_limits_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 0", "value 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6fec4150b370c0865048a5fab5af40c1df4c6aaf0ae3a46d90cccf59296cabb7"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Subjects/current_value_values_before_demand",
+  "records": [
+    {
+      "key": "before the request",
+      "kind": "value",
+      "value": ["subscription"]
+    },
+    {
+      "key": "after the request",
+      "kind": "value",
+      "value": ["subscription", "value 2"]
+    },
+    {
+      "key": "after later values",
+      "kind": "value",
+      "value": ["subscription", "value 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c272efff7048dc7042f42ad622e3d7aa94495dc2c6427549f77e8c01771fe01"
+}

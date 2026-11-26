@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/current_value_cancel_twice",
+  "records": [
+    {
+      "key": "cancelled",
+      "kind": "value",
+      "value": ["subscription", "value 0"]
+    },
+    {
+      "key": "other",
+      "kind": "value",
+      "value": ["subscription", "value 0", "value 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de78fa8e9cc17f2c0508c7c28e26f6311b8991161f5e1dffec74494463b8e085"
+}

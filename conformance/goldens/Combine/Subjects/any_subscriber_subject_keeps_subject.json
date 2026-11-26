@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/any_subscriber_subject_keeps_subject",
+  "records": [
+    {
+      "key": "subject alive",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subject alive after finished",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f99953269734d23dca211d2a10400dd42c503583b5e4cfce996fa4401342af4d"
+}

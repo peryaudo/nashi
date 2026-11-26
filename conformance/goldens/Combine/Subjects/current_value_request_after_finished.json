@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/current_value_request_after_finished",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf78e3fd82127db8e4fd2a468a092410980461b183df864c007dde03ff1ed472"
+}

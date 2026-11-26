@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/current_value_any_subscriber_closures",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 0", "value 1", "completion"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c114f44a0e427257f92e44e87bb98d7f7e0557bfe77a29a4909c035edccdf094"
+}
