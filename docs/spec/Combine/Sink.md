@@ -270,7 +270,6 @@ log; the open answers differ in that log or in the value named below.
   `just_cancel_in_subscription`.
 - Whether a subscriber that cancels while it receives the value is still finished:
   `just_cancel_in_value` and a holdout probe.
-- A request for nothing: `just_request_none`.
 - The subscription `Just` hands over: whether it has a text, a mirror, and a playground
   description of its own `just_subscription_is_describable`; its text
   `just_subscription_description`; whether each subscriber gets its own, different from
@@ -304,13 +303,17 @@ log; the open answers differ in that log or in the value named below.
 - What the pages do not let a source that must build show: that `Just` is not `Equatable`
   when `Output` is not, and `Fail` when `Failure` is not.
 - A probe above that ends the process on the Mac gets no golden (PROMPT.md §7.2) and is
-  discarded in step 5; its item then moves here. `just_request_none`,
-  `sink_value_before_subscription`, and `assign_value_before_subscription` are the probes
-  most likely to, since each does what a publisher is told not to do.
+  discarded in step 5; its item then moves here.
+- What the subscription of `Just` does with a request for nothing. Oracle observation: the
+  probe `just_request_none`, which subscribed without a demand and then called
+  `request(.none)` on the subscription `Just` handed over, ended the oracle host's process
+  on the Mac and got no golden; the oracle returned no message that says why. The probe was
+  discarded, since a probe cannot record the end of its own process, and no golden settles
+  this item.
 
 ## Probes
 
-316 probes: 256 public and 60 holdout (19.0%).
+315 probes: 255 public and 60 holdout (19.0%).
 
 - 47 compile probes, `compile_*`, all public, since `api-docs` names them under
   `compileProbe` (PROMPT.md §7.5 item 2). Each binds the member to a closure or function value
@@ -318,7 +321,7 @@ log; the open answers differ in that log or in the value named below.
   constraints that is never called, so it does not reach an unimplemented body; it records
   one value because a probe that records nothing stops the run. The conformances of a type
   and the members they require share one compile probe.
-- 209 public behavior probes. 86 of them settle the Unspecified items above; their header
+- 208 public behavior probes. 85 of them settle the Unspecified items above; their header
   starts with "Unspecified in the documentation". Every symbol with a page has at least a
   probe of the plain case, one of a boundary (a value or completion out of order, a repeated
   call, an optional or nested property, a failure type that is an existential), and one that
@@ -328,7 +331,7 @@ log; the open answers differ in that log or in the value named below.
   other inputs of the same kind (another input or failure type, other values, another number
   of calls, another container type), the same record keys, and a header that names that
   public probe. No public probe is named by two holdout probes. No behavior is observed by
-  the holdout alone; the holdout has a sibling for 35 of the 86 public probes that settle an
+  the holdout alone; the holdout has a sibling for 35 of the 85 public probes that settle an
   Unspecified item, as the list above says item by item, and for 25 other public probes.
 - Types a probe needs (a logging subscription, a logging subscriber, a publisher driven by
   hand, a target object, a counting cancellable, an error) are declared inside the probe
@@ -344,7 +347,8 @@ The files show the pairing: each holdout header ends with the name of its public
 
 `tools/conform --filter Combine/Sink --holdout --no-write` built and ran the probes on Linux
 against the declarations on 2026-11-26: every source compiles, and it reported 256 public and
-60 holdout probes, all `NO_GOLDEN`, since the oracle has not run yet.
+60 holdout probes, all `NO_GOLDEN`, since the oracle had not run yet. The oracle then wrote a
+golden for each of them except `just_request_none`, which was discarded (see Not probed).
 
 ## Declarations
 
