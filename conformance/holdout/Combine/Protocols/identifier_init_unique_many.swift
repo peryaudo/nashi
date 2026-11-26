@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Identifiers made by init() all differ.
-// The public set observes the same behavior with other inputs in identifier_init_unique.
+// The public set observes the same behavior with other inputs in identifier_init_unique_several.
 import Combine
 import ProbeKit
 

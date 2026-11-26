@@ -32,7 +32,12 @@ as the page data the documentation site renders
 | [Sns] | https://developer.apple.com/documentation/combine/subscriptions and `empty` |
 | [Art] | https://developer.apple.com/documentation/combine/processing-published-elements-with-subscribers |
 
-No fact in this memo comes from an oracle observation yet; the goldens will be the first.
+Oracle observations are cited as [Oracle]: run `001795665989052-fd55d266` of 2026-11-25 over the
+whole area and the runs `001795666365483-511ed3d0`, `001795666909695-e190b165`, and `001795666943639-5cf316a5` of the same
+day over the four public probes added after it and the three holdout probes whose headers
+changed (`harness/oracle-request`; the environment is the one `oracle/ORACLE_ENV.json` records). The
+goldens under `conformance/goldens/Combine/Protocols/` hold what the public probes recorded;
+this memo repeats a recorded value only where it contradicts a page.
 
 ## Scope
 
@@ -99,7 +104,17 @@ Demand [Dem] [Art]
   `unlimited`; a finite demand minus `unlimited` is `max(0)`; a result below zero becomes
   `max(0)`.
 - Subtraction of an integer: `unlimited` stays `unlimited`. The page of `-=` says a result below
-  zero becomes `max(0)`; the page of `-` says a negative demand is possible (see Unspecified).
+  zero becomes `max(0)`; the page of `-` says a negative demand is possible.
+- [Oracle] contradicts the pages on every result below zero: the simulator ends the process
+  where a finite demand minus a larger finite demand, a finite demand minus a larger integer
+  (`-` and `-=` alike), a demand plus a negative integer of larger magnitude, or a positive
+  demand times a negative integer would be computed. Each of the eleven probes that did one of
+  these, eight public and three holdout, crashed in all of its runs, while the same operators
+  with a result of zero or more got goldens (`demand_minus_demand_equal`,
+  `demand_minus_int_equal`, `demand_minus_assign_int_equal`, `demand_plus_int_negative`). By
+  RULEBOOK R2 the simulator decides: a result below zero is a fatal error, as [Dem] says of
+  `max(_:)` with a negative count. The eleven probes are discarded (PROMPT.md §7.6 step 5); see
+  Not probed.
 - Comparison with an integer (`==`, `!=`, `<`, `<=`, `>`, `>=`, either side): `unlimited` equals
   no integer, is greater than every integer, and no integer is greater than or equal to it;
   otherwise the demand's `max` is compared with the integer.
@@ -141,13 +156,8 @@ Demand
   `demand_plus_assign_demand_overflow`, `demand_plus_int_overflow`,
   `demand_plus_assign_int_overflow`, and a holdout probe.
 - Whether `max(Int.max)` is a finite demand or `unlimited`: `demand_max_int_max`.
-- Adding a negative integer: one that leaves a positive count `demand_plus_int_negative`,
-  `demand_plus_assign_int_negative`, and a holdout probe; one larger than the demand
-  `demand_plus_int_negative_below_zero`.
-- Multiplying by a negative integer: `demand_times_int_negative`.
-- `-` with an integer larger than the demand, where the two pages disagree:
-  `demand_minus_int_below_zero`, `demand_minus_int_below_zero_from_none`, and a holdout probe.
-  The in-place form, which is documented, is `demand_minus_assign_int_below_zero`.
+- Adding a negative integer that leaves a positive count: `demand_plus_int_negative`,
+  `demand_plus_assign_int_negative`, and a holdout probe.
 - Subtracting a negative integer: `demand_minus_int_negative`,
   `demand_minus_assign_int_negative`.
 - The text of `description`: `demand_description_max`, `demand_description_none`,
@@ -171,9 +181,12 @@ Completion
 
 Identifiers
 - How the text of an object's identifier relates to the object's address:
-  `identifier_description_object_format` compares it with the pointer's text, the unpadded
+  `identifier_description_object_text` compares it with the pointer's text, the unpadded
   hexadecimal address in both cases, and the decimal address. The text itself differs from run
-  to run and is not recorded.
+  to run and is not recorded. The probe takes an object whose address has a hexadecimal
+  letter, because the two cases give the same text for an address without one: its
+  predecessor `identifier_description_object_format` took any object, its three runs did not
+  agree [Oracle], and it was discarded with `tools/conform --discard`.
 - The form of the text of an identifier made by `init()`:
   `identifier_description_unique_format`.
 - Whether the identifier a class gets from Combine is the one `CombineIdentifier(_:)` makes of
@@ -212,10 +225,14 @@ Identifiers
 - What it does with a second subscription: `any_wrap_second_subscription`.
 
 `AnySubscriber` made of closures
-- The demand `receive(_:)` returns without a value closure:
-  `any_closure_no_value_closure_demand` and a holdout probe.
-- Whether it requests from or cancels a subscription without a subscription closure:
-  `any_closure_no_subscription_closure` and a holdout probe.
+- The demand `receive(_:)` returns without a value closure: with no closure at all
+  `any_closure_no_value_closure_demand`; with the two other closures, where a value might run
+  the completion closure, `any_closure_no_value_closure_demand_with_others` and a holdout
+  probe.
+- Whether it requests from or cancels a subscription without a subscription closure: with no
+  closure at all `any_closure_no_subscription_closure`; with the two other closures, where the
+  subscription might run the value closure, `any_closure_no_subscription_closure_with_others`
+  and a holdout probe.
 - Its `combineIdentifier`: of two such subscribers `any_closure_identifier_distinct` and a
   holdout probe; of a copy `any_closure_identifier_copy`.
 - Its `description` `any_closure_description` and a holdout probe, its `customMirror`
@@ -236,17 +253,17 @@ A probe that ends the process gets no golden (PROMPT.md §7.2), so these stay op
 implementation may do whatever the documentation permits (PROMPT.md §3):
 
 - `max(_:)` with a negative count, which [Dem] calls a fatal error.
+- Every operator result below zero. These were probed and are settled by [Oracle] as far as a
+  crash can settle anything: the process ends (see Demand above). What cannot be observed is
+  the message of the failure, and whether `*` with a negative factor also ends the process
+  when the demand is `max(0)` or `unlimited`, which no probe tried.
 - Decoding a demand from a negative integer.
 - The text `String(describing:)` gives for `Subscriptions.empty`: its type is not public.
 - Thread safety of any member; every probe runs on one thread.
 
-`demand_plus_int_negative_below_zero` and `demand_times_int_negative` ask about results that
-would be negative; if the simulator ends the process there, the oracle step discards them and
-the two cases move to this list.
-
 ## Probes
 
-460 probes: 361 public and 99 holdout (21.5%).
+452 probes: 356 public and 96 holdout (21.2%).
 
 - 74 compile probes, `compile_*`, all public, since `api-docs` names them under
   `compileProbe` (PROMPT.md §7.5 item 2). Each binds the member to a closure or function value
@@ -257,7 +274,7 @@ the two cases move to this list.
   `Demand` and `==` of two demands, which have their own. Two compile probes belong to no
   entry: `compile_Subscription_struct_conformance` and
   `compile_Completion_plain_failure_sendable` settle the two items above.
-- 287 public behavior probes. Every operator of `Demand` has a probe of finite counts, one of
+- 282 public behavior probes. Every operator of `Demand` has a probe of finite counts, one of
   `unlimited`, one at zero or at the largest count, and one that uses it with a collection or
   in a longer expression. `Publisher`, `Subscriber`, `Subscription`, and `Cancellable` have no
   behavior of their own beyond `subscribe(_:)`, `receive()`, and the identifier of a class, so
@@ -267,9 +284,10 @@ the two cases move to this list.
   the default identifier.
 - Every holdout probe is a sibling of one public probe: the same statements with other inputs
   of the same kind (other counts, another element or failure type, another number of calls),
-  and its header names that public probe. No behavior is observed by the holdout alone; the
-  holdout has a sibling for 22 of the 57 public probes that settle an Unspecified item, as the
-  list above says item by item, and for 77 other public probes.
+  the same record keys, and a header that names that public probe. No public probe is named
+  by two holdout probes. No behavior is observed by the holdout alone; the holdout has a
+  sibling for 21 of the public probes that settle an Unspecified item, as the list above says
+  item by item, and for 75 other public probes.
 - Types a probe needs (a logging subscriber, a logging subscription, a counting publisher, an
   error) are declared inside the probe function, because all probes are compiled into one
   module. A demand is recorded as its `max` and whether it equals `unlimited`. Hash values and
@@ -278,12 +296,12 @@ the two cases move to this list.
 - No probe depends on the locale, the time zone, the clock, the run loop, or the file system.
 
 `tools/conform --filter Combine/Protocols --holdout --no-write` built and ran the probes on
-Linux against these declarations on 2026-11-25. That run is no judgment (there are no goldens
-yet: it printed 460 `NO_GOLDEN`), but it shows that every source compiles and ends. Of the 361
-public probes 279 reached an unimplemented body and 82 ran to their end: the 74 compile probes
-and 8 probes that use only the protocols `Cancellable` and `Subscription` or the cases of
-`Completion`, which have no body to reach. `any_wrap_description_plain` got one more record
-after that run.
+Linux against these declarations on 2026-11-25, after the oracle runs. Every source compiles
+and ends, and none is `NO_GOLDEN`. Of the 355 public probes it ran 82 passed and 273 reached an
+unimplemented body: the 82 are the 74 compile probes and 8 probes that use only the protocols
+`Cancellable` and `Subscription` or the cases of `Completion`, which have no body to reach.
+Until the area is implemented the public pass rate is therefore above the holdout's, which
+has no compile probe. `identifier_init_unique_several` was added after that run.
 
 ## Declarations
 
