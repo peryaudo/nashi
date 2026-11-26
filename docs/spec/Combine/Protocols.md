@@ -312,9 +312,10 @@ one by the behavior above and the goldens; `make conform FILTER=Combine/Protocol
 - A demand holds its count as an unsigned integer, with `unlimited` one above `Int.max`, which
   is the number the oracle encoded for it; decoding a larger number throws
   `DecodingError.dataCorrupted`, and decoding a negative one fails as decoding `UInt` does.
-- `*` by a negative factor ends the process only for a demand above zero, the case the oracle
-  observed; `max(0)` gives `max(0)` and `unlimited` gives `unlimited`, as [Dem] says of
-  `unlimited`.
+- `*` checks overflow before the sign: a product that overflows is `unlimited`, as [Dem] says,
+  whatever the sign of the factor, since no probe observed an overflowing negative product; a
+  product below zero that does not overflow ends the process, the case the oracle observed;
+  `max(0)` gives `max(0)` and `unlimited` gives `unlimited`, as [Dem] says of `unlimited`.
 - An identifier made by `init()` takes the next value of a process-wide atomic counter.
   `Subscriptions.empty` is a structure whose values share one such identifier, because the
   oracle saw two reads give different objects and equal identifiers, neither the identifier of
