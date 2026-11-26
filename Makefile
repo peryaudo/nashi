@@ -96,7 +96,8 @@ endif
 # `make check` is the gate of the merge queue. From M1 on it also runs the pass-count ratchet
 # (tools/conform --ratchet) once the comparator exists. That one command is the only step that
 # builds and runs the probes of the tree, and it does so once: its own tests use stand-ins.
-# With --modules it runs and ratchets the probes of the modules the change reaches.
+# With --modules it still runs and ratchets every probe and verifies the judges; only the
+# comparator's own tests, which a change that is given modules cannot reach, are left to main.
 check: scope lint test
 	@if [ -x tools/conform ]; then $(or $(RATCHET),echo "make check: no probe is reached by the change; the ratchet stands as judged on main"); fi
 	@echo "make check: ok (scope: $(SCOPE))"

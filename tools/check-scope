@@ -29,8 +29,10 @@ run and are not named here.
   toolchain  the tests under toolchain/
   apps       the tally of tools/api-usage, which builds the package
   swift      the build of the package and its XCTest suites (conformance/ProbeKit/check-suites)
-  conform    the ratchet: `*` for the probes of every module, with the comparator's own tests and
-             the verification of the judges, or the modules whose probes the paths reach
+  conform    the ratchet. Whenever it is named, `make check` builds and runs every probe of
+             every module, holds every listed probe to passing, and verifies the judges; with `*`
+             the comparator's own tests are run too. The modules named are those the paths reach
+             by the rules below, and narrow the gate and the record of the merge queue only
 
 Which probes a path reaches:
 - a probe, its golden: the probes of its module;
@@ -42,12 +44,13 @@ Which probes a path reaches:
 A module is the first component of a probe's id; it has probes when conformance/probes/<Module>
 is a directory.
 
-The probes of all modules are compiled into one Swift module (the stage), so a declaration of one
-module's probe, or an extension its framework adds, can meet a probe of a module the rules do not
-reach. tools/conform therefore still builds every probe when it runs the probes of some modules
-only, and a listed probe of any module that no longer compiles violates the ratchet
-(conformance/ProbeKit/Linux/README.md, "Modules"). What is left to the full run on main is a probe
-of such a module that still compiles and records something else.
+The probes of all modules are compiled into one Swift module (the stage) that links every
+framework, so a probe of one module may import another whatever the targets of Package.swift
+depend on, and a declaration of one module's probe, or an extension a framework adds, can meet a
+probe of a module the rules above do not name. The modules are therefore never what decides the
+ratchet: `tools/conform --ratchet --modules` runs every probe and checks every listed one
+(conformance/ProbeKit/Linux/README.md, "Modules"), and the gate and the record, which the merge
+queue runs after it on the same tree, are the only runs the modules narrow.
 
 Output: --make prints one line of words for the Makefile: `full`, or `lint` followed by the groups
 and `conform=<*|Module,...>`. --json prints {"full", "reasons", "groups", "conform", "paths"};

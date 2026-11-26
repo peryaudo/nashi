@@ -2,10 +2,12 @@
 """Tests of a run for the modules a change reaches (README.md, "Modules"): `Runner.run(modules=)`
 and `tools/conform --modules`, against the stand-ins of test_runner.py and the real judge.
 
-What must hold: the probes of the modules named are run and judged as in a full run; a listed
-probe of another module is left alone unless the build left it out, and then it violates the
-ratchet; no judge's own test and no verification is skipped without --modules; a recording run
-keeps the other modules' lines of the lists of passing probes.
+What must hold: the ratchet with --modules runs every probe of every module, holds every listed
+probe to passing, and makes the verification of the judges, which decides it: only the judges'
+own tests are left out, and never without --modules. For the gate the probes of the modules
+named are run and judged as in a full run, and a listed probe of another module is left alone
+unless the build left it out, and then it closes the gate. A recording run keeps the other
+modules' lines of the lists of passing probes.
 
 Run by `tools/conform --selftest`, and so by `make check`.
 """
@@ -174,6 +176,7 @@ class CommandCase(RunnerCase):
     def setUp(self):
         super().setUp()
         self.calls = []
+        self.verification_holds = True
         for identifier in ("Mod/Area/one", "Mod/Area/two", "Else/Area/three"):
             self.tree.probe(identifier)
             self.tree.golden(identifier)
@@ -191,9 +194,11 @@ class CommandCase(RunnerCase):
         command.selftest = lambda: self.calls.append(("selftest",)) or 0
 
         def verifying(*positional, **options):
-            # The verification itself is tested where it lives; here only whether it is asked for.
-            self.calls.append(("verify",))
-            return unittest.mock.Mock(ok=lambda: True, lines=lambda: [], as_json=lambda: {"ok": True})
+            # The verification itself is tested where it lives; here only whether it is asked
+            # for, on which results, and whether what it finds decides.
+            self.calls.append(("verify", positional, options))
+            holds = self.verification_holds
+            return unittest.mock.Mock(ok=lambda: holds, lines=lambda: ["VERIFY stand-in"], as_json=lambda: {"ok": holds})
 
         env = {name: value for name, value in os.environ.items() if not name.startswith("GIT_")}
         env.update(HOME=self.tree.root, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1", GIT_CEILING_DIRECTORIES=os.path.dirname(self.tree.root))
@@ -245,15 +250,46 @@ class Ratchet(CommandCase):
         self.assertEqual(self.runs(), [{"prefix": None, "kinds": BOTH, "timeout": 10.0}])
         self.assertIn("conform: ratchet ok (5 probes listed)", out)
 
-    def test_with_modules_only_their_probes_are_run_and_no_judge_is_tested_again(self):
+    def test_with_modules_every_probe_is_run_and_the_judges_are_verified_and_only_their_own_tests_left_out(self):
         self.record()
         status, out, errors = self.conform("--ratchet", "--modules", "Mod")
         self.assertEqual(status, 0, out + errors)
-        self.assertEqual([call[0] for call in self.calls], ["run"])
-        self.assertEqual(self.runs(), [{"prefix": None, "kinds": BOTH, "timeout": 10.0, "modules": frozenset(["Mod"])}])
-        self.assertIn("conform: ratchet ok (3 probes listed)", out)
-        self.assertIn("conform: judged: the probes of Mod, and of the other modules the listed probes that no longer compile; "
-                      "the rest stands as the full run on main judged it\n", out)
+        self.assertEqual([call[0] for call in self.calls], ["run", "verify"])
+        self.assertEqual(self.runs(), [{"prefix": None, "kinds": BOTH, "timeout": 10.0}])
+        self.assertIn("conform: ratchet ok (5 probes listed)", out)
+        self.assertIn("VERIFY stand-in\n", out)
+        self.assertIn("conform: judged: the probes of every module and the verification of the judges; "
+                      "the judges' own tests stand as the full run on main judged them\n", out)
+        # The verification is made on the results of this very run, and (a) does not decide.
+        (_, positional, options), = [call for call in self.calls if call[0] == "verify"]
+        self.assertEqual(positional, (self.tree.root, self.tree.path(".build", "conform", "conformance", HELD, "results")))
+        self.assertEqual(options, {"strict": False})
+
+    def test_with_modules_a_verification_that_does_not_hold_fails_the_ratchet(self):
+        self.record()
+        self.verification_holds = False
+        for arguments in (("--ratchet", "--modules", "Mod"), ("--ratchet",)):
+            with self.subTest(arguments=arguments):
+                status, out, errors = self.conform(*arguments)
+                self.assertEqual(status, 1, out + errors)
+                self.assertIn("conform: ratchet ok (5 probes listed)", out)
+                status, out, errors = self.conform(*arguments, "--json")
+                self.assertEqual(status, 1, out + errors)
+                self.assertEqual((json.loads(out)["ok"], json.loads(out)["verification"]), (False, {"ok": False}))
+
+    def test_a_listed_probe_of_a_module_not_named_that_still_compiles_and_fails_violates_the_ratchet(self):
+        # A probe of Else may import what a change under Mod's name reaches: it is run all the same.
+        self.record()
+        self.tree.probe("Else/Area/three", "crash")
+        self.tree.golden("Else/Area/three")
+        self.tree.probe("Else/Area/" + SECRET, "trap", held=True)
+        self.tree.golden("Else/Area/" + SECRET, held=True)
+        status, out, errors = self.conform("--ratchet", "--modules", "Mod")
+        self.assertEqual(status, 1, out + errors)
+        self.assertIn("RATCHET Else/Area/three is listed in PASSING.txt and is now FAIL", out)
+        self.assertIn("RATCHET a holdout probe of Else/Area that passed no longer passes", out)
+        self.assertIn("conform: ratchet violated (5 probes listed)", out)
+        self.assertNotIn(SECRET, out + errors)
 
     def test_a_listed_probe_of_a_module_named_that_fails_violates_the_ratchet(self):
         self.record()
@@ -268,10 +304,10 @@ class Ratchet(CommandCase):
         status, out, errors = self.conform("--ratchet", "--modules", "Mod")
         self.assertEqual(status, 1, out + errors)
         self.assertIn("RATCHET Mod/Area/two is listed in PASSING.txt and is now FAIL", out)
-        # The module the change does not reach is not run, so the same tree passes for it alone.
+        # Whichever module is named, the probe is run and held to passing.
         status, out, errors = self.conform("--ratchet", "--modules", "Else")
-        self.assertEqual(status, 0, out + errors)
-        self.assertNotIn("RATCHET", out)
+        self.assertEqual(status, 1, out + errors)
+        self.assertIn("RATCHET Mod/Area/two is listed in PASSING.txt and is now FAIL", out)
 
     def test_a_listed_holdout_probe_of_a_module_named_that_fails_violates_it_by_its_area(self):
         self.record()
@@ -286,12 +322,14 @@ class Ratchet(CommandCase):
         self.record()
         self.break_result("Else/Area/three")
         self.break_result("Else/Area/" + SECRET, held=True)
+        # Those results under the judge: the assertion below can fail.
+        report = judge.run(self.tree.root, mode="ratchet", results_dir=self.tree.path(".build", "conform", "conformance", HELD, "results"), write=False)
+        self.assertEqual(sorted(violation["id"] for violation in report.ratchet), sorted(["Else/Area/" + SECRET, "Else/Area/three"]))
+        # The ratchet runs the probes of Else again, so what was left for them is replaced.
         status, out, errors = self.conform("--ratchet", "--modules", "Mod")
         self.assertEqual(status, 0, out + errors)
         self.assertNotIn("RATCHET", out)
-        # The same results under a judge that reads every list: the assertion above can fail.
-        report = judge.run(self.tree.root, mode="ratchet", results_dir=self.tree.path(".build", "conform", "conformance", HELD, "results"), write=False)
-        self.assertEqual(sorted(violation["id"] for violation in report.ratchet), sorted(["Else/Area/" + SECRET, "Else/Area/three"]))
+        self.assertIn("conform: ratchet ok (5 probes listed)", out)
 
     def test_a_listed_probe_of_another_module_that_no_longer_compiles_violates_the_ratchet(self):
         # Mod's probe declares what Else's probe uses: one Swift module holds them both.
@@ -310,7 +348,7 @@ class Ratchet(CommandCase):
         self.assertIn("RATCHET Else/Area/three is listed in PASSING.txt and is now FAIL", out)
         self.assertIn('status "build_error"', out)
         self.assertNotIn("RATCHET Mod/", out)
-        self.assertIn("conform: ratchet violated (4 probes listed)", out)
+        self.assertIn("conform: ratchet violated (5 probes listed)", out)
 
     def test_a_listed_holdout_probe_of_another_module_that_no_longer_compiles_violates_it_by_its_area(self):
         self.record()
@@ -342,7 +380,7 @@ class Ratchet(CommandCase):
         self.assertEqual(status, 0, out + errors)
         document = json.loads(out)
         self.assertEqual((document["modules"], document["mode"], document["ok"]), (["Else", "Mod"], "ratchet", True))
-        self.assertNotIn("verification", document)
+        self.assertEqual(document["verification"], {"ok": True})
         status, out, errors = self.conform("--ratchet", "--json")
         self.assertNotIn("modules", json.loads(out))
         self.assertIn("verification", json.loads(out))

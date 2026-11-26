@@ -157,9 +157,19 @@ next run.
 ## Modules
 
 `tools/conform --modules <Module>,...` (with `--ratchet`, `--gate`, or a plain run) is the run for
-a change that reaches the probes of those modules only; `tools/check-scope` decides which they are
+a change that reaches probes and no judge; `tools/check-scope` decides which modules they are
 from the paths of the change, for `make check` and the merge queue. A module is the first
-component of a probe's id. Such a run differs from the one above in this:
+component of a probe's id.
+
+With `--ratchet` the modules narrow nothing of the run: a probe of any module may import any
+framework, so which probes a change of a source reaches cannot be told from the paths. Every
+probe of both sets is built and run, every listed probe must still pass, and the verification of
+the judges (`conformance/verification/README.md`) is made on the results of that run and decides
+as in a full run. Only the comparator's own tests and these tests are not run: a change that
+reaches a judge is given no `--modules` by `tools/check-scope`.
+
+With `--gate` and in a plain run (the record of the merge queue), which follow the ratchet of
+`make check` on the same tree, the run differs from the one above in this:
 
 - Step 4 and 5 are as they are: every probe is staged and built. All probes are compiled as one
   Swift module, so a declaration in one module's probe, or an extension its framework adds, can
@@ -169,16 +179,15 @@ component of a probe's id. Such a run differs from the one above in this:
   because it does not compile, its `build_error` document too, in place of what an earlier run
   left for it. The results of the other probes of other modules are left as they are and are
   not judged: they are of whatever tree was run last.
-- `tools/conform` then has the comparator check the ratchet for the listed probes of the modules
-  named and for the listed probes among those left out, so a probe of any module that passed and
-  no longer compiles violates the ratchet, as in a full run. A plain run judges and records each
-  module named as with `--filter <Module>`, and the lines of the other modules in the lists of
-  passing probes stay.
-- With `--ratchet`, the comparator's own tests, these tests, and the verification of the judges
-  are not run: a change that reaches a judge is given no `--modules` by `tools/check-scope`.
+- `tools/conform` then has the comparator check the gate's ratchet for the listed probes of the
+  modules named and for the listed probes among those left out, so a probe of any module that
+  passed and no longer compiles closes the gate, as in a full run. A plain run judges and records
+  each module named as with `--filter <Module>`, and the lines of the other modules in the lists
+  of passing probes stay.
 
-What such a run cannot show is a probe of another module that still compiles and records
-something else; the full run on main (`make check` there) runs every probe.
+What such a gate or record does not show is a probe of another module that still compiles and
+records something else; the ratchet of `make check`, which the merge queue runs first on the
+same tree and in the same session, runs every probe and shows it.
 
 ## Sessions
 
