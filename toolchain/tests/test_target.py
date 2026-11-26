@@ -317,6 +317,51 @@ class Target(unittest.TestCase):
                     self.assertEqual(self.diagnostics(nashi_triple(arch, version), source), expected)
                     self.assertEqual(self.diagnostics(ios_triple(arch, version or pin), source), expected)
 
+    def canonical(self):
+        """(a source whose declarations are introduced at the versions of `introduced`, by name; the function that states
+        the diagnostics of iOS for the names it is given): `uses` calls every declaration, in the order of `introduced`."""
+        introduced = (("in26", "26.0", "26.0"), ("in19", "19", "26.0"), ("in26_1", "26.1", "26.1"), ("in27", "27.0", "27.0"),
+                      ("in28", "28.0", "28.0"))
+        text = "".join("@available(iOS %s, *)\nfunc %s() {}\n" % (written, name) for name, written, said in introduced)
+        text += "func uses() {\n%s}\n" % "".join("  %s()\n" % name for name, written, said in introduced)
+        first = 2 * len(introduced) + 1
+
+        def refused(names):
+            self.assertLessEqual(set(names), {name for name, written, said in introduced})
+            lines = []
+            for index, (name, written, said) in enumerate(introduced):
+                if name in names:
+                    lines += ["Canonical.swift:%d:3: error: '%s()' is only available in iOS %s or newer" % (first + 1 + index, name, said),
+                              "Canonical.swift:%d:3: note: add 'if #available' version check" % (first + 1 + index),
+                              "Canonical.swift:%d:6: note: add '@available' attribute to enclosing global function" % first]
+            return (1 if lines else 0), lines
+        return self.source("Canonical.swift", text), refused
+
+    def test_a_version_in_the_triple_deploys_to_what_an_ios_triple_with_that_version_deploys_to(self):
+        # An iOS triple deploys to 26 for every 19.x and to the major version plus 7 for 20 to 25; `@available(iOS 19, *)`
+        # is read as iOS 26.0 on both.
+        source, refused = self.canonical()
+        every = ("in26", "in19", "in26_1", "in27", "in28")
+        for arch in IOS_ARCH:
+            for version, names in (("18.2", every), ("19.0", every[2:]), ("19", every[2:]), ("19.5", every[2:]), ("20.0", every[4:]),
+                                   ("20.1", every[4:]), ("21.0", ()), ("25.0", ()), ("25.4", ()), ("26.0", every[2:]), ("26.1", every[3:]),
+                                   ("27.0", every[4:]), ("28.0", ())):
+                with self.subTest(arch=arch, version=version):
+                    self.assertEqual(self.diagnostics(ios_triple(arch, version), source), refused(names))
+                    self.assertEqual(self.diagnostics(nashi_triple(arch, version), source), refused(names))
+
+    def test_a_major_version_of_zero_in_the_triple_deploys_to_the_ios_of_the_oracle(self):
+        # Unlike an iOS triple, which takes the lowest version it knows for a major version of 0.
+        source, refused = self.canonical()
+        self.assertEqual(oracle_ios_version(), "26.2", "the test states what iOS 26.2 refuses")
+        at_the_pin = refused(("in27", "in28"))
+        for arch in IOS_ARCH:
+            self.assertEqual(self.diagnostics(ios_triple(arch, oracle_ios_version()), source), at_the_pin)
+            for version in ("", "0", "0.0", "0.0.0", "0.5", "0.5.1"):
+                with self.subTest(arch=arch, version=version):
+                    self.assertEqual(self.diagnostics(nashi_triple(arch, version), source), at_the_pin)
+            self.assertNotEqual(self.diagnostics(nashi_triple(arch, "26.0"), source), at_the_pin)
+
     def test_swift_runtime_features_do_not_follow_the_deployment_version(self):
         source = self.source("Opaque.swift", "protocol P {}\nstruct S: P {}\nfunc opaque() -> some P { S() }\n")
         self.assertEqual(self.diagnostics("x86_64-apple-ios12.0-simulator", source),
@@ -344,7 +389,8 @@ class Target(unittest.TestCase):
                         "Client.swift:2:6: note: add '@available' attribute to enclosing global function"])
         pin = oracle_ios_version()
         for arch in IOS_ARCH:
-            for made, used in (("", ""), ("17.0", ""), (pin, ""), ("", pin), ("17.0", "17.0"), ("17.0", "18.2")):
+            for made, used in (("", ""), ("17.0", ""), (pin, ""), ("", pin), ("17.0", "17.0"), ("17.0", "18.2"), ("19.0", ""),
+                               ("19.5", "26.0"), ("26.0", "19.0"), ("20.0", "27.0"), ("27.0", "20.0"), ("0.5", ""), ("", "0.5")):
                 with self.subTest(arch=arch, made=made, used=used):
                     self.assertEqual(self.diagnostics(nashi_triple(arch, used), client, "-I", self.module(nashi_triple(arch, made))),
                                      expected)
@@ -364,6 +410,20 @@ class Target(unittest.TestCase):
                         self.assertEqual((status, found),
                                          (1, ["Importer.swift:1:8: error: compiling for iOS %s, but module 'Library' has a minimum "
                                               "deployment target of iOS %s: %s" % (said + (os.path.join(directory, "Library.swiftmodule"),))]))
+
+    def test_a_module_of_the_target_is_refused_by_the_versions_the_triples_deploy_to(self):
+        # iOS compares and names the versions as the two triples write them; the target those they deploy to.
+        client = self.source("Importer.swift", "import Library\n")
+        pin = oracle_ios_version()
+        self.assertEqual(pin, "26.2", "the test states which versions lie before and after iOS 26.2")
+        for arch in IOS_ARCH:
+            for made, used, said in (("20.0", "", (pin, "27.0")), ("19.0", "18.2", ("18.2", "26")), ("", "19.0", ("26", pin)),
+                                     ("0.5", "17.0", ("17.0", pin)), ("25.0", "27.0", ("27.0", "32.0"))):
+                with self.subTest(arch=arch, made=made, used=used):
+                    directory = self.module(nashi_triple(arch, made))
+                    self.assertEqual(self.diagnostics(nashi_triple(arch, used), client, "-I", directory),
+                                     (1, ["Importer.swift:1:8: error: compiling for iOS %s, but module 'Library' has a minimum "
+                                          "deployment target of iOS %s: %s" % (said + (os.path.join(directory, "Library.swiftmodule"),))]))
 
     def test_the_frontend_compiles_the_os_part_of_acceptance_test_4_for_the_target(self):
         for triple in NASHI:

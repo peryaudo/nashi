@@ -82,7 +82,7 @@ plain Linux in one function, `swift::tripleIsNashi`, and what depends on that is
 | 0001 | The platform name is `nashi`: the standard library and the runtime objects of the target are looked for in `lib/swift/nashi`, apart from those of the Linux host in `lib/swift/linux`, whose ABI differs once Objective-C interop is on. |
 | 0002 | `#if os(iOS)` is true, with the other `os` values of iOS (`anyAppleOS`); `os(Linux)` is false, as on iOS. |
 | 0003 | Objective-C interop is on by default, as it is for Darwin (`_runtime(_ObjC)` is true); `-disable-objc-interop` still turns it off. |
-| 0004 | The availability platform is iOS: `@available(iOS ...)` and `#available(iOS ...)` are checked as for an iOS triple, with `anyAppleOS` and, under `-application-extension`, `iOSApplicationExtension`. The deployment version is the OS version of the triple (`<arch>-nashi-linux17.0-gnu`) and without one 26.2. |
+| 0004 | The availability platform is iOS: `@available(iOS ...)` and `#available(iOS ...)` are checked as for an iOS triple, with `anyAppleOS` and, under `-application-extension`, `iOSApplicationExtension`. The deployment version is what an iOS triple with the OS version of the triple deploys to (`<arch>-nashi-linux17.0-gnu`: 17.0), and 26.2 without a version or with major version 0. |
 | 0005 | `#if targetEnvironment(simulator)` is true. |
 
 Every other triple keeps what it had, among them `<arch>-unknown-linux-gnu`,
@@ -99,12 +99,25 @@ from here.
 
 - **Availability and deployment version.** The availability platform is iOS. The deployment
   version is read from the triple, where the OS carries it as it does in an iOS triple:
-  `aarch64-nashi-linux17.0-gnu` deploys to iOS 17.0. A triple without a version deploys to the
-  default the compiler carries, 26.2, the pinned runtime; `tests/test_target.py` fails when the
-  default and `oracle/ORACLE_ENV.json` differ, so a new pin (PROMPT.md §3) means a change to
-  patch 0004. The version is no part of the module triple or of the platform directory: modules
-  made for any version are found under `<arch>-nashi-linux-gnu`, and a module made for a later
-  version than the one compiled for is refused with the message of iOS. Rejected: a default of
+  `aarch64-nashi-linux17.0-gnu` deploys to iOS 17.0. The compiler takes the version through the
+  function it uses for an iOS triple (`llvm::Triple::getiOSVersion`), so the numbers Apple
+  skipped mean what they mean there: every 19.x deploys to 26, and 20 to 25 deploy to 27 to 32.
+  Whatever version the OS part carries is read this way, a Linux kernel version too
+  (`linux5.15.0` deploys to iOS 5.15.0). A triple without a version, or with major version 0
+  (`linux0.5`), deploys to the default the compiler carries, 26.2, the pinned runtime; here
+  the target differs from an iOS triple, which takes the lowest version it knows.
+  `tests/test_target.py` fails when the default and `oracle/ORACLE_ENV.json` differ, so a new
+  pin (PROMPT.md §3) means a change to patch 0004, to the declarations of 26.2 and 26.3 in
+  `tests/target/Availability.swift`, and to the tests that state 26.2. The version is no part
+  of the module triple or of the platform directory: modules made for any version are found
+  under `<arch>-nashi-linux-gnu`, and a module made for a later version than the one compiled
+  for is refused with the message of iOS. The two versions compared and named there are those
+  the triples deploy to, where iOS takes them as the triples write them (a module made for
+  `linux20.0` is refused at the default, one made for `ios20.0` is not at `ios26.2`). A module
+  made for the triple without a version is therefore refused for every version below 26.2
+  unless it was built with library evolution: the standard library and the framework modules
+  of the target have to be built for the lowest version Nashi supports, or with library
+  evolution, before a version in the triple is of use. Rejected: a default of
   the lowest version (every `@available(iOS n, *)` declaration would need a guard that the
   source the oracle compiled did not need); a flag in place of the triple (iOS has none, and
   the triple is what build systems already pass).
@@ -124,7 +137,10 @@ Not part of the target yet, and left to the backlog items that follow: a standar
 for it (nothing lies in `lib/swift/nashi`, so a source that needs the standard library does not
 compile for the target yet), the Objective-C metadata the compiler emits for ELF, `canImport(UIKit)`
 (true once a module of that name is on the search path), and linking. Of availability, what is
-there is the compile-time half. The run-time answer of `#available(iOS n, *)` for a version above
+tested is the compile-time half. With the platform the compiler also emits a reference to a
+declaration of another module that is introduced after the deployment version as a weak one
+(`extern_weak`), as on iOS; no test covers that, and whether the ELF linker and loader treat
+such a symbol as the availability model needs is open until something links. The run-time answer of `#available(iOS n, *)` for a version above
 the deployment version comes from the standard library (`_stdlib_isOSVersionAtLeast`), which must
 answer for the iOS version Nashi presents when it is built for the target; so must the versions
 that the standard library's own declarations are introduced at. Availability attributes of
@@ -295,7 +311,9 @@ cmark were kept. The tree then takes 7,918,157,824 bytes.
 
 The build with five patches (0004 changes `Platform.h`, which most of the compiler includes): one
 job of 1660 s (28 min), 1022 steps for the compiler and the standard library again. With two kept
-copies the tree takes 8,928,485,376 bytes.
+copies the tree takes 8,928,485,376 bytes. The build after the change of patch 0004 to the
+deployment version (`Platform.h` again): one job of 2492 s (42 min), with other work on the
+machine; the tree takes 8,931,848,192 bytes.
 
 The build tree of the unpatched build takes 7,917,219,840 bytes (7.4 GiB by `du`): 4.8 GiB for LLVM, 2.6 GiB for
 Swift, the rest for cmark. A kept copy of the compiler of the patched build takes 503,472,128
