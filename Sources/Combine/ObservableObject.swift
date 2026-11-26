@@ -8,22 +8,15 @@ public protocol ObservableObject: AnyObject {
 }
 
 extension ObservableObject where ObjectWillChangePublisher == ObservableObjectPublisher {
-    /// The publisher a conforming class gets when it declares none. It is made on the first read
-    /// and connected to every published property of the object, those of its superclasses
-    /// included; later reads give the same publisher.
+    /// The publisher a conforming class gets when it declares none. It is made on the first read,
+    /// kept for the object for as long as the object lives, and every set of a published property
+    /// of the object, those of its superclasses included, emits on it; later reads give the same
+    /// publisher.
     public var objectWillChange: ObservableObjectPublisher {
-        let fields = publishedFields(of: self)
-        if let existing = fields.lazy.compactMap(\.objectWillChange).first {
-            return existing
+        for field in publishedFields(of: self) {
+            field.claim(by: self)
         }
-        guard !fields.isEmpty else {
-            return objectWillChangeWithoutFields(of: self)
-        }
-        let publisher = ObservableObjectPublisher()
-        for field in fields {
-            field.objectWillChange = publisher
-        }
-        return publisher
+        return synthesizedObjectWillChange(of: self)
     }
 }
 
@@ -43,8 +36,9 @@ private func publishedFields(of object: AnyObject) -> [any PublishedField] {
     return fields
 }
 
-/// The publisher of an object without published properties, kept per object for as long as the
-/// object lives.
+/// The synthesized publisher of one object. The entry is removed when a published property of
+/// the object ends with the object; that of an object with none is removed once the table has
+/// grown past a limit.
 private final class WillChangeEntry {
     weak var object: AnyObject?
     let publisher: ObservableObjectPublisher
@@ -59,16 +53,30 @@ nonisolated(unsafe) private var willChangeEntries: [ObjectIdentifier: WillChange
 /// The number of entries at which those of deallocated objects are removed.
 nonisolated(unsafe) private var willChangePruneLimit = 64
 
-private func objectWillChangeWithoutFields(of object: AnyObject) -> ObservableObjectPublisher {
-    let key = ObjectIdentifier(object)
-    if let entry = willChangeEntries[key], entry.object === object {
-        return entry.publisher
+/// The synthesized publisher of the object, if it was read.
+func existingObjectWillChange(of object: AnyObject) -> ObservableObjectPublisher? {
+    guard let entry = willChangeEntries[ObjectIdentifier(object)], entry.object === object else {
+        return nil
+    }
+    return entry.publisher
+}
+
+/// Removes the entry of an object that is gone.
+func forgetObjectWillChange(of objectID: ObjectIdentifier) {
+    if let entry = willChangeEntries[objectID], entry.object == nil {
+        willChangeEntries[objectID] = nil
+    }
+}
+
+private func synthesizedObjectWillChange(of object: AnyObject) -> ObservableObjectPublisher {
+    if let existing = existingObjectWillChange(of: object) {
+        return existing
     }
     if willChangeEntries.count >= willChangePruneLimit {
         willChangeEntries = willChangeEntries.filter { $0.value.object != nil }
         willChangePruneLimit = max(64, willChangeEntries.count * 2)
     }
     let entry = WillChangeEntry(object: object, publisher: ObservableObjectPublisher())
-    willChangeEntries[key] = entry
+    willChangeEntries[ObjectIdentifier(object)] = entry
     return entry.publisher
 }
