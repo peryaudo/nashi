@@ -287,16 +287,23 @@ Setting the `$` property
 
 ## How the implementation follows the answers
 
-- `Published` refers to a `PublishedSubject` that holds the value, the subscriptions, the
-  upstream subscriptions of `assign(to:)`, and the object's `objectWillChange`. A set sends on
-  `objectWillChange`, delivers, and then stores. The first read (or set) of `projectedValue` on a
-  wrapper whose subject another copy shares gives it a subject of its own; after that copies
-  share it. Setting `projectedValue` does nothing else.
-- The synthesized `objectWillChange` reflects the object's stored properties, its superclasses'
-  included, and connects one `ObservableObjectPublisher` to every published property it finds;
-  an object without one gets its publisher from a table that holds the object weakly.
-- The subject cancels its upstream subscriptions when it is deinitialized, which happens with
-  the object as long as nothing else refers to the subject.
+- `Published` holds its value itself until `projectedValue` is first read (or set); that read
+  moves the value into a `PublishedSubject` that holds the subscriptions, and copies made after
+  it share that subject. So a copy made before is independent in its value, its publisher, and
+  what a set through it does.
+- A set through the property sends on the object's synthesized `objectWillChange`, if it was
+  read, and only then looks at the storage, delivers, and stores. A subscriber of
+  `objectWillChange` that reads `$property` for the first time during that send therefore sees
+  the new value delivered, and the property keeps it.
+- The synthesized `objectWillChange` is kept per object in a table that holds the object
+  weakly, and a set finds it there through the object the compiler passes, so a published
+  property whose storage was replaced, copied from another object, or hidden from `Mirror`
+  still emits on the object's own publisher, and later reads give the same publisher.
+- Each `Published` and its copies share a link that refers weakly to the object it belongs
+  to and holds the upstream subscriptions of `assign(to:)`. When the last copy ends, with the
+  object, the link cancels those upstreams, even while a subscriber of the `$` publisher keeps
+  the subject alive, and values that arrive later are dropped. The link's end also removes the
+  object's entry from the table.
 
 ## Not probed
 
@@ -338,18 +345,24 @@ R62).
   golden, so none moved.
 - Choices of the implementation that no golden decides, each taken as the least the pages
   permit (RULEBOOK R62):
-  - A subscription to the `$` publisher refers to the property's subject, so while one is
-    attached the subject outlives the object, and the upstream of an `assign(to:)` into that
-    property is not cancelled with the object. Settled by `assign(to:)` from a hand-driven
-    publisher with a `sink` on the same `$` publisher still attached, the object released, and
-    the upstream's log recorded.
   - The subscriber of `assign(to:)` cancels a subscription it receives after the property's
-    subject is gone. Settled by a publisher that hands over its subscription only after the
-    object was released, with a logging subscription.
-  - The synthesized `objectWillChange` finds published properties through `Mirror`, so a class
-    that is `CustomReflectable` and hides them from its mirror gets a publisher on which its
-    sets do not emit. Settled by such a class with one published property and a counting
-    `sink` on `objectWillChange`.
+    `Published` instance is gone. Settled by a publisher that hands over its subscription only
+    after the object was released, with a logging subscription.
+  - A property's storage replaced after the first read of `objectWillChange` (`_x =
+    Published(wrappedValue: 0)` in a method), or copied from another object (`_x = other._x`),
+    emits on the object's own publisher, which stays the same. Settled by such a reset or copy,
+    a counting `sink` on `objectWillChange` read before it, a set, and `===` between the reads
+    of `objectWillChange` before and after.
+  - A subscriber of `objectWillChange` that reads `$x` for the first time during a set sees the
+    new value delivered and the property keeps it. Settled by a `sink` on `objectWillChange`
+    that subscribes to `$x` while the first set runs, recording what that subscription receives
+    and the property after the set.
+  - The publisher of an object without a published property, and with it its subscribers,
+    stays in the table after the object is gone until the table has grown past 64 entries and
+    is pruned; the entry of an object with a published property goes with that property.
+    Settled by a subscriber whose `deinit` is logged, attached to `objectWillChange` of an
+    object without a published property, every reference to the subscriber, its subscription,
+    and the object dropped, and the log recorded.
   - Neither the table of publishers for objects without a published property nor any other
     state of this area is guarded against use from several threads (see the first item).
 

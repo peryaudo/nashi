@@ -2,37 +2,74 @@
 
 /// A property wrapper that publishes the values of a property of a class.
 ///
-/// The value lives in a `PublishedSubject` the wrapper refers to. A copy of the wrapper shares
-/// that subject once `projectedValue` has been read; before that, the first read of
-/// `projectedValue` on a wrapper whose subject is shared gives it a subject of its own.
+/// Until `projectedValue` is first read the wrapper holds its value itself, so a copy made
+/// before that is independent. The first read moves the value into a `PublishedSubject`, which
+/// copies made after it share.
 @propertyWrapper
 public struct Published<Value> {
-    private var subject: PublishedSubject<Value>
+    private enum Storage {
+        case value(Value)
+        case subject(PublishedSubject<Value>)
+    }
+
+    private var storage: Storage
+    private var link = PublishedLink()
 
     public init(wrappedValue: Value) {
-        subject = PublishedSubject(wrappedValue)
+        storage = .value(wrappedValue)
     }
 
     public init(initialValue: Value) {
-        subject = PublishedSubject(initialValue)
+        storage = .value(initialValue)
     }
 
     /// The property wrapper attribute requires this member; the wrapper is used through the
     /// subscript below, which only a property of a class reaches.
     @available(*, unavailable, message: "@Published is only available on properties of classes")
     public var wrappedValue: Value {
-        get { subject.value }
-        set { subject.send(newValue) }
+        get { currentValue }
+        set { store(newValue) }
     }
 
-    /// What the compiler calls to read and write a wrapped property of a class instance.
+    /// What the compiler calls to read and write a wrapped property of a class instance. A set
+    /// announces the change on the object's `objectWillChange` before it looks at the storage,
+    /// so that a subscriber of `objectWillChange` that projects the property first still sees
+    /// the new value delivered and stored.
     public static subscript<EnclosingSelf: AnyObject>(
         _enclosingInstance object: EnclosingSelf,
         wrapped wrappedKeyPath: ReferenceWritableKeyPath<EnclosingSelf, Value>,
         storage storageKeyPath: ReferenceWritableKeyPath<EnclosingSelf, Published<Value>>
     ) -> Value {
-        get { object[keyPath: storageKeyPath].subject.value }
-        set { object[keyPath: storageKeyPath].subject.send(newValue) }
+        get { object[keyPath: storageKeyPath].currentValue }
+        set {
+            let link = object[keyPath: storageKeyPath].link
+            if !link.claim(by: object) {
+                object[keyPath: storageKeyPath].link = PublishedLink(claimedBy: object)
+            }
+            existingObjectWillChange(of: object)?.send()
+            switch object[keyPath: storageKeyPath].storage {
+            case .value:
+                object[keyPath: storageKeyPath].storage = .value(newValue)
+            case .subject(let subject):
+                subject.deliverAndStore(newValue)
+            }
+        }
+    }
+
+    private var currentValue: Value {
+        switch storage {
+        case .value(let value): value
+        case .subject(let subject): subject.value
+        }
+    }
+
+    private mutating func store(_ newValue: Value) {
+        switch storage {
+        case .value:
+            storage = .value(newValue)
+        case .subject(let subject):
+            subject.deliverAndStore(newValue)
+        }
     }
 
     /// The publisher the `$` prefix of the property gives. Setting it keeps the property's own
@@ -43,11 +80,14 @@ public struct Published<Value> {
     }
 
     private mutating func project() -> Publisher {
-        if !subject.isProjected, !isKnownUniquelyReferenced(&subject) {
-            subject = subject.copy()
+        switch storage {
+        case .subject(let subject):
+            return Publisher(subject)
+        case .value(let value):
+            let subject = PublishedSubject(value, link: link)
+            storage = .subject(subject)
+            return Publisher(subject)
         }
-        subject.isProjected = true
-        return Publisher(subject)
     }
 
     /// The publisher of a property marked with `@Published`.
@@ -68,9 +108,8 @@ public struct Published<Value> {
 }
 
 extension Published: PublishedField {
-    var objectWillChange: ObservableObjectPublisher? {
-        get { subject.objectWillChange }
-        nonmutating set { subject.objectWillChange = newValue }
+    func claim(by object: AnyObject) {
+        _ = link.claim(by: object)
     }
 }
 
@@ -82,50 +121,78 @@ extension Publisher where Failure == Never {
 }
 
 /// A `Published` seen without its value type, so that `ObservableObject` can find the published
-/// properties of an object and connect them to its `objectWillChange`.
+/// properties of an object and claim them for it.
 protocol PublishedField {
-    var objectWillChange: ObservableObjectPublisher? { get nonmutating set }
+    func claim(by object: AnyObject)
 }
 
-/// The storage of one published property: its value, its subscribers, the upstream
-/// subscriptions `assign(to:)` attached, and the `objectWillChange` of the object it belongs to.
-/// A new value is announced on `objectWillChange`, then delivered, and stored last, so that the
-/// property still reads the old value while subscribers receive the new one.
-final class PublishedSubject<Value> {
-    private(set) var value: Value
-    var isProjected = false
-    var objectWillChange: ObservableObjectPublisher?
-    private var conduits: [any SubjectConduit<Value, Never>] = []
+/// What a `Published` instance and its copies hold for as long as they live: the object whose
+/// property it is, and the upstream subscriptions `assign(to:)` attached, which are cancelled
+/// when the last of them goes. Its end also forgets the `objectWillChange` of an object that is
+/// gone.
+final class PublishedLink {
+    private(set) weak var object: AnyObject?
+    private var objectID: ObjectIdentifier?
     private var upstreams: [any Subscription] = []
 
-    init(_ value: Value) {
-        self.value = value
+    init() {}
+
+    init(claimedBy object: AnyObject) {
+        _ = claim(by: object)
     }
 
     deinit {
         for upstream in upstreams {
             upstream.cancel()
         }
+        if let objectID {
+            forgetObjectWillChange(of: objectID)
+        }
     }
 
-    /// A subject with the same value and `objectWillChange`, without subscribers or upstreams.
-    func copy() -> PublishedSubject {
-        let copy = PublishedSubject(value)
-        copy.objectWillChange = objectWillChange
-        return copy
+    /// Records the object as the owner unless another object that is alive owns it already,
+    /// and tells whether the object owns it now.
+    func claim(by object: AnyObject) -> Bool {
+        if let owner = self.object {
+            return owner === object
+        }
+        self.object = object
+        objectID = ObjectIdentifier(object)
+        return true
     }
 
-    func send(_ newValue: Value) {
-        objectWillChange?.send()
+    func attach(upstream: any Subscription) {
+        upstreams.append(upstream)
+        upstream.request(.unlimited)
+    }
+}
+
+/// The value and the subscribers of a published property once its publisher was projected.
+/// A new value is delivered first and stored last, so that the property still reads the old
+/// value while subscribers receive the new one.
+final class PublishedSubject<Value> {
+    private(set) var value: Value
+    private(set) weak var link: PublishedLink?
+    private var conduits: [any SubjectConduit<Value, Never>] = []
+
+    init(_ value: Value, link: PublishedLink) {
+        self.value = value
+        self.link = link
+    }
+
+    func deliverAndStore(_ newValue: Value) {
         for conduit in conduits {
             conduit.offer(newValue)
         }
         value = newValue
     }
 
-    func attach(upstream: any Subscription) {
-        upstreams.append(upstream)
-        upstream.request(.unlimited)
+    /// A value `assign(to:)` sets, announced on the `objectWillChange` of the property's object.
+    func assign(_ newValue: Value) {
+        if let object = link?.object {
+            existingObjectWillChange(of: object)?.send()
+        }
+        deliverAndStore(newValue)
     }
 
     func receive<S>(subscriber: S) where S: Subscriber, S.Failure == Never, S.Input == Value {
@@ -204,8 +271,8 @@ final class PublishedSubject<Value> {
 }
 
 /// The subscriber `assign(to:)` attaches. It holds the property's subject weakly, asks for every
-/// value, sets each on the property, and takes no notice of a completion, so that the property
-/// keeps the values an upstream sends after it.
+/// value, sets each on the property while the `Published` instance lives, and takes no notice of a
+/// completion, so that the property keeps the values an upstream sends after it.
 final class PublishedSubscriber<Value>: Subscriber {
     typealias Input = Value
     typealias Failure = Never
@@ -217,15 +284,17 @@ final class PublishedSubscriber<Value>: Subscriber {
     }
 
     func receive(subscription: any Subscription) {
-        guard let subject else {
+        guard let link = subject?.link else {
             subscription.cancel()
             return
         }
-        subject.attach(upstream: subscription)
+        link.attach(upstream: subscription)
     }
 
     func receive(_ input: Value) -> Subscribers.Demand {
-        subject?.send(input)
+        if let subject, subject.link != nil {
+            subject.assign(input)
+        }
         return .none
     }
 
