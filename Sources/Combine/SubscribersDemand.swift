@@ -81,7 +81,6 @@ extension Subscribers {
 
         public static func * (lhs: Subscribers.Demand, rhs: Int) -> Subscribers.Demand {
             if lhs.isUnlimited { return .unlimited }
-            precondition(rhs >= 0 || lhs.rawValue == 0, "Subscribers.Demand cannot be negative")
             let product = Int(lhs.rawValue).multipliedReportingOverflow(by: rhs)
             return finite(product.partialValue, overflow: product.overflow)
         }
