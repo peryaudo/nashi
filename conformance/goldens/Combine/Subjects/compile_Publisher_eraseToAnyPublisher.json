@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/compile_Publisher_eraseToAnyPublisher",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a33f2c6d26f2b12541bb6e49f803da65981353adcaf71ecf744da0d2910ee05a"
+}

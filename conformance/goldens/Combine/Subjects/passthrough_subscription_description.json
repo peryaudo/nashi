@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/passthrough_subscription_description",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "PassthroughSubject"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "daa32e602ed8040f23edfafe1fb6c0b1a7cd807f8504d671372b3547e493b29c"
+}

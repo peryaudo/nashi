@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/current_value_value_array_append",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value [0]", "value [0, 1]"]
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e03993fb9b27bafce9a00cc224166b180d9bd0c704d18756a0af4ff5c8e692d"
+}

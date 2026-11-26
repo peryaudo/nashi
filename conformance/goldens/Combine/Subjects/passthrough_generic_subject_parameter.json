@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/passthrough_generic_subject_parameter",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 1", "value 2", "value 3", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e2acee6e4d0e43f4efb862b7c9bf9e968adb3b0f11b97a922521083a59324c2"
+}

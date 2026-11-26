@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/current_value_send_subscription_after_finished",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c005018bb73f98167f24fb65553d3baa5e6e5cd9b45a7d2dd46485ee1396323"
+}

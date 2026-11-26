@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/any_subscriber_subject_with_publisher",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 1", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b11aee50134485f7911cc40b203feb6e16ec4525c400e1b5f5625c305e833b7e"
+}

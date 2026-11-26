@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/current_value_sink",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value 0", "value 1", "value 2", "completion"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e00b9863fc6a5060df9735f098bbdede473b2c68c40e75127930a626ab2dc4a6"
+}

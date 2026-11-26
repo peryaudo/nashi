@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Subjects/subscribe_subject_demand_from_passthrough",
+  "records": [
+    {
+      "key": "without a subscriber",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "subscriber without demand",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "after a request",
+      "kind": "value",
+      "value": ["upstream request unlimited"]
+    },
+    {
+      "key": "after a second request",
+      "kind": "value",
+      "value": ["upstream request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3338fbdfd4ceb94a7a798e6a2ab87f6c52058089f892eb5f79233af03a6f3b7d"
+}

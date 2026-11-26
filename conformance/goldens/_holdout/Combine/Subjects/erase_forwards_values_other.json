@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/erase_forwards_values_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "upstream request unlimited", "value a", "value b", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1555e9036fa10385082997a7007bd291f4447b546ecf72dd94e4f4f0d97e9b3"
+}

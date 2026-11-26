@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/passthrough_two_late_subscribers",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["subscription", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["subscription", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5007490cf3748937e3b9182009c7d02cc02636ab00f37ae6b52b74fbce6a6e6"
+}

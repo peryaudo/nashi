@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/passthrough_subscription_mirror",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["some"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "optional"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59fe6017694e992d69dbb1f6c077807289e745060f8df971b0760a358e0d0985"
+}

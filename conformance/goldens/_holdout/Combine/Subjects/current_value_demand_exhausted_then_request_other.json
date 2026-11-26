@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Subjects/current_value_demand_exhausted_then_request_other",
+  "records": [
+    {
+      "key": "before the request",
+      "kind": "value",
+      "value": ["subscription", "value z"]
+    },
+    {
+      "key": "after the request",
+      "kind": "value",
+      "value": ["subscription", "value z", "value b"]
+    },
+    {
+      "key": "after a later value",
+      "kind": "value",
+      "value": ["subscription", "value z", "value b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5481b690bfd0de01bad3bae07209803b69d9d70bc650a58168e5713ac354f552"
+}

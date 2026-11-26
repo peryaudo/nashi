@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/passthrough_releases_subscriber_on_finished",
+  "records": [
+    {
+      "key": "subscriber alive after finished",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c193b243a1a498b4083823b5fe00c82368c5d15fc4632a0805999ed369c92e13"
+}

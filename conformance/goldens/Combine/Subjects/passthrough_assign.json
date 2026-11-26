@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/passthrough_assign",
+  "records": [
+    {
+      "key": "history",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c62ca816c875139964f6971fb78937bbf56788dcdc6937bfdaecc8c937bcf947"
+}

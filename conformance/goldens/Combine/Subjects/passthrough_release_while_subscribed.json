@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/passthrough_release_while_subscribed",
+  "records": [
+    {
+      "key": "subject alive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "783c3f476d561883970ffd972747f4b0f82f72a352f44ea7bb440833ba340495"
+}

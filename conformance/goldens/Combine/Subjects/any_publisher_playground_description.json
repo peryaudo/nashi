@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/any_publisher_playground_description",
+  "records": [
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals description",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32fb957c2019b1ccd4845a8120a1a22f62a8ddb22fc98f0c0dc4be3cca31c63c"
+}

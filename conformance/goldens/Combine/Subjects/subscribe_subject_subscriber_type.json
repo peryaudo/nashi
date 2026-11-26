@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Subjects/subscribe_subject_subscriber_type",
+  "records": [
+    {
+      "key": "subscribers received",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "is an AnySubscriber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is a class instance",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subject was sent",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68f4f6ee9bc3d1de49a0e0853eb3a39aa0ac6e8941364c2a515c9beeefa810e5"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/passthrough_two_subscribers",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["subscription", "value 1", "value 2", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["subscription", "value 1", "value 2", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b903879ae08fdacb56b21b0b2ef109f2e6cbfc091eb8027d83b34e3a7e7a80d1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/subscribe_subject_just_to_current_value",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "737af61be1ee2a9863e08cd4f308f4d6736e8b91ddf429863b4096f3d9f6a4ee"
+}

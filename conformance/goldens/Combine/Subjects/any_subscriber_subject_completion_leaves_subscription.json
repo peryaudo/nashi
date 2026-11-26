@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/any_subscriber_subject_completion_leaves_subscription",
+  "records": [
+    {
+      "key": "upstream",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43b58872a6f347cae0fc5f9f74ee2268dfe64e507df7f28899b4082a1bf81d72"
+}

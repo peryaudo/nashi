@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/current_value_value_after_failure",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 0", "failure Failed(code: 7)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c312a4770e13b8f871bc2f981d7e4e489ed0f050bc42f7ed4e6fa201f40e408"
+}

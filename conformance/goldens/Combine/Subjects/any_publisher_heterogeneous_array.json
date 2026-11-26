@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/any_publisher_heterogeneous_array",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 1", "finished", "subscription", "finished", "subscription", "value 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "465dc10a6e8a99b5a34b36bf3438f8ad1cc503f87201a5c6cec5925fe530f5be"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/subscribe_subject_releases_subject_on_completion",
+  "records": [
+    {
+      "key": "subject alive after finished",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2ece0d2747f114fc9ad994eb4b85a0c375813ebe868990f6fe33b4abb11380d"
+}

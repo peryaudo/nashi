@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/erase_empty",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b33cd6b8b7fa725f888e78e530c5ed61b6dae82fa47fb6eb66b548b63aa6f2c"
+}

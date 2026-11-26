@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/passthrough_sink_cancel",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da8e2b9e69c45c5c3d66aec56c8ceffb80e243c7aa647ac90eee45fe187413a7"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/compile_type_PassthroughSubject",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d455fef0b98cbd489148b14c8a8bd826f82220ffb1c2dcfe557ee388372ff1f6"
+}

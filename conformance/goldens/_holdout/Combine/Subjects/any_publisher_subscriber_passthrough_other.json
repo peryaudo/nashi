@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Subjects/any_publisher_subscriber_passthrough_other",
+  "records": [
+    {
+      "key": "subscribers received",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "has the subscriber's type",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the same object",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e772047da88460a2a29c620a0d48da0eaee80de193e4c3183ac8f7f9f0eaf13f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/passthrough_sink",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value 1", "value 2", "completion"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6385d8fa138c955893207ae16b3a140744a7ad8663d60f26278db355dafcf88"
+}

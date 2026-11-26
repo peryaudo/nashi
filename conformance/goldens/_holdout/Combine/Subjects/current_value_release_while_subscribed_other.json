@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/current_value_release_while_subscribed_other",
+  "records": [
+    {
+      "key": "subject alive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value z"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa0ba17296ea2037cbf3370423580787438dcac1bc2fc64eccd80bd2b7cb01ad"
+}

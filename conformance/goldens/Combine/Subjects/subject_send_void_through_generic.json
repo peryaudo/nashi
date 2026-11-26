@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/subject_send_void_through_generic",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["send ()", "send ()"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f215fc0a89b0dd9abc44061a426e07e2ab0d00b6f742d2576412ea98a23cc72e"
+}

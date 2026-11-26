@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/any_publisher_forwards_failure",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "upstream request unlimited", "value 1", "value 2", "failure Failed(code: 7)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26768b36d6aa0e2e1236826782c5483912a6bd68e6a72ba4a302550b630b3a3a"
+}

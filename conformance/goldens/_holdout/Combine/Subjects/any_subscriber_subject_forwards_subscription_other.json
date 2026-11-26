@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/any_subscriber_subject_forwards_subscription_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["send subscription", "upstream request 3"]
+    },
+    {
+      "key": "same subscription",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "951c8ddafe33b0c00d3ac835b6790af7ea1bf4d8cbb7f0c2962259281d25af16"
+}

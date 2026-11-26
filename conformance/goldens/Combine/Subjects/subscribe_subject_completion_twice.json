@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/subscribe_subject_completion_twice",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["send subscription", "send finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d3d46059a76d82c0b39faa9983ec6f396ba97c76cae401682a94c5ca57ab290"
+}

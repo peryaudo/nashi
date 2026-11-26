@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/current_value_cancel_stops_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 0", "value 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9299e291d153b28066c81ec4a34f2faf062a43ec6d3862c2688ae100547ea485"
+}

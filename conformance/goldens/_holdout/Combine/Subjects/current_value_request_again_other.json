@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/current_value_request_again_other",
+  "records": [
+    {
+      "key": "after the second request",
+      "kind": "value",
+      "value": ["subscription", "value z"]
+    },
+    {
+      "key": "after a value",
+      "kind": "value",
+      "value": ["subscription", "value z", "value a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab01aef159d6bbcf4bedda246218d5ddb522b527a7dc7c38eb6b95e053f764c5"
+}

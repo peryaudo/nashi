@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/passthrough_keeps_subscriber_alive",
+  "records": [
+    {
+      "key": "subscriber alive",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "210fcadb6004beedfe4d2c572afab28906de2cda457d5b9eb7a671602d446f7c"
+}

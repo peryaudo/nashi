@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/current_value_optional_output",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value nil", "value nil", "value Optional(1)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71e1bc2f555e5b21aa35be020729065c0fa75db599e555e19390bab50bdfc212"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/current_value_two_subscribers",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["subscription", "value 0", "value 1", "value 2", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["subscription", "value 0", "value 1", "value 2", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "083c05a86e8120d4ab8a2c873ae26ec966102961e3965b43cc3db9040075961c"
+}

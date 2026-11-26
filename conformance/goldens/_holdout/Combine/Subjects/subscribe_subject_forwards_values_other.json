@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/subscribe_subject_forwards_values_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["send subscription", "send a", "send b", "send finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "640644a2757397f236a30beca57847f9bf6c3de8727832df5b53e6a56e1511e0"
+}

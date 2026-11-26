@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/erase_current_value",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 0", "value 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2fac2b6f890653291dd39309acd3fb8e64701dd324ad11ab4fbddfe14cd01f89"
+}

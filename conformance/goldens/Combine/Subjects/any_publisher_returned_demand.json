@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/any_publisher_returned_demand",
+  "records": [
+    {
+      "key": "demand",
+      "kind": "value",
+      "value": "2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf0b7664d76bb735987074f03d5675e3a5b522e42e0098a3e9ea73cad6a0545f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/passthrough_finished_reaches_subscriber",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 1", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4b65402ea4ea0a6505047a798a3c2706f9a8b79edb9a7b3655a19499dd562b8"
+}

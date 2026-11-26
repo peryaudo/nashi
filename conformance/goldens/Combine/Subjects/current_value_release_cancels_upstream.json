@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/current_value_release_cancels_upstream",
+  "records": [
+    {
+      "key": "while the subject lives",
+      "kind": "value",
+      "value": ["upstream request unlimited"]
+    },
+    {
+      "key": "after the subject is gone",
+      "kind": "value",
+      "value": ["upstream request unlimited", "upstream cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df066c71b284fdfbdd6fdd20fed2f1bd354fcbebc9ebbacc4661424df88b740a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/passthrough_independent_demands",
+  "records": [
+    {
+      "key": "limited",
+      "kind": "value",
+      "value": ["subscription", "value 1"]
+    },
+    {
+      "key": "unlimited",
+      "kind": "value",
+      "value": ["subscription", "value 1", "value 2", "value 3", "value 4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5758b232e9bc9190df05e7ed7abcb83e8fa0f00ca734f37cb7747e2d7d133b50"
+}

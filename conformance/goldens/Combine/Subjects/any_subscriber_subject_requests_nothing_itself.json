@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/any_subscriber_subject_requests_nothing_itself",
+  "records": [
+    {
+      "key": "upstream",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "429f86cd12ef750a6e8e11199cc6132062ef5e5863d5c7a001d74dd255b89275"
+}

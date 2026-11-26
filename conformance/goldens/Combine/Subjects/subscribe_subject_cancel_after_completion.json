@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/subscribe_subject_cancel_after_completion",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["send subscription", "send finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e87cb31c453ba739f47c1f4e201a2fec3d877358f116c47204c3aae9bb1f351"
+}

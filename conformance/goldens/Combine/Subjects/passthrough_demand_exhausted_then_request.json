@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Subjects/passthrough_demand_exhausted_then_request",
+  "records": [
+    {
+      "key": "before the request",
+      "kind": "value",
+      "value": ["subscription", "value 1"]
+    },
+    {
+      "key": "after the request",
+      "kind": "value",
+      "value": ["subscription", "value 1"]
+    },
+    {
+      "key": "after a later value",
+      "kind": "value",
+      "value": ["subscription", "value 1", "value 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "506e30e75f2a63c0efb62397e8701b153a8ffd371a5258edbb553dcf94caf36c"
+}

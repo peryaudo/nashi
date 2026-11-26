@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/any_publisher_subscribe_twice",
+  "records": [
+    {
+      "key": "before any subscriber",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after two subscribers",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "682a29cd248fd32d272d35631c9c6312486b8a7627735e6271a3f5e214ce6741"
+}

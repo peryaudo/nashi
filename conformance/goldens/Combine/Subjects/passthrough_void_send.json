@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/passthrough_void_send",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value ()", "value ()"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0d9993110aa06807ac8b7bf464e43d05ccf73598c497ad3629209f5caa542d2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/current_value_generic_subject_parameter",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 0", "value 1", "value 2", "value 3", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6226bd6afbf6cc23a3c214b8f442643f2d3a5f13127aee9ce672d97423f956ac"
+}

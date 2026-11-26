@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/passthrough_subscription_playground_description",
+  "records": [
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "PassthroughSubject"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e59f9b33c6370106e8de3d6a643998c277738ab67474c06efe08a7d124c1cc8e"
+}

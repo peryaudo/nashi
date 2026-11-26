@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/subscribe_subject_cancel_leaves_subject_usable",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 1", "value 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f539f144c483e1e383c9013d7b98e95277357eb62905cbef65078b3c628a47d7"
+}

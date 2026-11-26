@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/current_value_same_subscriber_twice",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 0", "subscription", "value 0", "value 1", "value 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ceb15cb0d15dac7ba078377cb377fab6b73d03d18cfb40de566493346148a1a"
+}

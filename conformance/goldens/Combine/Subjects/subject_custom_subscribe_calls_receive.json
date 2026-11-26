@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/subject_custom_subscribe_calls_receive",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["receive subscriber", "receive subscriber"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42a6c666733cdc2f4f3db908d5a3e537a44828647e583907e74cb5b3ae0e1486"
+}

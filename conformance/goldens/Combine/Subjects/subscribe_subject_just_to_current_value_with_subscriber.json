@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/subscribe_subject_just_to_current_value_with_subscriber",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 0", "value 1", "finished"]
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88bb41848fb86cce3b0f9a7b0ed926f58f59fe84ff9e4949ffc9a0193f6324b2"
+}

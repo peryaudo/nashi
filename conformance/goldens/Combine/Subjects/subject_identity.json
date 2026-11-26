@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Subjects/subject_identity",
+  "records": [
+    {
+      "key": "same reference",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "other subject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identifier of the object",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9a0d573bb1f899a871b1f494acd488aae0c44b984850834f618f0ba7907e85f"
+}

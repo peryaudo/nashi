@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/any_publisher_subscription_passthrough_other",
+  "records": [
+    {
+      "key": "same subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "upstream request 3", "upstream cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "868e64224361901fb3c06cf6ee79168938f7bfd48e12bf2be0722058d6713b9a"
+}

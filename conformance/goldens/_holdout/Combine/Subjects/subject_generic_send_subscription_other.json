@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/subject_generic_send_subscription_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["send subscription"]
+    },
+    {
+      "key": "same subscription",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd6ff0ea438abb8f6f24f689f500daefd485237857efa37a8f9a225ccaa9bb39"
+}

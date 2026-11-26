@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/any_publisher_wraps_any_publisher",
+  "records": [
+    {
+      "key": "subscribers received",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "is the same object",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e2fae8cfb8acb139ccf2b4f8a6673229818e3346844b04f70e5b1dd293a1697"
+}

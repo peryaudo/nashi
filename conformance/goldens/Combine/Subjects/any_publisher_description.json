@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/any_publisher_description",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "AnyPublisher"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "937bd7e9f97cb733d914e90b297f91f0632ea89b189cff3eeb74a76f6b72a185"
+}

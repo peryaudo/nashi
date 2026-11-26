@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Subjects/current_value_value_read_is_copy",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value [0]"]
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": [0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a7ab4ce85e926e8e5e38e08c6f6540537a625cd89a455208436bef91d30d878"
+}

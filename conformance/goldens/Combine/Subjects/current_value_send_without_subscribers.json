@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/current_value_send_without_subscribers",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 2", "value 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "347df2982d31252e50c2bccdcb77de3e47d50a70ef8af3486f74837098862d5c"
+}

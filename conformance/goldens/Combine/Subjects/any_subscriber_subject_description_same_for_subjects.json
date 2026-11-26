@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/any_subscriber_subject_description_same_for_subjects",
+  "records": [
+    {
+      "key": "same text",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "interpolation gives the description",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e0d5fa5ff5549c71be8b3c15a962de7edaf2b089fa0b16636fe057b8799f973"
+}

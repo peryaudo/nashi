@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/any_publisher_copy_shares_publisher",
+  "records": [
+    {
+      "key": "subscribers received",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0f61e907311334769defe4f70196344e7ca2e1c85891d260e8b3c5eeb40a111"
+}

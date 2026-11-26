@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/compile_CurrentValueSubject_requirements",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f87f5d83dc4ea13ed04ff2730f130750451caa43e70d207c17bb85b5c2c2582a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/current_value_subscription_mirror",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["some"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "optional"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "314c5bad00e930ae287a61af474f0f10a0d77c4ef4422b3d049515ab40a2e837"
+}

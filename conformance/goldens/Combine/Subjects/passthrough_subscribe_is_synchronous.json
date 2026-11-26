@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/passthrough_subscribe_is_synchronous",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f08791974980335f6e6748158543a744a1444155b17201af994593a51662d6f8"
+}

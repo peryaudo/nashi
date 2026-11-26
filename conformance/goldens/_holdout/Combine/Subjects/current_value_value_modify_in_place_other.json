@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Subjects/current_value_value_modify_in_place_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value z", "value zy"]
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "zy"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb2a2ac60199c6ffa9b839204dbec7edc72529e710c16ca05b54390c87a6a426"
+}

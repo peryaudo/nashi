@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/passthrough_same_subscriber_twice_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "subscription", "value a", "value a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4aa105f90bdaf666e84eb2977c5193eb15d60ceff6e5bf1ef1e71a5683e00591"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/current_value_void_send",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value ()", "value ()", "value ()"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53171e945f63e8ce899dcd12be96d097268476c1cad59fd6b3cc9562251bb1e3"
+}

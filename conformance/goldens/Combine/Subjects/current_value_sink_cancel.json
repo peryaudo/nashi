@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Subjects/current_value_sink_cancel",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value 0", "value 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b5aae05cf3246a0b64f1396c7566f357c3fc9a7c4aaee4b4163d23e63598d4f"
+}
