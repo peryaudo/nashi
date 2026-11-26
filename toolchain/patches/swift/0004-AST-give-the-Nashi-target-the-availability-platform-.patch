@@ -12,28 +12,31 @@ needed no `#available` guard.
 
 Make iOS (and with it anyAppleOS and, under
 -application-extension, iOSApplicationExtension) the target's
-availability platform. The version it deploys to is the OS version of
-the triple, as in aarch64-nashi-linux17.0-gnu, and without one 26.2,
-the iOS runtime Nashi is compared with. The version is no part of the
-module triple, and a module made for a later version than the one
-being compiled for is refused in the words used for iOS.
+availability platform. The version it deploys to is the one an iOS
+triple with the OS version of the triple deploys to, as in
+aarch64-nashi-linux17.0-gnu, so 19 stands for 26 there as well, and
+with major version 0 or none it is 26.2, the iOS runtime Nashi is
+compared with. The version is no part of the module triple, and a
+module made for a later version than the one being compiled for is
+refused in the words used for iOS.
 
 Which Swift and Objective-C runtime features there are does not follow
 the iOS version: Nashi ships its own runtimes, so these stay available
 at every deployment version.
 
 diff --git a/include/swift/Basic/Platform.h b/include/swift/Basic/Platform.h
-index 2e584862003ea1708c57dbbe9b78404302266342..02dd9962370d7f935cb19ec86932ddd06c568e6d 100644
+index 2e584862003ea1708c57dbbe9b78404302266342..6c760b0b3184c02aa95e17134ce2ec9d52f7d506 100644
 --- a/include/swift/Basic/Platform.h
 +++ b/include/swift/Basic/Platform.h
-@@ -92,6 +92,10 @@ namespace swift {
+@@ -92,6 +92,11 @@ namespace swift {
    StringRef getPlatformNameForTriple(const llvm::Triple &triple);
  
    /// Returns the version tuple for a given target triple
 +  ///
-+  /// For Nashi this is the iOS version it deploys to: the OS version of the
-+  /// triple, as in aarch64-nashi-linux17.0-gnu, or without one the version of
-+  /// the iOS runtime Nashi is compared with.
++  /// For Nashi this is the iOS version it deploys to: what an iOS triple with
++  /// the OS version of the triple deploys to, as in aarch64-nashi-linux17.0-gnu,
++  /// or with major version 0 the version of the iOS runtime Nashi is compared
++  /// with.
    llvm::VersionTuple getVersionForTriple(const llvm::Triple &triple);
  
    /// Returns the platform Kind for Darwin triples.
@@ -94,22 +97,24 @@ index f4a3454ed3b9e19ebfa10070679b9a7f9509a6d1..4f397bf1497b13962591dbf25080ec49
        return (enableAppExtensionRestrictions
                    ? PlatformKind::macCatalystApplicationExtension
 diff --git a/lib/Basic/Platform.cpp b/lib/Basic/Platform.cpp
-index df1af0015d94275facec4a0a4bc6bf4d16ec8844..7dc451e6ad32ad54303fd364541b32ff356256aa 100644
+index df1af0015d94275facec4a0a4bc6bf4d16ec8844..95481db9a8192114323b34646012bfbe16b18a3a 100644
 --- a/lib/Basic/Platform.cpp
 +++ b/lib/Basic/Platform.cpp
-@@ -320,6 +320,11 @@ llvm::VersionTuple swift::getVersionForTriple(const llvm::Triple &triple) {
+@@ -320,6 +320,13 @@ llvm::VersionTuple swift::getVersionForTriple(const llvm::Triple &triple) {
      return triple.getOSVersion();
    } else if (triple.isAndroid()) {
      return triple.getEnvironmentVersion();
 +  } else if (tripleIsNashi(triple)) {
 +    llvm::VersionTuple OSVersion = triple.getOSVersion();
-+    if (OSVersion.empty())
++    if (OSVersion.getMajor() == 0)
 +      return llvm::VersionTuple(/*Major=*/26, /*Minor=*/2);
-+    return OSVersion;
++    // What an iOS triple with this OS version deploys to (19 is 26).
++    return llvm::Triple("arm64", "apple", "ios" + OSVersion.getAsString())
++        .getiOSVersion();
    }
    return llvm::VersionTuple(/*Major=*/0, /*Minor=*/0, /*Subminor=*/0);
  }
-@@ -472,7 +477,8 @@ llvm::Triple swift::getTargetSpecificModuleTriple(const llvm::Triple &triple) {
+@@ -472,7 +479,8 @@ llvm::Triple swift::getTargetSpecificModuleTriple(const llvm::Triple &triple) {
                          triple.getOSName(), environment);
    }
  
