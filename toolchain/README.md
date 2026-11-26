@@ -259,7 +259,8 @@ cmake, ninja, the official toolchain, and the development files of libuuid (`uui
 installed in the system, name their directories at every start in `CMAKE_INCLUDE_PATH` and
 `CMAKE_LIBRARY_PATH`: the check and the build's CMake both read them.
 
-The measured machine has no `uuid-dev`, and job 1 predates the check. Job 2 was started with the
-two variables naming `usr/include` and `usr/lib/aarch64-linux-gnu` of the package unpacked below
-`~/.cache/nashi-toolchain-host/uuid-dev` (`apt-get download uuid-dev`, `dpkg -x`, and its
-`libuuid.so` link pointed at the system's `libuuid.so.1`).
+The measured machine had no `uuid-dev` when the builds above were made, and job 1 predates the
+check. Job 2 and the build with the patch series were started with the two variables naming
+`usr/include` and `usr/lib/aarch64-linux-gnu` of the package unpacked below
+`~/.cache/nashi-toolchain-host/uuid-dev`. Since 2026-11-26 `uuid-dev` is installed in the system
+(`dpkg -s uuid-dev`), and a start needs neither variable.
