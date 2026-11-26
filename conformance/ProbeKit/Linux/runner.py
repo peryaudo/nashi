@@ -31,6 +31,7 @@ UNUSABLE, FAILED = 2, 3
 PUBLIC, HOLDOUT = "public", "holdout"
 PROBE_ID = re.compile(r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*/[A-Za-z0-9_]+\Z")
 FUNCTION = re.compile(r"probe_[A-Za-z0-9_]+\Z")
+MODULE_NAME = re.compile(r"[A-Za-z][A-Za-z0-9_]*\Z")
 CLASS_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_.]*\Z")
 TIMEZONE = re.compile(r"[A-Za-z0-9_+/-]{1,255}\Z")
 DIGEST = re.compile(r"[0-9a-f]{64}\Z")
@@ -52,6 +53,11 @@ MAX_TIMEOUT = 600.0
 DEFAULT_TIMEOUT = 10.0
 # Set by tools/conform for the judges' own tests, which never build or run the repository's probes.
 SELFTEST = "NASHI_CONFORM_SELFTEST"
+# Set by harness/merge-request to a value of its own for the judges of one attempt: a run that
+# finds the results of a run of the same session on the same tree judges those (README.md, "Sessions").
+SESSION = "NASHI_CONFORM_SESSION"
+SESSION_NAME = re.compile(r"[0-9a-f]{16,64}\Z")
+SESSION_FORMAT = 1
 MAX_BUILD_LOG = 64 * 1024 * 1024
 # What one run may spend on finding the probes that do not compile: builds asked for, and seconds
 # from the first of them until another may be asked for.
@@ -179,6 +185,10 @@ def matches(probe_id, prefix):
     return prefix is None or probe_id == prefix or probe_id.startswith(prefix + "/")
 
 
+def module_of(probe_id):
+    return probe_id.split("/")[0]
+
+
 class Probe:
     def __init__(self, identifier, holdout, function, source):
         self.id = identifier
@@ -267,8 +277,11 @@ class Session:
     """A finished run. The lock is held until `close`, so that the results are judged as this
     run left them."""
 
-    def __init__(self, results, lock):
+    def __init__(self, results, lock, left_out=frozenset()):
         self.results = results
+        # The ids of the probes of the build that do not compile, of both sets when both were
+        # built. They may name holdout probes: nothing prints them.
+        self.left_out = frozenset(left_out)
         self._lock = lock
 
     def close(self):
@@ -988,9 +1001,16 @@ class Runner:
 
     # ---- the run ----
 
-    def run(self, prefix=None, kinds=(PUBLIC,), timeout=DEFAULT_TIMEOUT):
+    def run(self, prefix=None, kinds=(PUBLIC,), timeout=DEFAULT_TIMEOUT, modules=None):
         """Builds the probes of `kinds`, runs those under `prefix`, and writes their result
-        documents. Returns a Session; judge its `results` and close it."""
+        documents. With `modules`, a collection of module names, only the probes of those
+        modules are run, and every probe of another module that the build left out because
+        it does not compile gets its document too (README.md, "Modules"). Returns a Session;
+        judge its `results` and close it."""
+        if modules is not None:
+            if isinstance(modules, (str, bytes)) or not all(isinstance(name, str) and MODULE_NAME.match(name) for name in modules):
+                raise Stop(UNUSABLE, "the modules to run are named by the first component of a probe's id")
+            modules = frozenset(modules)
         if isinstance(timeout, bool) or not isinstance(timeout, (int, float)) or not math.isfinite(timeout) or not 0.001 <= timeout <= MAX_TIMEOUT:
             raise Stop(UNUSABLE, "the time a probe may run must be between 0.001 and %d seconds" % MAX_TIMEOUT)
         if self.real_build and os.environ.get(SELFTEST):
@@ -1007,7 +1027,8 @@ class Runner:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX)
             try:
-                return Session(self.settle(prefix, kinds, timeout), lock)
+                results, left_out = self.settle(prefix, kinds, timeout, modules)
+                return Session(results, lock, left_out)
             finally:
                 self.unstage()
         except BaseException:
@@ -1017,18 +1038,81 @@ class Runner:
             if handled:
                 signal.signal(signal.SIGTERM, previous)
 
-    def settle(self, prefix, kinds, timeout):
-        """The run itself, under the lock. Returns the directory of the results to judge."""
+    def session_key(self, probes, own, kinds, timeout, timezone, classes):
+        """A signature of everything a result of a run depends on: the package, by what the
+        build goes by; every probe of the tree and the runner's own, by their bytes; this
+        file; the sets built; the time a probe may run; the time zone; the class names."""
+        try:
+            mine = sha256(read_regular(os.path.abspath(__file__), "runner.py"))
+        except ValueError as error:
+            raise Stop(FAILED, str(error))
+        parts = (self.with_sources(self.package_signature(list(own.values())), probes), mine, ",".join(sorted(kinds)), repr(float(timeout)), timezone) + tuple(classes)
+        return sha256("\0".join(parts).encode("utf-8", "surrogateescape"))
+
+    def session_file(self):
+        return os.path.join(self.sealed, "session.json")
+
+    def earlier_session(self, session, key, prefix, modules, selected):
+        """The ids the build left out in an earlier run of this session on this very tree that
+        ran every probe this run is to run, or None when there is no such run to judge again."""
+        path = self.session_file()
+        if not os.path.lexists(path):
+            return None
+        try:
+            kept = strict_json(read_regular(path, "the record of the session's run"), "the record of the session's run")
+            if not isinstance(kept, dict) or kept.get("format") != SESSION_FORMAT or not isinstance(kept.get("session"), str) \
+                    or not isinstance(kept.get("key"), str) or not (kept.get("prefix") is None or isinstance(kept["prefix"], str)) \
+                    or not (kept.get("modules") is None or isinstance(kept["modules"], list) and all(isinstance(name, str) for name in kept["modules"])) \
+                    or not isinstance(kept.get("left_out"), list) or not all(isinstance(identifier, str) for identifier in kept["left_out"]):
+                raise ValueError("the record of the session's run is not in the runner's format")
+        except ValueError as error:
+            sys.stderr.write("conform: %s; it is ignored\n" % error)
+            return None
+        if kept["session"] != session or kept["key"] != key or kept["prefix"] is not None:
+            return None
+        if kept["modules"] is not None and (modules is None or not modules <= set(kept["modules"])):
+            return None
+        if not all(self.result_path(self.results, probe, create=False) for probe in selected):
+            return None
+        return set(kept["left_out"])
+
+    def forget_session(self):
+        path = self.session_file()
+        if os.path.lexists(path):
+            if os.path.isdir(path) and not os.path.islink(path):
+                raise Stop(FAILED, "%s is a directory, where the runner keeps a file; remove it" % os.path.relpath(path, self.root))
+            os.unlink(path)
+
+    def settle(self, prefix, kinds, timeout, modules=None):
+        """The run itself, under the lock. Returns the directory of the results to judge and
+        the ids of the probes the build left out."""
         self.own(self.sealed_parts)
         self.own(self.sealed_parts + ("results",))
         self.own(self.work_parts + ("results",))
-        self.empty(self.sealed_parts + ("launch",))
-        self.empty(self.work_parts + ("self-check",))
+        session = os.environ.get(SESSION) or None
+        if session is not None and not SESSION_NAME.match(session):
+            raise Stop(UNUSABLE, "%s names no session: it is 16 to 64 lowercase hexadecimal digits" % SESSION)
+        if session is None:
+            self.forget_session()
+            self.empty(self.sealed_parts + ("launch",))
+            self.empty(self.work_parts + ("self-check",))
         timezone = self.pin()
         classes = self.public_classes()
         probes = self.discover()
         own = self.own_probes()
-        selected = [probe for probe in probes if matches(probe.id, prefix) and (HOLDOUT if probe.holdout else PUBLIC) in kinds]
+        selected = [probe for probe in probes if matches(probe.id, prefix) and (HOLDOUT if probe.holdout else PUBLIC) in kinds
+                    and (modules is None or module_of(probe.id) in modules)]
+        if session is not None:
+            key = self.session_key(probes, own, kinds, timeout, timezone, classes)
+            left_out = self.earlier_session(session, key, prefix, modules, selected)
+            if left_out is not None:
+                sys.stderr.write("conform: this session has run these probes on this very tree (%s); its results are judged again, and nothing is built or run\n"
+                                 % os.path.relpath(self.session_file(), self.root))
+                sys.stderr.flush()
+                return self.results, left_out
+            self.forget_session()
+            self.empty(self.sealed_parts + ("launch",))
+            self.empty(self.work_parts + ("self-check",))
         # A result of an earlier run never outlives the run that was to replace it.
         for probe in selected:
             for base in self.bases(probe):
@@ -1039,6 +1123,12 @@ class Runner:
         built = [probe for probe in probes if not probe.holdout or HOLDOUT in kinds]
         token, excluded = self.build(built, own, [probe for probe in probes if probe.holdout and HOLDOUT not in kinds])
         self.self_check(own, token, timezone)
+        if modules is not None:
+            # All probes are compiled as one module, so a change in one module's probes can
+            # stop a probe of any other from compiling: what the build says of those is written
+            # too, in place of whatever an earlier run left for them.
+            chosen = {probe.id for probe in selected}
+            selected += [probe for probe in built if probe.id in excluded and probe.id not in chosen and matches(probe.id, prefix)]
         for probe in selected:
             if probe.id in excluded:
                 probe.settle("build_error", excluded[probe.id])
@@ -1046,4 +1136,8 @@ class Runner:
         for probe in selected:
             for base in self.bases(probe):
                 self.replace(self.result_path(base, probe, create=True), probe.result_document())
-        return self.results
+        if session is not None:
+            kept = {"format": SESSION_FORMAT, "session": session, "key": key, "prefix": prefix, "modules": None if modules is None else sorted(modules),
+                    "left_out": sorted(excluded)}
+            self.replace(self.session_file(), (json.dumps(kept, indent=1, sort_keys=True) + "\n").encode("utf-8", "replace"))
+        return self.results, set(excluded)

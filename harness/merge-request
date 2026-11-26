@@ -15,6 +15,18 @@ main inside the dedicated worktree .worktrees/merge-queue. There, in order:
      module has a target in Package.swift. --baseline without --area is a usage error.
 Only then is main fast-forwarded. Requests are serialized by a lock; a rejection leaves main untouched.
 
+The judges run for what the unit can reach. tools/check-scope of the root worktree, which is
+main's and so not the unit's to change, decides it from the paths in which the queue's worktree
+differs from main. When it says "full" (a judge has changed, a path no rule covers), when main has
+no such tool, or when it gives no answer, everything is run: `make check FULL=1`, and the gate and
+the record over every probe, as before. Otherwise `make check` runs what the Makefile of the tree
+selects by the same rules, and the gate and the record are asked for the modules whose probes the
+paths reach, together with the module of the area (`tools/conform --modules`). The result says
+which in "scope": "full", or the groups and modules. The three runs of the comparator in one
+attempt (the ratchet of `make check`, the gate, the record) judge one tree, so they are one
+session of the probe runner (conformance/ProbeKit/Linux/README.md, "Sessions"): the probes are
+built and run by the first of them that needs them, and not again.
+
 api-docs/<Module>.json is one array that every area of a module appends to, so git merges it with
 the driver tools/api-docs-merge, by entries (.gitattributes). The driver's definition lives in the
 repository's configuration, which git does not version; the queue sets it (tools/api-docs-merge
@@ -128,6 +140,7 @@ def overlapping(touched, uncommitted):
 
 
 ITEM_ID = re.compile(r"[A-Za-z0-9_./+-]+")
+MODULE = re.compile(r"[A-Za-z][A-Za-z0-9_]*")
 LEGACY_TAG = re.compile(r"\(item: ([^)]*)\)$")
 REVERTS = re.compile(r"^This reverts commit ([0-9a-f]{40})\b", re.M)
 
@@ -271,10 +284,11 @@ def record_message(milestone, item, area):
         milestone, textwrap.fill(body, width=72, break_long_words=False, break_on_hyphens=False))
 
 
-def record(mq, item, area):
+def record(mq, item, area, modules=(), env=None):
     """Has the comparator write the record of the tree that passed the gate and commits it in the
-    queue's worktree. Returns (whether a commit was made, None), or (False, the lost result)."""
-    run = subprocess.run([os.path.join(mq, "tools", "conform"), "--record", "--holdout"], cwd=mq, text=True, capture_output=True)
+    queue's worktree. Returns (whether a commit was made, None), or (False, the lost result).
+    `modules` are the arguments that name the modules the unit reaches; none means every probe."""
+    run = subprocess.run([os.path.join(mq, "tools", "conform"), "--record", "--holdout"] + list(modules), cwd=mq, text=True, capture_output=True, env=env)
     # 0 and 1 are verdicts on the probes of the whole tree, written either way; an area merged
     # through the baseline gate has probes that fail, so 1 is no verdict on this unit.
     if run.returncode not in (0, 1):
@@ -303,6 +317,57 @@ def record(mq, item, area):
     if done.returncode != 0:
         raise RuntimeError("the record of the passing probes could not be committed: %s" % (done.stderr.strip() or done.stdout.strip()))
     return True, None
+
+
+FULL = "full"
+SCOPE_TIMEOUT = 900
+
+
+def unit_scope(root, mq):
+    """What the unit in the queue's worktree can reach, by the rules of main: (FULL, why), or
+    (the document of tools/check-scope --json, None). Whatever keeps main's tool from answering
+    means the full run, and the reason says so."""
+    tool = os.path.join(root, "tools", "check-scope")
+    if not os.path.isfile(tool):
+        return FULL, "main has no tools/check-scope"
+    try:
+        run = subprocess.run([sys.executable, "-B", tool, "--root", mq, "--base", "main", "--json"], stdin=subprocess.DEVNULL, text=True,
+                             capture_output=True, timeout=SCOPE_TIMEOUT)
+    except subprocess.TimeoutExpired:
+        return FULL, "tools/check-scope of main gave no answer within %d seconds" % SCOPE_TIMEOUT
+    except OSError as error:
+        return FULL, "tools/check-scope of main could not be run: %s" % error.strerror
+    if run.returncode != 0:
+        return FULL, "tools/check-scope of main exited with status %d: %s" % (run.returncode, run.stderr.strip()[-500:])
+    try:
+        scope = json.loads(run.stdout)
+        conform, groups = scope["conform"], scope["groups"]
+        usable = (type(scope["full"]) is bool and type(groups) is list and all(type(group) is str for group in groups)
+                  and (conform is None or conform == "*" or type(conform) is list and conform
+                       and all(type(module) is str and MODULE.fullmatch(module) for module in conform)))
+    except (ValueError, KeyError, TypeError):
+        usable = False
+    if not usable:
+        return FULL, "tools/check-scope of main printed no scope"
+    if scope["full"]:
+        return FULL, "; ".join(str(reason) for reason in scope.get("reasons", [])[:3])
+    return scope, None
+
+
+def gate_modules(scope, area):
+    """The arguments that tell tools/conform which modules the gate and the record are for:
+    those the unit reaches and the module of its area; none when every probe is to be run."""
+    if scope == FULL or scope["conform"] == "*":
+        return []
+    return ["--modules", ",".join(sorted(set(scope["conform"] or []) | {area.split("/")[0]}))]
+
+
+def shown_scope(scope):
+    """What the result says of the scope."""
+    if scope == FULL:
+        return FULL
+    conform = scope["conform"]
+    return " ".join(["lint"] + scope["groups"] + (["conform=%s" % (conform if conform == "*" else ",".join(conform))] if conform else []))
 
 
 API_DOCS_MERGE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools", "api-docs-merge")
@@ -377,30 +442,38 @@ def attempt(root, wt, item, reviewers, area, baseline=False):
     critical = critical_files(root, files)
     if not files:
         return sendback("the unit's commits cancel out; there is nothing to merge")
-    check = subprocess.run(["make", "-C", mq, "check"], text=True, capture_output=True)
+    scope, why_full = unit_scope(root, mq)
+    judged_as = {"scope": shown_scope(scope)}
+    if why_full:
+        judged_as["scope_reason"] = why_full
+    # One session of the probe runner for the judges of this attempt: they judge one tree.
+    env = dict(os.environ, NASHI_CONFORM_SESSION=os.urandom(16).hex())
+    check = subprocess.run(["make", "-C", mq, "check"] + (["FULL=1"] if scope == FULL else []), text=True, capture_output=True, env=env)
     if check.returncode != 0:
-        return sendback("make check failed on main plus this unit", (check.stdout + check.stderr)[-4000:])
+        return dict(sendback("make check failed on main plus this unit", (check.stdout + check.stderr)[-4000:]), **judged_as)
     if area:
         conform = os.path.join(mq, "tools", "conform")
         if not os.access(conform, os.X_OK):
             return lost("tools/conform does not exist yet, so an API area cannot be judged")
         flags = ["--gate", "--holdout"] + (["--baseline"] if baseline else [])
-        gate = subprocess.run([conform] + flags + ["--filter", area], cwd=mq, text=True, capture_output=True)
+        modules = gate_modules(scope, area)
+        gate = subprocess.run([conform] + flags + ["--filter", area] + modules, cwd=mq, text=True, capture_output=True, env=env)
         name = "the %sconformance gate" % ("baseline " if baseline else "")
         if gate.returncode == 1:
-            return sendback("%s failed for %s" % (name, area), (gate.stdout + gate.stderr)[-4000:])
+            return dict(sendback("%s failed for %s" % (name, area), (gate.stdout + gate.stderr)[-4000:]), **judged_as)
         if gate.returncode != 0:
             # tools/conform exits with 1 for a closed gate; every other status is a verdict on no probe.
-            return lost("%s gave no verdict for %s: tools/conform exited with status %d (2: the request or the conformance "
-                        "tree cannot be used; 3: the probes could not be built or run; anything else: it did not finish)"
-                        % (name, area, gate.returncode), (gate.stdout + gate.stderr)[-4000:])
-        recorded, failure = record(mq, item, area)
+            return dict(lost("%s gave no verdict for %s: tools/conform exited with status %d (2: the request or the conformance "
+                             "tree cannot be used; 3: the probes could not be built or run; anything else: it did not finish)"
+                             % (name, area, gate.returncode), (gate.stdout + gate.stderr)[-4000:]), **judged_as)
+        recorded, failure = record(mq, item, area, modules, env)
         if failure:
-            return failure
+            return dict(failure, **judged_as)
     merged_sha = git(mq, "rev-parse", "HEAD").stdout.strip()
     ff, stale = merge_over_record(root, merged_sha, "merge", "-q", "--ff-only", merged_sha)
     if ff.returncode != 0:
-        return lost("the unit passed the judges, but main could not be fast-forwarded (uncommitted changes in the root worktree overlap)", ff.stderr[-2000:])
+        return dict(lost("the unit passed the judges, but main could not be fast-forwarded (uncommitted changes in the root worktree overlap)",
+                         ff.stderr[-2000:]), **judged_as)
     # From here on the unit is merged, whatever becomes of the shard.
     try:
         sync, removed = merge_over_record(wt, merged_sha, "merge", "-q", "--no-edit", "main")
@@ -410,6 +483,7 @@ def attempt(root, wt, item, reviewers, area, baseline=False):
         synced, unsynced = False, str(error)
     result = {"merged": True, "status": "merged", "judged": True, "reason": "merged", "main": merged_sha, "commits": len(commits),
               "recorded": recorded, "shard_synced": synced, "stale_record_removed": stale}
+    result.update(judged_as)
     if not synced:
         # Merged all the same; the usual cause is a file in the shard that main now tracks.
         result["detail"] = "main could not be merged back into the shard:\n" + unsynced

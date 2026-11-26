@@ -25,6 +25,7 @@ the one in the docstring of `tools/gen-registry`, format 2; the build is asked o
 | `Stage/` | the stage, the target `ProbeStage`: the module the probes are compiled in, apart from the host, so that no declaration of a probe meets one of the host. Git keeps `Stage.swift`, which lets the package build without a stage; everything else there is the copies of one run, written and taken away by `runner.py` |
 | `SelfProbes/` | the runner's own probes, module `ProbeKitSelfTest`, staged with every build |
 | `test_runner.py` | tests of `runner.py` and of its use by `tools/conform`, against stand-ins for the gateway and the host; run by `tools/conform --selftest`, and so by `make check` |
+| `test_modules.py`, `test_session.py` | the same for a run of some modules ("Modules") and for the runs of one session ("Sessions") |
 
 ## When it runs
 
@@ -32,6 +33,8 @@ the one in the docstring of `tools/gen-registry`, format 2; the build is asked o
 says that the results come from somewhere else. A plain run runs the public probes under the
 filter, and the holdout's too with `--holdout`; `--ratchet` and `--gate` run every probe of both
 sets. The comparator then judges the directory the run wrote, in place of `.build/conform/results`.
+With `--modules` the run is for the modules a change reaches ("Modules"), and in a session a run
+that was already made is not made again ("Sessions").
 
 ## What a run does
 
@@ -151,6 +154,55 @@ a run builds and runs them: `harness/build-request` and `make check` otherwise b
 fails no other build. Only a run that was killed outright leaves its stage behind, until the
 next run.
 
+## Modules
+
+`tools/conform --modules <Module>,...` (with `--ratchet`, `--gate`, or a plain run) is the run for
+a change that reaches the probes of those modules only; `tools/check-scope` decides which they are
+from the paths of the change, for `make check` and the merge queue. A module is the first
+component of a probe's id. Such a run differs from the one above in this:
+
+- Step 4 and 5 are as they are: every probe is staged and built. All probes are compiled as one
+  Swift module, so a declaration in one module's probe, or an extension its framework adds, can
+  stop a probe of any other module from compiling, and only a build of all of them shows it.
+- Step 7 runs the probes of the modules named, of the sets the mode runs.
+- Step 8 writes their documents and, for every probe of another module that the build left out
+  because it does not compile, its `build_error` document too, in place of what an earlier run
+  left for it. The results of the other probes of other modules are left as they are and are
+  not judged: they are of whatever tree was run last.
+- `tools/conform` then has the comparator check the ratchet for the listed probes of the modules
+  named and for the listed probes among those left out, so a probe of any module that passed and
+  no longer compiles violates the ratchet, as in a full run. A plain run judges and records each
+  module named as with `--filter <Module>`, and the lines of the other modules in the lists of
+  passing probes stay.
+- With `--ratchet`, the comparator's own tests, these tests, and the verification of the judges
+  are not run: a change that reaches a judge is given no `--modules` by `tools/check-scope`.
+
+What such a run cannot show is a probe of another module that still compiles and records
+something else; the full run on main (`make check` there) runs every probe.
+
+## Sessions
+
+The merge queue judges one tree three times in one attempt: the ratchet of `make check`, the
+gate, and the record. It sets `NASHI_CONFORM_SESSION` to a value of its own (16 to 64 lowercase
+hexadecimal digits) for the three, and a run in a session that finds the record of an earlier run
+of the same session judges the results of that run and builds and runs nothing, when all of
+this holds:
+
+- the tree is the same: the package (`Package.swift`, `Sources/`, `ThirdParty/`, `toolchain/`,
+  ProbeKit, the host, by path, size, and modification time, which is what the build goes by),
+  every probe of both sets and the runner's own (by their bytes), `runner.py`, the sets built,
+  `--timeout`, the pinned time zone, and the class names of `api-docs/`;
+- the earlier run ran every probe this one is to run: it was a run of every probe, or of modules
+  that include the modules of this one; a run under `--filter` is never taken;
+- the result of every probe this run is to run is still where the earlier run wrote it.
+
+It says so on standard error, naming the record, `.build/conform/conformance/holdout/session.json`
+(`{"format": 1, "session", "key", "prefix", "modules", "left_out"}`). Every run that builds
+removes the record first and writes it again only when it has written its results, so a run that
+stopped leaves none; a run outside any session removes it and writes none. A record that cannot
+be read is ignored and said so. `tools/conform --selftest` runs its tests outside the caller's
+session.
+
 ## Results
 
 | `status` of the document | When | `detail` |
@@ -178,6 +230,7 @@ nowhere else. Standard error names a holdout probe only as "a holdout probe of `
 | `.build/conform/conformance/holdout/launch/<n>/` | plan, output, and log of every launch of the last run |
 | `.build/conform/conformance/holdout/tree/` | the copy of the staged probes `tools/gen-registry` reads |
 | `.build/conform/conformance/holdout/excluded.json`, `table.json`, `gen-registry.txt` | the probes that do not build, of both sets; the table of the whole tree; what `tools/gen-registry` said when it refused |
+| `.build/conform/conformance/holdout/session.json` | the record of the session's run ("Sessions"); it names the probes left out, of both sets |
 | `.build/conform/self-check/<n>/` | the launches of the self-check, which hold nothing of a probe of the tree |
 | `Stage/probes/<function>.swift` | during a run: a staged public probe; the compiler takes no two files of one name, so the file is named after the function |
 | `Stage/again/<function>.swift` | during a run: a public probe that an earlier run left out, staged first ("What a run does") |
@@ -192,7 +245,7 @@ case end the run with status 3, named. A stage directory that is not a real dire
 
 | Status | Meaning |
 |---|---|
-| 2 | the tree cannot be used: `oracle/ORACLE_ENV.json` or `api-docs/` is unusable, `tools/gen-registry` refuses the probe tree, a probe of the tree uses the module name `ProbeKitSelfTest`, `--timeout` is not a number in 0.001...600 |
+| 2 | the tree cannot be used: `oracle/ORACLE_ENV.json` or `api-docs/` is unusable, `tools/gen-registry` refuses the probe tree, a probe of the tree uses the module name `ProbeKitSelfTest`, `--timeout` is not a number in 0.001...600, a module of `--modules` is no name, `NASHI_CONFORM_SESSION` names no session |
 | 3 | the run failed, which is a verdict on no probe: the build daemon did not answer or answered something else than it documents, the build fails without any probe of the tree, the host is not there or is of another stage, the self-check failed, the host cannot run in the pinned time zone, its journal does not fit the plan, a document is not the probe's, something is in the way of a file, the run was ended by SIGTERM |
 
 Nothing is judged after either, and when `tools/gen-registry` refuses the tree the comparator is

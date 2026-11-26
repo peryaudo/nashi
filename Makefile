@@ -1,9 +1,53 @@
 # SPDX-License-Identifier: Apache-2.0
 # Entry points for the judges (PROMPT.md §4.1). Builds go through the build daemon only.
-.PHONY: build test check lint conform preflight
+.PHONY: build test check lint conform preflight scope
+
+# `make check` runs what the change can reach. tools/check-scope decides that from the paths in
+# which the tree differs from main, and answers `full` on main itself, for a change of a judge,
+# and for a path no rule covers; its docstring is the statement of the rules. `make check FULL=1`
+# runs everything whatever the paths are, and so do `make lint` and `make test` by themselves.
+# Nothing given to make narrows a run: the variables below are set here whatever the command line
+# or the environment says.
+# A step that is not reached is named on standard output, and stands as main's full run judged it.
+ifeq ($(MAKECMDGOALS),check)
+ifneq ($(FULL)$(NASHI_CHECK_FULL),)
+override SCOPE := full
+else
+override SCOPE := $(shell tools/check-scope --make)
+ifneq ($(.SHELLSTATUS),0)
+$(error make check: tools/check-scope gave no scope (exit status $(.SHELLSTATUS)); nothing was judged)
+endif
+ifeq ($(filter full lint,$(firstword $(SCOPE))),)
+$(error make check: tools/check-scope printed no scope; nothing was judged)
+endif
+ifneq ($(filter-out full lint harness toolchain apps swift conform=%,$(SCOPE)),)
+$(error make check: tools/check-scope printed no scope; nothing was judged)
+endif
+endif
+else
+override SCOPE := full
+endif
+# A make that this one starts (the tests of the judges ask `make -n check` what it would run)
+# is told that the run is full; the variable can widen a run and never narrows one.
+ifneq ($(filter full,$(SCOPE)),)
+override SCOPE := full
+export NASHI_CHECK_FULL := 1
+endif
+# $(call reached,<group>) before a command: nothing when the group is reached, otherwise the words
+# that turn the command into the line that names it as not run. `judges` is reached by `full` only.
+# $(call apart,<group>) before a command that the group's own step runs too, among its tests, and
+# that reads what any unit may change: it is run by itself exactly when the group is not reached.
+override reached = $(if $(filter full $(1),$(SCOPE)),,@echo "make check: not reached by the change, judged on main:" )
+override apart = $(if $(filter full $(1),$(SCOPE)),@echo "make check: run with the tests of the group $(1):" )
+override CONFORM_MODULES := $(patsubst conform=%,%,$(filter conform=%,$(SCOPE)))
+override RATCHET := $(if $(filter full conform=*,$(SCOPE)),tools/conform --ratchet,$(if $(CONFORM_MODULES),tools/conform --ratchet --modules $(CONFORM_MODULES)))
 
 build:
 	harness/build-request
+
+# Says what the run of `make check` covers and why.
+scope:
+	@tools/check-scope $(if $(FULL),--full)
 
 # The suites named here must be seen passing, each with at least one test, in the build log: a test
 # target that dropped out of Package.swift would otherwise go unnoticed, as ProbeKit's did.
@@ -11,28 +55,35 @@ TEST_SUITES = UnimplementedTests JSONValueTests ProbeRunLoopTests RecorderTests 
 	ApiUsageCollectorTests ApiUsageScanTests ApiUsagePinsTests ApiUsageCommandTests
 
 test:
-	conformance/ProbeKit/check-suites $(TEST_SUITES)
+	$(call reached,swift)conformance/ProbeKit/check-suites $(TEST_SUITES)
 
 lint:
 	tools/claudemd-check
 	tools/lint-integrity
 	tools/license-check
-	tools/hook-test
-	tools/gen-registry --self-test
+	$(call reached,judges)tools/hook-test
+	$(call reached,judges)tools/gen-registry --self-test
 	tools/gen-registry --check
 	tools/clone-apps --self-test
 	tools/clone-apps --check
-	tools/api-usage/run --check docs/api-usage.md
-	conformance/ProbeKit/check-suites --self-test
+	$(call reached,apps)tools/api-usage/run --check docs/api-usage.md
+	$(call reached,judges)conformance/ProbeKit/check-suites --self-test
 	tools/usage-log --verify
 	tools/readme-check
-	python3 harness/tests/test_merge_request.py
-	python3 harness/tests/test_workflow_merge.py
-	python3 harness/tests/test_rulebook_refs.py
+	$(call apart,harness)python3 harness/tests/test_api_docs_merge.py
+	$(call apart,judges)python3 -B conformance/ProbeKit/Linux/test_runner.py Package
+	$(call reached,harness)python3 harness/tests/test_merge_request.py
+	$(call reached,harness)python3 harness/tests/test_workflow_merge.py
+	$(call reached,harness)python3 harness/tests/test_rulebook_refs.py
+	$(call reached,harness)python3 harness/tests/test_check_scope.py
+ifeq ($(SCOPE),full)
 	python3 oracle/OracleHost/pytests/test_run.py
-	python3 toolchain/tests/test_fetch.py
-	python3 toolchain/tests/test_build.py
-	python3 toolchain/acceptance/runner-tests/test_run.py
+else
+	$(call reached,judges)python3 oracle/OracleHost/pytests/test_run.py
+endif
+	$(call reached,toolchain)python3 toolchain/tests/test_fetch.py
+	$(call reached,toolchain)python3 toolchain/tests/test_build.py
+	$(call reached,toolchain)python3 toolchain/acceptance/runner-tests/test_run.py
 	@for f in tools/* harness/* .claude/hooks/*; do \
 		[ -f "$$f" ] || continue; \
 		if head -1 "$$f" | grep -q '^#!' && [ ! -x "$$f" ]; then echo "lint: $$f has a shebang but is not executable"; exit 1; fi; \
@@ -45,9 +96,10 @@ lint:
 # `make check` is the gate of the merge queue. From M1 on it also runs the pass-count ratchet
 # (tools/conform --ratchet) once the comparator exists. That one command is the only step that
 # builds and runs the probes of the tree, and it does so once: its own tests use stand-ins.
-check: lint test
-	@if [ -x tools/conform ]; then tools/conform --ratchet; fi
-	@echo "make check: ok"
+# With --modules it runs and ratchets the probes of the modules the change reaches.
+check: scope lint test
+	@if [ -x tools/conform ]; then $(or $(RATCHET),echo "make check: no probe is reached by the change; the ratchet stands as judged on main"); fi
+	@echo "make check: ok (scope: $(SCOPE))"
 
 conform:
 	@if [ ! -x tools/conform ]; then echo "make conform: the comparator (tools/conform) is built in M1" >&2; exit 1; fi

@@ -23,6 +23,18 @@ Usage:
       The merge gate of a baseline area (PROMPT_AMENDMENTS item 24): FAIL and TRAP do not close
       it, a probe without a golden or without a Linux result does. Refused with exit code 2 when
       Package.swift has a target named <Module>. Writes nothing.
+  tools/conform --ratchet --modules <Module>[,<Module>...]
+  tools/conform --gate --holdout [--baseline] --filter <Module>/<Area> --modules <Module>[,<Module>...]
+  tools/conform --record --holdout --modules <Module>[,<Module>...]
+      The same three for a change that reaches the probes of these modules only, as
+      tools/check-scope decides it for `make check` and the merge queue: every probe is still
+      built, the probes of the modules named are run, and the ratchet is checked for the listed
+      probes of those modules and for every listed probe of another module that the build left
+      out because it no longer compiles. The other listed probes are not run and stand as the
+      full run on main judged them. With --ratchet the comparator's own tests and the
+      verification of the judges are left to that full run too, since no judge has changed. The
+      gate's area must be of a module named. A plain run with --modules judges and records the
+      modules one by one, each as with --filter <Module>, and takes no --filter of its own.
   tools/conform --verify-judges
       The verification of the judges (PROMPT.md §9.1 M1; conformance/verification/README.md):
       (a) every probe has the golden of three agreeing runs on the Mac, (b) what each of ten
@@ -53,8 +65,10 @@ could not be carried through (running it again carries it on). Formats and rules
 tools/comparator/README.md.
 """
 import argparse
+import contextlib
 import json
 import os
+import re
 import resource
 import subprocess
 import sys
@@ -82,6 +96,8 @@ def selftest():
     runner told that it is under test, so that none of them builds or runs the probes of this
     tree: the check that runs the tests does that once, after them."""
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", **{runner.SELFTEST: "1"})
+    # The tests run in no session of the caller's: each of their runs is made.
+    env.pop(runner.SESSION, None)
     for directory in (os.path.join(HERE, "comparator"), os.path.dirname(runner.__file__), os.path.dirname(verify.__file__)):
         status = subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", directory, "-p", "test_*.py"],
                                 env=env, stdout=subprocess.DEVNULL if "--json" in sys.argv else None, preexec_fn=limit_memory).returncode
@@ -169,6 +185,63 @@ def record_is_tracked(root):
     return bool(tracked.stdout)
 
 
+MODULE = re.compile(r"[A-Za-z][A-Za-z0-9_]*\Z")
+
+
+def module_names(text):
+    """The modules named by --modules, or a ConformError."""
+    names = text.split(",")
+    if not all(MODULE.match(name) for name in names):
+        raise judge.ConformError("--modules takes module names separated by commas, each the first component of a probe's id; %r is none" % text)
+    return frozenset(names)
+
+
+@contextlib.contextmanager
+def reached_lists(modules, left_out):
+    """While it is entered, the judge reads from the lists of passing probes only the probes
+    the change reaches: those of `modules`, and those the build left out. The judge's ratchet
+    and gate take every listed probe and have no argument for fewer, so the lists are narrowed
+    where it reads them. Only for a run that writes nothing: a list read this way must never
+    be written back."""
+    real = judge.read_id_list
+    lists = {tuple(parts) for parts in judge.PASSING_FILES.values()}
+
+    def read(root, parts, secret=False):
+        listed = real(root, parts, secret=secret)
+        if listed is None or tuple(parts) not in lists:
+            return listed
+        return {probe_id for probe_id in listed if probe_id.split("/")[0] in modules or probe_id in left_out}
+
+    judge.read_id_list = read
+    try:
+        yield
+    finally:
+        judge.read_id_list = real
+
+
+def judge_modules(root, modules, holdout, results, write):
+    """A plain run over the probes of each module in turn, as one report; None when none of
+    the modules has a probe to judge."""
+    present = {probe_id.split("/")[0] for kind in ((judge.PUBLIC, judge.HOLDOUT) if holdout else (judge.PUBLIC,))
+               for probe_id in judge.discover(root, kind, required=False)}
+    merged = None
+    for module in sorted(modules):
+        if module not in present:
+            print("conform: the module %s has no probe; nothing of it was judged" % module, file=sys.stderr)
+            continue
+        report = judge.run(root, prefix=module, holdout=holdout, results_dir=results, mode="plain", write=write)
+        if merged is None:
+            merged = report
+            continue
+        merged.entries += report.entries
+        merged.areas.update(report.areas)
+        merged.ratchet += report.ratchet
+        merged.overfit += report.overfit
+        merged.problems += report.problems
+        merged.listed += report.listed
+    return merged
+
+
 DISCARD_FAILED = 5
 FORGET_TIMEOUT = 600
 
@@ -229,7 +302,7 @@ def discard(args):
     return 0
 
 
-def run_probes(root, args, mode):
+def run_probes(root, args, mode, modules=None):
     """Has the Linux probe runner write fresh results for what is about to be judged. Returns
     (the session whose results to judge, None), or (None, the refusal) when tools/gen-registry
     takes no table from the tree; the judge is then asked only to say what is wrong with the
@@ -242,7 +315,8 @@ def run_probes(root, args, mode):
     everything = mode in ("ratchet", "gate", "verify")
     kinds = (runner.PUBLIC, runner.HOLDOUT) if everything or args.holdout else (runner.PUBLIC,)
     try:
-        return runner.Runner(root).run(prefix=None if everything else prefix, kinds=kinds, timeout=args.timeout), None
+        scoped = {} if modules is None else {"modules": modules}
+        return runner.Runner(root).run(prefix=None if everything else prefix, kinds=kinds, timeout=args.timeout, **scoped), None
     except runner.TreeRefused as refusal:
         return None, refusal
     except OSError as error:
@@ -267,7 +341,10 @@ def main():
     parser.add_argument("--verbose", action="store_true")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--timeout", type=float, default=runner.DEFAULT_TIMEOUT, help="seconds one probe may run on Linux")
+    parser.add_argument("--modules", metavar="MODULE[,MODULE...]", help="run and judge the probes of these modules only: what a change reaches (tools/check-scope)")
     args = parser.parse_args()
+    if args.modules is not None and (args.selftest or args.verify_judges or args.discard is not None):
+        parser.error("--modules belongs to --ratchet, --gate, and a plain run; not to --selftest, --verify-judges, or --discard")
     if sum((args.ratchet, args.gate, args.selftest, args.verify_judges)) > 1:
         parser.error("--ratchet, --gate, --verify-judges, and --selftest exclude each other")
     if args.verify_judges and (args.filter is not None or args.holdout or args.baseline):
@@ -294,21 +371,28 @@ def main():
     if args.selftest:
         return 1 if selftest() else 0
     mode = "ratchet" if args.ratchet else "gate" if args.gate else "verify" if args.verify_judges else "plain"
-    if mode == "ratchet" and args.root is None and selftest() != 0:
+    # With --modules no judge has changed: their own tests and their verification are main's.
+    if mode == "ratchet" and args.root is None and args.modules is None and selftest() != 0:
         print("conform: the comparator's own tests fail, so its verdicts cannot be trusted", file=sys.stderr)
         return 1
     root = os.path.abspath(args.root) if args.root else os.path.dirname(HERE)
     results = args.results and os.path.abspath(args.results)
-    session = refused = report = verification = None
+    session = refused = report = verification = modules = None
     kept = False
     try:
+        if args.modules is not None:
+            modules = module_names(args.modules)
+            if mode == "plain" and args.filter is not None:
+                raise judge.ConformError("a plain run with --modules judges each module as with --filter <Module>; it takes no --filter of its own")
+            if mode == "gate" and (args.filter or "").split("/")[0] not in modules:
+                raise judge.ConformError("the gate judges an area of a module that --modules names; %r is of none" % args.filter)
         if args.baseline:
             # Refused before anything is built: the request, not a probe, is what is wrong.
             if mode != "gate" or not args.holdout:
                 raise judge.ConformError("--baseline belongs to the gate only: --gate --holdout --baseline --filter <Module>/<Area>")
             judge.check_baseline(root, args.filter)
         if args.root is None and args.results is None:
-            session, refused = run_probes(root, args, mode)
+            session, refused = run_probes(root, args, mode, modules)
             results = session and session.results
         if mode == "verify":
             # The judges are verified on what the probes recorded; a tree that gave no table ran none.
@@ -318,8 +402,14 @@ def main():
             write = not args.no_write and args.results is None and refused is None
             if write and mode == "plain" and not args.record and record_is_tracked(root):
                 write, kept = False, True
-            report = judge.run(root, prefix=args.filter, holdout=args.holdout, results_dir=results, mode=mode, baseline=args.baseline, write=write)
-            if mode == "ratchet" and session is not None:
+            if modules is None:
+                report = judge.run(root, prefix=args.filter, holdout=args.holdout, results_dir=results, mode=mode, baseline=args.baseline, write=write)
+            elif mode == "plain":
+                report = judge_modules(root, modules, args.holdout, results, write)
+            else:
+                with reached_lists(modules, session.left_out if session is not None else frozenset()):
+                    report = judge.run(root, prefix=args.filter, holdout=args.holdout, results_dir=results, mode=mode, baseline=args.baseline, write=False)
+            if mode == "ratchet" and session is not None and modules is None:
                 # `make check` proves the judges on the results of this very run, under its lock.
                 verification = verify.run(root, session.results, strict=False)
     except verify.VerifyError as error:
@@ -351,10 +441,15 @@ def main():
         if verification is not None:
             document["verification"] = verification.as_json()
             document["ok"] = document["ok"] and verification.ok()
+        if modules is not None:
+            document["modules"] = sorted(modules)
         print(json.dumps(document, indent=1, sort_keys=True))
     else:
         if report is not None:
             print_report(report, mode, args.verbose)
+        if modules is not None:
+            print("conform: judged: the probes of %s%s; the rest stands as the full run on main judged it"
+                  % (", ".join(sorted(modules)), "" if mode == "plain" else ", and of the other modules the listed probes that no longer compile"))
         for line in verification.lines() if verification is not None else ():
             print(line)
     return 0 if (report is None or report.ok()) and (verification is None or verification.ok()) else 1
