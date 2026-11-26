@@ -4,10 +4,11 @@
 Spec memo for the protocol `Subject`, the classes `PassthroughSubject` and
 `CurrentValueSubject`, the structure `AnyPublisher` with `eraseToAnyPublisher()`, and the two
 members that take a subject: `subscribe(_:)` of `Publisher` and `AnySubscriber.init(_:)`
-(PROMPT.md §7.6 step 2). Every statement is an own-words summary of the cited page; nothing is
-quoted. "Unspecified" marks what the pages do not say; each such item names the public probe
-that asks the oracle. Probe names are relative to `conformance/probes/Combine/Subjects/`;
-holdout probes are counted but never named here (RULEBOOK R56).
+(PROMPT.md §7.6 step 2). Every statement under "Documented behavior" is an own-words summary
+of the cited page; nothing is quoted. "Unspecified" marks what the pages do not say; each such
+item names the public probe that asks the oracle and states the answer its golden records.
+Probe names are relative to `conformance/probes/Combine/Subjects/`; holdout probes are counted
+but never named here (RULEBOOK R56).
 
 ## Sources
 
@@ -27,11 +28,13 @@ as the page data the documentation site renders
 | [PSub] | https://developer.apple.com/documentation/combine/publisher/subscribe(_:)-3fk20 |
 | [ASub] | https://developer.apple.com/documentation/combine/anysubscriber/init(_:)-3t3eh |
 
-The oracle has not run a probe of this area yet, so no statement below rests on an oracle
-observation. Statements about `Subscriptions.empty`, `CombineIdentifier`, `AnySubscriber`, and
-the other `subscribe(_:)` rest on `docs/spec/Combine/Protocols.md`; statements about `Just`,
-`Empty`, `Fail`, `AnyCancellable`, and the sink and assign methods rest on
-`docs/spec/Combine/Sink.md`.
+The oracle has run every probe of the area, and every one has a golden in
+`conformance/goldens/Combine/Subjects/`. Where a golden settles an item the documentation
+leaves open, the item below names the public probe and states its answer, and that golden is
+the source (RULEBOOK R1, R63). Statements about `Subscriptions.empty`, `CombineIdentifier`,
+`AnySubscriber`, and the other `subscribe(_:)` rest on `docs/spec/Combine/Protocols.md`;
+statements about `Just`, `Empty`, `Fail`, `AnyCancellable`, and the sink and assign methods
+rest on `docs/spec/Combine/Sink.md`.
 
 ## Scope
 
@@ -82,6 +85,15 @@ the other `subscribe(_:)` rest on `docs/spec/Combine/Protocols.md`; statements a
 - `init(_:)` takes the initial value to publish.
 - `value` can be read and set. `send(_:)` also updates it, which the page calls equivalent to
   setting `value` directly; setting `value` publishes the new element.
+- The simulator contradicts the equivalence once the subject has completed: `send(_:)` after
+  `.finished` or after a failure leaves `value` as it was
+  (`current_value_value_after_send_after_finished` records 1 after `send(1)`, `.finished`,
+  `send(2)`; `current_value_value_after_send_after_failure` records the initial 0), while
+  setting `value` after `.finished` still changes it (`current_value_value_set_after_finished`
+  records 1). Nashi does what the simulator does (RULEBOOK R2).
+- "Whenever the value changes" is narrower than what the simulator does: setting `value` or
+  sending the value the subject already has publishes it again
+  (`current_value_value_set_same_republishes`, `current_value_send_same_republishes`).
 
 `AnyPublisher` [AnyP]
 - A frozen structure, generic over `Output` and a `Failure` that is an `Error`, that is a
@@ -111,264 +123,381 @@ Each probe drives the subject, the erased publisher, or the erased subscriber wi
 that logs every call it gets, a subscription that logs every `request(_:)` and `cancel()`, a
 publisher driven by hand, or a `Subject` class of the probe's own that logs every `send`, and
 records the log; the open answers differ in that log or in the value named below. A subscriber
-that "asks for nothing" makes no request at all.
+that "asks for nothing" makes no request at all. After each item comes the answer the golden of
+the named public probe records ("the oracle:"); where the two subject classes answer alike,
+one answer covers both. Unless an item says otherwise the subscriber asks for unlimited values
+in `receive(subscription:)`, a `PassthroughSubject` is sent 1, 2, ... and a
+`CurrentValueSubject` starts at 0.
 
 `PassthroughSubject` and `CurrentValueSubject`, one probe for each
 - What a subscriber of the subject has received when subscribe(_:) returns and nothing was sent:
   `passthrough_subscribe_is_synchronous`; `current_value_subscribe_is_synchronous` and a holdout
-  probe.
+  probe. The oracle: the subscription arrives before subscribe(_:) returns; a
+  `PassthroughSubject` delivers nothing else, a `CurrentValueSubject` also delivers its current
+  value at once.
 - How many values a subscriber of the subject that asked for a number of them receives:
   `passthrough_demand_limits_values` and a holdout probe; `current_value_demand_limits_values`.
+  The oracle: exactly that many (two of four), and for a `CurrentValueSubject` the current
+  value delivered on the request counts as one of them.
 - What becomes of values sent to the subject while its subscriber has asked for nothing, once
   the subscriber asks: `passthrough_values_before_demand`; `current_value_values_before_demand`
-  and a holdout probe.
+  and a holdout probe. The oracle: a `PassthroughSubject` has dropped them, and the request
+  delivers nothing until the next value; a `CurrentValueSubject` delivers its current value (2,
+  the last one sent) on the request, and nothing of the values before it.
 - Whether the demand the subscriber returns from receive(_:) is added to what it asked the
   subject for: `passthrough_receive_demand_adds` and a holdout probe;
-  `current_value_receive_demand_adds`.
+  `current_value_receive_demand_adds`. The oracle: it is added; asking for one and returning one
+  each time gets every value.
 - Whether a subscriber of the subject that asked for one value and returns no demand receives a
   second value: `passthrough_receive_demand_none_stops`;
-  `current_value_receive_demand_none_stops` and a holdout probe.
+  `current_value_receive_demand_none_stops` and a holdout probe. The oracle: it does not.
 - Whether two requests to the subscription of the subject add up:
   `passthrough_demand_accumulates` and a holdout probe; `current_value_demand_accumulates`.
+  The oracle: they add up; two requests of one give two values.
 - What a subscriber of the subject receives when it asks again after a value was sent past its
   demand: `passthrough_demand_exhausted_then_request`;
-  `current_value_demand_exhausted_then_request` and a holdout probe.
+  `current_value_demand_exhausted_then_request` and a holdout probe. The oracle: a
+  `PassthroughSubject` delivers nothing on the request and the next value sent afterwards; a
+  `CurrentValueSubject` delivers its current value (the one sent past the demand) on the
+  request, and nothing of the next value.
 - Whether a request after an unlimited one changes what a subscriber of the subject receives:
-  `passthrough_request_after_unlimited`; `current_value_request_after_unlimited`.
+  `passthrough_request_after_unlimited`; `current_value_request_after_unlimited`. The oracle:
+  it does not; every value arrives.
 - Whether a value sent to the subject after .finished reaches the subscriber:
   `passthrough_value_after_finished` and a holdout probe; `current_value_value_after_finished`.
+  The oracle: it does not.
 - Whether a value sent to the subject after a failure reaches the subscriber:
-  `passthrough_value_after_failure`; `current_value_value_after_failure`.
+  `passthrough_value_after_failure`; `current_value_value_after_failure`. The oracle: it does
+  not.
 - Whether a failure sent to the subject after .finished reaches the subscriber:
-  `passthrough_completion_twice` and a holdout probe; `current_value_completion_twice`.
+  `passthrough_completion_twice` and a holdout probe; `current_value_completion_twice`. The
+  oracle: it does not; only the first completion arrives.
 - Whether .finished sent to the subject after a failure reaches the subscriber:
-  `passthrough_finished_after_failure`; `current_value_finished_after_failure`.
+  `passthrough_finished_after_failure`; `current_value_finished_after_failure`. The oracle: it
+  does not.
 - What a subscriber that attaches to the subject after .finished receives without asking, and
   whether its subscription is Subscriptions.empty: `passthrough_subscribe_after_finished` and a
-  holdout probe; `current_value_subscribe_after_finished`.
+  holdout probe; `current_value_subscribe_after_finished`. The oracle: a subscription, which is
+  `Subscriptions.empty`, then `.finished` at once.
 - What a subscriber with unlimited demand that attaches to the subject after a failure receives:
   `passthrough_subscribe_after_failure`; `current_value_subscribe_after_failure` and a holdout
-  probe.
+  probe. The oracle: a subscription and then the failure; a `CurrentValueSubject` delivers no
+  value.
 - Whether each of two subscribers that attach to the subject after .finished is finished:
-  `passthrough_two_late_subscribers`; `current_value_two_late_subscribers`.
+  `passthrough_two_late_subscribers`; `current_value_two_late_subscribers`. The oracle: each
+  gets a subscription and `.finished`.
 - Whether .finished reaches a subscriber of the subject that has asked for nothing:
   `passthrough_finished_without_demand` and a holdout probe;
-  `current_value_finished_without_demand`.
+  `current_value_finished_without_demand`. The oracle: it does.
 - Whether a failure reaches a subscriber of the subject that has asked for nothing:
-  `passthrough_failure_without_demand`; `current_value_failure_without_demand`.
+  `passthrough_failure_without_demand`; `current_value_failure_without_demand`. The oracle: it
+  does.
 - What a request does after the subject finished its subscriber:
-  `passthrough_request_after_finished`; `current_value_request_after_finished`.
+  `passthrough_request_after_finished`; `current_value_request_after_finished`. The oracle:
+  nothing; a value sent afterwards does not arrive either.
 - Whether a value or a completion sent to the subject reaches a subscriber that cancelled its
   subscription: `passthrough_cancel_stops_values`; `current_value_cancel_stops_values` and a
-  holdout probe.
+  holdout probe. The oracle: neither does.
 - What a request does after the subscription of the subject was cancelled:
   `passthrough_request_after_cancel`; `current_value_request_after_cancel` and a holdout probe.
+  The oracle: nothing; a `CurrentValueSubject` does not deliver its value either.
 - Whether a second cancel() of the subscription of the subject changes anything for another
-  subscriber: `passthrough_cancel_twice`; `current_value_cancel_twice`.
+  subscriber: `passthrough_cancel_twice`; `current_value_cancel_twice`. The oracle: it does
+  not; the other subscriber still gets the value.
 - What a subscriber of the subject that cancels while it receives a value receives afterwards:
-  `passthrough_cancel_in_value` and a holdout probe; `current_value_cancel_in_value`.
+  `passthrough_cancel_in_value` and a holdout probe; `current_value_cancel_in_value`. The
+  oracle: nothing, neither values nor the completion.
 - What a subscriber of the subject that cancels inside receive(subscription:) and then requests
   receives: `passthrough_cancel_in_subscription`; `current_value_cancel_in_subscription` and a
-  holdout probe.
+  holdout probe. The oracle: nothing after the subscription; a `CurrentValueSubject` does not
+  deliver its value.
 - Whether the demand of one subscriber of the subject limits what another receives:
   `passthrough_independent_demands`; `current_value_independent_demands` and a holdout probe.
+  The oracle: it does not; the subscriber that asked for one gets one, the unlimited one gets
+  every value.
 - What one subscriber object attached to the subject twice receives for one value:
   `passthrough_same_subscriber_twice` and a holdout probe;
-  `current_value_same_subscriber_twice`.
+  `current_value_same_subscriber_twice`. The oracle: two subscriptions, and the value twice; a
+  `CurrentValueSubject` also delivers its current value on each subscription.
 - Whether the subject gives each subscriber a subscription of its own, different from
   Subscriptions.empty and from the subject: `passthrough_subscription_identifier`;
-  `current_value_subscription_identifier` and a holdout probe.
+  `current_value_subscription_identifier` and a holdout probe. The oracle: yes to all three.
 - Whether the subscription of the subject has a text, a mirror, and a playground description of
   its own: `passthrough_subscription_is_describable`;
-  `current_value_subscription_is_describable`.
+  `current_value_subscription_is_describable`. The oracle: it is `CustomStringConvertible`,
+  `CustomReflectable`, and `CustomPlaygroundDisplayConvertible`.
 - The text of the subscription of the subject: `passthrough_subscription_description`;
-  `current_value_subscription_description`.
+  `current_value_subscription_description`. The oracle: `PassthroughSubject` and
+  `CurrentValueSubject`.
 - The child labels and the display style of the mirror of the subscription of the subject:
-  `passthrough_subscription_mirror`; `current_value_subscription_mirror`.
+  `passthrough_subscription_mirror`; `current_value_subscription_mirror`. The oracle: one child
+  labelled `some`, display style `optional`, while the subscriber is attached.
 - Whether the playground description of the subscription of the subject is a string, and its
   text: `passthrough_subscription_playground_description`;
-  `current_value_subscription_playground_description`.
+  `current_value_subscription_playground_description`. The oracle: a string with the same text
+  as the description.
 - What the subject without subscribers asks of a subscription it is sent:
   `passthrough_send_subscription_without_subscribers` and a holdout probe;
-  `current_value_send_subscription_without_subscribers`.
+  `current_value_send_subscription_without_subscribers`. The oracle: a `PassthroughSubject`
+  asks nothing; a `CurrentValueSubject` asks for unlimited values at once.
 - What the subject whose subscriber has unlimited demand asks of a subscription it is sent:
   `passthrough_send_subscription_with_demand`; `current_value_send_subscription_with_demand` and
-  a holdout probe.
+  a holdout probe. The oracle: unlimited, once.
 - When the subject asks a subscription it was sent before any subscriber for values: when a
   subscriber attaches, or when it requests: `passthrough_send_subscription_then_demand` and a
-  holdout probe; `current_value_send_subscription_then_demand`.
+  holdout probe; `current_value_send_subscription_then_demand`. The oracle: a
+  `PassthroughSubject` asks for unlimited values at the first request of a subscriber (not when
+  it attaches) and never again; a `CurrentValueSubject` asked for unlimited when it was sent the
+  subscription and never again.
 - Whether the subject asks every subscription it was sent for values once a subscriber requests:
-  `passthrough_two_upstream_subscriptions`; `current_value_two_upstream_subscriptions`.
-- What the subject does with a subscription it is sent after .finished:
-  `passthrough_send_subscription_after_finished`;
-  `current_value_send_subscription_after_finished` and a holdout probe.
+  `passthrough_two_upstream_subscriptions`; `current_value_two_upstream_subscriptions`. The
+  oracle: each is asked for unlimited values, once.
+- What the subject does with a subscription it is sent after .finished, its subscriber having
+  asked for unlimited values before: `passthrough_send_subscription_after_finished`;
+  `current_value_send_subscription_after_finished` and a holdout probe. The oracle: it asks it
+  for unlimited values and does not cancel it.
 - Whether the subject cancels a subscription it was sent when it is sent .finished:
-  `passthrough_finished_leaves_upstream`; `current_value_finished_leaves_upstream`.
+  `passthrough_finished_leaves_upstream`; `current_value_finished_leaves_upstream`. The oracle:
+  it does not.
 - Whether the subject cancels a subscription it was sent when its only subscriber cancels:
   `passthrough_downstream_cancel_leaves_upstream`;
-  `current_value_downstream_cancel_leaves_upstream`.
+  `current_value_downstream_cancel_leaves_upstream`. The oracle: it does not.
 - Whether the subject cancels a subscription it was sent when the subject is deallocated:
-  `passthrough_release_cancels_upstream`; `current_value_release_cancels_upstream`.
+  `passthrough_release_cancels_upstream`; `current_value_release_cancels_upstream`. The oracle:
+  it does, when it is deallocated and not before.
 - Whether the subject keeps a subscriber alive that nothing else holds:
   `passthrough_keeps_subscriber_alive`; `current_value_keeps_subscriber_alive` and a holdout
-  probe.
+  probe. The oracle: it does.
 - Whether the subject and its subscription let go of a subscriber that cancels:
   `passthrough_releases_subscriber_on_cancel` and a holdout probe;
-  `current_value_releases_subscriber_on_cancel`.
+  `current_value_releases_subscriber_on_cancel`. The oracle: they do.
 - Whether the subject and its subscription let go of a subscriber once it is finished:
   `passthrough_releases_subscriber_on_finished`;
-  `current_value_releases_subscriber_on_finished`.
+  `current_value_releases_subscriber_on_finished`. The oracle: they do.
 - Whether a subscriber that holds its subscription keeps the subject alive, and what it receives
   when nothing else holds the subject: `passthrough_release_while_subscribed`;
-  `current_value_release_while_subscribed` and a holdout probe.
+  `current_value_release_while_subscribed` and a holdout probe. The oracle: the subject stays
+  alive, and the subscriber gets no completion (a `CurrentValueSubject` has delivered its
+  value).
 
 `CurrentValueSubject` only
 - Whether setting value of a CurrentValueSubject to the value it has publishes again:
-  `current_value_value_set_same_republishes`.
+  `current_value_value_set_same_republishes`. The oracle: it does, every time.
 - Whether sending a CurrentValueSubject the value it has publishes again:
-  `current_value_send_same_republishes` and a holdout probe.
+  `current_value_send_same_republishes` and a holdout probe. The oracle: it does, every time.
 - Whether send(_:) after .finished still changes value of a CurrentValueSubject:
-  `current_value_value_after_send_after_finished` and a holdout probe.
+  `current_value_value_after_send_after_finished` and a holdout probe. The oracle: it does not.
 - Whether setting value after .finished changes value of a CurrentValueSubject:
-  `current_value_value_set_after_finished`.
+  `current_value_value_set_after_finished`. The oracle: it does.
 - Whether send(_:) after a failure changes value of a CurrentValueSubject:
-  `current_value_value_after_send_after_failure`.
+  `current_value_value_after_send_after_failure`. The oracle: it does not.
 - How often a CurrentValueSubject publishes when value is changed in place:
-  `current_value_value_modify_in_place` and a holdout probe.
+  `current_value_value_modify_in_place` and a holdout probe. The oracle: once, with the new
+  value.
 - How often a CurrentValueSubject of an array publishes when an element is appended to value:
-  `current_value_value_array_append`.
+  `current_value_value_array_append`. The oracle: once, with the appended array.
 - What a subscriber that asks later receives of the values set while it had asked for nothing:
-  `current_value_value_set_without_demand`.
+  `current_value_value_set_without_demand`. The oracle: only the current value, on the
+  request.
 - Whether a second request gives the subscriber the value of a CurrentValueSubject a second
-  time: `current_value_request_again` and a holdout probe.
+  time: `current_value_request_again` and a holdout probe. The oracle: it does not; the extra
+  demand is kept for the next value sent.
 
 `subscribe(_:)` taking a `Subject`
 - What a subject attached with subscribe(_:) is sent when the publisher delivers a subscription,
-  two values, and .finished: `subscribe_subject_forwards_values` and a holdout probe.
+  two values, and .finished: `subscribe_subject_forwards_values` and a holdout probe. The
+  oracle: one `send(subscription:)`, each value, and `.finished`, in that order.
 - What a subject attached with subscribe(_:) is sent when the publisher fails:
-  `subscribe_subject_forwards_failure`.
+  `subscribe_subject_forwards_failure`. The oracle: the failure.
 - What subscribe(_:) with a subject hands the publisher: how many subscribers, whether an
   AnySubscriber, whether an object: `subscribe_subject_subscriber_type` and a holdout probe.
+  The oracle: one subscriber, an object that is not an `AnySubscriber`; the subject is sent
+  nothing before the publisher delivers a subscription.
 - Whether the subject receives the publisher's own subscription, so that its request reaches the
-  publisher unchanged: `subscribe_subject_passes_subscription` and a holdout probe.
+  publisher unchanged: `subscribe_subject_passes_subscription` and a holdout probe. The oracle:
+  the subject gets another subscription, and its request reaches the publisher's subscription
+  unchanged.
 - Whether subscribe(_:) with a subject requests values from the publisher when the subject
-  requests none: `subscribe_subject_requests_nothing_itself`.
+  requests none: `subscribe_subject_requests_nothing_itself`. The oracle: it requests nothing.
 - The demand the publisher gets back for each value it delivers to an attached subject:
-  `subscribe_subject_returned_demand` and a holdout probe.
+  `subscribe_subject_returned_demand` and a holdout probe. The oracle: none, each time.
 - Whether cancel() on the result cancels the publisher's subscription and stops values and the
-  completion from reaching the subject: `subscribe_subject_cancel` and a holdout probe.
+  completion from reaching the subject: `subscribe_subject_cancel` and a holdout probe. The
+  oracle: it cancels it once, and nothing more reaches the subject.
 - Whether a second cancel() on the result reaches the publisher's subscription again:
-  `subscribe_subject_cancel_twice`.
+  `subscribe_subject_cancel_twice`. The oracle: it does not.
 - What happens to a subscription the publisher delivers after cancel() on the result:
-  `subscribe_subject_cancel_before_subscription`.
+  `subscribe_subject_cancel_before_subscription`. The oracle: it is cancelled, and neither it
+  nor a later value reaches the subject.
 - Whether letting go of the result cancels the publisher's subscription and stops values from
-  reaching the subject: `subscribe_subject_release_cancels` and a holdout probe.
+  reaching the subject: `subscribe_subject_release_cancels` and a holdout probe. The oracle: it
+  does both.
 - Whether a value the publisher delivers before any subscription reaches the subject:
-  `subscribe_subject_value_before_subscription`.
+  `subscribe_subject_value_before_subscription`. The oracle: it does not.
 - Whether a value the publisher delivers after .finished reaches the subject:
-  `subscribe_subject_value_after_completion` and a holdout probe.
+  `subscribe_subject_value_after_completion` and a holdout probe. The oracle: it does not.
 - Whether a second completion from the publisher reaches the subject:
-  `subscribe_subject_completion_twice`.
+  `subscribe_subject_completion_twice`. The oracle: it does not.
 - What happens to a second subscription the publisher delivers while the first is held:
-  `subscribe_subject_second_subscription` and a holdout probe.
+  `subscribe_subject_second_subscription` and a holdout probe. The oracle: it is cancelled, and
+  the subject is not sent it.
 - Whether cancel() on the result after the publisher finished reaches the publisher's
-  subscription: `subscribe_subject_cancel_after_completion`.
+  subscription: `subscribe_subject_cancel_after_completion`. The oracle: it does not.
 - Whether the attachment keeps the subject alive, and whether cancel() lets go of it:
-  `subscribe_subject_keeps_subject`.
+  `subscribe_subject_keeps_subject`. The oracle: it does not keep it alive.
 - Whether the attachment lets go of the subject when the publisher finishes:
-  `subscribe_subject_releases_subject_on_completion`.
+  `subscribe_subject_releases_subject_on_completion`. The oracle: the subject is gone after
+  `.finished` (the attachment never held it).
 - What the subscriber of a PassthroughSubject receives when Just is attached to the subject:
-  `subscribe_subject_just_to_passthrough` and a holdout probe.
+  `subscribe_subject_just_to_passthrough` and a holdout probe. The oracle: the value and
+  `.finished`.
 - Whether a subscriber that attaches to a PassthroughSubject after Just was attached to it
-  receives the value of Just: `subscribe_subject_just_before_downstream`.
+  receives the value of Just: `subscribe_subject_just_before_downstream`. The oracle: it does,
+  and `.finished` after it, because the subject asks `Just` for values only once the subscriber
+  requests.
 - When the value of Just attached to a PassthroughSubject reaches a subscriber that asks only
-  later: `subscribe_subject_just_downstream_without_demand`.
+  later: `subscribe_subject_just_downstream_without_demand`. The oracle: at its request,
+  followed by `.finished`.
 - Whether Just attached to a CurrentValueSubject without subscribers changes its value:
-  `subscribe_subject_just_to_current_value` and a holdout probe.
+  `subscribe_subject_just_to_current_value` and a holdout probe. The oracle: it does.
 - What the subscriber of a CurrentValueSubject receives, and the value, when Just is attached to
-  the subject: `subscribe_subject_just_to_current_value_with_subscriber`.
+  the subject: `subscribe_subject_just_to_current_value_with_subscriber`. The oracle: the
+  initial value, the value of `Just`, and `.finished`; `value` is then that of `Just`.
 - When a PassthroughSubject attached to a publisher requests values from it: at once, when a
   subscriber attaches, or when the subscriber requests:
-  `subscribe_subject_demand_from_passthrough`.
+  `subscribe_subject_demand_from_passthrough`. The oracle: unlimited, at the subscriber's first
+  request, and never again.
 - When a CurrentValueSubject attached to a publisher requests values from it: at once, when a
   subscriber attaches, or when the subscriber requests:
-  `subscribe_subject_demand_from_current_value` and a holdout probe.
+  `subscribe_subject_demand_from_current_value` and a holdout probe. The oracle: unlimited, at
+  once, and never again.
 
 `AnySubscriber.init(_:)` taking a `Subject`
 - Whether the subject receives the very subscription the AnySubscriber was given, so that its
   request reaches it unchanged: `any_subscriber_subject_forwards_subscription` and a holdout
-  probe.
+  probe. The oracle: the subject gets another subscription, and its request reaches the given
+  one unchanged.
 - Whether an AnySubscriber made of a subject requests values when the subject requests none:
-  `any_subscriber_subject_requests_nothing_itself`.
+  `any_subscriber_subject_requests_nothing_itself`. The oracle: it requests nothing.
 - The demand receive(_:) of an AnySubscriber made of a subject returns:
-  `any_subscriber_subject_returned_demand` and a holdout probe.
+  `any_subscriber_subject_returned_demand` and a holdout probe. The oracle: none, each time.
 - Whether a value given to an AnySubscriber made of a subject before any subscription reaches
-  the subject: `any_subscriber_subject_value_before_subscription`.
+  the subject: `any_subscriber_subject_value_before_subscription`. The oracle: it does not.
 - Whether a value given to an AnySubscriber made of a subject after .finished reaches the
-  subject: `any_subscriber_subject_value_after_completion` and a holdout probe.
+  subject: `any_subscriber_subject_value_after_completion` and a holdout probe. The oracle: it
+  does not.
 - Whether a second completion given to an AnySubscriber made of a subject reaches the subject:
-  `any_subscriber_subject_completion_twice`.
+  `any_subscriber_subject_completion_twice`. The oracle: it does not.
 - What happens to a second subscription given to an AnySubscriber made of a subject:
-  `any_subscriber_subject_second_subscription` and a holdout probe.
+  `any_subscriber_subject_second_subscription` and a holdout probe. The oracle: it is
+  cancelled, and the subject is not sent it.
 - Whether a completion given to an AnySubscriber made of a subject cancels the subscription it
-  holds: `any_subscriber_subject_completion_leaves_subscription`.
+  holds: `any_subscriber_subject_completion_leaves_subscription`. The oracle: it does not.
 - The description of an AnySubscriber made of a subject: `any_subscriber_subject_description`.
+  The oracle: `Subject`.
 - Whether the description of an AnySubscriber made of a subject depends on the subject's type:
-  `any_subscriber_subject_description_same_for_subjects`.
+  `any_subscriber_subject_description_same_for_subjects`. The oracle: it does not, and string
+  interpolation gives the same text.
 - The child labels and the display style of the mirror of an AnySubscriber made of a subject:
-  `any_subscriber_subject_mirror`.
+  `any_subscriber_subject_mirror`. The oracle: `downstreamSubject`, `upstreamSubscription`,
+  `subject`, in that order, and no display style.
 - Whether the playground description of an AnySubscriber made of a subject is a string equal to
-  its description: `any_subscriber_subject_playground_description`.
+  its description: `any_subscriber_subject_playground_description`. The oracle: it is.
 - Whether two AnySubscribers made of one subject share an identifier, and whether it is the one
-  of the subject object: `any_subscriber_subject_identifier` and a holdout probe.
+  of the subject object: `any_subscriber_subject_identifier` and a holdout probe. The oracle:
+  neither; each erasure has an identifier of its own, which also differs for another subject.
 - Whether an AnySubscriber made of a subject keeps the subject alive, also after a completion:
-  `any_subscriber_subject_keeps_subject`.
+  `any_subscriber_subject_keeps_subject`. The oracle: it does not, before or after.
 
 `AnyPublisher`
 - Whether the wrapped publisher is handed the very subscriber that was attached to the
-  AnyPublisher: `any_publisher_subscriber_passthrough` and a holdout probe.
+  AnyPublisher: `any_publisher_subscriber_passthrough` and a holdout probe. The oracle: it is,
+  one subscriber, the same object.
 - Whether the subscriber of an AnyPublisher receives the wrapped publisher's own subscription,
   so that its requests and cancel() reach it unchanged: `any_publisher_subscription_passthrough`
-  and a holdout probe.
+  and a holdout probe. The oracle: it does.
 - Whether the wrapped publisher gets back the demand the subscriber of the AnyPublisher returns:
-  `any_publisher_returned_demand`.
-- The description of an AnyPublisher: `any_publisher_description` and a holdout probe.
+  `any_publisher_returned_demand`. The oracle: it does.
+- The description of an AnyPublisher: `any_publisher_description` and a holdout probe. The
+  oracle: `AnyPublisher`.
 - Whether the description of an AnyPublisher depends on the publisher it wraps or on its own
-  types: `any_publisher_description_same_for_publishers`.
+  types: `any_publisher_description_same_for_publishers`. The oracle: on neither, and string
+  interpolation gives the same text.
 - Whether the playground description of an AnyPublisher is a string equal to its description:
-  `any_publisher_playground_description` and a holdout probe.
+  `any_publisher_playground_description` and a holdout probe. The oracle: it is.
 - Whether an AnyPublisher keeps the subject it wraps alive: `any_publisher_keeps_subject_alive`.
+  The oracle: it does.
 - Whether the result of eraseToAnyPublisher() keeps the subject alive:
-  `erase_keeps_subject_alive`.
+  `erase_keeps_subject_alive`. The oracle: it does.
 - Whether the subscriber still reaches the innermost publisher unchanged through two
-  AnyPublishers: `any_publisher_wraps_any_publisher`.
+  AnyPublishers: `any_publisher_wraps_any_publisher`. The oracle: it does.
 
 `eraseToAnyPublisher()`
 - Whether the publisher is handed the very subscriber that was attached to the result of
-  eraseToAnyPublisher(): `erase_subscriber_passthrough`.
+  eraseToAnyPublisher(): `erase_subscriber_passthrough`. The oracle: it is.
 
 ## Not probed
 
-- Thread safety of any member; every probe runs on one thread.
+No golden decides the cases below. Where the implementation must still behave some way, the
+case says what it does, which is the reading that assumes the least, and the inputs that would
+settle it (RULEBOOK R62).
+
+- Thread safety of any member; every probe runs on one thread. The implementation takes no
+  lock. Settled by sending to one subject from two threads while a subscriber logs.
 - The order in which several subscribers of one subject receive one value, and the order in
   which a subject asks several subscriptions it was sent: no page promises one, so probes with
   two subscribers give each its own log, and `*_two_upstream_subscriptions` records the sorted
-  log.
+  log. The implementation delivers in the order the subscribers attached and asks the
+  subscriptions in the order they were sent. Settled by two subscribers writing to one shared
+  log, and two subscriptions writing to one unsorted log.
 - A request for no values (`request(.none)`) on the subscription of a subject.
   `docs/spec/Combine/Sink.md` records that such a request on the subscription of `Just` ended
-  the oracle host's process; no probe of this area makes one.
+  the oracle host's process; no probe of this area makes one. The implementation adds nothing
+  to the demand: a `PassthroughSubject` does not ask its upstream subscriptions for values, and
+  a `CurrentValueSubject` does not deliver its value. Settled by a subscriber that asks for
+  nothing and then makes `request(.none)`, with a subscription sent to the subject beforehand.
 - Calls back into a subject from inside the subscriber's `receive(_:)` or
   `receive(completion:)` (a `send`, a new `subscribe`, a `request`, reading `value`): an
   implementation that locks may never return, and a probe that hangs gets no golden. Only
-  `cancel()` from inside `receive(_:)` and from inside `receive(subscription:)` is probed.
+  `cancel()` from inside `receive(_:)` and from inside `receive(subscription:)` is probed. The
+  implementation sends each value to the subscribers attached when `send` began; one that
+  attaches during the delivery misses that value. Settled by a subscriber that attaches a
+  second one from inside `receive(_:)` and logs what the second gets.
+- `send(subscription:)` to a `PassthroughSubject` after `.finished` when no subscriber ever
+  requested values: the probe of that item had a subscriber with unlimited demand. The
+  implementation asks such a subscription for nothing. Settled by finishing a fresh subject
+  and sending it a logging subscription.
+- A subscription sent to a `PassthroughSubject` after every subscriber that had requested
+  values has cancelled: the implementation asks it for unlimited values, since a subscriber
+  had requested once. Settled by a subscriber that requests and cancels, then
+  `send(subscription:)` with a logging subscription.
+- Whether a subject that has completed still cancels the subscriptions it was sent when it is
+  deallocated: the probes of deallocation release a subject that never completed. The
+  implementation cancels them on deallocation in both cases. Settled by sending `.finished`
+  before the subject is released.
+- `cancel()` of the subscription of a subject after the subject finished its subscriber: the
+  implementation does nothing. Settled by cancelling after `.finished` and attaching a second
+  subscriber that then receives a value.
+- The mirror of the subscription of a subject after its subscriber cancelled or was finished:
+  the probes read it while the subscriber is attached. The implementation reflects an absent
+  subject then, so the mirror has no child. Settled by recording the labels after `cancel()`.
+- A subscription delivered through `subscribe(_:)` or an `AnySubscriber` made of a subject
+  after the subject has been deallocated: the implementation cancels it. Settled by attaching a
+  subject, releasing it, and delivering a logging subscription.
+- A request that a subject makes through the subscription of the attachment after the publisher
+  completed or after `cancel()` on the result: the implementation passes it on to nobody.
+  Settled by a subject of the probe's own that keeps the subscription it is sent and requests
+  after `.finished`.
 - The `description` of the two subject classes and a mirror of `AnyPublisher`: none of them is
   listed as `CustomStringConvertible` or `CustomReflectable` there, so the result is the
   runtime's rendering of the type.
-- The values (not the labels) of the children of the mirrors probed here.
+- The values (not the labels) of the children of the mirrors probed here. The implementation
+  gives the subject for `downstreamSubject` and `subject` of an `AnySubscriber` made of a
+  subject, the subscription it holds (or none) for `upstreamSubscription`, and the subject for
+  the `some` child of the mirror of a subject's subscription. Settled by recording whether each
+  child value is the subject or the subscription.
 - What the pages do not let a source that must build show: that a structure cannot conform to
   `Subject`, and that `send()` does not exist where `Output` is not `Void`.
-- A probe above that ends the process on the Mac gets no golden (PROMPT.md §7.2) and is
-  discarded in step 5; its item then moves here.
 
 ## Probes
 
@@ -377,9 +506,9 @@ that "asks for nothing" makes no request at all.
 - 21 compile probes, `compile_*`, all public, since `api-docs` names them under
   `compileProbe` (PROMPT.md §7.5 item 2). Each binds the member to a closure or function value
   of the documented type, or uses it from a local generic function with the documented
-  constraints that is never called, so it does not reach an unimplemented body; it records one
-  value because a probe that records nothing stops the run. The conformances of a type share
-  one compile probe, and so do the members they require.
+  constraints that is never called; it records one value because a probe that records nothing
+  stops the run. The conformances of a type share one compile probe, and so do the members they
+  require.
 - 206 public behavior probes. 141 of them settle the Unspecified items above; their header
   starts with "Unspecified in the documentation". Every symbol with a page has at least a
   probe of the plain case, one of a boundary (a value or completion out of order, no demand, an
@@ -407,16 +536,13 @@ The files show the pairing: each holdout header ends with the name of its public
 a line-by-line comparison of the 57 pairs found no difference other than types and literal
 inputs.
 
-`tools/conform --holdout --no-write --modules Combine` built and ran the probes on Linux
-against the declarations on 2026-11-26: every source of the area compiles, and it reported
-`Combine/Subjects: public 0/227 PASS (227 NO_GOLDEN); holdout 0/57 PASS (57 NO_GOLDEN)`, since
-the oracle has not run yet, with `Combine/Protocols` at 356/356 and 96/96 and `Combine/Sink` at
-255/255 and 60/60 as before.
+`make conform FILTER=Combine/Subjects` on 2026-11-26, against the implementation below,
+reported `Combine/Subjects: public 227/227 PASS`.
 
-## Declarations
+## Implementation
 
-`Sources/Combine/` declares every entry of the area in `Subject.swift` (the protocol, `send()`,
-`subscribe(_:)` taking a subject, and `AnySubscriber.init(_:)` taking a subject),
-`PassthroughSubject.swift`, `CurrentValueSubject.swift`, and `AnyPublisher.swift` (the
-structure and `eraseToAnyPublisher()`). Every body is `nashiUnimplemented("<Type.member>")`;
-`harness/build-request` built them with 0 errors and 0 warnings.
+`Sources/Combine/` implements every entry of the area: `Subject.swift` (the protocol, `send()`,
+`subscribe(_:)` taking a subject, `AnySubscriber.init(_:)` taking a subject, and the internal
+subscriber both of those use), `PassthroughSubject.swift`, `CurrentValueSubject.swift`, and
+`AnyPublisher.swift` (the structure and `eraseToAnyPublisher()`). No entry of the area is left
+as `nashiUnimplemented`.
