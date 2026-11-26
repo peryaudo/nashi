@@ -26,15 +26,18 @@ Usage:
   tools/conform --ratchet --modules <Module>[,<Module>...]
   tools/conform --gate --holdout [--baseline] --filter <Module>/<Area> --modules <Module>[,<Module>...]
   tools/conform --record --holdout --modules <Module>[,<Module>...]
-      The same three for a change that reaches the probes of these modules only, as
-      tools/check-scope decides it for `make check` and the merge queue: every probe is still
-      built, the probes of the modules named are run, and the ratchet is checked for the listed
-      probes of those modules and for every listed probe of another module that the build left
-      out because it no longer compiles. The other listed probes are not run and stand as the
-      full run on main judged them. With --ratchet the comparator's own tests and the
-      verification of the judges are left to that full run too, since no judge has changed. The
-      gate's area must be of a module named. A plain run with --modules judges and records the
-      modules one by one, each as with --filter <Module>, and takes no --filter of its own.
+      The same three for a change that reaches probes and no judge, as tools/check-scope
+      decides it for `make check` and the merge queue. --ratchet --modules is the ratchet as
+      above without the comparator's own tests, which no such change can reach: every probe
+      of every module is built and run, every listed probe must still pass, and the
+      verification of the judges is made on those results and decides as above. The modules
+      named narrow the gate and the record only: every probe is still built, the probes of the
+      modules named are run, and the gate's ratchet is checked for the listed probes of those
+      modules and for every listed probe of another module that the build left out because it
+      no longer compiles; the other listed probes are those the ratchet of `make check` has
+      judged on the same tree. The gate's area must be of a module named. A plain run with
+      --modules judges and records the modules one by one, each as with --filter <Module>, and
+      takes no --filter of its own.
   tools/conform --verify-judges
       The verification of the judges (PROMPT.md §9.1 M1; conformance/verification/README.md):
       (a) every probe has the golden of three agreeing runs on the Mac, (b) what each of ten
@@ -199,8 +202,8 @@ def module_names(text):
 @contextlib.contextmanager
 def reached_lists(modules, left_out):
     """While it is entered, the judge reads from the lists of passing probes only the probes
-    the change reaches: those of `modules`, and those the build left out. The judge's ratchet
-    and gate take every listed probe and have no argument for fewer, so the lists are narrowed
+    the gate of a change is for: those of `modules`, and those the build left out. The judge's
+    gate takes every listed probe and has no argument for fewer, so the lists are narrowed
     where it reads them. Only for a run that writes nothing: a list read this way must never
     be written back."""
     real = judge.read_id_list
@@ -315,7 +318,8 @@ def run_probes(root, args, mode, modules=None):
     everything = mode in ("ratchet", "gate", "verify")
     kinds = (runner.PUBLIC, runner.HOLDOUT) if everything or args.holdout else (runner.PUBLIC,)
     try:
-        scoped = {} if modules is None else {"modules": modules}
+        # The ratchet runs every probe whatever modules are named: a probe may import any module.
+        scoped = {} if modules is None or mode == "ratchet" else {"modules": modules}
         return runner.Runner(root).run(prefix=None if everything else prefix, kinds=kinds, timeout=args.timeout, **scoped), None
     except runner.TreeRefused as refusal:
         return None, refusal
@@ -371,7 +375,7 @@ def main():
     if args.selftest:
         return 1 if selftest() else 0
     mode = "ratchet" if args.ratchet else "gate" if args.gate else "verify" if args.verify_judges else "plain"
-    # With --modules no judge has changed: their own tests and their verification are main's.
+    # With --modules no judge has changed: the judges' own tests are main's.
     if mode == "ratchet" and args.root is None and args.modules is None and selftest() != 0:
         print("conform: the comparator's own tests fail, so its verdicts cannot be trusted", file=sys.stderr)
         return 1
@@ -402,14 +406,14 @@ def main():
             write = not args.no_write and args.results is None and refused is None
             if write and mode == "plain" and not args.record and record_is_tracked(root):
                 write, kept = False, True
-            if modules is None:
+            if modules is None or mode == "ratchet":
                 report = judge.run(root, prefix=args.filter, holdout=args.holdout, results_dir=results, mode=mode, baseline=args.baseline, write=write)
             elif mode == "plain":
                 report = judge_modules(root, modules, args.holdout, results, write)
             else:
                 with reached_lists(modules, session.left_out if session is not None else frozenset()):
                     report = judge.run(root, prefix=args.filter, holdout=args.holdout, results_dir=results, mode=mode, baseline=args.baseline, write=False)
-            if mode == "ratchet" and session is not None and modules is None:
+            if mode == "ratchet" and session is not None:
                 # `make check` proves the judges on the results of this very run, under its lock.
                 verification = verify.run(root, session.results, strict=False)
     except verify.VerifyError as error:
@@ -448,8 +452,12 @@ def main():
         if report is not None:
             print_report(report, mode, args.verbose)
         if modules is not None:
-            print("conform: judged: the probes of %s%s; the rest stands as the full run on main judged it"
-                  % (", ".join(sorted(modules)), "" if mode == "plain" else ", and of the other modules the listed probes that no longer compile"))
+            if mode == "ratchet":
+                print("conform: judged: the probes of every module and the verification of the judges; "
+                      "the judges' own tests stand as the full run on main judged them")
+            else:
+                print("conform: judged: the probes of %s%s; the rest stands as the full run on main judged it"
+                      % (", ".join(sorted(modules)), "" if mode == "plain" else ", and of the other modules the listed probes that no longer compile"))
         for line in verification.lines() if verification is not None else ():
             print(line)
     return 0 if (report is None or report.ok()) and (verification is None or verification.ok()) else 1
