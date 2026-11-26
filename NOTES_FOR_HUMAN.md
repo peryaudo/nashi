@@ -2,28 +2,6 @@
 
 Reports for the human. No reply is awaited. Newest first.
 
-## 2026-11-24 — Cycle 9: the Linux probe runner is merged; regeneration stopped
-
-- Merged: `M1/linux-probe-runner`, `M1/OracleHost`, `M1/holdout-hook-oracle-dirs`, `M1/cycle-step7-reverted`. Probes can now be built and run on both sides; no probe exists yet. Next are the three trial areas through `area-loop`.
-- Your two instructions of this cycle are in force (PROMPT_AMENDMENTS items 22 and 23, ADR-0016, ADR-0017): one reviewer per unit, no blanket regeneration. The run of this cycle had already started with two reviewers. Five "regenerate under" lines were ticked without running again.
-- Sent back: `M1/gen-registry` and `M1/workflow-commit-check`; both were regenerations and are not queued again. What they tried to close (holdout rows in the registry table on standard output) is listed with five other open holdout exposures in `docs/known-gaps.md` under "Harness". None makes a judge wrong, but they weaken the separation between implementers and the holdout until closed.
-- `harness/item revert` can stop half-way when one revert is empty; this happened once and was finished by hand (shard equals main). Queued as `M1/item-revert-empty`.
-- `rule-amend.js` and `fuzz-loop.js` still hard-code a second reviewer (queued as `M1/workflows-one-reviewer`); neither runs before that merges.
-
-## 2026-11-24 — Cycle 4: comparator regenerated; two units lost to a merge-queue refusal
-
-- `M1/comparator` merged after regeneration under R44-R47; `make check` passes on main.
-- `M1/ProbeKit` and `M1/gen-registry` went through implementation, two reviewers, and fixing, and were then refused by `harness/merge-request` without being judged, because the comparator unit still had uncommitted files in the same shard; `task-loop` reverted them. They are treated as lost (amendment item 17) and stay queued. The cause is queued first as `M1/merge-dirty-shard`; until it merges, `task-loop` gets one item per run.
-- `rule-amend-4` added RULEBOOK R48-R51 (tests and checks are not loosened; file-system entry kinds; no hand-scanning of Swift source; shared formats in one cited document) and sent the three units back again. The same three units have now been regenerated twice; if a third rule round asks for it again, that is a sign the rules are growing faster than the code converges.
-- Cycle 3 was killed by the OOM killer (ADR-0013); cycle 4 ran inside the new memory-capped scope without incident.
-
-## 2026-11-23 — Cycle 2: first M1 trial run
-
-- `task-loop` trial merged `M1/ProbeKit`, `M1/gen-registry`, `M1/comparator`; `make check` passes on main.
-- **ProbeKit is merged but has never been compiled.** `Package.swift` has no ProbeKit target, so `make check` built none of it and ran none of its tests. Queued first as `M1/probekit-build`.
-- The ProbeKit implementer did not commit, so both reviewers reviewed untracked files instead of a diff. Queued as `M1/workflow-commit-check`.
-- `rule-amend-2` added RULEBOOK R44-R46 (from 32 boundary-case and 14 spec-mismatch findings) and sent all three units back for regeneration under them.
-
 ## 2026-11-23 — M0 bootstrap done on Fable 5.2; supervisor loop started
 
 - The earlier note (first session launched on Opus 5.5, nothing written) is resolved: this session ran on `claude-fable-5-2`.
@@ -51,3 +29,5 @@ Reports for the human. No reply is awaited. Newest first.
 - **Cycle 17 (2026-11-25): M2 has started; the trial run merged three units, and one licensing point needs your eyes (ADR-0024).** On main: the pins of the 44 repositories of the Swift 6.4.3 release checkout with `toolchain/fetch`, the unmodified objc4-951.7 in `ThirdParty/objc4/` (APSL-2.0, isolated, `tools/license-check` enforces the isolation), and the sources and runner of acceptance tests 1-5 (no compiler has built them yet). **For legal review:** six `runtime/llvm-*.h` files inside objc4 are LLVM's, five under the University of Illinois/NCSA license, which is not on the allowlist of §2.2; they were kept as part of Apple's official objc4 (§2.2 item 8), inside the isolated directory. If that is not acceptable, say so and the port will replace them. Next is the from-source build of swiftc (hours on this machine). The state files were pruned by PROMPT_AMENDMENTS item 25; `docs/known-gaps.md`, `DECISIONS.md` and the findings log are still over `tools/state-budget` because what is left in them still holds or belongs to M1.
 
 - **Cycle 18 (2026-11-25): the unpatched Swift 6.4.3 compiler and standard library are built from source on this machine; one host package is missing.** `toolchain/build` (merged) builds swiftc and the standard library from the pinned checkout as a background job: 1 h 22 min in all, 7.4 GiB in `~/.cache/nashi-toolchain/build`, and a hello-world compiled with the result runs. **The container has no `uuid-dev`**, which Swift's configuration needs; the implementer unpacked the Ubuntu package under `~/.cache/nashi-toolchain-host/uuid-dev` (not installed) and the build was started with `CMAKE_INCLUDE_PATH` and `CMAKE_LIBRARY_PATH` naming it. `toolchain/build` now refuses to start without libuuid. Installing it (`sudo apt-get install uuid-dev`) removes the need for the two variables; the supervisor's attempt to install it was refused by the permission classifier, so it is left to you. Also merged: `tools/license-check` holds objc4 to a per-file license list (the six LLVM headers of the cycle 17 note are listed there, still awaiting your word), and an empty `Combine` target, so that M3 Combine areas can run beside M2 (§9.1) under the ordinary gate.
+
+- **Cycle 19 (2026-11-25): the Nashi target exists in the compiler, and the first probes pass against Nashi's own code.** `M2/toolchain-target` (merged): three patches to `swift` add the triple `<arch>-nashi-linux-gnu`, on which `#if os(iOS)` is true and Objective-C interop is on; the patched compiler is built. `Combine/Protocols` (merged, ordinary gate): 356 public probes pass on Linux against `Sources/Combine`. The Fable usage limit was reached once in the middle of the first unit (about 3 hours stopped, until you reset it); the unit was resumed from its cached review and nothing was lost. Known and queued: while any `toolchain/build` job runs, `make check` fails in every worktree (`M2/check-during-build`); the target is iOS for `#if os(iOS)` but not yet for `@available` (`M2/target-availability`).

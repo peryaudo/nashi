@@ -3,38 +3,50 @@
 Current milestone: M2 (toolchain and ObjC runtime)
 Completed milestones: M0, M1
 Last preflight: 2026-11-25
-Last updated: 2026-11-25 (cycle 18)
+Last updated: 2026-11-25 (cycle 19)
 
 ## In progress
 
 - No workflow is running. `shard-0` holds no unmerged unit. The 20 target-app clones (1.9 GB,
   gitignored) exist only under `shard-0/apps/`.
-- M2: the unpatched compiler is built. `$NASHI_TOOLCHAIN_DIR` (`~/.cache/nashi-toolchain`) holds
-  the 44 pinned checkouts and `build/` (7.4 GiB; swiftc at `build/nashi/swift-linux-aarch64/bin`).
-  The host has no `uuid-dev`: every start of `toolchain/build` needs `CMAKE_INCLUDE_PATH` and
-  `CMAKE_LIBRARY_PATH` naming `usr/include` and `usr/lib/aarch64-linux-gnu` below
-  `~/.cache/nashi-toolchain-host/uuid-dev` (`toolchain/README.md`, "What the host must have"),
-  until the human installs the package (NOTES_FOR_HUMAN, cycle 18). Say so in the description
-  of every item that starts a build.
-- M3 beside M2: the `Combine` target exists (no symbol yet); a probe may `import Combine`.
+- M2: the patched compiler is built. `toolchain/patches/swift/` holds three patches (the triple
+  `<arch>-nashi-linux-gnu`: platform name `nashi`, `os(iOS)` true, ObjC interop on by default);
+  `toolchain/build` applies them to a copy `$NASHI_TOOLCHAIN_DIR/swift-nashi` and builds from it
+  (`~/.cache/nashi-toolchain`, record `build/nashi-built.json`). No standard library for the
+  target yet. The host has no `uuid-dev`: every start of `toolchain/build` needs
+  `CMAKE_INCLUDE_PATH` and `CMAKE_LIBRARY_PATH` naming `usr/include` and
+  `usr/lib/aarch64-linux-gnu` below `~/.cache/nashi-toolchain-host/uuid-dev`
+  (`toolchain/README.md`, "What the host must have"). Say so in the description of every item
+  that starts a build.
+- While any `toolchain/build` job runs, and after a failed or killed one, `make check` fails in
+  every worktree, main included (`test_target.py` needs `nashi-built.json`). Until
+  `M2/check-during-build` has merged, run no other unit and no `make check` during a build.
+- M3 beside M2: `Combine/Protocols` is merged (356 public probes on the ratchet list); the
+  trial areas `Combine/Sink` and `Combine/Subjects` build on it.
 
 ## Next three things
 
-1. `M2/toolchain-target` (`task-loop`, alone among the toolchain items: its paths overlap those
-   of the later ones): the patch series for the custom target. A full build is 1 h 22 min, an
-   incremental one after LLVM about 40 min. `M2/acceptance-in-check` (shares only `Makefile`
-   with nothing in flight now) can run beside it.
-2. The Combine trial (§4.6, M3 beside M2): `area-loop` on `Combine/Protocols` alone first (the
-   other two trial areas build on its types), then `Combine/Sink` and `Combine/Subjects`
-   together. Ordinary gate, `baseline: false`, oracle needed.
-3. Then `M2/objc4-elf` and `M2/blocks-runtime` (both under `ThirdParty/`: narrow the paths or run
-   one at a time). Rework takes one slot in three: `M1/implementer-commit-mark`,
-   `M1/r2-exists-status`, `M1/judge-hardening`. `make check` takes about 20 minutes; run it in
-   the background. Two units of one shard must not run at once when each runs `make check`
-   there: an uncommitted file of one fails the other's judges (cycle 18, `M3/combine-target`
-   lost once). Reword license markers quoted in findings before appending them to the log
-   (`docs/known-gaps.md`, Harness). `rule-amend` has not run since before cycle 16; only
-   catch-all kinds are over five (PROMPT_AMENDMENTS item 22(c)).
+1. `M2/check-during-build` (`task-loop`, alone: it removes the false fail above), then
+   `M2/acceptance-in-check`. Toolchain items share paths (`toolchain/build`,
+   `toolchain/tests/**`, `toolchain/patches/**`): one at a time.
+2. The rest of the Combine trial (section 4.6): `area-loop` on `Combine/Sink` and
+   `Combine/Subjects`, milestone `M3`, ordinary gate, `baseline: false`. Whether the two can
+   share the shard in one run is not known: each runs judges there, so run them one after the
+   other unless a build is the only judge in flight. The oracle answers; a first run that
+   returns `waiting-for-oracle` leaves its job in `oracle/queue/`: wait until the daemon has
+   emptied the queue, then launch `area-loop` again as a fresh run (a resume replays the cached
+   answer). In cycle 19 this took two runs and the area merged. After the trial, read the three
+   areas' findings and amend `RULEBOOK.md` and the prompts before the rollout; the recurring
+   kind so far is behavior chosen by the implementation where no probe observes it.
+3. Then `M2/objc4-elf`, `M2/target-availability`, `M2/blocks-runtime` (the last two overlap
+   others in `toolchain/patches/**` and `ThirdParty/**`: narrow the paths or run one at a
+   time). Rework takes one slot in three: `M1/implementer-commit-mark`, `M1/r2-exists-status`,
+   `M1/judge-hardening`. `make check` takes about 20 minutes; run it in the background. Two
+   units of one shard must not run at once when each runs `make check` there. Reword license
+   markers quoted in findings before appending them to the log (`docs/known-gaps.md`,
+   Harness). `rule-amend` has not run since before cycle 16; only catch-all kinds are over five
+   (PROMPT_AMENDMENTS item 22(c)). A run cut off by a usage limit is `lost`: resume it with
+   `resumeFromRunId` once the limit is reset; implement and review come from the cache.
 
 ## How to resume
 
@@ -44,6 +56,17 @@ To stop cleanly, set `STOP_AFTER_MILESTONE` or `STOP_AFTER_DAYS` in `~/.nashi.en
 kill the `nashi-supervisor` window.
 
 ## Recently completed
+- 2026-11-25 (cycle 19, about 9.5 hours, of which about 3 stopped at the Fable usage limit):
+  four workflow runs for two units, both merged (18 findings, 3
+  must-fix, all fixed). `M2/toolchain-target` (`task-loop`; 9, 2): the Nashi target as three
+  patches to `swift` and the patched compiler built; the first run was lost when the fixer hit
+  the usage limit, and the resumed run merged. `Combine/Protocols` (`area-loop`; 9, 1): 460
+  probes written, 448 goldens, 11 probes that crashed the simulator and 1 quarantined probe
+  settled by the author; 356 public probes pass against `Sources/Combine` through the ordinary
+  gate; the first run came back `waiting-for-oracle` and a fresh run merged. `make check`
+  passed on main before the cycle and after each merge. Queued: `M2/check-during-build`,
+  `M2/target-availability`.
+
 - 2026-11-25 (cycle 18, about 5 hours): three `task-loop` runs, three units merged with one
   reviewer each (21 findings, 6 must-fix, all fixed): `M2/toolchain-build-stock` (8, 2;
   `toolchain/build`, and the real build: swiftc and the standard library of Swift 6.4.3 from the
@@ -87,18 +110,3 @@ kill the `nashi-supervisor` window.
   (DateFormatter 98, ISO8601DateFormatter 8): in `docs/known-gaps.md`, queued under `## M4`.
   M1 is not recorded as complete: verification (a) does not hold while one probe is quarantined
   (ADR-0022); queued `M1/quarantine-discard`.
-
-
-- 2026-11-24 (cycle 14, about 8 hours): two workflow runs, five units merged; `make check` passed
-  on main before the cycle, after `M1/check-probe-runs`, after `Foundation/NumberFormatter`, and
-  after the last merge (56 minutes). `task-loop`: `M1/check-probe-runs` (8 findings, 1 must-fix; the
-  cycle 13 false fail was the runner's 16-round limit on failed builds; the comparator's tests no
-  longer build the real probes). `area-loop` on five baseline areas (71 findings, 22 must-fix):
-  `Foundation/NumberFormatter` merged in the run; `JSONDecoder`, `JSONEncoder` and `URL` came back
-  lost after review and fix because helpers gave up on judges that ran past 600 s, and the
-  supervisor merged the three through `harness/merge-request` (baseline gate); `DateFormatter` was
-  sent back (NO_GOLDEN: its goldens were never committed), recorded as one failure and restored
-  in the shard for review. 197 more public probes fail on Linux (NumberFormatter 144, JSONDecoder
-  10, JSONEncoder 2, URL 41): in `docs/known-gaps.md`, queued under `## M4`; one JSONEncoder probe
-  is quarantined. Queued: `M1/runner-exclusion-reuse`, `M1/area-loop-long-commands`.
-
