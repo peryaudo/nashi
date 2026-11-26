@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nashi <nashi@example.invalid>
+Date: Thu, 26 Nov 2026 12:00:00 -0800
+Subject: [PATCH 5/5] Basic: make targetEnvironment(simulator) true on the
+ Nashi target
+
+What Nashi is compared with is the iOS simulator, and source that asks
+`#if targetEnvironment(simulator)` was compiled there with the branch
+of the simulator. Compile the same branch for the Nashi target, so that
+what such source does can match. The triple keeps its environment,
+gnu.
+
+diff --git a/lib/Basic/LangOptions.cpp b/lib/Basic/LangOptions.cpp
+index 1cfa6cfefa6b511567045a09ef3b08dc29cf0ce2..6bcd6a1bdc517e4fbb1e267030280ee00efd29fe 100644
+--- a/lib/Basic/LangOptions.cpp
++++ b/lib/Basic/LangOptions.cpp
+@@ -697,7 +697,7 @@ std::pair<bool, bool> LangOptions::setTarget(llvm::Triple triple) {
+   // Set the "targetEnvironment" platform condition if targeting a simulator
+   // environment. Otherwise _no_ value is present for targetEnvironment; it's
+   // an optional disambiguating refinement of the triple.
+-  if (Target.isSimulatorEnvironment())
++  if (Target.isSimulatorEnvironment() || tripleIsNashi(Target))
+     addPlatformConditionValue(PlatformConditionKind::TargetEnvironment,
+                               "simulator");
+ 

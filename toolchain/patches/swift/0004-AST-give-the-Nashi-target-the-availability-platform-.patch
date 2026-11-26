@@ -1,0 +1,156 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nashi <nashi@example.invalid>
+Date: Thu, 26 Nov 2026 12:00:00 -0800
+Subject: [PATCH 4/5] AST: give the Nashi target the availability platform of
+ iOS
+
+Source written for iOS states what it needs with `@available(iOS ...)`
+and `#available(iOS ...)`. On the Nashi target only `#if os(iOS)` was
+iOS: the availability platform was none, so a declaration that is
+unavailable on iOS could be used, and one introduced in a later iOS
+needed no `#available` guard.
+
+Make iOS (and with it anyAppleOS and, under
+-application-extension, iOSApplicationExtension) the target's
+availability platform. The version it deploys to is the OS version of
+the triple, as in aarch64-nashi-linux17.0-gnu, and without one 26.2,
+the iOS runtime Nashi is compared with. The version is no part of the
+module triple, and a module made for a later version than the one
+being compiled for is refused in the words used for iOS.
+
+Which Swift and Objective-C runtime features there are does not follow
+the iOS version: Nashi ships its own runtimes, so these stay available
+at every deployment version.
+
+diff --git a/include/swift/Basic/Platform.h b/include/swift/Basic/Platform.h
+index 2e584862003ea1708c57dbbe9b78404302266342..02dd9962370d7f935cb19ec86932ddd06c568e6d 100644
+--- a/include/swift/Basic/Platform.h
++++ b/include/swift/Basic/Platform.h
+@@ -92,6 +92,10 @@ namespace swift {
+   StringRef getPlatformNameForTriple(const llvm::Triple &triple);
+ 
+   /// Returns the version tuple for a given target triple
++  ///
++  /// For Nashi this is the iOS version it deploys to: the OS version of the
++  /// triple, as in aarch64-nashi-linux17.0-gnu, or without one the version of
++  /// the iOS runtime Nashi is compared with.
+   llvm::VersionTuple getVersionForTriple(const llvm::Triple &triple);
+ 
+   /// Returns the platform Kind for Darwin triples.
+diff --git a/lib/AST/AvailabilityDomain.cpp b/lib/AST/AvailabilityDomain.cpp
+index 750e2c0ef63d8da00bf8c304355f674f328d3c35..f2288917fb5948ac2e89bbab76478086576a76b5 100644
+--- a/lib/AST/AvailabilityDomain.cpp
++++ b/lib/AST/AvailabilityDomain.cpp
+@@ -17,6 +17,7 @@
+ #include "swift/AST/Module.h"
+ #include "swift/AST/TypeCheckRequests.h"
+ #include "swift/Basic/Assertions.h"
++#include "swift/Basic/Platform.h"
+ #include "swift/ClangImporter/ClangImporter.h"
+ #include "clang/AST/ASTContext.h"
+ #include "clang/AST/Decl.h"
+@@ -436,7 +437,7 @@ getApplePlatformKindForTarget(const llvm::Triple &target) {
+     return PlatformKind::macOS;
+   if (target.isTvOS()) // Must be checked before isiOS.
+     return PlatformKind::tvOS;
+-  if (target.isiOS())
++  if (target.isiOS() || tripleIsNashi(target))
+     return PlatformKind::iOS;
+   if (target.isWatchOS())
+     return PlatformKind::watchOS;
+diff --git a/lib/AST/PlatformKindUtils.cpp b/lib/AST/PlatformKindUtils.cpp
+index f4a3454ed3b9e19ebfa10070679b9a7f9509a6d1..4f397bf1497b13962591dbf25080ec4901694971 100644
+--- a/lib/AST/PlatformKindUtils.cpp
++++ b/lib/AST/PlatformKindUtils.cpp
+@@ -149,7 +149,7 @@ static bool isPlatformActiveForTarget(PlatformKind Platform,
+       if (!ForRuntimeQuery && Target.isXROS()) {
+         return true;
+       }
+-      return Target.isiOS() && !Target.isTvOS();
++      return (Target.isiOS() && !Target.isTvOS()) || tripleIsNashi(Target);
+     case PlatformKind::macCatalyst:
+     case PlatformKind::macCatalystApplicationExtension:
+       return tripleIsMacCatalystEnvironment(Target);
+@@ -164,8 +164,11 @@ static bool isPlatformActiveForTarget(PlatformKind Platform,
+       return Target.isXROS();
+     case PlatformKind::DriverKit:
+       return Target.isDriverKit();
+-    case PlatformKind::Swift:
+     case PlatformKind::anyAppleOS:
++      if (tripleIsNashi(Target))
++        return true;
++      LLVM_FALLTHROUGH;
++    case PlatformKind::Swift:
+       return Target.isMacOSX() || Target.isiOS() || Target.isWatchOS() ||
+              Target.isTvOS() || Target.isXROS();
+     case PlatformKind::OpenBSD:
+@@ -214,7 +217,7 @@ PlatformKind swift::platformForTriple(const llvm::Triple &triple,
+                 : PlatformKind::watchOS);
+   }
+ 
+-  if (triple.isiOS()) {
++  if (triple.isiOS() || tripleIsNashi(triple)) {
+     if (tripleIsMacCatalystEnvironment(triple))
+       return (enableAppExtensionRestrictions
+                   ? PlatformKind::macCatalystApplicationExtension
+diff --git a/lib/Basic/Platform.cpp b/lib/Basic/Platform.cpp
+index df1af0015d94275facec4a0a4bc6bf4d16ec8844..7dc451e6ad32ad54303fd364541b32ff356256aa 100644
+--- a/lib/Basic/Platform.cpp
++++ b/lib/Basic/Platform.cpp
+@@ -320,6 +320,11 @@ llvm::VersionTuple swift::getVersionForTriple(const llvm::Triple &triple) {
+     return triple.getOSVersion();
+   } else if (triple.isAndroid()) {
+     return triple.getEnvironmentVersion();
++  } else if (tripleIsNashi(triple)) {
++    llvm::VersionTuple OSVersion = triple.getOSVersion();
++    if (OSVersion.empty())
++      return llvm::VersionTuple(/*Major=*/26, /*Minor=*/2);
++    return OSVersion;
+   }
+   return llvm::VersionTuple(/*Major=*/0, /*Minor=*/0, /*Subminor=*/0);
+ }
+@@ -472,7 +477,8 @@ llvm::Triple swift::getTargetSpecificModuleTriple(const llvm::Triple &triple) {
+                         triple.getOSName(), environment);
+   }
+ 
+-  if (triple.isOSFreeBSD() || triple.isOSOpenBSD()) {
++  // Nashi - drop the iOS version it deploys to, like the API level of Android.
++  if (triple.isOSFreeBSD() || triple.isOSOpenBSD() || tripleIsNashi(triple)) {
+     return swift::getUnversionedTriple(triple);
+   }
+ 
+diff --git a/lib/Serialization/ModuleFile.cpp b/lib/Serialization/ModuleFile.cpp
+index 7b6d023f5da712cbe63d8a76b4401f94af90412a..4f70c9d4d8060d08704847a6127eb48002669411 100644
+--- a/lib/Serialization/ModuleFile.cpp
++++ b/lib/Serialization/ModuleFile.cpp
+@@ -25,6 +25,7 @@
+ #include "swift/AST/PrettyStackTrace.h"
+ #include "swift/AST/USRGeneration.h"
+ #include "swift/Basic/Assertions.h"
++#include "swift/Basic/Platform.h"
+ #include "swift/Basic/Range.h"
+ #include "swift/ClangImporter/ClangImporter.h"
+ #include "swift/Serialization/SerializationOptions.h"
+@@ -90,6 +91,8 @@ static bool isTargetTooNew(const llvm::Triple &moduleTarget,
+                                        osVersion.getMinor().value_or(0),
+                                        osVersion.getSubminor().value_or(0));
+   }
++  if (tripleIsNashi(moduleTarget) && tripleIsNashi(ctxTarget))
++    return getVersionForTriple(ctxTarget) < getVersionForTriple(moduleTarget);
+   return ctxTarget.isOSVersionLT(moduleTarget);
+ }
+ 
+diff --git a/lib/Serialization/SerializedModuleLoader.cpp b/lib/Serialization/SerializedModuleLoader.cpp
+index f5b52055bb8fb1a5cc3738a5a26904336446be55..7da414f9302d6aaf1077e144cce0cd4d66622368 100644
+--- a/lib/Serialization/SerializedModuleLoader.cpp
++++ b/lib/Serialization/SerializedModuleLoader.cpp
+@@ -898,6 +898,9 @@ getOSAndVersionForDiagnostics(const llvm::Triple &triple) {
+     // special accessor.
+     triple.getMacOSXVersion(osVersion);
+     osName = swift::prettyPlatformString(PlatformKind::macOS);
++  } else if (tripleIsNashi(triple)) {
++    osVersion = getVersionForTriple(triple);
++    osName = swift::prettyPlatformString(PlatformKind::iOS);
+   } else {
+     osVersion = triple.getOSVersion();
+     if (triple.isWatchOS()) {
