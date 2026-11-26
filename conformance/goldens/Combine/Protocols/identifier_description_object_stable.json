@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/identifier_description_object_stable",
+  "records": [
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherObject",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db0d759e233096c9e2b32a45fc7cda817f3a69483648aec71f0db9992ef7e301"
+}

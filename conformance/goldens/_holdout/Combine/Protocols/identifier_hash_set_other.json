@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/identifier_hash_set_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "containsA",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fe8e28fafebaa3a522fbe13e40dca58e752404d3749469e53a4d8b74a5a9f9e"
+}

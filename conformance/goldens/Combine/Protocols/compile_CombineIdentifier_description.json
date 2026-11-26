@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/compile_CombineIdentifier_description",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78bd95e2af726d3f72e01245c0b796fb7fc192d0d3799f5f111ef0fcb7801fc9"
+}

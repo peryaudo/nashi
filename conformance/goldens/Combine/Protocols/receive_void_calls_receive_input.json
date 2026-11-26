@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/receive_void_calls_receive_input",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value ()"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2951c9e9a81efe551afb6aff2da8e187637c8f91e264e39f01eb9e47e6ba40f6"
+}

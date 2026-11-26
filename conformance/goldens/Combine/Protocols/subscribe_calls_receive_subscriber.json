@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/subscribe_calls_receive_subscriber",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f782199db2b70bcb3b1b5d04cefacf25d618aa828b7952cde06e2c3fab028aaa"
+}

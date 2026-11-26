@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/subscribe_is_synchronous",
+  "records": [
+    {
+      "key": "entries",
+      "kind": "value",
+      "value": ["before", "receive(subscriber:)", "after"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f260241f7bf0217fbf927b721ad305ddfb1bbb66559087b43a6988a438bd5a0"
+}

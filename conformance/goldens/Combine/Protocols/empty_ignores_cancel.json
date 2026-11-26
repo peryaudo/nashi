@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/empty_ignores_cancel",
+  "records": [
+    {
+      "key": "stillUsable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identifierStable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1741a15c9847498a97039defae201b150fbec0621124ce52755571e105c15825"
+}

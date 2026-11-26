@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/any_closure_no_completion_closure",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b520550db7e8e8ef41bfe881ec7021984e1ab06448e550d5f5deadd34bc6f51"
+}

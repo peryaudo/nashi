@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/completion_encode_json_failure_other",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[{\"error\":{\"code\":250},\"success\":false}]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16de014f822407e45d74d8ce3a1d01008311162fbec1bff29225ece9e1b706ea"
+}

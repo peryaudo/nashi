@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/any_wrap_copy_shares_subscriber",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value 1", "value 2"]
+    },
+    {
+      "key": "sameIdentifier",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64b26847aa8ca91f34eba7e739ac2527660a2ff2ca7c1a84a7611bef5846a6a1"
+}

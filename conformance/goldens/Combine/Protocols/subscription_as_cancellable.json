@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/subscription_as_cancellable",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["cancel", "cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "878bd183ec496627982eb2439ba0e863e747784c57b7dd7e52f1a3bcc9fb1eb1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/empty_from_publisher_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "subscription"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19b55bed66daea6cc7e118679af31835f2fedd48c72fcb1d0c069b8fcbadf24f"
+}

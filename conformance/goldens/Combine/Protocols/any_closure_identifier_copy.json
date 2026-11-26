@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/any_closure_identifier_copy",
+  "records": [
+    {
+      "key": "copyEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40d1b1b5f499e342841bf08a5ab2f9769231e3f00dac584156df94a7db0ed35b"
+}

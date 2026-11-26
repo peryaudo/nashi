@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/cancellable_collection",
+  "records": [
+    {
+      "key": "taskCancelled",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "linkCalls",
+      "kind": "value",
+      "value": ["cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa2020d91790f58a68624b1dc4f5faf2723e796d89cbb21e4fb0b49f1db0388e"
+}

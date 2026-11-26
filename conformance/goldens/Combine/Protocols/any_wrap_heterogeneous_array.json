@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Protocols/any_wrap_heterogeneous_array",
+  "records": [
+    {
+      "key": "plainEvents",
+      "kind": "value",
+      "value": ["value 21"]
+    },
+    {
+      "key": "doubled",
+      "kind": "value",
+      "value": [42]
+    },
+    {
+      "key": "demands",
+      "kind": "value",
+      "value": [0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60585ef32b398e11eb3efbec58c119f7b0cf826f6b069aa6f731228e768b328e"
+}

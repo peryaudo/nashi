@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/flow_cancel",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 0", "value 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35aef42cff72999d66f2bc07dcca153c488a18c9685b3bb7747391686ea4bb4c"
+}

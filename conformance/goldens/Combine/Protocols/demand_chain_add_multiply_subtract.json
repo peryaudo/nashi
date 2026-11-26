@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_chain_add_multiply_subtract",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "isUnlimited",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e771590c98347529d51b8b41778de88da75b39bbcd16fa668a99dfa45d73bc11"
+}

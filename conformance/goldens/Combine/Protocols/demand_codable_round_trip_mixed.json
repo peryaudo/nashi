@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_codable_round_trip_mixed",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": [0, 2, null, 9223372036854775807]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db2eae42e5040ce2ef438104531716f04ea062a9ef26aad0dc96dd408103265b"
+}

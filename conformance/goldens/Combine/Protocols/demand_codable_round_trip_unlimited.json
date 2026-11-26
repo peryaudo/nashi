@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_codable_round_trip_unlimited",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": [null]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53c816ebcc08aec2209dff04aaaf0107fb50e7d6d53084ee459e8e51d32d2019"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/cancellable_existential",
+  "records": [
+    {
+      "key": "cancelled",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f6c67b3350846604220af7e125d58157166c070e4e9895c330ac22e75a99695"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_plus_demand_overflow",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "isUnlimited",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a29aca50a7f2f86b7adae8e9927213fe0a73570fc3c930342bc12f5aef066712"
+}

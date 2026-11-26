@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Protocols/demand_min_max",
+  "records": [
+    {
+      "key": "min",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "maxIsUnlimited",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pairMax",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "pairMin",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a41e684a666507b81bdbd3a5fd35d5fd4c5df352364a5e2d21b3b42de9de5e4"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/any_wrap_description_interpolation",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "337e663154b404fe1c55ad7a44b9ced44fc0ad67c32c2060152e7a0e63bdfaef"
+}

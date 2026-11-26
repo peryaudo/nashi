@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Protocols/identifier_dictionary_key",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "a again"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3120c294c440976a567174399e70bf2fdf4e147097563f13de94794dd639f93"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/completion_equal_finished",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d7e73863768de6b9c24681f9cea07c50b69761a67fb5cf11b3c227672f3408e"
+}

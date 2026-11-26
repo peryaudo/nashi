@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Protocols/flow_subscription_identifier",
+  "records": [
+    {
+      "key": "stable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isObjectIdentifier",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d832e4e3155dcb047e00bc805db56dc5d7dc2dcf270fcef8387d78fbf07defd7"
+}

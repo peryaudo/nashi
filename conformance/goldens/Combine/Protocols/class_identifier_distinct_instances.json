@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/class_identifier_distinct_instances",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e0d083ed3af9c356a0a7a8dac042f2dd0245c5952b0a19c92246863e51bdce7"
+}

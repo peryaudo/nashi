@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_decode_json_integer",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": [5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d40cc99989cf1704c9647ebeb66aebc3b380dcd5a8f5e219505766921e3a0867"
+}

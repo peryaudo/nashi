@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/flow_empty_range",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "280b88e05ec028475a2a944b6a0c69b57d346f7d3f0a4bbc448852ea22ac90cf"
+}

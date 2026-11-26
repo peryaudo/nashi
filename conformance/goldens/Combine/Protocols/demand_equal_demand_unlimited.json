@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Protocols/demand_equal_demand_unlimited",
+  "records": [
+    {
+      "key": "unlimitedAndFinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finiteAndUnlimited",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bothUnlimited",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fac699565c2af49d9fe2a1f65ce7b65fcbeebd84d255b9c7225faceb1460a950"
+}

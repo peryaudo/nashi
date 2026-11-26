@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/demand_description_none",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "max(0)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f1975ceda3aa333c411af481617dfb330296d2199747fb307e15779736aa8d9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/any_wrap_description_custom_other",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "another name, with spaces"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "586ac8241f8b656ebe3f9de439751380e0322ec69d3ae8728e6a360dee891cb6"
+}

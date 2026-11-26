@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/any_closure_no_value_closure_demand",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "isUnlimited",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee2c5eebca42944e6b0c592c0559d4e87199777f0bbc8b3f1a3f10c0c6868d3c"
+}

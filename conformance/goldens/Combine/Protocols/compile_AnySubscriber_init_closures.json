@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/compile_AnySubscriber_init_closures",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "199b7829fb4af8e2f28dc2b6d55200bf46a76f8899bea607d33d32457a18e169"
+}

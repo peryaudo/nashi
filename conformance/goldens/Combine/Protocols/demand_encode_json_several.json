@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/demand_encode_json_several",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[1,9223372036854775808,0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8f49b5b7340c9af6a7b76bbfbae64925246f284fec751c5b2e32e9e17bebf8d"
+}

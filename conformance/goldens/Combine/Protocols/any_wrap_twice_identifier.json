@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/any_wrap_twice_identifier",
+  "records": [
+    {
+      "key": "equalsOnce",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsWrapped",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e2c08164cad6f38cb14b2a371a219bc265e58e01c89eacf104c2ecd1c6c7bdc"
+}

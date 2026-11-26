@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/subscribe_three_times",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9be6763c5b4ce79728cbf73749f64172e12b6b9f1dca3714035679b82fc094ea"
+}

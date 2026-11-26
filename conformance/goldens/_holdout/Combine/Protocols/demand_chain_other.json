@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_chain_other",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 25
+    },
+    {
+      "key": "isUnlimited",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9feafb0e00208f087fbcbbc70fdcacdab427c66d1d776b3eafa5a721f2521b65"
+}

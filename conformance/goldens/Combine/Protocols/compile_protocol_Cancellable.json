@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/compile_protocol_Cancellable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f2afdcfe81383649a3457989c0410299315fe1454d46c8e8976e55e8862f5a0"
+}

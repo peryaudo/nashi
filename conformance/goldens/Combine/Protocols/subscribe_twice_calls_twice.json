@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/subscribe_twice_calls_twice",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "daf331eae1e7dee899d3a135613c9c6a6c82a50aa0cd3888e89f9769891dfcb2"
+}

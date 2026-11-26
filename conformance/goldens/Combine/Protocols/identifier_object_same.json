@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/identifier_object_same",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e22746643650ac65a44b4160a506b8d6972abf7cb152b3497f947aac465030f8"
+}

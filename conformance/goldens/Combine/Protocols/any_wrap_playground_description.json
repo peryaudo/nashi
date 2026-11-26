@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Protocols/any_wrap_playground_description",
+  "records": [
+    {
+      "key": "isString",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsDescription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Zed"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae514288d504d638b9abe5714afd3c7e1e29279bd5cbc75a17158a8829841adf"
+}

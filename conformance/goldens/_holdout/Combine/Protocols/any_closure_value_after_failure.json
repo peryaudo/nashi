@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/any_closure_value_after_failure",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["completion", "value 60", "completion"]
+    },
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7319551aa8aeba301afe4a2590fbcdd94fe8e4b0ddc50d7ce18238ff50e51c0f"
+}

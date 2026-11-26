@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/any_wrap_value_after_completion",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["finished", "value 5", "finished"]
+    },
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3996826c686fb019866835ffc3287b8ccfaa6ac04a08e5ab0fb52727dc8b32e"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/completion_never_failure",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8766da3788cb872b8ddbd236b94c7f1716e4fc5d35b7509b5eadd29347aad584"
+}

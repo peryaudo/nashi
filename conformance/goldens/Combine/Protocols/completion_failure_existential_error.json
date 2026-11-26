@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/completion_failure_existential_error",
+  "records": [
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 12
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef4be2c97d07ca7ca40f2c9b77070598eec592083a855f78d3e974a658f9e671"
+}

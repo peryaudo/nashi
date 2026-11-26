@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/class_identifier_stable",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a95b24fb7c77b3eebffbbbf58f1bea9266e4a5cf1aa43c5e459b7b9658b2a0e"
+}

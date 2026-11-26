@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/compile_Demand_plus_assign_int",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbc2fe353f583609613ae0bfc9462166ebb0d2d76efa3be7ac44f31fb519336a"
+}

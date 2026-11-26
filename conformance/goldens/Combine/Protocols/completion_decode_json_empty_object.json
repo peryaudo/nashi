@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/completion_decode_json_empty_object",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isDecodingError",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8916db5ec75dceb53f2b321380c42003648635a35cfd86732074882a2602d893"
+}

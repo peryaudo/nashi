@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Protocols/demand_greater_or_equal_int_finite",
+  "records": [
+    {
+      "key": "smaller",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "larger",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c687e5d655c2c99fd9bc707e20fd07439a7287761f2ad3b1495fc37014a906a2"
+}

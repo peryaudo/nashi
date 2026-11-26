@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_equal_int_demand_filter",
+  "records": [
+    {
+      "key": "againstFinite",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "againstUnlimited",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d4c6b15efe7201562a7a0b658db77a6e13e6b2446e6caef61bbc482357ab079"
+}

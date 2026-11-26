@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/subscription_existential_cancel",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["request 1", "cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc941e8f3bf8a9189d3322fe0968fb4c4e0c42e14acb48ab9a35cdf3ec122f7e"
+}

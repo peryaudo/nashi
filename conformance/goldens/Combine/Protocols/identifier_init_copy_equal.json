@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/identifier_init_copy_equal",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cd3bf2b5839e54dbd8db4f5bc1b96092ec30e1e62c3b504c6358e912d618ca2"
+}

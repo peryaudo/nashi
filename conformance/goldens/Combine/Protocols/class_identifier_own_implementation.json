@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/class_identifier_own_implementation",
+  "records": [
+    {
+      "key": "usesStored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsObjectIdentifier",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "317d932aa6e534d94c61cc1faee626c17f6b6bd2cc2b48086d47cc449d479732"
+}

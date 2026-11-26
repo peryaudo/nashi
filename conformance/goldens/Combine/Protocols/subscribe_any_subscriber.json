@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/subscribe_any_subscriber",
+  "records": [
+    {
+      "key": "types",
+      "kind": "value",
+      "value": ["AnySubscriber<Int, Never>"]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dedef00dd44cbed581293342ae63aaa384013a0e948112b277c601eef6e9674f"
+}

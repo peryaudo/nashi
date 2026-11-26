@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/class_identifier_through_existential",
+  "records": [
+    {
+      "key": "existentialEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscriptionEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae42dd8a33771758eb809d21b6a1fff36f847cfdc81d44b1993684632eeb5d9e"
+}

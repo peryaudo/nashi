@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Protocols/completion_hash_set",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "containsFinished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "containsThree",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cab5c95ef9b80d501de8655a2b21955b962b2f5a814157e0d909511ceeb9c055"
+}

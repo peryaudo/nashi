@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/identifier_init_unique_many",
+  "records": [
+    {
+      "key": "equalPairs",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86b4bccac32ecf0c31d834c3368422dbb9e91372bac1db4fd5a5b1f7b9771cc3"
+}

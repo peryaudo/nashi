@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_not_equal_int_unlimited",
+  "records": [
+    {
+      "key": "unlimitedAndSmall",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unlimitedAndIntMax",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "678f40fc1af36272b6f92e594aeb0677b473cbdb96ba5ac50de2bbed60a2d004"
+}

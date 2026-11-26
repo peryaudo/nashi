@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_chain_unlimited_absorbs",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "isUnlimited",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b8d75e5d9b754cd348a6c680ed1d898dd674bb574c06cb224f6eb001c8047d5"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_max_zero",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "equalsNone",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "326bd9e1663a526868725798ac81916a19a52858b085b64c432a11bd40953309"
+}

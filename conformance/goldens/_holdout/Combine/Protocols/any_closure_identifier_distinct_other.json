@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/any_closure_identifier_distinct_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1698df0ec860db1d5bfefb1e1693229e6b5698c756c8ba7579535338adcfd4b9"
+}

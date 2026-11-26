@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/demand_max_basic",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8316c29c62bc6a667409e73e2a090823ad23cfda5f6cdfdbd4853bd143171f2"
+}

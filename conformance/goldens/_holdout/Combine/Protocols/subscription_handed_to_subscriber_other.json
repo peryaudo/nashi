@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/subscription_handed_to_subscriber_other",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["request unlimited", "request 40", "request 0"]
+    },
+    {
+      "key": "sameIdentifier",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d50595646358dcd98c2e5cddc345cdded27ccbfb03522d623361d5260579aa0d"
+}

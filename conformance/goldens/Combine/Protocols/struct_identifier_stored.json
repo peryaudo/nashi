@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/struct_identifier_stored",
+  "records": [
+    {
+      "key": "copyEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76c0cbc5aebd58f06ba27d73bf58ec3be1051a4ef7f5313a063688b0e20f799b"
+}

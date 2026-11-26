@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/any_wrap_two_erasures_identifier",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c112b5fc97e5781724e9ba959beef5b14e998fc895ec3e30d225027409c88ba"
+}

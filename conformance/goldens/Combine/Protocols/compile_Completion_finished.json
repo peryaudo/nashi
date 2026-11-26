@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/compile_Completion_finished",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27d28cf19e65158372a46df50c25afa27e4ad3eb1765bbe3ffcd2c04466fa437"
+}

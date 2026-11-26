@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Protocols/any_closure_mirror",
+  "records": [
+    {
+      "key": "subjectType",
+      "kind": "value",
+      "value": "String"
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69a7a5e68668d19a4881728d42eb9d74d61c3757a9eb5d94b722fcf48c9c93a2"
+}

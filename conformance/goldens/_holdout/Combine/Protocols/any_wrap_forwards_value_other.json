@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Protocols/any_wrap_forwards_value_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value x", "value yy", "value zzz"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8d61b7c1ceaf904a5f23661029a48314146a800114af7285a9fcb64905ff635"
+}
