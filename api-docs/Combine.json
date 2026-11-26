@@ -3853,6 +3853,433 @@
       "url": "https://developer.apple.com/documentation/combine/anysubscriber/init(_:)-3t3eh",
       "area": "Combine/Subjects",
       "compileProbe": "Combine/Subjects/compile_AnySubscriber_init_subject"
+    },
+    {
+      "name": "Published",
+      "kind": "struct",
+      "declaration": "@propertyWrapper struct Published<Value>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/published",
+      "area": "Combine/Published",
+      "compileProbe": "Combine/Published/compile_type_Published"
+    },
+    {
+      "name": "Published.init(initialValue:)",
+      "kind": "init",
+      "declaration": "init(initialValue: Value)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/published/init(initialvalue:)",
+      "area": "Combine/Published",
+      "compileProbe": "Combine/Published/compile_Published_init_initialValue"
+    },
+    {
+      "name": "Published.init(wrappedValue:)",
+      "kind": "init",
+      "declaration": "init(wrappedValue: Value)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/published/init(wrappedvalue:)",
+      "area": "Combine/Published",
+      "compileProbe": "Combine/Published/compile_Published_init_wrappedValue"
+    },
+    {
+      "name": "Published.projectedValue",
+      "kind": "property",
+      "declaration": "var projectedValue: Published<Value>.Publisher { mutating get set }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/published/projectedvalue",
+      "area": "Combine/Published",
+      "compileProbe": "Combine/Published/compile_Published_projectedValue"
+    },
+    {
+      "name": "Published.wrappedValue",
+      "kind": "property",
+      "declaration": "var wrappedValue: Value { get set }",
+      "requirementOf": "@propertyWrapper",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/attributes/#propertyWrapper",
+      "area": "Combine/Published",
+      "compileProbe": "Combine/Published/compile_Published_wrapped_property"
+    },
+    {
+      "name": "Published.subscript(_enclosingInstance:wrapped:storage:)",
+      "kind": "subscript",
+      "declaration": "static subscript<EnclosingSelf>(_enclosingInstance object: EnclosingSelf, wrapped wrappedKeyPath: ReferenceWritableKeyPath<EnclosingSelf, Value>, storage storageKeyPath: ReferenceWritableKeyPath<EnclosingSelf, Published<Value>>) -> Value { get set }",
+      "where": "EnclosingSelf : AnyObject",
+      "requirementOf": "@propertyWrapper",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/main/test/decl/var/property_wrappers.swift",
+      "area": "Combine/Published",
+      "compileProbe": "Combine/Published/compile_Published_wrapped_property"
+    },
+    {
+      "name": "Published.Publisher",
+      "kind": "struct",
+      "declaration": "struct Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/published/publisher",
+      "area": "Combine/Published",
+      "compileProbe": "Combine/Published/compile_type_Published_Publisher"
+    },
+    {
+      "name": "Published.Publisher:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Published.Publisher : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/published/publisher",
+      "area": "Combine/Published",
+      "compileProbe": "Combine/Published/compile_conformances_Published_Publisher"
+    },
+    {
+      "name": "Published.Publisher.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Value",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/output",
+      "area": "Combine/Published",
+      "compileProbe": "Combine/Published/compile_conformances_Published_Publisher"
+    },
+    {
+      "name": "Published.Publisher.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Never",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/failure",
+      "area": "Combine/Published",
+      "compileProbe": "Combine/Published/compile_conformances_Published_Publisher"
+    },
+    {
+      "name": "Published.Publisher.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "Value == S.Input, S : Subscriber, S.Failure == Never",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Published",
+      "compileProbe": "Combine/Published/compile_conformances_Published_Publisher"
+    },
+    {
+      "name": "Publisher.assign(to:)",
+      "kind": "method",
+      "declaration": "func assign(to published: inout Published<Self.Output>.Publisher)",
+      "where": "Self.Failure == Never",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/assign(to:)",
+      "area": "Combine/Published",
+      "compileProbe": "Combine/Published/compile_Publisher_assign_to"
+    },
+    {
+      "name": "ObservableObject",
+      "kind": "protocol",
+      "declaration": "protocol ObservableObject : AnyObject",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/observableobject",
+      "area": "Combine/Published",
+      "compileProbe": "Combine/Published/compile_protocol_ObservableObject"
+    },
+    {
+      "name": "ObservableObject.ObjectWillChangePublisher",
+      "kind": "associatedtype",
+      "declaration": "associatedtype ObjectWillChangePublisher : Publisher = ObservableObjectPublisher where Self.ObjectWillChangePublisher.Failure == Never",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/observableobject/objectwillchangepublisher",
+      "area": "Combine/Published",
+      "compileProbe": "Combine/Published/compile_ObservableObject_ObjectWillChangePublisher"
+    },
+    {
+      "name": "ObservableObject.objectWillChange",
+      "kind": "property",
+      "declaration": "var objectWillChange: Self.ObjectWillChangePublisher { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/observableobject/objectwillchange",
+      "area": "Combine/Published",
+      "compileProbe": "Combine/Published/compile_ObservableObject_objectWillChange"
+    },
+    {
+      "name": "ObservableObject.objectWillChange",
+      "kind": "property",
+      "declaration": "var objectWillChange: ObservableObjectPublisher { get }",
+      "where": "Self.ObjectWillChangePublisher == ObservableObjectPublisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/observableobject/objectwillchange-5gopl",
+      "area": "Combine/Published",
+      "compileProbe": "Combine/Published/compile_ObservableObject_objectWillChange_default"
+    },
+    {
+      "name": "ObservableObjectPublisher",
+      "kind": "class",
+      "declaration": "final class ObservableObjectPublisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/observableobjectpublisher",
+      "area": "Combine/Published",
+      "compileProbe": "Combine/Published/compile_type_ObservableObjectPublisher"
+    },
+    {
+      "name": "ObservableObjectPublisher.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/observableobjectpublisher/init()",
+      "area": "Combine/Published",
+      "compileProbe": "Combine/Published/compile_ObservableObjectPublisher_init"
+    },
+    {
+      "name": "ObservableObjectPublisher.send()",
+      "kind": "method",
+      "declaration": "final func send()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/observableobjectpublisher/send()",
+      "area": "Combine/Published",
+      "compileProbe": "Combine/Published/compile_ObservableObjectPublisher_send"
+    },
+    {
+      "name": "ObservableObjectPublisher:Publisher",
+      "kind": "conformance",
+      "declaration": "extension ObservableObjectPublisher : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/observableobjectpublisher",
+      "area": "Combine/Published",
+      "compileProbe": "Combine/Published/compile_conformances_ObservableObjectPublisher"
+    },
+    {
+      "name": "ObservableObjectPublisher.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Void",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/output",
+      "area": "Combine/Published",
+      "compileProbe": "Combine/Published/compile_conformances_ObservableObjectPublisher"
+    },
+    {
+      "name": "ObservableObjectPublisher.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Never",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/failure",
+      "area": "Combine/Published",
+      "compileProbe": "Combine/Published/compile_conformances_ObservableObjectPublisher"
+    },
+    {
+      "name": "ObservableObjectPublisher.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, S.Failure == Never, S.Input == ()",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Published",
+      "compileProbe": "Combine/Published/compile_conformances_ObservableObjectPublisher"
     }
   ]
 }
