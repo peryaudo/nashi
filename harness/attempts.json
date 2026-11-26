@@ -3,6 +3,10 @@
   "fails": 0,
   "moved": 0
  },
+ "Combine/Published": {
+  "fails": 0,
+  "moved": 0
+ },
  "Combine/Sink": {
   "fails": 0,
   "moved": 0
@@ -195,6 +199,10 @@
   "fails": 0,
   "moved": 0
  },
+ "M2/target-availability": {
+  "fails": 0,
+  "moved": 0
+ },
  "M2/toolchain-build-stock": {
   "fails": 0,
   "moved": 0
@@ -208,6 +216,10 @@
   "moved": 0
  },
  "M3/combine-target": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M3/subjects-memo": {
   "fails": 0,
   "moved": 0
  }
