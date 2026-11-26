@@ -79,22 +79,45 @@ for i in range(1, plan.get("steps", 1) + 1):
             time.sleep(0.02)
     open(mark, "w").close()
     print("standin: step %d done" % i, flush=True)
-swiftc = os.path.join(tree, "swift-linux-" + os.uname().machine, "bin", "swiftc")
+home = os.path.join(tree, "swift-linux-" + os.uname().machine)
+named = os.path.join(home, "bin", "swiftc")
 kind = plan.get("swiftc", "good")
-if os.path.exists(swiftc):
-    os.unlink(swiftc)
+layout = plan.get("layout")
+if os.path.lexists(named):
+    os.unlink(named)
+swiftc = os.path.join(home, "bin", "swift-frontend") if layout else named
 if kind != "none":
     os.makedirs(os.path.dirname(swiftc), exist_ok=True)
-    program = {"good": "echo '%s'" % plan["hello"], "wrong": "echo 'hello, world'", "silent": "true",
+    program = {"good": "echo '%s'" % plan["hello"], "kept-fails": "echo '%s'" % plan["hello"], "wrong": "echo 'hello, world'", "silent": "true",
                "crashes": "echo '%s'; exit 3" % plan["hello"]}.get(kind, "true")
     with open(swiftc, "w") as f:
-        f.write("#!/bin/sh\n")
+        f.write("#!/bin/sh\n# mark %s\n" % plan.get("mark", ""))
+        if kind == "kept-fails":
+            f.write('case "$0" in */nashi-kept/*) echo "standin swiftc: error in the copy" >&2; exit 1 ;; esac\n')
         if kind == "fails":
             f.write("echo 'standin swiftc: error' >&2\nexit 1\n")
         else:
             f.write('grep -q joined "$1" || exit 9\n[ "$2" = -o ] || exit 9\n'
                     'printf \'#!/bin/sh\\n%s\\n\' > "$3"\nchmod +x "$3"\n' % program.replace("'", "'\\''"))
     os.chmod(swiftc, 0o644 if kind == "not-executable" else 0o755)
+    if layout:  # as upstream leaves it: swiftc is one of the names of swift-frontend, and lib/swift has links out of it
+        clang = os.path.join(tree, "llvm", "lib", "clang", "21")
+        shims = os.path.join(home, "lib", "swift", "shims")
+        os.makedirs(os.path.join(clang, "include"), exist_ok=True)
+        os.makedirs(shims, exist_ok=True)
+        for path, text in ((os.path.join(clang, "include", "stddef.h"), "clang %s" % plan.get("mark", "")),
+                           (os.path.join(shims, "Shim.h"), "shim %s" % plan.get("mark", "")),
+                           (os.path.join(home, "bin", "other-tool"), "another program")):
+            with open(path, "w") as f:
+                f.write(text + "\n")
+        links = [("swift-frontend", named), ("swift-frontend", os.path.join(home, "bin", "swift-autolink-extract")),
+                 ("other-tool", os.path.join(home, "bin", "other-name")), (clang, os.path.join(home, "lib", "swift", "clang"))]
+        if layout == "dangling":
+            links.append((os.path.join(tree, "absent"), os.path.join(home, "lib", "swift", "gone")))
+        for target, link in links:
+            if os.path.lexists(link):
+                os.unlink(link)
+            os.symlink(target, link)
 sys.stdout.write(plan.get("tail", ""))
 sys.stdout.flush()
 sys.exit(plan.get("exit", 0))
@@ -662,6 +685,9 @@ class Disk(Case):
 
     def test_the_estimate_covers_the_tree_that_was_measured(self):
         self.assertGreaterEqual(TREE_BYTES, 7917219840)  # toolchain/README.md, "Measured"
+
+    def test_the_estimate_covers_the_tree_with_the_two_kept_copies_it_can_hold(self):
+        self.assertGreaterEqual(TREE_BYTES, 7918170112 + 2 * 503472128)  # toolchain/README.md, "Measured"
 
     def test_what_the_build_tree_already_holds_is_not_counted_twice(self):
         size = 1000 * GIB
@@ -1330,35 +1356,353 @@ class Patches(Case):
         self.assertEqual(self.calls(), [])
         self.assertEqual(os.listdir(elsewhere), [])
 
-    def test_the_built_record_names_the_series_of_the_compiler_at_hand_or_is_absent(self):
-        built = os.path.join(self.build, "nashi-built.json")
-        self.assertEqual(self.run_to_end()[0], 0)
-        with open(built) as f:
-            self.assertEqual(json.load(f), {"schema": 1, "sources": {"swift": self.record()}, "compiler": os.path.join(
-                self.build, "nashi", "swift-linux-" + platform.machine(), "bin", "swiftc")})
-        for plan in ({"exit": 3}, {"swiftc": "fails"}, {"swiftc": "wrong"}):
-            with self.subTest(plan=plan):
-                self.assertEqual(self.run_to_end()[0], 0)
-                self.assertTrue(os.path.exists(built))
-                self.assertEqual(self.run_to_end(**plan)[0], 1)
-                self.assertFalse(os.path.exists(built), "a failed job left the record of an earlier compiler")
-        self.use(*self.pool["solo"])
-        self.assertEqual(self.run_to_end()[0], 0)
-        with open(built) as f:
-            self.assertEqual([p["name"] for p in json.load(f)["sources"]["swift"]["patches"]],
-                             [os.path.basename(self.pool["solo"][0])])
+    # The last good build: its record and a copy of its compiler stay until a job ends with status 0.
 
-    def test_the_built_record_is_gone_while_a_job_runs(self):
-        built = os.path.join(self.build, "nashi-built.json")
-        self.assertEqual(self.run_to_end()[0], 0)
+    def tree_swiftc(self):
+        return os.path.join(self.build, "nashi", "swift-linux-" + platform.machine(), "bin", "swiftc")
+
+    def kept(self, number):
+        return os.path.join(self.build, "nashi-kept", str(number), "bin", "swiftc")
+
+    def built_record(self):
+        with open(os.path.join(self.build, "nashi-built.json")) as f:
+            return json.load(f)
+
+    def to_try(self, series=None):
+        """What test_target.py would try in a tree with the series of this test: (compiler, problem)."""
+        return test_target.compiler_to_try(TOOL_MODULE, self.build, self.record_base(), series or self.series)
+
+    def compiles_hello(self, swiftc):
+        """True when the stand-in compiler at `swiftc` makes a program that prints the hello-world line."""
+        source, program = os.path.join(self.dir, "probe.swift"), os.path.join(self.dir, "probe")
+        with open(source, "w") as f:
+            f.write("joined\n")
+        if subprocess.run((swiftc, source, "-o", program), capture_output=True).returncode != 0:
+            return False
+        return subprocess.run((program,), capture_output=True, text=True).stdout == HELLO + "\n"
+
+    def mark(self, path):
+        with open(path) as f:
+            return f.read().split("\n")[1]
+
+    def test_the_built_record_names_the_series_and_the_kept_copy_of_the_last_job_that_ended_with_status_0(self):
+        self.assertEqual(self.run_to_end(mark="a")[0], 0)
+        first = self.built_record()
+        self.assertEqual(first, {"schema": 1, "sources": {"swift": self.record()}, "compiler": self.tree_swiftc(),
+                                 "kept": self.kept(1)})
+        self.assertEqual(self.mark(self.kept(1)), "# mark a")
+        self.assertEqual(self.to_try(), (self.kept(1), None))
+        for plan in ({"exit": 3}, {"swiftc": "fails"}, {"swiftc": "wrong"}, {"swiftc": "none"}, {"swiftc": "kept-fails"}):
+            with self.subTest(plan=plan):
+                self.assertEqual(self.run_to_end(mark="b", **plan)[0], 1)
+                self.assertEqual(self.built_record(), first, "a failed job changed the record of the last good build")
+                self.assertEqual(self.mark(self.kept(1)), "# mark a", "a failed job changed the kept compiler")
+                self.assertEqual(self.to_try(), (self.kept(1), None))
+                self.assertTrue(self.compiles_hello(self.kept(1)))
+                if "swiftc" in plan and plan["swiftc"] != "none":
+                    self.assertEqual(self.mark(self.tree_swiftc()), "# mark b")  # the tree is no longer what the record names
+        self.use(*self.pool["solo"])
+        self.assertEqual(self.to_try()[0], None)
+        self.assertIn("does not begin with the series of this tree", self.to_try()[1])
+        self.assertEqual(self.run_to_end(mark="c")[0], 0)
+        record = self.built_record()
+        self.assertEqual([p["name"] for p in record["sources"]["swift"]["patches"]], [os.path.basename(self.pool["solo"][0])])
+        self.assertEqual(record["sources"]["swift"], self.record())
+        self.assertNotEqual(record["kept"], first["kept"])
+        self.assertEqual(self.mark(record["kept"]), "# mark c")
+        self.assertEqual(self.to_try(), (record["kept"], None))
+
+    def test_the_record_and_the_kept_compiler_stay_usable_while_a_job_runs(self):
+        self.assertEqual(self.run_to_end(mark="a")[0], 0)
+        first = self.built_record()
         os.unlink(os.path.join(self.build, "nashi", "step-1"))
+        self.plan(mark="b")
         self.put("gate-1")
         self.start()
         self.waiting(1)
-        self.assertFalse(os.path.exists(built))
+        self.assertEqual(self.status()[0], 4)
+        os.unlink(self.tree_swiftc())  # what a build in place does to the compiler in the tree
+        self.assertEqual(self.built_record(), first)
+        self.assertEqual(self.to_try(), (self.kept(1), None))
+        self.assertTrue(self.compiles_hello(self.kept(1)))
+        self.assertEqual(self.mark(self.kept(1)), "# mark a")
         os.unlink(os.path.join(self.standin, "gate-1"))
         self.assertEqual(self.finish()[0], 0)
-        self.assertTrue(os.path.exists(built))
+        self.assertEqual(self.built_record()["kept"], self.kept(2))
+        self.assertEqual(self.mark(self.kept(2)), "# mark b")
+        self.assertEqual(self.to_try(), (self.kept(2), None))
+
+    def test_the_record_and_the_kept_compiler_stay_usable_after_a_job_that_was_killed(self):
+        self.assertEqual(self.run_to_end(mark="a")[0], 0)
+        first = self.built_record()
+        os.unlink(os.path.join(self.build, "nashi", "step-1"))
+        self.plan(mark="b")
+        self.put("gate-1")
+        pid = self.start()
+        self.waiting(1)
+        os.kill(pid, signal.SIGKILL)
+        os.kill(self.calls()[-1]["pid"], signal.SIGKILL)
+        self.wait(lambda: self.status()[0] != 4, "the lock to be released")
+        self.assertIn("interrupted", self.status()[1])
+        self.assertEqual(self.built_record(), first)
+        self.assertEqual(self.to_try(), (self.kept(1), None))
+        self.assertTrue(self.compiles_hello(self.kept(1)))
+
+    def test_without_a_job_that_ended_with_status_0_there_is_no_compiler_to_try_and_the_reason_says_what_to_do(self):
+        swiftc, problem = self.to_try()
+        self.assertIsNone(swiftc)
+        self.assertIn("there is no %s: no job has ended with status 0" % os.path.join(self.build, "nashi-built.json"), problem)
+        self.assertTrue(problem.endswith("; run toolchain/build and wait for its exit line with status 0 (toolchain/README.md)"), problem)
+        self.assertEqual(self.run_to_end(exit=4)[0], 1)
+        self.assertIn("there is no ", self.to_try()[1])
+        self.assertFalse(os.path.lexists(os.path.join(self.build, "nashi-kept")), "a failed job kept a compiler")
+        self.plan()
+        self.put("gate-1")
+        os.unlink(os.path.join(self.build, "nashi", "step-1"))
+        self.start()
+        self.waiting(1)
+        swiftc, problem = self.to_try()
+        self.assertIsNone(swiftc)
+        self.assertIn("there is no ", problem)
+        self.assertTrue(problem.endswith("; a job of toolchain/build is running: wait for its exit line with status 0 "
+                                         "(toolchain/build --status)"), problem)
+        os.unlink(os.path.join(self.standin, "gate-1"))
+        self.assertEqual(self.finish()[0], 0)
+        self.assertEqual(self.to_try(), (self.kept(1), None))
+
+    def test_a_record_that_names_no_compiler_of_this_build_tree_is_not_tried_and_the_next_job_removes_it(self):
+        path = os.path.join(self.build, "nashi-built.json")
+        self.assertEqual(self.run_to_end()[0], 0)
+        good = self.built_record()
+        legacy = {key: value for key, value in good.items() if key != "kept"}
+        outside = os.path.join(self.dir, "nashi-kept", "1", "bin", "swiftc")
+        os.makedirs(os.path.dirname(outside))
+        shutil.copy(self.kept(1), outside)
+        os.mkdir(os.path.join(self.build, "nashi-kept", "01"))
+        shutil.copytree(os.path.dirname(self.kept(1)), os.path.join(self.build, "nashi-kept", "01", "bin"))
+        for record, said in ((dict(good, kept=self.tree_swiftc()), "names the kept compiler"),
+                             (dict(good, kept=outside), "names the kept compiler"),
+                             (dict(good, kept=self.kept(1) + "/"), "names the kept compiler"),
+                             (dict(good, kept=os.path.join(self.build, "nashi-kept", "..", "nashi-kept", "1", "bin", "swiftc")),
+                              "names the kept compiler"),
+                             (dict(good, kept=os.path.join(self.build, "nashi-kept", "01", "bin", "swiftc")), "names the kept compiler"),
+                             (dict(good, kept=7), "names the kept compiler"),
+                             (dict(good, kept=None), "names the kept compiler"),
+                             (dict(good, kept=self.kept(9)), "which is not there"),
+                             (dict(legacy, compiler=self.kept(1)), "names the compiler"),
+                             (dict(legacy, compiler=outside), "names the compiler"),
+                             ({"schema": 1, "sources": good["sources"]}, "names the compiler None"),
+                             (dict(good, schema=2), "is not a record of schema 1"),
+                             (dict(legacy, schema=2), "is not a record of schema 1"),
+                             (dict(good, sources={}), "lacks what a record of schema 1 holds"),
+                             (dict(good, sources={"swift": {"base": self.record_base(), "patches": 3}}),
+                              "lacks what a record of schema 1 holds"),
+                             ([good], "is not a record of schema 1"),
+                             ("{", "is not JSON")):
+            with self.subTest(said=said, record=record):
+                with open(path, "w") as f:
+                    f.write(record if isinstance(record, str) else json.dumps(record))
+                swiftc, problem = self.to_try()
+                self.assertIsNone(swiftc)
+                self.assertIn(said, problem)
+                self.assertIn("; run toolchain/build and wait", problem)
+        # A job that begins removes such a record, says so, and leaves none when it fails.
+        self.assertEqual(self.run_to_end(exit=6)[0], 1)
+        self.assertFalse(os.path.lexists(path))
+        self.assertEqual(len([l for l in self.log_lines() if l.startswith("toolchain/build: removing %s, which names no compiler "
+                                                                          "that stays as it is during this job: " % path)]), 1)
+        self.assertEqual(os.listdir(os.path.join(self.build, "nashi-kept")), [])
+        self.assertIn("there is no ", self.to_try()[1])
+        self.assertEqual(self.run_to_end()[0], 0)
+        self.assertEqual(self.to_try(), (self.kept(1), None))
+
+    def strip_kept(self):
+        """Make the build tree what the tool left before it kept copies: a record without `kept`, and no copy."""
+        record = self.built_record()
+        del record["kept"]
+        with open(os.path.join(self.build, "nashi-built.json"), "w") as f:
+            json.dump(record, f)
+        shutil.rmtree(os.path.join(self.build, "nashi-kept"))
+        return record
+
+    def test_a_record_of_the_tool_before_it_kept_copies_stands_for_the_compiler_in_the_tree(self):
+        self.assertEqual(self.run_to_end(mark="a")[0], 0)
+        legacy = self.strip_kept()
+        self.assertEqual(self.to_try(), (self.tree_swiftc(), None))
+        os.chmod(self.tree_swiftc(), 0o644)
+        self.assertIn("names the compiler %s, which is not there" % self.tree_swiftc(), self.to_try()[1])
+        os.chmod(self.tree_swiftc(), 0o755)
+        self.assertEqual(self.to_try(), (self.tree_swiftc(), None))
+        self.use(*self.pool["solo"])
+        self.assertIn("does not begin with the series of this tree", self.to_try()[1])
+        self.assertEqual(self.built_record(), legacy)
+
+    def test_a_job_that_begins_on_such_a_record_keeps_the_compiler_in_the_tree_before_it_changes_it(self):
+        self.assertEqual(self.run_to_end(mark="a")[0], 0)
+        legacy = self.strip_kept()
+        os.unlink(os.path.join(self.build, "nashi", "step-1"))
+        self.plan(mark="b", swiftc="wrong")
+        self.put("gate-1")
+        self.start()
+        self.waiting(1)
+        self.assertEqual(self.built_record(), dict(legacy, kept=self.kept(1)))
+        self.assertEqual(self.mark(self.kept(1)), "# mark a")
+        self.assertEqual(self.to_try(), (self.kept(1), None))
+        os.unlink(os.path.join(self.standin, "gate-1"))
+        self.assertEqual(self.finish()[0], 1)
+        self.assertEqual(self.mark(self.tree_swiftc()), "# mark b")
+        self.assertEqual(self.built_record(), dict(legacy, kept=self.kept(1)))
+        self.assertEqual(self.to_try(), (self.kept(1), None))
+        self.assertTrue(self.compiles_hello(self.kept(1)))
+        self.assertIn("toolchain/build: kept the compiler that %s names as %s"
+                      % (os.path.join(self.build, "nashi-built.json"), self.kept(1)), self.log_lines())
+
+    def test_such_a_record_is_removed_when_no_copy_of_its_compiler_can_be_kept(self):
+        path = os.path.join(self.build, "nashi-built.json")
+        tree = os.path.join(self.build, "nashi", "swift-linux-" + platform.machine())
+        for kind, said in (("dangling", "cannot keep a copy of the compiler in"),
+                           ("kept-fails", "the kept copy of the compiler did not compile the hello-world: status 1")):
+            with self.subTest(kind=kind):
+                self.assertEqual(self.run_to_end(layout="links", mark="a")[0], 0)
+                self.strip_kept()
+                if kind == "dangling":
+                    os.symlink(os.path.join(self.dir, "absent"), os.path.join(tree, "lib", "swift", "gone"))
+                else:
+                    with open(os.path.join(tree, "bin", "swift-frontend"), "w") as f:
+                        f.write('#!/bin/sh\ncase "$0" in */nashi-kept/*) exit 1 ;; esac\n')
+                self.assertEqual(self.to_try(), (self.tree_swiftc(), None))
+                lines = len(self.log_lines())
+                self.assertEqual(self.run_to_end(layout="links", mark="b", exit=5)[0], 1)
+                self.assertFalse(os.path.lexists(path), "the record still names a compiler that the job changed")
+                self.assertEqual(os.listdir(os.path.join(self.build, "nashi-kept")), [])
+                removing = [l for l in self.log_lines()[lines - 1:] if l.startswith("toolchain/build: removing %s, " % path)]
+                self.assertEqual(len(removing), 1, removing)
+                self.assertIn(said, removing[0])
+                self.assertIn("there is no ", self.to_try()[1])
+                if kind == "dangling":
+                    os.unlink(os.path.join(tree, "lib", "swift", "gone"))
+
+    def test_a_kept_compiler_that_is_gone_or_cannot_be_run_is_not_tried(self):
+        self.assertEqual(self.run_to_end()[0], 0)
+        os.chmod(self.kept(1), 0o644)
+        self.assertEqual(self.to_try()[0], None)
+        self.assertIn("names the compiler %s, which is not there" % self.kept(1), self.to_try()[1])
+        os.chmod(self.kept(1), 0o755)
+        self.assertEqual(self.to_try(), (self.kept(1), None))
+        os.unlink(self.kept(1))
+        os.mkdir(self.kept(1))
+        self.assertIn("which is not there", self.to_try()[1])
+        os.rmdir(self.kept(1))
+        os.symlink(os.path.join(self.dir, "absent"), self.kept(1))
+        self.assertIn("which is not there", self.to_try()[1])
+        shutil.rmtree(os.path.join(self.build, "nashi-kept"))
+        self.assertIn("which is not there", self.to_try()[1])
+        open(os.path.join(self.build, "nashi-kept"), "w").close()
+        self.assertIn("which is not there", self.to_try()[1])
+
+    def test_a_record_or_a_kept_directory_of_another_kind_is_not_tried_and_refuses_a_start_without_blocking(self):
+        self.assertEqual(self.run_to_end()[0], 0)
+        elsewhere = os.path.join(self.dir, "elsewhere")
+        for name, what, moved in (("nashi-built.json", "a regular file", os.path.join(elsewhere, "record.json")),
+                                  ("nashi-kept", "a directory", os.path.join(elsewhere, "kept"))):
+            path = os.path.join(self.build, name)
+            os.makedirs(elsewhere, exist_ok=True)
+            os.rename(path, moved)
+            before = sorted(os.listdir(elsewhere))
+            for kind, make, remove in (("link", lambda: os.symlink(moved, path), os.unlink), ("fifo", lambda: os.mkfifo(path), os.unlink),
+                                       ("dangling link", lambda: os.symlink(moved + "-absent", path), os.unlink),
+                                       ("directory", lambda: os.mkdir(path), os.rmdir), ("file", lambda: open(path, "w").close(), os.unlink)):
+                if (kind, what) in (("directory", "a directory"), ("file", "a regular file")):
+                    continue
+                with self.subTest(name=name, kind=kind):
+                    make()
+                    swiftc, problem = self.to_try()
+                    self.assertIsNone(swiftc)
+                    self.assertIn("is not a regular file" if name == "nashi-built.json" else "which is not there", problem)
+                    self.assertIn("%s is not %s; move it away" % (path, what), self.refused())
+                    run = self.tool("--status")
+                    self.assertEqual(run.returncode, 1, run.stdout + run.stderr)
+                    self.assertIn("%s is not %s" % (path, what), run.stderr)
+                    self.assertEqual(sorted(os.listdir(elsewhere)), before)
+                    remove(path)
+            os.rename(moved, path)
+            self.assertEqual(self.to_try(), (self.kept(1), None))
+
+    def test_a_job_that_begins_removes_every_kept_copy_but_the_one_the_record_names(self):
+        home = os.path.join(self.build, "nashi-kept")
+        self.assertEqual(self.run_to_end(mark="a")[0], 0)
+        self.assertEqual(self.run_to_end(mark="b")[0], 0)
+        self.assertEqual(sorted(os.listdir(home)), ["1", "2"])  # a reader of the record before still has its compiler
+        self.assertEqual((self.mark(self.kept(1)), self.mark(self.kept(2))), ("# mark a", "# mark b"))
+        outside = os.path.join(self.dir, "outside")
+        os.mkdir(outside)
+        open(os.path.join(outside, "file"), "w").close()
+        os.makedirs(os.path.join(home, "7", "bin"))  # what a job that was killed while it copied leaves
+        open(os.path.join(home, "7", "bin", "swift-frontend"), "w").close()
+        open(os.path.join(home, "stray"), "w").close()
+        os.symlink(outside, os.path.join(home, "5"))
+        os.mkfifo(os.path.join(home, ".hidden"))
+        os.unlink(os.path.join(self.build, "nashi", "step-1"))
+        self.plan(mark="c")
+        self.put("gate-1")
+        self.start()
+        self.waiting(1)
+        self.assertEqual(os.listdir(home), ["2"])
+        self.assertEqual(os.listdir(outside), ["file"], "the job removed through a link")
+        self.assertEqual(self.to_try(), (self.kept(2), None))
+        os.unlink(os.path.join(self.standin, "gate-1"))
+        self.assertEqual(self.finish()[0], 0)
+        self.assertEqual(sorted(os.listdir(home)), ["2", "3"])
+        self.assertEqual(self.built_record()["kept"], self.kept(3))
+        self.assertEqual((self.mark(self.kept(2)), self.mark(self.kept(3))), ("# mark b", "# mark c"))
+
+    def test_the_kept_copy_is_the_compiler_under_its_names_and_its_resources_without_a_link_into_the_tree(self):
+        self.assertEqual(self.run_to_end(layout="links", mark="a")[0], 0)
+        copy = os.path.dirname(os.path.dirname(self.kept(1)))
+        tree = os.path.join(self.build, "nashi", "swift-linux-" + platform.machine())
+        found = {}
+        for directory, names, files in os.walk(copy):
+            for name in names + files:
+                path = os.path.join(directory, name)
+                found[os.path.relpath(path, copy)] = os.readlink(path) if os.path.islink(path) else (
+                    "directory" if os.path.isdir(path) else "file")
+        self.assertEqual(found, {"bin": "directory", "bin/swift-frontend": "file", "bin/swiftc": "swift-frontend",
+                                 "bin/swift-autolink-extract": "swift-frontend", "lib": "directory", "lib/swift": "directory",
+                                 "lib/swift/shims": "directory", "lib/swift/shims/Shim.h": "file", "lib/swift/clang": "directory",
+                                 "lib/swift/clang/include": "directory", "lib/swift/clang/include/stddef.h": "file"})
+        self.assertTrue(os.access(os.path.join(copy, "bin", "swift-frontend"), os.X_OK))
+        self.assertTrue(os.path.islink(os.path.join(tree, "lib", "swift", "clang")))
+        # A later job changes the tree, and what its links point to, and the copy is as it was.
+        self.assertEqual(self.run_to_end(layout="links", mark="b", swiftc="wrong")[0], 1)
+        for path, text in (("lib/swift/clang/include/stddef.h", "clang %s\n"), ("lib/swift/shims/Shim.h", "shim %s\n")):
+            with open(os.path.join(copy, path)) as f:
+                self.assertEqual(f.read(), text % "a")
+            with open(os.path.join(tree, path)) as f:
+                self.assertEqual(f.read(), text % "b")
+        self.assertEqual(self.mark(self.kept(1)), "# mark a")
+        self.assertTrue(self.compiles_hello(self.kept(1)))
+        self.assertTrue(self.compiles_hello(os.path.join(copy, "bin", "swift-autolink-extract")))
+
+    def test_a_copy_that_cannot_compile_the_hello_world_is_not_recorded(self):
+        status, text = self.run_to_end(swiftc="kept-fails")
+        self.assertEqual((status, text), (1, "the kept copy of the compiler did not compile the hello-world: status 1"))
+        self.assertIn("standin swiftc: error in the copy", self.log_lines())
+        self.assertFalse(os.path.exists(os.path.join(self.build, "nashi-built.json")))
+        self.assertIn("there is no ", self.to_try()[1])
+        self.assertEqual(self.run_to_end()[0], 0)
+        self.assertEqual(os.listdir(os.path.join(self.build, "nashi-kept")), ["1"])
+        self.assertEqual(self.to_try(), (self.kept(1), None))
+
+    def test_a_compiler_that_cannot_be_copied_ends_the_job_with_exit_3_and_the_last_good_build_stays(self):
+        self.assertEqual(self.run_to_end(layout="links", mark="a")[0], 0)
+        first = self.built_record()
+        status, text = self.run_to_end(layout="dangling", mark="b")
+        self.assertEqual(status, 3, text)
+        self.assertIn("cannot keep a copy of the compiler in %s: " % os.path.join(self.build, "nashi-kept"), text)
+        self.assertEqual(self.status()[0], 1)
+        self.assertEqual(self.built_record(), first)
+        self.assertEqual(self.to_try(), (self.kept(1), None))
+        self.assertEqual(self.mark(self.kept(1)), "# mark a")
 
     def test_the_users_git_configuration_and_environment_do_not_reach_the_copy(self):
         home = os.path.join(self.dir, "home")

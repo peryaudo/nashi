@@ -2,16 +2,22 @@
 # SPDX-License-Identifier: Apache-2.0
 """Tests of the target the patch series defines, run by `make check` through test_build.py.
 
-They run the compiler that toolchain/build left in $NASHI_TOOLCHAIN_DIR/build, as a frontend, and
-link and run nothing: for <arch>-nashi-linux-gnu, aarch64 and x86_64, `#if os(iOS)` is true and
+They run the compiler that toolchain/build kept of the last job that ended with status 0 in
+$NASHI_TOOLCHAIN_DIR/build, as a frontend, and link and run nothing: for <arch>-nashi-linux-gnu, aarch64 and x86_64, `#if os(iOS)` is true and
 os(Linux) false, Objective-C interop is on by default, the platform is `nashi`, the object file
 is ELF, and the `os(iOS)` part of acceptance test 4 (toolchain/acceptance/4-ios-conditions/
 OSCondition.swift) passes the type checker, which stops at its `#error` for a plain Linux triple.
 
-The compiler is tried only if toolchain/build's record of it (build/nashi-built.json) says that
-it was built from the pinned commit and from a series that begins with every patch of
-toolchain/patches as it is in this tree (`unusable` below decides that). Without such a compiler
-every test here fails: build it first (toolchain/README.md). A compiler built from a longer
+The compiler is the copy that toolchain/build's record (build/nashi-built.json) names as `kept`.
+The build tree is shared and a job builds in place, so the compiler in the tree is not what is
+tried: the record and the copy stay as they are while a job runs and after one that failed or
+was killed, and so does what these tests say (`compiler_to_try` below). Only a record without
+`kept`, of the tool before it kept copies, stands for the compiler in the tree; a job that
+begins on it keeps a copy first and rewrites it. The compiler is tried only if
+the record says that it was built from the pinned commit and from a series that begins with
+every patch of toolchain/patches as it is in this tree (`unusable` below decides that). Without
+such a compiler every test here fails, and the failure says whether a job is running: wait for
+it, or build first (toolchain/README.md). A compiler built from a longer
 series is tried as it is, so that a tree whose series is behind the one that was built can still
 be judged. In the longer series the same patches have other subjects (`[PATCH 1/4]` for
 `[PATCH 1/3]`) and so other digests: the patches of this tree are compared as `git format-patch`
@@ -83,26 +89,47 @@ def unusable(tool, built, swiftc, pin, patches):
     return None
 
 
+def job_runs(tool, build):
+    """True while a job of toolchain/build holds the lock of the build tree `build`."""
+    try:
+        lock = tool.open_regular(os.path.join(build, tool.LOCK_NAME), os.O_RDONLY)
+    except FileNotFoundError:
+        return False
+    try:
+        return tool.locked(lock)
+    finally:
+        os.close(lock)
+
+
+def compiler_to_try(tool, build, pin, patches):
+    """(the compiler to try, None), or (None, why there is none and what to do), for the build tree
+    `build` and a tree whose swift series is the directory `patches` on the pinned commit `pin`.
+
+    The compiler is the one toolchain/build's record names (`good_compiler` there), whether or not a job runs.
+    """
+    try:
+        swiftc, built = tool.good_compiler(build)
+        problem = unusable(tool, built, tool.compiler_path(build), pin, patches)
+    except tool.Failed as error:
+        problem = str(error)
+    except (KeyError, TypeError, AttributeError) as error:
+        problem = "%s lacks what a record of schema 1 holds (%s: %s)" % (os.path.join(build, tool.BUILT_NAME), type(error).__name__, error)
+    if problem is None:
+        return swiftc, None
+    if job_runs(tool, build):
+        return None, problem + "; a job of toolchain/build is running: wait for its exit line with status 0 (toolchain/build --status)"
+    return None, problem + "; run toolchain/build and wait for its exit line with status 0 (toolchain/README.md)"
+
+
 class Target(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         tool = load_tool()
-        build = os.path.join(tool.toolchain_dir(), "build")
-        cls.swiftc = tool.compiler_path(build)
-        record = os.path.join(build, tool.BUILT_NAME)
-        remedy = "; run toolchain/build and wait for its exit line with status 0 (toolchain/README.md)"
-        try:
-            with open(record) as f:
-                built = json.load(f)
-        except FileNotFoundError:
-            raise AssertionError("there is no %s: no compiler was built, the last job failed, or one is running%s" % (record, remedy))
         with open(PINS) as f:
             (pin,) = [entry["commit"] for entry in json.load(f)["repositories"] if entry["name"] == "swift"]
-        problem = unusable(tool, built, cls.swiftc, pin, PATCHES)
+        cls.swiftc, problem = compiler_to_try(tool, os.path.join(tool.toolchain_dir(), "build"), pin, PATCHES)
         if problem is not None:
-            raise AssertionError("%s: %s%s" % (record, problem, remedy))
-        if not os.access(cls.swiftc, os.X_OK):
-            raise AssertionError("%s names a compiler that is not there%s" % (record, remedy))
+            raise AssertionError(problem)
         cls.work = tempfile.TemporaryDirectory(prefix="nashi-target-test-")
         cls.addClassCleanup(cls.work.cleanup)
 
