@@ -208,8 +208,14 @@ ended with status 0:
   the record keeps that compiler until the job after the next one begins.
 - A record without `kept` is of the tool before it kept copies, when a job removed the record as
   it began; it stands for the compiler in the tree. The first job that begins on it keeps a copy
-  of that compiler before the build changes it and adds `kept` to the record. A record that
-  names no compiler that is there is removed by the job that begins, which the log says.
+  of that compiler before the build changes it and adds `kept` to the record. When that copy
+  cannot be made (exit line with status 3) or does not compile and run the hello-world (status
+  1), the job ends there and builds nothing: the record and the compiler in the tree stay as
+  they were, `make check` says what it said before, and the exit line names what to clear
+  before `toolchain/build` is run again. What the job left of the copy is removed by the next
+  job as it begins.
+- A record that names no compiler that is there, with which the tests fail already, is removed
+  by the job that begins, which the log says.
 
 Take the compiler from the record (`good_compiler` in `build` reads and checks it), never from
 its place in the tree.
