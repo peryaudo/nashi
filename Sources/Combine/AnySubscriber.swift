@@ -1,11 +1,28 @@
 // SPDX-License-Identifier: Apache-2.0
 
-import NashiRuntime
-
 /// A subscriber that hides the type of the subscriber it wraps, or runs closures.
 @frozen public struct AnySubscriber<Input, Failure>: Subscriber, CustomStringConvertible, CustomReflectable, CustomPlaygroundDisplayConvertible where Failure: Error {
+    private let identifier: CombineIdentifier
+    private let receiveSubscriptionBody: (any Subscription) -> Void
+    private let receiveValueBody: (Input) -> Subscribers.Demand
+    private let receiveCompletionBody: (Subscribers.Completion<Failure>) -> Void
+    private let descriptionBody: () -> String
+    private let mirrorBody: () -> Mirror
+    private let playgroundDescriptionBody: () -> Any
+
     public init<S>(_ s: S) where Input == S.Input, Failure == S.Failure, S: Subscriber {
-        nashiUnimplemented("AnySubscriber.init(_:)")
+        if let erased = s as? AnySubscriber<Input, Failure> {
+            self = erased
+            return
+        }
+        identifier = s.combineIdentifier
+        receiveSubscriptionBody = { s.receive(subscription: $0) }
+        receiveValueBody = { s.receive($0) }
+        receiveCompletionBody = { s.receive(completion: $0) }
+        let describe = { (s as? any CustomStringConvertible)?.description ?? String(describing: S.self) }
+        descriptionBody = describe
+        mirrorBody = { (s as? any CustomReflectable)?.customMirror ?? Mirror(s, children: [:]) }
+        playgroundDescriptionBody = { (s as? any CustomPlaygroundDisplayConvertible)?.playgroundDescription ?? describe() }
     }
 
     public init(
@@ -13,34 +30,41 @@ import NashiRuntime
         receiveValue: ((Input) -> Subscribers.Demand)? = nil,
         receiveCompletion: ((Subscribers.Completion<Failure>) -> Void)? = nil
     ) {
-        nashiUnimplemented("AnySubscriber.init(receiveSubscription:receiveValue:receiveCompletion:)")
+        let text = "Anonymous AnySubscriber"
+        identifier = CombineIdentifier()
+        receiveSubscriptionBody = receiveSubscription ?? { _ in }
+        receiveValueBody = receiveValue ?? { _ in .none }
+        receiveCompletionBody = receiveCompletion ?? { _ in }
+        descriptionBody = { text }
+        mirrorBody = { Mirror(text, children: [:]) }
+        playgroundDescriptionBody = { text }
     }
 
     public var combineIdentifier: CombineIdentifier {
-        nashiUnimplemented("AnySubscriber.combineIdentifier")
+        identifier
     }
 
     public func receive(subscription: any Subscription) {
-        nashiUnimplemented("AnySubscriber.receive(subscription:)")
+        receiveSubscriptionBody(subscription)
     }
 
     public func receive(_ value: Input) -> Subscribers.Demand {
-        nashiUnimplemented("AnySubscriber.receive(_:)")
+        receiveValueBody(value)
     }
 
     public func receive(completion: Subscribers.Completion<Failure>) {
-        nashiUnimplemented("AnySubscriber.receive(completion:)")
+        receiveCompletionBody(completion)
     }
 
     public var description: String {
-        nashiUnimplemented("AnySubscriber.description")
+        descriptionBody()
     }
 
     public var customMirror: Mirror {
-        nashiUnimplemented("AnySubscriber.customMirror")
+        mirrorBody()
     }
 
     public var playgroundDescription: Any {
-        nashiUnimplemented("AnySubscriber.playgroundDescription")
+        playgroundDescriptionBody()
     }
 }

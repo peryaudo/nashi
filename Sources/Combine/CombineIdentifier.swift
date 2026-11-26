@@ -1,26 +1,39 @@
 // SPDX-License-Identifier: Apache-2.0
 
-import NashiRuntime
+import Synchronization
 
 /// An identifier of a publisher stream.
 public struct CombineIdentifier: Hashable, CustomStringConvertible {
+    private static let counter = Atomic<UInt64>(0)
+
+    private let rawValue: UInt64
+
+    /// The value of an identifier `init()` would make next, unique for the life of the process.
+    static func nextRawValue() -> UInt64 {
+        counter.wrappingAdd(1, ordering: .relaxed).newValue
+    }
+
+    init(rawValue: UInt64) {
+        self.rawValue = rawValue
+    }
+
     public init() {
-        nashiUnimplemented("CombineIdentifier.init()")
+        rawValue = CombineIdentifier.nextRawValue()
     }
 
     public init(_ obj: AnyObject) {
-        nashiUnimplemented("CombineIdentifier.init(_:)")
+        rawValue = UInt64(UInt(bitPattern: ObjectIdentifier(obj)))
     }
 
     public var description: String {
-        nashiUnimplemented("CombineIdentifier.description")
+        "0x" + String(rawValue, radix: 16)
     }
 
     public static func == (lhs: CombineIdentifier, rhs: CombineIdentifier) -> Bool {
-        nashiUnimplemented("CombineIdentifier.==(_:_:)")
+        lhs.rawValue == rhs.rawValue
     }
 
     public func hash(into hasher: inout Hasher) {
-        nashiUnimplemented("CombineIdentifier.hash(into:)")
+        hasher.combine(rawValue)
     }
 }
