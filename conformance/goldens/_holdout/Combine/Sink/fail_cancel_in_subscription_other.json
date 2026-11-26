@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/fail_cancel_in_subscription_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "failure high"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "430cb3b49436b31ea41dc184fc55f502ac9299789b7c18e4eb2d5e6bfd62ce88"
+}

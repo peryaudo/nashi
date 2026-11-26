@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/compile_Publisher_assign",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a0aaccd778d9639b9bd5f8ffa8c4e2d10b109b89c1320d09c5459387cd7d728"
+}

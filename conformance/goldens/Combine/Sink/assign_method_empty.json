@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/assign_method_empty",
+  "records": [
+    {
+      "key": "sets",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "alive after",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4322d2230496ba6f1cefdeaba96c1835bcdc884394a472155236030c13adc5b1"
+}

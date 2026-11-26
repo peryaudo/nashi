@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Sink/assign_as_any_subscriber",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription request unlimited"]
+    },
+    {
+      "key": "same identifier",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "sets",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4adcdc1f0b150b24bc55745f288a149f1ea5f7b338f5b97e7a89c1483b653ae6"
+}

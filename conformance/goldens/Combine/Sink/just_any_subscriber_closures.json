@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/just_any_subscriber_closures",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 5", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c235f138f8ca49865626f83dd70b5fe3cf28bd1c3bffa7900e3feb33e165f73a"
+}

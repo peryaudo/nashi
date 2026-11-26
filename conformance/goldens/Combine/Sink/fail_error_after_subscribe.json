@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/fail_error_after_subscribe",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "low"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "failure low"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45427048be0fe96d08a65abb1983e6c911449373788206e9ff0f4a05c5fe01f6"
+}

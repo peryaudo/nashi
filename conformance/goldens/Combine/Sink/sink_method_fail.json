@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/sink_method_fail",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["failure Failed(code: 5)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b439452581413fde9e073da626abb3ae7081417d158a5ec69962e463c474a1e9"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sink/sink_mirror",
+  "records": [
+    {
+      "key": "subjectType",
+      "kind": "value",
+      "value": "Sink<Int, Never>"
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e0887975a5654bf2d5f01042d9f8b71ce47f05a27fb7b9878718be93adfc4a7"
+}

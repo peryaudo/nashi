@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/compile_Assign_cancel",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "989717633ecd2383c84a7facb30ab71855a153012147a10721070f528b62fbbd"
+}

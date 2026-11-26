@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/sink_description_after_completion",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Sink"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1802ae0bc13a895450af2944965700f3707a7c3629870f74e9973ad44685870f"
+}

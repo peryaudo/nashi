@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/cancellable_store_existential",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "cancels",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b576eebd133776426a21bb9ed73e76339f101dea913020dc2c5966bf52a40983"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sink/assign_method_manual_values",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "sets",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93eb6b1078c5ebd6409a1f7a5d14b260f75772514061f0ce877d70d44ce6818d"
+}

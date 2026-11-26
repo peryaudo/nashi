@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/any_cancellable_wraps_deinit",
+  "records": [
+    {
+      "key": "while held",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after release",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "932f478dd16a10abba961556c013fadde6106eae47cb18a734a2b96a3f84728e"
+}

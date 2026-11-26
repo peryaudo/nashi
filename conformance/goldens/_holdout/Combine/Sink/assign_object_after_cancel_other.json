@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/assign_object_after_cancel_other",
+  "records": [
+    {
+      "key": "is nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc33bb013236a6887aa6133549278a1e32872a111b3f1168c90fae1c0160dff5"
+}

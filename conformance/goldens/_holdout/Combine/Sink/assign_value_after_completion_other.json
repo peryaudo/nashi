@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sink/assign_value_after_completion_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "p"
+    },
+    {
+      "key": "sets",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "demand",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd21db8da27177a1a7c145591448695abf668ed2e9a097e8677b10b9c1f9d1eb"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/any_cancellable_deinit_runs_closure_other",
+  "records": [
+    {
+      "key": "while held",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "after release",
+      "kind": "value",
+      "value": 11
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "253f50d7113c58c9d80ef6075248d0a95c1e2cf35afbccdb309199688109ca16"
+}

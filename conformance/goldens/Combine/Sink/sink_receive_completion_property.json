@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/sink_receive_completion_property",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed9cb8c1ff61c268fb847a9179515636bec473ee047b6e1b761d087124eb98b2"
+}

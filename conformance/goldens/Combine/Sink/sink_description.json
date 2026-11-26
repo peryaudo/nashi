@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/sink_description",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Sink"
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": "Sink"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce96a00ae787f44af5e93493d9d8923295731295334564459f20098eae7d7165"
+}

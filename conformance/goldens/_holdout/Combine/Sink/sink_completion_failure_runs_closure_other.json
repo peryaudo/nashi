@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/sink_completion_failure_runs_closure_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription request unlimited", "failure high"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58bcdfa297b25c3f530d39f42e128508d10fe6f6efb1ac434e8aa887b376f1cb"
+}

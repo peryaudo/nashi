@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sink/just_equal_other",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "different",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "not equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2b6938809aba24c62598f1c74bf801cdacaadfdfc43615dd87e26efc7cec8e2"
+}

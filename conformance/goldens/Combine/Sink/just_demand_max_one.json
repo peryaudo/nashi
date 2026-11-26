@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/just_demand_max_one",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 5", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3475f6f8db0e0a10fa8869c8b47cd7d323949dfa3902db6671bf5bbdb24f0d9"
+}

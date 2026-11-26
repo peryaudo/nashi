@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/empty_equal_across_initializers",
+  "records": [
+    {
+      "key": "same flag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "other flag",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0d2c6f797dcf47bff35348d47044aa2851b0812b946c904d064ac9529863fcb"
+}

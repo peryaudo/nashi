@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sink/assign_mirror",
+  "records": [
+    {
+      "key": "subjectType",
+      "kind": "value",
+      "value": "Assign<Target, Int>"
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["object", "keyPath", "status"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b13cb6ed8821ba7db6509e69393e7bd24ccfa51fdae4c12f308c97954c033137"
+}

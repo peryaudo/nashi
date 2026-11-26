@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/any_cancellable_store_cancelled",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "cancels",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6621065907b41effcec103d2e213f875218603e1288b6ebb6886276b736fcc25"
+}

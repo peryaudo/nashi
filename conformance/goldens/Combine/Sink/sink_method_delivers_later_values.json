@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/sink_method_delivers_later_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream request unlimited", "value 7", "value 8", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8f6fba848bfaa346e2dd5d38621abdd24922442a521ce2172695f459bca07c4"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/sink_method_release_after_completion",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream request unlimited", "finished", "held", "released"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89f5b44ca092e7f772bee27815aab2d94f2f3436b37d8a6d47a5e44e5c8f5bc5"
+}

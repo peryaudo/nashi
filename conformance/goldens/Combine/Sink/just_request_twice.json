@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/just_request_twice",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 5", "finished", "first request done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e27a713298424cace87a162c98318f28478a2c4f8a51fe61561f31abc565b13f"
+}

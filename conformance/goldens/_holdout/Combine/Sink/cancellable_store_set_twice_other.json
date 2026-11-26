@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/cancellable_store_set_twice_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "cancels after removal",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67cb95f3db71f549834fea071efb4540bf5489a9c8a9529cb63126524436a227"
+}

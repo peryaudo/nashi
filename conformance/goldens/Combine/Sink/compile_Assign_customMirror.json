@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/compile_Assign_customMirror",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccd4e328e09403fca3517dea90d572944089d9caa708f748800cd27eb818e0ff"
+}

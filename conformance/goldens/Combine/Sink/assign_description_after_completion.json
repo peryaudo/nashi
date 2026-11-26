@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/assign_description_after_completion",
+  "records": [
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Assign JSONEncoder."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30abfba6b133586eddb467b32cb3ac46e667acc7b2cfeb2ad61dd62229a18e89"
+}

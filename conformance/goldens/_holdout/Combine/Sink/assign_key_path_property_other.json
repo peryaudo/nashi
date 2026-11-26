@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/assign_key_path_property_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "other",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "baae99d653dc4be8e46f37d79516a751b58de3303473de05c92e4040beda2b49"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/cancellable_store_set_struct_release_cancels",
+  "records": [
+    {
+      "key": "while stored",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after removal",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91a29469ff8838ef364e034ed37b47c42a544183910434f9b36c856aa4422d48"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Sink/cancellable_store_array",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "first is existing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cancels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "cancels after cancel of last",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f21ba16b04224cb767e941f5bb55bcfc7807e65e689d6fd70432b917a847a86"
+}

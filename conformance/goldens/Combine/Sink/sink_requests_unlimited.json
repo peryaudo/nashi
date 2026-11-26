@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/sink_requests_unlimited",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["before", "subscription request unlimited", "after"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfcefb0b266aba956d2d8a2f9f31911713f72b99d3868f62b175362a10d09860"
+}

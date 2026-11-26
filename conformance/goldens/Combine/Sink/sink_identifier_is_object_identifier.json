@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/sink_identifier_is_object_identifier",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58730cc6e0bfc37c90e1cd5283812cf2b5301fa80770957e3d1ef8378e3433c6"
+}

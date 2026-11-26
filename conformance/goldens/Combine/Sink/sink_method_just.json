@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/sink_method_just",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value 7", "finished", "returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09159029e88360696a96f44fc6b66fa7ab2f882c40855eba897446083d49000b"
+}

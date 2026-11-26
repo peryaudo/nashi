@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/assign_completion_twice",
+  "records": [
+    {
+      "key": "object is nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba025b1305c8b71e9d22d7e364136c9455f2a4dda1d64b1e790d73e11cd25d85"
+}

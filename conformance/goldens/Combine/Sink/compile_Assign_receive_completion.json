@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/compile_Assign_receive_completion",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec56b846595a0b1c5a0fe84d2e0f81fc620534919dca1c67767dc55095f76c27"
+}

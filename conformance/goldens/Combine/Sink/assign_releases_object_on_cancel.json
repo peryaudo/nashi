@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/assign_releases_object_on_cancel",
+  "records": [
+    {
+      "key": "alive before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alive after",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "366743d686ae7e5fc454d1ebf0cff0d4b3c4d2899d4dc5382f870d390691952c"
+}

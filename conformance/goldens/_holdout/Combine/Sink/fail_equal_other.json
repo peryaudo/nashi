@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sink/fail_equal_other",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "different",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "across initializers",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a7f6a00dbc84ff54944c8432b0de0be135e37bdbbf8121cb86a24743dd02856"
+}

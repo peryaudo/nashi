@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/just_equal_optional_nil",
+  "records": [
+    {
+      "key": "nil and nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil and value",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5699d3aaaa3bd20a92a01b183e142f4961bdbc79badef4d0732b15fa7cd1fa7"
+}

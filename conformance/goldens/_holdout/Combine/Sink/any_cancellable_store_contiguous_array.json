@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sink/any_cancellable_store_contiguous_array",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "first is existing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "last is stored",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d956c193ae5b900a93cda9e9349a2125cfa91fe476963f1bd88d27fb33d061af"
+}

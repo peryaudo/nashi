@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/assign_value_after_cancel",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "sets",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "423492776bcc96fc20078a3cd71c65b6aba97f20a0d1f438c96e32f7b430649c"
+}

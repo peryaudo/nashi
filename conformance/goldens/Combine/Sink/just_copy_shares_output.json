@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/just_copy_shares_output",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 5", "finished"]
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df49652313ea9416dfc789a62fddff04c1e8430644f830672039293986d2ea2d"
+}

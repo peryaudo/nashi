@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/compile_Empty_init_types",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8066e473605c26abc8cc3569ff50b456c98ffde07373fbf83a637e1e88c93184"
+}

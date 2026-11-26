@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/just_array_output",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value [1, 2, 3]", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fa4a1ce504565970dc971e157b2f8fbef3156686f45b52537d6f5ba15e9483d"
+}

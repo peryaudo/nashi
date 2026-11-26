@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/assign_nested_key_path",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 31
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07f571e5105b13ed1704770423ea931d7a5a9fa34dd30ebe5fa5fc6d422ec9c4"
+}

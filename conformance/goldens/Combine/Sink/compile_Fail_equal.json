@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/compile_Fail_equal",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df2651a2abffe976bbb60d3894cff6b26c7e2893212042c1d8903ebb4a302155"
+}

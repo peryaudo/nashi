@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/fail_error_existential",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "failure Failed(code: 13)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4f68c3fbb296fa36bdaa41a7f294d0fc72f797e94d20d7be7102199a9e9169a"
+}

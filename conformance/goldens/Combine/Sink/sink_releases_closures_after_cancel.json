@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/sink_releases_closures_after_cancel",
+  "records": [
+    {
+      "key": "alive before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alive after",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cccf1ede6ed6fd6c79ae94f414819fe17a8db532f7c2fe3cd0d577a66779c08b"
+}

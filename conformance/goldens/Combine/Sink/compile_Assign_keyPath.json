@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/compile_Assign_keyPath",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3218758b02a4bf53c2e901d2c6e44a3519f120b110160a117aca15ccc7a03d46"
+}

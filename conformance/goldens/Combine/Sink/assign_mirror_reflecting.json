@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/assign_mirror_reflecting",
+  "records": [
+    {
+      "key": "same labels",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reflected",
+      "kind": "value",
+      "value": ["object", "keyPath", "status"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3bb7bc47acf542d8717785a7f6ef64b9845802e3411e2d47d225781ec3ce758"
+}

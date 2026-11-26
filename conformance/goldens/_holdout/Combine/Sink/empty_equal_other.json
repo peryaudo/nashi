@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sink/empty_equal_other",
+  "records": [
+    {
+      "key": "finishing and finishing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "waiting and waiting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finishing and waiting",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a76ed81e1651605db4cb5cdd3f12e1e4c9ae8bf590903160c4092e64f8784d7f"
+}

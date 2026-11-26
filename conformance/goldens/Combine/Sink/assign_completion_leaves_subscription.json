@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/assign_completion_leaves_subscription",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f00d140d96214d29c171fd45c065f0f7e6697f13a79e7d0dd0df870dc9240190"
+}

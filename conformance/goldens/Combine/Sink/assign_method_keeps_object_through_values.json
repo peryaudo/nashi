@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sink/assign_method_keeps_object_through_values",
+  "records": [
+    {
+      "key": "alive while attached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "alive after",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4a92cd21ba7a878ffabbe5a3d057f4656191b342b4de4afbc291317d008b0f9"
+}

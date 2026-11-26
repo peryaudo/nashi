@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sink/assign_third_subscription",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["one request unlimited", "two cancel", "three cancel"]
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "p"
+    },
+    {
+      "key": "sets",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8de0bb1af98aaf79134e4ede6c5e2a054cdc19783fd88121fb69dbbb3164f337"
+}

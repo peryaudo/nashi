@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/assign_method_subscriber_type",
+  "records": [
+    {
+      "key": "types",
+      "kind": "value",
+      "value": ["Assign<Target, Int>"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "452f363b76c3783718ebd7800856d1711463d0b63b9bc1e53ad83e9340d4fa52"
+}

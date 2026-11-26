@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/sink_completion_failure_runs_closure",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription request unlimited", "failure Failed(code: 3)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70bda8cba260a88f272f0ea2e3da2389b2c62d8ef96fd92776afab26f28cbbb3"
+}

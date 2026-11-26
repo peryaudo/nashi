@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/sink_description_through_any_subscriber",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5bf8588ff1c7817fa9014bfcb8158874c7f448994445ac4c61533007686362bd"
+}

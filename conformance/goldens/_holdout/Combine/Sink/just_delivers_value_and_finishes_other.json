@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/just_delivers_value_and_finishes_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value hello", "finished", "returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffabe36ba5988af3ae4342cf3aa3ef364045c4eac014f0f7665a781cc9d88486"
+}

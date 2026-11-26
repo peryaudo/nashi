@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sink/assign_subscribe_just",
+  "records": [
+    {
+      "key": "object is nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "sets",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "616cbf6decb4a7460bc55e51707bc5ebd56ec5bf6ec013484b709fb3e136cba3"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/assign_releases_object_on_completion",
+  "records": [
+    {
+      "key": "alive before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alive after",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6889e3ceefdadefebe1b592b4f41425f5c6dabd35c46507f2ee1f916b97572b0"
+}

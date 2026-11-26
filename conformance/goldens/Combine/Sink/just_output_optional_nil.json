@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/just_output_optional_nil",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "771100304a925f689cf082121faaea4416ba023536f47b9fb45e112334502d70"
+}

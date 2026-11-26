@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sink/assign_mirror_after_completion",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["object", "keyPath", "status"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05847e81847f80f8318b9b7bc987c06e4c0e12d3bf61c8649a24358eadd50d31"
+}
