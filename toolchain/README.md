@@ -82,21 +82,59 @@ plain Linux in one function, `swift::tripleIsNashi`, and what depends on that is
 | 0001 | The platform name is `nashi`: the standard library and the runtime objects of the target are looked for in `lib/swift/nashi`, apart from those of the Linux host in `lib/swift/linux`, whose ABI differs once Objective-C interop is on. |
 | 0002 | `#if os(iOS)` is true, with the other `os` values of iOS (`anyAppleOS`); `os(Linux)` is false, as on iOS. |
 | 0003 | Objective-C interop is on by default, as it is for Darwin (`_runtime(_ObjC)` is true); `-disable-objc-interop` still turns it off. |
+| 0004 | The availability platform is iOS: `@available(iOS ...)` and `#available(iOS ...)` are checked as for an iOS triple, with `anyAppleOS` and, under `-application-extension`, `iOSApplicationExtension`. The deployment version is the OS version of the triple (`<arch>-nashi-linux17.0-gnu`) and without one 26.2. |
+| 0005 | `#if targetEnvironment(simulator)` is true. |
 
 Every other triple keeps what it had, among them `<arch>-unknown-linux-gnu`,
-`<arch>-nashi-linux-musl` and `<arch>-nashi-linux-android`. The vendor is compared as written,
-in lower case.
+`<arch>-unknown-linux17.0-gnu`, `<arch>-nashi-linux-musl` and `<arch>-nashi-linux-android`. The
+vendor is compared as written, in lower case.
+
+### What the target is held to (for ADR-0002)
+
+The oracle compiles every probe for `<arch>-apple-ios<version>-simulator`, with the version of the
+pinned runtime (`oracle/OracleHost/run.py`, `oracle/ORACLE_ENV.json`: 26.2). The Nashi target
+without a version gives source the conditions and the availability diagnostics of that triple.
+Two decisions follow from it; ADR-0002 is written when the acceptance tests pass, and takes them
+from here.
+
+- **Availability and deployment version.** The availability platform is iOS. The deployment
+  version is read from the triple, where the OS carries it as it does in an iOS triple:
+  `aarch64-nashi-linux17.0-gnu` deploys to iOS 17.0. A triple without a version deploys to the
+  default the compiler carries, 26.2, the pinned runtime; `tests/test_target.py` fails when the
+  default and `oracle/ORACLE_ENV.json` differ, so a new pin (PROMPT.md §3) means a change to
+  patch 0004. The version is no part of the module triple or of the platform directory: modules
+  made for any version are found under `<arch>-nashi-linux-gnu`, and a module made for a later
+  version than the one compiled for is refused with the message of iOS. Rejected: a default of
+  the lowest version (every `@available(iOS n, *)` declaration would need a guard that the
+  source the oracle compiled did not need); a flag in place of the triple (iOS has none, and
+  the triple is what build systems already pass).
+- **`targetEnvironment(simulator)` is true.** PROMPT.md §1 makes the iOS simulator the standard
+  of correctness, and source that asks this condition was compiled for the oracle with the
+  simulator's branch; with the other branch a probe or an app could not match what was
+  recorded. The triple's environment stays `gnu`; only the condition is set. Rejected: false,
+  as for a device (what the target was until patch 0005, when nothing had asked the question).
+
+What does not follow the iOS version: which features of the Swift and Objective-C runtimes
+exist. On iOS the compiler ties them to the OS that ships the runtime (an opaque result type
+needs iOS 13 on x86_64); Nashi ships its own runtimes, so on the target they are available at
+every deployment version. At the default version the two differ only for features of a Swift
+runtime newer than the one iOS 26.2 ships, for which iOS asks a guard and the target does not.
 
 Not part of the target yet, and left to the backlog items that follow: a standard library built
 for it (nothing lies in `lib/swift/nashi`, so a source that needs the standard library does not
 compile for the target yet), the Objective-C metadata the compiler emits for ELF, `canImport(UIKit)`
-(true once a module of that name is on the search path), and linking. `targetEnvironment(simulator)`
-is false for the target, although the oracle is a simulator: nothing in PROMPT.md asks for it, and
-it would need the triple's environment, which says `gnu`.
+(true once a module of that name is on the search path), and linking. Of availability, what is
+there is the compile-time half. The run-time answer of `#available(iOS n, *)` for a version above
+the deployment version comes from the standard library (`_stdlib_isOSVersionAtLeast`), which must
+answer for the iOS version Nashi presents when it is built for the target; so must the versions
+that the standard library's own declarations are introduced at. Availability attributes of
+imported C and Objective-C declarations go through the same platform, and are not tested until
+there is a standard library to import them with.
 
 `tests/test_target.py` holds the target to this with the compiler that `build` kept of the last
 job that ended with status 0 ("While a job runs" below): the
-conditions of both triples and of the triples that must not change, the platform name, an ELF
+conditions of both triples and of the triples that must not change, the platform name, the
+availability diagnostics (below), an ELF
 object file for each architecture, and the `os(iOS)` part of acceptance test 4
 (`acceptance/4-ios-conditions/OSCondition.swift`), which passes the type checker for the target
 and stops at its `#error` for plain Linux. Until the target has a standard library the test
@@ -111,6 +149,16 @@ behind the one that was built is judged with that compiler. The build tree is sh
 in it changes what `make check` says in no worktree before it has ended with status 0: until
 then the tests try the compiler of the last good build. The failure of the tests says whether a
 job is running (wait for it) or not (start one).
+
+The diagnostics of iOS availability are stated once, in `tests/target/Availability.swift`, as
+comments in the form the frontend's `-verify` checks (the form of the Swift project's own tests):
+unavailable, introduced, deprecated and obsoleted declarations, used bare and under `#available`,
+`#unavailable`, `guard` and `@available`, at the pinned version, at 17.0 and under
+`-application-extension`. The test has the compiler check the file for the iOS simulator triple
+and for the Nashi triple, and compares the two outputs as text; the same expectations fail for
+another version, for macOS and for plain Linux, which reports nothing for the file. The other
+tests of availability (the default version, the version in the triple, modules, the runtime
+features) state the diagnostics of iOS in the test and run both triples as well.
 
 ## The patch series
 
@@ -244,6 +292,10 @@ The first build with the patch series (three patches to `swift`), on the same ma
 2053 s (34 min). The build tree of swift was removed, because it had been configured from the
 unpatched checkout, and swiftc and the standard library were built again (1720 steps); LLVM and
 cmark were kept. The tree then takes 7,918,157,824 bytes.
+
+The build with five patches (0004 changes `Platform.h`, which most of the compiler includes): one
+job of 1660 s (28 min), 1022 steps for the compiler and the standard library again. With two kept
+copies the tree takes 8,928,485,376 bytes.
 
 The build tree of the unpatched build takes 7,917,219,840 bytes (7.4 GiB by `du`): 4.8 GiB for LLVM, 2.6 GiB for
 Swift, the rest for cmark. A kept copy of the compiler of the patched build takes 503,472,128

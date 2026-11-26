@@ -7,6 +7,12 @@ $NASHI_TOOLCHAIN_DIR/build, as a frontend, and link and run nothing: for <arch>-
 os(Linux) false, Objective-C interop is on by default, the platform is `nashi`, the object file
 is ELF, and the `os(iOS)` part of acceptance test 4 (toolchain/acceptance/4-ios-conditions/
 OSCondition.swift) passes the type checker, which stops at its `#error` for a plain Linux triple.
+The target is held to the triple the oracle compiles probes for, <arch>-apple-ios<version>-simulator
+with the version of oracle/ORACLE_ENV.json (oracle/OracleHost/run.py): its conditions are those of
+that triple, and so are its availability diagnostics, at that version when the triple names none
+and at the version the triple names (<arch>-nashi-linux<version>-gnu). The diagnostics of iOS are
+written into target/Availability.swift and checked by the frontend's own -verify, for the iOS
+triple and for the Nashi triple alike.
 
 The compiler is the copy that toolchain/build's record (build/nashi-built.json) names as `kept`.
 The build tree is shared and a job builds in place, so the compiler in the tree is not what is
@@ -47,6 +53,10 @@ PATCHES = os.path.join(ROOT, "toolchain", "patches")
 CONDITIONS = os.path.join(HERE, "target", "Conditions.swift")
 STDLIB = os.path.join(HERE, "target", "MinimalStdlib.swift")
 OS_CONDITION = os.path.join(ROOT, "toolchain", "acceptance", "4-ios-conditions", "OSCondition.swift")
+AVAILABILITY = os.path.join(HERE, "target", "Availability.swift")
+ORACLE_ENV = os.path.join(ROOT, "oracle", "ORACLE_ENV.json")
+IOS_ARCH = {"aarch64": "arm64", "x86_64": "x86_64"}
+DIAGNOSTIC = re.compile(r"^\S*?([^/\s]+\.swift:[0-9]+:[0-9]+: (?:error|warning|note): .*)$", re.M)
 SECONDS = 300
 NASHI = {"aarch64-nashi-linux-gnu": ("aarch64", "arm64", 183), "x86_64-nashi-linux-gnu": ("x86_64", "x86_64", 62)}
 NO_IMPLICIT = ("-disable-implicit-concurrency-module-import", "-disable-implicit-string-processing-module-import")
@@ -62,12 +72,30 @@ def load_tool():
     return module
 
 
-def conditions_of(triple_os, arch, objc):
+def conditions_of(triple_os, arch, objc, simulator=False):
     """What Conditions.swift must report for a 64-bit little-endian target."""
     return {"os(iOS)": triple_os == "iOS", "os(anyAppleOS)": triple_os == "iOS", "os(Linux)": triple_os == "Linux",
             "os(Android)": triple_os == "Android", "os(macOS)": False, "_runtime(_ObjC)": objc, "_runtime(_Native)": not objc,
-            "arch(arm64)": arch == "arm64", "arch(x86_64)": arch == "x86_64", "targetEnvironment(simulator)": False,
+            "arch(arm64)": arch == "arm64", "arch(x86_64)": arch == "x86_64", "targetEnvironment(simulator)": simulator,
             "_endian(little)": True, "_pointerBitWidth(_64)": True}
+
+
+def nashi_triple(arch, version=""):
+    return "%s-nashi-linux%s-gnu" % (arch, version)
+
+
+def ios_triple(arch, version):
+    """The triple the oracle compiles for on a machine of `arch`, at the iOS `version`."""
+    return "%s-apple-ios%s-simulator" % (IOS_ARCH[arch], version)
+
+
+def oracle_ios_version():
+    """The version of the pinned iOS runtime, as major.minor."""
+    with open(ORACLE_ENV) as f:
+        version = json.load(f)["runtime"]["version"]
+    if re.fullmatch(r"[1-9][0-9]*\.[0-9]+", version) is None:
+        raise AssertionError("%s: the runtime version %r is not <major>.<minor>" % (ORACLE_ENV, version))
+    return version
 
 
 def unusable(tool, built, swiftc, pin, patches):
@@ -156,16 +184,23 @@ class Target(unittest.TestCase):
         self.assertEqual((status, err), (0, ""))
         return directory
 
-    def test_the_conditions_of_the_nashi_target_are_those_of_ios_with_objective_c_interop(self):
+    def test_the_conditions_of_the_nashi_target_are_those_of_the_ios_simulator_with_objective_c_interop(self):
         for triple, (arch, condition_arch, machine) in NASHI.items():
             with self.subTest(triple=triple):
-                self.assertEqual(self.conditions(triple), conditions_of("iOS", condition_arch, objc=True))
-        self.assertEqual(self.conditions("arm64-nashi-linux-gnu"), conditions_of("iOS", "arm64", objc=True))
+                self.assertEqual(self.conditions(triple), conditions_of("iOS", condition_arch, objc=True, simulator=True))
+        for triple in ("arm64-nashi-linux-gnu", "aarch64-nashi-linux17.0-gnu"):
+            with self.subTest(triple=triple):
+                self.assertEqual(self.conditions(triple), conditions_of("iOS", "arm64", objc=True, simulator=True))
 
-    def test_the_os_and_runtime_conditions_equal_those_of_an_ios_device_triple(self):
-        nashi, ios = self.conditions("aarch64-nashi-linux-gnu"), self.conditions("arm64-apple-ios17.0")
-        self.assertEqual(nashi, ios)
-        self.assertTrue(nashi["os(iOS)"] and nashi["_runtime(_ObjC)"])
+    def test_the_conditions_equal_those_of_the_triple_the_oracle_compiles_for(self):
+        for arch in IOS_ARCH:
+            with self.subTest(arch=arch):
+                nashi, ios = self.conditions(nashi_triple(arch)), self.conditions(ios_triple(arch, oracle_ios_version()))
+                self.assertEqual(nashi, ios)
+                self.assertTrue(nashi["os(iOS)"] and nashi["_runtime(_ObjC)"] and nashi["targetEnvironment(simulator)"])
+        device = self.conditions("arm64-apple-ios17.0")
+        nashi = self.conditions("aarch64-nashi-linux-gnu")
+        self.assertEqual({name for name in nashi if nashi[name] != device[name]}, {"targetEnvironment(simulator)"})
 
     def test_other_linux_triples_keep_their_conditions(self):
         for triple, triple_os, arch in (("aarch64-unknown-linux-gnu", "Linux", "arm64"), ("x86_64-unknown-linux-gnu", "Linux", "x86_64"),
@@ -176,7 +211,8 @@ class Target(unittest.TestCase):
                 self.assertEqual(self.conditions(triple), conditions_of(triple_os, arch, objc=False))
 
     def test_objective_c_interop_can_still_be_turned_off_and_on_by_flag(self):
-        self.assertEqual(self.conditions("aarch64-nashi-linux-gnu", "-disable-objc-interop"), conditions_of("iOS", "arm64", objc=False))
+        self.assertEqual(self.conditions("aarch64-nashi-linux-gnu", "-disable-objc-interop"),
+                         conditions_of("iOS", "arm64", objc=False, simulator=True))
         self.assertEqual(self.conditions("aarch64-unknown-linux-gnu", "-enable-objc-interop"), conditions_of("Linux", "arm64", objc=True))
 
     def test_the_platform_of_the_target_is_nashi_and_the_triple_is_kept(self):
@@ -194,6 +230,140 @@ class Target(unittest.TestCase):
                 self.assertEqual(info["paths"]["runtimeLibraryPaths"], [os.path.join(resources, "nashi")])
         status, out, err = self.frontend("-print-target-info", "-target", "aarch64-unknown-linux-gnu")
         self.assertEqual((status, json.loads(out)["target"]["platform"]), (0, "linux"))
+
+    def test_a_version_in_the_triple_changes_neither_the_platform_nor_the_module_triple(self):
+        for arch in IOS_ARCH:
+            triple = nashi_triple(arch, "17.0")
+            with self.subTest(triple=triple):
+                status, out, err = self.frontend("-print-target-info", "-target", triple)
+                self.assertEqual(status, 0, err)
+                info = json.loads(out)
+                self.assertEqual({key: info["target"][key] for key in ("triple", "unversionedTriple", "moduleTriple", "platform")},
+                                 {"triple": triple, "unversionedTriple": nashi_triple(arch), "moduleTriple": nashi_triple(arch),
+                                  "platform": "nashi"})
+                self.assertEqual(info["paths"]["runtimeLibraryPaths"], [os.path.join(info["paths"]["runtimeResourcePath"], "nashi")])
+        status, out, err = self.frontend("-print-target-info", "-target", "aarch64-unknown-linux17.0-gnu")
+        self.assertEqual((status, json.loads(out)["target"]["moduleTriple"]), (0, "aarch64-unknown-linux17.0-gnu"))
+
+    # Availability. What iOS gives is stated in Availability.swift and, for the small sources
+    # written here, in the test; the iOS triple is run beside the Nashi triple each time, so a
+    # statement that is not what this compiler gives for iOS fails as well.
+
+    def verify(self, triple, *flags):
+        """(status, stderr) of the frontend checking Availability.swift's expected diagnostics for `triple`."""
+        status, out, err = self.frontend("-typecheck", "-parse-stdlib", "-verify", "-target", triple, *flags, AVAILABILITY)
+        return status, err
+
+    def diagnostics(self, triple, source, *flags):
+        """(status, the diagnostics as `<file>:<line>:<column>: <kind>: <text>`) of type checking `source` for `triple`."""
+        status, out, err = self.frontend("-typecheck", "-parse-stdlib", "-diagnostic-style", "llvm", "-target", triple, *flags, source)
+        found = DIAGNOSTIC.findall(err)
+        self.assertEqual(len(found), len(re.findall(r"\b(?:error|warning|note): ", err)), "a diagnostic outside the source:\n" + err)
+        return status, found
+
+    def source(self, name, text):
+        path = os.path.join(self.work.name, name)
+        with open(path, "w") as f:
+            f.write(text)
+        return path
+
+    def test_the_availability_diagnostics_are_those_stated_for_ios(self):
+        pin = oracle_ios_version()
+        self.assertEqual(pin, "26.2", "Availability.swift states the diagnostics of iOS 26.2 as those of the pinned runtime")
+        v17, extension = ("-verify-additional-prefix", "v17-"), ("-verify-additional-prefix", "ext-")
+        for arch in IOS_ARCH:
+            for version, flags, prefixes in (("", (), ()), ("26.2", (), ()), ("17.0", (), v17),
+                                             ("", ("-application-extension",), extension),
+                                             ("17.0", ("-application-extension",), v17 + extension)):
+                with self.subTest(arch=arch, version=version, flags=flags):
+                    self.assertEqual(self.verify(ios_triple(arch, version or pin), *flags, *prefixes), (0, ""))
+                    self.assertEqual(self.verify(nashi_triple(arch, version), *flags, *prefixes), (0, ""))
+                    ios = self.diagnostics(ios_triple(arch, version or pin), AVAILABILITY, *flags)
+                    self.assertEqual(self.diagnostics(nashi_triple(arch, version), AVAILABILITY, *flags), ios)
+                    self.assertEqual(ios[0], 1)
+
+    def test_the_expected_diagnostics_fail_where_the_version_or_the_platform_is_another(self):
+        pin = oracle_ios_version()
+        for triple, flags in ((ios_triple("aarch64", pin), ("-verify-additional-prefix", "v17-")), (ios_triple("aarch64", "17.0"), ()),
+                              (nashi_triple("aarch64"), ("-verify-additional-prefix", "v17-")), (nashi_triple("aarch64", "17.0"), ()),
+                              (nashi_triple("aarch64"), ("-verify-additional-prefix", "ext-")),
+                              (nashi_triple("aarch64"), ("-application-extension",)),
+                              ("arm64-apple-macosx15.0", ()), ("aarch64-unknown-linux-gnu", ())):
+            with self.subTest(triple=triple, flags=flags):
+                status, err = self.verify(triple, *flags)
+                self.assertEqual(status, 1, err)
+                self.assertIn("error: ", err)
+
+    def test_other_linux_triples_have_no_availability_platform(self):
+        for triple in ("aarch64-unknown-linux-gnu", "x86_64-unknown-linux-gnu", "aarch64-nashi-linux-musl", "aarch64-nashi-linux-android",
+                       "aarch64-Nashi-linux-gnu", "aarch64-unknown-linux17.0-gnu"):
+            with self.subTest(triple=triple):
+                self.assertEqual(self.diagnostics(triple, AVAILABILITY), (0, []))
+
+    def test_without_a_version_the_target_deploys_to_the_ios_of_the_oracle(self):
+        pin = oracle_ios_version()
+        major, minor = (int(part) for part in pin.split("."))
+        source = self.source("Pin.swift", "@available(iOS %s, *)\nfunc atThePin() {}\n@available(iOS %s.1, *)\nfunc afterThePin() {}\n"
+                             "func uses() {\n  atThePin()\n  afterThePin()\n}\n" % (pin, pin))
+        after = ["Pin.swift:7:3: error: 'afterThePin()' is only available in iOS %s.1 or newer" % pin,
+                 "Pin.swift:7:3: note: add 'if #available' version check",
+                 "Pin.swift:5:6: note: add '@available' attribute to enclosing global function"]
+        at = [line.replace("7:3", "6:3").replace("afterThePin", "atThePin").replace(pin + ".1", pin) for line in after]
+        earlier = "%d.%d" % ((major, minor - 1) if minor else (major - 1, 0))
+        for arch in IOS_ARCH:
+            for version, expected in (("", (1, after)), (pin, (1, after)), (pin + ".1", (0, [])), ("%d.0" % (major + 1), (0, [])),
+                                      (earlier, (1, at + after))):
+                with self.subTest(arch=arch, version=version):
+                    self.assertEqual(self.diagnostics(nashi_triple(arch, version), source), expected)
+                    self.assertEqual(self.diagnostics(ios_triple(arch, version or pin), source), expected)
+
+    def test_swift_runtime_features_do_not_follow_the_deployment_version(self):
+        source = self.source("Opaque.swift", "protocol P {}\nstruct S: P {}\nfunc opaque() -> some P { S() }\n")
+        self.assertEqual(self.diagnostics("x86_64-apple-ios12.0-simulator", source),
+                         (1, ["Opaque.swift:3:18: error: 'some' return types are only available in iOS 13.0.0 or newer",
+                              "Opaque.swift:3:6: note: add '@available' attribute to enclosing global function"]))
+        for arch in IOS_ARCH:
+            with self.subTest(arch=arch):
+                self.assertEqual(self.diagnostics(nashi_triple(arch, "12.0"), source), (0, []))
+
+    def module(self, triple, name="Library"):
+        """A directory with the module `name` for `triple`: one function introduced in iOS 99 and one without availability."""
+        directory = os.path.join(self.work.name, "module-%d" % len(os.listdir(self.work.name)))
+        os.mkdir(directory)
+        source = self.source("%s-%s.swift" % (name, os.path.basename(directory)),
+                             "@available(iOS 99, *)\npublic func introducedInIOS99() {}\npublic func always() {}\n")
+        status, out, err = self.frontend("-emit-module", "-parse-stdlib", "-parse-as-library", "-module-name", name, "-target", triple,
+                                         "-o", os.path.join(directory, name + ".swiftmodule"), source)
+        self.assertEqual((status, err), (0, ""))
+        return directory
+
+    def test_availability_holds_across_modules_of_the_target(self):
+        client = self.source("Client.swift", "import Library\nfunc uses() {\n  always()\n  introducedInIOS99()\n}\n")
+        expected = (1, ["Client.swift:4:3: error: 'introducedInIOS99()' is only available in iOS 99 or newer",
+                        "Client.swift:4:3: note: add 'if #available' version check",
+                        "Client.swift:2:6: note: add '@available' attribute to enclosing global function"])
+        pin = oracle_ios_version()
+        for arch in IOS_ARCH:
+            for made, used in (("", ""), ("17.0", ""), (pin, ""), ("", pin), ("17.0", "17.0"), ("17.0", "18.2")):
+                with self.subTest(arch=arch, made=made, used=used):
+                    self.assertEqual(self.diagnostics(nashi_triple(arch, used), client, "-I", self.module(nashi_triple(arch, made))),
+                                     expected)
+            with self.subTest(arch=arch, triple="ios"):
+                self.assertEqual(self.diagnostics(ios_triple(arch, pin), client, "-I", self.module(ios_triple(arch, "17.0"))), expected)
+
+    def test_a_module_made_for_a_later_ios_is_refused_in_the_words_used_for_ios(self):
+        client = self.source("Importer.swift", "import Library\n")
+        pin = oracle_ios_version()
+        later = "%d.0" % (int(pin.split(".")[0]) + 1)
+        for arch in IOS_ARCH:
+            for made, used, said in ((later, "", (pin, later)), ("", "17.0", ("17.0", pin)), ("17.1", "17.0", ("17.0", "17.1"))):
+                with self.subTest(arch=arch, made=made, used=used):
+                    for triple_of, made_version, used_version in ((nashi_triple, made, used), (ios_triple, made or pin, used or pin)):
+                        directory = self.module(triple_of(arch, made_version))
+                        status, found = self.diagnostics(triple_of(arch, used_version), client, "-I", directory)
+                        self.assertEqual((status, found),
+                                         (1, ["Importer.swift:1:8: error: compiling for iOS %s, but module 'Library' has a minimum "
+                                              "deployment target of iOS %s: %s" % (said + (os.path.join(directory, "Library.swiftmodule"),))]))
 
     def test_the_frontend_compiles_the_os_part_of_acceptance_test_4_for_the_target(self):
         for triple in NASHI:
