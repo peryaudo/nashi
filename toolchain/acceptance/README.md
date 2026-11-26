@@ -130,10 +130,21 @@ manifest or caller would not survive raises the version.
 
 ## Tests of the runner
 
-`runner-tests/test_run.py` drives the runner as a process with a stand-in toolchain (scripts in
-place of `swiftc` and `clang` that record their command lines and produce a program the test
-chose). No judge runs it yet: the `Makefile` has no line for it, so `make check` does not cover
-it, and it is run by hand with `python3 toolchain/acceptance/runner-tests/test_run.py`. It compiles
-nothing, so it does not show that the Swift and Objective-C sources here compile: only a run with
-a real toolchain does. The runner with a real toolchain is not part of `make check` until Nashi's
-toolchain exists.
+`runner-tests/test_run.py` drives the runner as a process. `make check` runs it: the `lint` target
+of the `Makefile` has the line `python3 toolchain/acceptance/runner-tests/test_run.py`.
+
+All its classes but one use a stand-in toolchain (scripts in place of `swiftc` and `clang` that
+record their command lines and produce a program the test chose). They compile nothing, so they
+do not show that the Swift and Objective-C sources here compile: only a run with a real toolchain
+does.
+
+The class `OfficialToolchain` gives the runner the pinned official Swift toolchain, the release
+that `toolchain/SWIFT_VERSION` names, in the place where `harness/env.sh` looks for it
+(`swift-<version>-RELEASE-ubuntu24.04-<machine>` below `$NASHI_TOOLCHAIN_DIR`, or below
+`~/.local/toolchains` when the variable is unset or empty). It fails when that toolchain is not
+installed. It judges test 5 only, which imports nothing and so needs nothing of Nashi's: the test
+must build and pass, and must fail when its expected file or its sources are changed. So
+`5-combine-piece/expected.txt` is the output of a real build. The expected files of tests 1-4 are
+predictions, written from the sources, until Nashi's toolchain is built, and what the runner says
+of those four tests with the official toolchain is not judged. The whole runner with Nashi's
+toolchain is not part of `make check` until that toolchain exists.
