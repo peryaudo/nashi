@@ -95,23 +95,11 @@ kill the `nashi-supervisor` window.
   passed on main before the cycle and after each merge. Queued: `M2/check-during-build`,
   `M2/target-availability`.
 
-- 2026-11-25 (cycle 18, about 5 hours): three `task-loop` runs, three units merged with one
-  reviewer each (21 findings, 6 must-fix, all fixed): `M2/toolchain-build-stock` (8, 2;
-  `toolchain/build`, and the real build: swiftc and the standard library of Swift 6.4.3 from the
-  pinned checkout in 1 h 22 min, 7.4 GiB, hello-world runs), `M2/objc4-license-files` (10, 4;
-  per-file license list for objc4), `M3/combine-target` (3, 0; an empty `Combine` target that
-  probes can import; its first run came back lost, uncommitted, because the other run's
-  uncommitted file failed `make check` in the shared shard; the second run committed and
-  merged). `make check` passed on main before the cycle and after all merges, once the
-  supervisor had reworded a quoted license marker in a log line it appended. Queued: the
-  Combine trial areas (`Combine/Protocols`, `Combine/Sink`, `Combine/Subjects`).
+- 2026-11-25 (cycle 18, about 5 hours): three `task-loop` runs, three units merged (21 findings,
+  6 must-fix, all fixed): `M2/toolchain-build-stock` (swiftc and the standard library of Swift
+  6.4.3 built from the pinned checkout in 1 h 22 min), `M2/objc4-license-files`,
+  `M3/combine-target`.
 
-- 2026-11-25 (cycle 17, about 4 hours): the M2 trial run. One `task-loop` run, three units merged
-  with one reviewer each (25 findings, 7 must-fix, all fixed): `M2/toolchain-pins` (7, 1; 44
-  repositories of the Swift 6.4.3 release pinned, `toolchain/fetch` with `--check`),
-  `M2/objc4-vendor` (9, 2; objc4-951.7 unmodified, APSL isolation in `tools/license-check`),
-  `M2/acceptance-tests` (9, 4; sources of tests 1-5 and `toolchain/acceptance/run`). `make check`
-  passed on main before the cycle and in the merge queue for each unit; after the merges it
-  failed once on the supervisor's own log lines (quoted license markers, reworded) and then passed. Queued:
-  `M2/acceptance-in-check`, `M2/objc4-license-files` (ADR-0024: the LLVM headers inside objc4).
-  State files pruned (PROMPT_AMENDMENTS item 25).
+- 2026-11-25 (cycle 17, about 4 hours): the M2 trial run, three units merged (25 findings, 7
+  must-fix, all fixed): `M2/toolchain-pins`, `M2/objc4-vendor` (objc4-951.7 unmodified, APSL
+  isolated), `M2/acceptance-tests`.
