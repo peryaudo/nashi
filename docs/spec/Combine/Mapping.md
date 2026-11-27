@@ -11,9 +11,11 @@ public probe that asks the oracle. Probe names are relative to
 `conformance/probes/Combine/Mapping/`; holdout probes are counted but never named here (RULEBOOK
 R56).
 
-The oracle has not run yet. No statement below rests on an observation; every Unspecified item
-is open until the golden of the probe it names exists. Every body of this area under
-`Sources/Combine/` is `nashiUnimplemented`.
+The oracle has run: 418 of the 420 public probes have a golden. `scan_state_per_subscriber`
+and `try_scan_state_per_subscriber` were quarantined (their runs did not agree) and settle
+nothing. The answer to each Unspecified item is stated under "Answers from the oracle run",
+with the public probe whose golden shows it; the implementation under `Sources/Combine/`
+follows those answers.
 
 ## Sources
 
@@ -86,7 +88,7 @@ To be lifted into `DECISIONS.md` by the supervisor; a unit does not edit that fi
   the extension; the entry carries both in `where`.
 - The page of `Publishers.Scan.nextPartialResult` calls the closure error-throwing, and its
   declaration does not throw. The declaration is followed; `compile_Scan_nextPartialResult`
-  shows on the Mac which is right.
+  built on the Mac with the non-throwing type, so the declaration is right.
 
 ## Documented behavior
 
@@ -171,8 +173,9 @@ back, and from a subscriber written in the probe, which logs every call. The inp
 so that the open answers differ in the log: a request that is passed on, replaced, or dropped
 shows as a line of the upstream's subscription or its absence; an order of closure and delivery
 shows as the order of two lines; an order of arguments shows in a concatenation or a
-subtraction. Each item names the public probe whose golden will settle it; "and a holdout
-probe" marks the items whose probe has a sibling in the holdout.
+subtraction. Each item names the public probe whose golden settles it; "and a holdout
+probe" marks the items whose probe has a sibling in the holdout. The answers are under "Answers
+from the oracle run" below.
 
 The pages say what values come out, and that the `try` forms fail with the error thrown.
 Everything about demand, cancellation, what is subscribed to the upstream, the subscriptions,
@@ -964,6 +967,98 @@ Documented statements the probes also test, because the simulator decides where 
 `replace_nil_values` record what is delivered); the example of [scan] cannot show whether the
 initial result is published (`scan_initial_result_not_first`, `scan_values`).
 
+## Answers from the oracle run
+
+Each answer names the public probe whose golden shows it. `<op>` stands for the probe prefix of
+an operator: `map`, `map_key_path`, `map_key_path2`, `map_key_path3`, `map_error`, `replace_nil`,
+`scan`, `set_failure_type` (the forwarding operators), and `try_map`, `try_scan` (the throwing
+ones).
+
+The forwarding operators (`map` with a closure or with key paths, `mapError`, `replaceNil`,
+`scan`, `setFailureType`)
+- Subscribe an object of their own to the upstream (`<op>_inner_identity`: not the downstream
+  subscriber). Its text and playground description are `Map` (also for `replaceNil`),
+  `ValueForKey` (one key path), `ValueForKeys` (two and three), `MapError`, `Scan`, and
+  `SetFailureType` (`<op>_inner_identity`, `<op>_inner_playground`); it is
+  `CustomStringConvertible`, `CustomReflectable`, and `CustomPlaygroundDisplayConvertible`, and
+  not a `Subscription` (`<op>_inner_describable`). Its mirror has no display style and the
+  children `keyPath`; `keyPath0`, `keyPath1`; `keyPath0`, `keyPath1`, `keyPath2`;
+  `downstream`, `result` for `scan`; none for the others (`<op>_inner_mirror`).
+- Hand the upstream's subscription to the downstream unchanged (`<op>_subscription_identity`:
+  the probe's own `Link`, with no mirror or playground description of its own,
+  `<op>_subscription_describable`, `<op>_subscription_mirror`, `<op>_subscription_playground`).
+  So every request goes upstream as made (`<op>_demand_in_steps`), both cancels and a request
+  after them reach the upstream (`<op>_cancel_twice`), and a second subscription is passed on
+  to the subscriber, which requests from it (`<op>_second_subscription`).
+- Hand the subscriber nothing before the upstream hands over a subscription, and deliver an
+  element sent before that all the same (`<op>_late_subscription`).
+- Run the closure for an element, then deliver its result, and hand the subscriber's returned
+  demand back to the upstream unchanged (`<op>_values`, `<op>_returned_demand`); deliver
+  elements sent without demand (`<op>_value_without_demand`) and over a sequence publisher only
+  what was requested (`<op>_sequence_demand`).
+- Pass on every completion and every element, also after a completion, a failure, or a cancel
+  (`<op>_after_completion`, `<op>_upstream_failure`, `<op>_cancel`); a completion without
+  elements runs no closure (`<op>_empty`).
+- Keep the subscriber after a cancel and after a completion while the upstream holds what was
+  subscribed (`<op>_releases_on_cancel`, `<op>_releases_on_finish`).
+- Run no closure and subscribe to nothing before a subscriber arrives, and hold the upstream and
+  the closure or key paths given (`<op>_stored`); run the closure once per subscriber for each
+  element of a subject (`<op>_subject_two_sinks`).
+- `mapError` runs its closure only for a failure, once per subscriber
+  (`map_error_closure_only_on_failure`), and the closure never runs for elements
+  (`map_error_subject_two_sinks`).
+- The key paths are read in the order given (`map_key_paths_read_order`).
+- `replaceNil` of an optional of an optional replaces only the outer `nil`
+  (`replace_nil_nested_optional`), and publishes the wrapped type (`replace_nil_output_type`,
+  against the page's example).
+- `scan` does not publish its initial result (`scan_initial_result_not_first`), keeps one result
+  per subscriber, and goes on from it after a cancel or completion (`scan_subject_two_sinks`,
+  `scan_cancel`, `scan_after_completion`); `initialResult` stays what was given
+  (`prop_Scan_initialResult_after_element`).
+
+The throwing operators (`tryMap`, `tryScan`)
+- Subscribe an object of their own that is also the subscription the subscriber receives
+  (`<op>_inner_identity`, `<op>_subscription_identity`, `<op>_inner_describable`); its text and
+  playground description are `TryMap` and `TryScan`; its mirror has no display style, no
+  children for `tryMap`, and the children `downstream`, `status`, `result` for `tryScan`
+  (`<op>_inner_mirror`, `<op>_subscription_mirror`, `<op>_inner_playground`,
+  `<op>_subscription_playground`, `<op>_subscription_describable`).
+- Pass requests upstream as made (`<op>_demand_in_steps`) and the returned demand back
+  (`<op>_returned_demand`). The first cancel reaches the upstream; a second cancel and a request
+  after it do not (`<op>_cancel_twice`).
+- Cancel a second subscription the upstream hands over (`<op>_second_subscription`).
+- When the closure throws: cancel the upstream, then fail the subscriber with the error thrown,
+  and hand back no demand (`<op>_values`); a request and a cancel afterwards reach nothing
+  (`<op>_throws_then_request`); over a sequence publisher the failure ends the delivery
+  (`<op>_sequence_demand`).
+- After a throw or a cancel, pass on no further completion, but still run the closure for an
+  element sent and deliver its result (`<op>_values`, `<op>_cancel`, `<op>_upstream_failure`);
+  a second throw fails the subscriber again without a second cancel
+  (`fusion_try_map_try_map_boundary`). After a completion of the upstream, `tryMap` passes on no
+  second completion (`try_map_after_completion`), while `tryScan` passes on a second finish
+  (`try_scan_after_completion`).
+- A failure of the upstream arrives unchanged (`try_map_upstream_error_identity`).
+- The remaining answers are those of the forwarding operators: `<op>_late_subscription`,
+  `<op>_value_without_demand`, `<op>_empty`, `<op>_releases_on_cancel`,
+  `<op>_releases_on_finish`, `<op>_stored`, `<op>_subject_two_sinks`, `<op>_no_throw`.
+- `tryScan` keeps the result from before a throw for the elements after it
+  (`try_scan_values`), and a subscriber that arrives later starts from the initial result
+  (`try_scan_after_throw_new_subscriber`).
+
+Fused overloads, initializers, and properties
+- `Map.map`, `Map.tryMap`, `TryMap.map`, and `TryMap.tryMap` return one publisher over the same
+  upstream whose transform runs the first closure and then the second; one object is
+  subscribed to the upstream (`fusion_*_values`, `fusion_*_stored`, `fusion_*_boundary`).
+  `SetFailureType.setFailureType(to:)` returns a `SetFailureType` over the same upstream
+  (`fusion_set_failure_type_*`).
+- A publisher made with an initializer behaves as the one the operator returns and does nothing
+  at the call (`*_init_same_as_operator`, `*_init_boundary`, `*_init_values`); both
+  initializers of `MapError` store the closure as `transform` (`prop_MapError_transform_from_inits`).
+- The properties hold what was given; calling `transform` or `nextPartialResult` runs the closure
+  given each time and changes nothing stored (`prop_*`).
+- `==` of `SetFailureType` compares the upstreams only, also between the operator, the
+  initializer, and two uses of the operator (`set_failure_type_equal_operator_and_init`).
+
 ## Not probed
 
 No golden will decide the cases below. Each names the inputs that would settle it (RULEBOOK
@@ -1008,8 +1103,18 @@ R62).
   fused publisher in place of the plain one.
 - Whether `==` of `SetFailureType` calls `==` of the upstream once or more. Settled by an
   upstream whose `==` counts its calls.
-- A probe above that ends the process on the Mac gets no golden (PROMPT.md §7.2) and is
-  discarded in step 5; its item then moves here.
+- What `tryMap` and `tryScan` do with a completion, a cancel, or a request before the upstream
+  hands over a subscription, and with a subscription handed over after a throw, a completion,
+  or a cancel; and what `tryScan` passes upstream for a request or a cancel after a completion.
+  The implementation takes the least: a cancel ends it as after a subscription, a completion as
+  `_after_completion` shows, a request before a subscription is dropped, and a subscription
+  after the end is cancelled. Settled by
+  the logging publisher made not to hand over its subscription, each of those calls, and then
+  `source.subscription?(source.link)` with the log.
+- Whether a second subscriber of `scan` or `tryScan` that arrives after elements were sent starts
+  from the initial result: `scan_state_per_subscriber` and `try_scan_state_per_subscriber` were
+  quarantined. The implementation keeps one result per subscriber, as `scan_subject_two_sinks`
+  and `try_scan_after_throw_new_subscriber` show.
 
 ## Probes
 
@@ -1056,16 +1161,15 @@ R62).
 
 The files show the pairing: each holdout header ends with the name of its public sibling.
 
-`make conform FILTER=Combine/Mapping` compares the public probes on Linux with their goldens
-once the oracle has written them.
+`make conform FILTER=Combine/Mapping` compares the public probes on Linux with their goldens.
 
 ## Declarations
 
 `Sources/Combine/PublishersMap.swift` declares `Map`, `TryMap`, their four overloads, and the
-operators `map(_:)` with a closure, `tryMap(_:)`, and `replaceNil(with:)`;
-`Sources/Combine/PublishersMapError.swift` `MapError` and `mapError(_:)`;
+operators `map(_:)` with a closure, `tryMap(_:)`, and `replaceNil(with:)`, and the two internal
+subscribers the operators of this area subscribe to their upstream (one that forwards, one for a
+closure that throws); `Sources/Combine/PublishersMapError.swift` `MapError` and `mapError(_:)`;
 `Sources/Combine/PublishersMapKeyPath.swift` the three key-path publishers and the three
 key-path forms of `map`; `Sources/Combine/PublishersScan.swift` `Scan`, `TryScan`, `scan(_:_:)`,
-and `tryScan(_:_:)`; `Sources/Combine/PublishersSetFailureType.swift` `SetFailureType`, its
-overload and `==`, and `setFailureType(to:)`. Every body is `nashiUnimplemented` with the name
-of the member.
+`tryScan(_:_:)`, and the subscriber of `scan`; `Sources/Combine/PublishersSetFailureType.swift`
+`SetFailureType`, its overload and `==`, and `setFailureType(to:)`. Every member is implemented.
