@@ -108,6 +108,11 @@ static inline void *reallocf(void *ptr, size_t size) {
 extern "C" void *_Block_copy(const void *block) __attribute__((weak));
 extern "C" void _Block_release(const void *block) __attribute__((weak));
 
+// objc-blocks-elf.mm: the Blocks runtime in reach of a registering image
+// (its dlopen handle, or nullptr), and objc_retainBlock.
+extern void _objc_elf_blocks_image(void *handle);
+extern void *_objc_elf_block_copy(const void *block);
+
 // C11 Annex K's memset_s, which glibc lacks: a memset the compiler must
 // not remove. Returns nonzero without writing if the count exceeds the size.
 static inline int memset_s(void *s, size_t smax, int c, size_t n) {

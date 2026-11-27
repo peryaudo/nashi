@@ -19,7 +19,7 @@ ThirdParty/objc4/elf/build --clang <clang of the pinned toolchain> --out <direct
 makes `lib/libobjc.so.A` (with the link `lib/libobjc.so`), `lib/objcrt.o` and `include/` in the
 directory. `--debug` compiles the runtime's assertions and its lock-order checks in. The tests are
 `toolchain/tests/test_objc4.py` with the programs in `toolchain/tests/objc4/`; `make check` runs
-them against both builds.
+them against both builds, those of blocks with the Blocks runtime of the toolchain.
 
 A program or library with Objective-C in it is compiled with `-fobjc-runtime=ios-26.2` and linked
 with `objcrt.o` and `-lobjc`:
@@ -35,7 +35,8 @@ clang -target aarch64-nashi-linux-gnu -fuse-ld=lld a.o <dir>/lib/objcrt.o -L <di
 | --- | --- |
 | `objcrt.h`, `objcrt.c` | The registration of an image. `objcrt.o` is linked into every image that holds Objective-C metadata. It names the image's metadata sections by the `__start_`/`__stop_` symbols the linker defines for them and hands that table to the runtime from a constructor that runs before the image's other constructors. |
 | `objc-elf.h` | What the runtime's sources see in place of dyld, Mach-O and Darwin's libc: an image header, the section lookup, the image notifications, and the few libc functions glibc lacks. Written from what the runtime's own code uses; nothing is taken from dyld or from Darwin's libc. |
-| `objc-elf.mm` | The list of registered images and the lookups over it, the merging of an image's `objc_imageinfo` entries, the registration entry point (`_objc_elf_register_image`, which calls the runtime's `map_images` and `load_images` for the one image), the registration of the library's own image, the thread count, and the entry points of blocks as method implementations. |
+| `objc-elf.mm` | The list of registered images and the lookups over it, the merging of an image's `objc_imageinfo` entries, the registration entry point (`_objc_elf_register_image`, which looks for a Blocks runtime in reach of the image and calls the runtime's `map_images` and `load_images` for the one image), the registration of the library's own image, the thread count, and the entry points of blocks as method implementations. |
+| `objc-blocks-elf.mm` | Blocks as objects: the class `NSBlock`, the classes made of the areas of the Blocks runtime, and what the Blocks runtime calls back (see "Blocks" below). |
 | `objc-msg-arm64-elf.S` | `runtime/Messengers.subproj/objc-msg-arm64.s` rewritten for an ELF assembler, for the one configuration the port builds. Same instructions; named macro arguments, ELF relocations, symbol types and sizes, and DWARF call frame information in place of compact unwind entries. |
 | `objc-probes.h` | The dtrace probes as macros that do nothing (generated from `objc-probes.d` on Darwin). |
 | `include/` | `TargetConditionals.h`, `Availability.h`, `AvailabilityMacros.h` for the Nashi target, written for the port: the target presents itself as the iOS simulator, and availability annotations expand to nothing because the target ships its own runtime. |
@@ -91,8 +92,9 @@ All are conditional on `OBJC_ELF` (defined in `runtime/objc-config.h` for ELF on
 - `objc-errors.mm`: messages go to stderr; a fatal error ends in `abort()`; a fault, for which
   Darwin files a report, is logged.
 - `NSObject.mm`: `objc_retain`/`objc_release` are the C functions (no assembly fast path);
-  `swift_retain`/`swift_release` are looked up when first needed; `objc_retainBlock` needs a
-  Blocks runtime in the process.
+  `swift_retain`/`swift_release` are looked up when first needed; `objc_retainBlock` copies
+  with the Blocks runtime the port found (`_objc_elf_block_copy`) and aborts with a message when
+  the process has none.
 - `objc-opt.mm`: two functions the non-preoptimized branch lacked upstream.
 - `Threading/pthreads.h`: `objc_is_threaded()` from the thread count; a lock held by a thread of
   the parent is made anew in a forked child. `Threading/lockdebug.h`: two includes.
@@ -117,6 +119,74 @@ defines `__arm64__` for Darwin triples only; `TargetConditionals.h` defines it f
 The library needs glibc (2.38 or later as built here), `libstdc++` and `libgcc_s`. It has weak
 references to a Blocks runtime and loads without one.
 
+## Blocks (for ADR-0002)
+
+**The choice.** The Blocks runtime of a Nashi process is the one the Swift toolchain ships:
+`libBlocksRuntime.so`, built by `toolchain/build` from `src/BlocksRuntime` of the pinned
+swift-corelibs-libdispatch and installed beside the standard library (`lib/swift/linux/`). Apple's
+libclosure is not vendored. The reasons, by PROMPT.md §2.2 item 6:
+
+- One runtime in a process. The toolchain's `libdispatch.so` names `libBlocksRuntime.so` as a
+  dependency, so every process that loads Dispatch has that one. A libclosure beside it would
+  define the same symbols
+  (`_Block_copy`, `_NSConcreteStackBlock`, ...) a second time, and which blocks belonged to which
+  would depend on load order.
+- Nothing is added: no source in the repository, no further license, no port. The library is
+  Apple's official OSS under Apache-2.0 with the Swift runtime library exception, is built for
+  x86_64 and aarch64 by the toolchain's own build, needs only libc, and is maintained with the
+  toolchain. libclosure is written for Darwin and would have to be ported like objc4 was.
+- It has what an Objective-C runtime needs of a Blocks runtime: the areas it leaves empty for
+  the classes of blocks, `_Block_use_RR2` for the functions that retain and release captured
+  objects and destruct a block, and `_Block_tryRetain` and `_Block_isDeallocating` for weak
+  references.
+
+**What the port does with it** (`objc-blocks-elf.mm`). The library does not depend on the Blocks
+runtime. When an image registers, the port looks the Blocks runtime up by name, first in what the
+whole process sees and then in what that image and its dependencies see, so a runtime that arrives
+with a library loaded later, or loaded for itself alone, is found before code of that image runs.
+The first time one is in reach:
+
+- `_NSConcreteStackBlock`, `_NSConcreteMallocBlock` and `_NSConcreteGlobalBlock` become classes
+  (`objc_initializeClassPair`, the metaclasses in storage of this library), subclasses of
+  `NSBlock`, which this library defines below `NSObject`. A block is then an object: it can be
+  sent messages, kept in a variable of type `id`, passed to a method, referred to weakly, and
+  given associated objects.
+- `copy` is `_Block_copy`. For a block on the heap `retain` and `release` are `_Block_copy` and
+  `_Block_release`, so the count is the one the Blocks runtime keeps, whoever changes it
+  (`objc_retain`, a message, `Block_copy`). For a block on the stack or a global one they change
+  nothing and `retain` answers the block itself.
+- The Blocks runtime is given `objc_retain` and `objc_release` for captured objects and
+  `objc_destructInstance` for a block it frees (weak references are cleared, associated objects
+  released).
+
+Refused with a message and `abort()`: a second Blocks runtime in reach of a later image, a
+Blocks runtime that lacks one of the names above, an area that is not empty, a class already
+registered under the name of one of the three classes, and `objc_retainBlock` in a process
+without a Blocks runtime.
+
+A program with blocks is compiled with `-fblocks` and linked with the library:
+
+```
+clang -target aarch64-nashi-linux-gnu -fobjc-runtime=ios-26.2 -fblocks -I <dir>/include -c a.m
+clang -target aarch64-nashi-linux-gnu -fuse-ld=lld a.o <dir>/lib/objcrt.o -L <dir>/lib -lobjc \
+      <toolchain>/lib/swift/linux/libBlocksRuntime.so
+```
+
+Open:
+
+- **The names of the three classes** are those of the areas, which is what the Blocks runtime's
+  source calls them. What `NSStringFromClass` answers for a block of each kind on iOS has not
+  been observed; a probe that records it for a global block, a block that captures, and a copy
+  settles the names.
+- **The other areas** (`_NSConcreteAutoBlock`, `_NSConcreteFinalizingBlock`,
+  `_NSConcreteWeakBlockVariable`) are for garbage collection, which the Blocks runtime never
+  turns on here; they stay empty.
+- **The count of a block** is the Blocks runtime's: 15 bits, and a block that reaches 32767
+  references stays there and is never freed.
+- **`Block.h`** is not among the headers `build` installs; it comes with the toolchain
+  (`lib/swift/Block/Block.h` of an installed toolchain). Putting `-fblocks`, the header and the
+  library on the driver's lines belongs with the link line below.
+
 ## Not ported, and open (for ADR-0002)
 
 The means of realization is the first of PROMPT.md §6.1: the objc4 sources themselves, with image
@@ -124,7 +194,8 @@ registration and section scanning written anew for ELF. No switch under §6.2 wa
 
 - **x86_64.** There is no ELF messenger for it; `build` refuses the machine with status 2.
   `objc-msg-x86_64.s` has to be rewritten as `objc-msg-arm64.s` was, and could not be run here.
-- **Blocks as method implementations.** `imp_implementationWithBlock` aborts with a message:
+- **Blocks as method implementations.** With blocks as objects (above) this is still missing.
+  `imp_implementationWithBlock` aborts with a message:
   upstream builds its trampolines by remapping pages with Mach calls. `imp_getBlock` and
   `imp_removeBlock` answer that no IMP was made from a block, which is true.
 - **Old method caches under threads.** Darwin frees a replaced cache once no thread's program
@@ -132,9 +203,6 @@ registration and section scanning written anew for ELF. No switch under §6.2 wa
   the port frees them only while the process has a single thread, and keeps them otherwise. The
   memory kept is bounded by what the caches grew through, but is not returned in a process that
   stays multithreaded. Restartable sequences (`rseq`) are the Linux facility that could close this.
-- **Blocks runtime.** Which one the process uses is the decision of `M2/blocks-runtime`; the
-  runtime calls `_Block_copy` through a weak reference and aborts with a message if a block must
-  be copied and there is none.
 - **The link line.** `objcrt.o` and `-fobjc-runtime=ios-<version>` are given by hand; making the
   driver of the Nashi target add them, and making swiftc emit its Objective-C metadata into the
   same sections, belongs to `M2/objc-metadata-elf`.

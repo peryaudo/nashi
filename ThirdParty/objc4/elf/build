@@ -72,6 +72,7 @@ SOURCES = (
     "runtime/objc-runtime.mm", "runtime/objc-sel.mm", "runtime/objc-sync.mm", "runtime/objc-typeencoding.mm",
     "runtime/objc-weak.mm", "runtime/objc-zalloc.mm", "runtime/objc-magicsel.m",
     "elf/objc-msg-arm64-elf.S",
+    "elf/objc-blocks-elf.mm",
     "elf/objc-elf.mm",
 )
 ARCHITECTURES = ("aarch64",)
