@@ -7,13 +7,11 @@ Last updated: 2026-11-27 (cycle 25)
 
 ## In progress
 
-- Cycle 25 has two `task-loop` runs in flight in `shard-0` (2026-11-27):
-  `M2/stdlib-objc-interop` (run `wf_c8124c46-614`, since 19:06 UTC) and
-  `M2/conform-build-memory` (run `wf_cf150a2c-287`, since 21:30 UTC). If this file still says
-  so when a cycle starts, that cycle ended without its marker: look at
-  `harness/state/merge-log.jsonl` and at `.worktrees/shard-0/.harness/long/` for a merge
-  still running before launching anything, and take the findings of a unit that merged from
-  `journal.jsonl` of its run under
+- Cycle 25 has one `task-loop` run in flight in `shard-0`: `M2/conform-build-memory` (run
+  `wf_cf150a2c-287`, since 21:30 UTC on 2026-11-27). If this file still says so when a cycle
+  starts, that cycle ended without its marker: look in `harness/state/merge-log.jsonl` and
+  `.worktrees/shard-0/.harness/long/` for a merge still running, and take a merged unit's
+  findings from `journal.jsonl` of its run under
   `~/.claude/projects/-home-tetsui-guest-nashi/<session>/subagents/workflows/`.
 - No area is launched before `M2/conform-build-memory` has merged (ADR-0029): the build of
   the probe stage meets the 8 GiB of `harness/limited`, a compiler process is killed, and the
@@ -21,11 +19,12 @@ Last updated: 2026-11-27 (cycle 25)
   (not counted, reverted in the shard); its 893 goldens are in the oracle cache, so the next
   run's oracle step takes minutes.
 - The 20 target-app clones (1.9 GB, gitignored) exist only under `shard-0/apps/`.
-- M2 toolchain: the patched compiler is built with ten patches in `toolchain/patches/swift/`
-  (the triple `<arch>-nashi-linux-gnu`; `toolchain/README.md`). clang and swiftc emit
-  Apple-format ObjC metadata for the target and the drivers link `objcrt.o` and `-lobjc`
-  themselves (clang through a configuration file per triple). No standard library for the
-  target yet (`M2/stdlib-objc-interop`, in flight). Do not start two jobs of
+- M2 toolchain: the patched compiler is built with sixteen patches in
+  `toolchain/patches/swift/` (the triple `<arch>-nashi-linux-gnu`; `toolchain/README.md`).
+  clang and swiftc emit Apple-format ObjC metadata and link `objcrt.o` and `-lobjc`
+  themselves. `toolchain/build` builds the core standard library of the target with ObjC
+  interop against the ported runtime (`M2/stdlib-objc-interop`, merged in cycle 25); the
+  other library modules are queued as `M2/stdlib-overlays`. Do not start two jobs of
   `toolchain/build` during one `make check`.
 - M2 runtime: objc4-951.7 is ported to ELF and glibc as `libobjc.so.A`
   (`ThirdParty/objc4/elf/`), aarch64 only; blocks are objects over the toolchain's
@@ -57,9 +56,7 @@ Last updated: 2026-11-27 (cycle 25)
    item 22(c)). An `area-loop` run that returns `waiting-for-oracle` leaves its job in
    `oracle/queue/`: wait until the daemon has emptied the queue, then launch a fresh run. A
    run cut off by a usage limit is `lost`: resume it with `resumeFromRunId` after the reset.
-   Reading a workflow result: the task output file is JSON with the items under `result`; a
-   shell command that names a judge output file together with a write or a pipe into an
-   interpreter is rejected by the hook, so read those files in a command of their own. When
+   The task output file of a workflow is JSON with the items under `result`. When
    `tools/state-budget` names `docs/known-gaps.md`, a long entry of open findings is cut to
    its main points with a pointer to the unit's lines in `harness/review-findings.jsonl`
    (ADR-0025). Not queued yet: the Combine fuzzer (section 7.7), the Foundation integration
@@ -67,9 +64,9 @@ Last updated: 2026-11-27 (cycle 25)
 
 ## How to resume
 
-Inside tmux, from the repository root: `tmux new-window -d -n nashi-supervisor harness/supervisor`.
+In tmux, at the repository root: `tmux new-window -d -n nashi-supervisor harness/supervisor`.
 The loop starts cycle N+1 in a new window `nashi-cycle-<N+1>`. The per-cycle procedure is `harness/CYCLE.md`.
-To stop cleanly, set `STOP_AFTER_MILESTONE` or `STOP_AFTER_DAYS` in `~/.nashi.env`; to stop at once,
+To stop, set `STOP_AFTER_MILESTONE` or `STOP_AFTER_DAYS` in `~/.nashi.env`; to stop at once,
 kill the `nashi-supervisor` window.
 
 ## Recently completed
