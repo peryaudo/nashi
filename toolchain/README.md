@@ -11,10 +11,12 @@ tree of the fork are never in git and never inside a worktree. They lie in `$NAS
 | `PINS.json` | Every source repository of that release, with URL, tag and commit. |
 | `fetch` | Checks the pinned repositories out, and verifies a checkout. |
 | `patches/<repository>/` | The patch series of the fork: `git format-patch` files, applied in order by `build`. |
-| `build` | Applies the series to a copy of the checkout and builds swiftc and the standard library from it, as a background job; keeps the compiler of the last job that ended with status 0. |
+| `build` | Applies the series to a copy of the checkout and builds swiftc and the standard library from it, as a background job; installs `objcrt.o` and sets clang up for the target; keeps the compilers of the last job that ended with status 0. |
 | `tests/test_fetch.py` | Tests of `fetch` and `PINS.json`; `make check` runs them. |
-| `tests/test_build.py` | Tests of `build`, with a stand-in for the compiler build; `make check` runs them, and through this file `tests/test_target.py`. |
+| `tests/test_build.py` | Tests of `build`, with stand-ins for the compiler build and the runtime build; `make check` runs them, and through this file the three below. |
 | `tests/test_target.py` | Tests of the target, with the compiler that `build` kept of the last good build; sources for them in `tests/target/`. |
+| `tests/test_objc4.py` | Tests of the Objective-C runtime of `ThirdParty/objc4`, built with the clang of the build tree; sources in `tests/objc4/`. |
+| `tests/test_objc_metadata.py` | Tests of the Objective-C metadata swiftc and clang emit for the target and of how an image registers it, with the compilers `build` kept; sources in `tests/objc_metadata/`. |
 
 ## The pins
 
@@ -84,6 +86,10 @@ plain Linux in one function, `swift::tripleIsNashi`, and what depends on that is
 | 0003 | Objective-C interop is on by default, as it is for Darwin (`_runtime(_ObjC)` is true); `-disable-objc-interop` still turns it off. |
 | 0004 | The availability platform is iOS: `@available(iOS ...)` and `#available(iOS ...)` are checked as for an iOS triple, with `anyAppleOS` and, under `-application-extension`, `iOSApplicationExtension`. The deployment version is what an iOS triple with the OS version of the triple deploys to (`<arch>-nashi-linux17.0-gnu`: 17.0), and 26.2 without a version or with major version 0. |
 | 0005 | `#if targetEnvironment(simulator)` is true. |
+| 0006 | The symbols of an `@objc` class are `OBJC_CLASS_$_<name>` and `OBJC_METACLASS_$_<name>`, as clang names them for ELF, in the list the compiler checks its own output against. |
+| 0007 | The clang that imports headers compiles for the Objective-C runtime Nashi ships, `-fobjc-runtime=ios-<version>` with the default version of patch 0004, whatever version the triple carries; `-Xcc -fobjc-runtime=` still names another. |
+| 0008 | The driver links `objcrt.o` into every executable and shared library, from `<resource-dir>/nashi/<arch>/` beside `swiftrt.o`, with `-lobjc` behind the inputs, unless `-nostartfiles` is given, and always passes `-z nostart-stop-gc` to the linker. |
+| 0009 | The driver passes `--no-default-config` to the clang that links: its link line is complete, and clang's configuration file for the target (below) would add `objcrt.o` a second time. |
 
 Every other triple keeps what it had, among them `<arch>-unknown-linux-gnu`,
 `<arch>-unknown-linux17.0-gnu`, `<arch>-nashi-linux-musl` and `<arch>-nashi-linux-android`. The
@@ -134,9 +140,10 @@ every deployment version. At the default version the two differ only for feature
 runtime newer than the one iOS 26.2 ships, for which iOS asks a guard and the target does not.
 
 Not part of the target yet, and left to the backlog items that follow: a standard library built
-for it (nothing lies in `lib/swift/nashi`, so a source that needs the standard library does not
-compile for the target yet), the Objective-C metadata the compiler emits for ELF, `canImport(UIKit)`
-(true once a module of that name is on the search path), and linking. Of availability, what is
+for it (of the target, `lib/swift/nashi` holds `objcrt.o` alone, so a source that needs the standard
+library does not compile for the target yet), a Swift runtime (`swiftrt.o`, `libswiftCore.so`) and
+the Objective-C runtime's library in the resource directory, so that a link needs no `-L`, and
+`canImport(UIKit)` (true once a module of that name is on the search path). Of availability, what is
 tested is the compile-time half. With the platform the compiler also emits a reference to a
 declaration of another module that is introduced after the deployment version as a weak one
 (`extern_weak`), as on iOS; no test covers that, and whether the ELF linker and loader treat
@@ -175,6 +182,64 @@ and for the Nashi triple, and compares the two outputs as text; the same expecta
 another version, for macOS and for plain Linux, which reports nothing for the file. The other
 tests of availability (the default version, the version in the triple, modules, the runtime
 features) state the diagnostics of iOS in the test and run both triples as well.
+
+### Objective-C on the target
+
+The Objective-C runtime of the target is the port of objc4 in `ThirdParty/objc4` (its
+`elf/README.md`). Both compilers emit for it the metadata of Apple's non-fragile runtime, into
+the ELF sections `ThirdParty/objc4/elf/objcrt.h` lists, and an image hands those sections to the
+runtime from `objcrt.o`, an object of the runtime that is linked into the image once.
+
+- **swiftc** does so by patches 0006 to 0009. Its driver looks for `objcrt.o` in
+  `<resource-dir>/nashi/<arch>/`, and `build` installs it there: a job that built the compiler
+  builds the runtime with the built clang (`ThirdParty/objc4/elf/build`, into
+  `$NASHI_TOOLCHAIN_DIR/build/nashi-objc4`) and copies its `lib/objcrt.o` to
+  `lib/swift/nashi/<arch>/objcrt.o` of the build tree of swift, from where it goes into the kept
+  copy. A job whose runtime build fails ends with status 1. The object is built for the
+  architecture of the machine alone, and the port has a messenger for aarch64 alone, so on
+  x86_64 no job ends with status 0 until the port has one.
+- **clang** is built unpatched. For it the triple is a Linux triple: alone it emits the
+  metadata of the GNU runtime and links no `objcrt.o`. What it needs is a configuration file,
+  `<triple>.cfg` in the directory of its executable, which it reads for `-target <triple>`
+  (also when the triple carries a version). `build` writes one per triple beside the clang of
+  the kept copy:
+
+  ```
+  -fobjc-runtime=ios-<version>                     # the version of oracle/ORACLE_ENV.json
+  $<CFGDIR>/../lib/swift/nashi/<arch>/objcrt.o     # the three `$` lines: at a link only, behind the inputs,
+  $-lobjc                                          # and only for the architecture of the machine
+  $-Wl,-z,nostart-stop-gc
+  ```
+
+  The kept copy therefore holds, beside swiftc, the built clang and lld under their names and
+  clang's resource directory `lib/clang`, and `nashi-built.json` names that clang as `clang`
+  (`good_clang` in `build` reads and checks it). `clang -target <arch>-nashi-linux-gnu` of the
+  copy compiles Objective-C for the runtime and links an image that registers itself, with the
+  linker clang takes by default or with lld; the directory of `libobjc.so` is still named with
+  `-L`. swiftc finds that clang beside itself and links with it.
+
+What the configuration file cannot do: it has no conditions, so `-nostartfiles` does not take
+`objcrt.o` out of a link by clang (`--no-default-config` does, with the other lines), and a link
+line that names `objcrt.o` itself registers the image twice, which the runtime refuses. The
+triple is matched as written: `arm64-nashi-linux-gnu` has no file. The clang in the build tree
+(`build/nashi/llvm-linux-<arch>/bin/clang`) gets no file: every worktree builds the runtime's
+own library and the programs of `tests/test_objc4.py` with it, with link lines of their own,
+and the build tree is shared.
+
+For ADR-0002: clang gets a configuration file and no patch. A patch to clang's driver could
+honor `-nostartfiles`; it was not chosen because it costs a patched copy and a build tree of
+llvm-project of their own (upstream's build script takes only the directory of `swift` by
+another name, and LLVM is more than half of the build), while the file costs a copy of clang
+and lld in each kept copy (0.3 GiB) and one patch of five lines to swiftc's driver (0009).
+
+`tests/test_objc_metadata.py` holds both compilers to this: the sections and class symbols of an
+object file of each, for both architectures; the runtime clang plans to compile for, by triple;
+the link line of each driver; a program of classes of both compilers that are found with
+`objc_getClass` before `main`; a program compiled and linked by clang for the target alone, with
+the default linker and with lld collecting sections, and the same link without the
+configuration file, which registers nothing; and swiftc's driver linking with the clang beside
+it and no `-use-ld`. The test fails, and says to run `toolchain/build`, on a record that names
+no clang.
 
 ## The patch series
 
@@ -257,10 +322,12 @@ ended with status 0:
 
 - Such a job copies the compiler out of the tree, to `build/nashi-kept/<n>/`: the program under
   every name it has in `bin` (`swiftc`, `swift`, `swift-frontend`, ...) and `lib/swift` with its
-  links followed, so that the copy needs nothing of the tree. It compiles and runs the
+  links followed, so that the copy needs nothing of the tree; and with it the clang of the
+  target ("Objective-C on the target" above). It compiles and runs the
   hello-world with the copy, and then replaces `build/nashi-built.json` in one step. The record
-  (schema 1) holds `kept`, the `swiftc` of the copy; `sources`, the pinned commit and the series
-  it was built from; and `compiler`, where in the tree it was built.
+  (schema 1) holds `kept`, the `swiftc` of the copy; `clang`, the clang beside it; `sources`,
+  the pinned commit and the series it was built from; and `compiler`, where in the tree it was
+  built.
 - While a job runs, and after a job that failed, was stopped or was killed, the record and the
   copy are those of the last job that ended with status 0. `tests/test_target.py`, and so
   `make check` in every worktree, keeps judging with that compiler and gives the same answer as
@@ -268,7 +335,7 @@ ended with status 0:
   the change from failing to passing only when it has ended with status 0.
 - When there has never been such a job, there is no record, and the tests fail and say so.
 - A job that begins removes from `build/nashi-kept` everything but the copy the record names, so
-  the tree holds at most two copies (0.5 GiB each), and whoever took the path of a compiler from
+  the tree holds at most two copies (0.8 GiB each), and whoever took the path of a compiler from
   the record keeps that compiler until the job after the next one begins.
 - A record without `kept` is of the tool before it kept copies, when a job removed the record as
   it began; it stands for the compiler in the tree. The first job that begins on it keeps a copy
@@ -277,7 +344,7 @@ ended with status 0:
   1), the job ends there and builds nothing: the record and the compiler in the tree stay as
   they were, `make check` says what it said before, and the exit line names what to clear
   before `toolchain/build` is run again. What the job left of the copy is removed by the next
-  job as it begins.
+  job as it begins. The copy made so holds the compiler alone, and its record names no clang.
 - A record that names no compiler that is there, with which the tests fail already, is removed
   by the job that begins, which the log says.
 
@@ -315,11 +382,18 @@ copies the tree takes 8,928,485,376 bytes. The build after the change of patch 0
 deployment version (`Platform.h` again): one job of 2492 s (42 min), with other work on the
 machine; the tree takes 8,931,848,192 bytes.
 
+The build with nine patches, by the tool that sets clang up for the target: one job of 1896 s
+(32 min), 1022 steps for the compiler and the standard library again (the series is applied from
+the pinned commit, so every patched file is new), then the runtime (18 s when built alone) and
+the copy. A kept copy with the clang of the target takes 812,150,784 bytes: 187 MB more for
+clang, 106 MB for lld, 15 MB for clang's resource directory. With that copy and one of the tool
+before, the tree takes 9,249,374,208 bytes.
+
 The build tree of the unpatched build takes 7,917,219,840 bytes (7.4 GiB by `du`): 4.8 GiB for LLVM, 2.6 GiB for
 Swift, the rest for cmark. A kept copy of the compiler of the patched build takes 503,472,128
 bytes (0.24 GiB for `swift-frontend`, the rest for `lib/swift`), and the tree holds at most two.
-`TREE_BYTES` is the tree with two copies, rounded up to 10 GiB. `toolchain/fetch --check`
-still passes after the build: nothing is written into the checkout.
+`TREE_BYTES` is the tree with two copies that hold clang (9,542,471,680 bytes), rounded up to
+10 GiB. `toolchain/fetch --check` still passes after the build: nothing is written into the checkout.
 
 ### What the host must have
 
