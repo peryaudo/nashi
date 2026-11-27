@@ -7,6 +7,10 @@
   "fails": 0,
   "moved": 0
  },
+ "Combine/Sequence": {
+  "fails": 0,
+  "moved": 0
+ },
  "Combine/Sink": {
   "fails": 0,
   "moved": 0
@@ -188,6 +192,10 @@
   "moved": 0
  },
  "M2/judges-by-change": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M2/objc4-elf": {
   "fails": 0,
   "moved": 0
  },
