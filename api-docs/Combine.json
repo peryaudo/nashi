@@ -7154,6 +7154,1542 @@
       "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
       "area": "Combine/Sequence",
       "compileProbe": "Combine/Sequence/compile_conformances_Recording"
+    },
+    {
+      "name": "Publisher.map(_:)",
+      "kind": "method",
+      "declaration": "func map<T>(_ transform: @escaping (Self.Output) -> T) -> Publishers.Map<Self, T>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/map(_:)-99evh",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_Publisher_map"
+    },
+    {
+      "name": "Publisher.tryMap(_:)",
+      "kind": "method",
+      "declaration": "func tryMap<T>(_ transform: @escaping (Self.Output) throws -> T) -> Publishers.TryMap<Self, T>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/trymap(_:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_Publisher_try_map"
+    },
+    {
+      "name": "Publisher.mapError(_:)",
+      "kind": "method",
+      "declaration": "func mapError<E>(_ transform: @escaping (Self.Failure) -> E) -> Publishers.MapError<Self, E>",
+      "where": "E : Error",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/maperror(_:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_Publisher_map_error"
+    },
+    {
+      "name": "Publisher.replaceNil(with:)",
+      "kind": "method",
+      "declaration": "func replaceNil<T>(with output: T) -> Publishers.Map<Self, T>",
+      "where": "Self.Output == T?",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/replacenil(with:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_Publisher_replace_nil"
+    },
+    {
+      "name": "Publisher.scan(_:_:)",
+      "kind": "method",
+      "declaration": "func scan<T>(_ initialResult: T, _ nextPartialResult: @escaping (T, Self.Output) -> T) -> Publishers.Scan<Self, T>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/scan(_:_:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_Publisher_scan"
+    },
+    {
+      "name": "Publisher.tryScan(_:_:)",
+      "kind": "method",
+      "declaration": "func tryScan<T>(_ initialResult: T, _ nextPartialResult: @escaping (T, Self.Output) throws -> T) -> Publishers.TryScan<Self, T>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/tryscan(_:_:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_Publisher_try_scan"
+    },
+    {
+      "name": "Publisher.setFailureType(to:)",
+      "kind": "method",
+      "declaration": "func setFailureType<E>(to failureType: E.Type) -> Publishers.SetFailureType<Self, E>",
+      "where": "Self.Failure == Never, E : Error",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/setfailuretype(to:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_Publisher_set_failure_type"
+    },
+    {
+      "name": "Publisher.map(_:)",
+      "kind": "method",
+      "declaration": "func map<T>(_ keyPath: KeyPath<Self.Output, T>) -> Publishers.MapKeyPath<Self, T>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/map(_:)-6sm0a",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_Publisher_map_key_path"
+    },
+    {
+      "name": "Publisher.map(_:_:)",
+      "kind": "method",
+      "declaration": "func map<T0, T1>(_ keyPath0: KeyPath<Self.Output, T0>, _ keyPath1: KeyPath<Self.Output, T1>) -> Publishers.MapKeyPath2<Self, T0, T1>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/map(_:_:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_Publisher_map_key_path2"
+    },
+    {
+      "name": "Publisher.map(_:_:_:)",
+      "kind": "method",
+      "declaration": "func map<T0, T1, T2>(_ keyPath0: KeyPath<Self.Output, T0>, _ keyPath1: KeyPath<Self.Output, T1>, _ keyPath2: KeyPath<Self.Output, T2>) -> Publishers.MapKeyPath3<Self, T0, T1, T2>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/map(_:_:_:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_Publisher_map_key_path3"
+    },
+    {
+      "name": "Publishers.Map",
+      "kind": "struct",
+      "declaration": "struct Map<Upstream, Output> where Upstream : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/map",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_type_Map"
+    },
+    {
+      "name": "Publishers.Map:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Map : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/map",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_Map"
+    },
+    {
+      "name": "Publishers.Map.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/map/failure",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_Map"
+    },
+    {
+      "name": "Publishers.Map.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Output == S.Input, Upstream.Failure == S.Failure",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_Map"
+    },
+    {
+      "name": "Publishers.Map.init(upstream:transform:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream, transform: @escaping (Upstream.Output) -> Output)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/map/init(upstream:transform:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_Map_init"
+    },
+    {
+      "name": "Publishers.Map.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/map/upstream",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_Map_upstream"
+    },
+    {
+      "name": "Publishers.Map.transform",
+      "kind": "property",
+      "declaration": "let transform: (Upstream.Output) -> Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/map/transform",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_Map_transform"
+    },
+    {
+      "name": "Publishers.Map.map(_:)",
+      "kind": "method",
+      "declaration": "func map<T>(_ transform: @escaping (Output) -> T) -> Publishers.Map<Upstream, T>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/map/map(_:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_Map_map"
+    },
+    {
+      "name": "Publishers.Map.tryMap(_:)",
+      "kind": "method",
+      "declaration": "func tryMap<T>(_ transform: @escaping (Output) throws -> T) -> Publishers.TryMap<Upstream, T>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/map/trymap(_:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_Map_try_map"
+    },
+    {
+      "name": "Publishers.TryMap",
+      "kind": "struct",
+      "declaration": "struct TryMap<Upstream, Output> where Upstream : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/trymap",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_type_TryMap"
+    },
+    {
+      "name": "Publishers.TryMap:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.TryMap : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/trymap",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_TryMap"
+    },
+    {
+      "name": "Publishers.TryMap.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Error",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/trymap/failure",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_TryMap"
+    },
+    {
+      "name": "Publishers.TryMap.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Output == S.Input, S.Failure == any Error",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_TryMap"
+    },
+    {
+      "name": "Publishers.TryMap.init(upstream:transform:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream, transform: @escaping (Upstream.Output) throws -> Output)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/trymap/init(upstream:transform:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_TryMap_init"
+    },
+    {
+      "name": "Publishers.TryMap.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/trymap/upstream",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_TryMap_upstream"
+    },
+    {
+      "name": "Publishers.TryMap.transform",
+      "kind": "property",
+      "declaration": "let transform: (Upstream.Output) throws -> Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/trymap/transform",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_TryMap_transform"
+    },
+    {
+      "name": "Publishers.TryMap.map(_:)",
+      "kind": "method",
+      "declaration": "func map<T>(_ transform: @escaping (Output) -> T) -> Publishers.TryMap<Upstream, T>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/trymap/map(_:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_TryMap_map"
+    },
+    {
+      "name": "Publishers.TryMap.tryMap(_:)",
+      "kind": "method",
+      "declaration": "func tryMap<T>(_ transform: @escaping (Output) throws -> T) -> Publishers.TryMap<Upstream, T>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/trymap/trymap(_:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_TryMap_try_map"
+    },
+    {
+      "name": "Publishers.MapError",
+      "kind": "struct",
+      "declaration": "struct MapError<Upstream, Failure> where Upstream : Publisher, Failure : Error",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/maperror",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_type_MapError"
+    },
+    {
+      "name": "Publishers.MapError:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.MapError : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/maperror",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_MapError"
+    },
+    {
+      "name": "Publishers.MapError.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Upstream.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/maperror/output",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_MapError"
+    },
+    {
+      "name": "Publishers.MapError.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Failure == S.Failure, Upstream.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_MapError"
+    },
+    {
+      "name": "Publishers.MapError.init(upstream:_:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream, _ map: @escaping (Upstream.Failure) -> Failure)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/maperror/init(upstream:_:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_MapError_init_map"
+    },
+    {
+      "name": "Publishers.MapError.init(upstream:transform:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream, transform: @escaping (Upstream.Failure) -> Failure)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/maperror/init(upstream:transform:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_MapError_init_transform"
+    },
+    {
+      "name": "Publishers.MapError.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/maperror/upstream",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_MapError_upstream"
+    },
+    {
+      "name": "Publishers.MapError.transform",
+      "kind": "property",
+      "declaration": "let transform: (Upstream.Failure) -> Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/maperror/transform",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_MapError_transform"
+    },
+    {
+      "name": "Publishers.MapKeyPath",
+      "kind": "struct",
+      "declaration": "struct MapKeyPath<Upstream, Output> where Upstream : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mapkeypath",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_type_MapKeyPath"
+    },
+    {
+      "name": "Publishers.MapKeyPath:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.MapKeyPath : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mapkeypath",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_MapKeyPath"
+    },
+    {
+      "name": "Publishers.MapKeyPath.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mapkeypath/failure",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_MapKeyPath"
+    },
+    {
+      "name": "Publishers.MapKeyPath.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Output == S.Input, Upstream.Failure == S.Failure",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_MapKeyPath"
+    },
+    {
+      "name": "Publishers.MapKeyPath.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mapkeypath/upstream",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_MapKeyPath_upstream"
+    },
+    {
+      "name": "Publishers.MapKeyPath.keyPath",
+      "kind": "property",
+      "declaration": "let keyPath: KeyPath<Upstream.Output, Output>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mapkeypath/keypath",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_MapKeyPath_keyPath"
+    },
+    {
+      "name": "Publishers.MapKeyPath2",
+      "kind": "struct",
+      "declaration": "struct MapKeyPath2<Upstream, Output0, Output1> where Upstream : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mapkeypath2",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_type_MapKeyPath2"
+    },
+    {
+      "name": "Publishers.MapKeyPath2:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.MapKeyPath2 : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mapkeypath2",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_MapKeyPath2"
+    },
+    {
+      "name": "Publishers.MapKeyPath2.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = (Output0, Output1)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mapkeypath2/output",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_MapKeyPath2"
+    },
+    {
+      "name": "Publishers.MapKeyPath2.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mapkeypath2/failure",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_MapKeyPath2"
+    },
+    {
+      "name": "Publishers.MapKeyPath2.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Upstream.Failure == S.Failure, S.Input == (Output0, Output1)",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_MapKeyPath2"
+    },
+    {
+      "name": "Publishers.MapKeyPath2.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mapkeypath2/upstream",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_MapKeyPath2_upstream"
+    },
+    {
+      "name": "Publishers.MapKeyPath2.keyPath0",
+      "kind": "property",
+      "declaration": "let keyPath0: KeyPath<Upstream.Output, Output0>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mapkeypath2/keypath0",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_MapKeyPath2_keyPath0"
+    },
+    {
+      "name": "Publishers.MapKeyPath2.keyPath1",
+      "kind": "property",
+      "declaration": "let keyPath1: KeyPath<Upstream.Output, Output1>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mapkeypath2/keypath1",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_MapKeyPath2_keyPath1"
+    },
+    {
+      "name": "Publishers.MapKeyPath3",
+      "kind": "struct",
+      "declaration": "struct MapKeyPath3<Upstream, Output0, Output1, Output2> where Upstream : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mapkeypath3",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_type_MapKeyPath3"
+    },
+    {
+      "name": "Publishers.MapKeyPath3:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.MapKeyPath3 : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mapkeypath3",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_MapKeyPath3"
+    },
+    {
+      "name": "Publishers.MapKeyPath3.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = (Output0, Output1, Output2)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mapkeypath3/output",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_MapKeyPath3"
+    },
+    {
+      "name": "Publishers.MapKeyPath3.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mapkeypath3/failure",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_MapKeyPath3"
+    },
+    {
+      "name": "Publishers.MapKeyPath3.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Upstream.Failure == S.Failure, S.Input == (Output0, Output1, Output2)",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_MapKeyPath3"
+    },
+    {
+      "name": "Publishers.MapKeyPath3.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mapkeypath3/upstream",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_MapKeyPath3_upstream"
+    },
+    {
+      "name": "Publishers.MapKeyPath3.keyPath0",
+      "kind": "property",
+      "declaration": "let keyPath0: KeyPath<Upstream.Output, Output0>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mapkeypath3/keypath0",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_MapKeyPath3_keyPath0"
+    },
+    {
+      "name": "Publishers.MapKeyPath3.keyPath1",
+      "kind": "property",
+      "declaration": "let keyPath1: KeyPath<Upstream.Output, Output1>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mapkeypath3/keypath1",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_MapKeyPath3_keyPath1"
+    },
+    {
+      "name": "Publishers.MapKeyPath3.keyPath2",
+      "kind": "property",
+      "declaration": "let keyPath2: KeyPath<Upstream.Output, Output2>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mapkeypath3/keypath2",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_MapKeyPath3_keyPath2"
+    },
+    {
+      "name": "Publishers.Scan",
+      "kind": "struct",
+      "declaration": "struct Scan<Upstream, Output> where Upstream : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/scan",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_type_Scan"
+    },
+    {
+      "name": "Publishers.Scan:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Scan : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/scan",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_Scan"
+    },
+    {
+      "name": "Publishers.Scan.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/scan/failure",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_Scan"
+    },
+    {
+      "name": "Publishers.Scan.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Output == S.Input, Upstream.Failure == S.Failure",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_Scan"
+    },
+    {
+      "name": "Publishers.Scan.init(upstream:initialResult:nextPartialResult:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream, initialResult: Output, nextPartialResult: @escaping (Output, Upstream.Output) -> Output)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/scan/init(upstream:initialresult:nextpartialresult:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_Scan_init"
+    },
+    {
+      "name": "Publishers.Scan.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/scan/upstream",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_Scan_upstream"
+    },
+    {
+      "name": "Publishers.Scan.initialResult",
+      "kind": "property",
+      "declaration": "let initialResult: Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/scan/initialresult",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_Scan_initialResult"
+    },
+    {
+      "name": "Publishers.Scan.nextPartialResult",
+      "kind": "property",
+      "declaration": "let nextPartialResult: (Output, Upstream.Output) -> Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/scan/nextpartialresult",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_Scan_nextPartialResult"
+    },
+    {
+      "name": "Publishers.TryScan",
+      "kind": "struct",
+      "declaration": "struct TryScan<Upstream, Output> where Upstream : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/tryscan",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_type_TryScan"
+    },
+    {
+      "name": "Publishers.TryScan:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.TryScan : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/tryscan",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_TryScan"
+    },
+    {
+      "name": "Publishers.TryScan.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Error",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/tryscan/failure",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_TryScan"
+    },
+    {
+      "name": "Publishers.TryScan.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Output == S.Input, S.Failure == any Error",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_TryScan"
+    },
+    {
+      "name": "Publishers.TryScan.init(upstream:initialResult:nextPartialResult:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream, initialResult: Output, nextPartialResult: @escaping (Output, Upstream.Output) throws -> Output)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/tryscan/init(upstream:initialresult:nextpartialresult:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_TryScan_init"
+    },
+    {
+      "name": "Publishers.TryScan.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/tryscan/upstream",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_TryScan_upstream"
+    },
+    {
+      "name": "Publishers.TryScan.initialResult",
+      "kind": "property",
+      "declaration": "let initialResult: Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/tryscan/initialresult",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_TryScan_initialResult"
+    },
+    {
+      "name": "Publishers.TryScan.nextPartialResult",
+      "kind": "property",
+      "declaration": "let nextPartialResult: (Output, Upstream.Output) throws -> Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/tryscan/nextpartialresult",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_TryScan_nextPartialResult"
+    },
+    {
+      "name": "Publishers.SetFailureType",
+      "kind": "struct",
+      "declaration": "struct SetFailureType<Upstream, Failure> where Upstream : Publisher, Failure : Error, Upstream.Failure == Never",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/setfailuretype",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_type_SetFailureType"
+    },
+    {
+      "name": "Publishers.SetFailureType:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.SetFailureType : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/setfailuretype",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_SetFailureType"
+    },
+    {
+      "name": "Publishers.SetFailureType.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Upstream.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/setfailuretype/output",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_SetFailureType"
+    },
+    {
+      "name": "Publishers.SetFailureType.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Failure == S.Failure, Upstream.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_SetFailureType"
+    },
+    {
+      "name": "Publishers.SetFailureType:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Publishers.SetFailureType : Equatable",
+      "where": "Upstream : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/setfailuretype",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_conformances_SetFailureType"
+    },
+    {
+      "name": "Publishers.SetFailureType.init(upstream:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/setfailuretype/init(upstream:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_SetFailureType_init"
+    },
+    {
+      "name": "Publishers.SetFailureType.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/setfailuretype/upstream",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_SetFailureType_upstream"
+    },
+    {
+      "name": "Publishers.SetFailureType.setFailureType(to:)",
+      "kind": "method",
+      "declaration": "func setFailureType<E>(to failure: E.Type) -> Publishers.SetFailureType<Upstream, E>",
+      "where": "E : Error",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/setfailuretype/setfailuretype(to:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_SetFailureType_set_failure_type"
+    },
+    {
+      "name": "Publishers.SetFailureType.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Publishers.SetFailureType<Upstream, Failure>, rhs: Publishers.SetFailureType<Upstream, Failure>) -> Bool",
+      "where": "Upstream : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/setfailuretype/==(_:_:)",
+      "area": "Combine/Mapping",
+      "compileProbe": "Combine/Mapping/compile_SetFailureType_equal"
     }
   ]
 }
