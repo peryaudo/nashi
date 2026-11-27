@@ -1,17 +1,256 @@
-#!/usr/bin/env bash
+#!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-# Runs a command with memory, CPU, and process-count limits (PROMPT.md §4.5 resource isolation).
-# Usage: harness/limited <command> [args...]
-set -euo pipefail
-cores=$(nproc)
-mem_kb=$(awk '/MemTotal/ {print $2}' /proc/meminfo)
-mem_max="${NASHI_MEM_MAX:-$((mem_kb / 2))K}"
-cpu_quota="${NASHI_CPU_QUOTA:-$(( (cores > 1 ? cores - 1 : 1) * 100 ))%}"
-tasks_max="${NASHI_TASKS_MAX:-4096}"
-if systemd-run --user --scope -q -p MemoryMax=1G true 2>/dev/null; then
-  exec systemd-run --user --scope -q -p MemoryMax="$mem_max" -p MemorySwapMax=0 \
-    -p CPUQuota="$cpu_quota" -p TasksMax="$tasks_max" -- "$@"
-fi
-echo "harness/limited: cgroup scope unavailable; falling back to ulimit" >&2
-ulimit -v "$((mem_kb / 2))" -u "$tasks_max"
-exec "$@"
+"""Runs a command with memory, CPU, and process-count limits (PROMPT.md §4.5 resource isolation).
+
+Usage: harness/limited <command> [args...]
+       harness/limited --limits
+
+The limits, each with the variable that sets it:
+  NASHI_MEM_MAX    the memory of the command and everything it starts, in bytes or with one of
+                   K, M, G, T (powers of 1024); half of the machine's memory without it.
+  NASHI_CPU_QUOTA  the CPU time, as systemd's CPUQuota; one CPU less than the command sees (at
+                   least one) without it.
+  NASHI_TASKS_MAX  the number of tasks; 4096 without it.
+  NASHI_CPUS       the number of CPUs the command may run on; all of this process's without it.
+A file `.harness/limited/cpus` in the working directory, one positive integer and a newline,
+asks for at most that many CPUs for every command started there while it exists. The build
+daemon starts its builds in the worktree and passes no variable of the one who asked on, so this
+is how conformance/ProbeKit/Linux/runner.py asks for a build with fewer compile jobs at once. The
+smaller of the file and NASHI_CPUS holds. A file that is not that is an error: nothing is run.
+With fewer CPUs than there are, `swift build` and `swift test` are also given `--jobs <n>`,
+unless the command names a number of jobs itself: SwiftPM's build system runs as many compilers
+at once as the machine has CPUs, whatever CPUs it may run on.
+
+The command runs in a systemd scope of its own, as the process harness/limited was started as:
+its exit status, the signal that ends it, its session, and the files it was handed are the
+command's own. When it has ended and the kernel has killed a process of the scope because the
+memory limit was reached, one line on standard error says so, with the limit and the peak the
+scope reached (MEMORY_LINE below). A process of the scope that is no child of the command
+writes it, so it follows the command's end by a moment; whoever reads the command's standard
+error to its end has it. systemd for its part ends a scope in which the kernel has killed for
+memory, by SIGTERM to every process left in it, so the command seldom outlives such a kill by
+much. Otherwise nothing is added to what the command prints. The line, the
+request file, and `--limits` are stated in conformance/ProbeKit/Linux/README.md ("Builds that
+are ended"), where runner.py reads them; that file is the one statement of them (RULEBOOK R51).
+Where no scope can be made, the limits are those of ulimit and no such line is printed.
+
+`--limits` runs nothing and prints `{"cpus": <n>, "memory_max": <bytes>}`: what a command started
+here and now would get.
+
+Exit statuses of its own: 2 for a request or a limit that cannot be used, 126 and 127 for a
+command that cannot be run or found, as a shell gives them.
+"""
+import json
+import os
+import re
+import resource
+import select
+import signal
+import stat
+import subprocess
+import sys
+
+UNUSABLE = 2
+REQUEST = (".harness", "limited", "cpus")
+REQUEST_MAX = 16
+MEMORY_LINE = "harness/limited: the memory limit of %d bytes was reached and the kernel killed %d of the command's processes (memory.peak %s)"
+MAX_FD = 65536
+INSIDE = "--inside-the-scope"
+UNITS = {"": 1, "K": 1024, "M": 1024 ** 2, "G": 1024 ** 3, "T": 1024 ** 4}
+
+
+class Unusable(Exception):
+    pass
+
+
+def positive(text, what):
+    if not re.match(r"[1-9][0-9]{0,8}\Z", text):
+        raise Unusable("%s is %r, not a positive integer" % (what, text[:40]))
+    return int(text)
+
+
+def memory_max():
+    """The memory limit in bytes."""
+    given = os.environ.get("NASHI_MEM_MAX")
+    if given is None:
+        with open("/proc/meminfo") as f:
+            total = [line.split() for line in f if line.startswith("MemTotal:")]
+        if len(total) != 1 or len(total[0]) != 3 or total[0][2] != "kB" or not total[0][1].isdigit():
+            raise Unusable("/proc/meminfo does not give the machine's memory")
+        return int(total[0][1]) * 1024 // 2
+    match = re.match(r"([1-9][0-9]{0,17})([KMGT]?)\Z", given)
+    if not match:
+        raise Unusable("NASHI_MEM_MAX is %r, not a number of bytes or one with K, M, G, or T" % given[:40])
+    return int(match.group(1)) * UNITS[match.group(2)]
+
+
+def requested(directory):
+    """What the file of the working directory asks for, or None without one."""
+    path = os.path.join(directory, *REQUEST)
+    name = "/".join(REQUEST)
+    try:
+        mode = os.lstat(path).st_mode
+    except FileNotFoundError:
+        return None
+    except OSError as error:
+        raise Unusable("%s cannot be examined (%s); remove it" % (name, type(error).__name__))
+    if not stat.S_ISREG(mode):
+        raise Unusable("%s is not a regular file; remove it" % name)
+    try:
+        handle = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
+        with os.fdopen(handle, "rb") as f:
+            data = f.read(REQUEST_MAX + 1)
+    except OSError as error:
+        raise Unusable("%s cannot be read (%s); remove it" % (name, type(error).__name__))
+    if not data.endswith(b"\n") or len(data) > REQUEST_MAX:
+        raise Unusable("%s is not one positive integer and a newline; remove it" % name)
+    return positive(data[:-1].decode("ascii", "replace"), name)
+
+
+def cpus_allowed():
+    """The CPUs the command may run on: the first of this process's own."""
+    mine = sorted(os.sched_getaffinity(0))
+    wanted = [len(mine)]
+    if os.environ.get("NASHI_CPUS") is not None:
+        wanted.append(positive(os.environ["NASHI_CPUS"], "NASHI_CPUS"))
+    asked = requested(os.getcwd())
+    if asked is not None:
+        wanted.append(asked)
+    return mine[:min(wanted)], len(mine)
+
+
+def with_jobs(command, cpus, cores):
+    """The command, told how many jobs to run at once when fewer CPUs are given than there
+    are. SwiftPM's build system counts the CPUs of the machine, whatever CPUs the process may
+    run on (six compilers at once were seen on two CPUs), and takes another number only as
+    `--jobs`; `swift build` and `swift test` without one get it."""
+    if cpus < cores and os.path.basename(command[0]) == "swift" and command[1:2] in (["build"], ["test"]) \
+            and not any(argument == "--jobs" or argument.startswith(("-j", "--jobs=")) for argument in command[2:]):
+        return command[:2] + ["--jobs", "%d" % cpus] + command[2:]
+    return command
+
+
+def scope_available():
+    try:
+        return subprocess.run(["systemd-run", "--user", "--scope", "-q", "-p", "MemoryMax=1G", "true"],
+                              stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+    except OSError:
+        return False
+
+
+def outside(command):
+    memory = memory_max()
+    cpus, cores = cpus_allowed()
+    quota = os.environ.get("NASHI_CPU_QUOTA") or "%d%%" % (min(len(cpus), max(1, cores - 1)) * 100)
+    tasks = positive(os.environ.get("NASHI_TASKS_MAX", "4096"), "NASHI_TASKS_MAX")
+    if command == ["--limits"]:
+        print(json.dumps({"cpus": len(cpus), "memory_max": memory}, sort_keys=True))
+        return 0
+    if not command:
+        raise Unusable("usage: harness/limited <command> [args...]")
+    os.sched_setaffinity(0, cpus)
+    command = with_jobs(command, len(cpus), cores)
+    if scope_available():
+        os.execvp("systemd-run", ["systemd-run", "--user", "--scope", "-q", "-p", "MemoryMax=%d" % memory, "-p", "MemorySwapMax=0",
+                                  "-p", "CPUQuota=%s" % quota, "-p", "TasksMax=%d" % tasks, "--",
+                                  sys.executable, "-B", os.path.abspath(__file__), INSIDE, "%d" % memory] + command)
+    sys.stderr.write("harness/limited: cgroup scope unavailable; falling back to ulimit\n")
+    sys.stderr.flush()
+    for limit, value in ((resource.RLIMIT_AS, memory), (resource.RLIMIT_NPROC, tasks)):
+        hard = resource.getrlimit(limit)[1]
+        value = value if hard == resource.RLIM_INFINITY else min(value, hard)
+        resource.setrlimit(limit, (value, value))
+    run(command)
+
+
+def run(command):
+    """Becomes the command, or ends as a shell does when it cannot."""
+    try:
+        os.execvp(command[0], command)
+    except FileNotFoundError:
+        sys.stderr.write("harness/limited: %s: command not found\n" % command[0])
+        sys.exit(127)
+    except OSError as error:
+        sys.stderr.write("harness/limited: %s: cannot be run (%s)\n" % (command[0], error.strerror))
+        sys.exit(126)
+
+
+def scope_file(name):
+    """The text of a file of this process's cgroup, or None when it cannot be read."""
+    try:
+        with open("/proc/self/cgroup") as f:
+            groups = [line.rstrip("\n").split("::", 1)[1] for line in f if line.startswith("0::")]
+        with open(os.path.join("/sys/fs/cgroup", groups[0].lstrip("/"), name)) as f:
+            return f.read()
+    except (OSError, IndexError):
+        return None
+
+
+def oom_kills():
+    """How many processes of the scope the kernel has killed for its memory limit, or None."""
+    for line in (scope_file("memory.events") or "").splitlines():
+        words = line.split()
+        if len(words) == 2 and words[0] == "oom_kill" and words[1].isdigit():
+            return int(words[1])
+    return None
+
+
+def inside(limit, command):
+    """Inside the scope: leaves a watcher behind and becomes the command. The command keeps
+    this process, its session, its standard streams, and every file it was handed, as when
+    nothing watched. The watcher is no child of the command, which may wait for its children;
+    it waits for the command to end and then says what the scope's limit did."""
+    before = oom_kills()
+    try:
+        command_end = os.pidfd_open(os.getpid()) if before is not None else None
+    except (AttributeError, OSError):
+        command_end = None
+    if command_end is not None:
+        sys.stdout.flush()
+        sys.stderr.flush()
+        between = os.fork()
+        if between == 0:
+            try:
+                if os.fork() == 0:
+                    watch(command_end, before, limit)
+            finally:
+                os._exit(0)
+        os.waitpid(between, 0)
+        os.close(command_end)
+    run(command)
+
+
+def watch(command_end, before, limit):
+    """In the watcher: holds nothing of the command's but standard error, waits until the
+    command has ended, and writes MEMORY_LINE when the kernel killed a process of the scope
+    for its memory limit meanwhile."""
+    # systemd ends a scope in which the kernel has killed for memory by SIGTERM to all of it:
+    # the watcher outlasts that, and the command's end is its own end a moment later.
+    for number in (signal.SIGTERM, signal.SIGINT, signal.SIGQUIT, signal.SIGHUP):
+        signal.signal(number, signal.SIG_IGN)
+    waited = os.dup2(command_end, 3) if command_end != 3 else 3
+    os.closerange(0, 2)
+    os.closerange(4, MAX_FD)
+    waiting = select.poll()
+    waiting.register(waited, select.POLLIN)
+    while not waiting.poll():
+        pass
+    after = oom_kills()
+    if after is not None and after > before:
+        peak = (scope_file("memory.peak") or "").strip()
+        os.write(2, (MEMORY_LINE % (limit, after - before, peak + " bytes" if peak.isdigit() else "cannot be read") + "\n").encode())
+
+
+def main():
+    arguments = sys.argv[1:]
+    try:
+        if arguments[:1] == [INSIDE] and len(arguments) > 2 and arguments[1].isdigit():
+            return inside(int(arguments[1]), arguments[2:])
+        return outside(arguments)
+    except Unusable as error:
+        sys.stderr.write("harness/limited: %s\n" % error)
+        return UNUSABLE
+
+
+if __name__ == "__main__":
+    sys.exit(main())
