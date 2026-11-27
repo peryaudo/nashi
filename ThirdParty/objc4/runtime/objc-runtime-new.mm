@@ -7685,6 +7685,12 @@ IMP lookUpImpOrForward(id inst, SEL sel, Class cls, int behavior)
 
     lockdebug::assert_unlocked(&runtimeLock.get());
 
+#if OBJC_ELF
+    if (slowpath(cls->isaBits() == 0 || _objc_elf_blocks_settling.load())) {
+        _objc_elf_blocks_settle(cls);
+    }
+#endif
+
     if (slowpath(!cls->isInitialized())) {
         // The first message sent to a class is often +new or +alloc, or +self
         // which goes through objc_opt_* or various optimized entry points.

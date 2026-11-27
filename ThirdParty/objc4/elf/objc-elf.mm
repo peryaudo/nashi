@@ -421,6 +421,7 @@ static void libobjc_elf_init(void)
 {
     _objc_elf_register_image(&libobjcImage);
     LibobjcImageRead = true;
+    _objc_elf_blocks_init();
     _objc_elf_blocks_image(nullptr);
 }
 

@@ -450,13 +450,25 @@ class Blocks(Case):
         return self.toolchain.program(variant, name, sources, ["-fblocks"] + list(flags),
                                       self.linked if link_flags is None else link_flags, objcrt)
 
-    def library_of(self, variant, name, source, flags=(), link_flags=()):
-        """A shared library of one source that registers with the runtime; its path."""
+    def library_of(self, variant, name, source, flags=(), link_flags=(), objcrt=1):
+        """A shared library of one source; its path. It registers with the runtime unless `objcrt` is 0."""
         directory = os.path.join(self.toolchain.work, "blocks-libraries-%s" % variant)
         os.makedirs(directory, exist_ok=True)
         return self.toolchain.link(variant, os.path.join(directory, "lib%s.so" % name),
                                    [self.toolchain.compile(variant, directory, source, ["-fblocks"] + list(flags))],
-                                   shared=True, flags=link_flags)
+                                   shared=True, flags=link_flags, objcrt=objcrt)
+
+    def class_names(self, variant):
+        """The names of the classes of blocks on the stack, on the heap and global ones, as the runtime reports them."""
+        status, out, err = execute([self.program(variant, "blocks_names", ["blocks_names.m"])])
+        self.assertEqual((status, err), (0, ""), out)
+        names = out.split()
+        self.assertEqual(out, " ".join(names) + "\n")
+        self.assertEqual(len(names), 3)
+        self.assertEqual(len(set(names)), 3, names)
+        for name in names:
+            self.assertRegex(name, r"^[A-Za-z_][A-Za-z0-9_]*$")
+        return names
 
     def runs(self, program, name, checks):
         status, out, err = execute([program])
@@ -512,6 +524,19 @@ class Blocks(Case):
                 self.aborts(program, [], "called: 2\nretaining\n",
                             r"^objc\[[0-9]+\]: objc_retainBlock: the process has no Blocks runtime \(_Block_copy\)\n$")
 
+    def test_a_blocks_runtime_that_arrives_with_a_library_that_does_not_register_is_met_at_the_first_use_of_a_block(self):
+        for variant in VARIANTS:
+            program = self.program(variant, "blocks_late", ["blocks_late.m"], link_flags=[])
+            readelf = self.toolchain.tool("llvm-readelf")
+            self.assertNotIn("BlocksRuntime", self.toolchain.checked([readelf, "-d", "-W", program]))
+            library = self.library_of(variant, "blockslate", "blocks_late_lib.c", link_flags=self.linked, objcrt=0)
+            self.assertNotIn("objc_elf", self.toolchain.checked([readelf, "--syms", "-W", library]))
+            for scope in ("global", "local"):
+                for first in ("retainBlock", "copy", "retain", "release", "global"):
+                    with self.subTest(variant=variant, scope=scope, first=first):
+                        status, out, err = execute([program, library, scope, first])
+                        self.assertEqual((status, out, err), (0, "done blocks_late: 19 checks\n", ""))
+
     def host(self, variant):
         program = self.program(variant, "blocks_host", ["blocks_host.c"], link_flags=[], objcrt=0)
         self.assertNotIn("BlocksRuntime", self.toolchain.checked([self.toolchain.tool("llvm-readelf"), "-d", "-W", program]))
@@ -559,10 +584,11 @@ class Blocks(Case):
     def test_a_class_with_the_name_of_a_class_of_blocks_is_refused_when_the_blocks_runtime_arrives(self):
         for variant in VARIANTS:
             with self.subTest(variant=variant):
-                named = self.library_of(variant, "blocksnamed", "blocks_named.m")
+                taken = self.class_names(variant)[0]
+                named = self.library_of(variant, "blocksnamed", "blocks_named.m", ["-DSTACK_BLOCK_CLASS=" + taken])
                 self.aborts(self.host(variant), [named, self.plugin(variant)], "loaded 1 (nothing to run)\n",
-                            r"^objc\[[0-9]+\]: the class _NSConcreteStackBlock for blocks cannot be made: a class of that "
-                            r"name is registered already\n$")
+                            r"^objc\[[0-9]+\]: the class %s for blocks cannot be made: a class of that "
+                            r"name is registered already\n$" % re.escape(taken))
 
 
 class Unsupported(unittest.TestCase):
