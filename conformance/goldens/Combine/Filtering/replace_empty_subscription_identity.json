@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/replace_empty_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the upstream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "ReplaceEmpty"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddb740d4f3a10180f2675ac826ec8f99689a596c3d20e95aa7fa3e768b85fdec"
+}

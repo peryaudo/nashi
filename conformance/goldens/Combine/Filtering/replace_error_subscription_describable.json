@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Filtering/replace_error_subscription_describable",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CustomReflectable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CustomPlaygroundDisplayConvertible",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93fab6fde91b4d06c1973239302c7a42c75dcce88adfe7daea3c70dedcc3451e"
+}

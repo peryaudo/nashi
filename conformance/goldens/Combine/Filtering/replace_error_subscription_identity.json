@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/replace_error_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the upstream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "ReplaceError"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a495ffbae64d16c2986c5329085a6b57bf12590b4bfe6451637e771a62b10444"
+}

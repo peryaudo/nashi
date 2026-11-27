@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/compile_RemoveDuplicates_predicate",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62f49e4451250022feda32e96087a31cdbaf0b60822cd3bae747dbd1de1b6767"
+}

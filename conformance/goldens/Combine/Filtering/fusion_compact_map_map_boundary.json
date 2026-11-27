@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/fusion_compact_map_map_boundary",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 1", "first 2", "upstream got back max 1", "first 1", "second n1", "value 2", "upstream got back max 3", "first 3", "second n3", "value 2", "upstream got back max 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be3dec3ba1dd36707f3b2db9aebf9a75daebcf83f1f76186f522e4559c1993cf"
+}

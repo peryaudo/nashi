@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/prop_TryFilter_upstream_boundary",
+  "records": [
+    {
+      "key": "elements of the upstream",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "056f3177f57b7b000410480ae523266d6b5af5dde35177e5bfd4a5678f61d72a"
+}

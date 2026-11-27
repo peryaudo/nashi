@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/remove_duplicates_by_empty",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acd000c601eee79e44532cda0288988b3da79574840aae4c89cbc99125dbbd36"
+}

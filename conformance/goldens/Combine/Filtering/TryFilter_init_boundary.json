@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/TryFilter_init_boundary",
+  "records": [
+    {
+      "key": "events at the call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93ca62f61ff49aa7990ef2a73246a2f8d9b7ff6bcc232ee8b91934b0c141c018"
+}

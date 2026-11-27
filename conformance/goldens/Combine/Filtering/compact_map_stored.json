@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Filtering/compact_map_stored",
+  "records": [
+    {
+      "key": "events before any call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "transform for an element it keeps",
+      "kind": "value",
+      "value": "n1"
+    },
+    {
+      "key": "transform for an element it drops",
+      "kind": "value",
+      "value": "<nil>"
+    },
+    {
+      "key": "events after the calls",
+      "kind": "value",
+      "value": ["transform 1", "transform 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44039aa3f334a3c3d5a767387b7d212dc5de834ea03e56ab2d722fc0771f338f"
+}

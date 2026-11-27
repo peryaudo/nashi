@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/prop_TryFilter_isIncluded",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["isIncluded 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a25defdd6e3729a1e4787ac17e2eedf7b1b836b99bf8a95cb10cf5330d3b88c"
+}

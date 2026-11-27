@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/try_remove_duplicates_subject_two_sinks",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value 1", "failure bang"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value 1", "failure bang"]
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["predicate 1 1", "predicate 1 1", "predicate 1 4", "predicate 1 4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22b398acce36afbddba5f463f784a27f39a699c519514b3ae38e931e2635866b"
+}

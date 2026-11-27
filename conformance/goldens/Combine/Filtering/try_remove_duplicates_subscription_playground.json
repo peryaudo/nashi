@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/try_remove_duplicates_subscription_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "TryRemoveDuplicates"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fd9fa49c5fa8aadb4072aedbe73376a584bafb1a2c653187da810972db8673f"
+}

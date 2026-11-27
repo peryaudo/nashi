@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/replace_error_demand_in_steps_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 3", "upstream request max 2", "upstream request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "733d60d00ea8079d7e2bfc7e659025ce53f34bf777f845430d79e1da4868eb66"
+}

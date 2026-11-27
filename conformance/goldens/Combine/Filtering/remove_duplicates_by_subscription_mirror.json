@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/remove_duplicates_by_subscription_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["downstream", "last"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4c5fe01a067bc05a1673fe8d2cdef02aa0345a6bc1e4c5090ba42bee0e1f2ad"
+}

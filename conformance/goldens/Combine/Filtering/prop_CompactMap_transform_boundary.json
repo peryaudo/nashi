@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/prop_CompactMap_transform_boundary",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "<nil>"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["transform 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a5630d80daa109ba735556ba67604f24db84866bb3ad50b076b0e89a0a1235a"
+}

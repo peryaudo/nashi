@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/replace_empty_subscription_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "ReplaceEmpty"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d27ee48e7017346b4ca4f2ffc5f0066d5660f4a5a8303d82572a2fe19973940c"
+}

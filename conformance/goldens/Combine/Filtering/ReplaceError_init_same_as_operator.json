@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/ReplaceError_init_same_as_operator",
+  "records": [
+    {
+      "key": "made with the initializer",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "value 1", "upstream got back max 0", "upstream sends failure boom", "value 40", "finished"]
+    },
+    {
+      "key": "made with the operator",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "value 1", "upstream got back max 0", "upstream sends failure boom", "value 40", "finished"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a93ce398ec414935cf1ab99bfd0c223e4c652b2ea3e2165a6b649d91e312e79"
+}

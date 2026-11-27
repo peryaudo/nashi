@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/replace_empty_failure_without_elements",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream request unlimited", "upstream sends failure boom", "failure boom"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f745b2914581d1b22b48a2093e4da7b30e1f740ae7b282c95282240a62aeb28"
+}

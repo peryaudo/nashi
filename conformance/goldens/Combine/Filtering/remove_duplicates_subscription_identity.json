@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/remove_duplicates_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the upstream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "RemoveDuplicates"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d5c163ab9d26621e2c59f479f9919a2219c4eb2b6da50a92cf1228f6e685ec0"
+}

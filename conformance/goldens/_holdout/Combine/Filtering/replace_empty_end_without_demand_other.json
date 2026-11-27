@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/replace_empty_end_without_demand_other",
+  "records": [
+    {
+      "key": "events before a request",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "value 70", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b21ae9b458653a7200c3940063b2a26fba739ed8740b53d2e1f9c0c8d0b43470"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/filter_sequence_demand",
+  "records": [
+    {
+      "key": "events after a demand of two",
+      "kind": "value",
+      "value": ["subscription", "isIncluded 1", "value 1", "isIncluded 2", "isIncluded 3", "value 3"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "isIncluded 1", "value 1", "isIncluded 2", "isIncluded 3", "value 3", "isIncluded 5", "value 5", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "101bd5659d995ffc9e62e2c71ebac65b2a9b38b8d98b0066a80f8afa2c121773"
+}

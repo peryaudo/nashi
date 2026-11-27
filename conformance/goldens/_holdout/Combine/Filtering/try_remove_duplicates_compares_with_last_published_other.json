@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/try_remove_duplicates_compares_with_last_published_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "value 7", "upstream got back max 0", "predicate 7 8", "upstream got back max 1", "predicate 7 9", "value 9", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4655d105918041930318b52a5b47dcd5ed1fbf5c329579eca94e681c069ab204"
+}

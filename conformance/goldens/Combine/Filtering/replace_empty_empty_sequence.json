@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/replace_empty_empty_sequence",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 40", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3dbceb9336135a00f6fececb3e708ac7c70e1df4ba9b4fc05b20722619807a5"
+}

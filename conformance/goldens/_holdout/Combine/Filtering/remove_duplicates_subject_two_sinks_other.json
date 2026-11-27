@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/remove_duplicates_subject_two_sinks_other",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value t7", "value t9", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value t7", "value t9", "finished"]
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["== 7 7", "== 7 7", "== 7 9", "== 7 9"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "663ad9bbf6d04381a9673e0d9a7b31e8bb1ebaf7d208b1d4095da10e0cc872bd"
+}

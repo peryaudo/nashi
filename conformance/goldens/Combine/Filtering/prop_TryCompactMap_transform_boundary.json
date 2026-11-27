@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/prop_TryCompactMap_transform_boundary",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "threw bang"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["transform 4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1adb913477ce93dcc63681b7629fc7b4a5dbb09898cbeeadee124175ab8021de"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/try_filter_releases_on_cancel",
+  "records": [
+    {
+      "key": "subscriber alive after subscribing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscriber alive after cancel()",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a7c93357f62bbd90f372a4532c1a73620c322059eeaab24ea5a2f1a5baf1376"
+}

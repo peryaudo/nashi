@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/replace_error_late_subscription",
+  "records": [
+    {
+      "key": "events before the upstream hands over a subscription",
+      "kind": "value",
+      "value": ["upstream subscribed"]
+    },
+    {
+      "key": "events after a value without a subscription",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "upstream got back max 0", "subscription", "upstream request unlimited", "value 3", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90b3147cc4e5392de53d9e4c80b2a748cea1b53d40782a8932002767d708f9c9"
+}

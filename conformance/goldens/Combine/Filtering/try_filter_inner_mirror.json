@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/try_filter_inner_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["downstream"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffb548a331b033ff9a9d954628cc6fc0a542e8c81e23e599b24d35471eeb223d"
+}

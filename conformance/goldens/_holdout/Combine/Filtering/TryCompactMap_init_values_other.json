@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/TryCompactMap_init_values_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "transform 7", "value n7", "upstream got back max 0", "transform 8", "upstream got back max 1", "transform 10", "upstream cancel", "failure boom", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96a347cbc0348b46d3c8bd78dc61c2d6cc0e435266115b45b6ddcac556f26383"
+}

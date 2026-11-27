@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/compact_map_subscription_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1afc926d435f655e9b72b7ed8f7202c5f48c19f691ad8537dd33e9773dc55b58"
+}

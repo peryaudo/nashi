@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/try_filter_throws_then_request_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 5", "isIncluded 7", "value 7", "upstream got back max 0", "isIncluded 10", "upstream cancel", "failure boom", "upstream got back max 0"]
+    },
+    {
+      "key": "events added by the request and the cancel",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73d55f36b9fbf454f88141722b1f6728a0f49c86aaca15f0ad6085c78de90df9"
+}

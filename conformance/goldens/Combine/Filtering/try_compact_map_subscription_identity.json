@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/try_compact_map_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the upstream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "TryCompactMap"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d514c45daff15913447a3e905c7b43ea9e67aac615e2784b83bc28b87c3c55b"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/try_filter_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the upstream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "TryFilter"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9b78ba8ce05ebd25c5b74e0f58ef6f5a7efdd11d947f57d6de334b47cb238b8"
+}

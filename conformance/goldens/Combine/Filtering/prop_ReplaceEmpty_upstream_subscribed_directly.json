@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/prop_ReplaceEmpty_upstream_subscribed_directly",
+  "records": [
+    {
+      "key": "elements from the upstream",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "completions from the upstream",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2046c4fbff3dabf71adcee423cd8ef6c94c4b0eec9a57004fdb25f831125446"
+}

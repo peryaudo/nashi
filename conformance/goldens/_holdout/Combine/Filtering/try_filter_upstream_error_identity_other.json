@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/try_filter_upstream_error_identity_other",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["is Oops true", "equals what was sent true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e09c373fa5028e8352515c67b4ca97efd81b679d714a0e4c2c42d4932fc6e4e6"
+}

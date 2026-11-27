@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/try_filter_demand_in_steps_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 3", "upstream request max 2", "upstream request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e8609f1e761bb7cfb512a86522eaf711692deb4583f5c1da8f707d80e16a2e1"
+}

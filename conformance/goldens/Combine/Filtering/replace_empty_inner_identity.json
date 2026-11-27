@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/replace_empty_inner_identity",
+  "records": [
+    {
+      "key": "something subscribed to the upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it is the downstream subscriber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "ReplaceEmpty"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91b31f6b85b1da5a18491e4ca6a6a51423688e8d97d4a1732e98f3e81116afda"
+}

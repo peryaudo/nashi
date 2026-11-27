@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/try_compact_map_inner_identity",
+  "records": [
+    {
+      "key": "something subscribed to the upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it is the downstream subscriber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "TryCompactMap"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a2ea4684371611461bc1bc41a31735e33ed3e3330b484c15e31e18f55df178b"
+}

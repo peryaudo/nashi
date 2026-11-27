@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/prop_RemoveDuplicates_upstream_subscribed_directly",
+  "records": [
+    {
+      "key": "elements from the upstream",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "completions from the upstream",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da814909195cfe1ca7f68369594a117d73f93c2ed837a1b1e0b1fbbb2481460f"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/replace_empty_releases_on_finish",
+  "records": [
+    {
+      "key": "subscriber alive after subscribing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscriber alive after the completion",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b731fbe25d7e0449629c5fc733ec2c38174a94c99779682f722d87849a820ac"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/try_compact_map_subject_two_sinks",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value n1", "failure bang"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value n1", "failure bang"]
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["transform 1", "transform 1", "transform 2", "transform 2", "transform 4", "transform 4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58fdc54d57059a8afc643a63f85deffc6f035b9c6ff2e8c2fb32ad1a4db2c90c"
+}

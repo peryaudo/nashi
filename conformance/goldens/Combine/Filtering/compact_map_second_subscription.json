@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/compact_map_second_subscription",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "subscription", "second request unlimited", "transform 1", "value n1", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc0e1e416d7f1b49452cf8482a88a01a841d3c5b3a26f2975e1e4d4357eb336d"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/replace_empty_inner_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eac417c2e7d33f5a29b288a97f3d19f2f9bc52359d4af3ad79abc79179f97115"
+}

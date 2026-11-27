@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/replace_error_fail_publisher_other",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["value 70", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddf39285635dda924c2cfb1dedb5e40537942dc7a71299e34acef5f0068bcd25"
+}

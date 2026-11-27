@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/prop_ReplaceError_upstream",
+  "records": [
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab75eafd6f3857613e9597ce7b2a07c17f0b24a4ad9fef7ff3689d072991bb3c"
+}

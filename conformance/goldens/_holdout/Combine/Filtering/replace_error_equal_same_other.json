@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/replace_error_equal_same_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unequal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f9159783baa99cf7553c3f7a25374d7308d4271317c48510b8422d744dd4812"
+}

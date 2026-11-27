@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/replace_empty_releases_on_cancel",
+  "records": [
+    {
+      "key": "subscriber alive after subscribing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscriber alive after cancel()",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45319dcba4d2672415775a4965cbc62652ed16cad3c16d33e4abfeeba2a3e7f6"
+}

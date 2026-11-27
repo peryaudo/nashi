@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/prop_ReplaceError_upstream_boundary",
+  "records": [
+    {
+      "key": "elements of the upstream",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b31eb0e96ba8f440b85f2429b2988806c01b5b0b3c7cbbbf4a2c2992fea8abb3"
+}

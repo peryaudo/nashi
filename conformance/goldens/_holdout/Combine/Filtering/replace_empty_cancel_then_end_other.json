@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/replace_empty_cancel_then_end_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream request unlimited", "upstream cancel", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "baa000aaca5b4d733f404b916c8bf96f0cb8fffad5433ee2da34e6539e46c279"
+}

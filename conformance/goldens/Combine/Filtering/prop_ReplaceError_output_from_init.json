@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/prop_ReplaceError_output_from_init",
+  "records": [
+    {
+      "key": "output after an element",
+      "kind": "value",
+      "value": 40
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "value 1", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb520801377c2dd01ea7d88dfed9173f5f8ec813df77b6c6e568029032f6b3ee"
+}

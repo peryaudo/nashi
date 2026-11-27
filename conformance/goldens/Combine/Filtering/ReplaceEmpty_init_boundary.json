@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/ReplaceEmpty_init_boundary",
+  "records": [
+    {
+      "key": "events at the call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream request unlimited", "upstream sends finished", "value 40", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae2536ca58c9af0afde3b169cd867cfe32384c9af7e3f3620e47b3cd47190f93"
+}

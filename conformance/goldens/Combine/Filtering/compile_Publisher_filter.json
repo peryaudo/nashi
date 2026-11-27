@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/compile_Publisher_filter",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10911d9677aa1e586374842ebc6cfaee7a6a36bef246c76f7ccf763801665b18"
+}

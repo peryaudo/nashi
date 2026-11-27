@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/prop_CompactMap_upstream",
+  "records": [
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "529f26865cc81bf6c572cc789d76fd4fa6cbd376ef4185e41460dc88d47d9a7c"
+}

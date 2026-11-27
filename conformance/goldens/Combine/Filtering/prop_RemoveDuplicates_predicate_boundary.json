@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/prop_RemoveDuplicates_predicate_boundary",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["predicate 1 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8028954322b2d6e997670deeb8998da9e27106c24ef823aaa81eb95dd4bcd32"
+}

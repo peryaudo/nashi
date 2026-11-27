@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/try_filter_inner_identity",
+  "records": [
+    {
+      "key": "something subscribed to the upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it is the downstream subscriber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "TryFilter"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccd686e05e9d09a35f442a8feb0ca6064d5e98608059291360fa74a8dd7c48d3"
+}

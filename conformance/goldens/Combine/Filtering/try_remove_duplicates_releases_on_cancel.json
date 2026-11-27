@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/try_remove_duplicates_releases_on_cancel",
+  "records": [
+    {
+      "key": "subscriber alive after subscribing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscriber alive after cancel()",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d6315437fb217fb865c1a282ad4dfd8effcd33b27c2e7fa33ec006725ee3c54"
+}

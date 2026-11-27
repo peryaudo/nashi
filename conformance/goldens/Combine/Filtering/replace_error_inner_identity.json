@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/replace_error_inner_identity",
+  "records": [
+    {
+      "key": "something subscribed to the upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it is the downstream subscriber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "ReplaceError"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88d52df9558cdb56f6dcc33f0f996b875b3117aea2b864337e3ad8e19cf13fd6"
+}

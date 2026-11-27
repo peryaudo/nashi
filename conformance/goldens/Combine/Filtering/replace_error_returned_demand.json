@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/replace_error_returned_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 1", "value 1", "upstream got back max 1", "value 3", "upstream got back max 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "383d1a13f5309ff60a238a360634d2192d575d6176781f3cd80484b8320f2ca4"
+}

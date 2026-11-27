@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/try_remove_duplicates_value_without_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "value 1", "upstream got back max 0", "predicate 1 1", "upstream got back max 1", "predicate 1 3", "value 3", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42e57a00c4f7b6d14313f3d09417485ebf1e093629840fdfb4f8ef4fa580cab2"
+}

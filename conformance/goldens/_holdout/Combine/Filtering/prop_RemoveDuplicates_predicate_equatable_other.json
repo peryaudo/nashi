@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/prop_RemoveDuplicates_predicate_equatable_other",
+  "records": [
+    {
+      "key": "result for different elements",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "result for equal elements",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "comparisons",
+      "kind": "value",
+      "value": ["== 7 9", "== 9 9"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b92cd75393d8b3fed71562293a2d982771772a209447f26cd0a6ee4f73ed7af"
+}

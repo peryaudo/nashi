@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/filter_subscription_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<none>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3deecb2e652ed17aeee81942a46a9eed4c86daed8fe86e4104a64bf6093eaf43"
+}

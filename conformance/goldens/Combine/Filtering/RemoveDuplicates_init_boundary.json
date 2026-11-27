@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/RemoveDuplicates_init_boundary",
+  "records": [
+    {
+      "key": "events at the call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88b40d1a3465bc89a1e233dad48b654eae53d33296926b597e06b69d547cd03f"
+}

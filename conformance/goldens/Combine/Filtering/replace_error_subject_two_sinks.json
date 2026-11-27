@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/replace_error_subject_two_sinks",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value 1", "value 40", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value 1", "value 40", "finished"]
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d7b9228d9f25733422a2fb94079764784366e7cfefe045796e284282d2dece7"
+}

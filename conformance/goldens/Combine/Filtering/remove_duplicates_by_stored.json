@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Filtering/remove_duplicates_by_stored",
+  "records": [
+    {
+      "key": "events before any call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "predicate for equal elements",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "predicate for different elements",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "events after the calls",
+      "kind": "value",
+      "value": ["predicate 1 1", "predicate 1 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f22fcad436e6a6f3f0dcd3731ec4acca7bc8037fb2506e26e4e98064a68be42"
+}
