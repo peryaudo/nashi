@@ -1,7 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
 
-import NashiRuntime
-
 extension Publishers {
     /// A publisher that publishes whether its upstream sent a given element.
     public struct Contains<Upstream>: Publisher where Upstream: Publisher, Upstream.Output: Equatable {
@@ -14,11 +12,19 @@ extension Publishers {
         public let output: Upstream.Output
 
         public init(upstream: Upstream, output: Upstream.Output) {
-            nashiUnimplemented("Publishers.Contains.init(upstream:output:)")
+            self.upstream = upstream
+            self.output = output
         }
 
         public func receive<S>(subscriber: S) where S: Subscriber, S.Input == Bool, Upstream.Failure == S.Failure {
-            nashiUnimplemented("Publishers.Contains.receive(subscriber:)")
+            let output = self.output
+            upstream.subscribe(ReducingSubscription<Upstream.Output, Bool, Upstream.Failure, S>(
+                name: "Contains", downstream: subscriber, initial: false, mapFailure: { $0 }
+            ) { result, input in
+                guard input == output else { return .proceed }
+                result = true
+                return .finish
+            })
         }
     }
 
@@ -33,11 +39,19 @@ extension Publishers {
         public let predicate: (Upstream.Output) -> Bool
 
         public init(upstream: Upstream, predicate: @escaping (Upstream.Output) -> Bool) {
-            nashiUnimplemented("Publishers.ContainsWhere.init(upstream:predicate:)")
+            self.upstream = upstream
+            self.predicate = predicate
         }
 
         public func receive<S>(subscriber: S) where S: Subscriber, S.Input == Bool, Upstream.Failure == S.Failure {
-            nashiUnimplemented("Publishers.ContainsWhere.receive(subscriber:)")
+            let predicate = self.predicate
+            upstream.subscribe(ReducingSubscription<Upstream.Output, Bool, Upstream.Failure, S>(
+                name: "ContainsWhere", downstream: subscriber, initial: false, mapFailure: { $0 }
+            ) { result, input in
+                guard predicate(input) else { return .proceed }
+                result = true
+                return .finish
+            })
         }
     }
 
@@ -52,36 +66,48 @@ extension Publishers {
         public let predicate: (Upstream.Output) throws -> Bool
 
         public init(upstream: Upstream, predicate: @escaping (Upstream.Output) throws -> Bool) {
-            nashiUnimplemented("Publishers.TryContainsWhere.init(upstream:predicate:)")
+            self.upstream = upstream
+            self.predicate = predicate
         }
 
         public func receive<S>(subscriber: S) where S: Subscriber, S.Input == Bool, S.Failure == any Error {
-            nashiUnimplemented("Publishers.TryContainsWhere.receive(subscriber:)")
+            let predicate = self.predicate
+            upstream.subscribe(ReducingSubscription<Upstream.Output, Bool, Upstream.Failure, S>(
+                name: "TryContainsWhere", downstream: subscriber, initial: false, mapFailure: { $0 }
+            ) { result, input in
+                do {
+                    guard try predicate(input) else { return .proceed }
+                } catch {
+                    return .fail(error)
+                }
+                result = true
+                return .finish
+            })
         }
     }
 }
 
 extension Publishers.Contains: Equatable where Upstream: Equatable {
     public static func == (lhs: Publishers.Contains<Upstream>, rhs: Publishers.Contains<Upstream>) -> Bool {
-        nashiUnimplemented("Publishers.Contains.==(_:_:)")
+        lhs.upstream == rhs.upstream && lhs.output == rhs.output
     }
 }
 
 extension Publisher where Self.Output: Equatable {
     /// Publishes whether the upstream sends an element equal to the one given.
     public func contains(_ output: Self.Output) -> Publishers.Contains<Self> {
-        nashiUnimplemented("Publisher.contains(_:)")
+        Publishers.Contains(upstream: self, output: output)
     }
 }
 
 extension Publisher {
     /// Publishes whether the upstream sends an element the closure accepts.
     public func contains(where predicate: @escaping (Self.Output) -> Bool) -> Publishers.ContainsWhere<Self> {
-        nashiUnimplemented("Publisher.contains(where:)")
+        Publishers.ContainsWhere(upstream: self, predicate: predicate)
     }
 
     /// Publishes whether the upstream sends an element a closure that can throw accepts.
     public func tryContains(where predicate: @escaping (Self.Output) throws -> Bool) -> Publishers.TryContainsWhere<Self> {
-        nashiUnimplemented("Publisher.tryContains(where:)")
+        Publishers.TryContainsWhere(upstream: self, predicate: predicate)
     }
 }
