@@ -1,0 +1,431 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Tests of the Objective-C runtime: the port of objc4 to ELF and glibc in ThirdParty/objc4
+(its elf/README.md says what the port is). `make check` runs them through test_build.py.
+
+The runtime is built here with ThirdParty/objc4/elf/build, twice: as it ships, and with
+`--debug`, where the runtime's own assertions and its checks of lock order are compiled in.
+The programs of toolchain/tests/objc4/ are compiled as Objective-C for the Nashi target of this
+machine, linked against each build and run. A program counts the checks it makes and prints the
+count in its last line; the number expected is written here, so a program that stops early, or
+a check that is not reached, fails like a check that is wrong. What a program must abort on is
+run as a mode of its own, and the signal and the runtime's message are compared.
+
+The compiler is the pinned clang: the one in the build tree of toolchain/build
+($NASHI_TOOLCHAIN_DIR/build/nashi/llvm-linux-<arch>/bin/clang), accepted only if it reports the
+commit that toolchain/PINS.json pins llvm-project to. No patch of the series touches
+llvm-project, so that clang is the pinned one whatever job last ran. Without it every test here
+fails and says to run toolchain/build.
+
+The port has a messenger for aarch64 alone. On another machine the build is refused with status
+2, which the one test that does not need the runtime checks; the others fail and say so.
+"""
+import os
+import platform
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+SOURCES = os.path.join(HERE, "objc4")
+PORT = os.path.join(ROOT, "ThirdParty", "objc4", "elf")
+BUILD = os.path.join(PORT, "build")
+PINS = os.path.join(ROOT, "toolchain", "PINS.json")
+SECONDS = 300
+VARIANTS = ("release", "debug")
+SUPPORTED = ("aarch64",)
+OBJC_RUNTIME = "ios-26.2"
+
+sys.path.insert(0, HERE)
+import test_target  # noqa: E402
+
+
+def pinned_clang():
+    """(the clang of the build tree, None), or (None, why it cannot be used)."""
+    import json
+    tool = test_target.load_tool()
+    with open(PINS) as f:
+        (commit,) = [entry["commit"] for entry in json.load(f)["repositories"] if entry["name"] == "llvm-project"]
+    clang = os.path.join(tool.toolchain_dir(), "build", tool.SUBDIR, "llvm-linux-%s" % platform.machine(), "bin", "clang")
+    advice = "; run toolchain/build and wait for its exit line with status 0 (toolchain/README.md)"
+    if not os.path.isfile(clang):
+        return None, "there is no pinned clang at %s%s" % (clang, advice)
+    try:
+        run = subprocess.run((clang, "--version"), stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=SECONDS)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        return None, "%s --version cannot be run (%s)%s" % (clang, error, advice)
+    if run.returncode != 0 or commit not in run.stdout:
+        return None, ("%s is not built from llvm-project at the pinned commit %s (it says: %s)%s"
+                      % (clang, commit, run.stdout.strip().splitlines()[:1], advice))
+    return clang, None
+
+
+class Toolchain:
+    """The pinned clang and the two builds of the runtime, made once for all the tests."""
+
+    instance = None
+    problem = None
+
+    def __init__(self):
+        self.clang, problem = pinned_clang()
+        if problem is not None:
+            raise AssertionError(problem)
+        if platform.machine() not in SUPPORTED:
+            raise AssertionError("the port of objc4 has no messenger for %s (ThirdParty/objc4/elf/README.md)" % platform.machine())
+        self.triple = "%s-nashi-linux-gnu" % platform.machine()
+        self.work = tempfile.mkdtemp(prefix="nashi-objc4-test-")
+        self.runtime = {}
+        for variant in VARIANTS:
+            out = os.path.join(self.work, "runtime-" + variant)
+            run = subprocess.run([sys.executable, "-B", BUILD, "--clang", self.clang, "--out", out]
+                                 + (["--debug"] if variant == "debug" else []),
+                                 stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=SECONDS)
+            if run.returncode != 0:
+                raise AssertionError("ThirdParty/objc4/elf/build failed for the %s build with status %d:\n%s%s"
+                                     % (variant, run.returncode, run.stdout, run.stderr))
+            self.runtime[variant] = out
+
+    @classmethod
+    def get(cls):
+        if cls.instance is None and cls.problem is None:
+            try:
+                cls.instance = cls()
+            except AssertionError as error:
+                cls.problem = str(error)
+        if cls.problem is not None:
+            raise AssertionError(cls.problem)
+        return cls.instance
+
+    @classmethod
+    def discard(cls):
+        if cls.instance is not None:
+            shutil.rmtree(cls.instance.work, ignore_errors=True)
+        cls.instance = cls.problem = None
+
+    def tool(self, name):
+        return os.path.join(os.path.dirname(self.clang), name)
+
+    def checked(self, command, cwd=None):
+        run = subprocess.run(command, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=SECONDS, cwd=cwd)
+        if run.returncode != 0:
+            raise AssertionError("%s failed with status %d:\n%s%s" % (" ".join(command), run.returncode, run.stdout, run.stderr))
+        return run.stdout
+
+    def compile(self, variant, directory, source, flags=()):
+        """Compile one source of toolchain/tests/objc4 for the runtime `variant`; the object file."""
+        target = os.path.join(directory, os.path.basename(source) + ".o")
+        command = [self.clang, "-target", self.triple, "-g", "-O1", "-Wall", "-Wno-unknown-warning-option", "-fPIC",
+                   "-I", os.path.join(self.runtime[variant], "include"), "-I", SOURCES]
+        if source.endswith(".m"):
+            command += ["-fobjc-runtime=" + OBJC_RUNTIME, "-fobjc-exceptions"]
+        self.checked(command + list(flags) + ["-c", os.path.join(SOURCES, source), "-o", target])
+        return target
+
+    def link(self, variant, target, objects, shared=False, flags=(), objcrt=1):
+        """Link objects against the runtime `variant` with `objcrt` copies of objcrt.o."""
+        lib = os.path.join(self.runtime[variant], "lib")
+        registration = []
+        for copy in range(objcrt):
+            registration.append(os.path.join(os.path.dirname(target), "objcrt-%d-%s.o" % (copy, os.path.basename(target))))
+            shutil.copyfile(os.path.join(lib, "objcrt.o"), registration[-1])
+        self.checked([self.clang, "-target", self.triple, "-fuse-ld=lld"] + (["-shared"] if shared else [])
+                     + list(objects) + registration + ["-L", lib, "-lobjc", "-lpthread", "-ldl",
+                                                       "-Wl,-rpath," + lib, "-Wl,-rpath,$ORIGIN", "-o", target] + list(flags))
+        return target
+
+    def program(self, variant, name, sources, flags=(), link_flags=(), objcrt=1):
+        """Build the program `name` from sources of toolchain/tests/objc4; its path."""
+        directory = os.path.join(self.work, "%s-%s" % (name, variant))
+        os.makedirs(directory, exist_ok=True)
+        objects = [self.compile(variant, directory, source, flags) for source in sources]
+        return self.link(variant, os.path.join(directory, name), objects, flags=link_flags, objcrt=objcrt)
+
+
+def tearDownModule():
+    Toolchain.discard()
+
+
+def execute(command, env=None):
+    """(exit status or negative signal, stdout, stderr) of a test program."""
+    environment = {key: value for key, value in os.environ.items() if not key.startswith("OBJC_")}
+    environment.update(env or {})
+    run = subprocess.run(command, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=SECONDS, env=environment)
+    return run.returncode, run.stdout, run.stderr
+
+
+class Case(unittest.TestCase):
+    maxDiff = None
+
+    @classmethod
+    def setUpClass(cls):
+        cls.toolchain = Toolchain.get()
+
+    def passes(self, name, checks, sources=None, flags=(), before=""):
+        """The program runs in both builds of the runtime and reports exactly `checks` checks, after the lines `before`."""
+        for variant in VARIANTS:
+            with self.subTest(variant=variant):
+                program = self.toolchain.program(variant, name, sources or [name + ".m"], flags)
+                status, out, err = execute([program])
+                self.assertEqual((status, out), (0, "%sdone %s: %d checks\n" % (before, name, checks)), err)
+                self.assertEqual(err, "")
+
+    def aborts(self, program, arguments, out, message, env=None):
+        """The program prints `out`, then the runtime's `message` (a regular expression), and ends by SIGABRT."""
+        status, stdout, stderr = execute([program] + list(arguments), env)
+        self.assertEqual((status, stdout), (-signal.SIGABRT, out), stderr)
+        self.assertRegex(stderr, message)
+
+
+class Library(Case):
+    """What ThirdParty/objc4/elf/build makes."""
+
+    def dynamic(self, variant):
+        library = os.path.join(self.toolchain.runtime[variant], "lib", "libobjc.so.A")
+        readelf = self.toolchain.tool("llvm-readelf")
+        entries = self.toolchain.checked([readelf, "-d", "-W", library])
+        symbols = {}
+        for line in self.toolchain.checked([readelf, "--dyn-syms", "-W", library]).splitlines():
+            fields = line.split()
+            if len(fields) == 8 and fields[0].rstrip(":").isdigit():
+                symbols[fields[7].split("@")[0]] = (fields[4], fields[6])  # binding, section index
+        return entries, symbols
+
+    def test_the_build_makes_a_shared_library_of_its_own_with_its_registration_object_and_headers(self):
+        for variant in VARIANTS:
+            with self.subTest(variant=variant):
+                out = self.toolchain.runtime[variant]
+                for name in ("lib/libobjc.so.A", "lib/objcrt.o", "include/objc/runtime.h", "include/objc/message.h",
+                             "include/objc/NSObject.h", "include/objc/objc-internal.h", "include/TargetConditionals.h"):
+                    self.assertTrue(os.path.isfile(os.path.join(out, name)), name)
+                self.assertEqual(os.readlink(os.path.join(out, "lib", "libobjc.so")), "libobjc.so.A")
+                entries, symbols = self.dynamic(variant)
+                self.assertRegex(entries, r"\(SONAME\)\s+Library soname: \[libobjc\.so\.A\]")
+                needed = sorted(re.findall(r"\(NEEDED\)\s+Shared library: \[([^\]]+)\]", entries))
+                # glibc, and the C++ and unwinding runtimes of the toolchain; no Blocks runtime, no Swift.
+                self.assertEqual(needed, ["libc.so.6", "libgcc_s.so.1", "libm.so.6", "libstdc++.so.6"])
+                self.assertRegex(entries, r"\(FLAGS_1\).*NODELETE")
+
+    def test_the_library_exports_what_compiled_objective_c_refers_to_and_nothing_of_cxx_or_libc(self):
+        wanted = ("objc_msgSend objc_msgSendSuper objc_msgSendSuper2 objc_msgLookup objc_msgLookupSuper2 _objc_msgForward method_invoke "
+                  "objc_retain objc_release objc_autorelease objc_storeStrong objc_retainBlock objc_alloc objc_alloc_init objc_allocWithZone "
+                  "objc_opt_class objc_opt_new objc_opt_self objc_opt_isKindOfClass objc_opt_respondsToSelector "
+                  "objc_autoreleasePoolPush objc_autoreleasePoolPop objc_autoreleaseReturnValue objc_retainAutoreleaseReturnValue "
+                  "objc_retainAutoreleasedReturnValue objc_unsafeClaimAutoreleasedReturnValue objc_retainAutorelease "
+                  "objc_initWeak objc_storeWeak objc_loadWeak objc_loadWeakRetained objc_destroyWeak objc_copyWeak objc_moveWeak "
+                  "objc_sync_enter objc_sync_exit objc_getProperty objc_setProperty objc_setProperty_atomic objc_setProperty_nonatomic "
+                  "objc_setProperty_atomic_copy objc_setProperty_nonatomic_copy objc_copyStruct objc_enumerationMutation "
+                  "objc_exception_throw objc_exception_rethrow objc_begin_catch objc_end_catch objc_terminate __objc_personality_v0 "
+                  "objc_ehtype_vtable OBJC_EHTYPE_id _objc_empty_cache OBJC_CLASS_$_NSObject OBJC_METACLASS_$_NSObject "
+                  "OBJC_CLASS_$_Protocol objc_getClass objc_setAssociatedObject objc_getAssociatedObject class_addMethod "
+                  "objc_allocateClassPair objc_registerClassPair objc_debug_isa_class_mask objc_absolute_packed_isa_class_mask "
+                  "objc_debug_taggedpointer_classes _objc_elf_register_image").split()
+        for variant in VARIANTS:
+            with self.subTest(variant=variant):
+                entries, symbols = self.dynamic(variant)
+                defined = {name for name, (binding, section) in symbols.items() if section != "UND"}
+                self.assertEqual([name for name in wanted if name not in defined], [])
+                # The runtime's C++ and its cover for libc's __cxa_atexit stay inside it: exported, they
+                # would replace operator new or the exit handlers of every other library of the process.
+                self.assertEqual(sorted(name for name in defined if name.startswith(("_Z", "__cxa_"))), [])
+                undefined = {name: binding for name, (binding, section) in symbols.items() if section == "UND"}
+                # It loads without a Blocks runtime: what it names of one is weak.
+                blocks = {name: binding for name, binding in undefined.items() if "Block" in name}
+                self.assertEqual(set(blocks.values()), {"WEAK"}, blocks)
+                self.assertIn("_Block_copy", blocks)
+                self.assertEqual(sorted(name for name in undefined if name.startswith(("swift_", "dispatch_", "_dyld", "mach_"))), [])
+
+    def test_the_build_refuses_a_compiler_that_is_not_there_and_reports_one_that_fails(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-objc4-build-test-") as work:
+            out = os.path.join(work, "out")
+            run = subprocess.run([sys.executable, "-B", BUILD, "--clang", os.path.join(work, "no-clang"), "--out", out],
+                                 stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=SECONDS)
+            self.assertEqual((run.returncode, run.stdout), (2, ""))
+            self.assertIn("is not an executable file", run.stderr)
+            self.assertFalse(os.path.exists(os.path.join(out, "lib", "libobjc.so.A")))
+            for name in ("clang", "clang++"):
+                with open(os.path.join(work, name), "w") as f:
+                    f.write("#!/bin/sh\necho 'standin: error: refused' >&2\nexit 3\n")
+                os.chmod(os.path.join(work, name), 0o755)
+            run = subprocess.run([sys.executable, "-B", BUILD, "--clang", os.path.join(work, "clang"), "--out", out],
+                                 stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=SECONDS)
+            self.assertEqual((run.returncode, run.stdout), (1, ""))
+            self.assertIn("standin: error: refused", run.stderr)
+            self.assertIn("exit status 3", run.stderr)
+            self.assertFalse(os.path.exists(os.path.join(out, "lib", "libobjc.so.A")))
+            run = subprocess.run([sys.executable, "-B", BUILD, "--out", out],
+                                 stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=SECONDS)
+            self.assertEqual(run.returncode, 2)
+
+
+class Runtime(Case):
+    """The programs of toolchain/tests/objc4: one behavior of the runtime each."""
+
+    def test_classes_compiled_into_an_image_are_registered_loaded_and_initialized(self):
+        self.passes("classes", 86)
+
+    def test_the_options_of_the_environment_are_read(self):
+        program = self.toolchain.program("release", "classes", ["classes.m"])
+        status, out, err = execute([program], {"OBJC_PRINT_LOAD_METHODS": "YES"})
+        self.assertEqual((status, out), (0, "done classes: 86 checks\n"), err)
+        loads = re.findall(r"^objc\[[0-9]+\]: LOAD: (\+\[.* load\])$", err, re.M)
+        self.assertEqual(loads, ["+[Animal load]", "+[Dog load]", "+[Animal(Loaded) load]"])
+        status, out, err = execute([program], {"OBJC_HELP": "YES"})
+        self.assertEqual(status, 0, err)
+        self.assertRegex(err, r"(?m)^objc\[[0-9]+\]: OBJC_PRINT_LOAD_METHODS: log calls to class and category \+load methods$")
+
+    def test_a_message_reaches_its_method_with_every_argument_and_returns_every_kind_of_result(self):
+        self.passes("msgsend", 1266)
+
+    def test_an_unanswered_message_is_resolved_or_forwarded_with_its_arguments(self):
+        self.passes("forwarding", 34)
+
+    def test_an_unanswered_message_without_a_forward_handler_aborts_naming_it(self):
+        for variant in VARIANTS:
+            with self.subTest(variant=variant):
+                program = self.toolchain.program(variant, "forwarding", ["forwarding.m"])
+                self.aborts(program, ["unrecognized"], "sending\n",
+                            r"^objc\[[0-9]+\]: -\[Lazy neverImplemented:\]: unrecognized selector sent to instance 0x[0-9a-f]+ "
+                            r"\(no message forward handler is installed\)\n$")
+                self.aborts(program, ["unrecognized-class"], "sending\n",
+                            r"^objc\[[0-9]+\]: \+\[LazyChild noClassMethod\]: unrecognized selector sent to instance 0x[0-9a-f]+ ")
+
+    def test_categories_add_to_and_replace_in_a_class(self):
+        self.passes("categories", 38)
+
+    def test_protocols_are_registered_and_conformance_is_found(self):
+        self.passes("protocols", 50)
+
+    def test_weak_references_are_cleared_when_the_object_is_deallocated(self):
+        self.passes("weak", 20, flags=["-fobjc-arc"])
+
+    def test_the_weak_reference_functions_keep_the_table_right(self):
+        self.passes("weakapi", 24)
+
+    def test_autorelease_pools_release_what_they_hold_when_popped(self):
+        self.passes("autorelease", 26)
+
+    def test_associated_objects_follow_their_policy_and_their_owner(self):
+        self.passes("associated", 36)
+
+    def test_reference_counts_overflow_into_the_side_table_and_hold_under_threads(self):
+        self.passes("refcount", 21)
+
+    def test_locks_and_thread_local_state_hold_under_threads(self):
+        self.passes("threads", 19)
+
+    def test_the_runtime_survives_fork_in_parent_and_child(self):
+        self.passes("fork", 5)
+
+    def test_exceptions_reach_the_handler_for_their_class_through_the_runtime_s_frames(self):
+        self.passes("exceptions", 16)
+
+    def test_an_uncaught_exception_reaches_its_handler_and_aborts(self):
+        for variant in VARIANTS:
+            with self.subTest(variant=variant):
+                program = self.toolchain.program(variant, "exceptions", ["exceptions.m"])
+                status, out, err = execute([program, "uncaught"])
+                self.assertEqual((status, out), (-signal.SIGABRT, "throwing\nuncaught handler: SmallProblem 99\n"), err)
+
+    def test_a_c_program_uses_the_runtime_without_registering_an_image(self):
+        for variant in VARIANTS:
+            with self.subTest(variant=variant):
+                program = self.toolchain.program(variant, "capi", ["capi.c"], objcrt=0)
+                self.assertEqual(execute([program]), (0, "done capi: 12 checks\n", ""))
+
+
+class Images(Case):
+    """Image registration: several images, an image loaded later, and registrations that are refused."""
+
+    def images(self, variant, grown):
+        """The program of images.m with its three libraries, the first built with LIB_GROWN if `grown`; (program, plugin)."""
+        toolchain = self.toolchain
+        directory = os.path.join(toolchain.work, "images-%s-%s" % (variant, "grown" if grown else "same"))
+        os.makedirs(directory, exist_ok=True)
+        lib_flags = ["-DLIB_GROWN"] if grown else []
+        library = toolchain.link(variant, os.path.join(directory, "libimagelib.so"),
+                                 [toolchain.compile(variant, directory, "imagelib.m", lib_flags)], shared=True)
+        plain = toolchain.link(variant, os.path.join(directory, "libimageplain.so"),
+                               [toolchain.compile(variant, directory, "imageplain.c")], shared=True)
+        # The plugin is compiled against the library as it is, like a plugin built after the library grew.
+        plugin = toolchain.link(variant, os.path.join(directory, "libimageplugin.so"),
+                                [toolchain.compile(variant, directory, "imageplugin.m", lib_flags)], shared=True, flags=[library])
+        # The program is compiled against the library as it was.
+        objects = [toolchain.compile(variant, directory, source) for source in ("images.m", "images_more.m")]
+        program = toolchain.link(variant, os.path.join(directory, "images"), objects,
+                                 flags=[library, plain, "-Wl,--export-dynamic", "-Wl,--no-as-needed"])
+        return program, plugin
+
+    def test_images_register_in_dependency_order_and_work_across_each_other(self):
+        for variant in VARIANTS:
+            with self.subTest(variant=variant):
+                program, plugin = self.images(variant, grown=False)
+                self.assertEqual(execute([program, plugin]),
+                                 (0, "layout: LibBase 16, own at 12, own2 at 16, Derived 24\ndone images: 61 checks\n", ""))
+
+    def test_the_ivars_of_a_subclass_move_when_the_superclass_in_another_image_has_grown(self):
+        for variant in VARIANTS:
+            with self.subTest(variant=variant):
+                program, plugin = self.images(variant, grown=True)
+                self.assertEqual(execute([program, plugin]),
+                                 (0, "layout: LibBase 64, own at 68, own2 at 72, Derived 80\ndone images: 61 checks\n", ""))
+
+    def imageinfo(self, variant, kind):
+        """The program of imageinfo.m, with the entry `kind` of imageinfo_extra.c after its own if `kind` is given."""
+        toolchain = self.toolchain
+        directory = os.path.join(toolchain.work, "imageinfo-%s-%s" % (variant, kind))
+        os.makedirs(directory, exist_ok=True)
+        objects = [toolchain.compile(variant, directory, "imageinfo.m")]
+        if kind is not None:
+            objects.append(toolchain.compile(variant, directory, "imageinfo_extra.c", ["-DIMAGEINFO_" + kind]))
+        return toolchain.link(variant, os.path.join(directory, "imageinfo"), objects)
+
+    def test_the_image_info_of_an_image_is_what_holds_for_all_of_its_object_files(self):
+        for variant in VARIANTS:
+            with self.subTest(variant=variant):
+                found = "instance property of the category: found\nclass property of the category: %s\nmethods: 3 4\n"
+                self.assertEqual(execute([self.imageinfo(variant, None)]), (0, found % "found", ""))
+                self.assertEqual(execute([self.imageinfo(variant, "OLD")]), (0, found % "absent", ""))
+                self.aborts(self.imageinfo(variant, "VERSION"), [], "",
+                            r"^objc\[[0-9]+\]: \S*imageinfo: objc_imageinfo entry 1 has version 7; the runtime knows version 0\n$")
+                self.aborts(self.imageinfo(variant, "HALF"), [], "",
+                            r"^objc\[[0-9]+\]: \S*imageinfo: the objc_imageinfo section has 12 bytes, which is not a whole "
+                            r"number of entries\n$")
+
+    def test_an_image_that_would_register_twice_is_refused(self):
+        for variant in VARIANTS:
+            with self.subTest(variant=variant):
+                once = self.toolchain.program(variant, "registered_once", ["registered_twice.m"])
+                self.assertEqual(execute([once]), (0, "main reached\n", ""))
+                twice = self.toolchain.program(variant, "registered_twice", ["registered_twice.m"], objcrt=2)
+                self.aborts(twice, [], "", r"^objc\[[0-9]+\]: \S*registered_twice registered twice "
+                                           r"\(is objcrt\.o linked into it more than once\?\)\n$")
+
+    def test_a_registration_of_another_format_version_is_refused(self):
+        for variant in VARIANTS:
+            with self.subTest(variant=variant):
+                program = self.toolchain.program(variant, "bad_registration", ["bad_registration.c"], objcrt=0)
+                self.aborts(program, [], "registering\n",
+                            r"^objc\[[0-9]+\]: an image registered with version 99 and 3 sections of the registration format; "
+                            r"this runtime reads version 1 with 15 sections ")
+
+
+class Unsupported(unittest.TestCase):
+    def test_the_build_refuses_a_machine_it_has_no_messenger_for(self):
+        machine = "aarch64" if platform.machine() != "aarch64" else "x86_64"
+        wrapper = ("import platform, runpy, sys\nplatform.machine = lambda: %r\nsys.argv = [%r, '--clang', '/bin/true', '--out', sys.argv[1]]\n"
+                   "runpy.run_path(%r, run_name='__main__')\n" % (machine if machine == "x86_64" else "riscv64", BUILD, BUILD))
+        with tempfile.TemporaryDirectory(prefix="nashi-objc4-build-test-") as work:
+            run = subprocess.run([sys.executable, "-B", "-c", wrapper, os.path.join(work, "out")],
+                                 stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=SECONDS)
+            self.assertEqual((run.returncode, run.stdout), (2, ""))
+            self.assertRegex(run.stderr, r"^build: the port has no messenger for \S+ \(it has one for: aarch64\)\n$")
+            self.assertFalse(os.path.exists(os.path.join(work, "out")))
+
+
+if __name__ == "__main__":
+    unittest.main()

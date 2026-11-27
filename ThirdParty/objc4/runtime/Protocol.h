@@ -42,6 +42,7 @@
 // Use the functions in objc/runtime.h instead.
 
 OBJC_AVAILABLE(10.0, 2.0, 9.0, 1.0, 2.0)
+OBJC_VISIBLE
 @interface Protocol : NSObject
 @end
 

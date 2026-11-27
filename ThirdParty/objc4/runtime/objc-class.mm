@@ -161,7 +161,9 @@
 #include "objc-malloc-instance.h"
 #include <objc/message.h>
 
+#if !OBJC_ELF
 #include <os/linker_set.h>
+#endif
 
 /***********************************************************************
 * Information about multi-thread support:
@@ -915,6 +917,9 @@ inform_duplicate(const char *name, Class oldCls, Class newCls)
     const char *newName = newHeader ? newHeader->fname() : "??";
     const objc_duplicate_class **_dupi = NULL;
 
+#if !OBJC_ELF
+    // The set lists duplicates that system libraries are known to hold; none
+    // is declared on ELF.
     LINKER_SET_FOREACH(_dupi, const objc_duplicate_class **, "__objc_dupclass") {
         const objc_duplicate_class *dupi = *_dupi;
 
@@ -922,6 +927,7 @@ inform_duplicate(const char *name, Class oldCls, Class newCls)
             return;
         }
     }
+#endif
 
     OBJC_DEBUG_OPTION_REPORT_ERROR(DebugDuplicateClasses,
          "Class %s is implemented in both %s (%p) and %s (%p). "

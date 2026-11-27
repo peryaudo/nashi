@@ -104,7 +104,7 @@ typedef struct OBJC_MAP_AVAILABILITY _NXMapTablePrototype {
 
 OBJC_EXPORT NXMapTable * _Nonnull
 NXCreateMapTableFromZone(NXMapTablePrototype prototype,
-                         unsigned capacity, void * _Nullable zone __unused)
+                         unsigned capacity, void * _Nullable zone __attribute__((unused)))
     OBJC_MAP_AVAILABILITY;
 
 OBJC_EXPORT NXMapTable * _Nonnull

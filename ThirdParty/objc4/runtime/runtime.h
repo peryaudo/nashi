@@ -1898,12 +1898,12 @@ class_respondsToMethod(Class _Nullable cls, SEL _Nonnull sel)
 ;
 
 OBJC_EXPORT id _Nullable
-object_copyFromZone(id _Nullable anObject, size_t nBytes, void * _Nullable zone __unused)
+object_copyFromZone(id _Nullable anObject, size_t nBytes, void * _Nullable zone __attribute__((unused)))
     OBJC_OSX_DEPRECATED_OTHERS_UNAVAILABLE(10.0, 10.5, "use object_copy instead");
 
 OBJC_EXPORT id _Nullable
 class_createInstanceFromZone(Class _Nullable, size_t idxIvars,
-                             void * _Nullable zone __unused)
+                             void * _Nullable zone __attribute__((unused)))
     OBJC_OSX_DEPRECATED_OTHERS_UNAVAILABLE(10.0, 10.5, "use class_createInstance instead");
 
 

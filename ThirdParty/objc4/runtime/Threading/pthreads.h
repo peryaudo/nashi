@@ -44,7 +44,12 @@ static inline int objc_thread_equal(objc_thread_t t1, objc_thread_t t2) {
 
 #if !_OBJC_PTHREAD_IS_DARWIN
 static inline bool objc_is_threaded() {
+#if OBJC_ELF
+    // Unknown counts as threaded.
+    return _objc_elf_thread_count() != 1;
+#else
     return true;
+#endif
 }
 
 __attribute__((const))
@@ -232,7 +237,13 @@ public:
     }
 
     void unlockForkedChild() {
+#if OBJC_ELF
+        // The owner is a thread of the parent. A pthread mutex refuses an
+        // unlock by any other thread, so the lock is made anew.
+        reset();
+#else
         unlock();
+#endif
     }
 
     void reset() {

@@ -27,21 +27,31 @@
 #include "objc-weak.h"
 #include "InitWrappers.h"
 
+#if !OBJC_ELF
 #include <malloc/malloc.h>
+#endif
 #include <stdint.h>
 #include <stdbool.h>
+#if !OBJC_ELF
 #include <mach-o/dyld.h>
 #include <mach-o/nlist.h>
+#endif
 #include <sys/types.h>
+#if !OBJC_ELF
 #include <Block.h>
+#endif
 #include <map>
 #include "NSObject-internal.h"
 #include "NSObject-private.h"
 
+#if !OBJC_ELF
 #include <mach/mach.h>
+#endif
 #include <sys/mman.h>
 
+#if !OBJC_ELF
 #include <os/feature_private.h>
+#endif
 
 @interface NSInvocation
 - (SEL)selector;
@@ -110,6 +120,24 @@ static void _initializeSwiftRefcountingThenCallRelease(id objc);
 PtrauthGlobalAtomicFunction<id(*)(id)> swiftRetain{&_initializeSwiftRefcountingThenCallRetain};
 PtrauthGlobalAtomicFunction<void(*)(id)> swiftRelease{&_initializeSwiftRefcountingThenCallRelease};
 
+#if OBJC_ELF
+
+// The runtime does not link the Swift runtime. An object that uses Swift
+// reference counting comes from a process that has loaded it, so the two
+// functions are looked up when the first such object is retained or released.
+ALWAYS_INLINE
+static void _initializeSwiftRefcounting() {
+    auto retain = (id(*)(id))dlsym(RTLD_DEFAULT, "swift_retain");
+    auto release = (void(*)(id))dlsym(RTLD_DEFAULT, "swift_release");
+    if (!retain || !release)
+        _objc_fatal("an object uses Swift reference counting, but the "
+                    "process has no swift_retain and swift_release");
+    swiftRetain.store(retain, memory_order_relaxed);
+    swiftRelease.store(release, memory_order_relaxed);
+}
+
+#else
+
 extern "C" id swift_retain(id);
 extern "C" void swift_release(id);
 
@@ -120,6 +148,8 @@ static void _initializeSwiftRefcounting() {
     swiftRelease.store(swift_release, memory_order_relaxed);
     ASSERT(swiftRelease.load(memory_order_relaxed));
 }
+
+#endif
 
 static id _initializeSwiftRefcountingThenCallRetain(id objc) {
     _initializeSwiftRefcounting();
@@ -247,6 +277,11 @@ static void callSetWeaklyReferenced(id obj) {
 //
 
 id objc_retainBlock(id x) {
+#if OBJC_ELF
+    if (!_Block_copy)
+        _objc_fatal("objc_retainBlock: the process has no Blocks runtime "
+                    "(_Block_copy)");
+#endif
     return (id)_Block_copy(x);
 }
 
@@ -322,7 +357,11 @@ static bool weakTableScan() {
 }
 
 static void *weakTableScanThread(void *) {
+#if OBJC_ELF
+    pthread_setname_np(pthread_self(), "objc-weak-scan");
+#else
     pthread_setname_np("ObjC weak reference scanner");
+#endif
 
     struct timespec sleepInterval = { 0, 1000000 };
     char *intervalStr = getenv("OBJC_DEBUG_SCAN_WEAK_TABLES_INTERVAL_NANOSECONDS");
@@ -1945,7 +1984,8 @@ objc_object::sidetable_clearDeallocating()
 * Optimized retain/release/autorelease entrypoints
 **********************************************************************/
 
-#if ISA_HAS_INLINE_RC && !SUPPORT_INDEXED_ISA && __arm64__
+#if ISA_HAS_INLINE_RC && !SUPPORT_INDEXED_ISA && __arm64__ && !OBJC_ELF
+// (The ELF port has no assembly fast path and uses the C entry points.)
 // On ARM64 with nonpointer isa, objc_retain/release are provided by
 // retain-release-helpers-arm64.s. We still need the C implementation for
 // various slow paths. Expose those with _full suffixes.

@@ -31,6 +31,21 @@
 // classlist and catlist and protolist sections are marked const here
 // because those sections may be in read-only __DATA_CONST segments.
 
+#if OBJC_ELF
+
+// The writable loaded ranges of the image, where its classes lie.
+static inline void
+foreach_data_segment(const headerType *mhdr,
+                     std::function<void(const segmentType *, intptr_t slide)> code)
+{
+    _objc_elf_foreach_data_segment(mhdr,
+        [](const segmentType *seg, intptr_t slide, void *ctx) {
+            (*(std::function<void(const segmentType *, intptr_t slide)> *)ctx)(seg, slide);
+        }, &code);
+}
+
+#else
+
 static inline void
 foreach_data_segment(const headerType *mhdr,
                      std::function<void(const segmentType *, intptr_t slide)> code)
@@ -61,5 +76,7 @@ foreach_data_segment(const headerType *mhdr,
         seg = (const segmentType *)((char *)seg + seg->cmdsize);
     }
 }
+
+#endif // OBJC_ELF
 
 #endif

@@ -40,7 +40,9 @@
 #include <objc/objc.h>
 #include <objc/runtime.h>
 #include <Availability.h>
+#if __has_include(<mach-o/loader.h>)
 #include <mach-o/loader.h>
+#endif
 
 // Include NSObject.h only if we're ObjC. Module imports get unhappy
 // otherwise.
@@ -1096,7 +1098,7 @@ _objc_rootInit(id _Nonnull obj)
 
 OBJC_EXPORT
 id _Nullable
-_objc_rootAllocWithZone(Class _Nonnull cls, objc_zone_t _Nullable zone __unused)
+_objc_rootAllocWithZone(Class _Nonnull cls, objc_zone_t _Nullable zone __attribute__((unused)))
     OBJC_AVAILABLE(10.7, 5.0, 9.0, 1.0, 2.0);
 
 OBJC_EXPORT
@@ -1172,19 +1174,24 @@ OBJC_EXPORT BOOL
 objc_sync_try_enter(id _Nonnull obj)
     OBJC_AVAILABLE(10.15, 13.0, 13.0, 6.0, 5.0);
 
+// The linker's name for a C name: "_name" in Mach-O, "name" in ELF.
+#define _OBJC_C_SYMBOL_STR2(x) #x
+#define _OBJC_C_SYMBOL_STR(x) _OBJC_C_SYMBOL_STR2(x)
+#define _OBJC_C_SYMBOL(name) _OBJC_C_SYMBOL_STR(__USER_LABEL_PREFIX__) name
+
 OBJC_EXPORT id _Nullable
 objc_retain(id _Nullable obj)
-    __asm__("_objc_retain")
+    __asm__(_OBJC_C_SYMBOL("objc_retain"))
     OBJC_AVAILABLE(10.7, 5.0, 9.0, 1.0, 2.0);
 
 OBJC_EXPORT void
 objc_release(id _Nullable obj)
-    __asm__("_objc_release")
+    __asm__(_OBJC_C_SYMBOL("objc_release"))
     OBJC_AVAILABLE(10.7, 5.0, 9.0, 1.0, 2.0);
 
 OBJC_EXPORT id _Nullable
 objc_autorelease(id _Nullable obj)
-    __asm__("_objc_autorelease")
+    __asm__(_OBJC_C_SYMBOL("objc_autorelease"))
     OBJC_AVAILABLE(10.7, 5.0, 9.0, 1.0, 2.0);
 
 // Prepare a value at +1 for return through a +0 autoreleasing convention.

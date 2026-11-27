@@ -30,7 +30,9 @@
 
 #include <objc/objc-class.h>
 
+#if __has_include(<mach-o/loader.h>)
 #include <mach-o/loader.h>
+#endif
 
 // This file intentionally left blank.
 

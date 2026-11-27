@@ -44,6 +44,22 @@
 #  include <mach/vm_param.h>
 
 #  define OBJC_VM_MAX_ADDRESS    MACH_VM_MAX_ADDRESS
+#elif defined(__ELF__) && defined(__linux__) && __arm64__
+// The kernel's page size is not known when the runtime is built. These sizes
+// only shape the runtime's own allocations. User addresses have 48 bits.
+#  define PAGE_SIZE       16384
+#  define PAGE_MIN_SIZE   16384
+#  define PAGE_MAX_SIZE   16384
+#  define PAGE_MAX_SHIFT  14
+#  define OBJC_VM_MAX_ADDRESS  0x0000fffffffffff8ULL
+#elif defined(__ELF__) && defined(__linux__) && __x86_64__
+#  ifndef PAGE_SIZE
+#    define PAGE_SIZE     4096
+#  endif
+#  define PAGE_MIN_SIZE   4096
+#  define PAGE_MAX_SIZE   4096
+#  define PAGE_MAX_SHIFT  12
+#  define OBJC_VM_MAX_ADDRESS  0x00007ffffffffff8ULL
 #elif __arm64__
 #  define PAGE_SIZE       16384
 #  define PAGE_MIN_SIZE   16384

@@ -74,11 +74,16 @@ _Pragma("clang diagnostic pop")
             _objc_fatal("Assertion failed: (%s) - " message, #x __VA_OPT__(,) __VA_ARGS__); \
     } while(0)
 
-// Generate an alias for a function
+// The linker's prefix for a C name: "_" in Mach-O, none in ELF.
 #define _OBJC_ALIAS_STR(x) #x
+#define _OBJC_ALIAS_STR2(x) _OBJC_ALIAS_STR(x)
+#define OBJC_SYMBOL_PREFIX _OBJC_ALIAS_STR2(__USER_LABEL_PREFIX__)
+
+// Generate an alias for a function
 #define OBJC_DECLARE_FUNCTION_ALIAS(alias,orig)                             \
-    asm("  .globl _" _OBJC_ALIAS_STR(alias) "\n"                            \
-        "  .set _" _OBJC_ALIAS_STR(alias) ",_" _OBJC_ALIAS_STR(orig) "\n")
+    asm("  .globl " OBJC_SYMBOL_PREFIX _OBJC_ALIAS_STR(alias) "\n"          \
+        "  .set " OBJC_SYMBOL_PREFIX _OBJC_ALIAS_STR(alias) ","             \
+        OBJC_SYMBOL_PREFIX _OBJC_ALIAS_STR(orig) "\n")
 
 struct objc_class;
 struct objc_object;

@@ -144,7 +144,7 @@ OBJC_EXPORT id objc_allocate_object(Class cls, int extra)
 /* Inline declarations */
 
 OBJC_GC_DEPRECATED("it does nothing")
-static OBJC_INLINE void objc_collect(unsigned long options __unused) { }
+static OBJC_INLINE void objc_collect(unsigned long options __attribute__((unused))) { }
 OBJC_GC_DEPRECATED("it always returns NO")
 static OBJC_INLINE BOOL objc_collectingEnabled(void) { return NO; }
 #if TARGET_OS_OSX
@@ -152,9 +152,9 @@ OBJC_GC_DEPRECATED("it always returns nil")
 static OBJC_INLINE objc_zone_t objc_collectableZone(void) { return nil; }
 #endif
 OBJC_GC_DEPRECATED("it does nothing")
-static OBJC_INLINE void objc_setCollectionThreshold(size_t threshold __unused) { }
+static OBJC_INLINE void objc_setCollectionThreshold(size_t threshold __attribute__((unused))) { }
 OBJC_GC_DEPRECATED("it does nothing")
-static OBJC_INLINE void objc_setCollectionRatio(size_t ratio __unused) { }
+static OBJC_INLINE void objc_setCollectionRatio(size_t ratio __attribute__((unused))) { }
 OBJC_GC_DEPRECATED("it does nothing")
 static OBJC_INLINE void objc_startCollectorThread(void) { }
 
@@ -166,11 +166,19 @@ static OBJC_INLINE void objc_startCollectorThread(void) { }
 
 OBJC_GC_DEPRECATED("use OSAtomicCompareAndSwapPtr instead")
 static OBJC_INLINE BOOL objc_atomicCompareAndSwapPtr(id predicate, id replacement, volatile id *objectLocation) 
+#if __has_include(<libkern/OSAtomic.h>)
     { return OSAtomicCompareAndSwapPtr((void *)predicate, (void *)replacement, (void * volatile *)objectLocation); }
+#else
+    { return __sync_bool_compare_and_swap((void * volatile *)objectLocation, (void *)predicate, (void *)replacement); }
+#endif
 
 OBJC_GC_DEPRECATED("use OSAtomicCompareAndSwapPtrBarrier instead")
 static OBJC_INLINE BOOL objc_atomicCompareAndSwapPtrBarrier(id predicate, id replacement, volatile id *objectLocation) 
+#if __has_include(<libkern/OSAtomic.h>)
     { return OSAtomicCompareAndSwapPtrBarrier((void *)predicate, (void *)replacement, (void * volatile *)objectLocation); }
+#else
+    { return __sync_bool_compare_and_swap((void * volatile *)objectLocation, (void *)predicate, (void *)replacement); }
+#endif
 
 OBJC_GC_DEPRECATED("use OSAtomicCompareAndSwapPtr instead")
 static OBJC_INLINE BOOL objc_atomicCompareAndSwapGlobal(id predicate, id replacement, volatile id *objectLocation) 
@@ -221,17 +229,17 @@ static OBJC_INLINE void *objc_memmove_collectable(void *dst, const void *src, si
     { return memmove(dst, src, size); }
 
 OBJC_GC_DEPRECATED("it does nothing")
-static OBJC_INLINE void objc_finalizeOnMainThread(Class cls __unused) { }
+static OBJC_INLINE void objc_finalizeOnMainThread(Class cls __attribute__((unused))) { }
 OBJC_GC_DEPRECATED("it always returns NO")
-static OBJC_INLINE BOOL objc_is_finalized(void *ptr __unused) { return NO; }
+static OBJC_INLINE BOOL objc_is_finalized(void *ptr __attribute__((unused))) { return NO; }
 OBJC_GC_DEPRECATED("it does nothing")
-static OBJC_INLINE void objc_clear_stack(unsigned long options __unused) { }
+static OBJC_INLINE void objc_clear_stack(unsigned long options __attribute__((unused))) { }
 OBJC_GC_DEPRECATED("it always returns NO")
 static OBJC_INLINE BOOL objc_collecting_enabled(void) { return NO; }
 OBJC_GC_DEPRECATED("it does nothing")
-static OBJC_INLINE void objc_set_collection_threshold(size_t threshold __unused) { } 
+static OBJC_INLINE void objc_set_collection_threshold(size_t threshold __attribute__((unused))) { } 
 OBJC_GC_DEPRECATED("it does nothing")
-static OBJC_INLINE void objc_set_collection_ratio(size_t ratio __unused) { } 
+static OBJC_INLINE void objc_set_collection_ratio(size_t ratio __attribute__((unused))) { } 
 OBJC_GC_DEPRECATED("it does nothing")
 static OBJC_INLINE void objc_start_collector_thread(void) { }
 

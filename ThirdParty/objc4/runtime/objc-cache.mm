@@ -216,6 +216,18 @@ static void recordDeadCache(mask_t capacity)
 
 // "cache" is cache->buckets; "vtable" is cache->mask/occupied
 // hack to avoid conflicts with compiler's internal declaration
+#if OBJC_ELF
+asm("\n .pushsection .rodata.objc_empty_cache,\"a\",%progbits"
+    "\n .globl _objc_empty_vtable"
+    "\n .set _objc_empty_vtable, 0"
+    "\n .globl _objc_empty_cache"
+    "\n .type _objc_empty_cache,%object"
+    "\n .p2align 3"
+    "\n _objc_empty_cache: .space " stringize2(EMPTY_BYTES)
+    "\n .size _objc_empty_cache, " stringize2(EMPTY_BYTES)
+    "\n .popsection"
+    );
+#else
 asm("\n .section __TEXT,__const"
     "\n .globl __objc_empty_vtable"
     "\n .set __objc_empty_vtable, 0"
@@ -229,6 +241,7 @@ asm("\n .section __TEXT,__const"
     "\n __objc_empty_cache: .space " stringize2(EMPTY_BYTES)
 #endif
     );
+#endif // OBJC_ELF
 
 #if CONFIG_USE_PREOPT_CACHES || CONFIG_USE_PREOPT_CACHES_BUILD_ONLY
 __attribute__((used, section("__DATA_CONST,__objc_scoffs")))
@@ -1031,6 +1044,7 @@ void cache_t::destroy()
 **********************************************************************/
 
 
+#if !OBJC_ELF
 // A sentinel (magic value) to report bad thread_get_state status.
 // Must not be a valid PC.
 // Must not be zero - thread_get_state() on a new thread returns PC == 0.
@@ -1070,6 +1084,7 @@ static uintptr_t _get_pc_for_thread(thread_t thread)
 #error _get_pc_for_thread () not implemented for this architecture
 }
 #endif
+#endif // !OBJC_ELF
 
 
 /***********************************************************************
@@ -1138,6 +1153,18 @@ void cache_t::init()
                 kr, mach_error_string(kr));
 #endif // HAVE_TASK_RESTARTABLE_RANGES
 }
+
+#if OBJC_ELF
+
+// Linux shows no thread's program counter to another thread, so the only
+// state in which no thread can be reading a cache is known to be the one
+// in which the calling thread is the process's only thread.
+static int _collecting_in_critical(void)
+{
+    return _objc_elf_thread_count() != 1;
+}
+
+#else
 
 static int _collecting_in_critical(void)
 {
@@ -1232,6 +1259,8 @@ static int _collecting_in_critical(void)
     return result;
 
 }
+
+#endif // OBJC_ELF
 
 
 /***********************************************************************
@@ -1338,8 +1367,20 @@ void cache_t::collectNolock(bool collectALot)
     } 
     else {
         // No excuses.
+#if OBJC_ELF
+        // Other threads cannot be waited out (see _collecting_in_critical):
+        // the garbage stays listed until the process has one thread again.
+        if (_collecting_in_critical()) {
+            if (PrintCaches) {
+                _objc_inform ("CACHES: not collecting; "
+                              "the process has other threads");
+            }
+            return;
+        }
+#else
         while (_collecting_in_critical()) 
             ;
+#endif
     }
 
     // No cache readers in progress - garbage is now deletable
