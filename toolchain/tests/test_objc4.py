@@ -17,6 +17,11 @@ commit that toolchain/PINS.json pins llvm-project to. No patch of the series tou
 llvm-project, so that clang is the pinned one whatever job last ran. Without it every test here
 fails and says to run toolchain/build.
 
+Blocks are tried with the Blocks runtime the toolchain ships: libBlocksRuntime.so beside the
+standard library of the compiler that toolchain/build kept, the one test_target.py tries, found
+and judged usable as there. Without it the tests of blocks fail and say why; the others do not
+need it.
+
 The port has a messenger for aarch64 alone. On another machine the build is refused with status
 2, which the one test that does not need the runtime checks; the others fail and say so.
 """
@@ -412,6 +417,152 @@ class Images(Case):
                 self.aborts(program, [], "registering\n",
                             r"^objc\[[0-9]+\]: an image registered with version 99 and 3 sections of the registration format; "
                             r"this runtime reads version 1 with 15 sections ")
+
+
+def blocks_runtime():
+    """(libBlocksRuntime.so of the kept toolchain, None), or (None, why there is none)."""
+    import json
+    tool = test_target.load_tool()
+    with open(PINS) as f:
+        (pin,) = [entry["commit"] for entry in json.load(f)["repositories"] if entry["name"] == "swift"]
+    swiftc, problem = test_target.compiler_to_try(tool, os.path.join(tool.toolchain_dir(), "build"), pin, test_target.PATCHES)
+    if problem is not None:
+        return None, problem
+    library = os.path.join(os.path.dirname(os.path.dirname(swiftc)), "lib", "swift", "linux", "libBlocksRuntime.so")
+    if not os.path.isfile(library):
+        return None, "the toolchain of %s ships no Blocks runtime at %s" % (swiftc, library)
+    return library, None
+
+
+class Blocks(Case):
+    """Blocks with the Blocks runtime of the toolchain in the process (ThirdParty/objc4/elf/README.md)."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.library, problem = blocks_runtime()
+        if problem is not None:
+            raise AssertionError(problem)
+        cls.linked = [cls.library, "-Wl,-rpath," + os.path.dirname(cls.library)]
+
+    def program(self, variant, name, sources, flags=(), link_flags=None, objcrt=1):
+        """A program compiled with blocks and linked against the Blocks runtime, or against `link_flags` in its place."""
+        return self.toolchain.program(variant, name, sources, ["-fblocks"] + list(flags),
+                                      self.linked if link_flags is None else link_flags, objcrt)
+
+    def library_of(self, variant, name, source, flags=(), link_flags=()):
+        """A shared library of one source that registers with the runtime; its path."""
+        directory = os.path.join(self.toolchain.work, "blocks-libraries-%s" % variant)
+        os.makedirs(directory, exist_ok=True)
+        return self.toolchain.link(variant, os.path.join(directory, "lib%s.so" % name),
+                                   [self.toolchain.compile(variant, directory, source, ["-fblocks"] + list(flags))],
+                                   shared=True, flags=link_flags)
+
+    def runs(self, program, name, checks):
+        status, out, err = execute([program])
+        self.assertEqual((status, out), (0, "done %s: %d checks\n" % (name, checks)), err)
+        self.assertEqual(err, "")
+
+    def test_the_blocks_runtime_is_the_one_library_of_the_toolchain_and_needs_only_libc(self):
+        entries = self.toolchain.checked([self.toolchain.tool("llvm-readelf"), "-d", "-W", self.library])
+        self.assertRegex(entries, r"\(SONAME\)\s+Library soname: \[libBlocksRuntime\.so\]")
+        self.assertEqual(re.findall(r"\(NEEDED\)\s+Shared library: \[([^\]]+)\]", entries), ["libc.so.6"])
+        # The dispatch library beside it brings the same one, so a process with both has one.
+        dispatch = os.path.join(os.path.dirname(self.library), "libdispatch.so")
+        needed = re.findall(r"\(NEEDED\)\s+Shared library: \[([^\]]+)\]",
+                            self.toolchain.checked([self.toolchain.tool("llvm-readelf"), "-d", "-W", dispatch]))
+        self.assertIn("libBlocksRuntime.so", needed)
+
+    def test_the_runtime_exports_the_class_of_blocks_and_still_needs_no_blocks_runtime(self):
+        for variant in VARIANTS:
+            with self.subTest(variant=variant):
+                library = os.path.join(self.toolchain.runtime[variant], "lib", "libobjc.so.A")
+                readelf = self.toolchain.tool("llvm-readelf")
+                symbols = self.toolchain.checked([readelf, "--dyn-syms", "-W", library])
+                self.assertRegex(symbols, r"(?m)^\s*[0-9]+: [0-9a-f]+\s+[0-9]+ OBJECT\s+GLOBAL\s+DEFAULT\s+[0-9]+ OBJC_CLASS_\$_NSBlock$")
+                self.assertNotIn("BlocksRuntime", self.toolchain.checked([readelf, "-d", "-W", library]))
+
+    def test_blocks_are_copied_released_and_counted_as_objects_and_keep_what_they_capture(self):
+        for variant in VARIANTS:
+            with self.subTest(variant=variant):
+                self.runs(self.program(variant, "blocks", ["blocks.m"]), "blocks", 86)
+
+    def test_blocks_are_objects_in_a_program_that_holds_the_areas_itself(self):
+        # Without position-independent code the linker copies the areas into the program, and
+        # every library, the Blocks runtime included, uses the copies.
+        for variant in VARIANTS:
+            with self.subTest(variant=variant):
+                program = self.program(variant, "blocks_fixed", ["blocks.m"], ["-fno-pic"], self.linked + ["-no-pie"])
+                relocations = self.toolchain.checked([self.toolchain.tool("llvm-readelf"), "-r", "-W", program])
+                self.assertRegex(relocations, r"R_AARCH64_COPY\s+[0-9a-f]+\s+_NSConcreteStackBlock\b")
+                self.runs(program, "blocks", 86)
+
+    def test_under_arc_a_method_keeps_a_block_it_was_passed_and_the_block_what_it_captured(self):
+        for variant in VARIANTS:
+            with self.subTest(variant=variant):
+                self.runs(self.program(variant, "blocks_arc", ["blocks_arc.m"], ["-fobjc-arc"]), "blocks_arc", 29)
+
+    def test_without_a_blocks_runtime_a_block_is_called_and_copying_one_aborts_naming_what_is_missing(self):
+        for variant in VARIANTS:
+            with self.subTest(variant=variant):
+                program = self.program(variant, "blocks_none", ["blocks_none.m"],
+                                       ["-Xclang", "-fblocks-runtime-optional"], link_flags=[])
+                needed = self.toolchain.checked([self.toolchain.tool("llvm-readelf"), "-d", "-W", program])
+                self.assertNotIn("BlocksRuntime", needed)
+                self.aborts(program, [], "called: 2\nretaining\n",
+                            r"^objc\[[0-9]+\]: objc_retainBlock: the process has no Blocks runtime \(_Block_copy\)\n$")
+
+    def host(self, variant):
+        program = self.program(variant, "blocks_host", ["blocks_host.c"], link_flags=[], objcrt=0)
+        self.assertNotIn("BlocksRuntime", self.toolchain.checked([self.toolchain.tool("llvm-readelf"), "-d", "-W", program]))
+        return program
+
+    def plugin(self, variant):
+        return self.library_of(variant, "blocksplugin", "blocks_plugin.m", link_flags=self.linked)
+
+    def test_a_blocks_runtime_that_arrives_with_a_library_loaded_for_itself_makes_its_blocks_objects(self):
+        for variant in VARIANTS:
+            with self.subTest(variant=variant):
+                status, out, err = execute([self.host(variant), self.plugin(variant)])
+                self.assertEqual((status, out, err), (0, "loaded 1\ndone blocks_plugin: 9 checks\n", ""))
+
+    def test_a_second_blocks_runtime_in_the_process_is_refused(self):
+        for variant in VARIANTS:
+            with self.subTest(variant=variant):
+                fake = self.library_of(variant, "blocksfake", "blocks_fake.c", ["-DFAKE_COMPLETE"])
+                self.aborts(self.host(variant), [self.plugin(variant), fake], "loaded 1\ndone blocks_plugin: 9 checks\n",
+                            r"^objc\[[0-9]+\]: a second Blocks runtime in the process: \S*/libblocksfake\.so, after "
+                            r"\S*/libBlocksRuntime\.so, whose blocks the runtime has made objects\n$")
+                # The other way around: the stand-in is taken, and the real one refused.
+                status, out, err = execute([self.host(variant), fake])
+                self.assertEqual((status, out, err), (0, "loaded 1 (nothing to run)\n", ""))
+                self.aborts(self.host(variant), [fake, self.plugin(variant)], "loaded 1 (nothing to run)\n",
+                            r"^objc\[[0-9]+\]: a second Blocks runtime in the process: \S*/libBlocksRuntime\.so, after "
+                            r"\S*/libblocksfake\.so, ")
+
+    def test_a_blocks_runtime_that_lacks_what_the_runtime_needs_is_refused_naming_it(self):
+        for variant in VARIANTS:
+            with self.subTest(variant=variant):
+                partial = self.library_of(variant, "blockspartial", "blocks_fake.c", ["-DFAKE_PARTIAL"])
+                self.aborts(self.host(variant), [partial], "",
+                            r"^objc\[[0-9]+\]: the Blocks runtime of the process \(\S*/libblockspartial\.so\) has no "
+                            r"_NSConcreteMallocBlock; ")
+
+    def test_an_area_of_the_blocks_runtime_that_is_not_empty_is_refused(self):
+        for variant in VARIANTS:
+            with self.subTest(variant=variant):
+                used = self.library_of(variant, "blocksinuse", "blocks_fake.c", ["-DFAKE_IN_USE"])
+                self.aborts(self.host(variant), [used], "",
+                            r"^objc\[[0-9]+\]: _NSConcreteStackBlock of the Blocks runtime \(\S*/libblocksinuse\.so\) is in use "
+                            r"already; ")
+
+    def test_a_class_with_the_name_of_a_class_of_blocks_is_refused_when_the_blocks_runtime_arrives(self):
+        for variant in VARIANTS:
+            with self.subTest(variant=variant):
+                named = self.library_of(variant, "blocksnamed", "blocks_named.m")
+                self.aborts(self.host(variant), [named, self.plugin(variant)], "loaded 1 (nothing to run)\n",
+                            r"^objc\[[0-9]+\]: the class _NSConcreteStackBlock for blocks cannot be made: a class of that "
+                            r"name is registered already\n$")
 
 
 class Unsupported(unittest.TestCase):

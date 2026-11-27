@@ -278,11 +278,10 @@ static void callSetWeaklyReferenced(id obj) {
 
 id objc_retainBlock(id x) {
 #if OBJC_ELF
-    if (!_Block_copy)
-        _objc_fatal("objc_retainBlock: the process has no Blocks runtime "
-                    "(_Block_copy)");
-#endif
+    return (id)_objc_elf_block_copy(x);
+#else
     return (id)_Block_copy(x);
+#endif
 }
 
 //

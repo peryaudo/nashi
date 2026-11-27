@@ -300,6 +300,9 @@ static int findObject(struct dl_phdr_info *info, size_t, void *data)
     return 0;
 }
 
+// Set once this library's own image, which holds NSBlock, has been read.
+static bool LibobjcImageRead;
+
 void _objc_elf_register_image(const struct objc_elf_image *image)
 {
     if (image->version != OBJC_ELF_IMAGE_VERSION
@@ -353,15 +356,22 @@ void _objc_elf_register_image(const struct objc_elf_image *image)
     }
     bool hasInfo = mergedImageInfo(image, name, node->header.info);
 
+    void *handle = nullptr;
     if (!found.isProgram) {
         // Keep the object loaded: the runtime uses its metadata in place.
-        if (!dlopen(name, RTLD_NOLOAD | RTLD_NODELETE | RTLD_LAZY)) {
+        handle = dlopen(name, RTLD_NOLOAD | RTLD_NODELETE | RTLD_LAZY);
+        if (!handle) {
             _objc_fatal("%s: cannot be kept loaded (%s)", name, dlerror());
         }
     }
 
     node->next = RegisteredImages.load(std::memory_order_relaxed);
     RegisteredImages.store(node, std::memory_order_release);
+
+    // Blocks become objects before code of the image can run.
+    if (LibobjcImageRead) {
+        _objc_elf_blocks_image(handle);
+    }
 
     if (!hasInfo) {
         // objcrt.o without any Objective-C in the image.
@@ -410,6 +420,8 @@ __attribute__((constructor, used))
 static void libobjc_elf_init(void)
 {
     _objc_elf_register_image(&libobjcImage);
+    LibobjcImageRead = true;
+    _objc_elf_blocks_image(nullptr);
 }
 
 
