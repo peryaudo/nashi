@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/prop_TryComparison_areInIncreasingOrder_boundary",
+  "records": [
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": "bang"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["order 10 40"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e8113faf2190119bfc148f4513cd934f63757b9d7fff8162c55424e603122ca"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/compile_type_Reduce",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37e3ab18f73ebfc4739b1e2589fb47087f84208e72055b7933691596ff7456e6"
+}

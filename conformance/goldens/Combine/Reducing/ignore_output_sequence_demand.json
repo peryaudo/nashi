@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/ignore_output_sequence_demand",
+  "records": [
+    {
+      "key": "events before a request",
+      "kind": "value",
+      "value": ["subscription", "finished"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b18cb717b42fb47f170d75714d7a4c9c1e4ebacdc2b2d67a41f92d2f45685dd"
+}

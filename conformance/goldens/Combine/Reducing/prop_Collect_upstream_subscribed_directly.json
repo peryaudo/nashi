@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/prop_Collect_upstream_subscribed_directly",
+  "records": [
+    {
+      "key": "elements from the upstream",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "completions from the upstream",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fae677182d4d618339e4dd3855ae5a7ccf8d1346f8851cb58040757f7d727deb"
+}

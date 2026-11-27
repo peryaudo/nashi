@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/try_all_satisfy_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the upstream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "TryAllSatisfy"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d021fce90eb92118504c830f8bacb6f128f2dd1c535d721935f95a5f3cf13d60"
+}

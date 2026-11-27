@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/all_satisfy_inner_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["downstream", "result", "initial", "status"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccada726098fa8d23d24dba02f8638f05328fac66f17cf81b84e0734922fcf97"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/contains_subject_two_sinks",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value false", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value false", "finished"]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["== t2 t3x", "== t2 t3x", "== t1 t3x", "== t1 t3x", "== t5 t3x", "== t5 t3x"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a941107c8e02e332fc8308147b9aa6d2bedcb1fd91a05759d330bb0c66b48f00"
+}

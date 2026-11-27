@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/try_min_subject_two_sinks_other",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value 20", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value 20", "finished"]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["order 20 70", "order 20 70", "order 90 20", "order 90 20"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "582f0833aea0c923bdf4fd0b63bdee8ebb765cdacd65de191c8b197df51a9269"
+}

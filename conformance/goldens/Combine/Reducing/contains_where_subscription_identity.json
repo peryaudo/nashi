@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/contains_where_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the upstream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "ContainsWhere"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f109904f61b72c678ee1aae2ed3943ea42b9e19b8e2d628d79cd7181ddca0c31"
+}

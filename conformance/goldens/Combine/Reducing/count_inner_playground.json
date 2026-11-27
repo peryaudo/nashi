@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/count_inner_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Count"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f5bd1016a1528564df9e4d4adf654b66558ae5bf1a7fbb804c2edafa24d11e9"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/collect_by_count_releases_on_cancel",
+  "records": [
+    {
+      "key": "subscriber alive after subscribing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscriber alive after cancel()",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dea82be074685af863ba56f28ba143decbf6ecf41c63991efbd36dcc076aed36"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/try_contains_where_end_without_demand",
+  "records": [
+    {
+      "key": "events before a request",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished"]
+    },
+    {
+      "key": "events after the first request",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "value false", "finished"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "value false", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "360b87883c53266433793fdf838db55b71927bffdc5eebf542a06683e3d474bf"
+}

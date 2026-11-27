@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/try_max_end_without_demand",
+  "records": [
+    {
+      "key": "events before a request",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished"]
+    },
+    {
+      "key": "events after the first request",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "finished"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7b30f8c4e98c31dbca1fe27303cd693926c437a4865bc867d26e145bf6721e4"
+}

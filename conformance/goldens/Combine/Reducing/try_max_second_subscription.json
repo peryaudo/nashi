@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/try_max_second_subscription",
+  "records": [
+    {
+      "key": "events after the second subscription",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "second cancel"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "second cancel", "upstream sends 20", "upstream got back max 0", "upstream sends finished", "value 20", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b6be611754a2d5e9c1bd3da548e56c3e0db3abe44a3b22ba8d695e2c6eb6127"
+}

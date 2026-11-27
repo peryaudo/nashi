@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Reducing/try_all_satisfy_demand_in_steps_other",
+  "records": [
+    {
+      "key": "events after subscribing",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited"]
+    },
+    {
+      "key": "events after the first request",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited"]
+    },
+    {
+      "key": "events after the second request",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d0741016e16ad662300c11a6df3eebb2b0577a0d021da1e95293abc4bae42d4"
+}

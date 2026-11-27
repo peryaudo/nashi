@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/try_reduce_throws_other",
+  "records": [
+    {
+      "key": "events at the throw",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends 7", "next 100 7", "upstream got back max 0", "upstream sends 8", "next 107 8", "upstream cancel", "failure bang", "upstream got back max 0"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends 7", "next 100 7", "upstream got back max 0", "upstream sends 8", "next 107 8", "upstream cancel", "failure bang", "upstream got back max 0", "upstream sends 9", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45173b3e18b621883500dcc44339f71d42c7afd9294e6f4c650a78adbd270ebe"
+}

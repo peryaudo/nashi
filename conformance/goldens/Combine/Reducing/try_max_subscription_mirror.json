@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/try_max_subscription_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["downstream", "result", "initial", "status"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b69ae561723b7599afa3c37553cbe7fb51b0bc3eff3537ee5b7e957d43b9906"
+}

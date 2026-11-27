@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/prop_TryContainsWhere_predicate",
+  "records": [
+    {
+      "key": "for the element that ends the stream",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "for another element",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["predicate 3", "predicate 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9f30801ad46fdfc6accede1273933a532d79384646c953077b3347a50dc899f"
+}

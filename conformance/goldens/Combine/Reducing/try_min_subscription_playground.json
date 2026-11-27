@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/try_min_subscription_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "TryComparison"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7e05232d63ff829b1e044aef7973f3a283ac792f530bda49741abca0183c053"
+}

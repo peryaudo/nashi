@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/try_contains_where_subject_two_sinks",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value false", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value false", "finished"]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["predicate 2", "predicate 2", "predicate 1", "predicate 1", "predicate 5", "predicate 5"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf9af2a135770dfe6022c316d6998f75b50e08a8ab96291d854bc72fdae2f688"
+}

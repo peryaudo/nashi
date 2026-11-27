@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/max_ties",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends t2a", "upstream got back max 0", "upstream sends t2b", "< t2a t2b", "upstream got back max 0", "upstream sends t2c", "< t2a t2c", "upstream got back max 0", "upstream sends finished", "value t2a", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "daa13f66c5fd9d1276cf134e779365792b55df52871ac6b88e32baf5cd3a7752"
+}

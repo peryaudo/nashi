@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/prop_Reduce_initial_boundary",
+  "records": [
+    {
+      "key": "initial after a run",
+      "kind": "value",
+      "value": 10
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8db3e3b250cd6a0c1d7b3a2a8816c07dc25999d4fbf8933a1815d639feb51b0"
+}

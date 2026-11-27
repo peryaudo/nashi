@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/collect_by_count_equal_same_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unequal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "567608b87a13c565dd0151dfcb60273c4e41ff1d31b9e3852e5f8712b7517cca"
+}

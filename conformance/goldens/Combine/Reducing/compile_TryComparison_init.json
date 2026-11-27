@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/compile_TryComparison_init",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3dde798c9881d8e97458b373df3c8bce0aae26af09c7afe4aca229201ae4d991"
+}

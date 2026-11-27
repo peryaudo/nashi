@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/contains_where_subscription_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["downstream", "result", "initial", "status"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39169e19cc89c2a0b4e8fac5c61fe2cf80fd5814d13ec3cc99e0e790dfe1766d"
+}

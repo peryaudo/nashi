@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/ContainsWhere_init_boundary",
+  "records": [
+    {
+      "key": "events at the call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "value false", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d8f226462b833756f6253fa7164137f9aaa2b87df1f4a90085c08b32257b076"
+}

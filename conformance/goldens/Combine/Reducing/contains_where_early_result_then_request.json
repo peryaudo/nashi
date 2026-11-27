@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/contains_where_early_result_then_request",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends 2", "predicate 2", "upstream got back max 0", "upstream sends 3", "predicate 3", "upstream cancel", "value true", "finished", "upstream got back max 0"]
+    },
+    {
+      "key": "events added by the request and the cancel",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b236ee5bb65bb4b5ef0daaa2c76d70e8bc1f98b629cd79941383330e7a0f6fa7"
+}

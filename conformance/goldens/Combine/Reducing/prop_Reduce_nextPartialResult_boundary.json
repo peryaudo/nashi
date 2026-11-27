@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/prop_Reduce_nextPartialResult_boundary",
+  "records": [
+    {
+      "key": "first call",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "second call",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["next 1 2", "next 1 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc566165a713920a44984f29cc0e137e2df62e52aaefbddfcffa51000db43dfa"
+}

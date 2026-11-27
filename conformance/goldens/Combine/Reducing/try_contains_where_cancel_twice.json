@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/try_contains_where_cancel_twice",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97580eeaf28d866ec781111ea60edd8496a51494dae236689406b2530295c6ab"
+}

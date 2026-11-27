@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/all_satisfy_releases_on_finish",
+  "records": [
+    {
+      "key": "subscriber alive after subscribing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscriber alive after the completion",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22568a0b825b848a5b611c0158aec06c2359202abb04eb4769619ee70c28da6c"
+}

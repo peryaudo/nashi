@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/try_all_satisfy_sequence_demand_other",
+  "records": [
+    {
+      "key": "events before a request",
+      "kind": "value",
+      "value": ["subscription", "predicate 7", "predicate 2", "predicate 9"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "predicate 7", "predicate 2", "predicate 9", "value true", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1d6c8e799e6ffee13d214f0da32258ef3c461cb3c916c547e1778fc88f88e9e"
+}

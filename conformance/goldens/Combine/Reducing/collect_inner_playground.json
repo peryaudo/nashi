@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/collect_inner_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Collect"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1ac335a3ae35e4b0e8c8d3dece3e94f18b326c4e2514a13c0414a570a0e0683"
+}

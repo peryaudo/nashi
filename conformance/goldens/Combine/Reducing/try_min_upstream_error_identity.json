@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/try_min_upstream_error_identity",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["is Oops true", "equals what was sent true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce8484722d327fd65500ce38033b23e8ccefe08dbb727d0ad70c4546e3ebe014"
+}

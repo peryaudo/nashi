@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/try_max_values_other",
+  "records": [
+    {
+      "key": "events after subscribing",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited"]
+    },
+    {
+      "key": "events before the completion",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends 70", "upstream got back max 0", "upstream sends 20", "order 70 20", "upstream got back max 0", "upstream sends 90", "order 70 90", "upstream got back max 0"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends 70", "upstream got back max 0", "upstream sends 20", "order 70 20", "upstream got back max 0", "upstream sends 90", "order 70 90", "upstream got back max 0", "upstream sends finished", "value 90", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93b9302ce7662dc63643f35321a05af80724197e8afa0d41deea441363409521"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/prop_CollectByCount_count_from_init",
+  "records": [
+    {
+      "key": "count after an element",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "781df46c77beb3e3c9f224e1aff142ce3cb37cdda1340d9c5bde08214b357d0d"
+}

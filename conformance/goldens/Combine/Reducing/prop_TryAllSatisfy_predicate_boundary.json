@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/prop_TryAllSatisfy_predicate_boundary",
+  "records": [
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": "bang"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["predicate 4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54d3f8dfbc5aecc2253081a0226dcba62183de33d5cb9549b9bd90f2bf9b40c6"
+}

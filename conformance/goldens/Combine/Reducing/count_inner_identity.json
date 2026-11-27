@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/count_inner_identity",
+  "records": [
+    {
+      "key": "something subscribed to the upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it is the downstream subscriber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Count"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee875109b1708cd957e0ba429ee90fd49fc994f0d725d1039e9bdb910ba0ed15"
+}

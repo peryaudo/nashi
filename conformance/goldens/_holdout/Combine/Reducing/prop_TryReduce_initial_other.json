@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/prop_TryReduce_initial_other",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": 100
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1020688da0f17f08aea2edeebce6a8afc10ff38326ea25b4db542a2eb059c7ec"
+}

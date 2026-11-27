@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/contains_inner_identity",
+  "records": [
+    {
+      "key": "something subscribed to the upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it is the downstream subscriber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Contains"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd83deda40c1ce88f2ce0b942d59d65a33e85e65a4c5eb01cb2dd5b2d1b340fc"
+}

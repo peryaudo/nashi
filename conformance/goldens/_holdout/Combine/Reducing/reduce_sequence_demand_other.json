@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/reduce_sequence_demand_other",
+  "records": [
+    {
+      "key": "events before a request",
+      "kind": "value",
+      "value": ["subscription", "next 100 7", "next 107 2", "next 109 9"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "next 100 7", "next 107 2", "next 109 9", "value 118", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39871d3a92e290346237b51224787ef740983fc01ddeed1c795c387452580818"
+}

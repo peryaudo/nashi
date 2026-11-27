@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/compile_Publisher_ignore_output",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ee7fc98331733bae169bb68cf3396c0c178dc5ffeb230ca29101dfd48a7a569"
+}

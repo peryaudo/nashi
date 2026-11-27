@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/collect_by_count_exact_multiple",
+  "records": [
+    {
+      "key": "events before the completion",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends 2", "upstream got back max 0", "upstream sends 1", "value [2, 1]", "upstream got back max 0", "upstream sends 5", "upstream got back max 0", "upstream sends 3", "value [5, 3]", "upstream got back max 0"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends 2", "upstream got back max 0", "upstream sends 1", "value [2, 1]", "upstream got back max 0", "upstream sends 5", "upstream got back max 0", "upstream sends 3", "value [5, 3]", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99da7fbcfa10285ddfb80d13f6a94f9b4f7ea9b6291d95fe5c31df33a0d26ec1"
+}

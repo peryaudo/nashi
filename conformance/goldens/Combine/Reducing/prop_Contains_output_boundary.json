@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/prop_Contains_output_boundary",
+  "records": [
+    {
+      "key": "output after the match",
+      "kind": "value",
+      "value": "t3x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8d4b8ed7a7a0f10ac0796d38c89bb6e06d54de2487c879bc6994c30cadf53e7"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/min_upstream_failure",
+  "records": [
+    {
+      "key": "events at the failure",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends t2", "upstream got back max 0", "upstream sends failure boom", "failure boom"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends t2", "upstream got back max 0", "upstream sends failure boom", "failure boom", "upstream sends t1", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "912bf8536c455a97b0caef0b08d90e02049bdbac3bb6db0569ab7ffdc3bb26bd"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/min_sequence_demand",
+  "records": [
+    {
+      "key": "events before a request",
+      "kind": "value",
+      "value": ["subscription", "< t1 t2", "< t5 t1"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "< t1 t2", "< t5 t1", "value t1", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4291601c9e22d8c93728545858b8d20903a713813205fa2e49b75cf194beb52c"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/min_by_stored",
+  "records": [
+    {
+      "key": "events after the operator",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "529b33bb4a4544b7fa99010faf7bd2ee8a3e9f068fc2ccc6f5de11b6acdda105"
+}

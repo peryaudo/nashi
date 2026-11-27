@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/max_by_cancel_other",
+  "records": [
+    {
+      "key": "events at cancel()",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends 70", "upstream got back max 0", "upstream cancel"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends 70", "upstream got back max 0", "upstream cancel", "upstream sends 20", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd4aea76b96e416f35fb1580b86bddf8f2f8c132155910c177c42e570b840165"
+}

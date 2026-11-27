@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/collect_by_count_sequence_demand_other",
+  "records": [
+    {
+      "key": "events before a request",
+      "kind": "value",
+      "value": ["subscription"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value [7, 2, 9]"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0fd3d0be6cea7f7f527b3eeb3541e94014a8f9cf53f0bd28a64e91aef08c876"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/max_subject_two_sinks",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value t5", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value t5", "finished"]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["< t2 t1", "< t2 t1", "< t2 t5", "< t2 t5"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "991cf311505d5f52a2372cb074d83447359fd93fe78f9c697ef5040a3dbd7a2b"
+}

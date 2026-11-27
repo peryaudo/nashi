@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/prop_Contains_output_from_init",
+  "records": [
+    {
+      "key": "output",
+      "kind": "value",
+      "value": "t3x"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5016f5ab530338055f3e2f0ba41665bea4bce9b944999c72a6c99e6a791fa281"
+}

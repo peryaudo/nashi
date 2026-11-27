@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/reduce_subject_late_sink",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value 18", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value 16", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ea20371645f026582677d1927a0c6ea33131fe5dff7cbc8f2bb3af281e3f9a4"
+}

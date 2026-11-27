@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/contains_where_late_subscription",
+  "records": [
+    {
+      "key": "events before the upstream hands over a subscription",
+      "kind": "value",
+      "value": ["upstream subscribed"]
+    },
+    {
+      "key": "events after it hands one over",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends 2", "predicate 2", "upstream got back max 0", "upstream sends finished", "value false", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99ac320be9f38ae90b5e9413b9e97dd07a2197251efbcf4dc2c7946a5d8a9a5c"
+}

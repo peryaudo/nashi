@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/prop_Comparison_areInIncreasingOrder_other",
+  "records": [
+    {
+      "key": "in increasing order",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["order 30 50"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0b95625f5452c854ad8abd991f26c56a6d5aa8e9dba91e8f6a2f3767d298d17"
+}

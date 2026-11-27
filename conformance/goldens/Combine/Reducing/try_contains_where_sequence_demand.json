@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/try_contains_where_sequence_demand",
+  "records": [
+    {
+      "key": "events before a request",
+      "kind": "value",
+      "value": ["subscription", "predicate 2", "predicate 1", "predicate 5"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "predicate 2", "predicate 1", "predicate 5", "value false", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afcde5de7f3fe67cdd5bead77dce611d92e0394f4d9069fd79a693f554e0ced6"
+}

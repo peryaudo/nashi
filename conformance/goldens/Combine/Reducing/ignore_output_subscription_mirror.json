@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/ignore_output_subscription_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "926207cb8e080dc3328c80730003defd2616b9734a8e22712be79db923baaa63"
+}

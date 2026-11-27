@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/Reduce_init_same_as_operator",
+  "records": [
+    {
+      "key": "made with the initializer",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends 2", "next 10 2", "upstream got back max 0", "upstream sends 1", "next 12 1", "upstream got back max 0", "upstream sends 5", "next 13 5", "upstream got back max 0", "upstream sends finished", "value 18", "finished"]
+    },
+    {
+      "key": "made with reduce",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends 2", "next 10 2", "upstream got back max 0", "upstream sends 1", "next 12 1", "upstream got back max 0", "upstream sends 5", "next 13 5", "upstream got back max 0", "upstream sends finished", "value 18", "finished"]
+    },
+    {
+      "key": "same as reduce",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c77934898d1184f0e48cfb053f7fcb825619077c09baac79b958187a38fbb3f"
+}

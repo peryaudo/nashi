@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/max_by_subscription_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Comparison"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7581d0a537a4a935566c3d62515ce9cfba70d1192c6475b596133a1ed1506e12"
+}

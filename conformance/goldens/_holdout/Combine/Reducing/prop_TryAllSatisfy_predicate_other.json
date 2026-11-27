@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/prop_TryAllSatisfy_predicate_other",
+  "records": [
+    {
+      "key": "for the element that ends the stream",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "for another element",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["predicate 6", "predicate 7"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ab3f2f5146bf1015955d8c5cbedbbbd4a0167f4acb6b686b6a50530e27ad3f4"
+}

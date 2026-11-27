@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/max_by_subject_late_sink",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value 50", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value 50", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7310f17f66099f575ba36b1f8984ab314739de9e6a9ad93ff49e2b1a2672c0c1"
+}

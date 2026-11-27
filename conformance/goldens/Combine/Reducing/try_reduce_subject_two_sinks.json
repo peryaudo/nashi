@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/try_reduce_subject_two_sinks",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value 18", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value 18", "finished"]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["next 10 2", "next 10 2", "next 12 1", "next 12 1", "next 13 5", "next 13 5"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3df3087568f9395c63a4861e5ced2f2120ac95f74116c371316fe455a803994"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/contains_sequence_demand_other",
+  "records": [
+    {
+      "key": "events before a request",
+      "kind": "value",
+      "value": ["subscription", "== t7 t6x", "== t2 t6x", "== t9 t6x"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "== t7 t6x", "== t2 t6x", "== t9 t6x", "value false", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81f164617db689300f8aa74db98300b4402dc994bcd7c888ad8b7d9f85bbaccb"
+}

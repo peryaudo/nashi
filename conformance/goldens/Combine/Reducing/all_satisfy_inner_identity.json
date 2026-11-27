@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/all_satisfy_inner_identity",
+  "records": [
+    {
+      "key": "something subscribed to the upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it is the downstream subscriber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "AllSatisfy"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3bdaef62dc13efc07e4f105f88459ae35f1e85a30e9bb3259a1cf39c83f9ebd"
+}

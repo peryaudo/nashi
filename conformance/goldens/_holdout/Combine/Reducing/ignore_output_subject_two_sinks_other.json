@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/ignore_output_subject_two_sinks_other",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["finished"]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc59fe9062077f812bfebdcc1532bc9ca8f9791ec54f2c862d3a6c08f43905f0"
+}

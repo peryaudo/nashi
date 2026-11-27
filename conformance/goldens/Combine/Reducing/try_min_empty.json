@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/try_min_empty",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31f09356f87a467469f2af6946f8ce4aa96c71f910a4a617be754df8455a616b"
+}

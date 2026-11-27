@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/contains_equal_operator_and_init",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unequal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f1f864404b27f211289bbc2f0fba65c029b5dba3a8c59338cfeb7730a12d0ff"
+}

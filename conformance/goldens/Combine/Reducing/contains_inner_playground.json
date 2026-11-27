@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/contains_inner_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Contains"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65c22d3728563a219b9d997eab26a743eda97e1dd55e50ab301af1d698df9cd9"
+}

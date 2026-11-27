@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/max_inner_identity",
+  "records": [
+    {
+      "key": "something subscribed to the upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it is the downstream subscriber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Comparison"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51f06f1c5936df3cd10dc4927d37cce99dee5c650abe8ac9daeacfd7179e7544"
+}

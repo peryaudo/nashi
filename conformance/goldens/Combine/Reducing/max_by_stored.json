@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/max_by_stored",
+  "records": [
+    {
+      "key": "events after the operator",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f127d3f7b48a5a10a254669fb8ba08d3dcc7ca39574260b893a52bba9f1e3ec1"
+}

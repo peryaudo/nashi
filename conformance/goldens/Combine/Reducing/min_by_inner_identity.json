@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/min_by_inner_identity",
+  "records": [
+    {
+      "key": "something subscribed to the upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it is the downstream subscriber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Comparison"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c760ccebd997374c771f123ba1119fe2048b1b01fe5628c38480b5876f4e1f0"
+}
