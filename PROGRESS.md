@@ -3,53 +3,59 @@
 Current milestone: M2 (toolchain and ObjC runtime)
 Completed milestones: M0, M1
 Last preflight: 2026-11-26
-Last updated: 2026-11-26 (cycle 22)
+Last updated: 2026-11-26 (cycle 23)
 
 ## In progress
 
 - No workflow is running. `shard-0` holds no unmerged unit. The 20 target-app clones (1.9 GB,
   gitignored) exist only under `shard-0/apps/`.
-- M2: the patched compiler is built with five patches in `toolchain/patches/swift/` (the triple
-  `<arch>-nashi-linux-gnu`: platform name `nashi`, `os(iOS)` true, ObjC interop on by default,
-  availability platform iOS with the deployment version from the triple or the pinned 26.2,
-  `targetEnvironment(simulator)` true). `toolchain/build` applies them to a copy
-  `$NASHI_TOOLCHAIN_DIR/swift-nashi` and keeps the last good compiler
-  (`~/.cache/nashi-toolchain`, record `build/nashi-built.json`, kept copy 3). No standard
-  library for the target yet; when it is built, a non-resilient module made for the unversioned
+- M2 toolchain: the patched compiler is built with five patches in `toolchain/patches/swift/`
+  (the triple `<arch>-nashi-linux-gnu`; `toolchain/README.md`, "What the target is held to").
+  No standard library for the target yet; a non-resilient module made for the unversioned
   triple is refused by client triples below 26.2 (noted on `M2/stdlib-objc-interop`). Do not
-  start two jobs of `toolchain/build` during one `make check`. What ADR-0002 will take from
-  the target is in `toolchain/README.md` ("What the target is held to").
-- The judges run by change (`tools/check-scope`); `make check` on main is always the full run
-  (30 min) and passed at the start of cycle 22, the first full run after a narrowed merge.
-- M3 beside M2: four areas are merged (`Combine/Protocols`, `Combine/Sink`,
-  `Combine/Subjects`, `Combine/Published`; 7,221 lines on the ratchet list). Fourteen
-  `Combine/*` areas are queued under `## M2` in `BACKLOG.md`, with the toolchain items between
-  them. ADR-0026: a member without a documentation page is declared only when the official
-  compiler requires it for a documented declaration (the two of `Published`).
+  start two jobs of `toolchain/build` during one `make check`.
+- M2 runtime: objc4-951.7 is ported to ELF and glibc as `libobjc.so.A`
+  (`ThirdParty/objc4/elf/`, built by `elf/build` with the pinned clang, tests in
+  `toolchain/tests/test_objc4.py`), aarch64 only. Blocks are objects over the toolchain's
+  `libBlocksRuntime.so`. `ThirdParty/objc4/elf/README.md` holds what ADR-0002 will take from
+  both (the first means of section 6.1, no switch under 6.2; BlocksRuntime over libclosure).
+  The link line (`objcrt.o`, `-fobjc-runtime=ios-26.2`) is still given by hand.
+- The judges run by change (`tools/check-scope`); a unit that touches `ThirdParty/objc4/elf/`
+  is judged by the full run (30 min). `make check` on main passed at the start of cycle 23.
+- M3 beside M2: six areas are merged (`Combine/Protocols`, `Sink`, `Subjects`, `Published`,
+  `Sequence`, `Mapping`; 2,033 public Combine probes on the ratchet list, 8,269 lines in
+  all). Twelve `Combine/*` areas are queued under `## M2` in `BACKLOG.md`; the toolchain items
+  stand between them, one after each area, so that one runs beside each area.
 
 ## Next three things
 
-1. Cycle 23 takes what `tools/next-work` prints: `Combine/Sequence`, `Combine/Mapping`
-   (`area-loop`, ordinary gate), `M2/objc4-elf` (`task-loop`, critical). The two areas both
-   edit `api-docs/Combine.json` in one shard: one after the other, each in its own run (an
-   area took 2 h 16 min in cycle 22). Two units of one shard must not run `make check` there
-   at once.
-2. Then `Combine/Filtering`, `Combine/Reducing`, `M2/blocks-runtime` in the order of the
-   backlog (toolchain items share `toolchain/patches/**`, `toolchain/tests/**`,
-   `ThirdParty/**`: one at a time). An `area-loop` run that returns `waiting-for-oracle` leaves
-   its job in `oracle/queue/`: wait until the daemon has emptied the queue, then launch a fresh
-   run (a resume replays the cached answer). A run cut off by a usage limit is `lost`: resume
-   it with `resumeFromRunId` after the reset.
-3. Rework takes one slot in three and none ran in cycles 21 and 22:
-   `M1/implementer-commit-mark`, `M1/r2-exists-status`, `M1/judge-hardening`. Reword license
-   markers quoted in findings before appending them to the log. `rule-amend` has not run
-   since before cycle 16; only catch-all kinds are over five (PROMPT_AMENDMENTS item 22(c)).
+1. Cycle 24 takes what `tools/next-work` prints: `Combine/Filtering` (`area-loop`) beside
+   `M2/objc-metadata-elf` (`task-loop`, critical), then `Combine/Reducing` beside
+   `M2/stdlib-objc-interop`. One area and one toolchain task ran side by side in `shard-0`
+   twice in cycle 23 and all four merged, at this cost: the task fixer's own `make check` in
+   the shard fails in the probe staging directory while the area's `tools/conform` runs
+   there, so only the merge queue judges the task's Swift suites. Two areas never run
+   together (both edit `api-docs/Combine.json`), nor two toolchain tasks (shared paths).
+2. `Combine/Mapping` left two probes quarantined (`scan_state_per_subscriber`,
+   `try_scan_state_per_subscriber`); the cause is in the probes (one log shared by two
+   subscribers). Either discard them (`tools/conform --discard`, section 7.6 step 5) or have
+   a spec author rewrite them with a log per subscriber; until then no golden shows a late
+   second subscriber of `scan`. `Foundation/BlockClasses` (queued after `M2/bridge-minimal`)
+   gives the three block classes their observed names.
+3. Rework takes at most one slot in three and none ran in cycles 21 to 23:
+   `M1/implementer-commit-mark`, `M1/r2-exists-status`, `M1/judge-hardening`. `rule-amend`
+   ran in cycle 23 (`silent-stub` and `weakened-check` at five) and found no rule to add; not
+   again before cycle 26 (PROMPT_AMENDMENTS item 22(c)). An area took 3 h 15 min to 3 h 40 min
+   in cycle 23. An `area-loop` run that returns `waiting-for-oracle` leaves its job in
+   `oracle/queue/`: wait until the daemon has emptied the queue, then launch a fresh run. A
+   run cut off by a usage limit is `lost`: resume it with `resumeFromRunId` after the reset.
    Reading a workflow result: the task output file is JSON with the items under `result`; a
-   shell command that names a judge output file together with a write is rejected by the
-   hook, so read those files in a command of their own. When `tools/state-budget` names a
-   file that the criteria of step 10 cannot bring under budget, ADR-0025 says what else may
-   go. The Combine fuzzer (section 7.7) and the Foundation integration of Combine (after M4
-   gives Foundation a target) are not queued yet.
+   shell command that names a judge output file together with a write or a pipe into an
+   interpreter is rejected by the hook, so read those files in a command of their own. When
+   `tools/state-budget` names `docs/known-gaps.md`, a long entry of open findings is cut to
+   its main points with a pointer to the unit's lines in `harness/review-findings.jsonl`
+   (ADR-0025). Not queued yet: the Combine fuzzer (section 7.7), the Foundation integration
+   of Combine (after M4), the x86_64 messenger of the objc4 port (needs an x86_64 machine).
 
 ## How to resume
 
@@ -59,6 +65,19 @@ To stop cleanly, set `STOP_AFTER_MILESTONE` or `STOP_AFTER_DAYS` in `~/.nashi.en
 kill the `nashi-supervisor` window.
 
 ## Recently completed
+- 2026-11-26 (cycle 23, about 7.5 hours, no stop at a usage limit): five workflow runs, four
+  units merged with one reviewer each (33 findings, 4 must-fix, all fixed or queued). The full
+  `make check` passed on main before the cycle. `M2/objc4-elf` (`task-loop`, critical; 12, 1):
+  objc4 ported to ELF and glibc as `libobjc.so.A`, aarch64 only, with ObjC tests of classes,
+  messaging, forwarding, categories, protocols, weak references, pools, associations.
+  `M2/blocks-runtime` (`task-loop`, critical; 10, 2): blocks as objects over the toolchain's
+  BlocksRuntime; the block class names are placeholders (`Foundation/BlockClasses` queued).
+  `Combine/Sequence` (`area-loop`; 4, 0): 630 public and 158 holdout probes, all public pass.
+  `Combine/Mapping` (`area-loop`; 7, 1): 420 public and 106 holdout probes, 418 public pass,
+  2 quarantined. `rule-amend-23`: no change. Supervisor: objc4 row of the notices corrected,
+  toolchain items interleaved with the areas in the backlog, open findings in
+  `docs/known-gaps.md`.
+
 - 2026-11-26 (cycle 22, about 5.5 hours, no stop at a usage limit): two workflow runs, three
   units merged with one reviewer each (25 findings, 9 must-fix, all fixed). The full
   `make check` passed on main before the cycle. `M3/subjects-memo` (`task-loop`; 12, 4): the
@@ -82,31 +101,3 @@ kill the `nashi-supervisor` window.
   public probes pass through the ordinary gate, in 1 h 48 min. `make check` passed on main
   before the cycle (30 min). Supervisor: R62 and R63 added from the trial findings, the M3
   rollout queued, open findings listed in `docs/known-gaps.md`.
-
-- 2026-11-26 (cycle 20, about 6.5 hours, no stop at a usage limit): three workflow runs, three
-  units merged with one reviewer each (23 findings, 1 must-fix, fixed).
-  `M2/check-during-build` (`task-loop`; 10, 1): a job keeps the last good compiler and its
-  record usable until the new build has ended with status 0. `M2/acceptance-in-check`
-  (`task-loop`; 6, 0): `make check` runs the acceptance runner's tests, and test 5 is really
-  built with the official toolchain. `Combine/Sink` (`area-loop`; 7, 0): `Subscribers.Sink`,
-  `Subscribers.Assign`, `AnyCancellable`, `Just`, `Empty`, `Fail`; 255 public probes pass
-  through the ordinary gate; one probe that ended the oracle process was discarded.
-  `make check` passed on main before the cycle and in the merge queue for each unit. On the
-  overseeing session's notes: uuid-dev wording corrected, three state files pruned (ADR-0025),
-  `M2/judges-by-change` queued and `harness/CYCLE.md` step 7 amended.
-
-- 2026-11-25 (cycle 19, about 9.5 hours, of which about 3 stopped at the Fable usage limit):
-  four workflow runs for two units, both merged (18 findings, 3
-  must-fix, all fixed). `M2/toolchain-target` (`task-loop`; 9, 2): the Nashi target as three
-  patches to `swift` and the patched compiler built; the first run was lost when the fixer hit
-  the usage limit, and the resumed run merged. `Combine/Protocols` (`area-loop`; 9, 1): 460
-  probes written, 448 goldens, 11 probes that crashed the simulator and 1 quarantined probe
-  settled by the author; 356 public probes pass against `Sources/Combine` through the ordinary
-  gate; the first run came back `waiting-for-oracle` and a fresh run merged. `make check`
-  passed on main before the cycle and after each merge. Queued: `M2/check-during-build`,
-  `M2/target-availability`.
-
-- 2026-11-25 (cycle 18, about 5 hours): three `task-loop` runs, three units merged (21 findings,
-  6 must-fix, all fixed): `M2/toolchain-build-stock` (swiftc and the standard library of Swift
-  6.4.3 built from the pinned checkout in 1 h 22 min), `M2/objc4-license-files`,
-  `M3/combine-target`.
