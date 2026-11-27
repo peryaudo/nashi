@@ -1,0 +1,45 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nashi <nashi@example.invalid>
+Date: Thu, 26 Nov 2026 23:06:21 -0800
+Subject: [PATCH 6/8] TBDGen: name Objective-C class symbols for the object
+ format
+
+The list of public symbols that the IR is validated against spelled
+the two symbols of an `@objc` class with the Mach-O underscore
+(`_OBJC_CLASS_$_Name`) for every target. On ELF the symbols IRGen
+emits carry no prefix, so a compiler with assertions refused every
+`@objc` class of the Nashi target as "in generated IR file, but not in
+TBD file". Give the two names the global prefix of the target's data
+layout, as every other symbol of the list gets it; for Mach-O that is
+the underscore as before.
+
+diff --git a/lib/IRGen/TBDGen.cpp b/lib/IRGen/TBDGen.cpp
+index 3936c7257bc050eb59faf3f483d923ff8f7ecbdb..fcc380f5f44903601a1b0e391df08f6d6489a5c7 100644
+--- a/lib/IRGen/TBDGen.cpp
++++ b/lib/IRGen/TBDGen.cpp
+@@ -669,14 +669,23 @@ std::vector<std::string>
+ PublicSymbolsRequest::evaluate(Evaluator &evaluator,
+                                TBDGenDescriptor desc) const {
+   std::vector<std::string> symbols;
++  llvm::DataLayout dataLayout(desc.getDataLayoutString());
++  // TextAPI spells the prefixes as Mach-O symbols, with the leading
++  // underscore. Other object formats have their own global prefix.
++  auto addClassSymbol = [&](StringRef machOPrefix, StringRef name) {
++    SmallString<128> mangled;
++    llvm::Mangler::getNameWithPrefix(
++        mangled, machOPrefix.drop_front() + name, dataLayout);
++    symbols.push_back(mangled.str().str());
++  };
+   auto addSymbol = [&](StringRef symbol, EncodeKind kind, SymbolSource source,
+                        Decl *decl, SymbolFlags flags) {
+     if (kind == EncodeKind::GlobalSymbol)
+       symbols.push_back(symbol.str());
+     // TextAPI ObjC Class Kinds represents two symbols.
+     else if (kind == EncodeKind::ObjectiveCClass) {
+-      symbols.push_back((llvm::MachO::ObjC2ClassNamePrefix + symbol).str());
+-      symbols.push_back((llvm::MachO::ObjC2MetaClassNamePrefix + symbol).str());
++      addClassSymbol(llvm::MachO::ObjC2ClassNamePrefix, symbol);
++      addClassSymbol(llvm::MachO::ObjC2MetaClassNamePrefix, symbol);
+     }
+   };
+   SimpleAPIRecorder recorder(addSymbol);

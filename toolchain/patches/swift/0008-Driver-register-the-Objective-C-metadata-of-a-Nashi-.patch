@@ -1,0 +1,49 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nashi <nashi@example.invalid>
+Date: Thu, 26 Nov 2026 23:07:16 -0800
+Subject: [PATCH 8/8] Driver: register the Objective-C metadata of a Nashi
+ image
+
+An ELF image has no dyld to announce it. On Nashi the Objective-C
+runtime learns of an image from objcrt.o, an object of the runtime
+that is linked into the image and hands over the bounds of its
+metadata sections (objc_classlist and the others) as the linker's
+__start_ and __stop_ symbols. Link it into every executable and
+shared library of the Nashi target, from the directory of swiftrt.o,
+unless -nostartfiles is given.
+
+Those symbols are the only references to the sections, and lld
+discards a section that nothing else refers to under --gc-sections.
+The metadata clang emits is not marked to be retained, so pass
+-z nostart-stop-gc to the linker: with it the classes of an image
+stay registered whatever else is collected.
+
+diff --git a/lib/Driver/UnixToolChains.cpp b/lib/Driver/UnixToolChains.cpp
+index 3f328e2a267544f9e091ce6667150554468c059b..e38ea1a6174f02dbb790da4d8f3cce479d6532ea 100644
+--- a/lib/Driver/UnixToolChains.cpp
++++ b/lib/Driver/UnixToolChains.cpp
+@@ -240,6 +240,24 @@ toolchains::GenericUnix::constructInvocation(const DynamicLinkJobAction &job,
+                             swift::getMajorArchitectureName(getTriple()));
+     llvm::sys::path::append(swiftrtPath, "swiftrt.o");
+     Arguments.push_back(context.Args.MakeArgString(swiftrtPath));
++
++    if (tripleIsNashi(getTriple())) {
++      // Registers the image's Objective-C metadata with the runtime.
++      SmallString<128> objcrtPath = SharedResourceDirPath;
++      llvm::sys::path::append(objcrtPath,
++                              swift::getMajorArchitectureName(getTriple()));
++      llvm::sys::path::append(objcrtPath, "objcrt.o");
++      Arguments.push_back(context.Args.MakeArgString(objcrtPath));
++    }
++  }
++
++  if (tripleIsNashi(getTriple())) {
++    // The Objective-C runtime finds the metadata of an image by the __start_
++    // and __stop_ symbols of its sections, so those keep the sections.
++    Arguments.push_back("-Xlinker");
++    Arguments.push_back("-z");
++    Arguments.push_back("-Xlinker");
++    Arguments.push_back("nostart-stop-gc");
+   }
+ 
+   addPrimaryInputsOfType(Arguments, context.Inputs, context.Args,
