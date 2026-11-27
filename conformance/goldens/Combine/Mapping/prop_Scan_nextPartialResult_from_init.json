@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/prop_Scan_nextPartialResult_from_init",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "q3"
+    },
+    {
+      "key": "initialResult afterwards",
+      "kind": "value",
+      "value": "s"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["transform q 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "686caf20d9a14ef9cac4e8753a9cdad5c7dea4d4394bd3c1ac79603a472510d7"
+}

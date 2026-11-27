@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/replace_nil_empty",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5082252ddfe0ac1dc479973b71c979f01e35dba41510a188021ae2bdd220b7f1"
+}

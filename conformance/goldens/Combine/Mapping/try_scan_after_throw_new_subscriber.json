@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/try_scan_after_throw_new_subscriber",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["subscription", "value s1", "failure bang"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["subscription", "value s3"]
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["transform s 1", "transform s1 2", "transform s 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16269d720dfc33dc6c6334c30090952fe9e80ab88485667cc9671291b41f8bae"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/fusion_try_map_map_stored",
+  "records": [
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "transform gives",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["first 3", "second n3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8dbf2e8a9f7e351c50cc43c7366e6b5b8f46ae370d5e804bdd5afb2e3a6f14f4"
+}

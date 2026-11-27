@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Mapping/try_scan_stored",
+  "records": [
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initialResult",
+      "kind": "value",
+      "value": "s"
+    },
+    {
+      "key": "nextPartialResult gives",
+      "kind": "value",
+      "value": "a1"
+    },
+    {
+      "key": "events without a subscriber",
+      "kind": "value",
+      "value": ["transform a 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dec88ffe67ca365acdaadcb8b5460dcc295d846d763b969fe1f37d4b9ea94792"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/compile_Scan_initialResult",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a06d2a5c020f3dc67e0841c585c7bf92c69133a6d57179b8308356892fc6a035"
+}

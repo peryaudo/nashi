@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/compile_type_SetFailureType",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59940694ecd2a3b45152a01c9a13ade55f45a3442a4afa918f5e0672d18e2c29"
+}

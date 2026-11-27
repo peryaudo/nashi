@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/map_key_path2_inner_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "ValueForKeys"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad5244d5e0514efe4fff104f1328f814cc10ae43cf7a08b082589a4a5ff8dc40"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/prop_MapKeyPath_keyPath_boundary",
+  "records": [
+    {
+      "key": "is the identity key path",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value read through it",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6df8f2268fec3c4abe588ed4b98db8a968cdd2ebe7f706460133b1ed95b780ba"
+}

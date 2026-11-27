@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/map_key_path2_inner_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["keyPath0", "keyPath1"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52404436854681f27ccac2fcd8657f4de6992de2f1515a6f005fbf981d5dc415"
+}

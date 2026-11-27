@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/prop_SetFailureType_upstream_boundary",
+  "records": [
+    {
+      "key": "elements of the upstream",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3b29390f744a087dfd5871a8c193fbd53221cbf362d22b276256ceb7b0c4b85"
+}

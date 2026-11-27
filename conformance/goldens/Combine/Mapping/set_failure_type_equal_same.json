@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/set_failure_type_equal_same",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "not equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c12890f24c993707078b0ff7bc988633889fd218b6451d13dd9991df74853ea8"
+}

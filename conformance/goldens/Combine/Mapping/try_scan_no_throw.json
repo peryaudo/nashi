@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/try_scan_no_throw",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "transform s 1", "value s1", "upstream got back max 0", "transform s1 3", "value s13", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d9f6fb99027dbc9220e16da58b70802367d8d3bb9bb765f7bdb53bfd287ef6e"
+}

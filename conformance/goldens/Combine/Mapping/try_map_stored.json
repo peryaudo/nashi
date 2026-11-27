@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Mapping/try_map_stored",
+  "records": [
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "transform gives",
+      "kind": "value",
+      "value": "n1"
+    },
+    {
+      "key": "transform throws",
+      "kind": "value",
+      "value": "bang"
+    },
+    {
+      "key": "events without a subscriber",
+      "kind": "value",
+      "value": ["transform 1", "transform 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5050aa53229e5045a776ba24fee1fa3cedd348a909277f6abffe40428b120ff0"
+}

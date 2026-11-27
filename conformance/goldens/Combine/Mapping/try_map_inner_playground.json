@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/try_map_inner_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "TryMap"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8e6ac1c06759ce2792966fc11e8084c0ee57ace87fd589c5653beb27878d6f2"
+}

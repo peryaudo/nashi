@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/try_map_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the upstream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "TryMap"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce9372c6307f1014c9de5ffaad1c914ecd8dc81ac4142d15a4276dc25211f749"
+}

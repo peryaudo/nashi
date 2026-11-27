@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/scan_inner_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Scan"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "610e08450f48666e1516cde417dab09ae9bb7a130ef2d3e4833cd45586463763"
+}

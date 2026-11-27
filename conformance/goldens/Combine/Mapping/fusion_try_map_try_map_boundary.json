@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/fusion_try_map_try_map_boundary",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "first 1", "second n1", "value 2", "upstream got back max 0", "first 2", "upstream cancel", "failure boom", "upstream got back max 0", "first 3", "second n3", "failure bang", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f4af95a11f96487e8afd9fc18bba7fd63bb83d404e1e60c62bc363cc214ebcb"
+}

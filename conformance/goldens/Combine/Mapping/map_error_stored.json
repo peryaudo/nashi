@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/map_error_stored",
+  "records": [
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "transform gives",
+      "kind": "value",
+      "value": "fromBoom"
+    },
+    {
+      "key": "events without a subscriber",
+      "kind": "value",
+      "value": ["transform boom"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c6360556b49033783770aa3e614ef1ebdbaa09b3b0ba89adf7c706f382eaddf"
+}

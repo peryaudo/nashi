@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Mapping/map_key_path_stored_other",
+  "records": [
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "keyPath is the one given",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value at keyPath",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "events without a subscriber",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "672d64f249387a8e1eebf187ecec3a199b6d4f6bf2c41378cc8377e083a288e2"
+}

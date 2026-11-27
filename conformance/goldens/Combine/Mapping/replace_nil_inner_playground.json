@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/replace_nil_inner_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Map"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a35b6c0c4d93ca91266d4a5a843812e5f429ab990c9ab684209122537ace405a"
+}

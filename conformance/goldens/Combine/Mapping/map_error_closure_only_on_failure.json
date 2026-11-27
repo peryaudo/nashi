@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/map_error_closure_only_on_failure",
+  "records": [
+    {
+      "key": "received",
+      "kind": "value",
+      "value": ["subscription", "subscription", "subscription", "finished", "failure fromBang", "failure fromBang"]
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["failing transform bang", "failing transform bang"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e0358aa2dba906ba75fbf7eb62944f934841edf0426cc0e938bf4711ad08d67"
+}

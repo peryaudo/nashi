@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/compile_conformances_MapKeyPath3",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cff17887ea72263b75b3de2c708219a6c5a883e970aca93119c0d8adc7d2a2d2"
+}

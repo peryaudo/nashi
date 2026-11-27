@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/set_failure_type_equal_operator_and_init",
+  "records": [
+    {
+      "key": "operator equals initializer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two uses equal initializer",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38e82c54b6b4d7af6595888ff6549dcd1995d2380fc2853234a8c42fb2af28ba"
+}

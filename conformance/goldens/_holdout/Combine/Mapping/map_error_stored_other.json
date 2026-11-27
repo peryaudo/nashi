@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/map_error_stored_other",
+  "records": [
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "transform gives",
+      "kind": "value",
+      "value": "fromBang"
+    },
+    {
+      "key": "events without a subscriber",
+      "kind": "value",
+      "value": ["transform bang"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84d365f52e17a279212b8d90c936dfa2230f93086dbb5d68153797f76571fe9c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/compile_Publisher_map_key_path",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d635d66ca6c469682d1c8593d630c6a73d3b33e0f2642756a2d9dc9bf0a8cb7"
+}

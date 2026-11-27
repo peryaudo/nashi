@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/prop_MapError_transform_boundary",
+  "records": [
+    {
+      "key": "first result",
+      "kind": "value",
+      "value": "fromBang"
+    },
+    {
+      "key": "second result",
+      "kind": "value",
+      "value": "fromBang"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["transform bang", "transform bang"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c87b5b9cb9f24b1c2b8ce16e2c2bdb00704456d931e9e8fba6bff8d05ca0e57"
+}

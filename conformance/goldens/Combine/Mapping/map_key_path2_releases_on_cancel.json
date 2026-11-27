@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/map_key_path2_releases_on_cancel",
+  "records": [
+    {
+      "key": "subscriber alive after subscribing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscriber alive after cancel()",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf2e7df918f78dbc37675a7d96e3c84378d78bb414b506f99849992684af8fb1"
+}

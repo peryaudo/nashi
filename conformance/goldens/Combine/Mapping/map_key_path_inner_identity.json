@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/map_key_path_inner_identity",
+  "records": [
+    {
+      "key": "something subscribed to the upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it is the downstream subscriber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "ValueForKey"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcae47034c802b46765915230bc442d517954396df4cd1e989aa4d6fa38dab0b"
+}

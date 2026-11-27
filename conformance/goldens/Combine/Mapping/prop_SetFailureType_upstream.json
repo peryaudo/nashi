@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/prop_SetFailureType_upstream",
+  "records": [
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffaf826f6e2f2bb9340cf781dab0c53de5754a2fb64e3b5384b201916d6fef55"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/prop_Scan_nextPartialResult_boundary",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["transform  0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a81ca1eea79d1d0a59ccbd4fb8f6b715b06471f79833f87114b4975e9a69ad8"
+}

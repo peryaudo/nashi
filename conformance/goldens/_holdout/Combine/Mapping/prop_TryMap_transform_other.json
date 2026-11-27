@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/prop_TryMap_transform_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "n7"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["transform 7"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffeebac20efc5dac6c41f95aa5b8b45cc8bc7abea74c1cd7a4ca3fdb2eac3aac"
+}

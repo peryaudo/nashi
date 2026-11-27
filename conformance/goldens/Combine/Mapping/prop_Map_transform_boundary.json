@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/prop_Map_transform_boundary",
+  "records": [
+    {
+      "key": "first result",
+      "kind": "value",
+      "value": "n0"
+    },
+    {
+      "key": "second result",
+      "kind": "value",
+      "value": "n0"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["transform 0", "transform 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56e332565e66c867c815010fd6e4fc88fdf2736dc2e03f4ba4fc1f64419bda30"
+}

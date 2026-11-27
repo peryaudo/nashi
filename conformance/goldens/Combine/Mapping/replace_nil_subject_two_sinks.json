@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/replace_nil_subject_two_sinks",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value 1", "value 0", "value 3", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value 1", "value 0", "value 3", "finished"]
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9dc83192268273ea8a63350634aebd273d2634e6995602ee60cd66995ba5dead"
+}

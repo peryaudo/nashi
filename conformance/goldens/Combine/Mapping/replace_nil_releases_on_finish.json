@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/replace_nil_releases_on_finish",
+  "records": [
+    {
+      "key": "subscriber alive after subscribing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscriber alive after the completion",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61b977d6550147fa02859a2891e846ace667264744ebf8d6e1cac4b5ad617e95"
+}

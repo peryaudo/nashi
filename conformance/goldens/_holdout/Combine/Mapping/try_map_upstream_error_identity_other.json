@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/try_map_upstream_error_identity_other",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["is Oops true", "equals what was sent true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a153a107c421a37ac866a87f30f8af702580972d3d1b102518de652a8ed720ca"
+}

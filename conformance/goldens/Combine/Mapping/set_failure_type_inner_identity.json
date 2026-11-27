@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/set_failure_type_inner_identity",
+  "records": [
+    {
+      "key": "something subscribed to the upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it is the downstream subscriber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "SetFailureType"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a417861def9c38d553499357f2587660a2ac028eb6066d6e02ab8bdbb97f4f3e"
+}

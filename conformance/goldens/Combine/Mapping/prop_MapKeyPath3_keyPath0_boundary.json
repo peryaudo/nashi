@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/prop_MapKeyPath3_keyPath0_boundary",
+  "records": [
+    {
+      "key": "is the key path given",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals keyPath1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals keyPath2",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca77e40e7ae559dca5e06ef8f9b204c1dddbcb679a3823fe535612ad009d3e54"
+}

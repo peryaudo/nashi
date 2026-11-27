@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/compile_SetFailureType_upstream",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "818f6a4159c0fa3e086f50b3b4cb31369002077c54f9fed12c2df19fa6c3b3b9"
+}

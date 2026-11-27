@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Mapping/map_key_path3_stored",
+  "records": [
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "keyPath0 is the first given",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "keyPath1 is the second given",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "keyPath2 is the third given",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events without a subscriber",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "395659e8a6e71711298b115e225b52fa8d36cc4680280dca7dcf4b128ecaef59"
+}

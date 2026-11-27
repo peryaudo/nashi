@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/set_failure_type_releases_on_finish",
+  "records": [
+    {
+      "key": "subscriber alive after subscribing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscriber alive after the completion",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdfd4589dfc5cf83adf6be1589c1bcb9caf04dc9603266e6e425fc662020b220"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/Scan_init_values_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "transform t 7", "value t7", "upstream got back max 0", "transform t7 8", "value t78", "upstream got back max 0", "transform t78 9", "value t789", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "732e81383ed67823692a55496e6db1722ced49173cd92e16948f9b7800df6e3c"
+}

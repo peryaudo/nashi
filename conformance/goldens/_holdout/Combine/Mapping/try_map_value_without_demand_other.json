@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/try_map_value_without_demand_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "transform 7", "value n7", "upstream got back max 0", "transform 9", "value n9", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da7fa19b6075d1fc562fa81539738f866a6ad04bd4e2341b397ef051612fa69c"
+}

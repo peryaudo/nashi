@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/scan_late_subscription",
+  "records": [
+    {
+      "key": "events before the upstream hands over a subscription",
+      "kind": "value",
+      "value": ["upstream subscribed"]
+    },
+    {
+      "key": "events after a value without a subscription",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "transform s 1", "value s1", "upstream got back max 0", "subscription", "upstream request unlimited", "transform s1 3", "value s13", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae393bcb034125b026abb8115a4ccefc640264ffe6009386a9800d11c12c76a6"
+}

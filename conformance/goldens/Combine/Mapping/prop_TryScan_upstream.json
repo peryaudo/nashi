@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/prop_TryScan_upstream",
+  "records": [
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e905018890f8563cbce0f30bb3e7267bc0273a1d9b210f7c97c7a9a6baad10b"
+}

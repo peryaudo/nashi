@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/try_map_demand_in_steps",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 2", "upstream request max 1", "upstream request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbd79e2735571234f5c3cc0f43dd31f6d038404216aac1482754293827e53577"
+}

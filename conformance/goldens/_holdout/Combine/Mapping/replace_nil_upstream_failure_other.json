@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/replace_nil_upstream_failure_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "value 7", "upstream got back max 0", "upstream sends failure bang", "failure bang", "value 9", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a237b2bb2aad092770d4cd5705673c930e6727814cbd9509f3cc358ba7c47be"
+}

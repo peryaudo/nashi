@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/prop_Scan_initialResult_boundary",
+  "records": [
+    {
+      "key": "initialResult",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "is empty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffe8a55d4187f6d2247e0e009a5a15bf61f520ac2cfc7c9364f721b154037e81"
+}

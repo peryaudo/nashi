@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/set_failure_type_returned_demand_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 1", "value 7", "upstream got back max 2", "value 9", "upstream got back max 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "622569232915ff933cf350ae412a479155f8dec301d73204774c87465685be8c"
+}

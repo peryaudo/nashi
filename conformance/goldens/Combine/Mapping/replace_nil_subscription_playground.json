@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/replace_nil_subscription_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<none>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac0dd6650b88b2ec20ebcff4d82ca6ee0caa81e95115d2a913add5c13ef2441b"
+}

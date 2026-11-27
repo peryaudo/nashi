@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/set_failure_type_after_completion",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "finished", "value 1", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ff1f79ea7b0fb03ccefd321010cd51510e47cd321ae7b59a1136ce57f0b593a"
+}

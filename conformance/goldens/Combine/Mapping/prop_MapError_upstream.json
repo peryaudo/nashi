@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/prop_MapError_upstream",
+  "records": [
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ea267f570689eab964ce3fc152dbd0fbb431a9bed4632dd6e99de7d11568a08"
+}

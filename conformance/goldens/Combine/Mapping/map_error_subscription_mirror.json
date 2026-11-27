@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/map_error_subscription_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1841b6eb07e209a8dcff31a3756ae49bd128226c12f7e8b7125367fce8af5c29"
+}

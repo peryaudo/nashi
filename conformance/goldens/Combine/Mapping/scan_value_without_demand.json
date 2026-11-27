@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/scan_value_without_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "transform s 1", "value s1", "upstream got back max 0", "transform s1 3", "value s13", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6f765c92388a3d3eb69c85094904b419c4b0799d817333eaac3960c728d230b"
+}

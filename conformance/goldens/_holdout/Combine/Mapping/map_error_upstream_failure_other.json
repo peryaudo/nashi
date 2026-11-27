@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/map_error_upstream_failure_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "value 7", "upstream got back max 0", "upstream sends failure bang", "transform bang", "failure fromBang", "value 9", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87a159bd14d433e5250f9ef3f78d885ad1f839ccb549cf1a0bf8244e24ddf243"
+}

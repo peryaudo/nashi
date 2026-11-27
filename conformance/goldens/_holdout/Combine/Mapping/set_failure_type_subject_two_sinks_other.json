@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/set_failure_type_subject_two_sinks_other",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value 7", "value 8", "value 9", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value 7", "value 8", "value 9", "finished"]
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc91a82230e96dcb4f42c16ded76aa9be7821cea3ce0b9e9d09c8a7f5951e3cd"
+}
