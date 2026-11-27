@@ -189,6 +189,45 @@ def module_of(probe_id):
     return probe_id.split("/")[0]
 
 
+# In `found` of excluded.json: what follows the signature of a probe found in a build under a
+# filter, and what stands between the findings of several builds.
+UNDER = " under "
+OR = " | "
+
+
+def found_under(alone, scope):
+    """What the list keeps for a probe found not to compile, on its source and the package, in
+    a build of the probes under `scope` (None: of every probe)."""
+    return alone if scope is None else alone + UNDER + scope
+
+
+def found_holds(found, alone, whole, scope):
+    """Whether one finding says of a build of the probes under `scope` that the probe does not
+    compile; `alone` is the signature of the probe's source and the package, `whole` that of
+    this build with the probe. It does when it was made on this very build, or on this source
+    and package in a build of every probe or of the probes under a filter that takes in this
+    one's. What a narrower build found says nothing of a wider one, which holds declarations
+    the narrower lacked."""
+    key, _, where = found.partition(UNDER)
+    return found == whole or (key == alone and (not where or (scope is not None and matches(scope, where))))
+
+
+def found_live(found, alone, whole, unchanged):
+    """The findings of an entry that may still hold for the build each was made in: all of
+    them while nothing in the tree has changed, otherwise the one of this build and those made
+    on the probe's source and the package as they are."""
+    return [one for one in found.split(OR) if unchanged or one == whole or one.partition(UNDER)[0] == alone]
+
+
+def found_also(earlier, new, alone, whole, scope):
+    """An entry's findings with one more, of this build. A finding that an earlier one covers
+    is not added: the wider build's is the one every narrower build goes by."""
+    held = earlier.split(OR) if earlier else []
+    if new in held or (new != whole and any(one != whole and found_holds(one, alone, whole, scope) for one in held)):
+        return earlier
+    return OR.join(held + [new])
+
+
 class Probe:
     def __init__(self, identifier, holdout, function, source):
         self.id = identifier
@@ -518,17 +557,18 @@ class Runner:
         """A signature of `signature` and the sources of `probes`."""
         return sha256(signature.encode() + b"".join(("\n%s %s" % (probe.id, probe.digest)).encode() for probe in probes))
 
-    def earlier_run(self, tree, keys, probes, others):
-        """What earlier runs kept in `excluded.json`, for a build of `probes` in a tree whose
-        other probes are `others`; `tree` is the signature of everything in it, and `keys`
-        gives the signatures a probe may have been found on. Returns
+    def earlier_run(self, tree, keys, probes, others, scope=None):
+        """What earlier runs kept in `excluded.json`, for a build of `probes`, the probes under
+        `scope`, in a tree whose other probes are `others`; `tree` is the signature of
+        everything in it, and `keys` gives the signatures a probe may have been found on. Returns
         - the probes of this build that are known not to compile, each with its diagnostics
           and the signature it was found on, which is still its own;
         - whether nothing at all has changed since the list was written;
         - the ids of the probes of this build that did not compile on something that has
           changed since, which a build of this run has to name before they are left out;
         - the same two among `others`, which the list goes on to hold for the run that
-          builds them."""
+          builds them; the first of these also holds what another build found of a probe of
+          this one, which this build neither goes by nor settles."""
         nothing = {}, False, set(), {}, set()
         path = os.path.join(self.sealed, "excluded.json")
         if not os.path.lexists(path):
@@ -556,14 +596,23 @@ class Runner:
                 continue
             found = cache["found"][identifier]
             if identifier in built:
-                if found in keys(built[identifier]):
-                    kept[identifier] = (detail, found)
+                alone, whole = keys(built[identifier])
+                live = found_live(found, alone, whole, unchanged)
+                if any(found_holds(one, alone, whole, scope) for one in live):
+                    kept[identifier] = (detail, OR.join(live))
+                elif live:
+                    # Found in another build (of other probes, or under a narrower filter), on
+                    # what is as it was: it says nothing of this build and still holds for
+                    # that one. The probe is built here, and the list keeps the entry, with
+                    # the finding of this build beside it when this build finds the probe too.
+                    carried[identifier] = (detail, OR.join(live))
                 else:
                     pending.add(identifier)
             elif identifier in rest:
                 # Of a probe this run does not build, only what its own source and the package say can be told.
-                if unchanged or found == keys(rest[identifier])[0]:
-                    carried[identifier] = (detail, found)
+                live = found_live(found, keys(rest[identifier])[0], None, unchanged)
+                if live:
+                    carried[identifier] = (detail, OR.join(live))
                 else:
                     elsewhere.add(identifier)
         return kept, unchanged, pending, carried, elsewhere
@@ -767,10 +816,11 @@ class Runner:
         detail = "the build fails with this probe and builds without it, and the compiler places the error in no probe"
         return probe, "\n".join([detail] + (stray[:20] if quotable else [])), False
 
-    def build(self, probes, own, others=()):
+    def build(self, probes, own, others=(), scope=None):
         """Stages the probes and builds the host, leaving out the probes that do not compile.
         Returns the stage's token and what the compiler said about each probe left out.
-        `others` are the probes of the tree that this run does not build."""
+        `others` are the probes of the tree that this run does not build, and `scope` is the
+        filter the probes built are the ones under (None: the build is of every probe)."""
         own = list(own.values())
         package = self.package_signature(own)
         among = self.with_sources(package, probes)
@@ -781,7 +831,16 @@ class Runner:
             the package, for an error in the probe; the whole build, for an error elsewhere."""
             return self.with_sources(package, [probe]), sha256(("%s\n%s" % (among, probe.id)).encode())
 
-        kept, unchanged, pending, carried, elsewhere = self.earlier_run(tree, keys, probes, others)
+        kept, unchanged, pending, carried, elsewhere = self.earlier_run(tree, keys, probes, others, scope)
+
+        def found(probe, placed):
+            """What the list keeps for a probe this build found: where it was found (in its
+            own source or row, under this build's filter, or by the search, on this very
+            build), beside what other builds found of it that still holds for them."""
+            alone, whole = keys(probe)
+            earlier = (kept.get(probe.id) or carried.get(probe.id) or (None, None))[1]
+            return found_also(earlier, found_under(alone, scope) if placed else whole, alone, whole, scope)
+
         # The compiler stops at the first sources it cannot compile, so a failed build names
         # some of the probes that do not compile, not all of them. Every failed round leaves
         # out at least one probe that was staged; request_build ends a run that asks for more
@@ -806,10 +865,10 @@ class Runner:
                 raise self.outside(own, answer, blamed, stray)
             if blamed:
                 by_id = {probe.id: probe for probe in staged}
-                excluded.update((identifier, (detail, keys(by_id[identifier])[0])) for identifier, detail in blamed.items())
+                excluded.update((identifier, (detail, found(by_id[identifier], True))) for identifier, detail in blamed.items())
             elif not trusted:
                 probe, detail, placed = self.culprit(staged, own, stray)
-                excluded[probe.id] = (detail, keys(probe)[0 if placed else 1])
+                excluded[probe.id] = (detail, found(probe, placed))
             again = {identifier: entry for identifier, entry in trusted.items() if identifier not in excluded}
             excluded.update(again)
             trusted = {}
@@ -1002,11 +1061,12 @@ class Runner:
     # ---- the run ----
 
     def run(self, prefix=None, kinds=(PUBLIC,), timeout=DEFAULT_TIMEOUT, modules=None):
-        """Builds the probes of `kinds`, runs those under `prefix`, and writes their result
-        documents. With `modules`, a collection of module names, only the probes of those
-        modules are run, and every probe of another module that the build left out because
-        it does not compile gets its document too (README.md, "Modules"). Returns a Session;
-        judge its `results` and close it."""
+        """Builds the probes of `kinds`, runs them, and writes their result documents. With
+        `prefix`, only the probes under it are built and run (README.md, "Filters"). With
+        `modules`, a collection of module names, every probe is built, only the probes of those
+        modules (and under `prefix`) are run, and every probe of another module that the build
+        left out because it does not compile gets its document too (README.md, "Modules").
+        Returns a Session; judge its `results` and close it."""
         if modules is not None:
             if isinstance(modules, (str, bytes)) or not all(isinstance(name, str) and MODULE_NAME.match(name) for name in modules):
                 raise Stop(UNUSABLE, "the modules to run are named by the first component of a probe's id")
@@ -1119,9 +1179,13 @@ class Runner:
                 path = self.result_path(base, probe, create=False)
                 if path is not None:
                     os.unlink(path)
-        # A run that judges no holdout probe hands none to the build.
-        built = [probe for probe in probes if not probe.holdout or HOLDOUT in kinds]
-        token, excluded = self.build(built, own, [probe for probe in probes if probe.holdout and HOLDOUT not in kinds])
+        # A run that judges no holdout probe hands none to the build, and a run under a filter
+        # hands it the probes under the filter: a probe is one file that needs no other probe.
+        # With modules the build is of every probe (README.md, "Modules").
+        scope = prefix if modules is None else None
+        built = [probe for probe in probes if (not probe.holdout or HOLDOUT in kinds) and matches(probe.id, scope)]
+        taken = {probe.id for probe in built}
+        token, excluded = self.build(built, own, [probe for probe in probes if probe.id not in taken], scope)
         self.self_check(own, token, timezone)
         if modules is not None:
             # All probes are compiled as one module, so a change in one module's probes can

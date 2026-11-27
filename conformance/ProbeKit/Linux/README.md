@@ -25,16 +25,17 @@ the one in the docstring of `tools/gen-registry`, format 2; the build is asked o
 | `Stage/` | the stage, the target `ProbeStage`: the module the probes are compiled in, apart from the host, so that no declaration of a probe meets one of the host. Git keeps `Stage.swift`, which lets the package build without a stage; everything else there is the copies of one run, written and taken away by `runner.py` |
 | `SelfProbes/` | the runner's own probes, module `ProbeKitSelfTest`, staged with every build |
 | `test_runner.py` | tests of `runner.py` and of its use by `tools/conform`, against stand-ins for the gateway and the host; run by `tools/conform --selftest`, and so by `make check` |
-| `test_modules.py`, `test_session.py` | the same for a run of some modules ("Modules") and for the runs of one session ("Sessions") |
+| `test_modules.py`, `test_session.py`, `test_filter.py` | the same for a run of some modules ("Modules"), for the runs of one session ("Sessions"), and for a run under a filter ("Filters") |
 
 ## When it runs
 
 `tools/conform` runs the probes before it judges, in every mode, unless `--root` or `--results`
-says that the results come from somewhere else. A plain run runs the public probes under the
-filter, and the holdout's too with `--holdout`; `--ratchet` and `--gate` run every probe of both
-sets. The comparator then judges the directory the run wrote, in place of `.build/conform/results`.
-With `--modules` the run is for the modules a change reaches ("Modules"), and in a session a run
-that was already made is not made again ("Sessions").
+says that the results come from somewhere else. A plain run builds and runs the public probes
+under the filter, and the holdout's too with `--holdout` ("Filters"); `--ratchet`,
+`--verify-judges`, a run without a filter, and the gate of the merge queue build and run every
+probe, of both sets where the mode judges both. The comparator then judges the directory the run
+wrote, in place of `.build/conform/results`. With `--modules` the run is for the modules a change
+reaches ("Modules"), and in a session a run that was already made is not made again ("Sessions").
 
 ## What a run does
 
@@ -44,8 +45,9 @@ that was already made is not made again ("Sessions").
    every probe that takes a snapshot), and the table of the whole tree from `tools/gen-registry`.
 3. Removes the results of the probes it is about to run, so that no result outlives the run that
    was to replace it.
-4. Stages every public probe of the tree, whatever the filter, with the runner's own probes, and
-   the holdout probes only when the run is to run them: copies each source into `Stage/` and has
+4. Stages the probes of the build with the runner's own probes: every public probe of the tree,
+   or under a filter the public probes under it ("Filters"), and the holdout probes of the same
+   reach only when the run is to run them. It copies each source into `Stage/` and has
    `tools/gen-registry` write the table of exactly those copies. The bytes copied are the bytes
    hashed for `source_sha256`. Whatever else lies in the stage is removed.
 5. Asks the build daemon for a build. When it fails, every probe with an error diagnostic in its
@@ -76,7 +78,9 @@ was found on: for an error the compiler placed in the probe (in its source or in
 table), the probe's own source and the package (`Package.swift`, `Sources/`, `ThirdParty/`,
 `toolchain/`, ProbeKit, the host, the runner's own probes; files by path, size, and modification
 time, which is what the build goes by); for a probe found by halving, whose error lies in no
-probe, every probe source of that build as well. The list also keeps one signature of the whole
+probe, every probe source of that build as well. A probe found in a build under a filter is kept
+with the filter, and the finding holds for the builds under that filter and under the narrower
+ones ("Filters"). The list also keeps one signature of the whole
 tree, the package and every probe of both sets. A list that cannot be read or is of another
 format is ignored, said so, and written again.
 
@@ -92,8 +96,9 @@ What a run does with a probe of the list depends on what has changed since the l
 - Nothing in the tree: the probe is not staged and is `build_error` with the diagnostics kept,
   whether the run that found it built the holdout or not. A run with `--holdout` after one
   without it, or the reverse, has no failed build for what either found, except for a probe
-  found by halving, which is of the build it was found in and is tried again by a run that
-  builds another set.
+  found by halving, which is of the build it was found in: a run that builds another set, or
+  the probes under another filter, stages it and finds it for its own build, and the list then
+  keeps both findings, so neither run searches again while nothing changes.
 - Other probes only (one was edited, added, or removed; the probe's own signature still fits):
   the first build of the run stages the probe with every other, so a build that succeeds says of
   all of them that they compile, and they run. When that build fails, the probes of the list
@@ -126,7 +131,9 @@ removing `excluded.json` makes the next run find every probe again.
 
 `excluded.json` is `{"cache": 2, "signature", "probes", "found", "earlier"}`: `signature` is that
 of the tree the list was written for, `probes` maps the id of each probe found not to compile to
-its diagnostics, `found` maps the same ids to the signature each was found on, and `earlier`
+its diagnostics, `found` maps the same ids to what each was found on (a signature; for a probe
+found under a filter, the signature, ` under `, and the filter; the findings of several builds
+with ` | ` between them), and `earlier`
 lists the ids that an earlier run found on something that has changed and that no build has
 settled since: the probes of a run that was stopped before it got to them, and holdout probes
 as said above. A list without `earlier` has none. A probe that has left the tree leaves the list.
@@ -153,6 +160,52 @@ a run builds and runs them: `harness/build-request` and `make check` otherwise b
 `Stage.swift` alone, and a probe that has stopped compiling is `build_error` in the next run and
 fails no other build. Only a run that was killed outright leaves its stage behind, until the
 next run.
+
+## Filters
+
+A probe is one file with one function that needs ProbeKit and the frameworks and no other probe,
+so a run under a filter (`tools/conform --filter <Module>[/<Area>[/<name>]]`, plain, with or
+without `--holdout`) hands the build the probes under the filter, of the sets it runs, with the
+runner's own probes, and nothing else of the tree: it waits for no other area, and a probe
+outside the filter that does not compile costs it no build. Everything else of "What a run does"
+is as it is; the table, the token, and the host are of that stage.
+
+The gate (`--gate --holdout --filter <Module>/<Area>`) is run in two ways. Asked for by an agent,
+outside any session and without `--modules`, it is such a run: the area alone is built and run,
+`tools/conform` has the comparator check the gate's ratchet for the listed probes of the area,
+and it says so in its last line (`"built"` in the JSON report). In the session of the merge
+queue it is the judge of the merge and takes every probe, from the run the ratchet of
+`make check` made in that session or from a run of its own ("Sessions"), and holds every listed
+probe to passing; with `--modules` it is as "Modules" says.
+
+What a run under a filter does not show, the runs of every probe do: `tools/conform --ratchet`
+(`make check`), `--verify-judges`, a run without a filter, and the merge queue's gate and record
+stage every probe as before, so a probe outside the filter that stopped compiling, or that
+compiles and records something else, is reported there.
+
+The probes are still compiled as one Swift module, and the build under a filter is a smaller one:
+
+- A probe that compiles only with a declaration in the file of a probe outside the filter is
+  `build_error` under the filter and compiles in the build of every probe. The runs of every
+  probe decide; a probe ought to need no other.
+- A probe that compiles alone and not beside a probe outside the filter (two declarations of one
+  name) compiles under the filter and is `build_error` in the build of every probe, which is the
+  one the ratchet and the merge queue judge.
+
+The list of probes that do not compile serves both kinds of build, and a finding never decides
+for a build wider than the one it was made in:
+
+- What the build of every probe found, in a probe's own source or row, holds for every build
+  under a filter while the probe's source and the package are as they were: the probe is not
+  staged, or after a change of other probes is staged once, as "What a run does" says.
+- What a build under a filter found holds for that filter and the narrower ones. A run of every
+  probe, or under a wider filter, stages the probe as if the list did not name it, and keeps the
+  entry for the runs under the filter unless its own build finds the probe too.
+- What a run does not build it keeps as the list has it while the probe's source and the package
+  are as they were, so a run under a filter takes nothing from what the full run found elsewhere,
+  a probe found by halving included while nothing in the tree has changed.
+
+A run under a filter is never the run a session judges again ("Sessions").
 
 ## Modules
 

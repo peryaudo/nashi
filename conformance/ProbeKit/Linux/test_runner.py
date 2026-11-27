@@ -1426,10 +1426,11 @@ class Scope(RunnerCase):
             self.tree.run(prefix=prefix)
             ran = [line.split(" ")[1] for launch in self.tree.launches() for line in launch["plan"] if line.startswith("probe ") and "SelfTest" not in line]
             self.assertEqual(sorted(ran), expected)
+            # The probes under the filter are the ones built (README.md, "Filters"; test_filter.py).
+            built = [path for path in self.tree.gateway_calls()[-1] if path.startswith("probes/probe_Mod") or path.startswith("probes/probe_Else")]
+            self.assertEqual(sorted(built), sorted("probes/probe_%s.swift" % identifier.replace("/", "_") for identifier in expected))
         with open(marked) as f:
             self.assertEqual(f.read(), "earlier")
-        # Every probe is built whatever is asked for, so that the build does not change with the filter.
-        self.assertEqual(len([path for path in self.tree.gateway_calls()[-1] if path.startswith("probes/probe_Mod") or path.startswith("probes/probe_Else")]), 5)
 
     def test_a_run_twice_gives_the_same_results(self):
         self.tree.probe("Mod/Area/fine")
@@ -1706,7 +1707,7 @@ class Command(unittest.TestCase):
         variables (git exports GIT_DIR, GIT_INDEX_FILE, and GIT_WORK_TREE to hooks and to
         `git rebase --exec`, and they outrank -C), no configuration of the user or the system,
         and no repository above the tree."""
-        env = {name: value for name, value in os.environ.items() if not name.startswith("GIT_")}
+        env = {name: value for name, value in os.environ.items() if not name.startswith("GIT_") and name != runner.SESSION}
         env.update(HOME=tree.root, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1", GIT_CEILING_DIRECTORIES=os.path.dirname(tree.root))
         return env
 
@@ -1796,7 +1797,9 @@ class Command(unittest.TestCase):
             (["--record", "--" + HELD], None, both, "plain", True, True),
             (["--record", "--filter", "Mod/Area/"], "Mod/Area", (runner.PUBLIC,), "plain", True, True),
             (["--ratchet"], None, both, "ratchet", True, True),
-            (["--gate", "--" + HELD, "--filter", "Mod/Area"], None, both, "gate", True, True),
+            # A gate outside the merge queue's session is run on its area, and the lists of passing
+            # probes, which it reads for that area alone, are never to be written (test_filter.py).
+            (["--gate", "--" + HELD, "--filter", "Mod/Area"], "Mod/Area", both, "gate", False, False),
         )
         untracked = (
             {},

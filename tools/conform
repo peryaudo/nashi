@@ -18,7 +18,10 @@ Usage:
       probe listed as passing must still pass and the verification of the judges (below) is
       made, of which (b) and (c) must hold. Writes nothing.
   tools/conform --gate --holdout --filter <Module>/<Area>
-      The merge gate (PROMPT_AMENDMENTS item 14). Writes nothing.
+      The merge gate (PROMPT_AMENDMENTS item 14). Writes nothing. In the session of the merge
+      queue it takes every probe and holds every listed probe to passing. Asked for outside
+      it, the area alone is built and run and the ratchet is checked for the listed probes
+      of the area, which the last line says; the others are the ratchet's (`make check`).
   tools/conform --gate --holdout --baseline --filter <Module>/<Area>
       The merge gate of a baseline area (PROMPT_AMENDMENTS item 24): FAIL and TRAP do not close
       it, a probe without a golden or without a Linux result does. Refused with exit code 2 when
@@ -56,8 +59,10 @@ Usage:
 Unless --root or --results says that the results come from somewhere else, every mode first has
 the Linux probe runner (conformance/ProbeKit/Linux/README.md) build the probes through the build
 daemon and run the ones it is about to judge, so that a verdict is always about this tree as it
-is: the probes under the filter for a plain run, with the holdout when --holdout is given, and
-every probe for --ratchet, --gate, and --verify-judges. --timeout is the time one probe may run, in seconds.
+is. Under --filter only the probes under the filter are built and run, with the holdout's when
+--holdout is given, so a run in one area waits for no other (conformance/ProbeKit/Linux/README.md,
+"Filters"); a run without a filter, --ratchet, --verify-judges, and the merge queue's gate take
+every probe. --timeout is the time one probe may run, in seconds.
 
 Results are PASS, FAIL, NO_GOLDEN, QUARANTINED, TRAP. Holdout probes are reported only as counts
 per area (§7.4). Exit codes: 0 everything judged passes, 1 something does not, 2 the request or
@@ -200,12 +205,12 @@ def module_names(text):
 
 
 @contextlib.contextmanager
-def reached_lists(modules, left_out):
+def reached_lists(reached, left_out):
     """While it is entered, the judge reads from the lists of passing probes only the probes
-    the gate of a change is for: those of `modules`, and those the build left out. The judge's
-    gate takes every listed probe and has no argument for fewer, so the lists are narrowed
-    where it reads them. Only for a run that writes nothing: a list read this way must never
-    be written back."""
+    the gate was run for: those whose id `reached` takes, and those the build left out. The
+    judge's gate takes every listed probe and has no argument for fewer, so the lists are
+    narrowed where it reads them. Only for a run that writes nothing: a list read this way
+    must never be written back."""
     real = judge.read_id_list
     lists = {tuple(parts) for parts in judge.PASSING_FILES.values()}
 
@@ -213,7 +218,7 @@ def reached_lists(modules, left_out):
         listed = real(root, parts, secret=secret)
         if listed is None or tuple(parts) not in lists:
             return listed
-        return {probe_id for probe_id in listed if probe_id.split("/")[0] in modules or probe_id in left_out}
+        return {probe_id for probe_id in listed if reached(probe_id) or probe_id in left_out}
 
     judge.read_id_list = read
     try:
@@ -305,6 +310,14 @@ def discard(args):
     return 0
 
 
+def area_alone(args, mode, modules):
+    """Whether the gate is judged on a build and a run of its area alone. The gate of the merge
+    queue is not: it comes in the session of the queue's three judges, or with the modules its
+    change reaches, and takes every probe as it did. Any other gate is an agent's question
+    about one area and waits for no probe of another."""
+    return mode == "gate" and modules is None and args.root is None and args.results is None and not os.environ.get(runner.SESSION)
+
+
 def run_probes(root, args, mode, modules=None):
     """Has the Linux probe runner write fresh results for what is about to be judged. Returns
     (the session whose results to judge, None), or (None, the refusal) when tools/gen-registry
@@ -315,8 +328,8 @@ def run_probes(root, args, mode, modules=None):
         prefix = prefix[:-1] if prefix.endswith("/") else prefix
         if not judge.FILTER.match(prefix):
             raise judge.ConformError("the filter %r is not <Module>[/<Area>[/<name>]]" % prefix)
-    everything = mode in ("ratchet", "gate", "verify")
-    kinds = (runner.PUBLIC, runner.HOLDOUT) if everything or args.holdout else (runner.PUBLIC,)
+    everything = mode in ("ratchet", "gate", "verify") and not area_alone(args, mode, modules)
+    kinds = (runner.PUBLIC, runner.HOLDOUT) if everything or args.holdout or mode == "gate" else (runner.PUBLIC,)
     try:
         # The ratchet runs every probe whatever modules are named: a probe may import any module.
         scoped = {} if modules is None or mode == "ratchet" else {"modules": modules}
@@ -382,7 +395,7 @@ def main():
     root = os.path.abspath(args.root) if args.root else os.path.dirname(HERE)
     results = args.results and os.path.abspath(args.results)
     session = refused = report = verification = modules = None
-    kept = False
+    kept = narrowed = False
     try:
         if args.modules is not None:
             modules = module_names(args.modules)
@@ -396,6 +409,7 @@ def main():
                 raise judge.ConformError("--baseline belongs to the gate only: --gate --holdout --baseline --filter <Module>/<Area>")
             judge.check_baseline(root, args.filter)
         if args.root is None and args.results is None:
+            narrowed = area_alone(args, mode, modules)
             session, refused = run_probes(root, args, mode, modules)
             results = session and session.results
         if mode == "verify":
@@ -406,12 +420,17 @@ def main():
             write = not args.no_write and args.results is None and refused is None
             if write and mode == "plain" and not args.record and record_is_tracked(root):
                 write, kept = False, True
-            if modules is None or mode == "ratchet":
+            if mode == "gate" and narrowed:
+                # Only the area was built and run: the lists are read for the area, and the
+                # other listed probes are the ratchet's (`make check`) to hold to passing.
+                with reached_lists(lambda probe_id: judge.in_scope(probe_id, (args.filter or "").rstrip("/")), frozenset()):
+                    report = judge.run(root, prefix=args.filter, holdout=args.holdout, results_dir=results, mode=mode, baseline=args.baseline, write=False)
+            elif modules is None or mode == "ratchet":
                 report = judge.run(root, prefix=args.filter, holdout=args.holdout, results_dir=results, mode=mode, baseline=args.baseline, write=write)
             elif mode == "plain":
                 report = judge_modules(root, modules, args.holdout, results, write)
             else:
-                with reached_lists(modules, session.left_out if session is not None else frozenset()):
+                with reached_lists(lambda probe_id: probe_id.split("/")[0] in modules, session.left_out if session is not None else frozenset()):
                     report = judge.run(root, prefix=args.filter, holdout=args.holdout, results_dir=results, mode=mode, baseline=args.baseline, write=False)
             if mode == "ratchet" and session is not None:
                 # `make check` proves the judges on the results of this very run, under its lock.
@@ -447,6 +466,8 @@ def main():
             document["ok"] = document["ok"] and verification.ok()
         if modules is not None:
             document["modules"] = sorted(modules)
+        if narrowed:
+            document["built"] = (args.filter or "").rstrip("/")
         print(json.dumps(document, indent=1, sort_keys=True))
     else:
         if report is not None:
@@ -458,6 +479,9 @@ def main():
             else:
                 print("conform: judged: the probes of %s%s; the rest stands as the full run on main judged it"
                       % (", ".join(sorted(modules)), "" if mode == "plain" else ", and of the other modules the listed probes that no longer compile"))
+        if narrowed and report is not None:
+            print("conform: judged: the probes of %s, which alone were built and run; the listed probes of the other areas "
+                  "are held to passing by the ratchet of `make check`, which runs every probe" % args.filter.rstrip("/"))
         for line in verification.lines() if verification is not None else ():
             print(line)
     return 0 if (report is None or report.ok()) and (verification is None or verification.ok()) else 1
