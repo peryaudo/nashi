@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_op_replace_nil_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value Optional(1)", "value Optional(0)", "value Optional(3)", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8238821bd4438aee97ce3d310f8a775f2f6f3e659717c9158ed3427781ff1321"
+}

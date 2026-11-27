@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/record_encode_json_failure",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[{\"recording\":{\"completion\":{\"error\":{\"code\":3},\"success\":false},\"output\":[1]}}]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41d5257d6f662f2e28cda10bae5acc91b060ca7fee937cdf48c34c6828f091c8"
+}

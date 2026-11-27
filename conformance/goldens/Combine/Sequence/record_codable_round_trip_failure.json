@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sequence/record_codable_round_trip_failure",
+  "records": [
+    {
+      "key": "decoded count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "completion equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7aad49d1f9341cdbe87315eb438c70cd2e81e8da4259df14387e1e90973451ed"
+}

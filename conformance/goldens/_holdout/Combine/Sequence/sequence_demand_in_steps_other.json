@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_demand_in_steps_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "returned", "value a", "after the first request", "value b", "value c", "after the second request", "value d", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "720a2044f2f5655e7e93dc6d2f8436037e6f874e9ab2518bd92c19ac49435c20"
+}

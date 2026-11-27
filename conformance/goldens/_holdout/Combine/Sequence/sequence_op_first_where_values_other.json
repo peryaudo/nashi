@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_op_first_where_values_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value bb", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d4f4503924e2e4c4c4085cb23162cd91fc6cbc3421e8ca71a03ae239138f4b2"
+}

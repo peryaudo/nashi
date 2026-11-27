@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/optional_op_retry_boundary",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce151674b9384a4153ced22b19a621625535f31cfdee06fcc24cbafe7a0c4655"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/record_empty_output_finishes",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d23e01a550ab2888db01010c0c17af6323ac1b22d119bc40510ad905dbfa532b"
+}

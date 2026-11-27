@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sequence/result_two_subscribers_failure",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["subscription", "failure boom"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["subscription", "failure boom"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66f8ef15cb688b7b10ffee5b6c89971b457184125338f910372dbcd03f684224"
+}

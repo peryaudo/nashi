@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/result_op_try_reduce_boundary",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "failure bang"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0244ed85934083e226d3f00fa93dbeb0b95e59777e1b2ef489af006311d7140"
+}

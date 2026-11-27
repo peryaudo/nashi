@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_op_max_by_boundary",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75bb622786d8914ce08530d352124eb1c12dfc06241c6fd8e791ebfd015487d7"
+}

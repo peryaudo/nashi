@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/compile_ResultPublisher_max_by",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ffa6a66cd6c0de63dea1361b9441621cb36ef23b792957a541d0cfca667e234"
+}

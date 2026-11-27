@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sequence/result_init_output",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "success 7"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 7", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "033217b3e51aed77439fe76ff87c4f5cd714b9b99979e8a5cd7131cb10e61175"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sequence/sequence_keeps_subscriber_with_pending_demand",
+  "records": [
+    {
+      "key": "subscriber alive while the subscription is referred to",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscriber alive without a reference to the subscription",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value 1", "subscriber deinit"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3bb5f4b8aa5287d7640d280c891c94d8c19f0fc06508fe7b1908abf89788f6c"
+}

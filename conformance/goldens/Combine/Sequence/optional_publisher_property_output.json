@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sequence/optional_publisher_property_output",
+  "records": [
+    {
+      "key": "some",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "none",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75f81709055a359cac757f32e5d377b4d864681257b0c463c349b44a2cd28728"
+}

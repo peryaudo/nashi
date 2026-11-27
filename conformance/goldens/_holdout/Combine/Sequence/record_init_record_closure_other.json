@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/record_init_record_closure_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value a", "value b", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "259e88602e3755549b0bbbd15403fd3f629b93f402b3166e0ea62110806eea59"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sequence/sequence_equal_with_failure_type",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "different",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e44a11fdc077dfa8e22d79689651432199899c4fbe4a8afe7c59535652a5e05"
+}

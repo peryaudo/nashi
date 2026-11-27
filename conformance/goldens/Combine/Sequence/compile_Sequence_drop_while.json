@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/compile_Sequence_drop_while",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a69cc1c7286d6857a6171506a87dcedb4411f2b85ba6281a6f10fb774398050e"
+}

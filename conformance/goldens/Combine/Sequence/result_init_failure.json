@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sequence/result_init_failure",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "failure bang"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "failure bang"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aaa4bc3a4aeef02a911b864afe557d567dc57793f78c701c71c8ebfda2099dc4"
+}

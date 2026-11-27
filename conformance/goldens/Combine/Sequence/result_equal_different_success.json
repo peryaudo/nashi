@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/result_equal_different_success",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d73ec9670cf142c7ca0d1f49f8bda8c9eff0646da1750167304fbb6ea602d4ea"
+}

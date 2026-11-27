@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/compile_Sequence_set_failure_type",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9eafbd22bab98fad2ec090b73818b7a9252add579500ab922f04e62bd0e7123"
+}

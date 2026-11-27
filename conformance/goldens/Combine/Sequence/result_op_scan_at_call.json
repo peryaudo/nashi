@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sequence/result_op_scan_at_call",
+  "records": [
+    {
+      "key": "calls at the call",
+      "kind": "value",
+      "value": ["r 5"]
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "success r5"
+    },
+    {
+      "key": "calls after two subscribers",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9fcc25c05e8c3884df2279b14d403de2d2c6298f38cb95aa801383714241c11"
+}

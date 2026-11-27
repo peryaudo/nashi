@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sequence/result_keeps_subscriber_before_request",
+  "records": [
+    {
+      "key": "subscriber alive while the subscription is referred to",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscriber alive without a reference to the subscription",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber deinit"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4d6d264a5039e14f287e6bb2d5fd32e2a3e639a9825043110cd9c29428b8f24"
+}

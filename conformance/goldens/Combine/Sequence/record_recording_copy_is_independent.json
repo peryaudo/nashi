@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sequence/record_recording_copy_is_independent",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "620e30dd23ca0067fc688e95978bb6d5f8f1480663b363822a7ea1a517fa5443"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_erased",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 1", "value 2", "value 3", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "586678122e04d421687a3341e5265b5d94b0beb3daf887d36243b12a44cf23d3"
+}

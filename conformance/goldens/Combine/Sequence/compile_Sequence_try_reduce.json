@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/compile_Sequence_try_reduce",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8be1d26d6ab85b50306d3394fbb38a0f06b7d88f85fcd7b191d3f85ce3e160f6"
+}

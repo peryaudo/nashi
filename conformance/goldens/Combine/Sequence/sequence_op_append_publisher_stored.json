@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_op_append_publisher_stored",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b22c442dabac86ff715fd8d67b09b32c0bdceac481476efa2103533b3af9776"
+}

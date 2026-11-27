@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_op_drop_while_boundary",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69f896ba828eba4781a3e8ee3b631f62acd4789d5d0c6b9083de537e4bd21973"
+}

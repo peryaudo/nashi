@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sequence/sequence_op_drop_while_at_call",
+  "records": [
+    {
+      "key": "calls at the call",
+      "kind": "value",
+      "value": ["1", "2", "5"]
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": [5, 1]
+    },
+    {
+      "key": "calls after two subscribers",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f15cf0a268f6e5312702b3a52f798ab1b6b4cfa1bdd9da2544d2ca611275795f"
+}

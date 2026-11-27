@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/record_failure_completion",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 1", "value 2", "failure boom"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "785e46fc728e0de059081393a3df3bf0d0b627d0a9f2daa7f617a58b50813033"
+}

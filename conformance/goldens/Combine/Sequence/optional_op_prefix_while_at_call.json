@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sequence/optional_op_prefix_while_at_call",
+  "records": [
+    {
+      "key": "calls at the call",
+      "kind": "value",
+      "value": ["5"]
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "calls after two subscribers",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed61819536e2d10c76450d04a3f9306627454f60e6f9edf17627416aa5d5744b"
+}

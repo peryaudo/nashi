@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sequence/result_releases_subscriber_on_cancel",
+  "records": [
+    {
+      "key": "subscriber alive after cancel",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber deinit"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5246f592e06b401542a6b34b6cff12da976ab281d270f3ede171cac837e5d808"
+}

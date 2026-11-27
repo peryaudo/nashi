@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/optional_op_remove_duplicates_stored",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8a5214dd5c07bcc7a332d0c40e9db1a0146fff988cc6041a52f7fc9c1132dd9"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sequence/result_op_min_by_at_call",
+  "records": [
+    {
+      "key": "calls at the call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "success 5"
+    },
+    {
+      "key": "calls after two subscribers",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27368ac57fddf10c6ac6721341219bf2a3c25eb8cceed1b4672518a17da45eb9"
+}

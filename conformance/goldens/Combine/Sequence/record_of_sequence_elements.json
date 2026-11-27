@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sequence/record_of_sequence_elements",
+  "records": [
+    {
+      "key": "sequence",
+      "kind": "value",
+      "value": ["subscription", "value 1", "value 2", "value 3", "finished"]
+    },
+    {
+      "key": "record",
+      "kind": "value",
+      "value": ["subscription", "value 1", "value 2", "value 3", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d478a8b1dfe31145988f62c463e73ef18100f78df9dd17c57929c45d2973f84d"
+}

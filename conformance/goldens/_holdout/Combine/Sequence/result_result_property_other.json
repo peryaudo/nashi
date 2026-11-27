@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/result_result_property_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "success a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f2b42e53583de0ee85ed7d5418642689d2fe111d587a65562713bd40927351a"
+}

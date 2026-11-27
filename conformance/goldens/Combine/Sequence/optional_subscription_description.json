@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/optional_subscription_description",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Optional"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68f055e29563fe41bc783b79168cd3288b4f784ea9c61d741f6a26e3438f974a"
+}

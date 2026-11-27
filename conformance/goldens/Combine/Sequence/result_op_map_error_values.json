@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/result_op_map_error_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "failure Fault(code: 1)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3da7060a52168e3cfdf1fc36593b531051900a170b1b8a32054860448765238"
+}

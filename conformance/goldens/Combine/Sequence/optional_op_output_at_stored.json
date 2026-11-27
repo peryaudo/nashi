@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/optional_op_output_at_stored",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41c79f3964f3c7b41ea1cdf0bc0d701ef9304ea851f07721a1226fdeba378531"
+}

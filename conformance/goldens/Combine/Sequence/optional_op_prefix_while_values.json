@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/optional_op_prefix_while_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 5", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b712071a288a092c8fbddc27f0b0c0bc53973de0873f4df03a044bacfe96259"
+}

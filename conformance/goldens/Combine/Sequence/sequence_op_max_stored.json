@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_op_max_stored",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6766b58207cc76f5a850e345ea29f4d987a87095771d7236c58cf2434984746d"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sequence/result_releases_subscriber_on_finish",
+  "records": [
+    {
+      "key": "subscriber alive after the completion",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value 5", "completion", "subscriber deinit"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "023c8e6e975da08eb1ba8252cbd0c2ea592bb9caec9ad2c3dbbe53bd7dfdabdb"
+}

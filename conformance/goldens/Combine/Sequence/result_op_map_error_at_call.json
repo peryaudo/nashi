@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sequence/result_op_map_error_at_call",
+  "records": [
+    {
+      "key": "calls at the call",
+      "kind": "value",
+      "value": ["boom"]
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "failure Fault(code: 1)"
+    },
+    {
+      "key": "calls after two subscribers",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55d74843d14976899f533d39cd362964afd6d13f141eee5effd71a8e0d4f6db9"
+}

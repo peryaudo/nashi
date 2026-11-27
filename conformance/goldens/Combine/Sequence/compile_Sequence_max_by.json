@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/compile_Sequence_max_by",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5effd168bb721dd6ab2a2bc0512e6d4d0beb6f0307fb9814f00e5c8a037805a5"
+}

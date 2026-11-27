@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sequence/sequence_op_max_by_at_call",
+  "records": [
+    {
+      "key": "calls at the call",
+      "kind": "value",
+      "value": ["bb a", "bb cc", "bb d"]
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "bb"
+    },
+    {
+      "key": "calls after two subscribers",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "320ddf5239444c43b58a29cff10f82f92dd1b6be046a96bbe9265cd7a2e407ef"
+}

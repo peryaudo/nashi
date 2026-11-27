@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/compile_Sequence_prefix_while",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "770cd7c55402b93ff95192c6064b7077578dcf4be3f48a30295913578274d92c"
+}

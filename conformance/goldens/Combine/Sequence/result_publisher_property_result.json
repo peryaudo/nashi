@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sequence/result_publisher_property_result",
+  "records": [
+    {
+      "key": "success",
+      "kind": "value",
+      "value": "success 5"
+    },
+    {
+      "key": "failure",
+      "kind": "value",
+      "value": "failure bang"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc34598284dd5e109e8b43bb8213118c338ad9b4740d0e92c3e44615f07944a2"
+}

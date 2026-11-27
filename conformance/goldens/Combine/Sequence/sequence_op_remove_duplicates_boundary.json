@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_op_remove_duplicates_boundary",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 5", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49c1282e9b766896ec37a74407ecc322c854171ec043a1cb1cd275fb371a0290"
+}

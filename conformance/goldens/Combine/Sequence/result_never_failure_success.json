@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/result_never_failure_success",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 3", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e2b003e2dbcaa42d902a2e4ce45ca55259274b9fc499bb5cd2c29777e13c158"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_op_set_failure_type_stored",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6454f67caf6195932a23264eb6f48938d213d617d18197cebfa1864f1d33d698"
+}

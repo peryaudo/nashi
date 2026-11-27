@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sequence/record_sink_collects_other",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["a", "b"]
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": ["finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00f2696036963e6a4ec327e8968d46251e923768939fa276695a59a22bd9bff1"
+}

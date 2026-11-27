@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sequence/optional_nil_subscription_is_empty",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the empty subscription",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba87b0e69b666881fc7bf382a1fce5ec0b0c8ad064d34ab62a1be4ad903f52c5"
+}

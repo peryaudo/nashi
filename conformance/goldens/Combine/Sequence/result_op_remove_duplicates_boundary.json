@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/result_op_remove_duplicates_boundary",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "failure boom"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05a3cb8273e195013177d62076fae2127abb65c214c59df2a800a0006585b845"
+}

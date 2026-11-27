@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/optional_nil_cancel_in_subscription",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62da11a6e165ee25e32b71a17927e7dda49a787e20430664f7022bfed7bc411f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/result_op_map_error_boundary",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 5", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "137bb7ace37a19d3e3b33ae1a6133e79cfc3600d40b1974ea3c9bc85eeda726f"
+}

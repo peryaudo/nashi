@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_op_count_random_access_never_stored",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77620dd0c79109e2491ab08f90f4b08126cf2620add7d10fce455e6da54aba8a"
+}

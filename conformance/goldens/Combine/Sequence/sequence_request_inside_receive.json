@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_request_inside_receive",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 1", "the request in value 1 returned", "value 2", "the request in value 2 returned", "value 3", "the request in value 3 returned", "finished", "the first request returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5caa30ba76116244fc7a939ef0d0377bce73c8995936e9224c5c8f716ce58d33"
+}

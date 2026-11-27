@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sequence/record_recording_property",
+  "records": [
+    {
+      "key": "output",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "completion",
+      "kind": "value",
+      "value": "finished"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0323147e980506aaed764a519a529f9ed27c51896328e31777aed892a5209d9"
+}

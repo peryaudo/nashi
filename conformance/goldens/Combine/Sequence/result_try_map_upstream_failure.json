@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sequence/result_try_map_upstream_failure",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "failure boom"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fabe48ea29c9a33e12e878a77f214e8623ea5a34718f1f2fb56c15cf1e3b7742"
+}

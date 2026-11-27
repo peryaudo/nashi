@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_infinite_sequence_demand_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value a", "value aa"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f03f89b7922093daed9a461d2e75ac76c05c2053ef3c758c240cf825228fac48"
+}

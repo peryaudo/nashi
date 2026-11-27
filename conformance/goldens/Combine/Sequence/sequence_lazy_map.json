@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_lazy_map",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 2", "value 4", "value 6", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce9b39a38d293ae23a908807bab9db5ee6dd6a2f259d9677bcec1ec6ae2986c0"
+}

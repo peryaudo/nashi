@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/record_failure_with_partial_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "returned", "value 1", "after the first request", "value 2", "after the second request", "value 3", "failure boom"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ab6c4d0a78e721277816cb2b55e0cd7f240b0fa3a9a19bed747615cf17d9f17"
+}

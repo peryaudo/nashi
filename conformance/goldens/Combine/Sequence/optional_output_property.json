@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/optional_output_property",
+  "records": [
+    {
+      "key": "output",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49938e707f735f17a02d517b0bd9de0229080afccea26934afc2349d38b18d84"
+}

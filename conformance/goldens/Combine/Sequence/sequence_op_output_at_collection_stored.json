@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_op_output_at_collection_stored",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "e"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0eb05a384ffc6ca0eba4b795d81c1499e015db8d566201fcc7dd6be29f9e9fac"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sequence/optional_op_map_at_call",
+  "records": [
+    {
+      "key": "calls at the call",
+      "kind": "value",
+      "value": ["5"]
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "n5"
+    },
+    {
+      "key": "calls after two subscribers",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8719cfa415c6c4ce2b8899496e4237961abcdd52e0e017b1737dcd205e479d9"
+}

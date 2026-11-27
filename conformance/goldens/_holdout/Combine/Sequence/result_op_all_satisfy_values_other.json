@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/result_op_all_satisfy_values_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value true", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "960ca46397680ea0201fd350f6efface0957b37a516885274ccb401c6be033da"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_op_min_stored",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2af0ec916181691254ff8723e04e4f707fe52f429be81b463506b9dbe3bf0bee"
+}

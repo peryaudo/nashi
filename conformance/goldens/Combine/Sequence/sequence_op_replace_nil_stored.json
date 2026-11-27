@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_op_replace_nil_stored",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": [1, 0, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9d415c9928dcce71ec26e8c5441ef289c6d47c911ef77a42eedf55ca3a1f9c7"
+}

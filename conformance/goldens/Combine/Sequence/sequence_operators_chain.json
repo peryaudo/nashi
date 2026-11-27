@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_operators_chain",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 60", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5843efd574b237b99e16025e8614fb692cea393eff2b5fbd311254993b26d12"
+}

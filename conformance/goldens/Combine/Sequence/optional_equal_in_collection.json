@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/optional_equal_in_collection",
+  "records": [
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10f6c3bca71c43b405821b841b8c7b367136f28e6f08137be87b9f945a5cab3b"
+}

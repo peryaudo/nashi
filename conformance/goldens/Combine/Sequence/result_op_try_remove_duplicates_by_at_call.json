@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sequence/result_op_try_remove_duplicates_by_at_call",
+  "records": [
+    {
+      "key": "calls at the call",
+      "kind": "value",
+      "value": ["5 5"]
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "success 5"
+    },
+    {
+      "key": "calls after two subscribers",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79bb2234c8d05f5bb75f7a57f8f985447dabe6b290c3a1352df6867c7681a54e"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sequence/optional_op_remove_duplicates_by_at_call",
+  "records": [
+    {
+      "key": "calls at the call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "calls after two subscribers",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0129c6826098051e91573096372b2ed56748a39adfa082b28c22e2a85ca24f13"
+}

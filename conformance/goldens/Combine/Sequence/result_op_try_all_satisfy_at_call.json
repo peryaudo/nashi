@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sequence/result_op_try_all_satisfy_at_call",
+  "records": [
+    {
+      "key": "calls at the call",
+      "kind": "value",
+      "value": ["5"]
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "success true"
+    },
+    {
+      "key": "calls after two subscribers",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43d98827997d5623ddb87e5592758ddba984cbe6a47e28ecc0bb8b5bee535e6e"
+}

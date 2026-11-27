@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sequence/sequence_op_reduce_at_call",
+  "records": [
+    {
+      "key": "calls at the call",
+      "kind": "value",
+      "value": [" a", "a b", "ab c"]
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "success abc"
+    },
+    {
+      "key": "calls after two subscribers",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b684cf7671a380b04c68cc8a978cb6a5bea3e13f1ca15789b2e0ab1bb3b2cbc"
+}

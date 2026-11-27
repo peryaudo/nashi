@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/compile_conformances_Record",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87239404f63c140463a59411a9dab9b4b1074aaa9c5cda8aadaa43a72f205366"
+}

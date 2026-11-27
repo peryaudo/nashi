@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/optional_op_last_boundary",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4bd866523f43d486a2db2444604e60d8a4c29b01fa1cfdc298d6501c4c2923d"
+}
