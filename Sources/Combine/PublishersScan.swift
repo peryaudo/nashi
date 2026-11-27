@@ -1,7 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
 
-import NashiRuntime
-
 extension Publishers {
     /// A publisher that hands a closure each element of its upstream with the closure's last result.
     public struct Scan<Upstream, Output>: Publisher where Upstream: Publisher {
@@ -14,11 +12,13 @@ extension Publishers {
         public let nextPartialResult: (Output, Upstream.Output) -> Output
 
         public init(upstream: Upstream, initialResult: Output, nextPartialResult: @escaping (Output, Upstream.Output) -> Output) {
-            nashiUnimplemented("Publishers.Scan.init(upstream:initialResult:nextPartialResult:)")
+            self.upstream = upstream
+            self.initialResult = initialResult
+            self.nextPartialResult = nextPartialResult
         }
 
         public func receive<S>(subscriber: S) where S: Subscriber, Output == S.Input, Upstream.Failure == S.Failure {
-            nashiUnimplemented("Publishers.Scan.receive(subscriber:)")
+            upstream.subscribe(ScanSubscriber<Upstream.Output, S>(downstream: subscriber, initialResult: initialResult, nextPartialResult: nextPartialResult))
         }
     }
 
@@ -33,11 +33,17 @@ extension Publishers {
         public let nextPartialResult: (Output, Upstream.Output) throws -> Output
 
         public init(upstream: Upstream, initialResult: Output, nextPartialResult: @escaping (Output, Upstream.Output) throws -> Output) {
-            nashiUnimplemented("Publishers.TryScan.init(upstream:initialResult:nextPartialResult:)")
+            self.upstream = upstream
+            self.initialResult = initialResult
+            self.nextPartialResult = nextPartialResult
         }
 
         public func receive<S>(subscriber: S) where S: Subscriber, Output == S.Input, S.Failure == any Error {
-            nashiUnimplemented("Publishers.TryScan.receive(subscriber:)")
+            let initialResult = self.initialResult
+            let nextPartialResult = self.nextPartialResult
+            upstream.subscribe(ThrowingSubscriber<Upstream.Output, Upstream.Failure, S>(name: "TryScan", endsOnCompletion: false, downstream: subscriber, state: initialResult) { input, result in
+                try nextPartialResult(result ?? initialResult, input)
+            })
         }
     }
 }
@@ -45,11 +51,53 @@ extension Publishers {
 extension Publisher {
     /// Transforms every element with a closure that also receives its own last result.
     public func scan<T>(_ initialResult: T, _ nextPartialResult: @escaping (T, Self.Output) -> T) -> Publishers.Scan<Self, T> {
-        nashiUnimplemented("Publisher.scan(_:_:)")
+        Publishers.Scan(upstream: self, initialResult: initialResult, nextPartialResult: nextPartialResult)
     }
 
     /// Transforms every element with a closure that can throw and also receives its own last result.
     public func tryScan<T>(_ initialResult: T, _ nextPartialResult: @escaping (T, Self.Output) throws -> T) -> Publishers.TryScan<Self, T> {
-        nashiUnimplemented("Publisher.tryScan(_:_:)")
+        Publishers.TryScan(upstream: self, initialResult: initialResult, nextPartialResult: nextPartialResult)
+    }
+}
+
+/// What `scan` subscribes to its upstream: it hands the upstream's subscription to the downstream
+/// unchanged and replaces each element with the closure's result for it and the result before.
+final class ScanSubscriber<Input, Downstream>: Subscriber, CustomStringConvertible, CustomReflectable, CustomPlaygroundDisplayConvertible
+where Downstream: Subscriber {
+    typealias Failure = Downstream.Failure
+
+    private let downstream: Downstream
+    private var result: Downstream.Input
+    private let nextPartialResult: (Downstream.Input, Input) -> Downstream.Input
+
+    init(downstream: Downstream, initialResult: Downstream.Input, nextPartialResult: @escaping (Downstream.Input, Input) -> Downstream.Input) {
+        self.downstream = downstream
+        self.result = initialResult
+        self.nextPartialResult = nextPartialResult
+    }
+
+    func receive(subscription: any Subscription) {
+        downstream.receive(subscription: subscription)
+    }
+
+    func receive(_ input: Input) -> Subscribers.Demand {
+        result = nextPartialResult(result, input)
+        return downstream.receive(result)
+    }
+
+    func receive(completion: Subscribers.Completion<Failure>) {
+        downstream.receive(completion: completion)
+    }
+
+    var description: String {
+        "Scan"
+    }
+
+    var customMirror: Mirror {
+        Mirror(self, children: ["downstream": downstream, "result": result])
+    }
+
+    var playgroundDescription: Any {
+        description
     }
 }
