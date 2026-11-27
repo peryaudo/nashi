@@ -140,7 +140,8 @@ where Failure: Error, Downstream: Subscriber {
 /// completion is passed on only while it has not ended, by a throw, a cancel, or, where
 /// `endsOnCompletion` is set (`tryMap`), a completion; elements are transformed and delivered
 /// whatever its state. `state` is what the closure carries from one element to the next (the
-/// last result of `tryScan`), or `nil`.
+/// last result of `tryScan`), or `nil`. `lock` guards `status` and `state`, so a `cancel()` or a
+/// request from one thread may meet a delivery on another.
 final class ThrowingSubscriber<Input, Failure, Downstream>: Subscriber, Subscription, CustomStringConvertible, CustomReflectable, CustomPlaygroundDisplayConvertible
 where Failure: Error, Downstream: Subscriber, Downstream.Failure == any Error {
     private enum Status {
@@ -152,6 +153,7 @@ where Failure: Error, Downstream: Subscriber, Downstream.Failure == any Error {
     private let name: String
     private let endsOnCompletion: Bool
     private let downstream: Downstream
+    private let lock = CombineLock()
     private var status = Status.awaitingSubscription
     /// The last result of the closure, for an operator that keeps one; `nil` for one that does not.
     private var state: Downstream.Input?
@@ -166,38 +168,50 @@ where Failure: Error, Downstream: Subscriber, Downstream.Failure == any Error {
     }
 
     func receive(subscription: any Subscription) {
-        guard case .awaitingSubscription = status else {
+        let accepted = lock.withLock { () -> Bool in
+            guard case .awaitingSubscription = status else { return false }
+            status = .subscribed(subscription)
+            return true
+        }
+        guard accepted else {
             subscription.cancel()
             return
         }
-        status = .subscribed(subscription)
         downstream.receive(subscription: self)
     }
 
     func receive(_ input: Input) -> Subscribers.Demand {
+        let last = lock.withLock { state }
         let output: Downstream.Input
         do {
-            output = try step(input, state)
+            output = try step(input, last)
         } catch {
-            let ended = status
-            status = .terminal
+            let ended = lock.withLock { () -> Status in
+                let ended = status
+                status = .terminal
+                return ended
+            }
             if case .subscribed(let subscription) = ended {
                 subscription.cancel()
             }
             downstream.receive(completion: .failure(error))
             return .none
         }
-        if state != nil {
-            state = output
+        if last != nil {
+            lock.withLock { state = output }
         }
         return downstream.receive(output)
     }
 
     func receive(completion: Subscribers.Completion<Failure>) {
-        if case .terminal = status { return }
-        if endsOnCompletion {
-            status = .terminal
+        let passes = lock.withLock { () -> Bool in
+            if case .terminal = status { return false }
+            if endsOnCompletion {
+                status = .terminal
+            }
+            return true
         }
+        guard passes else { return }
         switch completion {
         case .finished:
             downstream.receive(completion: .finished)
@@ -207,13 +221,17 @@ where Failure: Error, Downstream: Subscriber, Downstream.Failure == any Error {
     }
 
     func request(_ demand: Subscribers.Demand) {
-        guard case .subscribed(let subscription) = status else { return }
+        let current = lock.withLock { status }
+        guard case .subscribed(let subscription) = current else { return }
         subscription.request(demand)
     }
 
     func cancel() {
-        let ended = status
-        status = .terminal
+        let ended = lock.withLock { () -> Status in
+            let ended = status
+            status = .terminal
+            return ended
+        }
         if case .subscribed(let subscription) = ended {
             subscription.cancel()
         }
@@ -224,6 +242,7 @@ where Failure: Error, Downstream: Subscriber, Downstream.Failure == any Error {
     }
 
     var customMirror: Mirror {
+        let (status, state) = lock.withLock { (self.status, self.state) }
         guard let state else { return Mirror(self, children: [:]) }
         return Mirror(self, children: ["downstream": downstream, "status": status, "result": state])
     }

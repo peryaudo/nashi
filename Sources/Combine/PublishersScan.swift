@@ -62,11 +62,13 @@ extension Publisher {
 
 /// What `scan` subscribes to its upstream: it hands the upstream's subscription to the downstream
 /// unchanged and replaces each element with the closure's result for it and the result before.
+/// `lock` guards the result, which the closure is not called under.
 final class ScanSubscriber<Input, Downstream>: Subscriber, CustomStringConvertible, CustomReflectable, CustomPlaygroundDisplayConvertible
 where Downstream: Subscriber {
     typealias Failure = Downstream.Failure
 
     private let downstream: Downstream
+    private let lock = CombineLock()
     private var result: Downstream.Input
     private let nextPartialResult: (Downstream.Input, Input) -> Downstream.Input
 
@@ -81,8 +83,9 @@ where Downstream: Subscriber {
     }
 
     func receive(_ input: Input) -> Subscribers.Demand {
-        result = nextPartialResult(result, input)
-        return downstream.receive(result)
+        let next = nextPartialResult(lock.withLock { result }, input)
+        lock.withLock { result = next }
+        return downstream.receive(next)
     }
 
     func receive(completion: Subscribers.Completion<Failure>) {
@@ -94,7 +97,7 @@ where Downstream: Subscriber {
     }
 
     var customMirror: Mirror {
-        Mirror(self, children: ["downstream": downstream, "result": result])
+        Mirror(self, children: ["downstream": downstream, "result": lock.withLock { result }])
     }
 
     var playgroundDescription: Any {

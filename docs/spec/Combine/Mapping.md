@@ -1064,8 +1064,16 @@ Fused overloads, initializers, and properties
 No golden will decide the cases below. Each names the inputs that would settle it (RULEBOOK
 R62).
 
-- Thread safety of any member; every probe runs on one thread. Settled by two threads that each
-  send 1000 elements through one `map` while the subscriber counts.
+- Thread safety of any member; every probe runs on one thread. The implementation takes the
+  least: the subscriber of `tryMap` and `tryScan`, which is also the subscription the downstream
+  receives, guards its status and last result with a lock, so a `cancel()` or a request on one
+  thread may meet a delivery on another; the subscriber of `scan` guards its result the same way.
+  No lock is held while the closure, the upstream, or the downstream runs, so two elements sent
+  at once from two threads (which the subscriber contract does not allow) are each transformed
+  but one result may overwrite the other. `map`, `mapError`, the key-path operators, and
+  `setFailureType` keep no state. Settled by two threads that each send 1000 elements through one
+  `map` while the subscriber counts, and by one thread that sends through `tryMap` while another
+  calls `cancel()`, with the count of upstream cancels.
 - A request for no values (`request(.none)`) through any of the operators.
   `docs/spec/Combine/Sink.md` records that such a request on the subscription of `Just` ended
   the oracle host's process; no probe of this area makes one. Settled by
@@ -1078,8 +1086,15 @@ R62).
   subscription the subscriber stored, each with the log of the upstream.
 - A closure of `tryMap` or `tryScan` that throws for an element sent although nothing was
   requested, and one that throws for the first element sent before the upstream handed over a
-  subscription. Settled by the logging publisher made not to hand over its subscription, one
-  element the closure throws for, and the log.
+  subscription. The implementation fails the subscriber, although it never received a
+  subscription, and cancels the subscription that arrives later. Settled by the logging
+  publisher made not to hand over its subscription, one element the closure throws for, and the
+  log.
+- A closure of `tryMap` or `tryScan` that throws for an element sent after the upstream
+  completed. The implementation passes on the failure in both: for `tryMap` the subscriber
+  receives `.failure` after `.finished`, and for `tryScan` the completed upstream subscription
+  is cancelled first. Settled by `source.send(completion: .finished)` and then an element the
+  closure throws for, with the log of the upstream and of the subscriber.
 - An upstream that hands over its subscription only after it finished, or never, combined with
   `cancel()` from the subscriber. `<operator>_late_subscription` covers an element sent before
   the subscription and nothing more.
@@ -1113,8 +1128,17 @@ R62).
   `source.subscription?(source.link)` with the log.
 - Whether a second subscriber of `scan` or `tryScan` that arrives after elements were sent starts
   from the initial result: `scan_state_per_subscriber` and `try_scan_state_per_subscriber` were
-  quarantined. The implementation keeps one result per subscriber, as `scan_subject_two_sinks`
-  and `try_scan_after_throw_new_subscriber` show.
+  quarantined, because both subscribers' closure calls go into one log whose order depends on
+  the order in which the subject delivers. No golden shows it: `scan_subject_two_sinks` has
+  both subscribers from the start, and `try_scan_after_throw_new_subscriber` is for `tryScan`
+  after the first subscriber's closure threw. The implementation makes a new result from the
+  initial one for each subscriber, which is unobserved. Settled by the same inputs with one log
+  per subscriber.
+- Whether `publisher.upstream.output[keyPath: publisher.keyPath]` builds for a `MapKeyPath`
+  over `Just`. Xcode refused it (the six `prop_MapKeyPath*_with_just` probes were rewritten
+  with typed locals before any golden existed), while it builds against Nashi's declarations;
+  the compiler's diagnostic was not kept. Settled by a compile probe with that expression and
+  its recorded diagnostic.
 
 ## Probes
 
@@ -1127,7 +1151,9 @@ R62).
   body. Each records one value because a probe that records nothing stops the run. A
   conformance, the aliases of the type, and the `receive(subscriber:)` it requires share one
   compile probe; every other symbol has its own.
-- 357 public behavior probes. 328 of them settle the Unspecified items above (the ten
+- 357 public behavior probes. 328 were written to settle the Unspecified items above; 326
+  have a golden, and `scan_state_per_subscriber` and `try_scan_state_per_subscriber` are
+  quarantined and settle nothing (the ten
   `_values` probes of the operators among them, whose headers start with "Documented" and name
   the open part after "and, unspecified"). Each of the ten operators has the same battery:
   values (normal), an upstream that finishes at once and one that fails (boundary), and the
@@ -1144,7 +1170,7 @@ R62).
   the closure throws for is again the second of three, a failure is a failure), the same record
   keys, and a header that names that public probe. No public probe is named by two holdout
   probes. No behavior is observed by the holdout alone: the holdout has a sibling for 105 of
-  the 328 public probes that settle an Unspecified item, as the lists above say item by
+  the 328 public probes written to settle an Unspecified item, as the lists above say item by
   item, and for 1 other public probes.
 - Types a probe needs (the logging publisher and its subscription, the logging subscriber, a
   subscriber that does not own its subscription, two error types, a structure with three
