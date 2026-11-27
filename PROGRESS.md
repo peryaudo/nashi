@@ -7,13 +7,19 @@ Last updated: 2026-11-27 (cycle 25)
 
 ## In progress
 
-- Cycle 25 launched two workflow runs in `shard-0` at 19:06 UTC on 2026-11-27: `area-loop`
-  for `Combine/Reducing` (run `wf_e1496230-eb2`) and `task-loop` for `M2/stdlib-objc-interop`
-  (run `wf_c8124c46-614`). If this file still says so when a cycle starts, that cycle ended
-  without its marker: look at `harness/state/merge-log.jsonl` and at
-  `.worktrees/shard-0/.harness/long/` for a merge still running before launching anything, and
-  take the findings of a unit that merged from `journal.jsonl` of its run under
+- Cycle 25 has two `task-loop` runs in flight in `shard-0` (2026-11-27):
+  `M2/stdlib-objc-interop` (run `wf_c8124c46-614`, since 19:06 UTC) and
+  `M2/conform-build-memory` (run `wf_cf150a2c-287`, since 21:30 UTC). If this file still says
+  so when a cycle starts, that cycle ended without its marker: look at
+  `harness/state/merge-log.jsonl` and at `.worktrees/shard-0/.harness/long/` for a merge
+  still running before launching anything, and take the findings of a unit that merged from
+  `journal.jsonl` of its run under
   `~/.claude/projects/-home-tetsui-guest-nashi/<session>/subagents/workflows/`.
+- No area is launched before `M2/conform-build-memory` has merged (ADR-0029): the build of
+  the probe stage meets the 8 GiB of `harness/limited`, a compiler process is killed, and the
+  runner reads that as a failed build. `Combine/Reducing` was sent back by it in cycle 25
+  (not counted, reverted in the shard); its 893 goldens are in the oracle cache, so the next
+  run's oracle step takes minutes.
 - The 20 target-app clones (1.9 GB, gitignored) exist only under `shard-0/apps/`.
 - M2 toolchain: the patched compiler is built with ten patches in `toolchain/patches/swift/`
   (the triple `<arch>-nashi-linux-gnu`; `toolchain/README.md`). clang and swiftc emit
