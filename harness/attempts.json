@@ -1,4 +1,8 @@
 {
+ "Combine/Filtering": {
+  "fails": 0,
+  "moved": 0
+ },
  "Combine/Mapping": {
   "fails": 0,
   "moved": 0
@@ -199,7 +203,23 @@
   "fails": 0,
   "moved": 0
  },
+ "M2/clang-objc-default": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M2/conform-filtered-build": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M2/conform-pending-cost": {
+  "fails": 0,
+  "moved": 0
+ },
  "M2/judges-by-change": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M2/objc-metadata-elf": {
   "fails": 0,
   "moved": 0
  },
