@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/optional_same_subscriber_twice",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 5", "finished", "subscription", "value 5", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcc10e85bfd7db53cd24ffc598f20423773bde7d10780fbf71d70be2206e2b01"
+}

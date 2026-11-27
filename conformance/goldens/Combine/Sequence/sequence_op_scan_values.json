@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_op_scan_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value a", "value ab", "value abc", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d686014704d83e1d3b445a606e99c55025cd8b40ba745b0ce003976bcb47d6a"
+}

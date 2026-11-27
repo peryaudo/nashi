@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_op_replace_nil_boundary",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value Optional(4)", "value Optional(5)", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2108dbcf7531fe6dc721dbfb6791755ce3d9456b2eeb273d0c136ae43661cbe9"
+}

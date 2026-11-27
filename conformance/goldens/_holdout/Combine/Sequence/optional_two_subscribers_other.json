@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sequence/optional_two_subscribers_other",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["subscription", "value a", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["subscription", "value a", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a10fb2dbc2209def70fef67fd4babc2e2e226abe46b91c5a7d11684b3c15a610"
+}

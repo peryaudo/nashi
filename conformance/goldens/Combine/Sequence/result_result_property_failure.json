@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/result_result_property_failure",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "failure bang"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a7c700408a4d4cb328e44390bf5009c94760195fd5a8c7a358beb848ef0c9ce"
+}

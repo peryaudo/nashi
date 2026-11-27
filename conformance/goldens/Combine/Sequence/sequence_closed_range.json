@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_closed_range",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 1", "value 2", "value 3", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abc1b2005cc484d1a2ad7d50adbe47faeebf3af8e8ff358d178ad1091a8bfbf6"
+}

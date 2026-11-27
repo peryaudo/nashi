@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/result_op_try_contains_where_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value true", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "026215190720b7d4529afdb5be35ab25b00e1ba2ca248bf058ce05c604d5a245"
+}

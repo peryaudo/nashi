@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_iterator_per_subscriber",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["makeIterator", "next 1", "subscription", "next 2", "value 10", "next 3", "value 20", "finished", "second subscriber", "makeIterator", "next 1", "subscription", "next 2", "value 10", "next 3", "value 20", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "beaaa104076e8f763d0ef10f07792871337b58e479b48b5c961987ea05c66402"
+}

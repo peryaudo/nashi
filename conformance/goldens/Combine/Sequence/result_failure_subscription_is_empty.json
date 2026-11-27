@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sequence/result_failure_subscription_is_empty",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the empty subscription",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2b1284df2a9657646565a438881f5ce187c7baa752d88f054aec4b4a2be6c32"
+}

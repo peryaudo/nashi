@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sequence/optional_op_last_where_at_call",
+  "records": [
+    {
+      "key": "calls at the call",
+      "kind": "value",
+      "value": ["5"]
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "calls after two subscribers",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecdfcc6e2080203700f8b2dabefeb1f26df9bcb6a3cb64bcf599efce72637007"
+}

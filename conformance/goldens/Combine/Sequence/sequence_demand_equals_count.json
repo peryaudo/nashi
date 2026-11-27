@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_demand_equals_count",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 1", "value 2", "value 3", "finished", "returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3667def9b0acf4c5897b6e9e8756e03176243a68c5a3bf570ce0a480dbf1cf1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_init_delivers_all",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 4", "value 5", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1c39e9ac2241ae5607e1bdcc3e4f0174472e358068fe83dce2f7d8b285c2916"
+}

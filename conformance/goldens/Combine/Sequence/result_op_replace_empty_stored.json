@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/result_op_replace_empty_stored",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "success 5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a34d3ddb49213f8edcb95a041c0ac9b6d8fd76403a47fb34ba5a727dd62c4f5"
+}

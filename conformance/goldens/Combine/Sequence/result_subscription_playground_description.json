@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sequence/result_subscription_playground_description",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Once"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff171309bff50f7f732c28ea278371352c7db20fa33b1b2d296b6004e39778b9"
+}

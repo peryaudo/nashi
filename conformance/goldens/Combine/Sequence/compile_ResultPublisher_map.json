@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/compile_ResultPublisher_map",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cdb67fbefcf476cc9380f9e0f87c2df9458871e8baf4ff02a1b34a0d8205bf5"
+}

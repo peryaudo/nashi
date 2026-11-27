@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sequence/record_recording_codable_round_trip_other",
+  "records": [
+    {
+      "key": "decoded count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": ["a", "b"]
+    },
+    {
+      "key": "completion equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "467b5e1db92635a2eb6cf2390053c9f876a501d418db4ab87f8f461b6ec63553"
+}

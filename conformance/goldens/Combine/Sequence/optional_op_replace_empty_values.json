@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/optional_op_replace_empty_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 5", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4ce6a9b6965c6757e5be5703017635468db87ab0b51fd39289ce70d996c6604"
+}

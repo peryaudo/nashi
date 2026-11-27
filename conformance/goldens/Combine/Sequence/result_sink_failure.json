@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sequence/result_sink_failure",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": ["failure boom"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2740d22a9b18089c11add3d7c5b1bc51bee1d9c4971285318c828c4d993a16a1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/optional_output_property_nil",
+  "records": [
+    {
+      "key": "output",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "225b2d7ce7f744b4e65d949b10fbe5a5571f10c65f3cfb7fa7c3846ef873f2fb"
+}

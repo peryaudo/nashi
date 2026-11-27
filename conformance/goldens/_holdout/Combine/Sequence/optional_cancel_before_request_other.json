@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/optional_cancel_before_request_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a1ee4388b449d310899d274de3c50736c34587fd1f9cd98c9e823c7ca49f02e"
+}

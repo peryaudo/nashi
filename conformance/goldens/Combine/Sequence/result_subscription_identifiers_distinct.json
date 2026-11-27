@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sequence/result_subscription_identifiers_distinct",
+  "records": [
+    {
+      "key": "both present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first is the empty subscription",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca082704fb9ea5ffe320522d6bf2bb74fba8778fc06e3f29bad5a444f86c7550"
+}

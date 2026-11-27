@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sequence/optional_equal_nil",
+  "records": [
+    {
+      "key": "nil and nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil and value",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b3baae6978bbc68218c4449874801cad5583fc3cd3cc2ad2fed5b3b039b5c30"
+}

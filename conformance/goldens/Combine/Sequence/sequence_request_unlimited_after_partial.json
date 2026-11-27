@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_request_unlimited_after_partial",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 1", "returned", "value 2", "value 3", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb41d91c9f7139d50bc468e228b04bd6fe8585fa8c3d0faeaf22cf7c456b8c63"
+}

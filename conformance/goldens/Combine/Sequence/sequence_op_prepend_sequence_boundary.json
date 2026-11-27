@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_op_prepend_sequence_boundary",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 1", "value 2", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f63d6dd99d9c98f86a40bb7ffc3bd60f624476e1f59a901ce3c209107c0192cf"
+}

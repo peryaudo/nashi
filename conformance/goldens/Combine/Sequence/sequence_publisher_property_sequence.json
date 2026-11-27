@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_publisher_property_sequence",
+  "records": [
+    {
+      "key": "sequence",
+      "kind": "value",
+      "value": [7, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "356343802b5eb851e6b815f5083bb7d5c70c7507bf02fbf8b074cb52b90000fd"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/compile_Sequence_compact_map",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f20978224fdbd136cf12bfdf5d662a35e8d8f173f5e405e835db20a4849e9355"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sequence/record_recording_receive_appends",
+  "records": [
+    {
+      "key": "after one",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "after two",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e9db1df45151ae91d103bc000c122b7590835c23bcd1bd92fa85483439c646b"
+}

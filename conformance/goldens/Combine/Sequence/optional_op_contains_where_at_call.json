@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sequence/optional_op_contains_where_at_call",
+  "records": [
+    {
+      "key": "calls at the call",
+      "kind": "value",
+      "value": ["5"]
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls after two subscribers",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc935b84007a04d5a8fda5c2997a4c146179f2053b7ccccb766912731bb027e2"
+}

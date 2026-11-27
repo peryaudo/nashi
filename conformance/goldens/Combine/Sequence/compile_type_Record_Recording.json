@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/compile_type_Record_Recording",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d31d7ccb8de806ed0423b1ce97197601c85740bd526e3a6580d62282ad2fac3"
+}

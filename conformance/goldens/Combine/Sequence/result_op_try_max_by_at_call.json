@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sequence/result_op_try_max_by_at_call",
+  "records": [
+    {
+      "key": "calls at the call",
+      "kind": "value",
+      "value": ["5 5"]
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "success 5"
+    },
+    {
+      "key": "calls after two subscribers",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52ad4d46fa97d67aa2d276b976219c509256e81fd743e874bfb7935b310fb9d9"
+}

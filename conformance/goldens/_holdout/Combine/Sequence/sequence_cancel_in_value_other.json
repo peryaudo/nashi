@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_cancel_in_value_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c585671a11dfef72fe0a94ba5b5960a22a1132b13f8dd31ffa5d91c45b108181"
+}

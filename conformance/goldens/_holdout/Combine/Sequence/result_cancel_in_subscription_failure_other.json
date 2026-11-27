@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/result_cancel_in_subscription_failure_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "failure bang"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6375b6cd12752c838aca6e204b09edc6f63fa89c1df5da604fcd9642462bfa6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/optional_op_max_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 5", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f29594f260787f700d963ac60d5bd44fb56cd16f1808839f00f899f45b1ae54"
+}

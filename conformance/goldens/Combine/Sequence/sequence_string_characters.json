@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_string_characters",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value a", "value b", "value c", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "feaa1ccf64ca1a5a6a0ba2f6cb5d515a6a16b4587113228a0861e1fe764af6c9"
+}

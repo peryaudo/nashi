@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/compile_Record_init_record",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5ca55d0d9165b2a324d45cd4028a1bc63454784c0b08cac27d246859b904306"
+}

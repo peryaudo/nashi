@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sequence/optional_subscription_playground_description",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Optional"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52bb6ce0b78998276899b016bb14fb0b451d4843156ce8753ff358facb4df97c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_iterator_calls_with_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["publisher made", "makeIterator", "next 1", "subscription", "returned", "next 2", "value 10", "after the first request", "next 3", "value 20", "next 4", "value 30", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eae2dfabe9c830f5dcfdf7f74b17207d6e3e996751a02c53cdeff28b688cc1e3"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/optional_op_ignore_output_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ddd09822277948a8205d4888790e69ef8d27f7945de86fe1d1e0ff0705efab5"
+}

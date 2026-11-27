@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/optional_nil_no_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b19a3e1d7a219c9f9f21d98f45d6855ce06bb5a27bd67726f6ed6a7e29a8c59b"
+}

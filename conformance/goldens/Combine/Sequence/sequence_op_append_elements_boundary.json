@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_op_append_elements_boundary",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 9", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79b6df1bc885d8a45a6ab90e4495fca24dc2f889cda671887f92c4fbe99a9473"
+}

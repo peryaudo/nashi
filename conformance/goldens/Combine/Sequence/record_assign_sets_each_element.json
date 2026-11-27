@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sequence/record_assign_sets_each_element",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef9108324ef5e6573b4854815bf94106f770ad207fa749c83b2d5f9f260b2573"
+}

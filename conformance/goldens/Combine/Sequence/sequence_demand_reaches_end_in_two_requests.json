@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_demand_reaches_end_in_two_requests",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "returned", "value 1", "value 2", "after the first request", "value 3", "finished", "after the second request"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "edaa5298e41a431f0d622ffff31be7b569ee151e6d738c6c72952a936d7c71f7"
+}

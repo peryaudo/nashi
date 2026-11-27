@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_op_output_at_random_access_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 20", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44a6f002065f424871576377d69a6791f015ec50f23ed674f2c18987610c2484"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/result_publisher_property_failure",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "failure boom"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6aef668f08ad4ed898a0f854e6520132301f5d0241cf5e0c4d09c283837aa3cb"
+}

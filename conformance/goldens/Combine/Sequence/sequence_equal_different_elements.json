@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sequence/sequence_equal_different_elements",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "not equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31cc9d42189e6b7163aea2b9c548477f3b679726e6fc6f928805e21071069a76"
+}

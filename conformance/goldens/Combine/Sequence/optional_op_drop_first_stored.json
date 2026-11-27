@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/optional_op_drop_first_stored",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acd13ffde01187d47e325bfa36bc5284c227df1be720339ee21939a2c10dae71"
+}

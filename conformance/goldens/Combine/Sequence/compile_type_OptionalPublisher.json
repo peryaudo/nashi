@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/compile_type_OptionalPublisher",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50cb2306965893eb835c1eef49bef8efa8fe4d9f84ee6fdd755fc4ba6e98090f"
+}

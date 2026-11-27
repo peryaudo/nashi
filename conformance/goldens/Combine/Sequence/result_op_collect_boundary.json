@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/result_op_collect_boundary",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "failure boom"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e810b754f44a65194f40dd46902ac927429a409f8236ebb9ee5c93e2f43d9a97"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/result_subscribe_passthrough_subject_failure",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "failure boom"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d735c19f544c9b249acb8635c6916b0416a4aaa37734860beb78b40503e9411"
+}

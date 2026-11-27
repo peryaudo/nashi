@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_op_prefix_while_boundary",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6dc5b3b330ae03fe390ac1030bed2c899e75122adfcabfa6589b6e7c1a4d149"
+}

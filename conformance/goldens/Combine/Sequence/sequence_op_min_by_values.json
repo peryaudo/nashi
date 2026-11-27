@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_op_min_by_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value a", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8312a7053a9f6b31c02d7c78413369bf8be2e5f9a6e8dc537d60c23b2ac2da3"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/optional_op_drop_while_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 5", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd9d490f62aea2818c420a51f45c8f1156d5d58615db0e0e18c9d3b726bb5bd7"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/result_op_remove_duplicates_stored",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "success 5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75b81e3ad4597d55caea1236fbed8b8c6e4f04e48b38d0808ea834477458543f"
+}

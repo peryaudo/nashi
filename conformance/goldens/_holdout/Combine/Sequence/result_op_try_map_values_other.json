@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/result_op_try_map_values_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 3", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb6c942508192b7599b2ac7ffac095b00cd524313212ac20bc32929346cc764b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_op_prefix_stored",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77bf760bd4c3af9a036469760aedc5a8071a4ab711105049299fe81ac9778dcc"
+}

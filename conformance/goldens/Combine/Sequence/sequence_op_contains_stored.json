@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_op_contains_stored",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "success true"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28437c4b1ea1f428d49452ee04cd16cde23a686affc9a0c3a4451be5ae893029"
+}

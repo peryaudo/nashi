@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/result_op_set_failure_type_values_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value a", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d14c109c87ef9d3e3c0e50ada14781c0e1ee139e7ab9510c3d22cebf3fc5b95"
+}

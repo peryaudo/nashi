@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sequence/record_decodes_what_recording_encodes",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "completion equal",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d24b86428007c18927f64947940af2aacd393e011edfab5e4e45684ab1b6412d"
+}

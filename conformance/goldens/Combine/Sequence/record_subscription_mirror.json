@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Sequence/record_subscription_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["sequence", "completion"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0b3c008f1ec2b85374f429f85fc082086958018bc7c53483581c8d1ddeb9e73"
+}

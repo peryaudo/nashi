@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_op_set_failure_type_boundary",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "663009c1a23c58b14b6b9b3a523d4936caaf80f6881e41556f3be0f5af93a9f6"
+}

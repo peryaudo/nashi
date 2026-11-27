@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/optional_op_compact_map_boundary",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "755dcaed5fcd7c0c8cc27c9cb90a4d44351b360d35d9f4f1c3fb18e0bb080a73"
+}

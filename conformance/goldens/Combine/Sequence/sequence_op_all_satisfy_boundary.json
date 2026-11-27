@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_op_all_satisfy_boundary",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value false", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a4e4dc0e77bae18f81de015bb2cfa3da353a833e18e51ac4fde2c22a8d8edae"
+}

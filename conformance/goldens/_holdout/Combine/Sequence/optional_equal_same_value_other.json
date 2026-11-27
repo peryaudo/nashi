@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/optional_equal_same_value_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df355ea2b2c7925aec5f0301e7425a92775bc24943eb9871dfdbd364eb1684da"
+}

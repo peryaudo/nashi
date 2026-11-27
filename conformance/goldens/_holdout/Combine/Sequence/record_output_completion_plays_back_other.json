@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/record_output_completion_plays_back_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value a", "value b", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7c39e1768e10debac14c89077d6bf731f805f3d57b58b0da28e2d558f0ecdbc"
+}

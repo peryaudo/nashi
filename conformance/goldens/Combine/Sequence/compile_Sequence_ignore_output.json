@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/compile_Sequence_ignore_output",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee1557f098d58245b7f3fa6be73e0a50783b6f71ce75e46c7717a666caac4018"
+}

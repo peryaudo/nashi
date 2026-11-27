@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sequence/record_recording_receive_completion",
+  "records": [
+    {
+      "key": "output",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "completion",
+      "kind": "value",
+      "value": "failure boom"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bfaa0133b10650ba8efcf8394211be14764d1091e23b595c93dffe4bec47c3a"
+}

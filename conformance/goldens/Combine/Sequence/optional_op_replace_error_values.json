@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/optional_op_replace_error_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 5", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39b5c75ef2c8a29c3bb3efc31671d1edf37e85bb45fd906f05edb3378d55ad59"
+}

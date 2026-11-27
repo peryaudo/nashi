@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/optional_op_remove_duplicates_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 5", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8daccd32b7c6ca3e6399c4268879669abc4679eee64f298645910dabcfefc0eb"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/result_op_replace_empty_boundary",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "failure boom"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b9bb1a7f74898698d4a57ef43c2047fd165a875ac0ccf1d74217ba036351f0c"
+}

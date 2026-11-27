@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/result_subscription_description_other",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Once"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6262f18337ff515d03e01db9f054cf2c360875a4daae1ab8a0799ea8ac9c9ad5"
+}

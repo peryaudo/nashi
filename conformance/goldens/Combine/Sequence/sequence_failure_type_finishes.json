@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/sequence_failure_type_finishes",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 1", "value 2", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2fa73b5e208820af2e12621788b2788342c853440aab0169e43c2ebbb510641"
+}

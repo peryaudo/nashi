@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sequence/optional_publisher_property_some",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 5", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44f8ebcd5c6735f3325bb60dece4266a99e2d1ad74366230273c45af208276b3"
+}
