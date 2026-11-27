@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/filter_after_completion",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "finished", "isIncluded 1", "value 1", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1bc463cf94a371fd8f5b4811452b6b943999273904a0d762a004a834a93bac03"
+}

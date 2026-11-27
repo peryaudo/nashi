@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/remove_duplicates_inner_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "RemoveDuplicates"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a5651a075bb8fe09293bf50b5cd6dce0ee29300a07fef1c4df4172937eb59ba"
+}

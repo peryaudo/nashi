@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/filter_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Link"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30ddb763e361c738f436a87d7edea579e125e84740b830ac6c95da6ce282dda2"
+}

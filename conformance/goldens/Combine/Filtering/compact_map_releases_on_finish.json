@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/compact_map_releases_on_finish",
+  "records": [
+    {
+      "key": "subscriber alive after subscribing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscriber alive after the completion",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c0736c1afceed50a714c2fa45d41720a010072a9e328c9f0fae1b28ef00b679"
+}

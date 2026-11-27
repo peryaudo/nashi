@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/fusion_filter_filter_values_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "first 7", "second 7", "upstream got back max 1", "first 8", "upstream got back max 1", "first 9", "second 9", "value 9", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ffae4bb4f7ea8adb51e5b6a648c58b5a15c45d227cf326d6d53fd11d56c39b2"
+}

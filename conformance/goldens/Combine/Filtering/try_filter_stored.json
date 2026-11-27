@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Filtering/try_filter_stored",
+  "records": [
+    {
+      "key": "events before any call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isIncluded for an element it keeps",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "isIncluded for an element it drops",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "isIncluded that throws",
+      "kind": "value",
+      "value": "threw bang"
+    },
+    {
+      "key": "events after the calls",
+      "kind": "value",
+      "value": ["isIncluded 1", "isIncluded 2", "isIncluded 4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ab4c1405cb403980ecb4a06ed9051af4e37ea7f0f6a20927390b1c3f931e29a"
+}

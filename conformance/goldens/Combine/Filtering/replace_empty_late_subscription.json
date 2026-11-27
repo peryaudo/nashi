@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/replace_empty_late_subscription",
+  "records": [
+    {
+      "key": "events before the upstream hands over a subscription",
+      "kind": "value",
+      "value": ["upstream subscribed"]
+    },
+    {
+      "key": "events after a value without a subscription",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "upstream got back max 0", "subscription", "upstream request unlimited", "upstream request unlimited", "value 3", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccdad31a7f316b9bae282246a1051c47dabc7930b6db91517e779340adbb5ba8"
+}

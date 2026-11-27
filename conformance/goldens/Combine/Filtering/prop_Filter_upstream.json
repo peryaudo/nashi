@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/prop_Filter_upstream",
+  "records": [
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3969bd1df361936ddfa8564571d3d0c95adf3e6641f03c33c1eb4afa1187771a"
+}

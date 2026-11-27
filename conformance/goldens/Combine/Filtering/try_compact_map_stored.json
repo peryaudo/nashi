@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Filtering/try_compact_map_stored",
+  "records": [
+    {
+      "key": "events before any call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "transform for an element it keeps",
+      "kind": "value",
+      "value": "n1"
+    },
+    {
+      "key": "transform for an element it drops",
+      "kind": "value",
+      "value": "<nil>"
+    },
+    {
+      "key": "transform that throws",
+      "kind": "value",
+      "value": "threw bang"
+    },
+    {
+      "key": "events after the calls",
+      "kind": "value",
+      "value": ["transform 1", "transform 2", "transform 4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7ed791460c6a31659ee038d175d20039b79d0745ebdf4af1c9e5b5f84790a51"
+}

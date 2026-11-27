@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/prop_ReplaceError_output",
+  "records": [
+    {
+      "key": "output",
+      "kind": "value",
+      "value": 40
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "751c3b0fa608d238e05c3012add857c6599c32b6e16dcd3ef3d5078001fdc5ec"
+}

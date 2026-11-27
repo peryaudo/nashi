@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/compile_type_TryCompactMap",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9620cb3f9aa73d02ad376373f03399e5bc63aaa080a0fc6fb1c2df2c610ab0dd"
+}

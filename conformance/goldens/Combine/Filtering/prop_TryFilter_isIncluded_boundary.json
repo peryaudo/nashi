@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/prop_TryFilter_isIncluded_boundary",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "threw bang"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["isIncluded 4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26087cb65b044430d0a37f9243db546c4bb1fee3137ff063854b9235d8b9cddf"
+}

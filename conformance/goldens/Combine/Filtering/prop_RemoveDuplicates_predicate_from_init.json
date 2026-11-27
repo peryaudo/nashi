@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/prop_RemoveDuplicates_predicate_from_init",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["predicate 3 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4138dc15b6486937a63e9e97e32c7e0ca3bd306e3a0e5f4684537a277c503798"
+}

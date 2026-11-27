@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/try_remove_duplicates_demand_in_steps",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 2", "upstream request max 1", "upstream request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b3935d8c4acfef09ee97d743e0d0a5ec3500965405b2494701e1317a2ccffa8"
+}

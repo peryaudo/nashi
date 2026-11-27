@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/try_compact_map_inner_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "TryCompactMap"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8c77a46ea9b68c0992ee37d37e8f59be688ef8996323ddffbc9a42476333d90"
+}

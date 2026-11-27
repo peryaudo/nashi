@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/remove_duplicates_inner_identity",
+  "records": [
+    {
+      "key": "something subscribed to the upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it is the downstream subscriber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "RemoveDuplicates"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f0484faf054d9b9e963b162f205984c6ad2b365f069a05def931ad1d5e8b1d2"
+}

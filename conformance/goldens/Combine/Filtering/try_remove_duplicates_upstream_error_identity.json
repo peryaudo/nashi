@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/try_remove_duplicates_upstream_error_identity",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["is Oops true", "equals what was sent true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d63ea0f63790d89ede01fd330bf658ebf7c922da84fee31cb08e2a94c003df2"
+}

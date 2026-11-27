@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Filtering/fusion_compact_map_map_stored",
+  "records": [
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "transform at the first call",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "transform at the second call",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "transform at the third call",
+      "kind": "value",
+      "value": "<nil>"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["first 3", "second n3", "first 1", "second n1", "first 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc26f23f89131c4d6d3eff44f92ae6a420d587eac3e4db26471ec9745306eff0"
+}

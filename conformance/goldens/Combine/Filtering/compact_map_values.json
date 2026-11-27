@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/compact_map_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "transform 1", "value n1", "upstream got back max 0", "transform 2", "upstream got back max 1", "transform 3", "value n3", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "195aef9c1c8387bf5a4834fe8a3fdf644fe4adee273c46e8a0be67fb067ca311"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/try_remove_duplicates_inner_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["downstream", "last"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "828fa025653d3dcfc9bfaef7be6ef8cff1a4f88827e30341a46cc805a713f0ae"
+}

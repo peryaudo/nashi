@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/replace_empty_empty_then_demand_in_steps_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "value 70", "finished", "value 70", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd79e89c5a038f5ace64cdb4d4cb33e57d0f8dcf51c9d07dddadc804862b1503"
+}

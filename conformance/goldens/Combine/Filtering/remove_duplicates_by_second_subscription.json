@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/remove_duplicates_by_second_subscription",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "second cancel", "value 1", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50ee0fa155a4f803d01e3dfa8c8b5488e229f21683bec1c80ac1b9e7c08e5675"
+}

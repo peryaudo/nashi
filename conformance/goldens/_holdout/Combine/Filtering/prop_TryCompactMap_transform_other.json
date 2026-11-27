@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/prop_TryCompactMap_transform_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "n7"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["transform 7"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b417268192b82a58310f56717d8cf3e7ae19abc29c081060ce6e9bbbe84739cd"
+}

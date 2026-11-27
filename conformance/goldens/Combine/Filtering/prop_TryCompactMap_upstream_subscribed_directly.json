@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/prop_TryCompactMap_upstream_subscribed_directly",
+  "records": [
+    {
+      "key": "elements from the upstream",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "completions from the upstream",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "211afe74b96de8480ca987afda20f43532e54ca7e505392c280f6ca422e3f06f"
+}

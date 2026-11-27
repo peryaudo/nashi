@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/prop_ReplaceEmpty_output_boundary",
+  "records": [
+    {
+      "key": "output is nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream request unlimited", "upstream sends finished", "value nil", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ad6cfdea0501410d30f651a80b0e800a1028892159873fc4985e7dbc8ecaa32"
+}

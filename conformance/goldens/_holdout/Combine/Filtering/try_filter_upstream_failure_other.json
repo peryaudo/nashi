@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/try_filter_upstream_failure_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "isIncluded 7", "value 7", "upstream got back max 0", "upstream sends failure bang", "failure bang", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae445a30c6fa96f45ddcda624cd6250386188400a69b9e6219f23c0d0c4ba71d"
+}

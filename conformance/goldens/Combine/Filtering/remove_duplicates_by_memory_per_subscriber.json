@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/remove_duplicates_by_memory_per_subscriber",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["subscription", "value 1"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["subscription", "value 1"]
+    },
+    {
+      "key": "comparisons",
+      "kind": "value",
+      "value": ["predicate 1 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8955da8c773f1f75a9d7f00c2dd3b9be493fc9986b4a90726e3e9d47af6989db"
+}

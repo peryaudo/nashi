@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/filter_second_subscription",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "subscription", "second request unlimited", "isIncluded 1", "value 1", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1dd25c853ca17c0bf3fa806420e6f5de39aac8c004470776a631877b83e8941"
+}

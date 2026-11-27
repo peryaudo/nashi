@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/prop_TryFilter_upstream_subscribed_directly",
+  "records": [
+    {
+      "key": "elements from the upstream",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "completions from the upstream",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2829a391c6e674c964d1c2cb43b1ebe0192192577753b0d373b20f624bf1927"
+}

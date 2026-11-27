@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/remove_duplicates_sequence_demand",
+  "records": [
+    {
+      "key": "events after a demand of two",
+      "kind": "value",
+      "value": ["subscription", "value t1", "== 1 1", "== 1 3", "value t3"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value t1", "== 1 1", "== 1 3", "value t3", "== 3 5", "value t5", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d0deb687f3a1fcb533cf87ce7365fc13896f4d5db7ec6d08dfe97a4e0fe914f"
+}

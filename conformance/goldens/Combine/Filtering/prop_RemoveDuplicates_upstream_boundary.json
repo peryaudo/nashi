@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/prop_RemoveDuplicates_upstream_boundary",
+  "records": [
+    {
+      "key": "elements of the upstream",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70f8ac8fe7968b4b0abdf8a7ac3cf9948f0fe1a694a15e62075b0c98d0b0ba5b"
+}

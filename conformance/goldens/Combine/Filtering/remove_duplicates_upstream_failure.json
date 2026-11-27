@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/remove_duplicates_upstream_failure",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "value t1", "upstream got back max 0", "upstream sends failure boom", "failure boom", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28b8f6e5994a25e65a6b96fd49e6045a75e38693234c53f00a16d11b804fb969"
+}

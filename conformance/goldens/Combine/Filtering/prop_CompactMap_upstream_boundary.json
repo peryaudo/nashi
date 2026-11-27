@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/prop_CompactMap_upstream_boundary",
+  "records": [
+    {
+      "key": "elements of the upstream",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e38421b25577a6a1c43de54e77cf84cb71b9d7b76a80e9e4c2be0cc70092994d"
+}

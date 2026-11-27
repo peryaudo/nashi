@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/replace_error_failure_demand_used_up_other",
+  "records": [
+    {
+      "key": "events before another request",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 1", "value 7", "upstream got back max 0", "upstream sends failure bang"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 1", "value 7", "upstream got back max 0", "upstream sends failure bang", "value 70", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a92412546eef05cbf3049fa2f87786f006c3d41b3b7492aa0c11073b50620d9"
+}

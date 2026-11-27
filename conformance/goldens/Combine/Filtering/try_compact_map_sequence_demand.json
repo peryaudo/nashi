@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/try_compact_map_sequence_demand",
+  "records": [
+    {
+      "key": "events after a demand of two",
+      "kind": "value",
+      "value": ["subscription", "transform 1", "value n1", "transform 2", "transform 3", "value n3"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "transform 1", "value n1", "transform 2", "transform 3", "value n3", "transform 4", "failure bang"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92319d3338ceb852828966f57a6a9d14caecafb88b9fa3b243240b560130a62a"
+}

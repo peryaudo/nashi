@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/try_filter_dropped_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 2", "isIncluded 1", "value 1", "upstream got back max 3", "isIncluded 2", "upstream got back max 1", "isIncluded 3", "value 3", "upstream got back max 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c6d01dc1069165a7f2a96f419219d81d82763878e9b9998404fa1449e61eb92"
+}

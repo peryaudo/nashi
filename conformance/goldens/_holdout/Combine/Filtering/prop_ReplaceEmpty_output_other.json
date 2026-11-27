@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/prop_ReplaceEmpty_output_other",
+  "records": [
+    {
+      "key": "output",
+      "kind": "value",
+      "value": 70
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65e122404bfeafbd2dd35f7f932b3c2344751efe8ac9e427d3d96ffe3b056822"
+}

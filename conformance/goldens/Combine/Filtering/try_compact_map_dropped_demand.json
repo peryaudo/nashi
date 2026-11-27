@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/try_compact_map_dropped_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 2", "transform 1", "value n1", "upstream got back max 3", "transform 2", "upstream got back max 1", "transform 3", "value n3", "upstream got back max 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7fd783fca5814139810a119516bbe1134b333e40cc9a75fb39d8f0cbe41d4b5f"
+}

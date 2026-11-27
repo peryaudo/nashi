@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/prop_ReplaceEmpty_output_from_init",
+  "records": [
+    {
+      "key": "output after an element",
+      "kind": "value",
+      "value": 40
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream request unlimited", "value 1", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ce15fb4dc4e3a4e9ad304643188974b1f1f70632ec84a0fb66303c2947c1b50"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/try_remove_duplicates_throws_then_request_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 5", "value 7", "upstream got back max 0", "predicate 7 10", "upstream cancel", "failure boom", "upstream got back max 0"]
+    },
+    {
+      "key": "events added by the request and the cancel",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ab805a853a91ff3eda5a28ceaafd1cb254edf1e9d1a33033cadf569101f185b"
+}

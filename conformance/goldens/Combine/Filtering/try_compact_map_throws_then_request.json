@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/try_compact_map_throws_then_request",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 5", "transform 1", "value n1", "upstream got back max 0", "transform 4", "upstream cancel", "failure bang", "upstream got back max 0"]
+    },
+    {
+      "key": "events added by the request and the cancel",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f4816e1cedc727616459e91da02a9527c152ea2f6bf7590d11256f21ac1b0b7"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/replace_error_end_without_demand",
+  "records": [
+    {
+      "key": "events before a request",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream sends failure boom"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream sends failure boom", "value 40", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08966a689e2ffba49209a264959c6d3e4200330c3c9a0401350ff2edec06dc98"
+}

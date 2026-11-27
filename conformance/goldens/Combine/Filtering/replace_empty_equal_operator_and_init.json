@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/replace_empty_equal_operator_and_init",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unequal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18d78ac1fa3640efb24a9ff330564f46db3cc936401e68b8adadf535c2ca7b6d"
+}

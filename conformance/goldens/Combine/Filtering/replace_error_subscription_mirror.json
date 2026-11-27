@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/replace_error_subscription_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87a9cca12973168bf00765fb9759f6d9120701d10119e97f44c0960424c1d001"
+}

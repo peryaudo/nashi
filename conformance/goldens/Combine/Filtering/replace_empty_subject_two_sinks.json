@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/replace_empty_subject_two_sinks",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value 40", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value 40", "finished"]
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dff8a9f81088f30dc5e7e15569e01e5a994928ebacfe9aa9b99d4a71dd9bef1c"
+}

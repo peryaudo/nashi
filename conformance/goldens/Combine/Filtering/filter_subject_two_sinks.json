@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/filter_subject_two_sinks",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value 1", "value 3", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value 1", "value 3", "finished"]
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["isIncluded 1", "isIncluded 1", "isIncluded 2", "isIncluded 2", "isIncluded 3", "isIncluded 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4bb24c3ddad019865fefdadb020ffbf5a2af9ff84d349992f61039f9f6ba223"
+}

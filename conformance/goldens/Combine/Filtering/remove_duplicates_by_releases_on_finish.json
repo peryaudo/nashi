@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/remove_duplicates_by_releases_on_finish",
+  "records": [
+    {
+      "key": "subscriber alive after subscribing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscriber alive after the completion",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e04cb5e3b28c361d29c10c74962e4f9f42ab79b8cad26a9a79a8847e49b442be"
+}

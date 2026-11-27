@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/prop_RemoveDuplicates_upstream",
+  "records": [
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5dbe72e69fa112ce5119673dda3470fbfba4f6d81c37104727e75aacd465555"
+}

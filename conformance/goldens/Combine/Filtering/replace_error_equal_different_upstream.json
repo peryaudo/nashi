@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/replace_error_equal_different_upstream",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unequal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c73e3e520e2a104ce1f9cf49784a87163517810e399da33ef98eaf4db922ec7b"
+}

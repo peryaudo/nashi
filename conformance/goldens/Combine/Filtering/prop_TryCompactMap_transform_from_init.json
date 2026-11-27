@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/prop_TryCompactMap_transform_from_init",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "n3"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["transform 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "948be56711b67bf00b5df575ef23642d68ae808a0d84389f79a662398fa39b5c"
+}

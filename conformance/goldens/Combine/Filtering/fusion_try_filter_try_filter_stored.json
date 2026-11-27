@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Filtering/fusion_try_filter_try_filter_stored",
+  "records": [
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isIncluded at the first call",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "isIncluded at the second call",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "isIncluded at the third call",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["first 3", "second 3", "first 1", "second 1", "first 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52188630ef3a73ae9ea9abb5fa228f1d982cb0b462bd47780e7420f8b889ac4f"
+}

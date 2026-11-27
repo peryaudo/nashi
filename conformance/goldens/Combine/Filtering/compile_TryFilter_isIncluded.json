@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/compile_TryFilter_isIncluded",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4c6d4c4f40fa1ed6d40a8a02d6c74624c15ff53a925b6c8babe9f34c7ee71c6"
+}

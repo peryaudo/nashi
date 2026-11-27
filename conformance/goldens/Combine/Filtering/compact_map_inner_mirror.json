@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/compact_map_inner_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5434016a56fe829b9a18f66e3859c723dddb2783d4a9fc0c6eaab2127ad501d"
+}

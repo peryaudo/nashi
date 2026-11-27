@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/replace_error_subscription_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "ReplaceError"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "443b9bea7d076d00f0cfb01d538ea40211911f5a51ebcf96a5c03543e3e63faa"
+}

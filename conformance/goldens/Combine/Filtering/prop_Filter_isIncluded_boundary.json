@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/prop_Filter_isIncluded_boundary",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["isIncluded 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac040742d1390e6cda714dfe4694f7caff2b60fca047611836cb806937d5b0b3"
+}

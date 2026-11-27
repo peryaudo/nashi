@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Filtering/replace_error_sequence_demand",
+  "records": [
+    {
+      "key": "events after a demand of two",
+      "kind": "value",
+      "value": ["subscription", "value 1", "value 3"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 1", "value 3", "value 5", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0cf5646b3b8d473298450dd6af6111ad814ec0c72c45d493ead36f2b57232c38"
+}

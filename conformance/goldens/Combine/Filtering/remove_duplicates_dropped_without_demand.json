@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/remove_duplicates_dropped_without_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "value t1", "upstream got back max 0", "== 1 1", "upstream got back max 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f5c43256eb884061790d5712be447ceef20ebb687a0cfa265b9b698d2071c71"
+}

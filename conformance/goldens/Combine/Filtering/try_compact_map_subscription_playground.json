@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/try_compact_map_subscription_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "TryCompactMap"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f116aee82a9885f5878f2c994f5e7ebea49d87a5f0d5dcf7f6e450d3fcaa694e"
+}

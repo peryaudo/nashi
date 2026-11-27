@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/replace_empty_inner_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "ReplaceEmpty"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fedfa2fe0e0ba4516dd45146abf8b7efff60f4b172ff343170e1d6d38e0fa41d"
+}

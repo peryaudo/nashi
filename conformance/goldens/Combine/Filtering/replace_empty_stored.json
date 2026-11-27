@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Filtering/replace_empty_stored",
+  "records": [
+    {
+      "key": "events before any call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": 40
+    },
+    {
+      "key": "events after the calls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7449edac78211165fa5a42346f87a053870b5d4b19ab83b54fa9df2cad4b52e"
+}

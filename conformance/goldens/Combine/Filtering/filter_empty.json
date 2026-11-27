@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/filter_empty",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adadeae58e13b2ae6b59ccb3fd21c0955226debc1f6db32753645d93c04043be"
+}
