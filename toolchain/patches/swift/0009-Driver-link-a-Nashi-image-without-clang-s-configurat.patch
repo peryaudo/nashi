@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Nashi <nashi@example.invalid>
 Date: Fri, 27 Nov 2026 03:09:14 -0800
-Subject: [PATCH 09/10] Driver: link a Nashi image without clang's configuration
+Subject: [PATCH 09/16] Driver: link a Nashi image without clang's configuration
  files
 
 The clang of the Nashi toolchain has a configuration file for the

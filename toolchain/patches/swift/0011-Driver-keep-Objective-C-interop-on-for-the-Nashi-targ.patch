@@ -1,0 +1,27 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nashi <nashi@example.invalid>
+Date: Fri, 27 Nov 2026 12:00:00 -0800
+Subject: [PATCH 11/16] Driver: keep Objective-C interop on for the Nashi
+ target
+
+The frontend takes Objective-C interop to be on for the Nashi target, but
+the driver passes -disable-objc-interop to it for every triple that is
+not Darwin's. A source compiled through swiftc was therefore compiled
+without interop while one given to the frontend had it, and an object of
+the first kind does not fit a standard library built with interop: the
+two disagree about the layout of class metadata. Pass
+-enable-objc-interop for the target, as for Darwin.
+
+diff --git a/lib/Driver/ToolChains.cpp b/lib/Driver/ToolChains.cpp
+index 3364493c9cf988ae29a244ba4a38c8e08997e3c7..0e4251d1a7dea2bf6350ec403fb266ca990125d3 100644
+--- a/lib/Driver/ToolChains.cpp
++++ b/lib/Driver/ToolChains.cpp
+@@ -204,7 +204,7 @@ void ToolChain::addCommonFrontendArgs(const OutputInfo &OI,
+   }
+ 
+   // Enable or disable ObjC interop appropriately for the platform
+-  if (Triple.isOSDarwin() &&
++  if ((Triple.isOSDarwin() || tripleIsNashi(Triple)) &&
+       !containsValue(
+           inputArgs
+             .getAllArgValues(options::OPT_enable_experimental_feature),

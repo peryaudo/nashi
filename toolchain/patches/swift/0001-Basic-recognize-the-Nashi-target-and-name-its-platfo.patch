@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Nashi <nashi@example.invalid>
 Date: Wed, 25 Nov 2026 13:43:55 -0800
-Subject: [PATCH 01/10] Basic: recognize the Nashi target and name its platform
+Subject: [PATCH 01/16] Basic: recognize the Nashi target and name its platform
  "nashi"
 
 Nashi builds iOS app source for Linux. Its target is spelled

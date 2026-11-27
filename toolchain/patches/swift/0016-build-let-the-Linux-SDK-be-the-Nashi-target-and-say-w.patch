@@ -1,0 +1,69 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nashi <nashi@example.invalid>
+Date: Fri, 27 Nov 2026 12:00:00 -0800
+Subject: [PATCH 16/16] build: let the Linux SDK be the Nashi target, and say
+ when interop is on
+
+The Nashi target is Linux with glibc under another vendor, so the
+standard library is built for it as the Linux SDK is built, with two
+differences: the triple, and the platform directory, which is `nashi`.
+SWIFT_SDK_LINUX_IS_NASHI makes them so. The runtime's sources take
+Objective-C interop to be off wherever the platform is not Apple's
+unless they are told, so tell them when SWIFT_STDLIB_ENABLE_OBJC_INTEROP
+is on for such a platform.
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index c47789bc72ebd1d5b708a5d95d0a11bc0439d263..c48f563bba7645a72141e74c7d1100dba9cbff49 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -552,6 +552,10 @@ defaults to the default install location for Musl.")
+ set(SWIFT_SDK_LINUX_STATIC_ARCHITECTURES "" CACHE STRING
+   "The architectures to configure when using the static Linux SDK.")
+ 
++option(SWIFT_SDK_LINUX_IS_NASHI
++    "Build the libraries of the Linux SDK for the Nashi target: the triple <arch>-nashi-linux-gnu and the platform directory 'nashi'"
++    FALSE)
++
+ set(SWIFT_SDK_LINUX_ARCHITECTURES "" CACHE STRING
+   "The architectures to configure when using the Linux SDK.")
+ 
+diff --git a/cmake/modules/SwiftConfigureSDK.cmake b/cmake/modules/SwiftConfigureSDK.cmake
+index 008ff5bea1b3ac1001e95ed06fcf46dddbcd2010..30d2f087ee0b43858165586fe834af6b28f16b5c 100644
+--- a/cmake/modules/SwiftConfigureSDK.cmake
++++ b/cmake/modules/SwiftConfigureSDK.cmake
+@@ -299,6 +299,9 @@ macro(configure_sdk_unix name architectures)
+ 
+   set(SWIFT_SDK_${prefix}_NAME "${name}")
+   set(SWIFT_SDK_${prefix}_LIB_SUBDIR "${platform}")
++  if("${prefix}" STREQUAL "LINUX" AND SWIFT_SDK_LINUX_IS_NASHI)
++    set(SWIFT_SDK_${prefix}_LIB_SUBDIR "nashi")
++  endif()
+   set(SWIFT_SDK_${prefix}_ARCHITECTURES "${architectures}")
+   if("${prefix}" STREQUAL "CYGWIN")
+     set(SWIFT_SDK_${prefix}_OBJECT_FORMAT "COFF")
+@@ -416,7 +419,9 @@ macro(configure_sdk_unix name architectures)
+       set(SWIFT_SDK_${prefix}_ARCH_${arch}_PATH "/" CACHE STRING "CMAKE_SYSROOT for ${prefix} ${arch}")
+ 
+       if("${prefix}" STREQUAL "LINUX")
+-        if(arch MATCHES "(armv5)")
++        if(SWIFT_SDK_LINUX_IS_NASHI)
++          set(SWIFT_SDK_LINUX_ARCH_${arch}_TRIPLE "${arch}-nashi-linux-gnu")
++        elseif(arch MATCHES "(armv5)")
+           set(SWIFT_SDK_LINUX_ARCH_${arch}_TRIPLE "${arch}-unknown-linux-gnueabi")
+         elseif(arch MATCHES "(armv6|armv7)")
+           set(SWIFT_SDK_LINUX_ARCH_${arch}_TRIPLE "${arch}-unknown-linux-gnueabihf")
+diff --git a/stdlib/cmake/modules/AddSwiftStdlib.cmake b/stdlib/cmake/modules/AddSwiftStdlib.cmake
+index d538410690e6f9c39becb8c28f05810a00275ce9..6649ac764cbaa34c6ac2889171a58affa0605830 100644
+--- a/stdlib/cmake/modules/AddSwiftStdlib.cmake
++++ b/stdlib/cmake/modules/AddSwiftStdlib.cmake
+@@ -386,6 +386,10 @@ function(_add_target_variant_c_compile_flags)
+ 
+   if(NOT SWIFT_STDLIB_ENABLE_OBJC_INTEROP)
+     list(APPEND result "-DSWIFT_OBJC_INTEROP=0")
++  elseif(NOT "${CFLAGS_SDK}" IN_LIST SWIFT_DARWIN_PLATFORMS)
++    # The runtime takes Objective-C interop to be on for Apple's platforms and
++    # off for every other unless it is told.
++    list(APPEND result "-DSWIFT_OBJC_INTEROP=1")
+   endif()
+ 
+   if(SWIFT_STDLIB_COMPACT_ABSOLUTE_FUNCTION_POINTER)

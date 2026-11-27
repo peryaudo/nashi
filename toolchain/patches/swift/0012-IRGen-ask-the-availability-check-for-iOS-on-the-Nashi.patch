@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nashi <nashi@example.invalid>
+Date: Fri, 27 Nov 2026 12:00:00 -0800
+Subject: [PATCH 12/16] IRGen: ask the availability check for iOS on the
+ Nashi target
+
+`#available` compiles to a call of __isPlatformVersionAtLeast with the
+platform the triple names, and the Linux triple of the Nashi target
+names none. The availability platform of the target is iOS, so ask for
+iOS: the runtime of the target answers for the iOS version it presents.
+
+diff --git a/lib/IRGen/IRGenFunction.cpp b/lib/IRGen/IRGenFunction.cpp
+index ddfc0fd5a6aff33dd1fbbfe133130ce44a610ebc..b7bd943758e17acfb5d2646b56e8b9330dc5efa2 100644
+--- a/lib/IRGen/IRGenFunction.cpp
++++ b/lib/IRGen/IRGenFunction.cpp
+@@ -17,6 +17,7 @@
+ #include "swift/ABI/MetadataValues.h"
+ #include "swift/AST/IRGenOptions.h"
+ #include "swift/Basic/Assertions.h"
++#include "swift/Basic/Platform.h"
+ #include "swift/Basic/SourceLoc.h"
+ #include "swift/IRGen/Linking.h"
+ #include "llvm/IR/Instructions.h"
+@@ -299,6 +300,8 @@ void IRGenFunction::emitTSanInoutAccessCall(llvm::Value *address) {
+ // functionality into a shared header so that platforms only
+ // needs to be updated in one place.
+ static unsigned getBaseMachOPlatformID(const llvm::Triple &TT) {
++  if (tripleIsNashi(TT))
++    return llvm::MachO::PLATFORM_IOS;
+   switch (TT.getOS()) {
+   case llvm::Triple::Darwin:
+   case llvm::Triple::MacOSX:

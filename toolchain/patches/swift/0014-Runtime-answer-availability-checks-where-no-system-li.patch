@@ -1,0 +1,81 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nashi <nashi@example.invalid>
+Date: Fri, 27 Nov 2026 12:00:00 -0800
+Subject: [PATCH 14/16] Runtime: answer availability checks where no system
+ library does
+
+With Objective-C interop the runtime asks libSystem for the version of
+the OS, and an image takes __isPlatformVersionAtLeast, which `#available`
+compiles to, from the compiler's runtime library of its platform. The
+Nashi target has neither. Off Apple's platforms, take the version from
+the build of the runtime (SWIFT_RUNTIME_OS_VERSION_MAJOR and _MINOR,
+the iOS version a Nashi process presents) and define the check in the
+runtime, for the platform iOS.
+
+diff --git a/stdlib/public/stubs/Availability.mm b/stdlib/public/stubs/Availability.mm
+index fcaed5987f876d6ec901503fdb1466d2c841f973..bdb92ad91af19c82d131155e54eb7284c5bab353 100644
+--- a/stdlib/public/stubs/Availability.mm
++++ b/stdlib/public/stubs/Availability.mm
+@@ -21,6 +21,7 @@
+ #include "swift/Runtime/Debug.h"
+ #include "swift/shims/FoundationShims.h"
+ #include <TargetConditionals.h>
++#include <cstdint>
+ 
+ struct os_system_version_s {
+     unsigned int major;
+@@ -28,6 +29,7 @@ struct os_system_version_s {
+     unsigned int patch;
+ };
+ 
++#if defined(__APPLE__)
+ // This is in libSystem, so it's OK to refer to it directly here
+ extern "C" int os_system_version_get_current_version(struct os_system_version_s * _Nonnull) SWIFT_RUNTIME_WEAK_IMPORT;
+ 
+@@ -36,6 +38,18 @@ static os_system_version_s getOSVersion() {
+   os_system_version_get_current_version(&vers);
+   return vers;
+ }
++#else
++// No library of the system knows the version of the OS that a process of
++// this platform presents itself as. The build of the runtime states it.
++#if !defined(SWIFT_RUNTIME_OS_VERSION_MAJOR) || \
++    !defined(SWIFT_RUNTIME_OS_VERSION_MINOR)
++#error "define SWIFT_RUNTIME_OS_VERSION_MAJOR and SWIFT_RUNTIME_OS_VERSION_MINOR"
++#endif
++
++static os_system_version_s getOSVersion() {
++  return { SWIFT_RUNTIME_OS_VERSION_MAJOR, SWIFT_RUNTIME_OS_VERSION_MINOR, 0 };
++}
++#endif
+ 
+ using namespace swift;
+ 
+@@ -50,5 +64,27 @@ _SwiftNSOperatingSystemVersion _swift_stdlib_operatingSystemVersion() {
+ 
+   return { (int)version.major, (int)version.minor, (int)version.patch };
+ }
++
++#if !defined(__APPLE__)
++// The check that `#available` and `@available` compile to. An image of
++// Apple's platforms takes it from the compiler's own runtime library, which
++// asks the system; here the answer is that of the version above.
++SWIFT_RUNTIME_STDLIB_API
++int32_t __isPlatformVersionAtLeast(uint32_t platform, uint32_t major,
++                                   uint32_t minor, uint32_t subminor) {
++  const uint32_t iOS = 2; // PLATFORM_IOS of llvm/BinaryFormat/MachO.def
++  if (platform != iOS)
++    return 0;
++  auto version = _swift_stdlib_operatingSystemVersion();
++  uint32_t current[] = {(uint32_t)version.majorVersion,
++                        (uint32_t)version.minorVersion,
++                        (uint32_t)version.patchVersion};
++  uint32_t asked[] = {major, minor, subminor};
++  for (int i = 0; i < 3; ++i)
++    if (current[i] != asked[i])
++      return current[i] > asked[i];
++  return 1;
++}
++#endif
+ #endif
+ 

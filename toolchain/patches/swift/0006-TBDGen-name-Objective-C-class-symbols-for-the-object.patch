@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Nashi <nashi@example.invalid>
 Date: Thu, 26 Nov 2026 23:06:21 -0800
-Subject: [PATCH 06/10] TBDGen: name Objective-C class symbols for the object
+Subject: [PATCH 06/16] TBDGen: name Objective-C class symbols for the object
  format
 
 The list of public symbols that the IR is validated against spelled
