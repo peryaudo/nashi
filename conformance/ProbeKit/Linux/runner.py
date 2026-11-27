@@ -62,9 +62,8 @@ SESSION = "NASHI_CONFORM_SESSION"
 SESSION_NAME = re.compile(r"[0-9a-f]{16,64}\Z")
 SESSION_FORMAT = 1
 MAX_BUILD_LOG = 64 * 1024 * 1024
-# What one run may spend on finding the probes that do not compile: builds asked for, and the
-# seconds its failed builds may take between them before no other is asked for. A build that
-# succeeds takes what the tree takes and counts for nothing.
+# What one run may spend on finding the probes that do not compile: builds asked for, and seconds
+# from the first of them until another may be asked for.
 MAX_BUILDS = 200
 MAX_BUILD_SECONDS = 3600.0
 APART_FROM = 25
@@ -388,7 +387,7 @@ class Runner:
         self.public_results = os.path.join(self.root, *self.work_parts, "results")
         self.launches = 0
         self.builds = 0
-        self.failed_seconds = 0.0
+        self.build_started = None
         self.left_out = (0, 0)
         self.environment = None
         self.targets = ()
@@ -865,17 +864,19 @@ class Runner:
         """Asks the build daemon for a build. Returns None when it succeeded, otherwise the
         diagnostics of the failed build. A run asks for no more builds than its budget allows:
         a failed build names few of the probes that do not compile, so a cause shared by many
-        probes would otherwise be found one build at a time, with the lock held. The seconds of
-        the budget are those of the builds that failed: the build that succeeds takes as long
-        as the tree is large, and a run that gets on is not stopped for the size of the tree."""
-        if self.builds >= self.max_builds or self.failed_seconds > self.max_build_seconds:
-            raise Stop(FAILED, "the build still fails after %d builds, of which those that failed took %d seconds, with %d of the %d probes left "
-                               "out so far because they do not compile; one run asks for at most %d builds and for none once its failed builds "
-                               "have taken more than %d seconds. The probes found are kept, so the next run goes on from them; when that many "
-                               "probes do not compile, look for a cause they share"
-                       % (self.builds, self.failed_seconds, self.left_out[0], self.left_out[1], self.max_builds, self.max_build_seconds))
+        probes would otherwise be found one build at a time, with the lock held. The seconds
+        run from the first build asked for, whether the builds since failed or succeeded: the
+        builds of a search by halving that succeed end no run, and only the build that does is
+        asked for last and so never stopped for the time it takes."""
+        now = self.clock()
+        if self.build_started is None:
+            self.build_started = now
+        if self.builds >= self.max_builds or now - self.build_started > self.max_build_seconds:
+            raise Stop(FAILED, "the build still fails after %d builds in %d seconds, with %d of the %d probes left out so far because they do not "
+                               "compile; one run asks for at most %d builds and for none after %d seconds. The probes found are kept, so the "
+                               "next run goes on from them; when that many probes do not compile, look for a cause they share"
+                       % (self.builds, now - self.build_started, self.left_out[0], self.left_out[1], self.max_builds, self.max_build_seconds))
         self.builds += 1
-        asked = self.clock()
         status, out, err = self.tool(self.gateway + ["--json"], 4000, cwd=self.root)
         if status == 4:
             raise Stop(FAILED, "the build daemon did not answer")
@@ -893,7 +894,6 @@ class Runner:
             raise Stop(FAILED, "harness/build-request ended with status %d, which does not fit its answer" % status)
         if answer["build_ok"]:
             return None
-        self.failed_seconds += self.clock() - asked
         if not any(item["severity"] == "error" for item in answer["diagnostics"]):
             answer["diagnostics"] = self.log_diagnostics(answer.get("log"))
         return answer

@@ -8,8 +8,9 @@ reach the module as it is, at no build, and has every probe that can reach it tr
 probe is `build_error` on what an earlier run found once something it reaches has changed, so
 one that compiles now is built, run, and judged; many such probes are built apart from the
 others, so that the builds of the whole tree are one that fails at most and the one that
-succeeds, whatever their number; and the seconds of the budget are those of failed builds, so a
-run that gets on is not stopped for the time its tree takes.
+succeeds, whatever their number; and the seconds of the budget run from the first build asked
+for through every build, those of a search by halving that succeed too, while the build that
+ends the run is not stopped for the time its tree takes.
 
 Run by `tools/conform --selftest`, and so by `make check`.
 """
@@ -517,37 +518,66 @@ class Apart(PackageCase):
         with self.assertRaises(runner.Stop) as caught:
             self.run_printing(apart_from=3, max_builds=4)
         self.assertEqual(caught.exception.status, runner.FAILED)
-        self.assertIn("the build still fails after 4 builds, of which those that failed took ", caught.exception.message)
+        self.assertIn("the build still fails after 4 builds in ", caught.exception.message)
         self.assertEqual(self.list(), (self.KEPT, broken))
 
 
 class Seconds(PackageCase):
-    """The seconds of the budget are those of the builds that failed."""
+    """The seconds of the budget run from the first build asked for, through every build."""
 
-    def test_a_run_whose_builds_succeed_slowly_is_not_stopped(self):
-        """On main 16 builds took 4077 seconds, the last of them the one that succeeds on a
-        tree of 9,100 probes, and the run was stopped by the 3600 seconds of its budget."""
+    def stopped(self, **attributes):
+        with self.assertRaises(runner.Stop) as caught:
+            self.run_printing(**attributes)
+        return caught.exception
+
+    def test_the_build_that_succeeds_is_not_stopped_for_the_time_it_takes(self):
+        """The build that ends the run is the last one asked for: however long it takes on a
+        large tree, nothing is asked for after it and the seconds stop nothing."""
         for index in range(2):
             self.tree.probe("Other/Area/broken%d" % index, extra="DOES_NOT_COMPILE")
         self.tree.probe("Other/Area/fine")
         self.tree.mode("gateway", "first-error")
-        # Asked for at 0, failed at 100; asked for at 100000, failed at 100100; asked for at 200000.
-        times = iter((0.0, 100.0, 100000.0, 100100.0, 200000.0))
+        # The clock is read as each build is asked for; the third build then takes any time.
+        times = iter((0.0, 100.0, 200.0))
         calls, printed = self.run_printing(max_build_seconds=250, clock=lambda: next(times))
         self.assertEqual((len(calls), printed.count("\n")), (3, 2))
         self.assertEqual(self.statuses(["Other/Area/fine"]), {"Other/Area/fine": "ok"})
         self.assertEqual(list(times), [])
 
-    def test_failed_builds_that_take_longer_than_the_budget_stop_the_run(self):
+    def test_builds_that_fail_past_the_seconds_stop_the_run(self):
         for index in range(4):
             self.tree.probe("Other/Area/broken%d" % index, extra="DOES_NOT_COMPILE")
         self.tree.mode("gateway", "first-error")
-        times = iter((0.0, 100.0, 100.0, 251.0, 251.0))
-        with self.assertRaises(runner.Stop) as caught:
-            self.run_printing(max_build_seconds=250, clock=lambda: next(times))
-        self.assertIn("after 2 builds, of which those that failed took 251 seconds", caught.exception.message)
-        self.assertIn("for none once its failed builds have taken more than 250 seconds", caught.exception.message)
+        times = iter((0.0, 100.0, 251.0))
+        stop = self.stopped(max_build_seconds=250, clock=lambda: next(times))
+        self.assertIn("the build still fails after 2 builds in 251 seconds, with 2 of the 4 probes", stop.message)
+        self.assertIn("for none after 250 seconds", stop.message)
         self.assertEqual(len(self.tree.gateway_calls()), 2)
+
+    def test_a_search_by_halving_whose_builds_succeed_slowly_is_stopped(self):
+        """Three probes break the build outside their source. A build of the search that
+        succeeds takes 100000 seconds and one that fails 10: no build of all has succeeded, so
+        the run has not got on, and it is stopped at the first build asked for after its seconds."""
+        for index in range(3):
+            self.tree.probe("Other/Area/breaks%d" % index, extra="// UNPLACED Host%d" % index)
+        for index in range(4):
+            self.tree.probe("Other/Area/fine%d" % index)
+        # Without a limit of seconds the run needs these builds, some of which succeed.
+        needed, _ = self.run_printing()
+        self.assertGreater(len(needed), 6)
+        os.unlink(self.tree.path(".build", "conform", "conformance", "holdout", "excluded.json"))
+        before = len(self.tree.gateway_calls())
+        # The first build of all fails (10 seconds), the build of the runner's own probes
+        # succeeds (100000): the next build asked for is past the 250 seconds.
+        times = iter((0.0, 10.0, 100010.0))
+        stop = self.stopped(max_build_seconds=250, clock=lambda: next(times))
+        self.assertEqual(len(self.tree.gateway_calls()) - before, 2)
+        self.assertEqual([staged(call) for call in self.tree.gateway_calls()[before:]], needed[:2])
+        self.assertEqual(needed[1], ([], []))
+        self.assertIn("the build still fails after 2 builds in 100010 seconds, with 0 of the 7 probes", stop.message)
+        self.assertEqual(list(times), [])
+        # The failed builds alone (10 seconds each) come to less than the 250 seconds.
+        self.assertLess(10 * len(needed), 250)
 
 
 class Format(PackageCase):

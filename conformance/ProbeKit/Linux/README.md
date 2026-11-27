@@ -196,10 +196,12 @@ without `earlier`, says of no probe what it was found on: its ids are read as `e
 first run tries each again as well, and does not start from nothing.
 
 One run asks for at most 200 builds, counting those of the search by halving and those of the
-probes built apart, and for none once its failed builds have taken more than 3600 seconds
-between them; a build already asked for is waited for. A build that succeeds does not count
-toward the seconds: it takes as long as the tree is large, and the budget is for a run that does
-not get on, not for the size of the tree.
+probes built apart, and for none once
+3600 seconds have passed since it asked for the first; a build already asked for is waited for.
+Every build counts toward the seconds, the ones of a search by halving that succeed too, since
+none of them ends the run; the build that does is the last one asked for, so the time it takes
+on a large tree stops no run. The probes to try again cost builds of them alone and one failed
+build of all at most, whatever their number, so the seconds bound a run that does not get on.
 A run that needs more ends with status 3 and a message that gives the builds asked for, the
 seconds, the number of probes left out so far, and both limits. The next run goes on from the
 probes the stopped one kept, as said above. The budget bounds what a cause
