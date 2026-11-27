@@ -10,9 +10,9 @@ the pages do not say; each such item names the public probe that asks the oracle
 are relative to `conformance/probes/Combine/Sequence/`; holdout probes are counted but never
 named here (RULEBOOK R56).
 
-The oracle has not run yet. No statement below rests on an observation; every Unspecified item
-is open until the golden of the probe it names exists. Every body of this area under
-`Sources/Combine/` is `nashiUnimplemented`.
+The oracle has run every public probe; each Unspecified item below is settled by the golden of
+the public probe it names, and "Answers of the oracle run" states what those goldens show and
+the implementation uses. Every body of this area under `Sources/Combine/` is implemented.
 
 ## Sources
 
@@ -748,7 +748,99 @@ A documented statement the probes also test, because the simulator decides where
 differ (RULEBOOK R2): [Seq] says the publisher finishes with the request after the last
 element. `sequence_demand_equals_count`, `sequence_demand_in_steps`, and
 `sequence_demand_reaches_end_in_two_requests` record whether the completion comes with the
-last element or with the next request.
+last element or with the next request. The simulator contradicts [Seq]: the completion comes
+with the last element, before the request that delivered it returns.
+
+## Answers of the oracle run
+
+What the goldens of the public probes show, which the implementation follows.
+
+`Publishers.Sequence` and `Record`
+- On subscription the publisher makes the iterator and asks it for the first element before it
+  hands the subscription over; each request delivers an element only after the iterator was
+  asked for the one behind it (`sequence_iterator_calls_with_demand`), and each subscriber gets
+  an iterator of its own (`sequence_iterator_per_subscriber`).
+- So the completion comes with the last element: in the same request when it reaches the last
+  element (`sequence_demand_equals_count`, `sequence_demand_reaches_end_in_two_requests`,
+  `sequence_demand_in_steps`, `record_demand_equals_count`, `record_demand_in_steps`), and a
+  recorded failure comes right after the last recorded element
+  (`record_failure_with_partial_demand`). An empty sequence or an empty recording completes at
+  subscription, without demand (`sequence_empty_without_demand`,
+  `record_empty_output_no_demand`, `record_empty_output_failure_no_demand`); a later request
+  does nothing.
+- No demand, no element (`sequence_no_demand_no_value`, `record_no_demand`). A returned demand
+  adds to the requested one (`sequence_returned_demand_adds`, `record_returned_demand_adds`),
+  and changes nothing after an unlimited request (`sequence_returned_demand_with_unlimited`).
+- A request from inside `receive(_:)` adds to the demand and returns before the next element is
+  delivered; the outer request delivers it and the completion (`sequence_request_inside_receive`).
+- `cancel()` inside `receive(_:)` stops further elements (`sequence_cancel_in_value`,
+  `record_cancel_in_value`), except that the completion still comes when the element being
+  received was the last one (`sequence_cancel_at_last_value`, `record_cancel_at_last_value`).
+  Requests after `cancel()` or after the completion deliver nothing
+  (`sequence_cancel_in_subscription`, `sequence_cancel_before_request`,
+  `sequence_request_after_cancel`, `sequence_request_after_finish`, and the `record_` siblings).
+  An unlimited request after a partial one delivers the rest
+  (`sequence_request_unlimited_after_partial`, `record_request_unlimited_after_partial`).
+- The subscription's text, and its playground description, is the text of the sequence (for a
+  record, of its output array) while it has not finished, and `Sequence` after the completion
+  (`sequence_subscription_description`, `sequence_subscription_description_after_finish`,
+  `sequence_subscription_playground_description`, `record_subscription_description`,
+  `record_subscription_playground_description`). Its mirror has the child `sequence` (for a
+  record `sequence` and `completion`) and no display style (`sequence_subscription_mirror`,
+  `record_subscription_mirror`). Each subscriber gets a subscription of its own, never
+  `Subscriptions.empty` (`sequence_subscription_identifiers_distinct`,
+  `record_subscription_identifiers_distinct`).
+- The subscription keeps the subscriber alive until it finishes or is cancelled, and nothing else
+  does (`sequence_keeps_subscriber_with_pending_demand`,
+  `sequence_releases_subscriber_on_finish`, `sequence_releases_subscriber_on_cancel`, and the
+  `record_` siblings). One subscriber attached twice is served twice
+  (`sequence_same_subscriber_twice`, `record_same_subscriber_twice`).
+- A sequence without an end delivers exactly the demand (`sequence_infinite_sequence_demand`).
+  `output(at:)` past the end of an array gives a publisher without a value
+  (`sequence_output_at_random_access_past_end`).
+- Every operator overload runs its closure at the call, over the whole sequence as far as the
+  standard library's algorithm of the same name reads it, and never again for a subscriber (the
+  `_at_call` probes): `drop(while:)` and `prefix(while:)` stop at the first element that fails,
+  `first(where:)` and `contains(where:)` at the first that passes, `last(where:)` reads from the
+  end, `max(by:)` and `min(by:)` pass the arguments in the standard library's order
+  (`sequence_op_max_by_at_call`, `sequence_op_min_by_at_call`), and a `try` form that throws
+  holds the failure (`sequence_op_try_reduce_at_call`). `output(at:)` takes an index of the
+  collection, not an offset (`sequence_op_output_at_random_access_boundary`).
+- `Record(record:)` whose closure adds no completion finishes
+  (`record_init_record_closure_without_completion`, `record_init_record_closure_empty`); a
+  recording made with `init()` holds no output and the completion `finished`
+  (`record_recording_init_empty`).
+- The encoded form of a record is an object with the key `recording`; that of a recording is an
+  object with the keys `output` and `completion`, the completion encoded as
+  `Subscribers.Completion` is (`record_encode_json_finished`, `record_encode_json_failure`,
+  `record_recording_encode_json_finished`, `record_recording_encode_json_failure`);
+  `encode(into:)` writes the same as `encode(to:)` (`record_recording_encode_into_json`). So a
+  record does not decode from the form of a recording (`record_decodes_what_recording_encodes`).
+
+`Optional.Publisher` and `Result.Publisher`
+- With a value: the subscription waits for the first request, delivers the value and the
+  completion, and lets go of the subscriber; a subscriber that cancels while it receives the value
+  still gets the completion (`optional_cancel_in_value`, `result_cancel_in_value`); requests after
+  `cancel()` or the completion deliver nothing. Its text and playground description are
+  `Optional` and `Once`, and its mirror has one unlabeled child and no display style
+  (`optional_subscription_description`, `result_subscription_description`,
+  `optional_subscription_mirror`, `result_subscription_mirror`).
+- Without a value (`nil`, or a failure): `Subscriptions.empty` and the completion at once, also
+  for a subscriber that cancels in `receive(subscription:)` (`optional_nil_subscription_is_empty`,
+  `optional_nil_cancel_in_subscription`, `result_failure_subscription_is_empty`,
+  `result_cancel_in_subscription_failure`).
+- The operator overloads compute at the call. `min(by:)`, `max(by:)`, and `removeDuplicates(by:)`
+  never call their closure (`optional_op_max_by_at_call`, `result_op_min_by_at_call`,
+  `result_op_remove_duplicates_by_at_call`); `tryMin(by:)`, `tryMax(by:)`, and
+  `tryRemoveDuplicates(by:)` of a success call it once with the value as both arguments
+  (`result_op_try_max_by_at_call`, `result_op_try_min_by_at_call`,
+  `result_op_try_remove_duplicates_by_at_call`). `count()`, `allSatisfy`, `contains`, and
+  `reduce` of `nil` give `nil`, `collect()` of `nil` gives an empty array
+  (`optional_op_count_boundary`, `optional_op_collect_boundary`). `dropFirst(_:)` with a count
+  above zero, `output(at:)` with an index other than zero, `output(in:)` with a range without
+  zero, and `prefix(0)` give `nil`. `ignoreOutput()` gives an `Empty` that completes at once,
+  also for a failure (`result_op_ignore_output_boundary`). `tryMap` of a failure does not call
+  its closure (`result_try_map_upstream_failure`).
 
 ## Not probed
 
@@ -804,6 +896,17 @@ R62).
   (PROMPT.md §7.2). The runs do not show whether the call or the subscription ends the process.
   Settled by a probe that records a value after the call and before it subscribes, and by the
   same call with `1...`, `...0`, and `..<1`, if the process survives.
+- Which subscription an empty sequence publisher or an empty record hands over: the
+  implementation hands over `Subscriptions.empty`, as `Empty` does. Settled by a probe that
+  compares the `combineIdentifier` of the subscription `[Int]().publisher` hands over with that
+  of `Subscriptions.empty`.
+- The text of the subscription of a record after its completion, and of any of the four
+  subscriptions after `cancel()`: the implementation gives `Record` (for a sequence publisher
+  `Sequence`, as after its completion). Settled by the text of the subscription of
+  `Record<Int, Never>(output: [1], completion: .finished)` after an unlimited request, and of
+  `[1, 2].publisher`'s after `cancel()`.
+- `receive(_:)` on a recording made with `init(output:completion:)`: the implementation counts
+  that recording as complete, as [Recg] calls it, and stops with a fatal error.
 - A probe above that ends the process on the Mac gets no golden (PROMPT.md §7.2) and is
   discarded in step 5; its item then moves here.
 
@@ -862,4 +965,6 @@ once the oracle has written them.
 `Sequence`, and the 41 overloads; `Sources/Combine/OptionalPublisher.swift` and
 `Sources/Combine/ResultPublisher.swift` the two nested publishers, the property `publisher` of
 `Optional` and of `Result`, and their overloads; `Sources/Combine/Record.swift` `Record` and
-`Record.Recording`. Every body is `nashiUnimplemented` with the name of the member.
+`Record.Recording`. The subscription of the sequence publisher and of `Record` is one internal
+class in `Sources/Combine/PublishersSequence.swift`; that of `Optional.Publisher` and of
+`Result.Publisher` with a value is one internal class in `Sources/Combine/OptionalPublisher.swift`.
