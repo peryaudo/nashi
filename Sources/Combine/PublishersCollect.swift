@@ -73,7 +73,9 @@ extension Publisher {
 /// receives.
 ///
 /// It asks the upstream for `count` elements for each one array the downstream requests, and hands
-/// back for each full array `count` times what the downstream handed back. Every array is
+/// back for each full array `count` times what the downstream handed back; a count below one
+/// publishes every element as an array of one and asks the upstream for nothing, and a request of
+/// `.none` is not passed on. Every array is
 /// published when it is full, whatever the downstream requested. A normal end publishes the
 /// elements gathered so far first; a failure drops them. A completion is passed on in every state,
 /// while elements count only while the upstream's subscription is held. `lock` guards `status`
@@ -119,7 +121,8 @@ where Failure: Error, Downstream: Subscriber, Downstream.Input == [Input], Downs
             return buffer
         }
         guard let full else { return .none }
-        return downstream.receive(full) * count
+        let demand = downstream.receive(full)
+        return count > 0 ? demand * count : .none
     }
 
     func receive(completion: Subscribers.Completion<Failure>) {
@@ -136,6 +139,7 @@ where Failure: Error, Downstream: Subscriber, Downstream.Input == [Input], Downs
     }
 
     func request(_ demand: Subscribers.Demand) {
+        guard demand > .none, count > 0 else { return }
         let current = lock.withLock { status }
         guard case .subscribed(let upstream) = current else { return }
         upstream.request(demand * count)
