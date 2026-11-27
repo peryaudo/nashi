@@ -80,9 +80,8 @@ extension Publisher {
 /// never passes a request of the downstream on. `step` folds each element into `result`; it can
 /// end the stream early with the result or with a failure, and then the upstream is cancelled. The
 /// result and the normal end are published as soon as the downstream has requested anything; a
-/// failure is published at once. An element or a completion that arrives while `step` runs is
-/// handled in order once it returns. `lock` guards every field but the constants, and no closure,
-/// the upstream, or the downstream is called under it.
+/// failure is published at once. `lock` guards every field but the constants, and no closure, the
+/// upstream, or the downstream is called under it.
 final class ReducingSubscription<Input, Output, UpstreamFailure, Downstream>: Subscriber, Subscription, CustomStringConvertible, CustomReflectable, CustomPlaygroundDisplayConvertible
 where UpstreamFailure: Error, Downstream: Subscriber, Downstream.Input == Output {
     typealias Failure = UpstreamFailure
@@ -115,10 +114,6 @@ where UpstreamFailure: Error, Downstream: Subscriber, Downstream.Input == Output
     private var status = Status.awaitingSubscription
     private var result: Output?
     private var requested = false
-    /// Set while `step` runs; what the upstream sends meanwhile waits in the two fields below.
-    private var stepping = false
-    private var reentrantInputs: [Input] = []
-    private var reentrantCompletion: Subscribers.Completion<UpstreamFailure>?
 
     init(name: String, downstream: Downstream, initial: Output?, mapFailure: @escaping (UpstreamFailure) -> Downstream.Failure,
          mirrorChildren: ((Output?) -> KeyValuePairs<String, Any>)? = nil, step: @escaping (inout Output?, Input) -> Outcome) {
@@ -150,67 +145,44 @@ where UpstreamFailure: Error, Downstream: Subscriber, Downstream.Input == Output
     func receive(_ input: Input) -> Subscribers.Demand {
         let taken = lock.withLock { () -> (Output?)? in
             guard case .subscribed = status else { return nil }
-            if stepping {
-                if reentrantCompletion == nil { reentrantInputs.append(input) }
-                return nil
-            }
-            stepping = true
-            defer { result = nil }
-            return .some(result)
+            let taken = result
+            result = nil
+            return .some(taken)
         }
         guard case .some(var current) = taken else { return .none }
-        var input = input
-        while true {
-            let outcome = step(&current, input)
-            let (ended, next, deliver, completion) = lock.withLock {
-                () -> (Status, Input?, Bool, Subscribers.Completion<UpstreamFailure>?) in
-                let ended = status
-                if case .subscribed = ended, case .proceed = outcome, !reentrantInputs.isEmpty {
-                    return (ended, reentrantInputs.removeFirst(), false, nil)
-                }
-                result = current
-                stepping = false
-                reentrantInputs = []
-                let completion = reentrantCompletion
-                reentrantCompletion = nil
-                guard case .subscribed = ended else { return (ended, nil, false, nil) }
-                switch outcome {
-                case .proceed:
-                    return (ended, nil, false, completion)
-                case .finish:
-                    status = requested ? .terminal : .pending
-                    return (ended, nil, requested, nil)
-                case .fail:
-                    status = .terminal
-                    return (ended, nil, false, nil)
-                }
-            }
-            if let next {
-                input = next
-                continue
-            }
-            guard case .subscribed(let upstream) = ended else { return .none }
+        let outcome = step(&current, input)
+        let (ended, deliver) = lock.withLock { () -> (Status, Bool) in
+            result = current
+            let ended = status
+            guard case .subscribed = ended else { return (ended, false) }
             switch outcome {
             case .proceed:
-                if let completion { receive(completion: completion) }
+                return (ended, false)
             case .finish:
-                upstream.cancel()
-                if deliver { publishResult() }
-            case .fail(let error):
-                upstream.cancel()
-                downstream.receive(completion: .failure(error))
+                status = requested ? .terminal : .pending
+                return (ended, requested)
+            case .fail:
+                status = .terminal
+                return (ended, false)
             }
-            return .none
         }
+        guard case .subscribed(let upstream) = ended else { return .none }
+        switch outcome {
+        case .proceed:
+            break
+        case .finish:
+            upstream.cancel()
+            if deliver { publishResult() }
+        case .fail(let error):
+            upstream.cancel()
+            downstream.receive(completion: .failure(error))
+        }
+        return .none
     }
 
     func receive(completion: Subscribers.Completion<UpstreamFailure>) {
         let deliver = lock.withLock { () -> Bool? in
             guard case .subscribed = status else { return nil }
-            if stepping {
-                if reentrantCompletion == nil { reentrantCompletion = completion }
-                return nil
-            }
             if case .finished = completion, !requested {
                 status = .pending
                 return false

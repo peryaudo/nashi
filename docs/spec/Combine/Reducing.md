@@ -2524,13 +2524,8 @@ No golden will decide the cases below. Each names the inputs that would settle i
   upstream publisher of the probe whose `==` counts its calls.
 - Choices the implementation makes where no golden decides (RULEBOOK R62). `collect(_:)` with a
   count below one publishes every element as an array of one and asks the upstream for nothing,
-  neither for a request of its subscriber nor for the demand its subscriber returns. A request of
-  `.none` is not demand: it does not release a result that waits for a request, and `collect(_:)`
-  does not pass it upstream. An element or a completion the upstream sends while a closure of the
-  operator runs (the closure sends to the subject it reads) is handled once the closure returns, in
-  the order sent: the element is folded into the result the closure returned, and the completion
-  publishes that result. Inputs that would settle it: `reduce` over a `PassthroughSubject` whose
-  closure sends a second element, or the normal end, for the first element. A completion the upstream sends before it handed over a
+  since it multiplies each request by the count. A request of `.none` is not demand: it does not
+  release a result that waits for a request. A completion the upstream sends before it handed over a
   subscription is ignored by the operators that publish one value at the end, and passed on by
   `collect(_:)` and `ignoreOutput()`, which pass on every completion. No closure is called while the
   operator holds its lock. The mirrors' children hold the downstream, the value accumulated so far
