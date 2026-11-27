@@ -541,7 +541,9 @@ class Launch(RunnerCase):
 
     def test_the_host_runs_under_the_limiter(self):
         self.tree.probe("Mod/Area/fine")
-        limiter = self.tree.write("limiter", "#!/bin/sh\necho \"$1\" >> %s\nexec \"$@\"\n" % self.tree.path("limited.calls"))
+        # As harness/limited does, it says what it gives when asked, and runs nothing then.
+        limiter = self.tree.write("limiter", "#!/bin/sh\nif [ \"$*\" = --limits ]; then echo '{\"cpus\": 4, \"memory_max\": 8589934592}'; exit 0; fi\n"
+                                             "echo \"$1\" >> %s\nexec \"$@\"\n" % self.tree.path("limited.calls"))
         os.chmod(limiter, 0o755)
         made = self.tree.new_runner(limiter=[limiter])
         made.run().close()
@@ -1891,6 +1893,16 @@ class Command(unittest.TestCase):
         status, errors, calls, tree = self.call([], OSError(28, "No space left on device"))
         self.assertEqual((status, errors), (3, "conform: the probe runner failed on a file of its own (OSError: No space left on device)\n"))
         self.assertEqual([call[0] for call in calls], ["root", "run"])
+
+    def test_a_run_whose_build_was_ended_has_a_status_of_its_own_and_judges_nothing(self):
+        """The status of README.md, "Builds that are ended": not 1, which is a verdict, and not
+        3, which the merge queue reads as the failure of a build."""
+        message = "the build was ended, not failed by the compiler: the memory limit harness/limited gives it (NASHI_MEM_MAX)"
+        for arguments in (["--ratchet"], ["--gate", "--" + HELD, "--filter", "Mod/Area"], [], ["--verify-judges"]):
+            status, errors, calls, tree = self.call(arguments, runner.Stop(runner.LIMITED, message))
+            self.assertEqual((status, errors), (6, "conform: %s\n" % message), arguments)
+            self.assertEqual([call[0] for call in calls], ["root", "run"], arguments)
+            self.assertEqual([name for name in os.listdir(tree.path("conformance")) if name not in ("ProbeKit", HELD, "probes")], [], arguments)
 
     def test_a_filter_that_is_none_is_refused_before_anything_is_built(self):
         status, errors, calls, tree = self.call(["--filter", "a b"], "session")

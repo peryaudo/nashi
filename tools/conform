@@ -67,7 +67,10 @@ per area (§7.4). Exit codes: 0 everything judged passes, 1 something does not, 
 the conformance tree is unusable, 3 the probes could not be built or run (the build daemon, the
 host, or the runner itself failed), which is a verdict on no probe, 4 the verification of the
 judges could not be carried out, which is a verdict on no judge, 5 a discard that was not refused
-could not be carried through (running it again carries it on). Formats and rules:
+could not be carried through (running it again carries it on), 6 a build of the probes was ended
+by a signal or by the memory limit of its scope (harness/limited) and ended again when it was
+asked for with fewer compile jobs, which is a verdict on no probe
+(conformance/ProbeKit/Linux/README.md, "Builds that are ended"). Formats and rules:
 tools/comparator/README.md.
 """
 import argparse
