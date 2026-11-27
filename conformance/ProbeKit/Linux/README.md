@@ -26,6 +26,7 @@ the one in the docstring of `tools/gen-registry`, format 2; the build is asked o
 | `SelfProbes/` | the runner's own probes, module `ProbeKitSelfTest`, staged with every build |
 | `test_runner.py` | tests of `runner.py` and of its use by `tools/conform`, against stand-ins for the gateway and the host; run by `tools/conform --selftest`, and so by `make check` |
 | `test_modules.py`, `test_session.py`, `test_filter.py` | the same for a run of some modules ("Modules"), for the runs of one session ("Sessions"), and for a run under a filter ("Filters") |
+| `test_pending.py` | the same for what a change of the package does to the list of probes that do not compile ("What a run does"), against manifests that the real SwiftPM reads |
 
 ## When it runs
 
@@ -75,14 +76,29 @@ reaches ("Modules"), and in a session a run that was already made is not made ag
 A probe known not to compile is not found again by failed builds while what it was found on is
 as it was. `excluded.json` keeps for each such probe its diagnostics and a signature of what it
 was found on: for an error the compiler placed in the probe (in its source or in its row of the
-table), the probe's own source and the package (`Package.swift`, `Sources/`, `ThirdParty/`,
-`toolchain/`, ProbeKit, the host, the runner's own probes; files by path, size, and modification
-time, which is what the build goes by); for a probe found by halving, whose error lies in no
-probe, every probe source of that build as well. A probe found in a build under a filter is kept
+table), the probe's own source and what it reaches of the package (below); for a probe found by
+halving, whose error lies in no probe, all of the package and every probe source of that build.
+A probe found in a build under a filter is kept
 with the filter, and the finding holds for the builds under that filter and under the narrower
 ones ("Filters"). The list also keeps one signature of the whole
-tree, the package and every probe of both sets. A list that cannot be read or is of another
-format is ignored, said so, and written again.
+tree, the package and every probe of both sets, and one of the probes alone. A list that cannot
+be read or is of another format is ignored, said so, and written again.
+
+The package is `Package.swift`, `Sources/`, `ThirdParty/`, `toolchain/`, ProbeKit, the host, and
+the runner's own probes; files by path, size, and modification time, which is what the build
+goes by. What a probe reaches of it is told from the targets of the manifest as SwiftPM reads it
+(`swift package dump-package`; the text of the manifest is not scanned): the targets the target
+at `Stage/` depends on, directly or not, are the modules a probe can be compiled against, each
+with the files below its directory. A source can use such a module only by naming it, or through
+a module that does, so a probe reaches the targets whose name occurs anywhere in its bytes (as
+the target is named, or as the compiler spells its module), the targets those depend on, the
+targets the generated files of the stage name (ProbeKit), and everything of the package that
+lies in the directory of no such target (the manifest, the toolchain, the host). Nothing is read
+out of the probe's Swift: a name in a comment counts, and the probe then only reaches more. A
+change below `Sources/Combine` is therefore no change of what a probe was found on whose source
+does not hold the word `Combine`, and its entry is kept; a probe of Combine holds it in its
+function's name. In a tree without a manifest, or when SwiftPM does not give the targets or none
+lies at the stage (said on standard error), every probe reaches all of the package.
 
 The compiler stops at the first sources it cannot compile, so one failed build names some of the
 probes that do not compile and not all of them, and how many it names depends on how its jobs
@@ -93,7 +109,9 @@ the number of builds asked for and the number of probes left out so far, and no 
 
 What a run does with a probe of the list depends on what has changed since the list was written:
 
-- Nothing in the tree: the probe is not staged and is `build_error` with the diagnostics kept,
+- Nothing in the tree, or nothing but a part of the package that the probe does not reach (no
+  probe of either set has changed, and the probe's own signature still fits): the probe is not
+  staged and is `build_error` with the diagnostics kept,
   whether the run that found it built the holdout or not. A run with `--holdout` after one
   without it, or the reverse, has no failed build for what either found, except for a probe
   found by halving, which is of the build it was found in: a run that builds another set, or
@@ -108,24 +126,44 @@ What a run does with a probe of the list depends on what has changed since the l
   the run named: a probe whose error was placed in its own source, and which compiles again only
   because of a declaration in another probe's file, stays `build_error` until its source or the
   package changes, unless that first build succeeds.
-- The probe's own source, or the package, or for a probe found by halving any probe of the
-  build: the probe is tried again, and it is not `build_error` before a build of the run has
-  named it, so the list hides no probe that such a change lets compile. The first build stages
-  it where every probe lies. When that build fails and names probes, the ones still to be tried
-  are staged first from then on, once in a run (`Stage/again/`, and `again_` in place of `held_`
-  for a holdout probe): the compiler was seen to take the sources in the order of their paths,
-  25 to a job, and to name the errors of the jobs that ran, so they are named about 50 to a
-  failed build wherever they lie in the tree (measured once on the 6,018 public probes of cycle
-  14, 181 of which do not compile: 25 failed builds from nothing, 6 this way). One that no build
-  names is in the build that succeeds, and runs. A line on standard error gives the number
-  staged first, and no name. A build that fails without an error placed in a probe (the search
-  by halving) moves none.
+- The probe's own source, or what it reaches of the package, or for a probe found by halving
+  anything of the package or any probe of the build: the probe is tried again, and it is never
+  `build_error` on what the earlier run found, so the list hides no probe that such a change
+  lets compile. How it is tried depends on how many such probes the build has:
+  - At most 25 (about what one job of the compiler takes), or when they are all the build has:
+    none is left out before a build of all has named it. The first build stages each where every
+    probe lies. When that build fails and names probes, the ones still to be tried are staged
+    first from then on, once in a run (`Stage/again/`, and `again_` in place of `held_` for a
+    holdout probe): the compiler was seen to take the sources in the order of their paths, 25 to
+    a job, and to name the errors of the jobs that ran, so they are named about 50 to a failed
+    build wherever they lie in the tree (measured once on the 6,018 public probes of cycle 14,
+    181 of which do not compile: 25 failed builds from nothing, 6 this way). One that no build
+    names is in the build that succeeds, and runs.
+  - More: they are first built apart, with the runner's own probes and no other probe of the
+    tree, again without the ones each failed build named, until a build of them succeeds or none
+    is left. A failed build of the whole tree took two to four minutes on the 9,100 probes of
+    cycle 24 and named 25 to 50 of them, so 223 such probes took 16 builds and more than the
+    3600 seconds of the budget; a build of them alone compiles a few hundred sources. The probes
+    that compile apart are staged in the build of all like any probe. The ones a build apart
+    named are not left out on that alone, because the build of all holds declarations the build
+    apart lacks: they are staged first in the build of all, which says of them all that they
+    compile when it succeeds. When it fails and names one of them, the compiler has got to
+    them, and the others of them are left out too, with the diagnostics of the build apart;
+    when it names none of them they stay staged. So the builds of all are one that fails, at
+    most, for all of them together, and the one that succeeds. What this decides without a
+    build of all naming the probe is one case: a probe that compiles only with a declaration in
+    another probe's file, tried in the same run as one that still does not compile, is
+    `build_error` until its source or what it reaches of the package changes again; a probe
+    ought to need no other ("Filters").
+
+  A line on standard error gives the number staged first or built apart, and no name. A build
+  that fails without an error placed in a probe (the search by halving) moves none.
 
 A run that does not build the holdout keeps what the list says of a holdout probe while that
 probe's own signature fits or nothing in the tree has changed; otherwise it keeps only the id,
 and the next run that builds the probe tries it again as in the last case. So does a run under
 a filter with the probes outside it ("Filters"). Such a run writes the signature of the tree as
-it is now without having built those probes, so when anything in the tree has changed it marks
+it is now without having built those probes, so when a probe of the tree has changed it marks
 the entries it keeps for them (`carried`), and the next run that builds a marked probe treats it
 as in the second case, whatever the signature of the tree says by then: the first build stages
 it, and it stays left out only when that build fails. A probe that only a change of another
@@ -133,25 +171,35 @@ probe lets compile is therefore found to compile by the next run that builds it,
 without a run under a filter in between.
 
 A change the signatures do not see (a system library found through `pkg-config`, a file whose
-name begins with a dot, an edit that keeps size and modification time) leaves the list as it is;
-removing `excluded.json` makes the next run find every probe again.
+name begins with a dot, an edit that keeps size and modification time, a member that a module
+adds to a type of another one and that a probe uses without its source holding the module's
+name, which the compiler allows once another file of the stage imports the module) leaves the
+list as it is; removing `excluded.json` makes the next run find every probe again.
 
-`excluded.json` is `{"cache": 2, "signature", "probes", "found", "earlier", "carried"}`: `signature` is that
-of the tree the list was written for, `probes` maps the id of each probe found not to compile to
+`excluded.json` is `{"cache": 3, "signature", "sources", "probes", "found", "earlier", "carried"}`: `signature` is that
+of the tree the list was written for, `sources` that of its probes of both sets without the
+package, `probes` maps the id of each probe found not to compile to
 its diagnostics, `found` maps the same ids to what each was found on (a signature; for a probe
 found under a filter, the signature, ` under `, and the filter; the findings of several builds
 with ` | ` between them), and `earlier`
 lists the ids that an earlier run found on something that has changed and that no build has
 settled since: the probes of a run that was stopped before it got to them, and holdout probes
 as said above. `carried` lists the ids of the entries that a run which did not build their
-probes kept through a change of the tree, as said above; an entry leaves it when a build settles
+probes kept through a change of the tree, as said above, and those that a run which was stopped
+while it built probes apart had yet to stage once; an entry leaves it when a build settles
 it. A list without `earlier` or `carried` has none. A probe that has left the tree leaves the list.
-A list of the format before, `{"cache": 1, "signature", "probes"}` with or without `earlier`,
-says of no probe what it was found on: its ids are read as `earlier`, so the first run after
-the change of format tries each again, staged first, and does not start from nothing.
+A list of the format before, `{"cache": 2}` with the same members but `sources`, is read as one
+whose probes have changed, and its entries were found on signatures of all of the package, which
+no probe has now where the manifest gives the targets: the first run after the change of format
+tries each again. A list of the format before that, `{"cache": 1, "signature", "probes"}` with or
+without `earlier`, says of no probe what it was found on: its ids are read as `earlier`, so the
+first run tries each again as well, and does not start from nothing.
 
-One run asks for at most 200 builds, counting those of the search by halving, and for none once
-3600 seconds have passed since it asked for the first; a build already asked for is waited for.
+One run asks for at most 200 builds, counting those of the search by halving and those of the
+probes built apart, and for none once its failed builds have taken more than 3600 seconds
+between them; a build already asked for is waited for. A build that succeeds does not count
+toward the seconds: it takes as long as the tree is large, and the budget is for a run that does
+not get on, not for the size of the tree.
 A run that needs more ends with status 3 and a message that gives the builds asked for, the
 seconds, the number of probes left out so far, and both limits. The next run goes on from the
 probes the stopped one kept, as said above. The budget bounds what a cause
@@ -203,15 +251,16 @@ The list of probes that do not compile serves both kinds of build, and a finding
 for a build wider than the one it was made in:
 
 - What the build of every probe found, in a probe's own source or row, holds for every build
-  under a filter while the probe's source and the package are as they were: the probe is not
-  staged, or after a change of other probes is staged once, as "What a run does" says.
+  under a filter while the probe's source and what it reaches of the package are as they were:
+  the probe is not staged, or after a change of other probes is staged once, as "What a run
+  does" says.
 - What a build under a filter found holds for that filter and the narrower ones. A run of every
   probe, or under a wider filter, stages the probe as if the list did not name it, and keeps the
   entry for the runs under the filter unless its own build finds the probe too.
-- What a run does not build it keeps as the list has it while the probe's source and the package
-  are as they were, so a run under a filter takes nothing from what the full run found elsewhere,
-  a probe found by halving included while nothing in the tree has changed. When something has
-  changed, the entries kept are marked (`carried`), and the run that builds such a probe next
+- What a run does not build it keeps as the list has it while the probe's source and what it
+  reaches of the package are as they were, so a run under a filter takes nothing from what the
+  full run found elsewhere, a probe found by halving included while nothing in the tree has
+  changed. When a probe has changed, the entries kept are marked (`carried`), and the run that builds such a probe next
   stages it once in its first build, as after any change of other probes: the run under the
   filter has not shown that the probe still fails beside the probes as they are now.
 
@@ -305,7 +354,7 @@ nowhere else. Standard error names a holdout probe only as "a holdout probe of `
 | `.build/conform/conformance/holdout/session.json` | the record of the session's run ("Sessions"); it names the probes left out, of both sets |
 | `.build/conform/self-check/<n>/` | the launches of the self-check, which hold nothing of a probe of the tree |
 | `Stage/probes/<function>.swift` | during a run: a staged public probe; the compiler takes no two files of one name, so the file is named after the function |
-| `Stage/again/<function>.swift` | during a run: a public probe that an earlier run left out, staged first ("What a run does") |
+| `Stage/again/<function>.swift` | during a run: a public probe that an earlier run left out, staged first or built apart ("What a run does") |
 | `Stage/conformance/holdout/` | during a run: the staged holdout probes, under names that say nothing (`held_<hash>.swift`, staged first `again_<hash>.swift`), the table, and `Staged.swift` |
 
 The runner writes only through real directories. A symbolic link, a FIFO, or a file where a

@@ -19,14 +19,17 @@ import signal
 import stat
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 
 PLAN_VERSION = 1
 RESULT_SCHEMA = 1
 TABLE_FORMAT = 2
-CACHE_VERSION = 2
-FORMER_CACHE_VERSION = 1
+CACHE_VERSION = 3
+# The format before: this one without `sources`. And the one before that: without `found` too.
+FORMER_CACHE_VERSION = 2
+FIRST_CACHE_VERSION = 1
 UNUSABLE, FAILED = 2, 3
 PUBLIC, HOLDOUT = "public", "holdout"
 PROBE_ID = re.compile(r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*/[A-Za-z0-9_]+\Z")
@@ -59,10 +62,14 @@ SESSION = "NASHI_CONFORM_SESSION"
 SESSION_NAME = re.compile(r"[0-9a-f]{16,64}\Z")
 SESSION_FORMAT = 1
 MAX_BUILD_LOG = 64 * 1024 * 1024
-# What one run may spend on finding the probes that do not compile: builds asked for, and seconds
-# from the first of them until another may be asked for.
+# What one run may spend on finding the probes that do not compile: builds asked for, and the
+# seconds its failed builds may take between them before no other is asked for. A build that
+# succeeds takes what the tree takes and counts for nothing.
 MAX_BUILDS = 200
 MAX_BUILD_SECONDS = 3600.0
+APART_FROM = 25
+PACKAGE_FILE = "Package.swift"
+PACKAGE_TIMEOUT = 300
 COLOR = re.compile(r"\x1b\[[0-9;]*m")
 DIAGNOSTIC = re.compile(r"(?P<file>[^:\s][^:]*):(?P<line>\d{1,9}):(?P<column>\d{1,9}): (?P<severity>error|warning): (?P<message>.*)\Z")
 PLAN_PROBES = 500
@@ -228,6 +235,26 @@ def found_also(earlier, new, alone, whole, scope):
     return OR.join(held + [new])
 
 
+def swift_command(root):
+    """The `swift` of PATH, or the pinned toolchain harness/env.sh would put there; None without either."""
+    found = shutil.which("swift")
+    if found:
+        return found
+    try:
+        version = read_regular(os.path.join(root, "toolchain", "SWIFT_VERSION"), "toolchain/SWIFT_VERSION").decode("utf-8").strip()
+    except (ValueError, UnicodeDecodeError):
+        return None
+    home = os.environ.get("NASHI_TOOLCHAIN_DIR") or os.path.join(os.path.expanduser("~"), ".local", "toolchains")
+    pinned = os.path.join(home, "swift-%s-RELEASE-ubuntu24.04-%s" % (version, os.uname().machine), "usr", "bin", "swift")
+    return pinned if version and os.access(pinned, os.X_OK) else None
+
+
+def module_spellings(name):
+    """The bytes a source has to hold to name the module of a target: the target's name, and
+    the name as the compiler spells a module (every character an identifier cannot hold as `_`)."""
+    return {name.encode("utf-8"), re.sub(r"[^A-Za-z0-9_]", "_", name).encode("utf-8")}
+
+
 class Probe:
     def __init__(self, identifier, holdout, function, source):
         self.id = identifier
@@ -336,6 +363,10 @@ class Runner:
     self_check_timeout = DEFAULT_TIMEOUT
     max_builds = MAX_BUILDS
     max_build_seconds = MAX_BUILD_SECONDS
+    # More probes than this that an earlier run left out on something that has changed are built
+    # apart from the others first: about what one job of the compiler takes, and so what one
+    # failed build of all names when they are staged first.
+    apart_from = APART_FROM
     clock = staticmethod(time.monotonic)
 
     def __init__(self, root, gateway=None, registry=None, limiter=None, host=None):
@@ -357,9 +388,10 @@ class Runner:
         self.public_results = os.path.join(self.root, *self.work_parts, "results")
         self.launches = 0
         self.builds = 0
-        self.build_started = None
+        self.failed_seconds = 0.0
         self.left_out = (0, 0)
         self.environment = None
+        self.targets = ()
 
     # ---- files the runner owns ----
 
@@ -529,13 +561,13 @@ class Runner:
 
     # ---- the stage and the build ----
 
-    def package_signature(self, own):
-        """What every probe is compiled against: the package's own sources, by the size and
-        modification time the build system goes by, and the runner's own probes."""
+    def files_signature(self, tops, apart=()):
+        """A signature of the files below `tops` (paths), by the path, size, and modification
+        time the build system goes by. The stage, a name that begins with a dot, and the
+        directories `apart` are not entered."""
         digest = hashlib.sha256()
-        for top in ("Package.swift", "Sources", "ThirdParty", "toolchain", "conformance/ProbeKit/Sources", "conformance/ProbeKit/Linux/Host",
-                    "conformance/ProbeKit/Linux/Stage/Stage.swift"):
-            pending = [os.path.join(self.root, top)]
+        for top in tops:
+            pending = [top]
             while pending:
                 path = pending.pop()
                 try:
@@ -543,21 +575,142 @@ class Runner:
                 except OSError:
                     continue
                 if stat.S_ISDIR(info.st_mode):
-                    if path != self.stage:
+                    if path != self.stage and path not in apart:
                         try:
                             pending.extend(os.path.join(path, name) for name in sorted(os.listdir(path), reverse=True) if not name.startswith("."))
                         except OSError:
                             pass
                 else:
                     digest.update(("%s\0%d\0%d\0%d\n" % (os.path.relpath(path, self.root), info.st_mode, info.st_size, info.st_mtime_ns)).encode("utf-8", "surrogateescape"))
-        return self.with_sources(digest.hexdigest(), own)
+        return digest.hexdigest()
+
+    def stage_targets(self):
+        """The targets of Package.swift a probe may be compiled against: those the target at the
+        stage depends on, directly or not, each with its directory and with the targets it
+        depends on in turn, directly or not. SwiftPM reads the manifest (`swift package
+        dump-package`); its text is never scanned (RULEBOOK R50). None when that cannot be
+        told (no manifest, no answer of SwiftPM, no target at the stage): every probe is then
+        taken to be compiled against all of the package, which costs builds and decides nothing."""
+        if self.targets == ():
+            # Asked once in a run, and said once when it cannot be told.
+            self.targets = self.read_targets()
+        return self.targets
+
+    def read_targets(self):
+        def untold(why):
+            sys.stderr.write("conform: %s, so every probe is taken to depend on every source of the package\n" % why)
+            return None
+
+        try:
+            mode = os.lstat(os.path.join(self.root, PACKAGE_FILE)).st_mode
+        except FileNotFoundError:
+            return None
+        except OSError as error:
+            return untold("%s cannot be examined (%s)" % (PACKAGE_FILE, type(error).__name__))
+        if not stat.S_ISREG(mode):
+            # SwiftPM is not asked to open what may never answer.
+            return untold("%s is %s, not a regular file" % (PACKAGE_FILE, kind_of(mode)))
+        swift = swift_command(self.root)
+        if swift is None:
+            return untold("swift is neither on PATH nor at the pinned toolchain to read the targets of %s" % PACKAGE_FILE)
+        # SwiftPM keeps its working files in a scratch directory; the tree is left as it is.
+        with tempfile.TemporaryDirectory(prefix="conform-package-") as scratch:
+            try:
+                done = subprocess.run([swift, "package", "--package-path", self.root, "--scratch-path", scratch, "dump-package"],
+                                      stdin=subprocess.DEVNULL, capture_output=True, timeout=PACKAGE_TIMEOUT)
+            except subprocess.TimeoutExpired:
+                return untold("swift package dump-package did not answer within %d seconds" % PACKAGE_TIMEOUT)
+            except OSError as error:
+                return untold("swift package dump-package could not be run (%s)" % type(error).__name__)
+        if done.returncode != 0:
+            return untold("swift package dump-package failed on %s with status %d" % (PACKAGE_FILE, done.returncode))
+        directory, uses = {}, {}
+        try:
+            for target in json.loads(done.stdout.decode("utf-8"))["targets"]:
+                name, kind, path = target["name"], target["type"], target.get("path")
+                if type(name) is not str or not name or name in directory or type(kind) is not str or not (path is None or type(path) is str):
+                    raise ValueError
+                # Without a path SwiftPM takes the directory of the target's name below Sources or Tests.
+                directory[name] = os.path.normpath(os.path.join(self.root, path if path is not None else os.path.join("Tests" if kind == "test" else "Sources", name)))
+                uses[name] = set()
+                for dependency in target["dependencies"]:
+                    (form, value), = dependency.items()
+                    if form in ("byName", "target"):
+                        if type(value[0]) is not str:
+                            raise ValueError
+                        uses[name].add(value[0])
+                    elif form != "product":
+                        raise ValueError
+        except (ValueError, KeyError, TypeError, IndexError, AttributeError):
+            return untold("swift package dump-package printed no list of targets with name, type, and dependencies for %s" % PACKAGE_FILE)
+
+        def below(name):
+            reached, waiting = set(), [name]
+            while waiting:
+                for used in uses.get(waiting.pop(), ()):
+                    # A dependency that names no target of the package is a product of another one.
+                    if used in uses and used not in reached:
+                        reached.add(used)
+                        waiting.append(used)
+            return reached
+
+        staged = [name for name in directory if directory[name] == self.stage]
+        if len(staged) != 1:
+            return untold("%s has no one target at %s" % (PACKAGE_FILE, "/".join(self.stage_parts)))
+        return {name: (directory[name], below(name)) for name in below(staged[0])}
+
+    def package_signatures(self, own):
+        """What the probes are compiled against, by the size and modification time the build
+        system goes by, with the runner's own probes: the signature of all of it, and a
+        function that gives for a probe the signature of what its source can reach of it.
+
+        A source reaches a target the stage depends on only by naming its module, or through a
+        target that does. So a probe whose bytes hold the name of no such module is compiled
+        against none of them, whatever else its text says, and a change below `Sources/` of
+        another module is no change of what the probe was found on. Everything that is not the
+        directory of such a target (the manifest, ThirdParty, the toolchain, the host) is of
+        every probe, and so is every target the generated files of the stage name."""
+        tops = [os.path.join(self.root, *top.split("/")) for top in (
+            PACKAGE_FILE, "Sources", "ThirdParty", "toolchain", "conformance/ProbeKit/Sources", "conformance/ProbeKit/Linux/Host",
+            "conformance/ProbeKit/Linux/Stage/Stage.swift")]
+        targets = self.stage_targets()
+        if targets is None:
+            whole = self.with_sources(self.files_signature(tops), own)
+            return whole, lambda probe: whole
+        apart = {directory for directory, _ in targets.values()}
+        rest = self.files_signature(tops, apart)
+        # A target is signed with everything below its directory, another target's files too.
+        own_files = {name: self.files_signature([directory]) for name, (directory, _) in targets.items()}
+        spelled = {name: module_spellings(name) for name in targets}
+        signatures = {}
+
+        def of(names):
+            names = frozenset(names)
+            if names not in signatures:
+                signatures[names] = self.with_sources(sha256("\n".join([rest] + ["%s %s" % (name, own_files[name]) for name in sorted(names)]).encode()), own)
+            return signatures[names]
+
+        def named(data):
+            reached = set()
+            for name in targets:
+                if any(spelling in data for spelling in spelled[name]):
+                    reached |= {name} | targets[name][1]
+            return reached
+
+        always = named(STAGED.encode())
+        return of(targets), lambda probe: of(always | named(probe.source))
+
+    def package_signature(self, own):
+        """What every probe is compiled against: the package's own sources, by the size and
+        modification time the build system goes by, and the runner's own probes."""
+        return self.package_signatures(own)[0]
 
     @staticmethod
     def with_sources(signature, probes):
         """A signature of `signature` and the sources of `probes`."""
         return sha256(signature.encode() + b"".join(("\n%s %s" % (probe.id, probe.digest)).encode() for probe in probes))
 
-    def earlier_run(self, tree, keys, probes, others, scope=None):
+    def earlier_run(self, tree, sources, keys, probes, others, scope=None):
         """What earlier runs kept in `excluded.json`, for a build of `probes`, the probes under
         `scope`, in a tree whose other probes are `others`; `tree` is the signature of
         everything in it, and `keys` gives the signatures a probe may have been found on. Returns
@@ -571,20 +724,23 @@ class Runner:
           this one, which this build neither goes by nor settles;
         - the ids the list marks as carried through a change of the tree by runs that did not
           build them: no build has said of them that they still do not compile beside the
-          probes as they are now."""
-        nothing = {}, False, set(), {}, set(), set()
+          probes as they are now;
+        - whether no probe of the tree has changed since the list was written (`sources` is the
+          signature of them all), whatever has changed of the package."""
+        nothing = {}, False, set(), {}, set(), set(), False
         path = os.path.join(self.sealed, "excluded.json")
         if not os.path.lexists(path):
             return nothing
         try:
             cache = strict_json(read_regular(path, "the list of probes that do not build"), "the list of probes that do not build")
-            former = isinstance(cache, dict) and cache.get("cache") == FORMER_CACHE_VERSION and "found" not in cache
-            if not isinstance(cache, dict) or (cache.get("cache") != CACHE_VERSION and not former) or not isinstance(cache.get("signature"), str) \
+            former = isinstance(cache, dict) and cache.get("cache") == FIRST_CACHE_VERSION and "found" not in cache
+            if not isinstance(cache, dict) or (cache.get("cache") not in (CACHE_VERSION, FORMER_CACHE_VERSION) and not former) \
+                    or not isinstance(cache.get("signature"), str) or (cache.get("cache") == CACHE_VERSION) != ("sources" in cache) \
                     or not isinstance(cache.get("probes"), dict) or not all(isinstance(detail, str) for detail in cache["probes"].values()) \
                     or not (former or isinstance(cache.get("found"), dict) and all(isinstance(key, str) for key in cache["found"].values())
                             and cache["found"].keys() == cache["probes"].keys()) \
                     or not all(isinstance(cache.get(name, []), list) and all(isinstance(identifier, str) for identifier in cache.get(name, []))
-                               for name in ("earlier", "carried")):
+                               for name in ("earlier", "carried")) or not isinstance(cache.get("sources", ""), str):
                 raise ValueError("the list of probes that do not build is not in the runner's format")
         except ValueError as error:
             sys.stderr.write("conform: %s; it is ignored and written again\n" % error)
@@ -619,14 +775,16 @@ class Runner:
                     carried[identifier] = (detail, OR.join(live))
                 else:
                     elsewhere.add(identifier)
-        return kept, unchanged, pending, carried, elsewhere, set(cache.get("carried", [])) & set(cache["probes"])
+        return kept, unchanged, pending, carried, elsewhere, set(cache.get("carried", [])) & set(cache["probes"]), cache.get("sources") == sources
 
-    def remember(self, tree, excluded, earlier=(), carried=()):
+    def remember(self, tree, excluded, earlier=(), carried=(), sources=""):
         """Keeps the probes found not to compile, each with the signature it was found on, the
-        signature of the tree the list was written for, the ids of the probes an earlier
-        run found on something that has changed and that no build has settled since, and the
-        ids of the entries kept through a change of the tree by a run that did not build them."""
-        cache = {"cache": CACHE_VERSION, "signature": tree, "probes": {identifier: detail for identifier, (detail, _) in excluded.items()},
+        signature of the tree the list was written for and that of its probes alone, the ids
+        of the probes an earlier run found on something that has changed and that no build has
+        settled since, and the ids of the entries kept through a change of the tree by a run
+        that did not build them."""
+        cache = {"cache": CACHE_VERSION, "signature": tree, "sources": sources,
+                 "probes": {identifier: detail for identifier, (detail, _) in excluded.items()},
                  "found": {identifier: found for identifier, (_, found) in excluded.items()}, "earlier": sorted(earlier),
                  "carried": sorted(set(carried) & set(excluded))}
         self.replace(os.path.join(self.sealed, "excluded.json"), (json.dumps(cache, indent=1, sort_keys=True) + "\n").encode("utf-8", "replace"))
@@ -707,16 +865,17 @@ class Runner:
         """Asks the build daemon for a build. Returns None when it succeeded, otherwise the
         diagnostics of the failed build. A run asks for no more builds than its budget allows:
         a failed build names few of the probes that do not compile, so a cause shared by many
-        probes would otherwise be found one build at a time, with the lock held."""
-        now = self.clock()
-        if self.build_started is None:
-            self.build_started = now
-        if self.builds >= self.max_builds or now - self.build_started > self.max_build_seconds:
-            raise Stop(FAILED, "the build still fails after %d builds in %d seconds, with %d of the %d probes left out so far because they do not "
-                               "compile; one run asks for at most %d builds and for none after %d seconds. The probes found are kept, so the "
-                               "next run goes on from them; when that many probes do not compile, look for a cause they share"
-                       % (self.builds, now - self.build_started, self.left_out[0], self.left_out[1], self.max_builds, self.max_build_seconds))
+        probes would otherwise be found one build at a time, with the lock held. The seconds of
+        the budget are those of the builds that failed: the build that succeeds takes as long
+        as the tree is large, and a run that gets on is not stopped for the size of the tree."""
+        if self.builds >= self.max_builds or self.failed_seconds > self.max_build_seconds:
+            raise Stop(FAILED, "the build still fails after %d builds, of which those that failed took %d seconds, with %d of the %d probes left "
+                               "out so far because they do not compile; one run asks for at most %d builds and for none once its failed builds "
+                               "have taken more than %d seconds. The probes found are kept, so the next run goes on from them; when that many "
+                               "probes do not compile, look for a cause they share"
+                       % (self.builds, self.failed_seconds, self.left_out[0], self.left_out[1], self.max_builds, self.max_build_seconds))
         self.builds += 1
+        asked = self.clock()
         status, out, err = self.tool(self.gateway + ["--json"], 4000, cwd=self.root)
         if status == 4:
             raise Stop(FAILED, "the build daemon did not answer")
@@ -734,6 +893,7 @@ class Runner:
             raise Stop(FAILED, "harness/build-request ended with status %d, which does not fit its answer" % status)
         if answer["build_ok"]:
             return None
+        self.failed_seconds += self.clock() - asked
         if not any(item["severity"] == "error" for item in answer["diagnostics"]):
             answer["diagnostics"] = self.log_diagnostics(answer.get("log"))
         return answer
@@ -828,21 +988,28 @@ class Runner:
         `others` are the probes of the tree that this run does not build, and `scope` is the
         filter the probes built are the ones under (None: the build is of every probe)."""
         own = list(own.values())
-        package = self.package_signature(own)
+        package, reached = self.package_signatures(own)
         among = self.with_sources(package, probes)
-        tree = self.with_sources(package, sorted(probes + list(others), key=lambda probe: probe.id))
+        everyone = sorted(probes + list(others), key=lambda probe: probe.id)
+        tree = self.with_sources(package, everyone)
+        sources = self.with_sources("", everyone)
 
         def keys(probe):
             """The signatures of what a probe may be found not to compile on: its source and
-            the package, for an error in the probe; the whole build, for an error elsewhere."""
-            return self.with_sources(package, [probe]), sha256(("%s\n%s" % (among, probe.id)).encode())
+            what it can reach of the package, for an error in the probe; the whole build, for
+            an error elsewhere."""
+            return self.with_sources(reached(probe), [probe]), sha256(("%s\n%s" % (among, probe.id)).encode())
 
-        kept, unchanged, pending, carried, elsewhere, doubted = self.earlier_run(tree, keys, probes, others, scope)
-        # The signature of the tree is written anew below, and says of an entry this build does
-        # not settle only that its probe's source and the package are as they were. Once other
-        # probes have changed, such an entry is marked, and the run that builds its probe
-        # stages it once as after any change of other probes, whatever the signature says then.
-        unsettled = set(carried) if not unchanged else set(carried) & doubted
+        kept, unchanged, pending, carried, elsewhere, doubted, same_probes = self.earlier_run(tree, sources, keys, probes, others, scope)
+        # An entry that is kept was found on a source and on a part of the package that are as
+        # they were. While no probe has changed either, nothing it is compiled with has, and it
+        # stands as after no change at all.
+        still = unchanged or same_probes
+        # The signatures are written anew below, and say of an entry this build does not settle
+        # only that its probe's source and what it reaches of the package are as they were.
+        # Once other probes have changed, such an entry is marked, and the run that builds its
+        # probe stages it once as after any change of other probes, whatever the signatures say then.
+        unsettled = set(carried) if not still else set(carried) & doubted
 
         def found(probe, placed):
             """What the list keeps for a probe this build found: where it was found (in its
@@ -852,21 +1019,66 @@ class Runner:
             earlier = (kept.get(probe.id) or carried.get(probe.id) or (None, None))[1]
             return found_also(earlier, found_under(alone, scope) if placed else whole, alone, whole, scope)
 
+        def keep(left):
+            # The entries still to be staged once stay in the list, marked: the signatures
+            # written here are of the tree as it is, and no build has had them beside it yet.
+            self.remember(tree, dict(carried, **dict(trusted, **excluded)), left, (unsettled | set(trusted)) - set(excluded), sources)
+
+        def failed():
+            # Counts only: a line of standard error names no probe (R56).
+            sys.stderr.write("conform: build %d failed; %d of %d probes are left out so far because they do not compile\n"
+                             % (self.builds, len(excluded), len(probes)))
+
         # The compiler stops at the first sources it cannot compile, so a failed build names
         # some of the probes that do not compile, not all of them. Every failed round leaves
         # out at least one probe that was staged; request_build ends a run that asks for more
         # builds than its budget. What a round found is kept at once, so a run that is stopped
         # does not have to find it again.
         #
-        # `kept` are left out as they are while nothing has changed. After a change the first
-        # build stages them too; when it fails they stay left out, named or not.
-        # `pending` are the probes an earlier run left out on a source of their own or a
-        # package that has changed: none of them is left out before a build of this run has
-        # named it. Once a failed build has named probes, the pending ones it did not name are
-        # staged first, so that the compiler gets to them together in the next build.
-        trusted = {identifier: entry for identifier, entry in kept.items() if not unchanged or identifier in doubted}
+        # `kept` are left out as they are while no probe has changed. After a change of one
+        # the first build of all stages them too; when it fails they stay left out, named or not.
+        # `pending` are the probes an earlier run left out on a source of their own or a part
+        # of the package that has changed: none of them is left out on what that run found.
+        # A few are found by the builds of all: once a failed build has named probes, the
+        # pending ones it did not name are staged first, so that the compiler gets to them
+        # together in the next build. More than a failed build names are first built apart
+        # from every other probe, as often as it takes: `named` are the ones those builds
+        # name, and the build of all then stages them first and, when it fails on one of
+        # them, leaves the others of them out as well.
+        trusted = {identifier: entry for identifier, entry in kept.items() if not still or identifier in doubted}
         excluded = {identifier: entry for identifier, entry in kept.items() if identifier not in trusted}
-        moved = False
+        apart = [probe for probe in probes if probe.id in pending]
+        if len(apart) <= self.apart_from or len(apart) == len(probes) - len(excluded):
+            apart = []
+        settled, named = bool(apart), {}
+        if apart:
+            sys.stderr.write("conform: %d probes that an earlier run left out are built apart from the others first\n" % len(apart))
+        for probe in apart:
+            probe.first = True
+        while apart:
+            self.left_out = (len(excluded), len(probes))
+            _, answer, blamed, stray = self.attempt(apart + own)
+            if answer is None:
+                break
+            if any(probe.id in blamed for probe in own):
+                raise self.outside(own, answer, blamed, stray)
+            if blamed:
+                named.update(blamed)
+            else:
+                # It breaks the build of whatever it is in.
+                probe, detail, placed = self.culprit(apart, own, stray)
+                excluded[probe.id] = (detail, found(probe, placed))
+                pending.discard(probe.id)
+            apart = [probe for probe in apart if probe.id not in named and probe.id not in excluded]
+            keep(elsewhere | pending)
+            sys.stderr.write("conform: build %d, of those probes alone, failed; it and the builds before it named %d of them\n" % (self.builds, len(named)))
+            sys.stderr.flush()
+        if settled:
+            # The others compile beside one another: the build of all takes them as any probe.
+            pending &= set(named)
+            for probe in probes:
+                probe.first = probe.id in named
+        moved = settled
         while True:
             staged = [probe for probe in probes if probe.id not in excluded]
             self.left_out = (len(excluded), len(probes))
@@ -884,21 +1096,31 @@ class Runner:
             again = {identifier: entry for identifier, entry in trusted.items() if identifier not in excluded}
             excluded.update(again)
             trusted = {}
+            beside = {}
+            if any(identifier in excluded for identifier in named):
+                # The compiler got to the probes staged first, and those of them it did not
+                # name here it named in the build of them alone.
+                by_id = {probe.id: probe for probe in staged}
+                beside = {identifier: (detail, found(by_id[identifier], True)) for identifier, detail in named.items() if identifier not in excluded}
+                excluded.update(beside)
+                named = {}
             pending -= set(excluded)
-            self.remember(tree, dict(carried, **excluded), elsewhere | pending, unsettled - set(excluded))
-            # Counts only: a line of standard error names no probe (R56).
-            sys.stderr.write("conform: build %d failed; %d of %d probes are left out so far because they do not compile\n"
-                             % (self.builds, len(excluded), len(probes)))
+            keep(elsewhere | pending)
+            failed()
             if again:
                 sys.stderr.write("conform: %d of them were not named by this build and stay left out as an earlier run found them, "
                                  "their sources and the package being as they were\n" % len(again))
+            if beside:
+                sys.stderr.write("conform: %d of them were not named by this build and stay left out as the build of them alone named them\n" % len(beside))
             if blamed and pending and not moved:
                 moved = True
                 for probe in staged:
                     probe.first = probe.id in pending
                 sys.stderr.write("conform: %d probes that an earlier run left out are staged first from here on\n" % len(pending))
             sys.stderr.flush()
-        self.remember(tree, dict(carried, **excluded), elsewhere, unsettled - set(excluded))
+        # The build succeeded with whatever of them was still staged.
+        trusted = {}
+        keep(elsewhere)
         excluded = {identifier: detail for identifier, (detail, _) in excluded.items()}
         try:
             mode = os.stat(self.host).st_mode

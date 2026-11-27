@@ -43,7 +43,8 @@ KEPT = ("conform: STATUS.json and the lists of passing probes are tracked here a
 # In the mode `first-error` it stops as the compiler does, at the first source with an error, and
 # names no other; `first-error until <n>` gives no answer from its call n + 1 on. A staged source
 # that holds NEEDS_API compiles only while Sources/Api.swift exists, and one that holds
-# NEEDS_DECLARATION only while another staged source holds PROVIDES_IT. In the mode `waves <n>` it
+# NEEDS_DECLARATION only while another staged source holds PROVIDES_IT; one that holds
+# `NEEDS_FILE <path>` compiles only while that file of the tree exists. In the mode `waves <n>` it
 # compiles as the compiler was seen to: the sources in the order of their paths, n at a time,
 # stopping after the first n that hold an error and naming the errors of those n and of no other.
 GATEWAY = r'''#!/usr/bin/env python3
@@ -87,7 +88,8 @@ for path in sorted(files):
         silent = True
     sources[relative] = True
     if "DOES_NOT_COMPILE" in text or ("NEEDS_API" in text and not os.path.exists(os.path.join(root, "Sources", "Api.swift"))) \
-            or ("NEEDS_DECLARATION" in text and not provided):
+            or ("NEEDS_DECLARATION" in text and not provided) \
+            or any(not os.path.exists(os.path.join(root, needed)) for needed in re.findall(r"NEEDS_FILE (\S+)", text)):
         diagnostics.append({"file": relative, "line": 2, "column": 5, "severity": "error", "message": "cannot find 'missingAPI' in scope"})
     elif "ROW_ERROR" in text:
         diagnostics.append({"file": os.path.relpath(table, root), "line": row[0] + 1, "column": 9, "severity": "error", "message": "cannot convert value"})
@@ -771,9 +773,10 @@ class Build(RunnerCase):
         self.tree.mode("gateway", "first-error")
         stop, printed = self.budgeted(builds=5, clock=lambda: 40.0)
         self.assertEqual((stop.status, stop.message), (runner.FAILED, (
-            "the build still fails after 5 builds in 0 seconds, with 5 of the 12 probes left out so far because they do not "
-            "compile; one run asks for at most 5 builds and for none after 3600 seconds. The probes found are kept, so the "
-            "next run goes on from them; when that many probes do not compile, look for a cause they share")))
+            "the build still fails after 5 builds, of which those that failed took 0 seconds, with 5 of the 12 probes left "
+            "out so far because they do not compile; one run asks for at most 5 builds and for none once its failed builds "
+            "have taken more than 3600 seconds. The probes found are kept, so the next run goes on from them; when that many "
+            "probes do not compile, look for a cause they share")))
         self.assertEqual(len(self.tree.gateway_calls()), 5)
         self.assertEqual(printed, "".join("conform: build %d failed; %d of 12 probes are left out so far because they do not compile\n" % (n, n)
                                           for n in range(1, 6)))
@@ -797,11 +800,13 @@ class Build(RunnerCase):
         self.tree.mode("gateway", "first-error")
         times = iter(range(1000, 100000, 100))
         stop, printed = self.budgeted(seconds=250, clock=lambda: float(next(times)))
-        # Builds at 0, 100, and 200 seconds; at 300 none is asked for.
+        # The clock is read when a build is asked for and when it has failed: each takes 100
+        # seconds, and after three of them none is asked for.
         self.assertEqual((stop.status, stop.message), (runner.FAILED, (
-            "the build still fails after 3 builds in 300 seconds, with 3 of the 8 probes left out so far because they do not "
-            "compile; one run asks for at most 200 builds and for none after 250 seconds. The probes found are kept, so the "
-            "next run goes on from them; when that many probes do not compile, look for a cause they share")))
+            "the build still fails after 3 builds, of which those that failed took 300 seconds, with 3 of the 8 probes left "
+            "out so far because they do not compile; one run asks for at most 200 builds and for none once its failed builds "
+            "have taken more than 250 seconds. The probes found are kept, so the next run goes on from them; when that many "
+            "probes do not compile, look for a cause they share")))
         self.assertEqual(len(self.tree.gateway_calls()), 3)
         self.assertEqual(printed.count("\n"), 3)
         self.assertEqual(self.excluded(), broken[:3])
@@ -822,7 +827,7 @@ class Build(RunnerCase):
         self.tree.probe("Mod/Area/p0", extra="// edited")
         stop, printed = self.budgeted(builds=needed - 3)
         self.assertEqual(stop.status, runner.FAILED)
-        self.assertIn("the build still fails after %d builds in " % (needed - 3), stop.message)
+        self.assertIn("the build still fails after %d builds, of which those that failed took " % (needed - 3), stop.message)
         self.assertIn(", with 1 of the 7 probes left out so far", stop.message)
         self.assertEqual(len(self.tree.gateway_calls()), 2 * needed - 3)
         self.assertEqual(printed.count("\n"), 1)
@@ -834,7 +839,8 @@ class Build(RunnerCase):
     def test_the_budget_of_a_run_is_what_the_readme_states(self):
         self.assertEqual((runner.Runner.max_builds, runner.Runner.max_build_seconds), (200, 3600.0))
         with open(os.path.join(HERE, "README.md")) as f:
-            self.assertIn("One run asks for at most 200 builds, counting those of the search by halving, and for none once\n3600 seconds", f.read())
+            self.assertIn("One run asks for at most 200 builds, counting those of the search by halving and those of the\n"
+                          "probes built apart, and for none once its failed builds have taken more than 3600 seconds", f.read())
 
     def test_the_tests_of_the_judges_cannot_build_through_the_build_daemon(self):
         """Under tools/conform --selftest a runner that was given no stand-in for the gateway
@@ -1025,7 +1031,7 @@ class EarlierExclusions(RunnerCase):
     def list(self):
         with open(self.tree.path(".build", "conform", "conformance", "holdout", "excluded.json")) as f:
             kept = json.load(f)
-        self.assertEqual(sorted(kept), ["cache", "carried", "earlier", "found", "probes", "signature"])
+        self.assertEqual(sorted(kept), ["cache", "carried", "earlier", "found", "probes", "signature", "sources"])
         self.assertEqual(sorted(kept["found"]), sorted(kept["probes"]))
         return sorted(kept["probes"]), kept["earlier"]
 
@@ -1955,13 +1961,13 @@ class Text(unittest.TestCase):
         self.assertIn("format %d" % runner.TABLE_FORMAT, self.readme)
 
     def test_the_list_of_probes_that_do_not_build_is_the_one_of_the_readme(self):
-        self.assertIn('`excluded.json` is `{"cache": %d, "signature", "probes", "found", "earlier", "carried"}`' % runner.CACHE_VERSION, self.readme)
+        self.assertIn('`excluded.json` is `{"cache": %d, "signature", "sources", "probes", "found", "earlier", "carried"}`' % runner.CACHE_VERSION, self.readme)
         tree = Tree(self)
         tree.probe("Mod/Area/broken", extra="DOES_NOT_COMPILE")
         tree.run()
         with open(tree.path(".build", "conform", "conformance", "holdout", "excluded.json")) as f:
             kept = json.load(f)
-        self.assertEqual((kept["cache"], sorted(kept), kept["earlier"]), (runner.CACHE_VERSION, ["cache", "carried", "earlier", "found", "probes", "signature"], []))
+        self.assertEqual((kept["cache"], sorted(kept), kept["earlier"]), (runner.CACHE_VERSION, ["cache", "carried", "earlier", "found", "probes", "signature", "sources"], []))
         self.assertEqual(sorted(kept["found"]), ["Mod/Area/broken"])
         self.assertEqual(kept["carried"], [])
         self.assertRegex(kept["found"]["Mod/Area/broken"] + kept["signature"], r"\A[0-9a-f]{128}\Z")
