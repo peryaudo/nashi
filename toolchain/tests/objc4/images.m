@@ -4,7 +4,8 @@
 // library's classes are there before the program's +load methods run; classes, categories,
 // protocols and selectors work across images; a subclass's ivars move when the superclass in
 // the library has grown since the program was compiled; an image loaded later adds its classes
-// and its categories on classes already in use, and stays usable after dlclose().
+// and its categories on classes already in use, and stays usable after dlclose(). The classes
+// of one image are enumerated by its header, by its dlopen() handle and from inside it.
 //
 // Prints its layout line, which differs between the two builds of the library, then `done`.
 
@@ -80,7 +81,53 @@ static int before(const char *first, const char *second) {
 }
 
 static int images_seen;
-static void image_added(const struct mach_header *header) { images_seen++; }
+static const struct mach_header *headers_seen[8];
+// Called with the runtime's lock held: it only notes the header.
+static void image_added(const struct mach_header *header) {
+    if (images_seen < 8) headers_seen[images_seen] = header;
+    images_seen++;
+}
+
+// objc_enumerateClasses takes a block. The program is compiled without blocks, so it passes
+// one laid out by hand: the runtime only calls it.
+void objc_enumerateClasses(const void *image, const char *namePrefix, Protocol *conformingTo, Class subclassing, void *block);
+struct class_block {
+    void *isa;
+    int flags, reserved;
+    void (*invoke)(struct class_block *, Class, BOOL *);
+    void *descriptor;
+    int count, stop_at;
+    char names[256];   // each name followed by a space, in the order given
+};
+static void class_block_invoke(struct class_block *block, Class cls, BOOL *stop) {
+    block->count++;
+    if (strlen(block->names) + strlen(class_getName(cls)) + 2 <= sizeof(block->names)) {
+        strcat(block->names, class_getName(cls));
+        strcat(block->names, " ");
+    }
+    if (block->count == block->stop_at) *stop = YES;
+}
+static struct class_block enumerated(const void *image, const char *prefix, Protocol *protocol, Class superclass, int stop_at) {
+    struct class_block block = { .invoke = class_block_invoke, .stop_at = stop_at };
+    objc_enumerateClasses(image, prefix, protocol, superclass, &block);
+    return block;
+}
+static int gave(struct class_block block, const char *name) {
+    char spaced[64];
+    snprintf(spaced, sizeof(spaced), "%s ", name);
+    const char *at = strstr(block.names, spaced);
+    return at && (at == block.names || at[-1] == ' ');
+}
+// The one header among the first `count` seen whose image has exactly the class `name` among `classes` classes.
+static const struct mach_header *header_with(int count, const char *name, int classes) {
+    const struct mach_header *found = NULL;
+    int matches = 0;
+    for (int i = 0; i < count && i < 8; i++) {
+        struct class_block block = enumerated(headers_seen[i], NULL, NULL, Nil, 0);
+        if (block.count == classes && gave(block, name)) { found = headers_seen[i]; matches++; }
+    }
+    return matches == 1 ? found : NULL;
+}
 
 int main(int argc, char **argv)
 {
@@ -156,6 +203,29 @@ int main(int argc, char **argv)
     objc_addLoadImageFunc(image_added);
     CHECK(images_seen == 3);
 
+    // The classes of an image, asked for by the header the function was given.
+    const struct mach_header *library_header = header_with(3, "LibBase", 1);
+    const struct mach_header *program_header = header_with(3, "Derived", 3);
+    CHECK(library_header != NULL && program_header != NULL && library_header != program_header);
+    struct class_block all = enumerated(program_header, NULL, NULL, Nil, 0);
+    CHECK(all.count == 3 && gave(all, "Derived") && gave(all, "Host") && gave(all, "MoreClass"));
+    // Filtered by the start of the name, by superclass and by protocol, and stopped by the block.
+    struct class_block some = enumerated(program_header, "Der", NULL, Nil, 0);
+    CHECK(some.count == 1 && gave(some, "Derived"));
+    some = enumerated(program_header, NULL, NULL, libBase, 0);
+    CHECK(some.count == 1 && gave(some, "Derived"));
+    some = enumerated(program_header, NULL, lib_protocol(), Nil, 0);
+    CHECK(some.count == 1 && gave(some, "Derived"));
+    some = enumerated(library_header, NULL, lib_protocol(), Nil, 0);
+    CHECK(some.count == 1 && gave(some, "LibBase"));
+    some = enumerated(program_header, "Nothing", NULL, Nil, 0);
+    CHECK(some.count == 0);
+    some = enumerated(program_header, NULL, NULL, Nil, 2);
+    CHECK(some.count == 2);
+    // Without an image it is the caller's.
+    some = enumerated(NULL, NULL, NULL, Nil, 0);
+    CHECK(some.count == 3 && strcmp(some.names, all.names) == 0);
+
     // An image loaded while the program runs.
     Host *host = [[Host alloc] init];
     SEL fromPlugin = sel_registerName("fromPlugin");
@@ -168,6 +238,11 @@ int main(int argc, char **argv)
     CHECK(before("main:Derived", "plugin:Plugin"));
     CHECK(before("plugin:Plugin", "plugin:Host(FromPlugin)"));
     CHECK(images_seen == 4);
+    // Its classes by its handle and by its header.
+    some = enumerated(handle, NULL, NULL, Nil, 0);
+    CHECK(some.count == 1 && gave(some, "Plugin"));
+    some = enumerated(headers_seen[3], NULL, NULL, Nil, 0);
+    CHECK(some.count == 1 && gave(some, "Plugin"));
     Class plugin = objc_lookUpClass("Plugin");
     CHECK(plugin != Nil && class_getSuperclass(plugin) == libBase);
     CHECK(ends_with(class_getImageName(plugin), "libimageplugin.so"));

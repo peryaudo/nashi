@@ -93,7 +93,10 @@ static const elf_image_node *nodeContaining(const void *addr)
 const struct mach_header *
 dyld_image_header_containing_address(const void *addr)
 {
-    auto node = nodeContaining(addr);
+    // A Mach-O header lies inside its image, so the runtime asks with a
+    // header to learn whether it is one. These headers are on the heap.
+    auto node = nodeForHeader(addr);
+    if (!node) node = nodeContaining(addr);
     return node ? (const struct mach_header *)&node->header : nullptr;
 }
 

@@ -238,6 +238,7 @@ typedef void (*_dyld_objc_mark_image_mutable)(uint32_t objcImageIndex);
 // .. what dyld knows about loaded images ..............................
 
 // The header of the registered image that holds the address, or NULL.
+// A header counts as an address of its own image.
 extern const struct mach_header *
 dyld_image_header_containing_address(const void *addr);
 
