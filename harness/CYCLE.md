@@ -17,7 +17,20 @@ workflows (their roles fix the models); never use built-in agent types.
    merge queue or is a state file. Skip it altogether when main differs from the commit of the last
    full pass (`harness/state/full-check-pass`, which holds that commit) only in the state files of
    step 10; after a pass, write `git rev-parse main` there. When it reports a failure, launch nothing
-   further, let the workflows in flight finish, and then:
+   further, let the workflows in flight finish, and then handle it as below.
+   How often the full run is needed is decided by a count, not by judgment (PROMPT_AMENDMENTS item 26).
+   After every full run append one line to `harness/full-check.jsonl`:
+   `{"cycle": n, "commit": "<main>", "result": "pass"|"fail", "narrowed_merges": k, "missed": true|false}`,
+   where `narrowed_merges` is the number of units merged since the previous full run under a scope
+   other than `full`, and `missed` is true when the run failed on something one of those narrowed
+   runs should have caught (not a collision, a flake, or a machinery fault; say which in an ADR).
+   - Every cycle (the starting state): until the last 8 lines are all `pass` with `missed: false` and
+     together count at least 20 narrowed merges.
+   - Then every fourth cycle, and always at a milestone completion (step 9) and after any commit that
+     changes a judge (`Makefile`, `tools/check-scope`, `tools/conform`, `harness/merge-request`).
+   - A line with `missed: true` returns to every cycle and starts the count again; queue a critical
+     task that makes `tools/check-scope` reach what was missed.
+   On a failure:
    - If the failure is `tools/usage-log --verify`: a role ran on the wrong model. Do not launch a
      workflow. Revert what that cycle merged (`git revert`, by explicit commits), write an ADR and a
      note in `NOTES_FOR_HUMAN.md`, then `tools/usage-log --cycle <n> --discarded ADR-<nnnn>`.
@@ -117,7 +130,7 @@ workflows (their roles fix the models); never use built-in agent types.
 10. Update `PROGRESS.md` (in-progress work, the next three things, recent completions) and commit the
     state files that changed, by explicit path: `PROGRESS.md BACKLOG.md DECISIONS.md NOTES_FOR_HUMAN.md
     README.md docs/known-gaps.md harness/usage.jsonl harness/attempts.json harness/review-yield.jsonl
-    harness/review-findings.jsonl harness/concurrency.json harness/started_at`.
+    harness/review-findings.jsonl harness/full-check.jsonl harness/concurrency.json harness/started_at`.
     Before that commit, keep the state files to what is live (PROMPT_AMENDMENTS item 25): run
     `tools/state-budget`, and prune every file it names; on milestone completion (step 9) prune all of
     them whatever their size. What is pruned is deleted: git history keeps it (`git log -p -- <file>`),
