@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/ignore_output_request_after_result_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream request unlimited", "upstream got back max 0", "upstream sends finished", "finished", "upstream request max 1", "upstream cancel"]
+    },
+    {
+      "key": "events added by the request and the cancel",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57becd87521499474b7e3e53a43ca9c0fb586f6442a3961fa01aa4fc2646ffe3"
+}

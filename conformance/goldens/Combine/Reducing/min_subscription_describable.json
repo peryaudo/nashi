@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Reducing/min_subscription_describable",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CustomReflectable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CustomPlaygroundDisplayConvertible",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76d64192797b398d7aa1f645e792c520b5e98d07c05225e3714ff4ea3bf4b167"
+}

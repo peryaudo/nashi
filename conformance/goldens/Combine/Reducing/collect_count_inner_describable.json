@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Reducing/collect_count_inner_describable",
+  "records": [
+    {
+      "key": "something subscribed to the upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CustomReflectable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CustomPlaygroundDisplayConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Subscription",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90190cdcd4b90f17fcb9d1fd0c0dbcead6cecdf7f004adf4ed9942aa8dbe3d0f"
+}

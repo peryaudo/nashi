@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Reducing/all_satisfy_stored",
+  "records": [
+    {
+      "key": "events before any call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "predicate for an ordinary element",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "predicate for the element that decides",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events after the calls",
+      "kind": "value",
+      "value": ["predicate 2", "predicate 5"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc839d39b0ab651c9a6e6f6b615ce19c10c6dc249db2a285bf24518a15844b70"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/min_sequence_demand",
+  "records": [
+    {
+      "key": "events after a demand of one",
+      "kind": "value",
+      "value": ["subscription", "< r3 r2", "< r1 r2", "value r1", "finished"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "< r3 r2", "< r1 r2", "value r1", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62dbad7f875a5024548fcdf1949bc410f2833d84e262af3e7c5c3d26c95cd2f6"
+}

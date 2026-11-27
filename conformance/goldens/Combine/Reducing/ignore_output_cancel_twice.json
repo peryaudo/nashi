@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/ignore_output_cancel_twice",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream request unlimited", "upstream cancel", "upstream cancel", "upstream request max 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c7dff26a06c6c2912378f14f4644381f453bf4bef41ed2ff117814fa961a6aa"
+}

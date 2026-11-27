@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/collect_count_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the upstream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "CollectByCount"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7af9e450fe3ab98e26f6f79f153aa064a22477037c122317dc0e5ceb1ed080f7"
+}

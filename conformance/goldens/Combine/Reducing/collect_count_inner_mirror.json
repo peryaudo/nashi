@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/collect_count_inner_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["downstream", "upstreamSubscription", "buffer", "count"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7176de81b2debbfccc406d47c4fabc499c069a9367e14dbd263db5dc5f5189f8"
+}

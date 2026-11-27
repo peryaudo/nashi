@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/try_reduce_inner_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "TryReduce"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "049e9582663e1da8728930494ea46dc74e736ad46aa99820bf072a5983e8cf12"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/prop_TryReduce_nextPartialResult_boundary",
+  "records": [
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": "bang"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["nextPartialResult 1 4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef0cf16e0cac60c2ab2b742454c4adb7632c8d065e6303ed2c6a3179fadff463"
+}

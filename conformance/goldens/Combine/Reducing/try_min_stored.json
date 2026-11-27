@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Reducing/try_min_stored",
+  "records": [
+    {
+      "key": "events before any call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "areInIncreasingOrder of 1 and 2",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "areInIncreasingOrder of 2 and 1",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "areInIncreasingOrder throws for the element the closure throws for",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events after the calls",
+      "kind": "value",
+      "value": ["areInIncreasingOrder 1 2", "areInIncreasingOrder 2 1", "areInIncreasingOrder 1 4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f06041c1bd35002b1a15bd8bd0ac8356f535dcfcf194dae24c65ac467fce0f0a"
+}

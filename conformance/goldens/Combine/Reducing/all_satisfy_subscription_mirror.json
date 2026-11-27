@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/all_satisfy_subscription_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["downstream", "result", "initial", "status"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de24bd43c5158df5c83e8bfdc145546e08beaea0704a619ad0a003fc608b8690"
+}

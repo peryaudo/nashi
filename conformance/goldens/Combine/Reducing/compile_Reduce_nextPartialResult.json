@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/compile_Reduce_nextPartialResult",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9212cc078edd27394c58b504fb99a594ad7d3ad9e5a1f3ebce384783e835a960"
+}

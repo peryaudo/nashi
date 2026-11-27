@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/try_min_second_subscription",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "second cancel", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d19ca5fb3d5dcd449afd19de8195334775e30cb65007ca2caf4cb081f6049d8e"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/prop_AllSatisfy_predicate_boundary",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["predicate 5"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49c976d1cd189249903edad1fa5e176b1760d6a1b941af05a6b0580bc13520e6"
+}

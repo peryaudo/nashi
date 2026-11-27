@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/try_contains_where_sequence_demand",
+  "records": [
+    {
+      "key": "events after a demand of one",
+      "kind": "value",
+      "value": ["subscription", "predicate 2", "predicate 3", "predicate 1", "value false", "finished"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "predicate 2", "predicate 3", "predicate 1", "value false", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f8cad299e7d09c77a4f9dd6a01c46b33c2a9ab7f116bbd9163f015b53568502"
+}

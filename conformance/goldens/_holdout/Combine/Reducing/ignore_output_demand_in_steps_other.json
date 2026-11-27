@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/ignore_output_demand_in_steps_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 3", "upstream request unlimited", "upstream request max 2", "upstream request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0c2854739664b5289359f14cca71646e3604b37c9f6a6e94e8f82d1410d7cc5"
+}

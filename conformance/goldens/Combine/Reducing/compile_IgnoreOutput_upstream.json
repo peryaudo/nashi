@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/compile_IgnoreOutput_upstream",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04477f2745cf8a6197b09da108bf60225815775796c057a28b8aff510976e0ed"
+}

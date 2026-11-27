@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/min_by_inner_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Comparison"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23700ea90fc21d545e3a5c6ed62b1f1e6b9bf874e26a4e7763c22e1aa46014aa"
+}

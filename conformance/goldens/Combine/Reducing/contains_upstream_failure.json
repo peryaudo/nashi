@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/contains_upstream_failure",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "== 2 5", "upstream got back max 0", "upstream sends failure boom", "failure boom", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4dd43e99af5b547299f321f9aee3fec5476d18d5d0235b81887e4e3e945f1d16"
+}

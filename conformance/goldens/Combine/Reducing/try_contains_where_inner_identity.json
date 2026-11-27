@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/try_contains_where_inner_identity",
+  "records": [
+    {
+      "key": "something subscribed to the upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it is the downstream subscriber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "TryContainsWhere"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e80b779ded7554017ee5c21d4cf8ce0ca1130bb254bfd2f7b1a16da994d0395"
+}

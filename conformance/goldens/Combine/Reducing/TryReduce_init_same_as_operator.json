@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/TryReduce_init_same_as_operator",
+  "records": [
+    {
+      "key": "made with the initializer",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "nextPartialResult 0 2", "upstream got back max 0", "nextPartialResult 2 3", "upstream got back max 0", "nextPartialResult 23 1", "upstream got back max 0", "upstream sends finished", "value 231", "finished"]
+    },
+    {
+      "key": "made with tryReduce(_:_:)",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "nextPartialResult 0 2", "upstream got back max 0", "nextPartialResult 2 3", "upstream got back max 0", "nextPartialResult 23 1", "upstream got back max 0", "upstream sends finished", "value 231", "finished"]
+    },
+    {
+      "key": "same as tryReduce(_:_:)",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3cbaee4843f0470cd9580a035e4b529cfa7a988bfffe8c3d1561d8c2621f868"
+}

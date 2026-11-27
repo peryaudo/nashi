@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/prop_TryReduce_nextPartialResult_other",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": "-1"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["nextPartialResult 1 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60edbb20b002f1ab57762255e038965558ede84b3ba781c3d5bee55a73a348be"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/contains_where_second_subscription",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "second cancel", "predicate 2", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e62e251bb74b7b30b641c53a64da2fc4c016bb03b43586eec4dec7a576d437bf"
+}

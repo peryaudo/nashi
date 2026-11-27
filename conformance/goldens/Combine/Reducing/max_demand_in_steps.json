@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/max_demand_in_steps",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2eba31503cb4dbc489a06d1bfda14f729dd29580fbd5ce14aa5b451b6e0033d6"
+}

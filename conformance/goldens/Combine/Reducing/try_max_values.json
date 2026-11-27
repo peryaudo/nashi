@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/try_max_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream got back max 0", "areInIncreasingOrder 2 3", "upstream got back max 0", "areInIncreasingOrder 3 4", "upstream cancel", "failure bang", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97ec0aadeab1a63034e94df18d7fd089b1b32aa8c856569d32c59c611742a555"
+}

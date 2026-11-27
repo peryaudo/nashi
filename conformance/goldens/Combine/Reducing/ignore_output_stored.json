@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/ignore_output_stored",
+  "records": [
+    {
+      "key": "events before any call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events after the calls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "914f2130e13e8d6edb523b89c4dc853ca457417c4100e6321d9a7f7782c31c8c"
+}

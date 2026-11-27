@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/prop_Contains_output_boundary",
+  "records": [
+    {
+      "key": "output is Int.min",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d84bfd366b94027993cd6a8fae2151dbe061ab929d2ac754270439f39b475df6"
+}

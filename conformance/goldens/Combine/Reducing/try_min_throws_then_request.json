@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/try_min_throws_then_request",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream got back max 0", "areInIncreasingOrder 4 2", "upstream cancel", "failure bang", "upstream got back max 0"]
+    },
+    {
+      "key": "events added by the request and the cancel",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afd618e4170a46075ed10f58ff940c2f813828f55fdd51941be1bd8bca3d6841"
+}

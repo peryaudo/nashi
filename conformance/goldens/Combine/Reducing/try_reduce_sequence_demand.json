@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/try_reduce_sequence_demand",
+  "records": [
+    {
+      "key": "events after a demand of one",
+      "kind": "value",
+      "value": ["subscription", "nextPartialResult 0 2", "nextPartialResult 2 3", "nextPartialResult 23 1", "value 231", "finished"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "nextPartialResult 0 2", "nextPartialResult 2 3", "nextPartialResult 23 1", "value 231", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a846fe943e342a743b515181832177967551561885d164b4ac0589b8a0fcce1"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/CollectByCount_init_boundary",
+  "records": [
+    {
+      "key": "events at the call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1eba4777c2a073ac74292bc1eba751e9a21c6487dbeb8e27ace14695f89e509b"
+}

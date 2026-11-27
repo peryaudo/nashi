@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/try_reduce_demand_in_steps_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b487ece284fba1da8bfac8ddd1fee0ed01c82897546c4c561366c4801f0c2431"
+}

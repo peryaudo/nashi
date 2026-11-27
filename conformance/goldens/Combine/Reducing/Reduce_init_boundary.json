@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/Reduce_init_boundary",
+  "records": [
+    {
+      "key": "events at the call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "value 0", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db8e16ae5d479b424c4b5b25de96e7919e8f194fa17881a679513ad9f2ba4650"
+}

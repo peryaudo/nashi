@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/contains_where_subscription_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "ContainsWhere"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "714b429d98c7cbf25bc03c494cd99394011eb491d08c7856b5a9d6aa4d6d52cf"
+}

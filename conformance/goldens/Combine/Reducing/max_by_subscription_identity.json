@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/max_by_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the upstream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Comparison"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9286dd66b8efd2c1af1ae76c1cf439c4fdab3ebe979bd238d96d7163afad51ef"
+}

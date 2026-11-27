@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/prop_CollectByCount_count_from_init",
+  "records": [
+    {
+      "key": "count after an array",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream got back max 0", "value [2, 3]", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "907a79a5d4bb575ce50b805a021eb69083372454ce6a919c62f6943feb1390e7"
+}

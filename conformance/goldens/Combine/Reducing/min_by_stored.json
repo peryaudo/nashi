@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Reducing/min_by_stored",
+  "records": [
+    {
+      "key": "events before any call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "areInIncreasingOrder of 1 and 2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "areInIncreasingOrder of 2 and 1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "areInIncreasingOrder of 2 and 2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events after the calls",
+      "kind": "value",
+      "value": ["areInIncreasingOrder 1 2", "areInIncreasingOrder 2 1", "areInIncreasingOrder 2 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72b94be6a5b9be90f508c1b0cbd9d030d1a5313d9b241b7c174d99a06ad992b2"
+}

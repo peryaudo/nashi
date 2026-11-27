@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/max_by_inner_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Comparison"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1a7ee7f3380e0e1caf2a19890bee10d082da243f56ae25f13177503727f54df"
+}

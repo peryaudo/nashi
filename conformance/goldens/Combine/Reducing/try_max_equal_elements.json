@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/try_max_equal_elements",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream got back max 0", "areInIncreasingOrder 31 20", "upstream got back max 0", "areInIncreasingOrder 31 25", "upstream got back max 0", "areInIncreasingOrder 31 38", "upstream got back max 0", "upstream sends finished", "value 31", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6eac7287585a80559e09f2a0c59c2b11801aecb234731bcccc8099b86fcd35aa"
+}

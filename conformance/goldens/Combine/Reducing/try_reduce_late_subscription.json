@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/try_reduce_late_subscription",
+  "records": [
+    {
+      "key": "events before the upstream hands over a subscription",
+      "kind": "value",
+      "value": ["upstream subscribed"]
+    },
+    {
+      "key": "events after a value without a subscription",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "upstream got back max 0", "subscription", "upstream request unlimited", "nextPartialResult 0 1", "upstream got back max 0", "upstream sends finished", "value 1", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd7c5cae1fe33fbf0f3cbee8671cd11dfff69c83cd79125ce7be7658c5479f79"
+}

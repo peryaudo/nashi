@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/prop_Reduce_initial_boundary",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4d8822e88cfa1615ec5cc3b0c2581f6b9877147cbd21f486ee7ebc4929b2b2c"
+}

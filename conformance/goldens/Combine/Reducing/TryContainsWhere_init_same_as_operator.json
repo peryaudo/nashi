@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/TryContainsWhere_init_same_as_operator",
+  "records": [
+    {
+      "key": "made with the initializer",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 2", "upstream got back max 0", "predicate 3", "upstream got back max 0", "predicate 5", "upstream cancel", "value true", "finished", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    },
+    {
+      "key": "made with tryContains(where:)",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 2", "upstream got back max 0", "predicate 3", "upstream got back max 0", "predicate 5", "upstream cancel", "value true", "finished", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    },
+    {
+      "key": "same as tryContains(where:)",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e85cdf0dc613435d5eb20e8f7075269487e434af0a9685c602d0531b8fb4e1e4"
+}

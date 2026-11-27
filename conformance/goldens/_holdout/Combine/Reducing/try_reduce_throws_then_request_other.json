@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/try_reduce_throws_then_request_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "nextPartialResult 5 8", "upstream got back max 0", "nextPartialResult -3 10", "upstream cancel", "failure boom", "upstream got back max 0"]
+    },
+    {
+      "key": "events added by the request and the cancel",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a49a87a6304a6b0fe0e5850236226348c138027e2f1f4ccabcef736bfba130aa"
+}

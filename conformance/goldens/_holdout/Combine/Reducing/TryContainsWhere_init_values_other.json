@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/TryContainsWhere_init_values_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 8", "upstream got back max 0", "predicate 9", "upstream got back max 0", "predicate 11", "upstream cancel", "value true", "finished", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14393c4f574c18b69fc2821488b27f657aa7c7d5e27a6d577bcc5e2ebdd019a7"
+}

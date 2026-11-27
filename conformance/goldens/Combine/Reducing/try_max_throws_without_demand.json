@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/try_max_throws_without_demand",
+  "records": [
+    {
+      "key": "events before a request",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream got back max 0", "areInIncreasingOrder 2 4", "upstream cancel", "failure bang", "upstream got back max 0"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream got back max 0", "areInIncreasingOrder 2 4", "upstream cancel", "failure bang", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dbba4095e6652ab5cc26e360b92b7260b2a8f1b9d8792979042fc420a8f3d32b"
+}

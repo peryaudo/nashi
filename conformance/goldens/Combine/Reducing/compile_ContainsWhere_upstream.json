@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/compile_ContainsWhere_upstream",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "209a37d648461b0c97ecf0dfa7d747d5522eb908cea13273985426628628f2a8"
+}

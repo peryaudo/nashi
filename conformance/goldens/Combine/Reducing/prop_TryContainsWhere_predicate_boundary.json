@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/prop_TryContainsWhere_predicate_boundary",
+  "records": [
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": "bang"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["predicate 4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e20d51416fd7599fb09c458cc2b04803ebaf734da204a47ccff537814098b735"
+}

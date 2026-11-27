@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/try_reduce_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the upstream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "TryReduce"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e12f87600c7a30c4f2bbdba4d9eb8497a5c785af66f1d86a33ae665a7ad4eae"
+}

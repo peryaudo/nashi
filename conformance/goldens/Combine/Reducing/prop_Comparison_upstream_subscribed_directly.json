@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/prop_Comparison_upstream_subscribed_directly",
+  "records": [
+    {
+      "key": "elements from the upstream",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "completions from the upstream",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "240442592eb13559b3f842a9b206a800672ddb8decf1ad037e14c227380122e4"
+}

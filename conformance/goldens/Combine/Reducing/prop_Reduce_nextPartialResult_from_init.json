@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/prop_Reduce_nextPartialResult_from_init",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": "12"
+    },
+    {
+      "key": "lines the call added",
+      "kind": "value",
+      "value": ["nextPartialResult 1 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "604942b3f68298b308c532a0d9b3ecb1e0db6a9dc3789039cd8a07ae954e790a"
+}

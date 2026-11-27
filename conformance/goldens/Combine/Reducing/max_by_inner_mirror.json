@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/max_by_inner_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["downstream", "result", "initial", "status"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b622cd9b8484a423c5af493851e0fa8b931f9eb6df8df64025560f45da53136"
+}

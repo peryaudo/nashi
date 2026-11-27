@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/prop_TryComparison_areInIncreasingOrder_from_init",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "lines the call added",
+      "kind": "value",
+      "value": ["areInIncreasingOrder 1 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "827bf24a3a0a8a48341b1581aef824e997ef231b4fa27e07b41e9378ca114240"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/prop_ContainsWhere_upstream",
+  "records": [
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0487759d9617f582abf62f437aea5ca368d62f0f14eb3e7d32bcce53f5aa6f62"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/prop_ContainsWhere_predicate_boundary",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["predicate 5"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f36e7e68faa48a490987de828f7ac2b5ed91b63b42ea57448202638ee2144bae"
+}

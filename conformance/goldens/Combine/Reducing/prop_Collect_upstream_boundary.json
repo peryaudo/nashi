@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/prop_Collect_upstream_boundary",
+  "records": [
+    {
+      "key": "elements of the upstream",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "307a14aa7b00c82a079d46894aebc9b1ac6d41e3b3a4e3a48aebe4875b45caf0"
+}

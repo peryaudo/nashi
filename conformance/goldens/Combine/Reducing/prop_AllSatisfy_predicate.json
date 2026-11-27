@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/prop_AllSatisfy_predicate",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["predicate 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "265090ae796c0eb66a9e166d0d8dce1da0a7eeab83a5a97747d335e7fca3d67c"
+}

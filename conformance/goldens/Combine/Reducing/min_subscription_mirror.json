@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/min_subscription_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["downstream", "result", "initial", "status"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bac2ea94d952237105bfc55e15822cfc8a4093ad1cc67a64d3978c25bf8cf59e"
+}

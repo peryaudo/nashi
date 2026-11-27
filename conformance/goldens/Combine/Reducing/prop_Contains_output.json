@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/prop_Contains_output",
+  "records": [
+    {
+      "key": "output",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33c17944edb8eee035a3b86e9d92771e119ff3acfcab2fd4e957c103a2d5704e"
+}

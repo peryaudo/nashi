@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/prop_IgnoreOutput_upstream",
+  "records": [
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e82da7f9d294be95697d0577fbe3882833ca7ed18b6d9563bd808ac87f663ae"
+}

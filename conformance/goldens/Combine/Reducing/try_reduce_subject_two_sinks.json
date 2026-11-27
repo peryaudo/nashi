@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/try_reduce_subject_two_sinks",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value 231", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value 231", "finished"]
+    },
+    {
+      "key": "closure calls and comparisons",
+      "kind": "value",
+      "value": ["nextPartialResult 0 2", "nextPartialResult 0 2", "nextPartialResult 2 3", "nextPartialResult 2 3", "nextPartialResult 23 1", "nextPartialResult 23 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f788fb9773eb895a3514086e9594dee14af3bacacbae17dcdeea1ad7b119b701"
+}

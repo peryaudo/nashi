@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/try_min_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the upstream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "TryComparison"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23fdd09666d901aa2ce3cecb6622d16eed0e686c701f9ae9bb0c3291a302145c"
+}

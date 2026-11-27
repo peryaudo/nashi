@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/all_satisfy_subject_two_sinks",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value false", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value false", "finished"]
+    },
+    {
+      "key": "closure calls and comparisons",
+      "kind": "value",
+      "value": ["predicate 2", "predicate 2", "predicate 5", "predicate 5"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "464b506493eb487cb691e2810eade3a410d124b17fe83c0bd44d6c5eeb95edbb"
+}
