@@ -77,7 +77,13 @@ Nashi's target is `<arch>-nashi-linux-gnu`, written `aarch64-nashi-linux-gnu` an
 `x86_64-nashi-linux-gnu`: Linux with glibc and the vendor `nashi`. LLVM and clang know no such
 vendor and treat the triple as the Linux triple it is (ELF, the System V ABI, glibc), so the
 target needs no patch outside `swift` (PROMPT.md §6.2). The compiler's own code tells it from
-plain Linux in one function, `swift::tripleIsNashi`, and what depends on that is one patch each:
+plain Linux in one function, `swift::tripleIsNashi`, and what depends on that is one patch each.
+
+The triples of the target are these, to swiftc (patch 0010): the architecture written
+`aarch64`, `arm64` or `x86_64`; the vendor `nashi`; the OS `linux`, alone or with a version;
+the environment `gnu`, alone. clang, which knows the target by a configuration file it finds
+by the triple (below), takes the same triples but for one kind: an OS version of a single
+component (`linux17`). Write the version with its minor component (`linux17.0`).
 
 | Patch | What holds for the target |
 | --- | --- |
@@ -90,10 +96,12 @@ plain Linux in one function, `swift::tripleIsNashi`, and what depends on that is
 | 0007 | The clang that imports headers compiles for the Objective-C runtime Nashi ships, `-fobjc-runtime=ios-<version>` with the default version of patch 0004, whatever version the triple carries; `-Xcc -fobjc-runtime=` still names another. |
 | 0008 | The driver links `objcrt.o` into every executable and shared library, from `<resource-dir>/nashi/<arch>/` beside `swiftrt.o`, with `-lobjc` behind the inputs, unless `-nostartfiles` is given, and always passes `-z nostart-stop-gc` to the linker. |
 | 0009 | The driver passes `--no-default-config` to the clang that links: its link line is complete, and clang's configuration file for the target (below) would add `objcrt.o` a second time. |
+| 0010 | The target is the triples above and no other: the architecture and the environment are compared as they are written, because clang finds the configuration file of the target by the triple as it is written. |
 
 Every other triple keeps what it had, among them `<arch>-unknown-linux-gnu`,
-`<arch>-unknown-linux17.0-gnu`, `<arch>-nashi-linux-musl` and `<arch>-nashi-linux-android`. The
-vendor is compared as written, in lower case.
+`<arch>-unknown-linux17.0-gnu`, `<arch>-nashi-linux-musl` and `<arch>-nashi-linux-android`,
+and, since patch 0010, `riscv64-nashi-linux-gnu`, `amd64-nashi-linux-gnu` and
+`<arch>-nashi-linux-gnu2.31`. Each part is compared as written, the vendor in lower case.
 
 ### What the target is held to (for ADR-0002)
 
@@ -195,19 +203,23 @@ runtime from `objcrt.o`, an object of the runtime that is linked into the image 
   builds the runtime with the built clang (`ThirdParty/objc4/elf/build`, into
   `$NASHI_TOOLCHAIN_DIR/build/nashi-objc4`) and copies its `lib/objcrt.o` to
   `lib/swift/nashi/<arch>/objcrt.o` of the build tree of swift, from where it goes into the kept
-  copy. A job whose runtime build fails ends with status 1. The object is built for the
+  copy. The runtime build runs as the compiler build does, under `harness/limited` in a
+  session of its own, and is ended with every process of it when the job is told to stop, when
+  the disk runs low, or after 30 minutes; a job whose runtime build fails or is ended so ends
+  with status 1 and keeps nothing. The object is built for the
   architecture of the machine alone, and the port has a messenger for aarch64 alone, so on
   x86_64 no job ends with status 0 until the port has one.
 - **clang** is built unpatched. For it the triple is a Linux triple: alone it emits the
   metadata of the GNU runtime and links no `objcrt.o`. What it needs is a configuration file,
-  `<triple>.cfg` in the directory of its executable, which it reads for `-target <triple>`
-  (also when the triple carries a version). `build` writes one per triple beside the clang of
-  the kept copy:
+  `<triple>.cfg` in the directory of its executable, which it reads for `-target <triple>`:
+  for the triple as it is written and, when the OS carries a version with a minor component,
+  for the triple without the version. `build` writes one per way to write the architecture
+  (`aarch64-`, `arm64-` and `x86_64-nashi-linux-gnu.cfg`) beside the clang of the kept copy:
 
   ```
   -fobjc-runtime=ios-<version>                     # the version of oracle/ORACLE_ENV.json
   $<CFGDIR>/../lib/swift/nashi/<arch>/objcrt.o     # the three `$` lines: at a link only, behind the inputs,
-  $-lobjc                                          # and only for the architecture of the machine
+  $-l:libobjc.so                                   # and only for the architecture of the machine
   $-Wl,-z,nostart-stop-gc
   ```
 
@@ -218,19 +230,37 @@ runtime from `objcrt.o`, an object of the runtime that is linked into the image 
   linker clang takes by default or with lld; the directory of `libobjc.so` is still named with
   `-L`. swiftc finds that clang beside itself and links with it.
 
-What the configuration file cannot do: it has no conditions, so `-nostartfiles` does not take
-`objcrt.o` out of a link by clang (`--no-default-config` does, with the other lines), and a link
-line that names `objcrt.o` itself registers the image twice, which the runtime refuses. The
-triple is matched as written: `arm64-nashi-linux-gnu` has no file. The clang in the build tree
+What the configuration file cannot do. It is found by name: for a triple whose OS version has
+a single component (`aarch64-nashi-linux17-gnu`) clang looks for that name alone, finds no
+file, and compiles for the GNU runtime without a word, while swiftc takes the triple for the
+target, deploying to iOS 17. And it has no conditions, so every link by clang gets the
+three lines. `-nostartfiles` and `-nostdlib` do not take `objcrt.o` out of a link, and a link
+line that names `objcrt.o` itself registers the image twice, which the runtime refuses. A
+relocatable link (`-r`) gets them as well and must not: its output would hold `objcrt.o`, so
+that the image linked from it holds two, and `-lobjc` in such a link is looked for as a static
+library, which on a machine with GCC's Objective-C is the GNU runtime. The file therefore
+names the library by its file, `-l:libobjc.so`, the shared library alone: both linkers refuse a
+shared library in a relocatable link (`attempted static link of dynamic object`), so a
+relocatable link by clang for the target fails and leaves no object, where it would have left
+one that aborts at start. Link relocatable objects
+with `--no-default-config`, which takes the three lines out (and the runtime to compile for,
+which a link does not need); the image is then linked from them as from any object. A link
+with `-static` is refused the same way: the runtime is a shared library. The clang in the build tree
 (`build/nashi/llvm-linux-<arch>/bin/clang`) gets no file: every worktree builds the runtime's
 own library and the programs of `tests/test_objc4.py` with it, with link lines of their own,
 and the build tree is shared.
 
 For ADR-0002: clang gets a configuration file and no patch. A patch to clang's driver could
-honor `-nostartfiles`; it was not chosen because it costs a patched copy and a build tree of
-llvm-project of their own (upstream's build script takes only the directory of `swift` by
-another name, and LLVM is more than half of the build), while the file costs a copy of clang
-and lld in each kept copy (0.3 GiB) and one patch of five lines to swiftc's driver (0009).
+honor `-nostartfiles`, `-nostdlib` and `-r` and know the target by the same rule as swiftc,
+an OS version of one component included; it
+was not chosen because it costs a patched copy and a build tree of llvm-project of their own
+(upstream's build script takes only the directory of `swift` by another name, and LLVM is more
+than half of the build), while the file costs a copy of clang and lld in each kept copy
+(0.3 GiB) and two patches to swiftc (0009, five lines in its driver, and 0010, which narrows
+the target to the names a file exists for). The three link flags and the one kind of triple
+above are the open cost of the file: `-nostartfiles` and `-nostdlib` still link `objcrt.o`,
+`-r` is refused where it should link without it, and the one kind of triple is plain Linux to
+clang, until clang's driver is patched.
 
 `tests/test_objc_metadata.py` holds both compilers to this: the sections and class symbols of an
 object file of each, for both architectures; the runtime clang plans to compile for, by triple;
@@ -238,7 +268,10 @@ the link line of each driver; a program of classes of both compilers that are fo
 `objc_getClass` before `main`; a program compiled and linked by clang for the target alone, with
 the default linker and with lld collecting sections, and the same link without the
 configuration file, which registers nothing; and swiftc's driver linking with the clang beside
-it and no `-use-ld`. The test fails, and says to run `toolchain/build`, on a record that names
+it and no `-use-ld`. It gives a list of triples of the target and of others to both compilers
+and holds them to the same answer, states the one kind on which they differ, has a relocatable
+link by clang for the target refused by both linkers, and links a program from a relocatable
+object made with `--no-default-config`. The test fails, and says to run `toolchain/build`, on a record that names
 no clang.
 
 ## The patch series
@@ -260,6 +293,10 @@ git format-patch --zero-commit --no-signature --full-index --no-stat -o <out> $(
 ```
 
 and replace the files of `patches/swift/` with those of `<out>`. Then run `toolchain/build`.
+When the series grows from 9 to 10 patches or the like, the tag of every subject grows
+(`[PATCH 09/10]`), and git may fold a long subject at another word than before. Keep such a
+subject folded as it was, with the new tag: a tree whose series is behind knows the compiler
+by the bytes of each patch with only the tag changed (`renumbered` in `build`).
 
 At every start `build` compares the series with the record in the copy
 (`swift-nashi/.git/nashi-series.json`: the pinned commit, the name and SHA-256 of every patch,
