@@ -11,10 +11,10 @@ nothing is quoted. "Unspecified" marks what the pages do not say; each such item
 probe that asks the oracle. Probe names are relative to `conformance/probes/Combine/Filtering/`;
 holdout probes are counted but never named here (RULEBOOK R56).
 
-The oracle has run: every probe of the area has a golden, and every declaration under
-`Sources/Combine/` that this unit adds traps with `nashiUnimplemented`. The items below do not state
-their answers yet; the goldens hold them. Two questions ended the simulator's process and so have no
-golden; they are under "Not probed" with what the oracle run showed.
+The oracle has run: every probe of the area has a golden. Two questions ended the simulator's
+process and so have no golden; they are under "Not probed" with what the oracle run showed. The
+answer to each Unspecified item is stated under "Answers from the oracle run", with the public
+probe whose golden shows it; the implementation under `Sources/Combine/` follows those answers.
 
 ## Sources
 
@@ -1086,6 +1086,112 @@ open, and so is the whole behavior of the overloads whose pages have no text.
   gives, when it is called for an element both keep, one the second drops, and one the first drops:
   `fusion_try_compact_map_compact_map_stored`.
 
+## Answers from the oracle run
+
+Each answer names the public probe whose golden shows it. `<op>` stands for the probe prefix of
+an operator: `filter`, `compact_map` (the stateless pair); `try_filter`, `try_compact_map`,
+`remove_duplicates`, `remove_duplicates_by`, `try_remove_duplicates` (the stateful ones);
+`replace_empty`, `replace_error`.
+
+`filter` and `compactMap`
+- Subscribe an object of their own to the upstream, not a `Subscription`, whose text and
+  playground description are `Filter` and `CompactMap`, with a mirror without children or display
+  style (`<op>_inner_identity`, `<op>_inner_describable`, `<op>_inner_mirror`,
+  `<op>_inner_playground`).
+- Hand the upstream's subscription to the downstream unchanged (`<op>_subscription_identity`,
+  `<op>_subscription_describable`, `<op>_subscription_mirror`, `<op>_subscription_playground`),
+  so every request and both cancels and a request after them reach the upstream
+  (`<op>_demand_in_steps`, `<op>_cancel_twice`), and a second subscription is passed on to the
+  subscriber (`<op>_second_subscription`).
+- Run the closure for each element, the first one included, then deliver what it keeps and hand
+  the subscriber's returned demand back unchanged (`<op>_values`, `<op>_returned_demand`); for an
+  element dropped hand back a demand of one, whatever the subscriber returned before or requested
+  (`<op>_dropped_demand`, `<op>_all_dropped`, `<op>_dropped_without_demand`).
+- Deliver elements sent without demand (`<op>_value_without_demand`), elements sent before the
+  upstream handed over a subscription (`<op>_late_subscription`), and every element and
+  completion after a completion, a failure, or a cancel (`<op>_after_completion`,
+  `<op>_upstream_failure`, `<op>_cancel`).
+- A `compactMap` closure whose result type is itself optional delivers a value holding nil as an
+  element (`compact_map_optional_of_optional`).
+
+`tryFilter`, `tryCompactMap`, `removeDuplicates()`, `removeDuplicates(by:)`, `tryRemoveDuplicates(by:)`
+- Subscribe an object of their own to the upstream that is also the subscription the downstream
+  receives; its text and playground description are `TryFilter`, `TryCompactMap`,
+  `RemoveDuplicates` (both forms), and `TryRemoveDuplicates`; its mirror has no display style and
+  the children `downstream` (the `try` forms of filter and compactMap) or `downstream`, `last`
+  (the three removeDuplicates forms) (`<op>_inner_*`, `<op>_subscription_*`).
+- Pass every request on as made (`<op>_demand_in_steps`) and the first cancel only; a second
+  cancel and a request after a cancel reach nothing (`<op>_cancel_twice`). Cancel a second
+  subscription the upstream hands over (`<op>_second_subscription`).
+- Hand the subscriber nothing before the upstream hands over a subscription
+  (`<op>_late_subscription`).
+- Run the closure for each element (for removeDuplicates from the second one on, with the element
+  published last as the first argument and the new one as the second), then deliver what passes
+  and hand the subscriber's returned demand back unchanged; for an element dropped hand back a
+  demand of one (`<op>_values`, `<op>_no_throw`, `<op>_returned_demand`, `<op>_dropped_demand`,
+  `<op>_all_dropped`, `<op>_dropped_without_demand`); deliver elements sent without demand
+  (`<op>_value_without_demand`). `removeDuplicates()` hands `==` the element published last as
+  the left operand (`remove_duplicates_returning_element`,
+  `prop_RemoveDuplicates_predicate_equatable`). All three removeDuplicates forms compare with the
+  element published last, not the one received last
+  (`remove_duplicates_compares_with_last_published`,
+  `remove_duplicates_by_compares_with_last_published`,
+  `try_remove_duplicates_compares_with_last_published`).
+- When the closure throws: cancel the upstream, then fail the subscriber with the error, and hand
+  back a demand of zero (`<op>_values` of the `try` forms, `<op>_throws_then_request`); pass an
+  upstream failure on as the same error (`<op>_upstream_error_identity`).
+- After a completion, a throw, or a cancel, pass nothing on: an element is dropped with a demand of
+  zero handed back, and a completion is dropped (`<op>_after_completion`, `<op>_upstream_failure`,
+  `<op>_cancel`).
+- Each subscriber has its own element published last (`<op>_memory_per_subscriber`).
+
+`replaceEmpty(with:)`
+- Is the subscription its subscriber receives, with the text and playground description
+  `ReplaceEmpty` and a mirror without children (`replace_empty_inner_*`,
+  `replace_empty_subscription_*`).
+- After its subscriber received the subscription, asks the upstream for an unlimited demand of its
+  own, and passes every request of the subscriber on as well (`replace_empty_values`,
+  `replace_empty_demand_in_steps`, `replace_empty_value_without_demand`); so over a sequence
+  publisher every element arrives whatever the subscriber requested
+  (`replace_empty_sequence_demand`). Hands back the subscriber's returned demand
+  (`replace_empty_returned_demand`).
+- Drops an element sent before the upstream handed over a subscription, handing back zero
+  (`replace_empty_late_subscription`).
+- When the upstream finishes without an element: delivers the replacement and the end at once if
+  the subscriber has requested anything (`replace_empty_empty`), otherwise at each later request,
+  again for every request, without passing the request upstream
+  (`replace_empty_end_without_demand`, `replace_empty_empty_then_demand_in_steps`). A failure
+  without elements is passed on without the replacement (`replace_empty_failure_without_elements`).
+- After a completion or a cancel passes nothing on, the replacement included; cancels once and
+  passes no request after a cancel (`replace_empty_after_completion`,
+  `replace_empty_cancel_then_end`, `replace_empty_cancel`, `replace_empty_cancel_twice`); cancels a
+  second subscription (`replace_empty_second_subscription`).
+
+`replaceError(with:)`
+- Is the subscription its subscriber receives, with the text and playground description
+  `ReplaceError` and a mirror without children (`replace_error_inner_*`,
+  `replace_error_subscription_*`).
+- Passes requests on as made (`replace_error_demand_in_steps`) and hands back the subscriber's
+  returned demand (`replace_error_returned_demand`); drops an element sent before the upstream
+  handed over a subscription (`replace_error_late_subscription`).
+- When the upstream fails: delivers the replacement and a normal end at once while the subscriber
+  has demand outstanding (`replace_error_failure_without_elements`, `replace_error_upstream_failure`),
+  otherwise at its next request, which is not passed upstream (`replace_error_end_without_demand`,
+  `replace_error_failure_demand_used_up`). Cancels nothing upstream on a failure.
+- After a completion or a cancel passes nothing on, the replacement included; cancels once
+  (`replace_error_after_completion`, `replace_error_cancel_then_end`, `replace_error_cancel`,
+  `replace_error_cancel_twice`); cancels a second subscription
+  (`replace_error_second_subscription`).
+
+All operators
+- Run no closure and subscribe to nothing before a subscriber arrives, and hold the upstream and
+  the closure or element given (`<op>_stored`, `*_init_boundary`); run the closure once per
+  subscriber for each element of a subject (`<op>_subject_two_sinks`); keep the subscriber after a
+  completion and after a cancel (`<op>_releases_on_finish`, `<op>_releases_on_cancel`).
+- The overloads of `Filter`, `TryFilter`, `CompactMap`, and `TryCompactMap` return one publisher
+  over the same upstream whose closure runs the first closure and then, only for what it kept, the
+  second (`fusion_*`).
+
 ## Compile probes
 
 One per entry of `api-docs`, named there under `compileProbe`; the conformance, the aliases, and
@@ -1159,3 +1265,7 @@ together with these that record documented statements only:
   referred to.
 - The exact text an error thrown by a closure has inside the failure when it is not the probe's own
   enumeration.
+- What `replaceError(with:)` delivers for a second request after an upstream that failed while the
+  subscriber had no demand. The implementation delivers the replacement and the end once, at the
+  first request. Inputs that would settle it: the logging publisher, a subscriber that requests
+  nothing, a failure, then two requests.
