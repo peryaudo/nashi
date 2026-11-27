@@ -1,0 +1,98 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nashi <nashi@example.invalid>
+Date: Fri, 27 Nov 2026 12:00:00 -0800
+Subject: [PATCH 15/16] Runtime: declare what the runtime names of Foundation
+ for the Nashi target
+
+The runtime's Objective-C sources include Foundation and CoreFoundation
+for a few types, and look every class and function of them up at run
+time. No header of either exists for the Nashi target, and none of
+Apple's may be used. Declare those types in a directory of their own,
+which the build of the standard library for the target puts on the
+search path of the runtime's sources alone.
+
+diff --git a/stdlib/include/nashi/CoreFoundation/CFBase.h b/stdlib/include/nashi/CoreFoundation/CFBase.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..e851d064187d605128c70bfaf2e2fc906b0914b4
+--- /dev/null
++++ b/stdlib/include/nashi/CoreFoundation/CFBase.h
+@@ -0,0 +1,19 @@
++// SPDX-License-Identifier: Apache-2.0
++//
++// The types of CoreFoundation that the Swift runtime names when it is built
++// with Objective-C interop for the Nashi target, declared from the
++// documentation of CoreFoundation
++// (developer.apple.com/documentation/corefoundation). The runtime calls no
++// function of CoreFoundation by name: it looks each one up at run time.
++
++#ifndef NASHI_COREFOUNDATION_CFBASE_H
++#define NASHI_COREFOUNDATION_CFBASE_H
++
++typedef signed long CFIndex;
++typedef unsigned long CFHashCode;
++typedef unsigned long CFTypeID;
++typedef const void *CFTypeRef;
++typedef const struct NashiCFString *CFStringRef;
++typedef const struct NashiCFDictionary *CFDictionaryRef;
++
++#endif
+diff --git a/stdlib/include/nashi/CoreFoundation/CoreFoundation.h b/stdlib/include/nashi/CoreFoundation/CoreFoundation.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..84a58669ecce090e1220660fa1d11067948768a0
+--- /dev/null
++++ b/stdlib/include/nashi/CoreFoundation/CoreFoundation.h
+@@ -0,0 +1,11 @@
++// SPDX-License-Identifier: Apache-2.0
++//
++// See CFBase.h, which holds everything the Swift runtime names of
++// CoreFoundation.
++
++#ifndef NASHI_COREFOUNDATION_COREFOUNDATION_H
++#define NASHI_COREFOUNDATION_COREFOUNDATION_H
++
++#include <CoreFoundation/CFBase.h>
++
++#endif
+diff --git a/stdlib/include/nashi/Foundation/Foundation.h b/stdlib/include/nashi/Foundation/Foundation.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..74a7144c1e8762e2aca7fa95f04b325ca9dec6dd
+--- /dev/null
++++ b/stdlib/include/nashi/Foundation/Foundation.h
+@@ -0,0 +1,37 @@
++// SPDX-License-Identifier: Apache-2.0
++//
++// What the Swift runtime names of Foundation when it is built with
++// Objective-C interop for the Nashi target, declared from the documentation
++// of Foundation (developer.apple.com/documentation/foundation). The runtime
++// links to none of these classes: it looks each one up by name at run time,
++// so that it loads and runs in a process without Foundation.
++
++#ifndef NASHI_FOUNDATION_FOUNDATION_H
++#define NASHI_FOUNDATION_FOUNDATION_H
++
++#include <CoreFoundation/CoreFoundation.h>
++#include <objc/NSObjCRuntime.h>
++#include <objc/NSObject.h>
++
++#if __OBJC__
++
++typedef struct _NSZone NSZone;
++
++@class NSCoder;
++@class NSError;
++
++@protocol NSCopying
++- (id)copyWithZone:(NSZone *)zone;
++@end
++
++@interface NSString : NSObject <NSCopying>
++@property(readonly, copy) NSString *decomposedStringWithCanonicalMapping;
++@end
++
++@interface NSDictionary : NSObject <NSCopying>
+++ (instancetype)dictionary;
++@end
++
++#endif
++
++#endif

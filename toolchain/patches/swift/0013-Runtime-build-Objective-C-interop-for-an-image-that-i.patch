@@ -1,0 +1,124 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nashi <nashi@example.invalid>
+Date: Fri, 27 Nov 2026 12:00:00 -0800
+Subject: [PATCH 13/16] Runtime: build Objective-C interop for an image that
+ is not Mach-O
+
+The runtime's Objective-C interop is written for Apple's platforms. For
+the Nashi target it is built for ELF and glibc against a port of the
+Objective-C runtime, where four things do not hold:
+
+- the bit that marks a class as Swift's is taken to be 1 off Apple's
+  platforms, while the compiler sets 2 wherever interop is on and the
+  Objective-C runtime reads 2 as the stable ABI: take 2 with interop;
+- class_getImageName is hooked through the Objective-C runtime, and the
+  fallback that patches Mach-O images of an OS without the hook cannot
+  be compiled: leave it to Mach-O;
+- there are no malloc zones, so -[SwiftObject zone] has none to give;
+- FoundationHelpers.mm uses assert without its header, which Apple's
+  headers bring along.
+
+diff --git a/include/swift/Runtime/Config.h b/include/swift/Runtime/Config.h
+index caa4e9e681ba337faba28804d8a3be7791a4f8a7..5641e065a48ff37ffdd9dca17cf62140a36d4f38 100644
+--- a/include/swift/Runtime/Config.h
++++ b/include/swift/Runtime/Config.h
+@@ -151,8 +151,10 @@
+ extern uintptr_t __COMPATIBILITY_LIBRARIES_CANNOT_CHECK_THE_IS_SWIFT_BIT_DIRECTLY__;
+ #  define SWIFT_CLASS_IS_SWIFT_MASK __COMPATIBILITY_LIBRARIES_CANNOT_CHECK_THE_IS_SWIFT_BIT_DIRECTLY__
+ 
+-// Apple platforms always use 2
+-# elif defined(__APPLE__)
++// Apple platforms always use 2, and so does every other platform with
++// Objective-C interop: it is the bit the compiler sets there, and the one the
++// Objective-C runtime reads as a class of the stable Swift ABI.
++# elif defined(__APPLE__) || SWIFT_OBJC_INTEROP
+ #  define SWIFT_CLASS_IS_SWIFT_MASK 2ULL
+ 
+ // Non-Apple platforms always use 1.
+diff --git a/stdlib/public/runtime/ObjCRuntimeGetImageNameFromClass.mm b/stdlib/public/runtime/ObjCRuntimeGetImageNameFromClass.mm
+index 4503f918626ec69f080f896dcee763d7153563c1..ae22308aafffc33189b2732f9ba2f09dc7bc3f3f 100644
+--- a/stdlib/public/runtime/ObjCRuntimeGetImageNameFromClass.mm
++++ b/stdlib/public/runtime/ObjCRuntimeGetImageNameFromClass.mm
+@@ -106,6 +106,11 @@ replacementGetImageNameFromClass(Class _Nonnull objcClass,
+   return defaultGetImageNameFromClass(objcClass, outImageName);
+ }
+ 
++// The machinery below serves Apple's OSs of before 2018, whose Objective-C
++// runtime has no hook: it patches Mach-O images. Every other Objective-C
++// runtime Swift is built for has the hook.
++#if defined(__MACH__)
++
+ /***************************************************************************/
+ /* Function patching machinery *********************************************/
+ /***************************************************************************/
+@@ -345,6 +350,8 @@ static void patchGetImageNameInImage(const struct mach_header *mh,
+ #endif
+ }
+ 
++#endif // defined(__MACH__)
++
+ /***************************************************************************/
+ /* Installing the hook *****************************************************/
+ /***************************************************************************/
+@@ -352,6 +359,10 @@ static void patchGetImageNameInImage(const struct mach_header *mh,
+ void swift::setUpObjCRuntimeGetImageNameFromClass() {
+   assert(defaultGetImageNameFromClass == nullptr && "already set up");
+ 
++#if !defined(__MACH__)
++  objc_setHook_getImageName(replacementGetImageNameFromClass,
++                            &defaultGetImageNameFromClass);
++#else
+ #pragma clang diagnostic push
+ #pragma clang diagnostic ignored "-Wunguarded-availability"
+   // If we're on a newer OS, install the customized class_getImageName through
+@@ -379,6 +390,7 @@ void swift::setUpObjCRuntimeGetImageNameFromClass() {
+ 
+     _dyld_register_func_for_add_image(&patchGetImageNameInImage);
+   }
++#endif // !defined(__MACH__)
+ }
+ 
+ #endif // SWIFT_OBJC_INTEROP
+diff --git a/stdlib/public/runtime/SwiftObject.mm b/stdlib/public/runtime/SwiftObject.mm
+index 052914adc07e694f1c32bc61b0f27281e2b36f32..f212034343381a120dd136ad8643edce7ec4f4b3 100644
+--- a/stdlib/public/runtime/SwiftObject.mm
++++ b/stdlib/public/runtime/SwiftObject.mm
+@@ -60,8 +60,10 @@
+ #if SWIFT_OBJC_INTEROP
+ # import <CoreFoundation/CFBase.h> // for CFTypeID
+ # import <Foundation/Foundation.h>
+-# include <malloc/malloc.h>
+-# include <dispatch/dispatch.h>
++# if defined(__APPLE__)
++#  include <malloc/malloc.h>
++#  include <dispatch/dispatch.h>
++# endif
+ #endif
+ 
+ using namespace swift;
+@@ -263,8 +265,13 @@ static id _getClassDescription(Class cls) {
+ }
+ 
+ - (struct _NSZone *)zone {
++#if defined(__APPLE__)
+   auto zone = malloc_zone_from_ptr(self);
+   return (struct _NSZone *)(zone ? zone : malloc_default_zone());
++#else
++  // The allocator has no zones.
++  return nullptr;
++#endif
+ }
+ 
+ - (void)doesNotRecognizeSelector: (SEL) sel {
+diff --git a/stdlib/public/stubs/FoundationHelpers.mm b/stdlib/public/stubs/FoundationHelpers.mm
+index 0443eddbfbbb462f2bd60cdf2c1a0c20573914d1..3406bdfaeaff9361a8e30a8d6529a8e9be483a73 100644
+--- a/stdlib/public/stubs/FoundationHelpers.mm
++++ b/stdlib/public/stubs/FoundationHelpers.mm
+@@ -23,6 +23,7 @@
+ #include "swift/shims/CoreFoundationShims.h"
+ #import <objc/runtime.h>
+ #include "swift/Runtime/Once.h"
++#include <cassert>
+ #include <dlfcn.h>
+ 
+ typedef enum {

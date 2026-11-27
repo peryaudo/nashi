@@ -14,10 +14,15 @@ the Objective-C runtime is built by a stand-in as well (OBJC4 below, named with 
 records how it was called, waits while a gate file is there, and leaves an `objcrt.o`. Nothing
 here touches the real checkout or the real build tree.
 
+The standard library of the target is built by `cmake` and `ninja` of PATH, which here are one
+stand-in (STDLIB below): it records how it was called, and as ninja it waits while a gate file
+is there and leaves the files of a standard library. The stand-in `swiftc` records its calls.
+
 `make check` runs this file, and with it the tests of test_target.py, which try the compiler
 that the real build left, of test_objc4.py, which build the Objective-C runtime of
-ThirdParty/objc4 with the clang of that build and run programs against it, and of
-test_objc_metadata.py, which hold both compilers to the Objective-C metadata that runtime reads.
+ThirdParty/objc4 with the clang of that build and run programs against it, of
+test_objc_metadata.py, which hold both compilers to the Objective-C metadata that runtime reads,
+and of test_stdlib.py, which build and run programs against the standard library of the target.
 """
 import hashlib
 import importlib.machinery
@@ -93,12 +98,16 @@ if os.path.lexists(named):
 swiftc = os.path.join(home, "bin", "swift-frontend") if layout else named
 if kind != "none":
     os.makedirs(os.path.dirname(swiftc), exist_ok=True)
-    program = {"good": "echo '%s'" % plan["hello"], "kept-fails": "echo '%s'" % plan["hello"], "wrong": "echo 'hello, world'", "silent": "true",
+    program = {"good": "echo '%s'" % plan["hello"], "kept-fails": "echo '%s'" % plan["hello"], "target-fails": "echo '%s'" % plan["hello"],
+               "wrong": "echo 'hello, world'", "silent": "true",
                "crashes": "echo '%s'; exit 3" % plan["hello"]}.get(kind, "true")
     with open(swiftc, "w") as f:
         f.write("#!/bin/sh\n# mark %s\n" % plan.get("mark", ""))
         if kind == "kept-fails":
             f.write('case "$0" in */nashi-kept/*) echo "standin swiftc: error in the copy" >&2; exit 1 ;; esac\n')
+        f.write('echo "$0 $*" >> "$STANDIN_DIR/swiftc-calls"\n')
+        if kind == "target-fails":
+            f.write('case " $* " in *" -target "*) echo "standin swiftc: error for the target" >&2; exit 1 ;; esac\n')
         if kind == "fails":
             f.write("echo 'standin swiftc: error' >&2\nexit 1\n")
         else:
@@ -123,6 +132,14 @@ if kind != "none":
             if os.path.lexists(link):
                 os.unlink(link)
             os.symlink(target, link)
+# The Blocks runtime, built for the host beside its standard library.
+blocks = os.path.join(home, "lib", "swift", "linux", os.uname().machine, "libBlocksRuntime.so")
+if os.path.lexists(blocks):
+    os.unlink(blocks)
+if plan.get("blocks", "good") != "none":
+    os.makedirs(os.path.dirname(blocks), exist_ok=True)
+    with open(blocks, "w") as f:
+        f.write("blocks %s\n" % plan.get("mark", ""))
 # LLVM as upstream leaves it: clang and lld are each one file under several names.
 llvm = os.path.join(tree, "llvm-linux-" + os.uname().machine)
 os.makedirs(os.path.join(llvm, "bin"), exist_ok=True)
@@ -188,6 +205,69 @@ if kind == "directory":
 elif kind != "none":
     with open(target, "w") as f:
         f.write("" if kind == "empty" else "objcrt %s\n" % plan.get("mark", ""))
+for name in ("libobjc.so", "libobjc.so.A"):
+    if os.path.lexists(os.path.join(lib, name)):
+        os.unlink(os.path.join(lib, name))
+if plan.get("libobjc", "good") != "none":  # as the real build leaves it: the library under its soname, and a link
+    with open(os.path.join(lib, "libobjc.so.A"), "w") as f:
+        f.write("libobjc %s\n" % plan.get("mark", ""))
+    os.symlink("libobjc.so.A", os.path.join(lib, "libobjc.so"))
+'''
+
+# cmake and ninja on PATH: the two steps that build the standard library of the target. Each
+# records how it was called; ninja waits while a gate file is there and leaves the library.
+STDLIB = r'''#!/usr/bin/env python3
+import json, os, signal, subprocess, sys, time
+d = os.environ["STANDIN_DIR"]
+with open(os.path.join(d, "plan.json")) as f:
+    plan = json.load(f)
+argv, name = sys.argv[1:], os.path.basename(sys.argv[0])
+limits = {}
+with open("/proc/self/cgroup") as f:
+    group = f.read().strip().split("::", 1)[-1]
+for limit in ("memory.max", "cpu.max"):
+    try:
+        with open("/sys/fs/cgroup" + group + "/" + limit) as f:
+            limits[limit] = f.read().strip()
+    except OSError:
+        limits[limit] = None
+child = subprocess.Popen(["sleep", "300"]).pid if plan.get("stdlib-child") == name else None
+with open("nashi-build.lock") as f:
+    job = int(f.read())
+with open(os.path.join(d, "stdlib-calls.jsonl"), "a") as f:
+    f.write(json.dumps({"name": name, "argv": argv, "cwd": os.getcwd(), "pid": os.getpid(), "child": child, "session": os.getsid(0),
+                        "job-session": os.getsid(job), "limits": limits,
+                        "bytecode": os.environ.get("PYTHONDONTWRITEBYTECODE")}) + "\n")
+kind = plan.get("stdlib", "good")
+print("standin %s: %s" % (name, kind), flush=True)
+if kind == name + "-fails":
+    sys.exit(1)
+if name == "cmake":
+    tree = argv[argv.index("-B") + 1]
+    os.makedirs(tree, exist_ok=True)
+    with open(os.path.join(tree, "CMakeCache.txt"), "w") as f:
+        f.write("CMAKE_HOME_DIRECTORY:INTERNAL=%s\n" % argv[argv.index("-S") + 1])
+    sys.exit(0)
+if os.path.exists(os.path.join(d, "stdlib-gate")):
+    open(os.path.join(d, "stdlib-waiting"), "w").close()
+    while os.path.exists(os.path.join(d, "stdlib-gate")):
+        time.sleep(0.02)
+if kind == "stops-the-job":
+    os.kill(job, signal.SIGTERM)
+home = os.path.join(argv[argv.index("-C") + 1], "lib", "swift", "nashi")
+arch, triple = os.uname().machine, os.uname().machine + "-nashi-linux-gnu"
+files = ["Swift.swiftmodule/%s.swiftmodule" % triple, "SwiftOnoneSupport.swiftmodule/%s.swiftmodule" % triple, "libswiftCore.so",
+         "libswiftSwiftOnoneSupport.so", arch + "/libswiftCore.so", arch + "/libswiftSwiftOnoneSupport.so", arch + "/swiftrt.o"]
+files += plan.get("stdlib-more", [])
+for index, file in enumerate(files):
+    path = os.path.join(home, file)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    if os.path.lexists(path):
+        os.unlink(path)
+    if kind == "lacks-%d" % index:
+        continue
+    with open(path, "w") as f:
+        f.write("" if kind == "empty-%d" % index else "%s %s\n" % (file, plan.get("mark", "")))
 '''
 
 FAKE_DF = r'''#!/bin/sh
@@ -251,6 +331,7 @@ TOOL_MODULE = load_tool()
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import test_objc4  # noqa: E402
 import test_objc_metadata  # noqa: E402
+import test_stdlib  # noqa: E402
 import test_target  # noqa: E402
 TREE_BYTES = TOOL_MODULE.TREE_BYTES
 
@@ -330,8 +411,8 @@ class Case(unittest.TestCase):
         os.unlink(os.path.join(cls.template, ".nashi-fetch.lock"))
         cls.bin = os.path.join(cls.base, "bin")
         os.mkdir(cls.bin)
-        for name, text in (("df", FAKE_DF), ("du", FAKE_DU), ("clang", FAKE_CLANG)) + tuple(
-                (tool, "#!/bin/sh\nexit 0\n") for tool in ("cmake", "ninja", "clang++", "swiftc")):
+        for name, text in (("df", FAKE_DF), ("du", FAKE_DU), ("clang", FAKE_CLANG), ("cmake", STDLIB), ("ninja", STDLIB)) + tuple(
+                (tool, "#!/bin/sh\nexit 0\n") for tool in ("clang++", "swiftc")):
             with open(os.path.join(cls.bin, name), "w") as f:
                 f.write(text)
             os.chmod(os.path.join(cls.bin, name), 0o755)
@@ -402,7 +483,7 @@ class Case(unittest.TestCase):
         self.addCleanup(self.reap)
 
     def reap(self):
-        for call in self.calls() + self.calls("runtime-calls.jsonl"):
+        for call in self.calls() + self.calls("runtime-calls.jsonl") + self.calls("stdlib-calls.jsonl"):
             self.pids += [call["pid"]] + ([call["child"]] if call["child"] else [])
         for pid in self.pids:
             try:
@@ -510,7 +591,7 @@ class Building(Case):
         status, text = self.run_to_end(steps=2)
         self.assertEqual(status, 0, text)
         compiler = os.path.join(self.build, "nashi", "swift-linux-" + platform.machine(), "bin", "swiftc")
-        self.assertEqual(text, "built %s; the hello-world ran" % compiler)
+        self.assertEqual(text, "built %s; the hello-world ran, and ran for %s-nashi-linux-gnu" % (compiler, platform.machine()))
         lines = self.log_lines()
         self.assertRegex(lines[0], r"\Atoolchain/build: start [0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]{8}Z pid [0-9]+ jobs [0-9]+: "
                          + re.escape(os.path.join(self.root, "swift-nashi", "utils", "build-script")) + " ")
@@ -771,6 +852,10 @@ class Disk(Case):
     def test_the_estimate_covers_the_tree_with_two_kept_copies_that_hold_the_clang_of_the_target(self):
         self.assertGreaterEqual(TREE_BYTES, 7918170112 + 2 * 812150784)  # toolchain/README.md, "Measured"
 
+    def test_the_estimate_covers_the_tree_with_the_standard_library_of_the_target(self):
+        # Measured after the first job that built it: the trees, two kept copies, the build of the library.
+        self.assertGreaterEqual(TREE_BYTES, 9767489536)
+
     def test_what_the_build_tree_already_holds_is_not_counted_twice(self):
         size = 1000 * GIB
         os.mkdir(self.build)
@@ -857,7 +942,7 @@ class Disk(Case):
         self.assertEqual(code, 1, line)
         status, size, text = self.exit_line()
         self.assertEqual((status, size), (3, "unknown"))
-        self.assertIn("the hello-world ran; cannot measure the build tree", text)
+        self.assertIn("the hello-world ran, and ran for %s-nashi-linux-gnu; cannot measure the build tree" % platform.machine(), text)
 
 
 class Refusals(Case):
@@ -1471,10 +1556,11 @@ class Patches(Case):
         self.assertEqual(self.run_to_end(mark="a")[0], 0)
         first = self.built_record()
         self.assertEqual(first, {"schema": 1, "sources": {"swift": self.record()}, "compiler": self.tree_swiftc(),
-                                 "kept": self.kept(1), "clang": self.clang_of(1)})
+                                 "kept": self.kept(1), "clang": self.clang_of(1), "stdlib": self.stdlib_of(1)})
         self.assertEqual(self.mark(self.kept(1)), "# mark a")
         self.assertEqual(self.to_try(), (self.kept(1), None))
-        for plan in ({"exit": 3}, {"swiftc": "fails"}, {"swiftc": "wrong"}, {"swiftc": "none"}, {"swiftc": "kept-fails"}):
+        for plan in ({"exit": 3}, {"swiftc": "fails"}, {"swiftc": "wrong"}, {"swiftc": "none"}, {"swiftc": "kept-fails"},
+                     {"swiftc": "target-fails"}, {"stdlib": "ninja-fails"}):
             with self.subTest(plan=plan):
                 self.assertEqual(self.run_to_end(mark="b", **plan)[0], 1)
                 self.assertEqual(self.built_record(), first, "a failed job changed the record of the last good build")
@@ -1805,7 +1891,15 @@ class Patches(Case):
                                  "bin/x86_64-nashi-linux-gnu.cfg": "file",
                                  "lib/clang": "directory", "lib/clang/21": "directory", "lib/clang/21/include": "directory",
                                  "lib/clang/21/include/stdarg.h": "file", "lib/swift/nashi": "directory",
-                                 "lib/swift/nashi/" + machine: "directory", "lib/swift/nashi/%s/objcrt.o" % machine: "file"})
+                                 "lib/swift/nashi/" + machine: "directory", "lib/swift/nashi/%s/objcrt.o" % machine: "file",
+                                 # The standard library of the target, with the libraries it loads beside it,
+                                 # and the Blocks runtime where the build script left it for the host.
+                                 **{"lib/swift/nashi/" + name: "file" for name in self.stdlib_names()},
+                                 "lib/swift/nashi/Swift.swiftmodule": "directory",
+                                 "lib/swift/nashi/SwiftOnoneSupport.swiftmodule": "directory",
+                                 "lib/swift/nashi/libobjc.so": "file", "lib/swift/nashi/%s/libobjc.so" % machine: "file",
+                                 "lib/swift/linux": "directory", "lib/swift/linux/" + machine: "directory",
+                                 "lib/swift/linux/%s/libBlocksRuntime.so" % machine: "file"})
         self.assertTrue(os.access(os.path.join(copy, "bin", "swift-frontend"), os.X_OK))
         self.assertTrue(os.path.islink(os.path.join(tree, "lib", "swift", "clang")))
         # A later job changes the tree, and what its links point to, and the copy is as it was.
@@ -1852,6 +1946,262 @@ class Patches(Case):
         with open(os.path.join(*parts)) as f:
             return f.read()
 
+    # The standard library of the target: a second configuration of the copy, built by cmake and ninja.
+
+    def stdlib_of(self, number):
+        return os.path.join(self.build, "nashi-kept", str(number), "lib", "swift", "nashi")
+
+    def stdlib_names(self):
+        """The files a job installs below lib/swift/nashi beside objcrt.o, but for the links."""
+        machine = platform.machine()
+        return (TOOL_MODULE.stdlib_files(machine) + ["libobjc.so.A", machine + "/libobjc.so.A"]
+                + ["libBlocksRuntime.so", machine + "/libBlocksRuntime.so"])
+
+    def tree_stdlib(self):
+        return os.path.join(self.build, "nashi", "swift-linux-" + platform.machine(), "lib", "swift", "nashi")
+
+    def test_a_job_builds_the_standard_library_of_the_target_with_the_built_compilers_and_installs_it(self):
+        self.assertEqual(self.run_to_end("--jobs", "1", mark="a")[0], 0)
+        machine, swift = platform.machine(), os.path.join(self.build, "nashi", "swift-linux-" + platform.machine())
+        cmake, ninja = self.calls("stdlib-calls.jsonl")
+        self.assertEqual((cmake["name"], ninja["name"], cmake["cwd"], ninja["cwd"]), ("cmake", "ninja", self.build, self.build))
+        tree = os.path.join(self.build, "nashi-stdlib")
+        self.assertEqual(cmake["argv"][:6], ["-G", "Ninja", "-S", self.copy, "-B", tree])
+        options = dict(arg[2:].split("=", 1) for arg in cmake["argv"][6:])
+        self.assertEqual(len(options), len(cmake["argv"]) - 6, "an option is given twice, or is no -D option")
+        runtime, version = os.path.join(self.build, "nashi-objc4"), TOOL_MODULE.ios_version()
+        for name, value in (
+                ("SWIFT_SDK_LINUX_IS_NASHI", "TRUE"), ("SWIFT_STDLIB_ENABLE_OBJC_INTEROP", "TRUE"), ("SWIFT_SDKS", "LINUX"),
+                ("SWIFT_HOST_VARIANT_ARCH", machine), ("SWIFT_INCLUDE_TOOLS", "FALSE"), ("SWIFT_BUILD_DYNAMIC_STDLIB", "TRUE"),
+                ("SWIFT_STDLIB_ASSERTIONS", "FALSE"), ("SWIFT_STDLIB_BUILD_TYPE", "Release"), ("SWIFT_USE_LINKER", "lld"),
+                ("SWIFT_NATIVE_SWIFT_TOOLS_PATH", os.path.join(swift, "bin")),
+                ("SWIFT_NATIVE_CLANG_TOOLS_PATH", os.path.join(self.llvm(), "bin")),
+                ("SWIFT_BUILD_RUNTIME_WITH_HOST_COMPILER", "FALSE"),
+                ("LLVM_DIR", os.path.join(self.llvm(), "lib", "cmake", "llvm")),
+                # The runtime's sources: the headers of the Objective-C runtime the job built, the declarations
+                # of the series, the runtime and the iOS version of oracle/ORACLE_ENV.json.
+                ("SWIFT_STDLIB_EXTRA_C_COMPILE_FLAGS", ";".join((
+                    "-isystem" + os.path.join(runtime, "include"), "-isystem" + os.path.join(self.copy, "stdlib", "include", "nashi"),
+                    "-fobjc-runtime=ios-" + version, "-DSWIFT_RUNTIME_OS_VERSION_MAJOR=" + version.split(".")[0],
+                    "-DSWIFT_RUNTIME_OS_VERSION_MINOR=" + version.split(".")[1]))),
+                # Every shared library: the registration object, the runtime's library and the Blocks runtime by their files.
+                ("CMAKE_SHARED_LINKER_FLAGS", " ".join((
+                    os.path.join(runtime, "lib", "objcrt.o"), os.path.join(runtime, "lib", "libobjc.so"),
+                    os.path.join(swift, "lib", "swift", "linux", machine, "libBlocksRuntime.so"), "-Wl,-z,nostart-stop-gc")))):
+            self.assertEqual(options.get(name), value, name)
+        self.assertNotIn("SWIFT_STDLIB_STABLE_ABI", options)  # library evolution is the project's default, and stays
+        self.assertEqual(ninja["argv"], ["-C", tree, "-j", "1", "swift-stdlib-nashi-" + machine])
+        self.assertEqual((cmake["bytecode"], ninja["bytecode"]), ("1", "1"))
+        lines = self.log_lines()
+        self.assertLess(lines.index("standin runtime: good"), lines.index("standin cmake: good"))
+        self.assertLess(lines.index("standin cmake: good"), lines.index("standin ninja: good"))
+        for home in (self.tree_stdlib(), self.stdlib_of(1)):
+            for name in TOOL_MODULE.stdlib_files(machine):
+                self.assertEqual(self.read(home, name), "%s a\n" % name)
+            for directory in (home, os.path.join(home, machine)):
+                self.assertEqual(self.read(directory, "libobjc.so.A"), "libobjc a\n")
+                # The link of the runtime's build is kept in the tree; the copy has no link, and holds the file twice.
+                self.assertEqual(os.path.islink(os.path.join(directory, "libobjc.so")), home == self.tree_stdlib())
+                self.assertEqual(self.read(directory, "libobjc.so"), "libobjc a\n")
+                self.assertEqual(self.read(directory, "libBlocksRuntime.so"), "blocks a\n")
+            self.assertEqual(self.read(home, machine, "objcrt.o"), "objcrt a\n")
+        self.assertEqual(TOOL_MODULE.good_stdlib(self.build), (self.kept(1), machine + "-nashi-linux-gnu"))
+
+    def test_the_hello_world_is_tried_for_the_target_with_the_kept_copy(self):
+        self.assertEqual(self.run_to_end(mark="a")[0], 0)
+        triple = platform.machine() + "-nashi-linux-gnu"
+        with open(os.path.join(self.standin, "swiftc-calls")) as f:
+            calls = [line.split() for line in f.read().splitlines()]
+        self.assertEqual([(call[0], call[4:]) for call in calls],
+                         [(self.tree_swiftc(), []), (self.kept(1), []), (self.kept(1), ["-target", triple])])
+        kept = "the kept copy of the compiler, for %s," % triple
+        for plan, text in (({"swiftc": "target-fails"}, kept + " did not compile the hello-world: status 1"),):
+            with self.subTest(plan=plan):
+                self.assertEqual(self.run_to_end(mark="b", **plan), (1, text))
+                self.assertEqual(TOOL_MODULE.good_stdlib(self.build), (self.kept(1), triple))
+                self.assertEqual(self.read(self.stdlib_of(1), "libswiftCore.so"), "libswiftCore.so a\n")
+
+    def test_what_an_earlier_job_installed_of_the_standard_library_is_removed_but_for_objcrt(self):
+        machine = platform.machine()
+        self.assertEqual(self.run_to_end(mark="a", **{"stdlib-more": ["Old.swiftmodule/x.swiftmodule", "libswiftOld.so",
+                                                                       machine + "/libswiftOld.so"]})[0], 0)
+        self.assertEqual(self.read(self.tree_stdlib(), "Old.swiftmodule", "x.swiftmodule"), "Old.swiftmodule/x.swiftmodule a\n")
+        shutil.rmtree(os.path.join(self.build, "nashi-stdlib"))
+        self.assertEqual(self.run_to_end(mark="b")[0], 0)
+        for home in (self.tree_stdlib(), self.stdlib_of(2)):
+            found = set()
+            for directory, names, files in os.walk(home):
+                found.update(os.path.relpath(os.path.join(directory, name), home) for name in files)
+            self.assertEqual(found, set(self.stdlib_names()) | {"libobjc.so", machine + "/libobjc.so", machine + "/objcrt.o"})
+            self.assertEqual(self.read(home, machine, "objcrt.o"), "objcrt b\n")
+            self.assertEqual(self.read(home, "libswiftCore.so"), "libswiftCore.so b\n")
+
+    def test_a_standard_library_that_is_not_built_ends_the_job_with_exit_1_and_the_last_good_build_stays(self):
+        self.assertEqual(self.run_to_end(mark="a")[0], 0)
+        first, machine = self.built_record(), platform.machine()
+        built = os.path.join(self.build, "nashi-stdlib", "lib", "swift", "nashi")
+        swift = os.path.join(self.build, "nashi", "swift-linux-" + machine)
+        cmake, ninja = (os.path.join(self.bin, name) for name in ("cmake", "ninja"))
+        files = TOOL_MODULE.stdlib_files(machine)
+        left = "the build of the standard library of the target ended with status 0 but left no %s"
+        plans = [({"stdlib": "cmake-fails"}, "the standard library of the target was not configured: %s ended with status 1" % cmake, 1),
+                 ({"stdlib": "ninja-fails"}, "the standard library of the target was not built: %s ended with status 1" % ninja, 2),
+                 ({"blocks": "none"}, "the build ended with status 0 but left no %s"
+                  % os.path.join(swift, "lib", "swift", "linux", machine, "libBlocksRuntime.so"), 0),
+                 ({"libobjc": "none"}, "%s ended with status 0 but left no libobjc.so in %s"
+                  % (self.objc4, os.path.join(self.build, "nashi-objc4", "lib")), 0)]
+        plans += [({"stdlib": "lacks-%d" % index}, left % os.path.join(built, name), 2) for index, name in enumerate(files)]
+        plans += [({"stdlib": "empty-0"}, left % os.path.join(built, files[0]), 2)]
+        for plan, text, steps in plans:
+            with self.subTest(plan=plan):
+                before = len(self.calls("stdlib-calls.jsonl"))
+                self.assertEqual(self.run_to_end(mark="b", **plan), (1, text))
+                self.assertEqual(len(self.calls("stdlib-calls.jsonl")) - before, steps)
+                self.assertEqual(self.built_record(), first)
+                self.assertEqual(TOOL_MODULE.good_stdlib(self.build), (self.kept(1), machine + "-nashi-linux-gnu"))
+                self.assertEqual(os.listdir(os.path.join(self.build, "nashi-kept")), ["1"])
+                # Nothing of the build that failed is installed: the tree still holds the library of the job before.
+                self.assertEqual(self.read(self.tree_stdlib(), "libswiftCore.so"), "libswiftCore.so a\n")
+        self.assertEqual(self.run_to_end(mark="c")[0], 0)
+        self.assertEqual(self.read(self.stdlib_of(2), "libswiftCore.so"), "libswiftCore.so c\n")
+
+    def test_a_compiler_that_fails_its_hello_world_gets_no_standard_library_of_the_target(self):
+        self.assertEqual(self.run_to_end(mark="a", swiftc="wrong")[0], 1)
+        self.assertEqual(self.calls("stdlib-calls.jsonl"), [])
+        self.assertFalse(os.path.lexists(os.path.join(self.build, "nashi-stdlib")))
+
+    def at_the_stdlib(self):
+        """Start a job on a tree of one good build and wait until ninja waits at the gate; the job's pid."""
+        self.plan(mark="b", **{"stdlib-child": "ninja"})
+        self.put("stdlib-gate")
+        pid = self.start()
+        self.wait(lambda: os.path.exists(os.path.join(self.standin, "stdlib-waiting")), "the build of the standard library to start")
+        return pid
+
+    def stopped_stdlib(self, first):
+        call = self.calls("stdlib-calls.jsonl")[-1]
+        self.assertEqual(call["name"], "ninja")
+        self.assertFalse(alive(call["pid"]), "the build of the standard library outlived its job")
+        self.assertFalse(alive(call["child"]), "a child of the build of the standard library outlived its job")
+        self.assertEqual(self.built_record(), first)
+        self.assertEqual(os.listdir(os.path.join(self.build, "nashi-kept")), ["1"])
+        self.assertEqual(self.read(self.tree_stdlib(), "libswiftCore.so"), "libswiftCore.so a\n")
+        return call
+
+    def test_a_job_told_to_stop_during_the_build_of_the_standard_library_ends_that_build_and_keeps_nothing(self):
+        self.assertEqual(self.run_to_end(mark="a")[0], 0)
+        first = self.built_record()
+        pid = self.at_the_stdlib()
+        os.kill(pid, signal.SIGTERM)
+        code, line = self.finish()
+        self.assertEqual((code, self.exit_line()[0]), (1, 1))
+        self.assertIn("the standard library of the target was not built: stopped by signal %d" % signal.SIGTERM, self.exit_line()[2])
+        self.stopped_stdlib(first)
+
+    def test_the_build_of_the_standard_library_runs_in_a_session_of_its_own_under_the_limits_of_the_compiler_build(self):
+        self.assertEqual(self.run_to_end("--jobs", "1", mark="a")[0], 0)
+        (build,) = self.calls()
+        for call in self.calls("stdlib-calls.jsonl"):
+            self.assertEqual(call["session"], call["pid"])
+            self.assertNotEqual(call["session"], call["job-session"])
+            if scope_available():
+                self.assertEqual(call["limits"], build["limits"])
+
+    def test_a_build_of_the_standard_library_is_stopped_when_less_than_a_tenth_of_the_disk_is_free(self):
+        self.assertEqual(self.run_to_end(mark="a")[0], 0)
+        first = self.built_record()
+        self.at_the_stdlib()
+        self.df(1000 * GIB, 100 * GIB - 1)
+        code, line = self.finish()
+        self.assertEqual(self.exit_line()[0], 1)
+        self.assertIn("the standard library of the target was not built: stopped: ", self.exit_line()[2])
+        self.assertIn("less than 10%", self.exit_line()[2])
+        self.stopped_stdlib(first)
+
+    def test_a_step_of_the_standard_library_that_does_not_end_in_its_time_is_ended_with_every_process_of_it(self):
+        self.assertEqual(self.run_to_end(mark="a")[0], 0)
+        first = self.built_record()
+        self.plan(mark="b", **{"stdlib-child": "ninja"})
+        self.put("stdlib-gate")
+        log = os.open(self.log, os.O_RDWR | os.O_APPEND)
+        lock = os.open(os.path.join(self.build, "nashi-build.lock"), os.O_RDWR)
+        self.addCleanup(os.close, log)
+        self.addCleanup(os.close, lock)
+        os.pwrite(lock, b"%d\n" % os.getpid(), 0)
+        job = TOOL_MODULE.Job(self.root, self.build, log, lock, 1, first["sources"], "26.2", self.objc4)
+        seconds, environment = TOOL_MODULE.STDLIB_SECONDS, dict(os.environ)
+        self.addCleanup(setattr, TOOL_MODULE, "STDLIB_SECONDS", seconds)
+        self.addCleanup(lambda: (os.environ.clear(), os.environ.update(environment)))
+        os.environ.update(self.env)
+        self.assertGreaterEqual(seconds, 1800, "the standard library is one module of some three hundred sources")
+        TOOL_MODULE.STDLIB_SECONDS = 2
+        began = time.monotonic()
+        self.assertEqual(job.stdlib(), "the standard library of the target was not built: stopped: %s did not end within 2 s"
+                         % os.path.join(self.bin, "ninja"))
+        self.assertGreaterEqual(time.monotonic() - began, 2)
+        self.stopped_stdlib(first)
+        os.unlink(os.path.join(self.standin, "stdlib-waiting"))
+
+    def test_a_signal_that_comes_as_the_standard_library_is_built_still_ends_the_job_before_it_keeps_a_copy(self):
+        self.assertEqual(self.run_to_end(mark="a")[0], 0)
+        first = self.built_record()
+        status, text = self.run_to_end(mark="b", stdlib="stops-the-job")
+        self.assertEqual((status, text), (1, "stopped by signal %d; run toolchain/build again to continue" % signal.SIGTERM))
+        self.assertEqual(self.built_record(), first)
+        self.assertEqual(os.listdir(os.path.join(self.build, "nashi-kept")), ["1"])
+
+    def test_a_tree_of_the_standard_library_configured_from_another_source_is_removed(self):
+        self.assertEqual(self.run_to_end(mark="a")[0], 0)
+        tree = os.path.join(self.build, "nashi-stdlib")
+        with open(os.path.join(tree, "CMakeCache.txt"), "w") as f:
+            f.write("CMAKE_HOME_DIRECTORY:INTERNAL=/elsewhere/swift\n")
+        with open(os.path.join(tree, "stale"), "w") as f:
+            f.write("of the other configuration\n")
+        self.assertEqual(self.run_to_end(mark="b")[0], 0)
+        self.assertFalse(os.path.exists(os.path.join(tree, "stale")))
+        self.assertIn("toolchain/build: removing %s: it was configured from /elsewhere/swift, and swift is now built from %s"
+                      % (tree, self.copy), self.log_lines())
+        self.assertEqual(self.read(tree, "CMakeCache.txt"), "CMAKE_HOME_DIRECTORY:INTERNAL=%s\n" % self.copy)
+
+    def test_a_directory_of_the_standard_library_of_another_kind_refuses_a_start(self):
+        os.makedirs(self.build)
+        with open(os.path.join(self.build, "nashi-stdlib"), "w") as f:
+            f.write("a file\n")
+        self.assertIn("%s is not a directory; move it away" % os.path.join(self.build, "nashi-stdlib"), self.refused())
+
+    def test_a_toolchain_directory_whose_path_cmake_cannot_be_given_is_refused(self):
+        for name in ("with space", "semi;colon", "quo'te", "dol$lar"):
+            with self.subTest(name=name):
+                root = os.path.join(self.dir, name)
+                shutil.copytree(self.template, root, symlinks=True)
+                error = self.refused(env=dict(self.env, NASHI_TOOLCHAIN_DIR=root))
+                self.assertIn("has a character that cannot be passed to the configuration of the standard library", error)
+                self.assertFalse(os.path.exists(os.path.join(root, "build")))
+
+    def test_a_record_without_a_standard_library_or_a_copy_without_its_files_gives_none(self):
+        self.assertEqual(self.run_to_end(mark="a")[0], 0)
+        machine = platform.machine()
+        self.assertEqual(TOOL_MODULE.good_stdlib(self.build), (self.kept(1), machine + "-nashi-linux-gnu"))
+        record, path = self.built_record(), os.path.join(self.build, "nashi-built.json")
+        for changed in ({key: value for key, value in record.items() if key != "stdlib"}, dict(record, stdlib=self.tree_stdlib()),
+                        dict(record, stdlib=None)):
+            with open(path, "w") as f:
+                json.dump(changed, f)
+            with self.assertRaises(TOOL_MODULE.Failed) as raised:
+                TOOL_MODULE.good_stdlib(self.build)
+            self.assertIn("before it built the standard library of the target", str(raised.exception))
+        with open(path, "w") as f:
+            json.dump(record, f)
+        for name in TOOL_MODULE.stdlib_files(machine) + ["libobjc.so", machine + "/libBlocksRuntime.so"]:
+            with self.subTest(name=name):
+                target = os.path.join(self.stdlib_of(1), name)
+                os.rename(target, target + ".away")
+                with self.assertRaises(TOOL_MODULE.Failed) as raised:
+                    TOOL_MODULE.good_stdlib(self.build)
+                self.assertIn("has no file %s" % name, str(raised.exception))
+                os.rename(target + ".away", target)
+        self.assertEqual(TOOL_MODULE.good_stdlib(self.build), (self.kept(1), machine + "-nashi-linux-gnu"))
+
     def test_a_job_builds_the_runtime_with_the_built_clang_and_installs_objcrt_where_the_driver_looks(self):
         self.assertEqual(self.run_to_end("--jobs", "1", mark="a")[0], 0)
         (call,) = self.calls("runtime-calls.jsonl")
@@ -1863,7 +2213,7 @@ class Patches(Case):
         tree = os.path.join(self.build, "nashi", "swift-linux-" + platform.machine())
         first = os.path.dirname(os.path.dirname(self.kept(1)))
         self.assertEqual((self.read(tree, place), self.read(first, place)), ("objcrt a\n", "objcrt a\n"))
-        self.assertEqual(os.listdir(os.path.dirname(os.path.join(tree, place))), ["objcrt.o"])
+        self.assertIn("objcrt.o", os.listdir(os.path.dirname(os.path.join(tree, place))))
         # A compiler that fails its hello-world gets no runtime, and the copy keeps the object it had.
         self.assertEqual(self.run_to_end(mark="b", swiftc="wrong")[0], 1)
         self.assertEqual(len(self.calls("runtime-calls.jsonl")), 1)
@@ -2256,6 +2606,7 @@ def load_tests(loader, tests, pattern):
     tests.addTests(loader.loadTestsFromModule(test_target))
     tests.addTests(loader.loadTestsFromModule(test_objc4))
     tests.addTests(loader.loadTestsFromModule(test_objc_metadata))
+    tests.addTests(loader.loadTestsFromModule(test_stdlib))
     return tests
 
 
