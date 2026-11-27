@@ -1,7 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
 
-import NashiRuntime
-
 extension Publishers {
     /// A publisher that publishes one element and finishes in place of a failure of its upstream.
     public struct ReplaceError<Upstream>: Publisher where Upstream: Publisher {
@@ -14,24 +12,159 @@ extension Publishers {
         public let output: Publishers.ReplaceError<Upstream>.Output
 
         public init(upstream: Upstream, output: Publishers.ReplaceError<Upstream>.Output) {
-            nashiUnimplemented("Publishers.ReplaceError.init(upstream:output:)")
+            self.upstream = upstream
+            self.output = output
         }
 
         public func receive<S>(subscriber: S) where S: Subscriber, Upstream.Output == S.Input, S.Failure == Never {
-            nashiUnimplemented("Publishers.ReplaceError.receive(subscriber:)")
+            upstream.subscribe(ReplaceErrorSubscription<Upstream.Output, Upstream.Failure, S>(downstream: subscriber, output: output))
         }
     }
 }
 
 extension Publishers.ReplaceError: Equatable where Upstream: Equatable, Upstream.Output: Equatable {
     public static func == (lhs: Publishers.ReplaceError<Upstream>, rhs: Publishers.ReplaceError<Upstream>) -> Bool {
-        nashiUnimplemented("Publishers.ReplaceError.==(_:_:)")
+        lhs.upstream == rhs.upstream && lhs.output == rhs.output
     }
 }
 
 extension Publisher {
     /// Publishes an element and finishes in place of a failure.
     public func replaceError(with output: Self.Output) -> Publishers.ReplaceError<Self> {
-        nashiUnimplemented("Publisher.replaceError(with:)")
+        Publishers.ReplaceError(upstream: self, output: output)
+    }
+}
+
+/// What `replaceError(with:)` subscribes to its upstream; it is also the subscription its
+/// downstream receives.
+///
+/// It passes requests on and counts the demand the downstream has outstanding. When the upstream
+/// fails, it publishes `output` and finishes at once if that demand is above zero, and otherwise
+/// at the next request. An element that arrives without demand stops the process, as the
+/// simulator does. `lock` guards `status` and `demand`.
+final class ReplaceErrorSubscription<Input, Failure, Downstream>: Subscriber, Subscription, CustomStringConvertible, CustomReflectable, CustomPlaygroundDisplayConvertible
+where Failure: Error, Downstream: Subscriber, Downstream.Input == Input, Downstream.Failure == Never {
+    private enum Status {
+        case awaitingSubscription
+        case subscribed(any Subscription)
+        case failedWithoutDemand
+        case terminal
+    }
+
+    /// What a completion of the upstream leads to.
+    private enum Outcome {
+        case ignore, finish, replace
+    }
+
+    private let downstream: Downstream
+    private let output: Input
+    private let lock = CombineLock()
+    private var status = Status.awaitingSubscription
+    private var demand = Subscribers.Demand.none
+
+    init(downstream: Downstream, output: Input) {
+        self.downstream = downstream
+        self.output = output
+    }
+
+    func receive(subscription: any Subscription) {
+        let accepted = lock.withLock { () -> Bool in
+            guard case .awaitingSubscription = status else { return false }
+            status = .subscribed(subscription)
+            return true
+        }
+        guard accepted else {
+            subscription.cancel()
+            return
+        }
+        downstream.receive(subscription: self)
+    }
+
+    func receive(_ input: Input) -> Subscribers.Demand {
+        let passes = lock.withLock { () -> Bool in
+            guard case .subscribed = status else { return false }
+            precondition(demand > 0, "ReplaceError received a value without demand")
+            demand -= 1
+            return true
+        }
+        guard passes else { return .none }
+        let more = downstream.receive(input)
+        lock.withLock { demand += more }
+        return more
+    }
+
+    func receive(completion: Subscribers.Completion<Failure>) {
+        let outcome = lock.withLock { () -> Outcome in
+            guard case .subscribed = status else { return .ignore }
+            if case .finished = completion {
+                status = .terminal
+                return .finish
+            }
+            guard demand > 0 else {
+                status = .failedWithoutDemand
+                return .ignore
+            }
+            status = .terminal
+            return .replace
+        }
+        switch outcome {
+        case .ignore:
+            return
+        case .finish:
+            downstream.receive(completion: .finished)
+        case .replace:
+            deliverReplacement()
+        }
+    }
+
+    func request(_ demand: Subscribers.Demand) {
+        let current = lock.withLock { () -> Status in
+            let current = status
+            switch current {
+            case .subscribed:
+                self.demand += demand
+            case .failedWithoutDemand:
+                status = .terminal
+            case .awaitingSubscription, .terminal:
+                break
+            }
+            return current
+        }
+        switch current {
+        case .subscribed(let upstream):
+            upstream.request(demand)
+        case .failedWithoutDemand:
+            deliverReplacement()
+        case .awaitingSubscription, .terminal:
+            return
+        }
+    }
+
+    func cancel() {
+        let ended = lock.withLock { () -> Status in
+            let ended = status
+            status = .terminal
+            return ended
+        }
+        if case .subscribed(let upstream) = ended {
+            upstream.cancel()
+        }
+    }
+
+    private func deliverReplacement() {
+        _ = downstream.receive(output)
+        downstream.receive(completion: .finished)
+    }
+
+    var description: String {
+        "ReplaceError"
+    }
+
+    var customMirror: Mirror {
+        Mirror(self, children: [:])
+    }
+
+    var playgroundDescription: Any {
+        description
     }
 }
