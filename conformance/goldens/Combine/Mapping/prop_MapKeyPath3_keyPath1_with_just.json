@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/prop_MapKeyPath3_keyPath1_with_just",
+  "records": [
+    {
+      "key": "is the key path given at its place",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value of the upstream read through it",
+      "kind": "value",
+      "value": "j"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7f540b28fe223100779d29adc518fa5324e3ef5fafa3cf26358f66fe74e28f7"
+}
