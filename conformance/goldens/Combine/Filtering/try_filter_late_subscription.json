@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/try_filter_late_subscription",
+  "records": [
+    {
+      "key": "events before the upstream hands over a subscription",
+      "kind": "value",
+      "value": ["upstream subscribed"]
+    },
+    {
+      "key": "events after the upstream hands over a subscription",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "isIncluded 1", "value 1", "upstream got back max 0", "isIncluded 3", "value 3", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cb5fab5a6c851e618b17b67126325ce1a5d1e4d990bf4783c70c1e1e63df06b"
+}

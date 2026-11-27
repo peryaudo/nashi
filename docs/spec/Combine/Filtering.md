@@ -11,9 +11,10 @@ nothing is quoted. "Unspecified" marks what the pages do not say; each such item
 probe that asks the oracle. Probe names are relative to `conformance/probes/Combine/Filtering/`;
 holdout probes are counted but never named here (RULEBOOK R56).
 
-The oracle has not run: no probe of the area has a golden, and every declaration under
-`Sources/Combine/` that this unit adds traps with `nashiUnimplemented`. No Unspecified item below
-has an answer yet.
+The oracle has run: every probe of the area has a golden, and every declaration under
+`Sources/Combine/` that this unit adds traps with `nashiUnimplemented`. The items below do not state
+their answers yet; the goldens hold them. Two questions ended the simulator's process and so have no
+golden; they are under "Not probed" with what the oracle run showed.
 
 ## Sources
 
@@ -340,7 +341,8 @@ open, and so is the whole behavior of the overloads whose pages have no text.
 - The playground description of what tryFilter subscribes to the upstream:
   `try_filter_inner_playground`.
 - Whether a subscriber of tryFilter receives a subscription before the upstream hands one over, and
-  what happens to an element the upstream sends before it does: `try_filter_late_subscription`.
+  what it requests and delivers once the upstream does: `try_filter_late_subscription`. An element
+  sent before the subscription is under "Not probed".
 - What tryFilter does with a second subscription the upstream hands over: whether it passes it on,
   cancels it, or ignores it: `try_filter_second_subscription`.
 - What the publisher tryFilter returns holds, and that neither the closure runs nor the upstream is
@@ -477,8 +479,8 @@ open, and so is the whole behavior of the overloads whose pages have no text.
 - The playground description of what tryCompactMap subscribes to the upstream:
   `try_compact_map_inner_playground`.
 - Whether a subscriber of tryCompactMap receives a subscription before the upstream hands one over,
-  and what happens to an element the upstream sends before it does:
-  `try_compact_map_late_subscription`.
+  and what it requests and delivers once the upstream does: `try_compact_map_late_subscription`. An
+  element sent before the subscription is under "Not probed".
 - What tryCompactMap does with a second subscription the upstream hands over: whether it passes it
   on, cancels it, or ignores it: `try_compact_map_second_subscription`.
 - What the publisher tryCompactMap returns holds, and that neither the closure runs nor the upstream
@@ -545,8 +547,9 @@ open, and so is the whole behavior of the overloads whose pages have no text.
 - The playground description of what removeDuplicates() subscribes to the upstream:
   `remove_duplicates_inner_playground`.
 - Whether a subscriber of removeDuplicates() receives a subscription before the upstream hands one
-  over, and what happens to an element the upstream sends before it does:
-  `remove_duplicates_late_subscription`.
+  over, and what it requests and delivers once the upstream does:
+  `remove_duplicates_late_subscription`. An element sent before the subscription is under "Not
+  probed".
 - What removeDuplicates() does with a second subscription the upstream hands over: whether it passes
   it on, cancels it, or ignores it: `remove_duplicates_second_subscription`.
 - What the publisher removeDuplicates() returns holds, and that neither the comparison runs nor the
@@ -617,8 +620,9 @@ open, and so is the whole behavior of the overloads whose pages have no text.
 - The playground description of what removeDuplicates(by:) subscribes to the upstream:
   `remove_duplicates_by_inner_playground`.
 - Whether a subscriber of removeDuplicates(by:) receives a subscription before the upstream hands
-  one over, and what happens to an element the upstream sends before it does:
-  `remove_duplicates_by_late_subscription`.
+  one over, and what it requests and delivers once the upstream does:
+  `remove_duplicates_by_late_subscription`. An element sent before the subscription is under "Not
+  probed".
 - What removeDuplicates(by:) does with a second subscription the upstream hands over: whether it
   passes it on, cancels it, or ignores it: `remove_duplicates_by_second_subscription`.
 - What the publisher removeDuplicates(by:) returns holds, and that neither the closure runs nor the
@@ -694,8 +698,9 @@ open, and so is the whole behavior of the overloads whose pages have no text.
 - The playground description of what tryRemoveDuplicates(by:) subscribes to the upstream:
   `try_remove_duplicates_inner_playground`.
 - Whether a subscriber of tryRemoveDuplicates(by:) receives a subscription before the upstream hands
-  one over, and what happens to an element the upstream sends before it does:
-  `try_remove_duplicates_late_subscription`.
+  one over, and what it requests and delivers once the upstream does:
+  `try_remove_duplicates_late_subscription`. An element sent before the subscription is under "Not
+  probed".
 - What tryRemoveDuplicates(by:) does with a second subscription the upstream hands over: whether it
   passes it on, cancels it, or ignores it: `try_remove_duplicates_second_subscription`.
 - What the publisher tryRemoveDuplicates(by:) returns holds, and that neither the closure runs nor
@@ -799,8 +804,6 @@ open, and so is the whole behavior of the overloads whose pages have no text.
 - What replaceError(with:) does with the demand its subscriber returns from receive(_:) for an
   element it passed on: whether it hands it back to the upstream, requests it, or drops it:
   `replace_error_returned_demand` and a holdout probe.
-- Whether replaceError(with:) delivers elements the upstream sends although the subscriber requested
-  nothing: `replace_error_value_without_demand`.
 - Whether replaceError(with:) delivers the replacement and the end at once, holds them until its
   subscriber requests an element, or never delivers them, when the upstream fails before the
   subscriber requested anything: `replace_error_end_without_demand` and a holdout probe.
@@ -1114,7 +1117,7 @@ build on Linux confirms the declaration: `compile_Publisher_filter`, `compile_Pu
 
 ## Probes and holdout
 
-427 public probes, 58 of them compile probes, and 109 holdout probes (20.3% of the 536). Every
+426 public probes, 58 of them compile probes, and 109 holdout probes (20.4% of the 535). Every
 initializer, property, and overload has a plain case, a boundary, and a use with another API
 (`<Type>_init_values`, `_init_boundary`, `_init_same_as_operator`; `prop_<Type>_<property>`,
 `_boundary`, and `_from_init` or `_subscribed_directly`; `fusion_<first>_<second>_values`,
@@ -1131,6 +1134,17 @@ together with these that record documented statements only:
 
 ## Not probed
 
+- An element the upstream sends before it handed over a subscription, for `tryFilter`,
+  `tryCompactMap`, `removeDuplicates()`, `removeDuplicates(by:)`, and `tryRemoveDuplicates(by:)`.
+  Oracle observation: the simulator stops the process with a fatal error that says a value was
+  received before a subscription, so no golden can record it. (`filter`, `compactMap`,
+  `replaceEmpty(with:)`, and `replaceError(with:)` do not stop; their `_late_subscription` probes
+  record what they do.) Inputs that would reproduce it: the logging publisher with `handsOver: false`
+  and one element sent before the subscription.
+- An element the upstream sends to `replaceError(with:)` although the subscriber requested nothing.
+  Oracle observation: the simulator's process ends at the first such element, with no message in the
+  log, so no golden can record it. Inputs that would reproduce it: the logging publisher, a
+  subscriber that requests nothing, and one element.
 - A subscriber that requests or cancels from inside its own `receive(_:)` while the operator is
   delivering to it. Inputs that would settle it: the subscriber of the battery with a `receive(_:)`
   that calls `request(.max(1))` or `cancel()` on the subscription it holds, over the logging
