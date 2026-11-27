@@ -449,8 +449,6 @@ subscribes).
   subscription, and whether anything else: `optional_keeps_subscriber_before_request`.
 - Whether cancel() lets go of the subscriber of an optional publisher while the subscription is
   still referred to: `optional_releases_subscriber_on_cancel`.
-- What output(in:) of an optional publisher gives for a range without an upper bound that starts
-  at zero: `optional_output_in_partial_range`.
 
 The operator overloads of `Optional.Publisher`. Probe names start with `optional_op_`.
 - `allSatisfy(_:)`: what a subscriber receives, `optional_op_all_satisfy_values` and a holdout
@@ -798,12 +796,20 @@ R62).
   conformances do not hold under weaker conditions: a probe must build.
 - Decoding a record from JSON written by hand: its form is what `record_encode_json_finished`
   and `record_encode_json_failure` will show; the round-trip probes decode what was encoded.
+- What `output(in:)` of an optional publisher gives for a range without an upper bound that
+  starts at zero. Oracle observation: a probe that made
+  `Optional<Int>.Publisher(5).output(in: 0...)` and attached a subscriber with unlimited demand
+  ended the oracle host's process in two runs (the range written in place, and held in a
+  constant of type `PartialRangeFrom<Int>`), so it got no golden and was discarded in step 5
+  (PROMPT.md §7.2). The runs do not show whether the call or the subscription ends the process.
+  Settled by a probe that records a value after the call and before it subscribes, and by the
+  same call with `1...`, `...0`, and `..<1`, if the process survives.
 - A probe above that ends the process on the Mac gets no golden (PROMPT.md §7.2) and is
   discarded in step 5; its item then moves here.
 
 ## Probes
 
-789 probes: 631 public and 158 holdout (20.0%).
+788 probes: 630 public and 158 holdout (20.1%).
 
 - 135 compile probes, `compile_*`, all public, since `api-docs` names them under
   `compileProbe` (PROMPT.md §7.5 item 2). Each binds the member to a closure or function value
@@ -814,7 +820,7 @@ R62).
   its own, and the overloads that differ only in a constraint are told apart by the receiver
   (a set or a string for `Collection`, an array for `RandomAccessCollection`, a failure type
   other than `Never`).
-- 496 public behavior probes. 405 of them settle the Unspecified items
+- 495 public behavior probes. 404 of them settle the Unspecified items
   above; their header starts with "Unspecified in the documentation". Every operator overload
   has three: the plain case, a boundary (an empty sequence, `nil`, a failure, a closure that
   throws, a count of zero, a predicate nothing satisfies), and one that uses it with the
@@ -831,7 +837,7 @@ R62).
   public probe holds in its sibling, a tie is a tie, a failure a failure), the same record
   keys, and a header that names that public probe. No public probe is named by two holdout
   probes. No behavior is observed by the holdout alone: the holdout has a sibling for
-  127 of the 405 public probes that settle an Unspecified
+  127 of the 404 public probes that settle an Unspecified
   item, as the lists above say item by item (for an operator overload it is the sibling of its
   `_values` probe), and for 31 other public probes.
 - Types a probe needs (a logging subscriber, a subscriber that does not own its subscription,
