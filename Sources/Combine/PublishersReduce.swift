@@ -88,8 +88,7 @@ enum ReducingStep<Failure> {
 /// whose first element becomes the result). When the upstream finishes, or `step` ends early after
 /// cancelling the upstream, the result (if any) and the end go out at once if the downstream has
 /// requested anything, and otherwise at its first request. A failure, of the upstream or of `step`,
-/// goes out at once. An element or an end the upstream sends while `step` runs waits until it
-/// returns, so elements are folded in the order they came. `lock` guards every stored `var`.
+/// goes out at once. `lock` guards `status`, `result`, and `requested`.
 final class ReducingSubscription<Input, Failure, Downstream>: Subscriber, Subscription, CustomStringConvertible, CustomReflectable, CustomPlaygroundDisplayConvertible
 where Failure: Error, Downstream: Subscriber {
     typealias Output = Downstream.Input
@@ -112,8 +111,6 @@ where Failure: Error, Downstream: Subscriber {
     private var status = Status.awaitingSubscription
     private var result: Output?
     private var requested = false
-    private var stepping = false
-    private var pending: [Input] = []
 
     init(name: String, downstream: Downstream, initial: Output?, failure: @escaping (Failure) -> Downstream.Failure, children: ((Output?) -> [(String, Any)])? = nil, step: @escaping (inout Output?, Input) -> ReducingStep<Downstream.Failure>) {
         self.name = name
@@ -146,72 +143,39 @@ where Failure: Error, Downstream: Subscriber {
     }
 
     func receive(_ input: Input) -> Subscribers.Demand {
-        let taken = lock.withLock { () -> Output?? in
-            guard case .subscribed = status else { return nil }
-            if stepping {
-                pending.append(input)
-                return nil
+        let taken = lock.withLock { () -> (accepted: Bool, result: Output?) in
+            guard case .subscribed = status else { return (false, nil) }
+            let current = result
+            result = nil
+            return (true, current)
+        }
+        guard taken.accepted else { return .none }
+        var next = taken.result
+        let outcome = step(&next, input)
+        switch outcome {
+        case .proceed:
+            lock.withLock { result = next }
+        case .finish:
+            let upstream = lock.withLock { () -> (any Subscription)? in
+                result = next
+                guard case .subscribed(let upstream) = status else { return nil }
+                status = .finished
+                return upstream
             }
-            stepping = true
-            defer { result = nil }
-            return .some(result)
-        }
-        guard case .some(var current) = taken else { return .none }
-        var element = input
-        while true {
-            switch step(&current, element) {
-            case .proceed:
-                let next = lock.withLock { () -> Input? in
-                    guard isOpen, !pending.isEmpty else {
-                        if isOpen { result = current }
-                        stepping = false
-                        pending.removeAll()
-                        return nil
-                    }
-                    return pending.removeFirst()
-                }
-                guard let next else {
-                    deliverIfRequested()
-                    return .none
-                }
-                element = next
-            case .finish:
-                let (open, upstream) = lock.withLock { () -> (Bool, (any Subscription)?) in
-                    stepping = false
-                    pending.removeAll()
-                    guard isOpen else { return (false, nil) }
-                    result = current
-                    defer { status = .finished }
-                    guard case .subscribed(let upstream) = status else { return (true, nil) }
-                    return (true, upstream)
-                }
-                guard open else { return .none }
-                upstream?.cancel()
-                deliverIfRequested()
-                return .none
-            case .fail(let error):
-                let (open, upstream) = lock.withLock { () -> (Bool, (any Subscription)?) in
-                    stepping = false
-                    pending.removeAll()
-                    guard isOpen else { return (false, nil) }
-                    defer { status = .terminal }
-                    guard case .subscribed(let upstream) = status else { return (true, nil) }
-                    return (true, upstream)
-                }
-                guard open else { return .none }
-                upstream?.cancel()
-                downstream.receive(completion: .failure(error))
-                return .none
+            guard let upstream else { return .none }
+            upstream.cancel()
+            deliverIfRequested()
+        case .fail(let error):
+            let upstream = lock.withLock { () -> (any Subscription)? in
+                guard case .subscribed(let upstream) = status else { return nil }
+                status = .terminal
+                return upstream
             }
+            guard let upstream else { return .none }
+            upstream.cancel()
+            downstream.receive(completion: .failure(error))
         }
-    }
-
-    /// Whether the result can still go out: subscribed, or finished and waiting. Called under `lock`.
-    private var isOpen: Bool {
-        switch status {
-        case .subscribed, .finished: true
-        case .awaitingSubscription, .terminal: false
-        }
+        return .none
     }
 
     func receive(completion: Subscribers.Completion<Failure>) {
@@ -254,7 +218,7 @@ where Failure: Error, Downstream: Subscriber {
     /// Sends the result and the end once both the end has come and the downstream has requested.
     private func deliverIfRequested() {
         let ready = lock.withLock { () -> (ready: Bool, result: Output?) in
-            guard case .finished = status, requested, !stepping else { return (false, nil) }
+            guard case .finished = status, requested else { return (false, nil) }
             status = .terminal
             return (true, result)
         }

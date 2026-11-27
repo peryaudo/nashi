@@ -2971,28 +2971,18 @@ implementation needs one of these, it takes the behavior the pages permit that a
   so the question is kept out of this area's first run. Inputs that would settle it: the logging
   publisher with `handsOver: false` and one element sent before the subscription. The
   `_late_subscription` probes hand the subscription over late and send nothing before it.
-- Elements the upstream sends although nothing was requested from it. `replaceError(with:)` ended
-  the simulator's process in this situation. Inputs that would settle it: the logging publisher, a
-  subscriber that requests nothing, two elements, a normal end, then a request of one. A result that
-  is complete while the subscriber has requested nothing after elements were received is settled:
-  it waits for the first request (`reduce_sequence_demand` and the other `_sequence_demand`
-  goldens, where the elements come from the operator's own unlimited request).
-- An element or a completion the upstream sends from inside the operator's own closure (the
-  closure of `reduce`, `tryReduce`, `min(by:)`, `contains(where:)`, `allSatisfy`, and their forms).
-  The implementation folds such an element in after the closure that is running returns, in the
-  order the elements came, and delivers a normal end only after that, with the result. A failure
-  goes out at once and the result is dropped. Inputs that would settle it: a `PassthroughSubject`
-  whose `reduce(0)` closure calls `send(3)` or `send(completion: .finished)` on the subject when it
-  receives 2, after `send(1)` and `send(2)`, with a subscriber that requests `.unlimited`.
+- Elements the upstream sends although nothing was requested from it, and with them what becomes of
+  a result that is complete while the subscriber has requested nothing after elements were received
+  (the `_end_without_demand` probes cover the upstream that finishes without an element).
+  `replaceError(with:)` ended the simulator's process in this situation. Inputs that would settle
+  it: the logging publisher, a subscriber that requests nothing, two elements, a normal end, then a
+  request of one.
 - More elements than `collect(_:)` asked the upstream for, and a partial array left when the demand
   for arrays is used up. Inputs that would settle it: `collect(2)`, a subscriber that requests one
-  array, three elements, a normal end, then a second request. The implementation
-  sends the partial array before the end whatever the demand for arrays.
+  array, three elements, a normal end, then a second request.
 - `collect(_:)` with zero or a negative number, and a product of the number and the demand that
   overflows. The simulator may stop the process. Inputs that would settle it: `collect(0)` and
-  `collect(-1)` with one element; `collect(Int.max)` with a request of two. The implementation
-  does not check the number: below one every element goes out as an array of one, and a request is
-  passed upstream as the demand multiplied by the number, as Demand's `*` computes it.
+  `collect(-1)` with one element; `collect(Int.max)` with a request of two.
 - A subscriber that requests or cancels from inside its own `receive(_:)` or `receive(completion:)`
   while the operator is delivering to it. Inputs that would settle it: the subscriber of the battery
   with a `receive(_:)` that calls `request(.max(1))` or `cancel()` on the subscription it holds.
@@ -3003,9 +2993,7 @@ implementation needs one of these, it takes the behavior the pages permit that a
 - What the operators hold on to after the upstream finished, failed, or was cancelled (whether the
   collected elements, the accumulated value, or the element compared last are released). Inputs that
   would settle it: elements of a class type and a weak reference to one, read after the completion
-  while the publisher and the subscription are still referred to. The implementation keeps the
-  accumulated value of the operators that publish at the end until the subscription is released,
-  and drops the collected elements of `collect(_:)` at a cancel or a completion.
+  while the publisher and the subscription are still referred to.
 - The values of the children of the mirrors, as opposed to their labels and the display style, which
   the `_mirror` probes record. Inputs that would settle it: the same probes recording
   `String(describing:)` of each child.
