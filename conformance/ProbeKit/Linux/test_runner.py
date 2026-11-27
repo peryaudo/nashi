@@ -1025,7 +1025,7 @@ class EarlierExclusions(RunnerCase):
     def list(self):
         with open(self.tree.path(".build", "conform", "conformance", "holdout", "excluded.json")) as f:
             kept = json.load(f)
-        self.assertEqual(sorted(kept), ["cache", "earlier", "found", "probes", "signature"])
+        self.assertEqual(sorted(kept), ["cache", "carried", "earlier", "found", "probes", "signature"])
         self.assertEqual(sorted(kept["found"]), sorted(kept["probes"]))
         return sorted(kept["probes"]), kept["earlier"]
 
@@ -1797,9 +1797,7 @@ class Command(unittest.TestCase):
             (["--record", "--" + HELD], None, both, "plain", True, True),
             (["--record", "--filter", "Mod/Area/"], "Mod/Area", (runner.PUBLIC,), "plain", True, True),
             (["--ratchet"], None, both, "ratchet", True, True),
-            # A gate outside the merge queue's session is run on its area, and the lists of passing
-            # probes, which it reads for that area alone, are never to be written (test_filter.py).
-            (["--gate", "--" + HELD, "--filter", "Mod/Area"], "Mod/Area", both, "gate", False, False),
+            (["--gate", "--" + HELD, "--filter", "Mod/Area"], None, both, "gate", True, True),
         )
         untracked = (
             {},
@@ -1957,14 +1955,15 @@ class Text(unittest.TestCase):
         self.assertIn("format %d" % runner.TABLE_FORMAT, self.readme)
 
     def test_the_list_of_probes_that_do_not_build_is_the_one_of_the_readme(self):
-        self.assertIn('`excluded.json` is `{"cache": %d, "signature", "probes", "found", "earlier"}`' % runner.CACHE_VERSION, self.readme)
+        self.assertIn('`excluded.json` is `{"cache": %d, "signature", "probes", "found", "earlier", "carried"}`' % runner.CACHE_VERSION, self.readme)
         tree = Tree(self)
         tree.probe("Mod/Area/broken", extra="DOES_NOT_COMPILE")
         tree.run()
         with open(tree.path(".build", "conform", "conformance", "holdout", "excluded.json")) as f:
             kept = json.load(f)
-        self.assertEqual((kept["cache"], sorted(kept), kept["earlier"]), (runner.CACHE_VERSION, ["cache", "earlier", "found", "probes", "signature"], []))
+        self.assertEqual((kept["cache"], sorted(kept), kept["earlier"]), (runner.CACHE_VERSION, ["cache", "carried", "earlier", "found", "probes", "signature"], []))
         self.assertEqual(sorted(kept["found"]), ["Mod/Area/broken"])
+        self.assertEqual(kept["carried"], [])
         self.assertRegex(kept["found"]["Mod/Area/broken"] + kept["signature"], r"\A[0-9a-f]{128}\Z")
         self.assertEqual(kept["probes"], {"Mod/Area/broken": "conformance/probes/Mod/Area/broken.swift:2:5: error: cannot find 'missingAPI' in scope"})
 

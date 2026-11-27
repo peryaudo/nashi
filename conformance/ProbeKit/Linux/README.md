@@ -32,7 +32,7 @@ the one in the docstring of `tools/gen-registry`, format 2; the build is asked o
 `tools/conform` runs the probes before it judges, in every mode, unless `--root` or `--results`
 says that the results come from somewhere else. A plain run builds and runs the public probes
 under the filter, and the holdout's too with `--holdout` ("Filters"); `--ratchet`,
-`--verify-judges`, a run without a filter, and the gate of the merge queue build and run every
+`--verify-judges`, a run without a filter, and `--gate` build and run every
 probe, of both sets where the mode judges both. The comparator then judges the directory the run
 wrote, in place of `.build/conform/results`. With `--modules` the run is for the modules a change
 reaches ("Modules"), and in a session a run that was already made is not made again ("Sessions").
@@ -123,20 +123,29 @@ What a run does with a probe of the list depends on what has changed since the l
 
 A run that does not build the holdout keeps what the list says of a holdout probe while that
 probe's own signature fits or nothing in the tree has changed; otherwise it keeps only the id,
-and the next run that builds the probe tries it again as in the last case.
+and the next run that builds the probe tries it again as in the last case. So does a run under
+a filter with the probes outside it ("Filters"). Such a run writes the signature of the tree as
+it is now without having built those probes, so when anything in the tree has changed it marks
+the entries it keeps for them (`carried`), and the next run that builds a marked probe treats it
+as in the second case, whatever the signature of the tree says by then: the first build stages
+it, and it stays left out only when that build fails. A probe that only a change of another
+probe lets compile is therefore found to compile by the next run that builds it, with or
+without a run under a filter in between.
 
 A change the signatures do not see (a system library found through `pkg-config`, a file whose
 name begins with a dot, an edit that keeps size and modification time) leaves the list as it is;
 removing `excluded.json` makes the next run find every probe again.
 
-`excluded.json` is `{"cache": 2, "signature", "probes", "found", "earlier"}`: `signature` is that
+`excluded.json` is `{"cache": 2, "signature", "probes", "found", "earlier", "carried"}`: `signature` is that
 of the tree the list was written for, `probes` maps the id of each probe found not to compile to
 its diagnostics, `found` maps the same ids to what each was found on (a signature; for a probe
 found under a filter, the signature, ` under `, and the filter; the findings of several builds
 with ` | ` between them), and `earlier`
 lists the ids that an earlier run found on something that has changed and that no build has
 settled since: the probes of a run that was stopped before it got to them, and holdout probes
-as said above. A list without `earlier` has none. A probe that has left the tree leaves the list.
+as said above. `carried` lists the ids of the entries that a run which did not build their
+probes kept through a change of the tree, as said above; an entry leaves it when a build settles
+it. A list without `earlier` or `carried` has none. A probe that has left the tree leaves the list.
 A list of the format before, `{"cache": 1, "signature", "probes"}` with or without `earlier`,
 says of no probe what it was found on: its ids are read as `earlier`, so the first run after
 the change of format tries each again, staged first, and does not start from nothing.
@@ -170,17 +179,15 @@ runner's own probes, and nothing else of the tree: it waits for no other area, a
 outside the filter that does not compile costs it no build. Everything else of "What a run does"
 is as it is; the table, the token, and the host are of that stage.
 
-The gate (`--gate --holdout --filter <Module>/<Area>`) is run in two ways. Asked for by an agent,
-outside any session and without `--modules`, it is such a run: the area alone is built and run,
-`tools/conform` has the comparator check the gate's ratchet for the listed probes of the area,
-and it says so in its last line (`"built"` in the JSON report). In the session of the merge
-queue it is the judge of the merge and takes every probe, from the run the ratchet of
-`make check` made in that session or from a run of its own ("Sessions"), and holds every listed
-probe to passing; with `--modules` it is as "Modules" says.
+The gate (`--gate --holdout --filter <Module>/<Area>`) is no such run. Its filter names the area
+it judges, and it exits 0 only if the ratchet holds (PROMPT_AMENDMENTS item 14), which is over
+every listed probe: it builds and runs every probe, whoever asks for it, from the run the ratchet
+of `make check` made in the same session or from a run of its own ("Sessions"); with `--modules`
+it is as "Modules" says.
 
 What a run under a filter does not show, the runs of every probe do: `tools/conform --ratchet`
-(`make check`), `--verify-judges`, a run without a filter, and the merge queue's gate and record
-stage every probe as before, so a probe outside the filter that stopped compiling, or that
+(`make check`), `--verify-judges`, a run without a filter, and the gate and the record of the
+merge queue stage every probe as before, so a probe outside the filter that stopped compiling, or that
 compiles and records something else, is reported there.
 
 The probes are still compiled as one Swift module, and the build under a filter is a smaller one:
@@ -203,7 +210,10 @@ for a build wider than the one it was made in:
   entry for the runs under the filter unless its own build finds the probe too.
 - What a run does not build it keeps as the list has it while the probe's source and the package
   are as they were, so a run under a filter takes nothing from what the full run found elsewhere,
-  a probe found by halving included while nothing in the tree has changed.
+  a probe found by halving included while nothing in the tree has changed. When something has
+  changed, the entries kept are marked (`carried`), and the run that builds such a probe next
+  stages it once in its first build, as after any change of other probes: the run under the
+  filter has not shown that the probe still fails beside the probes as they are now.
 
 A run under a filter is never the run a session judges again ("Sessions").
 

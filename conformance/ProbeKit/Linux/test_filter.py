@@ -1,15 +1,15 @@
 # SPDX-License-Identifier: Apache-2.0
 """Tests of a run under a filter (README.md, "Filters"): `Runner.run(prefix=)` and
-`tools/conform --filter`, plain and `--gate`, against the stand-ins of test_runner.py and the real
-judge.
+`tools/conform --filter`, against the stand-ins of test_runner.py and the real judge.
 
 What must hold: the build of a run under a filter is of the probes under it and of no other, so
 the run waits for no other area; a probe outside the filter that does not compile neither fails
 the run nor is taken for one that compiles by the run that builds it next, and the ratchet, which
 builds every probe, still reports it; a probe under the filter that stops compiling is reported
 by the first run after; what one build found is kept for the builds it holds for and never
-decides for a wider one; and a run without a filter, the ratchet, the verification of the judges,
-and the gate of the merge queue take every probe as before.
+decides for a wider one, nor, once other probes have changed, for the run that builds the probe
+next; and a run without a filter, the ratchet, the verification of the judges, and the gate,
+whoever asks for it, take every probe as before.
 
 Run by `tools/conform --selftest`, and so by `make check`.
 """
@@ -278,10 +278,69 @@ class Built(RunnerCase):
         # What the full run found is kept as it found it, whether the filter built the probe or not.
         self.assertRegex(kept["found"]["Mod/Area/two"], r"\A[0-9a-f]{64}\Z")
         self.assertRegex(kept["found"]["Else/Area/five"], r"\A[0-9a-f]{64}\Z")
-        # The full run tries the one found under the filter, and finds it too.
+        # The run under the filter settled its own, and marked the one it kept through the change.
+        self.assertEqual(kept["carried"], ["Else/Area/five"])
+        # The full run tries the one found under the filter, and finds it too; the one kept
+        # through the change it stages once, and the one the filtered build settled not at all.
         session, calls, _ = self.run_counted()
         self.assertEqual((len(calls), session.left_out), (2, frozenset(["Else/Area/five", "Mod/Area/one", "Mod/Area/two"])))
-        self.assertEqual(built(calls[0])[0], ["Mod/Area/one", "Mod/AreaLonger/four", "Mod/Other/three"])
+        self.assertEqual(built(calls[0])[0], ["Else/Area/five", "Mod/Area/one", "Mod/AreaLonger/four", "Mod/Other/three"])
+        self.assertEqual(built(calls[1])[0], ["Mod/AreaLonger/four", "Mod/Other/three"])
+        with open(self.tree.path(".build", "conform", "conformance", HELD, "excluded.json")) as f:
+            self.assertEqual(json.load(f)["carried"], [])
+        session, calls, errors = self.run_counted()
+        self.assertEqual((len(calls), session.left_out, errors), (1, frozenset(["Else/Area/five", "Mod/Area/one", "Mod/Area/two"]), ""))
+
+    def test_a_probe_that_a_change_of_another_lets_compile_is_built_by_the_full_run_after_a_run_under_a_filter(self):
+        # The probes are one Swift module: a change of one probe can let another compile. A run
+        # under a filter that builds neither writes the list for the tree as it is now, and the
+        # run that builds the probe next must still stage it.
+        self.tree.probe("Mod/Other/three", extra="// NEEDS_DECLARATION")
+        session, _, _ = self.run_counted()
+        self.assertEqual((session.left_out, self.status("Mod/Other/three")), (frozenset(["Mod/Other/three"]), "build_error"))
+        self.tree.probe("Else/Area/five", extra="// PROVIDES_IT")
+        for prefix in ("Mod/Area", "Mod/AreaLonger", "Mod/Area"):
+            session, calls, errors = self.run_counted(prefix=prefix)
+            self.assertEqual((len(calls), session.left_out, errors), (1, frozenset(), ""))
+        session, calls, errors = self.run_counted()
+        self.assertEqual(built(calls[0])[0], ["Else/Area/five", "Mod/Area/one", "Mod/Area/two", "Mod/AreaLonger/four", "Mod/Other/three"])
+        self.assertEqual((len(calls), session.left_out, errors, self.status("Mod/Other/three")), (1, frozenset(), "", "ok"))
+        with open(self.tree.path(".build", "conform", "conformance", HELD, "excluded.json")) as f:
+            kept = json.load(f)
+        self.assertEqual((kept["probes"], kept["carried"]), ({}, []))
+
+    def test_a_probe_kept_through_a_change_that_still_does_not_compile_costs_the_full_run_one_failed_build(self):
+        self.tree.probe("Mod/Other/three", extra="// DOES_NOT_COMPILE")
+        self.tree.probe("Else/Area/" + SECRET, held=True, extra="// DOES_NOT_COMPILE")
+        session, _, _ = self.run_counted(kinds=BOTH)
+        self.assertEqual(session.left_out, frozenset(["Mod/Other/three", "Else/Area/" + SECRET]))
+        self.tree.probe("Mod/Area/one", extra="// edited")
+        session, calls, errors = self.run_counted(prefix="Mod/Area", kinds=BOTH)
+        self.assertEqual((len(calls), session.left_out, errors), (1, frozenset(), ""))
+        # Another run under a filter, on the tree as the first left it, keeps the marks.
+        self.run_counted(prefix="Else/Area")
+        with open(self.tree.path(".build", "conform", "conformance", HELD, "excluded.json")) as f:
+            self.assertEqual(json.load(f)["carried"], sorted(["Mod/Other/three", "Else/Area/" + SECRET]))
+        session, calls, errors = self.run_counted(kinds=BOTH)
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(built(calls[0]), (["Else/Area/five", "Mod/Area/one", "Mod/Area/two", "Mod/AreaLonger/four", "Mod/Other/three"], 2))
+        self.assertEqual(session.left_out, frozenset(["Mod/Other/three", "Else/Area/" + SECRET]))
+        self.assertEqual(self.status("Mod/Other/three"), "build_error")
+        self.assertIn("cannot find 'missingAPI' in scope", self.tree.document("Mod/Other/three")["detail"])
+        self.assertNotIn(SECRET, errors)
+        # Settled: the next run of every probe goes by the list.
+        session, calls, errors = self.run_counted(kinds=BOTH)
+        self.assertEqual((len(calls), session.left_out, errors), (1, frozenset(["Mod/Other/three", "Else/Area/" + SECRET]), ""))
+
+    def test_a_run_without_the_holdout_marks_what_it_keeps_of_a_holdout_probe_through_a_change(self):
+        self.tree.probe("Mod/Area/" + SECRET, held=True, extra="// NEEDS_DECLARATION")
+        session, _, _ = self.run_counted(kinds=BOTH)
+        self.assertEqual(session.left_out, frozenset(["Mod/Area/" + SECRET]))
+        self.tree.probe("Else/Area/five", extra="// PROVIDES_IT")
+        session, calls, errors = self.run_counted()
+        self.assertEqual((len(calls), session.left_out, errors), (1, frozenset(), ""))
+        session, calls, errors = self.run_counted(kinds=BOTH)
+        self.assertEqual((len(calls), session.left_out, errors, self.status("Mod/Area/" + SECRET, held=True)), (1, frozenset(), "", "ok"))
 
     def test_a_filter_that_matches_no_probe_builds_and_runs_none_of_the_tree(self):
         session, calls, errors = self.run_counted(prefix="Mod/Area/missing", kinds=BOTH)
@@ -353,10 +412,16 @@ class Filtered(CommandCase):
                 self.assertEqual(status, 0, out + errors)
                 self.assertEqual(len(self.tree.gateway_calls()), before + 1)
                 self.assertNotIn("Else", out + errors)
+        # The gate is no run under a filter: outside every session too it holds every listed
+        # probe to passing (PROMPT_AMENDMENTS item 14), after those runs and what they kept.
+        del self.calls[:]
         status, out, errors = self.conform(*self.GATE)
-        self.assertEqual(status, 0, out + errors)
-        self.assertIn("conform: gate open", out)
-        # The ratchet of `make check` comes after those runs and what they kept, and is violated.
+        self.assertEqual(status, 1, out + errors)
+        self.assertEqual(self.runs(), [{"prefix": None, "kinds": BOTH, "timeout": 10.0}])
+        self.assertIn("GATE the ratchet is violated in: Else/Area", out)
+        self.assertIn("conform: gate closed", out)
+        self.assertNotIn("conform: gate open", out)
+        # So is the ratchet of `make check`.
         del self.calls[:]
         status, out, errors = self.conform("--ratchet")
         self.assertEqual(status, 1, out + errors)
@@ -415,59 +480,41 @@ class Filtered(CommandCase):
         status, out, errors = self.conform("--filter", "Mod/Area", "--no-write")
         self.assertEqual(status, 0, out + errors)
 
-    def test_a_gate_outside_the_merge_queue_is_run_and_judged_on_its_area(self):
-        status, out, errors = self.conform(*self.GATE)
-        self.assertEqual(status, 0, out + errors)
-        self.assertEqual(self.runs(), [{"prefix": "Mod/Area", "kinds": BOTH, "timeout": 10.0}])
-        self.assertEqual(self.last_build(), (["Mod/Area/one", "Mod/Area/two"], 1))
-        self.assertIn("conform: gate open\n", out)
-        self.assertIn("conform: judged: the probes of Mod/Area, which alone were built and run; the listed probes of the other areas "
-                      "are held to passing by the ratchet of `make check`, which runs every probe\n", out)
-        # What an earlier run left for another area is of another tree and decides nothing.
-        self.break_result("Else/Area/three")
-        self.break_result("Else/Area/" + SECRET, held=True)
-        status, out, errors = self.conform("--gate", "--" + HELD, "--filter", "Mod/Area/", "--json")
-        self.assertEqual(status, 0, out + errors)
-        document = json.loads(out)
-        self.assertEqual((document["ok"], document["built"], document["ratchet"]["listed"]), (True, "Mod/Area", 3))
-        # A listed probe of the area that fails closes it as ever.
+    def test_the_gate_takes_every_probe_and_every_listed_probe_whoever_asks_for_it(self):
+        # The gate exits 0 only if the ratchet holds (PROMPT_AMENDMENTS item 14), and the
+        # ratchet is over every listed probe: its filter names the area it judges and narrows
+        # neither the build nor the lists, in the session of the merge queue and outside it.
+        for conform in (self.conform, self.in_session):
+            with self.subTest(conform=conform.__name__):
+                del self.calls[:]
+                status, out, errors = conform(*self.GATE)
+                self.assertEqual(status, 0, out + errors)
+                self.assertEqual(self.runs(), [{"prefix": None, "kinds": BOTH, "timeout": 10.0}])
+                self.assertEqual(self.last_build(), (["Else/Area/three", "Mod/Area/one", "Mod/Area/two"], 2))
+                self.assertIn("conform: gate open\n", out)
+                document = json.loads(conform("--gate", "--" + HELD, "--filter", "Mod/Area/", "--json")[1])
+                self.assertEqual((document["ok"], document["ratchet"]["listed"]), (True, 5))
+                self.assertNotIn("built", document)
+        self.tree.probe("Else/Area/three", "crash")
+        self.tree.golden("Else/Area/three")
+        for conform in (self.conform, self.in_session):
+            with self.subTest(conform=conform.__name__, tree="a listed probe of another area crashes"):
+                status, out, errors = conform(*self.GATE)
+                self.assertEqual(status, 1, out + errors)
+                self.assertIn("GATE the ratchet is violated in: Else/Area", out)
+                self.assertIn("conform: gate closed", out)
+                self.assertNotIn("conform: gate open", out)
+        status, out, errors = self.conform("--ratchet")
+        self.assertEqual(status, 1, out + errors)
+        self.assertIn("RATCHET Else/Area/three is listed in PASSING.txt and is now FAIL", out)
+
+    def test_a_listed_probe_of_the_area_that_fails_closes_the_gate(self):
         self.tree.probe("Mod/Area/two", "trap")
         self.tree.golden("Mod/Area/two")
         status, out, errors = self.conform(*self.GATE)
         self.assertEqual(status, 1, out + errors)
         self.assertIn("GATE the ratchet is violated in: Mod/Area", out)
         self.assertIn("conform: gate closed", out)
-
-    def test_the_gate_of_the_merge_queue_takes_every_probe(self):
-        # In the queue's session the gate is the judge of the merge (PROMPT_AMENDMENTS item 14):
-        # every probe is built and run, or was by the ratchet of the same session, and every
-        # listed probe is held to passing.
-        del self.calls[:]
-        status, out, errors = self.in_session(*self.GATE)
-        self.assertEqual(status, 0, out + errors)
-        self.assertEqual(self.runs(), [{"prefix": None, "kinds": BOTH, "timeout": 10.0}])
-        self.assertEqual(self.last_build(), (["Else/Area/three", "Mod/Area/one", "Mod/Area/two"], 2))
-        self.assertNotIn("alone were built", out)
-        self.assertNotIn("built", json.loads(self.in_session(*self.GATE, "--json")[1]))
-        self.tree.probe("Else/Area/three", "crash")
-        self.tree.golden("Else/Area/three")
-        status, out, errors = self.in_session(*self.GATE)
-        self.assertEqual(status, 1, out + errors)
-        self.assertIn("GATE the ratchet is violated in: Else/Area", out)
-        # The same tree outside the session: the area is judged, and the ratchet run reports the probe.
-        status, out, errors = self.conform(*self.GATE)
-        self.assertEqual(status, 0, out + errors)
-        status, out, errors = self.conform("--ratchet")
-        self.assertEqual(status, 1, out + errors)
-        self.assertIn("RATCHET Else/Area/three is listed in PASSING.txt and is now FAIL", out)
-
-    def test_the_whole_lists_are_read_again_after_a_gate_of_one_area(self):
-        import judge
-        real = judge.read_id_list
-        status, out, errors = self.conform(*self.GATE)
-        self.assertEqual(status, 0, out + errors)
-        self.assertIs(judge.read_id_list, real)
-        self.assertEqual(self.listed(), ["Else/Area/three", "Mod/Area/one", "Mod/Area/two"])
 
 
 if __name__ == "__main__":

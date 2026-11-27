@@ -256,14 +256,8 @@ even then); `FAIL` (the run did not finish, or there is a difference); `PASS`.
 - **`--ratchet`**: every listed probe, public and holdout, must exist and pass unless quarantined.
 - **`--gate --holdout --filter <Module>/<Area>`** (PROMPT_AMENDMENTS item 14): the area has at least
   one public and one holdout probe, every non-quarantined probe of it passes, its pass rates are
-  within 10 points, and the ratchet holds. A set whose probes are all
+  within 10 points, and the ratchet holds over the whole tree. A set whose probes are all
   quarantined verifies nothing and has no pass rate to compare, so it closes the gate too.
-  The ratchet is checked over the whole tree in the merge queue (in its session of the probe
-  runner, or with `--modules` as far as those reach) and with `--root` or `--results`. A gate
-  that an agent asks for on its own tree builds and runs the area alone
-  (`conformance/ProbeKit/Linux/README.md`, "Filters"): its ratchet is checked for the listed
-  probes of the area, its last line says so, and the JSON report carries `"built"`, the area;
-  the other listed probes are held to passing by `tools/conform --ratchet`.
 - **`--gate --holdout --baseline --filter <Module>/<Area>`** (PROMPT_AMENDMENTS item 24): the gate
   of an area whose module has no target in `Package.swift`, so that nothing under `Sources/` can
   change what its probes observe. It differs from the gate above in one condition: instead of

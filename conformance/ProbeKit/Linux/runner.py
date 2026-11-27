@@ -568,8 +568,11 @@ class Runner:
           changed since, which a build of this run has to name before they are left out;
         - the same two among `others`, which the list goes on to hold for the run that
           builds them; the first of these also holds what another build found of a probe of
-          this one, which this build neither goes by nor settles."""
-        nothing = {}, False, set(), {}, set()
+          this one, which this build neither goes by nor settles;
+        - the ids the list marks as carried through a change of the tree by runs that did not
+          build them: no build has said of them that they still do not compile beside the
+          probes as they are now."""
+        nothing = {}, False, set(), {}, set(), set()
         path = os.path.join(self.sealed, "excluded.json")
         if not os.path.lexists(path):
             return nothing
@@ -580,7 +583,8 @@ class Runner:
                     or not isinstance(cache.get("probes"), dict) or not all(isinstance(detail, str) for detail in cache["probes"].values()) \
                     or not (former or isinstance(cache.get("found"), dict) and all(isinstance(key, str) for key in cache["found"].values())
                             and cache["found"].keys() == cache["probes"].keys()) \
-                    or not isinstance(cache.get("earlier", []), list) or not all(isinstance(identifier, str) for identifier in cache.get("earlier", [])):
+                    or not all(isinstance(cache.get(name, []), list) and all(isinstance(identifier, str) for identifier in cache.get(name, []))
+                               for name in ("earlier", "carried")):
                 raise ValueError("the list of probes that do not build is not in the runner's format")
         except ValueError as error:
             sys.stderr.write("conform: %s; it is ignored and written again\n" % error)
@@ -615,14 +619,16 @@ class Runner:
                     carried[identifier] = (detail, OR.join(live))
                 else:
                     elsewhere.add(identifier)
-        return kept, unchanged, pending, carried, elsewhere
+        return kept, unchanged, pending, carried, elsewhere, set(cache.get("carried", [])) & set(cache["probes"])
 
-    def remember(self, tree, excluded, earlier=()):
+    def remember(self, tree, excluded, earlier=(), carried=()):
         """Keeps the probes found not to compile, each with the signature it was found on, the
-        signature of the tree the list was written for, and the ids of the probes an earlier
-        run found on something that has changed and that no build has settled since."""
+        signature of the tree the list was written for, the ids of the probes an earlier
+        run found on something that has changed and that no build has settled since, and the
+        ids of the entries kept through a change of the tree by a run that did not build them."""
         cache = {"cache": CACHE_VERSION, "signature": tree, "probes": {identifier: detail for identifier, (detail, _) in excluded.items()},
-                 "found": {identifier: found for identifier, (_, found) in excluded.items()}, "earlier": sorted(earlier)}
+                 "found": {identifier: found for identifier, (_, found) in excluded.items()}, "earlier": sorted(earlier),
+                 "carried": sorted(set(carried) & set(excluded))}
         self.replace(os.path.join(self.sealed, "excluded.json"), (json.dumps(cache, indent=1, sort_keys=True) + "\n").encode("utf-8", "replace"))
 
     def write_stage(self, probes):
@@ -831,7 +837,12 @@ class Runner:
             the package, for an error in the probe; the whole build, for an error elsewhere."""
             return self.with_sources(package, [probe]), sha256(("%s\n%s" % (among, probe.id)).encode())
 
-        kept, unchanged, pending, carried, elsewhere = self.earlier_run(tree, keys, probes, others, scope)
+        kept, unchanged, pending, carried, elsewhere, doubted = self.earlier_run(tree, keys, probes, others, scope)
+        # The signature of the tree is written anew below, and says of an entry this build does
+        # not settle only that its probe's source and the package are as they were. Once other
+        # probes have changed, such an entry is marked, and the run that builds its probe
+        # stages it once as after any change of other probes, whatever the signature says then.
+        unsettled = set(carried) if not unchanged else set(carried) & doubted
 
         def found(probe, placed):
             """What the list keeps for a probe this build found: where it was found (in its
@@ -853,7 +864,8 @@ class Runner:
         # package that has changed: none of them is left out before a build of this run has
         # named it. Once a failed build has named probes, the pending ones it did not name are
         # staged first, so that the compiler gets to them together in the next build.
-        excluded, trusted = (dict(kept), {}) if unchanged else ({}, kept)
+        trusted = {identifier: entry for identifier, entry in kept.items() if not unchanged or identifier in doubted}
+        excluded = {identifier: entry for identifier, entry in kept.items() if identifier not in trusted}
         moved = False
         while True:
             staged = [probe for probe in probes if probe.id not in excluded]
@@ -873,7 +885,7 @@ class Runner:
             excluded.update(again)
             trusted = {}
             pending -= set(excluded)
-            self.remember(tree, dict(carried, **excluded), elsewhere | pending)
+            self.remember(tree, dict(carried, **excluded), elsewhere | pending, unsettled - set(excluded))
             # Counts only: a line of standard error names no probe (R56).
             sys.stderr.write("conform: build %d failed; %d of %d probes are left out so far because they do not compile\n"
                              % (self.builds, len(excluded), len(probes)))
@@ -886,7 +898,7 @@ class Runner:
                     probe.first = probe.id in pending
                 sys.stderr.write("conform: %d probes that an earlier run left out are staged first from here on\n" % len(pending))
             sys.stderr.flush()
-        self.remember(tree, dict(carried, **excluded), elsewhere)
+        self.remember(tree, dict(carried, **excluded), elsewhere, unsettled - set(excluded))
         excluded = {identifier: detail for identifier, (detail, _) in excluded.items()}
         try:
             mode = os.stat(self.host).st_mode
