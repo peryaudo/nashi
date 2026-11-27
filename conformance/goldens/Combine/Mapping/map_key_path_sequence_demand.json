@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/map_key_path_sequence_demand",
+  "records": [
+    {
+      "key": "events after a demand of two",
+      "kind": "value",
+      "value": ["subscription", "value 3", "value 5"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 3", "value 5", "value 1", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c870ae82af9faae5ba1e45af98f381102eeb34ae5c76bf698495084728494eeb"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/map_key_path3_empty",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba03ce1a326c1995da45b71abb6bf2bed39cce1edb2224feec3e06129e4df650"
+}

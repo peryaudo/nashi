@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/map_error_inner_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "MapError"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4f2db084b0514bd39e33c038d8bb78e410334201267487f79a5d431d175e7ed"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/scan_initial_result_not_first_other",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [44, 42]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "718f72a0f4110bb4ab5b248215bb38b74ae9287e38368c3604fa506d30be4af4"
+}

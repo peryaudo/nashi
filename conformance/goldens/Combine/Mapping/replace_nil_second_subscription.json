@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/replace_nil_second_subscription",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "subscription", "second request unlimited", "value 1", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6ab1a0067809a9c492f62384624c966cbba9de6391d6b958c85af9e79520e44"
+}

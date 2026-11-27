@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/try_scan_upstream_failure_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "transform t 7", "value t7", "upstream got back max 0", "upstream sends failure bang", "failure bang", "transform t7 9", "value t79", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17be3fa11f889def00fc49e1cbc543e5ba5bc0606efb6f817490913a89a54b81"
+}

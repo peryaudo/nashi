@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/map_key_path_subject_two_sinks_other",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value 6", "value 2", "value 4", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value 6", "value 2", "value 4", "finished"]
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17a86c8ae5c3b7550e0d21a26d1ed020acda4969b2fe381316a7f89f84348d71"
+}

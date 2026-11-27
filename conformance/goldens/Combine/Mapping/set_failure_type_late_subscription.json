@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/set_failure_type_late_subscription",
+  "records": [
+    {
+      "key": "events before the upstream hands over a subscription",
+      "kind": "value",
+      "value": ["upstream subscribed"]
+    },
+    {
+      "key": "events after a value without a subscription",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "value 1", "upstream got back max 0", "subscription", "upstream request unlimited", "value 3", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01c93c132f1a7586dd72b51532ca60caa4741da53b2db8a268c2617ae5f3957f"
+}

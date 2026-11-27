@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/prop_TryScan_nextPartialResult",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "a1"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["transform a 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0097c51ffba86164c4d83046398c5de4c3aede9d49c2338de4ed8fab5543d1fc"
+}

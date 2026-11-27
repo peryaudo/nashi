@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/prop_Scan_initialResult_after_element",
+  "records": [
+    {
+      "key": "initialResult after an element was published",
+      "kind": "value",
+      "value": "s"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "transform s 1", "value s1", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "603da821b3220f7f25030a2c54353816e7c1dea3a496fede4b362c5873d04aa9"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/try_scan_throws_then_request_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 5", "transform t 7", "value t7", "upstream got back max 0", "transform t7 8", "upstream cancel", "failure boom", "upstream got back max 0"]
+    },
+    {
+      "key": "events added by the request and the cancel",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc597c13ba1ed7b2757221e5c58cffbee57ddc3652e7e930c9a3da2c539aeb10"
+}

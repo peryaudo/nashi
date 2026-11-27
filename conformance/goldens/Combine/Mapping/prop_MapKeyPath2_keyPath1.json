@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/prop_MapKeyPath2_keyPath1",
+  "records": [
+    {
+      "key": "is the key path given at its place",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value read through it",
+      "kind": "value",
+      "value": "a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97d248b1cc6ac6c38b01be7e241e2070de6f4441f365857a963a3e9cf8a80f31"
+}

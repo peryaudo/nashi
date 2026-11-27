@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/set_failure_type_inner_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "SetFailureType"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3229a2683815001c8baf5990110d2c104c1d4209ddec004ea660a4c700ef7564"
+}

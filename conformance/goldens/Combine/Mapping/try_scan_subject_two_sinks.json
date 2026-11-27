@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/try_scan_subject_two_sinks",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value s1", "failure bang"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value s1", "failure bang"]
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["transform s 1", "transform s 1", "transform s1 2", "transform s1 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dbd53e769aebcc18fe8abc5fd9139d91a8e07110b6154d1156119eb88b540cee"
+}

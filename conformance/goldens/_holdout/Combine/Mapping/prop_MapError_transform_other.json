@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/prop_MapError_transform_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "fromBang"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["transform bang"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8be84824fe2b0bed9ed1211fb8a13385f1d526696e3d62b35d1e66fa07d0449"
+}

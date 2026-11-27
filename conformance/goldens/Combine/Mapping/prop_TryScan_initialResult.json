@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/prop_TryScan_initialResult",
+  "records": [
+    {
+      "key": "initialResult",
+      "kind": "value",
+      "value": "s"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5010f3bbb468420c8f689b42d22293bfc9bdecc78b97af5b6900f5031ed0b18"
+}

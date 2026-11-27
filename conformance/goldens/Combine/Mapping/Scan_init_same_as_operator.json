@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/Scan_init_same_as_operator",
+  "records": [
+    {
+      "key": "made with the initializer",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "transform s 1", "value s1", "upstream got back max 0", "transform s1 2", "value s12", "upstream got back max 0", "transform s12 3", "value s123", "upstream got back max 0", "upstream sends finished", "finished"]
+    },
+    {
+      "key": "made with the operator",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "transform s 1", "value s1", "upstream got back max 0", "transform s1 2", "value s12", "upstream got back max 0", "transform s12 3", "value s123", "upstream got back max 0", "upstream sends finished", "finished"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef77aa2da44fef1fbaeaaa44f9596bd69945b12cba0965dc2f08065824021af3"
+}

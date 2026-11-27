@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/prop_MapError_upstream_boundary",
+  "records": [
+    {
+      "key": "elements of the upstream",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fd2e33c8c74bc9f48039f5bc804ff97885b326f71ec6d072af20973ef611a80"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/map_error_subject_two_sinks_other",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value 7", "value 8", "value 9", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value 7", "value 8", "value 9", "finished"]
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7705ca797cdfb05c9d7631e6a5eef136b34fe162652405f539db6243b8ccb0a4"
+}

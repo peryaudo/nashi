@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/map_subject_two_sinks_other",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value n7", "value n8", "value n9", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value n7", "value n8", "value n9", "finished"]
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["transform 7", "transform 7", "transform 8", "transform 8", "transform 9", "transform 9"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3010eed915994a40709319586cad6401a34038b9ba49ed26d2f0dde9fa022808"
+}

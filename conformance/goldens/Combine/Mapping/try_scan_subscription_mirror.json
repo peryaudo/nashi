@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/try_scan_subscription_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["downstream", "status", "result"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2684ed072946bcb79cd97cb852769733e0ffb637636ff05c432fac0cef71a77e"
+}

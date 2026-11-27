@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/prop_Scan_upstream_subscribed_directly",
+  "records": [
+    {
+      "key": "elements from the upstream",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "completions from the upstream",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89382b2c7129b626ae1bfd6dfa9332bcf6c98799d30783f86f50c62542e66118"
+}

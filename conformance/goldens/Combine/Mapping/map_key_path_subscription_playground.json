@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/map_key_path_subscription_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<none>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9747f07d5046683a38ada4fe21f8c7617575b1029be12cc9b1fb91cc079ad7a4"
+}

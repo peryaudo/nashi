@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/try_scan_inner_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["downstream", "status", "result"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9441042095d6b234209632f6e3542b4d932f69d975082cb75f9ab604add9de3"
+}

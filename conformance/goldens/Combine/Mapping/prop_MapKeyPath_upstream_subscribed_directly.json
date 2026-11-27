@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/prop_MapKeyPath_upstream_subscribed_directly",
+  "records": [
+    {
+      "key": "elements from the upstream",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "completions from the upstream",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27820edf396e822e3d98268c3dfd2cf9810e40ddfae826dda02aa0bb23de15d3"
+}

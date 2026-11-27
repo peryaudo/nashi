@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/try_map_subscription_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "TryMap"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a3275871e7f74ca0598a28a7aedc03df3b264b3c3c993e8aceb93e66fd68fdd"
+}

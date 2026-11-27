@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/compile_conformances_MapError",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d28068ffb83d7ecc3e8ce0be0444def0537407786dcd854bcdea50f3e75e3286"
+}

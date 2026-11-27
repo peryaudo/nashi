@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/fusion_try_map_try_map_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "first 1", "second n1", "value 2", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b926e7d639ef9e027ca9831ad74b425aba5a0524fcca82ab262dc6a440eefa2a"
+}

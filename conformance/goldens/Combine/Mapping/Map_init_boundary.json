@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/Map_init_boundary",
+  "records": [
+    {
+      "key": "events at the call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c4c261bad836db0a2d6308a6aec282c71932b15e5c915436d07ae63d5627669"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/prop_MapError_transform_from_inits",
+  "records": [
+    {
+      "key": "result of the one made with transform:",
+      "kind": "value",
+      "value": "fromBoom"
+    },
+    {
+      "key": "result of the one made without a label",
+      "kind": "value",
+      "value": "fromBoom"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["transform boom", "transform boom"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "561dfda2577a4aab5db50ed71a5b1d0e8b75ef45b9d1495d54e09108df710afd"
+}

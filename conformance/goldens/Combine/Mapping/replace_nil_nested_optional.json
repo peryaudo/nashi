@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/replace_nil_nested_optional",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "value Optional(1)", "upstream got back max 0", "value nil", "upstream got back max 0", "value Optional(7)", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a39fdfb49ca6f8084b77a0621efbd32f3159339a75a5b36ec636971ed6ec101"
+}

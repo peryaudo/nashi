@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/try_scan_subject_two_sinks_other",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value t7", "failure boom"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value t7", "failure boom"]
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["transform t 7", "transform t 7", "transform t7 8", "transform t7 8"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb74b31c9d690f10488739e3ace94d8c814476b921aa6053a71684b64a1bbed2"
+}

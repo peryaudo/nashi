@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/set_failure_type_subscription_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<none>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f12bbb5615cfce2a4deace233b618fcf03fcc58d97e2c87c13f942b989d5634a"
+}

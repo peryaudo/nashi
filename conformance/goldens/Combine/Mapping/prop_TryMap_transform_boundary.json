@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/prop_TryMap_transform_boundary",
+  "records": [
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": "bang"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["transform 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dbd9bf28543067626ee3daa1bf5fc90e3dcd3e70c88c3abfa0197b995851d06b"
+}

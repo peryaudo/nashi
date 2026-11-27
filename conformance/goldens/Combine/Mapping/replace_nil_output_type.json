@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/replace_nil_output_type",
+  "records": [
+    {
+      "key": "output type",
+      "kind": "value",
+      "value": "Int"
+    },
+    {
+      "key": "printed elements",
+      "kind": "value",
+      "value": ["4", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75beb62cd03bb41ad0cac6e38bde25c2e33210b17b795ec35f80304d7b959db4"
+}

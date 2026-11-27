@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/map_key_path2_late_subscription",
+  "records": [
+    {
+      "key": "events before the upstream hands over a subscription",
+      "kind": "value",
+      "value": ["upstream subscribed"]
+    },
+    {
+      "key": "events after a value without a subscription",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "value (3, \"a\")", "upstream got back max 0", "subscription", "upstream request unlimited", "value (1, \"c\")", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bff9a17392a2ec71a37109f8d222556a17428e11f7d450e4cfa95cfb966fe2d8"
+}

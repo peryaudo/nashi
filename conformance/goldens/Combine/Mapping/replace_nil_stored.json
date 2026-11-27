@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Mapping/replace_nil_stored",
+  "records": [
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "transform of nil gives",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "transform of a value gives",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events without a subscriber",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1415317d3435d4774cdc3a14422a697f759f2a31d3189fb4affcccfc95bc419e"
+}

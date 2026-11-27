@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/fusion_set_failure_type_boundary",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ffdaa2584ba56a11abc8393f4128cc93b5d8847cf7d79466322411cd5ba9d09"
+}

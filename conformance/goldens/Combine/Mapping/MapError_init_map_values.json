@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/MapError_init_map_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "value 1", "upstream got back max 0", "value 2", "upstream got back max 0", "value 3", "upstream got back max 0", "upstream sends failure boom", "transform boom", "failure fromBoom"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95293bb78a03563a5640df6c66be085ecbde3589a3dc3df7341158547e71f09d"
+}

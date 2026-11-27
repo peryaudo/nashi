@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/try_scan_sequence_demand",
+  "records": [
+    {
+      "key": "events after a demand of two",
+      "kind": "value",
+      "value": ["subscription", "transform s 1", "value s1", "transform s1 2", "failure bang"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "transform s 1", "value s1", "transform s1 2", "failure bang"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a60c974f032d5e4b30502bda1ff28e74ce390b3fc526ff7f85b39e518d768021"
+}

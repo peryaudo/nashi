@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/TryScan_init_boundary",
+  "records": [
+    {
+      "key": "events at the call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e332a6203ca3a64038e52574d3dc34058cf2ce2de4f5d2fe85956a7d5dc583b3"
+}

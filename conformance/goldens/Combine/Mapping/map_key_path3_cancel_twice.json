@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/map_key_path3_cancel_twice",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream cancel", "upstream cancel", "upstream request max 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f690a1f068555536da119d32cc0dc63380d53639a37ffc5ebcb73e81c046b58d"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/replace_nil_sequence_demand",
+  "records": [
+    {
+      "key": "events after a demand of two",
+      "kind": "value",
+      "value": ["subscription", "value 1", "value 0"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 1", "value 0", "value 3", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd058d9f2e37f3758a3faf29cc5894868ee785bfa776ba51ac3b6e5e491c45f3"
+}

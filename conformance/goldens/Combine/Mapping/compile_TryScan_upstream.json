@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/compile_TryScan_upstream",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf02839a0a88ba0cbe98a4e7a291e4e924b3e1f1c3b13174b2ae2abbbf9f1af9"
+}

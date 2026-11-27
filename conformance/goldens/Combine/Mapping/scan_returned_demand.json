@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/scan_returned_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 1", "transform s 1", "value s1", "upstream got back max 1", "transform s1 3", "value s13", "upstream got back max 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67b5df6f62c63e584441bbf4330776b71d5638f44cad4659229acce219202123"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/replace_nil_demand_in_steps",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 2", "upstream request max 1", "upstream request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1da8e20850b142b91388d85e62af2dec7535c6886700499e928bec573a24aef3"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/prop_TryScan_nextPartialResult_boundary",
+  "records": [
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": "bang"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["transform a 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bc388fde7112242712d2557be31388018e935463c0d5f2dcd4508818465583b"
+}

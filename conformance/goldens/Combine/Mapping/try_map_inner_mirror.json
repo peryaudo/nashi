@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/try_map_inner_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b2aadf65e4774257aeb7fdc774957b2b16302cc9d38c019acc1875a694b47a7"
+}

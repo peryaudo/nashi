@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/try_map_second_subscription",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "second cancel", "transform 1", "value n1", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e4e024007ff8f5b1fd3968777980ee269325fb8b8164d50bb82a7cfecc747a9"
+}

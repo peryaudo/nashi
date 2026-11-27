@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/compile_Publisher_replace_nil",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eba4cca997d091e3c9b98b450e52528f41397d54855f17ff948c80b385b62c78"
+}

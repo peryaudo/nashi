@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/replace_nil_inner_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5981d86b24cd2ebfa82bf8b6f5e53ed811fb42580db0aad74f07a454177c19f"
+}

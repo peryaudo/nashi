@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/replace_nil_inner_identity",
+  "records": [
+    {
+      "key": "something subscribed to the upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it is the downstream subscriber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Map"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c9aaa5bc212a4ac4ad350532e00e723c6929ab58a07613d3e41908ce4e76003"
+}

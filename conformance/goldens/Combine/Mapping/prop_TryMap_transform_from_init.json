@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/prop_TryMap_transform_from_init",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "n3"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["transform 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "878ba92e55229b52eb87472f0a38ee764b471dae97b01f8e6027d1f2be1a9471"
+}

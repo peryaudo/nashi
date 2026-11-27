@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/prop_Map_transform_from_init",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "n2"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["transform 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a22abb52d4f828470103e0a68c99d89b909e3052430205ccdbbd5a6fb4739faf"
+}

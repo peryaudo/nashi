@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/map_key_path3_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Link"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7387669298c44ab35f1fadedf79888ee71d6037abfb05d65f0baacf2541f60d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/set_failure_type_demand_in_steps",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 2", "upstream request max 1", "upstream request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd5dba41c585e615e45a9dff5bb63d4b8ac5df5a7750c45e4022e74b1c7c7acf"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/try_scan_releases_on_finish",
+  "records": [
+    {
+      "key": "subscriber alive after subscribing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscriber alive after the completion",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf1d513feacb861163fad4baa66fab76f30a47f8f42e61ac673a7fbf93b8854d"
+}

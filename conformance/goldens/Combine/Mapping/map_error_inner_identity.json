@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/map_error_inner_identity",
+  "records": [
+    {
+      "key": "something subscribed to the upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it is the downstream subscriber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "MapError"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa5a9850207fd58d77d53bc461efdfdefe50cd99cde228e13b0e1de5507a0c9b"
+}

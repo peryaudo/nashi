@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Mapping/set_failure_type_stored",
+  "records": [
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events without a subscriber",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8c4d0678e3963e8204fa939fef83e99191b44be817f47105ba9c76ee37131cf"
+}

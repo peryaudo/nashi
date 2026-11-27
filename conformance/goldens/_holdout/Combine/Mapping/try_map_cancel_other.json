@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/try_map_cancel_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "transform 7", "value n7", "upstream got back max 0", "upstream cancel", "transform 9", "value n9", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "504402b1454d6ed5b21f0aceba064a7f2a704fcb9ae1b9278cf608ae5714dd9d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Mapping/compile_TryScan_nextPartialResult",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4e5e8c528c65f74dd24d4ad24fe3a06360c7b897e7941a3385d042fc14bffba"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Mapping/replace_nil_late_subscription",
+  "records": [
+    {
+      "key": "events before the upstream hands over a subscription",
+      "kind": "value",
+      "value": ["upstream subscribed"]
+    },
+    {
+      "key": "events after a value without a subscription",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "value 1", "upstream got back max 0", "subscription", "upstream request unlimited", "value 3", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a64cb2bf688b7fbc4a23a2c3e47ddd9ef49461e7fdd70197b3d9747bac1fc5a"
+}
