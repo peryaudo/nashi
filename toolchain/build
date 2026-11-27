@@ -88,14 +88,31 @@ executable for `-target <triple>`. A job whose build succeeded therefore
 - writes into `bin` of the copy `<triple>.cfg` for every triple of NASHI_TRIPLES:
   `-fobjc-runtime=ios-<version>`, with the version of the runtime that oracle/ORACLE_ENV.json
   pins, and, for the architecture of this machine, three inputs of a link (`$` marks them):
-  `lib/swift/nashi/<arch>/objcrt.o` of the copy, `-lobjc`, and `-z nostart-stop-gc`.
+  `lib/swift/nashi/<arch>/objcrt.o` of the copy, `-l:libobjc.so`, and `-z nostart-stop-gc`.
 
 So `clang -target <arch>-nashi-linux-gnu` of the copy compiles and links for the runtime Nashi
-ships; `good_clang` below gives its path. A configuration file has no conditions:
-`-nostartfiles` does not take objcrt.o out of such a link, `--no-default-config` does, and
-swiftc's driver, whose link line is complete, passes it. The clang in the build tree gets no
-configuration file, because every worktree builds the runtime's own library with it. A job
-whose runtime build fails or leaves no objcrt.o ends with status 1.
+ships; `good_clang` below gives its path. clang finds the file by the triple as it is written
+and, when the OS carries a version with a minor component (`linux17.0`), by the triple without
+the version. NASHI_TRIPLES therefore holds every way swiftc lets the target be written but for
+the OS version (patch 0010 of the series: aarch64, arm64 or x86_64; `nashi`; `linux`; `gnu`).
+One kind of triple is left that is the target to swiftc and plain Linux to this clang: one
+whose OS version has a single component (`linux17`), for which clang looks for no other file.
+
+A configuration file has no conditions: every link by clang gets the three inputs, also one
+with `-nostartfiles` or `-nostdlib` and a relocatable one (`-r`), which must not have them: an
+image linked from an object that holds objcrt.o holds it twice. The library is therefore named
+by its file, the shared library, and not `-lobjc`: both linkers refuse a shared library in a
+relocatable link, so such a link by clang fails and leaves no object, where `-lobjc` would
+have let it pass and taken a static library of that name (GCC's runtime) into the object.
+`--no-default-config` takes the three out, with the runtime to compile for; a relocatable link
+is made with it, and swiftc's driver, whose link line is complete, passes it.
+The clang in the build tree gets no configuration file, because every worktree builds the
+runtime's own library with it.
+
+The runtime build runs as the compiler build does: under harness/limited, in a session of its
+own that is ended as a whole, watched for a signal and for the disk, and for at most
+RUNTIME_SECONDS. A job whose runtime build fails, is stopped or leaves no objcrt.o ends with
+status 1.
 
 Starting
 --------
@@ -188,9 +205,13 @@ KEPT_NAME = "nashi-kept"
 KEPT_NUMBER = re.compile(r"[1-9][0-9]*\Z")
 RUNTIME_NAME = "nashi-objc4"  # where the Objective-C runtime is built, in the build directory
 RUNTIME_SECONDS = 1800
+# The runtime's library as a link by clang names it: by its file, which no relocatable link takes.
+RUNTIME_LIBRARY = "libobjc.so"
 IOS_VERSION = re.compile(r"[1-9][0-9]*\.[0-9]+\Z")
-# The triples clang gets a configuration file for, with the architecture of each.
-NASHI_TRIPLES = {"aarch64-nashi-linux-gnu": "aarch64", "x86_64-nashi-linux-gnu": "x86_64"}
+# The triples clang gets a configuration file for, with the architecture of each: one for every
+# way swiftc lets the architecture of the target be written (toolchain/patches/swift, 0010).
+NASHI_TRIPLES = {"aarch64-nashi-linux-gnu": "aarch64", "arm64-nashi-linux-gnu": "aarch64",
+                 "x86_64-nashi-linux-gnu": "x86_64"}
 KEPT_TOOLS = ("clang", "ld.lld")  # of the build tree of LLVM, kept beside swiftc
 PATCHES = os.path.join(HERE, "patches")
 PATCHED = ("swift",)  # the repositories that can be built from a patched copy
@@ -617,7 +638,8 @@ def configuration(arch, version, registers):
     lines = ["# Written by toolchain/build: what clang needs for the Nashi target (toolchain/README.md).",
              "-fobjc-runtime=ios-" + version]
     if registers:
-        lines += ["$<CFGDIR>/../lib/swift/%s/%s/objcrt.o" % (SUBDIR, arch), "$-lobjc", "$-Wl,-z,nostart-stop-gc"]
+        lines += ["$<CFGDIR>/../lib/swift/%s/%s/objcrt.o" % (SUBDIR, arch), "$-l:" + RUNTIME_LIBRARY,
+                  "$-Wl,-z,nostart-stop-gc"]
     return "\n".join(lines) + "\n"
 
 
@@ -708,15 +730,19 @@ def build_command(root, jobs):
     ]
 
 
+def limited_environment(jobs):
+    """The environment of a command run under harness/limited with `jobs` compile jobs."""
+    return dict(os.environ, NASHI_MEM_MAX="%dK" % (max(memory_bytes() - RESERVED_BYTES, GIB) // 1024),
+                NASHI_CPU_QUOTA="%d%%" % (jobs * 100))
+
+
 def build_environment(root, build, jobs):
-    env = dict(os.environ)
+    env = limited_environment(jobs)
     env.update(SWIFT_SOURCE_ROOT=root, SWIFT_BUILD_ROOT=build,
                # The build script takes swift from the directory of this name below the source root.
                SWIFT_REPO_NAME=os.path.basename(copy_path(root, "swift")),
                # Nothing may be written into the checkout: it must stay at its pins.
-               PYTHONDONTWRITEBYTECODE="1",
-               NASHI_MEM_MAX="%dK" % (max(memory_bytes() - RESERVED_BYTES, GIB) // 1024),
-               NASHI_CPU_QUOTA="%d%%" % (jobs * 100))
+               PYTHONDONTWRITEBYTECODE="1")
     return env
 
 
@@ -774,42 +800,53 @@ class Job:
                      % (tree, homes[0] if len(homes) == 1 else "no one source directory", source))
             shutil.rmtree(tree)
 
-    def run_build(self):
-        """Run the build to its end; the text of a failure, or None."""
-        command = [LIMITED] + build_command(self.root, self.jobs)
-        self.say("toolchain/build: start %s pid %d jobs %d: %s" % (
-            time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), os.getpid(), self.jobs,
-            " ".join(shlex.quote(part) for part in command[1:])))
+    def stopped(self):
+        return "stopped by signal %d; run toolchain/build again to continue" % self.signal
+
+    def supervise(self, command, env, seconds=None):
+        """Run `command` under harness/limited to its end, in a session of its own that holds the
+        lock of the build tree: (its exit status, None), or (None, why the job ended it and every
+        process of its group: a signal to the job, the disk, or `seconds` that have passed).
+        """
         try:
-            process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=self.log, stderr=self.log,
-                                       env=build_environment(self.root, self.build, self.jobs), cwd=self.build,
-                                       start_new_session=True, pass_fds=(self.lock,))
+            process = subprocess.Popen([LIMITED] + list(command), stdin=subprocess.DEVNULL, stdout=self.log, stderr=self.log,
+                                       env=env, cwd=self.build, start_new_session=True, pass_fds=(self.lock,))
         except OSError as error:
-            raise Cannot("cannot run %s: %s" % (command[0], error))
-        checked = time.monotonic()
+            raise Cannot("cannot run %s: %s" % (LIMITED, error))
+        began = checked = time.monotonic()
         try:
             while True:
                 try:
-                    status = process.wait(timeout=0.5)
-                    break
+                    return process.wait(timeout=0.5), None
                 except subprocess.TimeoutExpired:
                     pass
                 if self.signal is not None:
                     self.stop(process)
-                    return "stopped by signal %d; run toolchain/build again to continue" % self.signal
+                    return None, self.stopped()
+                if seconds is not None and time.monotonic() - began >= seconds:
+                    self.stop(process)
+                    return None, "stopped: %s did not end within %d s" % (command[0], seconds)
                 if time.monotonic() - checked >= DISK_PERIOD:
                     checked = time.monotonic()
                     size, available = disk(self.build)
                     if low(size, available):
                         self.stop(process)
-                        return ("stopped: %d of %d bytes of the disk are available, less than %d%%; free space and "
-                                "run toolchain/build again to continue" % (available, size, FREE_FRACTION))
+                        return None, ("stopped: %d of %d bytes of the disk are available, less than %d%%; free space and "
+                                      "run toolchain/build again to continue" % (available, size, FREE_FRACTION))
         except BaseException:
             self.stop(process)
             raise
-        if status != 0:
-            return "the build ended with status %d" % status
-        return None
+
+    def run_build(self):
+        """Run the build to its end; the text of a failure, or None."""
+        command = build_command(self.root, self.jobs)
+        self.say("toolchain/build: start %s pid %d jobs %d: %s" % (
+            time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), os.getpid(), self.jobs,
+            " ".join(shlex.quote(part) for part in command)))
+        status, failure = self.supervise(command, build_environment(self.root, self.build, self.jobs))
+        if failure is None and status != 0:
+            failure = "the build ended with status %d" % status
+        return failure
 
     def begin(self):
         """Leave of the last good build what stays true while this job changes the tree: a record
@@ -862,15 +899,11 @@ class Job:
             return "the build ended with status 0 but left no clang at %s" % clang
         out = os.path.join(self.build, RUNTIME_NAME)
         argv = (self.objc4, "--clang", clang, "--out", out, "--jobs", str(self.jobs))
-        try:
-            run = subprocess.run(argv, stdin=subprocess.DEVNULL, stdout=self.log, stderr=self.log, cwd=self.build,
-                                 timeout=RUNTIME_SECONDS)
-        except subprocess.TimeoutExpired:
-            return "the Objective-C runtime was not built: %s did not end within %d s" % (self.objc4, RUNTIME_SECONDS)
-        except OSError as error:
-            raise Cannot("cannot run %s: %s" % (self.objc4, error))
-        if run.returncode != 0:
-            return "the Objective-C runtime was not built: %s ended with status %d" % (self.objc4, run.returncode)
+        status, failure = self.supervise(argv, limited_environment(self.jobs), RUNTIME_SECONDS)
+        if failure is not None:
+            return "the Objective-C runtime was not built: " + failure
+        if status != 0:
+            return "the Objective-C runtime was not built: %s ended with status %d" % (self.objc4, status)
         built = os.path.join(out, "lib", "objcrt.o")
         mode = kind(built)
         if mode is None or not stat.S_ISREG(mode) or os.path.getsize(built) == 0:
@@ -949,20 +982,16 @@ class Job:
         try:
             self.begin()
             self.retire()
-            failure = self.run_build()
-            if failure is None and self.signal is not None:
-                failure = "stopped by signal %d; run toolchain/build again to continue" % self.signal
-            if failure is None:
-                failure = self.hello(compiler_path(self.build), "the built compiler")
-            if failure is None:
-                failure = self.runtime()
-            if failure is None:
-                kept = self.keep(True)
-                failure = self.hello(kept, "the kept copy of the compiler")
-            if failure is None:
-                write_json(os.path.join(self.build, BUILT_NAME),
-                           {"schema": 1, "compiler": compiler_path(self.build), "kept": kept,
-                            "clang": os.path.join(os.path.dirname(kept), "clang"), "sources": self.sources})
+            failure, kept = self.run_build(), []
+            # A signal that came during a step that does not watch for it ends the job before the next step.
+            for step in (lambda: self.hello(compiler_path(self.build), "the built compiler"), self.runtime,
+                         lambda: kept.append(self.keep(True)),
+                         lambda: self.hello(kept[0], "the kept copy of the compiler"),
+                         lambda: write_json(os.path.join(self.build, BUILT_NAME),
+                                            {"schema": 1, "compiler": compiler_path(self.build), "kept": kept[0],
+                                             "clang": os.path.join(os.path.dirname(kept[0]), "clang"), "sources": self.sources})):
+                if failure is None:
+                    failure = self.stopped() if self.signal is not None else step()
             status, text = (1, failure) if failure else (0, "built %s; the hello-world ran" % compiler_path(self.build))
         except Failed as error:
             status, text = 1, str(error)

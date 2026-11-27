@@ -1,0 +1,58 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nashi <nashi@example.invalid>
+Date: Fri, 27 Nov 2026 05:45:16 -0800
+Subject: [PATCH 10/10] Basic: take as Nashi's only the triples clang is
+ configured for
+
+clang is not patched for the target. It learns of it from a
+configuration file, <arch>-nashi-linux-gnu.cfg, which it finds by the
+triple as it is written. tripleIsNashi() looked at the vendor, the OS
+and the environment kind alone, so swiftc took riscv64-nashi-linux-gnu
+and aarch64-nashi-linux-gnu2.31 for the target while clang, given the
+same triple, compiled Objective-C for the GNU runtime and linked no
+registration object.
+
+Take the triples whose architecture is written aarch64, arm64 or
+x86_64 and whose environment is written gnu: the names a file exists
+for. Every other triple is plain Linux to both compilers. The OS may
+carry a version as before; clang finds the file without it when the
+version has a minor component.
+
+diff --git a/include/swift/Basic/Platform.h b/include/swift/Basic/Platform.h
+index 6c760b0b3184c02aa95e17134ce2ec9d52f7d506..c1c94959a54912395f9ed2a5e902e48df8a7a3ce 100644
+--- a/include/swift/Basic/Platform.h
++++ b/include/swift/Basic/Platform.h
+@@ -54,9 +54,9 @@ namespace swift {
+   /// Returns true if the given triple represents visionOS running in a simulator.
+   bool tripleIsVisionSimulator(const llvm::Triple &triple);
+ 
+-  /// Returns true if the given triple is Nashi's: Linux with glibc (ELF) and
+-  /// the vendor "nashi", as in aarch64-nashi-linux-gnu. Sources written for iOS
+-  /// are compiled for it.
++  /// Returns true if the given triple is Nashi's: aarch64, arm64 or x86_64,
++  /// the vendor "nashi", Linux, and glibc written "gnu", as in
++  /// aarch64-nashi-linux-gnu. Sources written for iOS are compiled for it.
+   bool tripleIsNashi(const llvm::Triple &triple);
+ 
+   /// Determine whether the triple infers the "simulator" environment.
+diff --git a/lib/Basic/Platform.cpp b/lib/Basic/Platform.cpp
+index 95481db9a8192114323b34646012bfbe16b18a3a..f5f8a60577272c2e6ba19b8148b4907be7068c9e 100644
+--- a/lib/Basic/Platform.cpp
++++ b/lib/Basic/Platform.cpp
+@@ -44,9 +44,13 @@ bool swift::tripleIsVisionSimulator(const llvm::Triple &triple) {
+ }
+ 
+ bool swift::tripleIsNashi(const llvm::Triple &triple) {
+-  return triple.isOSLinux() &&
+-         triple.getEnvironment() == llvm::Triple::GNU &&
+-         triple.getVendorName() == "nashi";
++  // clang finds its configuration file for the target by the triple as it
++  // is written, so the architecture and the environment have these names
++  // and no others.
++  llvm::StringRef arch = triple.getArchName();
++  return (arch == "aarch64" || arch == "arm64" || arch == "x86_64") &&
++         triple.getVendorName() == "nashi" && triple.isOSLinux() &&
++         triple.getEnvironmentName() == "gnu";
+ }
+ 
+ bool swift::tripleInfersSimulatorEnvironment(const llvm::Triple &triple) {

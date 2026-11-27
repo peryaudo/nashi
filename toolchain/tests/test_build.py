@@ -11,8 +11,8 @@ is a stand-in that records how the tool looked for libuuid and answers from a fi
 series are `git format-patch` files made from commits on the fixture `swift` repository. The
 stand-in build also leaves a `clang` and an `lld` under their names in a build tree of LLVM, and
 the Objective-C runtime is built by a stand-in as well (OBJC4 below, named with `--objc4`), which
-records how it was called and leaves an `objcrt.o`. Nothing here touches the real checkout or
-the real build tree.
+records how it was called, waits while a gate file is there, and leaves an `objcrt.o`. Nothing
+here touches the real checkout or the real build tree.
 
 `make check` runs this file, and with it the tests of test_target.py, which try the compiler
 that the real build left, of test_objc4.py, which build the Objective-C runtime of
@@ -146,17 +146,36 @@ sys.exit(plan.get("exit", 0))
 '''
 
 OBJC4 = r'''#!/usr/bin/env python3
-import json, os, sys
+import json, os, signal, subprocess, sys, time
 d = os.environ["STANDIN_DIR"]
 with open(os.path.join(d, "plan.json")) as f:
     plan = json.load(f)
 argv = sys.argv[1:]
+limits = {}
+with open("/proc/self/cgroup") as f:
+    group = f.read().strip().split("::", 1)[-1]
+for name in ("memory.max", "cpu.max"):
+    try:
+        with open("/sys/fs/cgroup" + group + "/" + name) as f:
+            limits[name] = f.read().strip()
+    except OSError:
+        limits[name] = None
+child = subprocess.Popen(["sleep", "300"]).pid if plan.get("runtime-child") else None
+with open("nashi-build.lock") as f:
+    job = int(f.read())
 with open(os.path.join(d, "runtime-calls.jsonl"), "a") as f:
-    f.write(json.dumps({"argv": argv, "cwd": os.getcwd()}) + "\n")
+    f.write(json.dumps({"argv": argv, "cwd": os.getcwd(), "pid": os.getpid(), "child": child, "session": os.getsid(0),
+                        "job": job, "job-session": os.getsid(job), "limits": limits}) + "\n")
 kind = plan.get("runtime", "good")
 print("standin runtime: %s" % kind, flush=True)
 if kind == "fails":
     sys.exit(1)
+if os.path.exists(os.path.join(d, "runtime-gate")):
+    open(os.path.join(d, "runtime-waiting"), "w").close()
+    while os.path.exists(os.path.join(d, "runtime-gate")):
+        time.sleep(0.02)
+if kind == "stops-the-job":  # the signal arrives while this build ends by itself, with what it was to leave
+    os.kill(job, signal.SIGTERM)
 lib = os.path.join(argv[argv.index("--out") + 1], "lib")
 os.makedirs(lib, exist_ok=True)
 target = os.path.join(lib, "objcrt.o")
@@ -383,7 +402,7 @@ class Case(unittest.TestCase):
         self.addCleanup(self.reap)
 
     def reap(self):
-        for call in self.calls():
+        for call in self.calls() + self.calls("runtime-calls.jsonl"):
             self.pids += [call["pid"]] + ([call["child"]] if call["child"] else [])
         for pid in self.pids:
             try:
@@ -1782,7 +1801,8 @@ class Patches(Case):
                                  # directory, a configuration file per triple, and the registration object.
                                  "bin/clang-21": "file", "bin/clang": "clang-21", "bin/clang++": "clang-21",
                                  "bin/lld": "file", "bin/ld.lld": "lld",
-                                 "bin/aarch64-nashi-linux-gnu.cfg": "file", "bin/x86_64-nashi-linux-gnu.cfg": "file",
+                                 "bin/aarch64-nashi-linux-gnu.cfg": "file", "bin/arm64-nashi-linux-gnu.cfg": "file",
+                                 "bin/x86_64-nashi-linux-gnu.cfg": "file",
                                  "lib/clang": "directory", "lib/clang/21": "directory", "lib/clang/21/include": "directory",
                                  "lib/clang/21/include/stdarg.h": "file", "lib/swift/nashi": "directory",
                                  "lib/swift/nashi/" + machine: "directory", "lib/swift/nashi/%s/objcrt.o" % machine: "file"})
@@ -1837,6 +1857,7 @@ class Patches(Case):
         (call,) = self.calls("runtime-calls.jsonl")
         self.assertEqual(call["argv"], ["--clang", os.path.join(self.llvm(), "bin", "clang"),
                                         "--out", os.path.join(self.build, "nashi-objc4"), "--jobs", "1"])
+        self.assertEqual(call["cwd"], self.build)
         self.assertIn("standin runtime: good", self.log_lines())
         place = os.path.join("lib", "swift", "nashi", platform.machine(), "objcrt.o")
         tree = os.path.join(self.build, "nashi", "swift-linux-" + platform.machine())
@@ -1862,8 +1883,12 @@ class Patches(Case):
         self.assertIn(machine, ("aarch64", "x86_64"))
         head = ("# Written by toolchain/build: what clang needs for the Nashi target (toolchain/README.md).\n"
                 "-fobjc-runtime=ios-%s\n" % test_target.oracle_ios_version())
-        link = "$<CFGDIR>/../lib/swift/nashi/%s/objcrt.o\n$-lobjc\n$-Wl,-z,nostart-stop-gc\n" % machine
-        expected = {"%s-nashi-linux-gnu.cfg" % arch: head + (link if arch == machine else "") for arch in ("aarch64", "x86_64")}
+        link = "$<CFGDIR>/../lib/swift/nashi/%s/objcrt.o\n$-l:libobjc.so\n$-Wl,-z,nostart-stop-gc\n" % machine
+        expected = {"%s-nashi-linux-gnu.cfg" % written: head + (link if arch == machine else "")
+                    for written, arch in (("aarch64", "aarch64"), ("arm64", "aarch64"), ("x86_64", "x86_64"))}
+        self.assertEqual(TOOL_MODULE.NASHI_TRIPLES, {name[:-len(".cfg")]: arch for name, arch in
+                                                     (("aarch64-nashi-linux-gnu.cfg", "aarch64"), ("arm64-nashi-linux-gnu.cfg", "aarch64"),
+                                                      ("x86_64-nashi-linux-gnu.cfg", "x86_64"))})
         directory = os.path.dirname(clang)
         self.assertEqual({name: self.read(directory, name) for name in os.listdir(directory) if name.endswith(".cfg")}, expected)
         # What <CFGDIR> stands for is the directory of the file, so the object named is the copy's own.
@@ -1903,6 +1928,106 @@ class Patches(Case):
         self.assertEqual(len(self.calls("runtime-calls.jsonl")), 5, "the runtime was built without a clang to build it with")
         self.assertEqual(self.run_to_end(mark="c")[0], 0)
         self.assertEqual(TOOL_MODULE.good_clang(self.build), self.clang_of(2))
+
+    # The runtime build is watched as the compiler build is: a signal, the disk, and its time.
+
+    def stopped_runtime(self, first):
+        """What must hold after a job whose runtime build was stopped; the call of that build."""
+        call = self.calls("runtime-calls.jsonl")[-1]
+        self.assertFalse(alive(call["pid"]), "the runtime build outlived its job")
+        self.assertFalse(alive(call["child"]), "a child of the runtime build outlived its job")
+        self.assertEqual(self.built_record(), first)
+        self.assertEqual(os.listdir(os.path.join(self.build, "nashi-kept")), ["1"])
+        self.assertEqual(TOOL_MODULE.good_clang(self.build), self.clang_of(1))
+        # What the stopped build was to leave is not there, and not installed.
+        self.assertEqual(self.read(self.build, "nashi-objc4", "lib", "objcrt.o"), "objcrt a\n")
+        self.assertEqual(self.read(self.build, "nashi", "swift-linux-" + platform.machine(), "lib", "swift", "nashi",
+                                   platform.machine(), "objcrt.o"), "objcrt a\n")
+        os.unlink(os.path.join(self.standin, "runtime-waiting"))
+        return call
+
+    def at_the_runtime(self):
+        """Start a job on a tree of one good build and wait until its runtime build waits at the gate; the job's pid."""
+        self.plan(mark="b", **{"runtime-child": True})
+        self.put("runtime-gate")
+        pid = self.start()
+        self.wait(lambda: os.path.exists(os.path.join(self.standin, "runtime-waiting")), "the runtime build to start")
+        return pid
+
+    def test_a_job_told_to_stop_during_the_runtime_build_ends_that_build_and_the_last_good_build_stays(self):
+        self.assertEqual(self.run_to_end(mark="a")[0], 0)
+        first = self.built_record()
+        for number in (signal.SIGTERM, signal.SIGINT):
+            with self.subTest(signal=number):
+                pid = self.at_the_runtime()
+                os.kill(pid, number)
+                code, line = self.finish()
+                self.assertEqual(code, 1, line)
+                self.assertEqual(self.exit_line()[::2], (1, "the Objective-C runtime was not built: stopped by signal %d; "
+                                                         "run toolchain/build again to continue" % number))
+                call = self.stopped_runtime(first)
+                self.assertEqual(call["job"], pid)
+        os.unlink(os.path.join(self.standin, "runtime-gate"))
+        self.assertEqual(self.run_to_end(mark="c")[0], 0)
+        self.assertEqual(TOOL_MODULE.good_clang(self.build), self.clang_of(2))
+
+    def test_the_runtime_build_runs_in_a_session_of_its_own_under_the_limits_of_the_compiler_build(self):
+        self.assertEqual(self.run_to_end("--jobs", "1")[0], 0)
+        (call,) = self.calls("runtime-calls.jsonl")
+        self.assertEqual(call["session"], call["pid"])
+        self.assertEqual(call["job-session"], call["job"])
+        self.assertNotEqual(call["session"], call["job-session"])
+        if not scope_available():
+            self.skipTest("no systemd user scope on this machine: harness/limited falls back to ulimit")
+        self.assertEqual(call["limits"], self.calls()[0]["limits"])
+        self.assertRegex(call["limits"]["memory.max"] or "", r"\A[0-9]+\Z")
+        quota, period = (call["limits"]["cpu.max"] or "max 1").split()
+        self.assertEqual(int(quota), int(period))
+
+    def test_a_runtime_build_is_stopped_when_less_than_a_tenth_of_the_disk_is_free(self):
+        self.assertEqual(self.run_to_end(mark="a")[0], 0)
+        first = self.built_record()
+        self.at_the_runtime()
+        self.df(1000, 99)
+        code, line = self.finish()
+        self.assertEqual(code, 1, line)
+        status, size, text = self.exit_line()
+        self.assertEqual(status, 1)
+        self.assertRegex(text, r"\Athe Objective-C runtime was not built: stopped: 99 of 1000 bytes of the disk are available, less than 10%")
+        self.stopped_runtime(first)
+
+    def test_a_runtime_build_that_does_not_end_in_its_time_is_ended_with_every_process_of_it(self):
+        self.assertEqual(self.run_to_end(mark="a")[0], 0)
+        first = self.built_record()
+        self.plan(mark="b", **{"runtime-child": True})
+        self.put("runtime-gate")
+        log = os.open(self.log, os.O_RDWR | os.O_APPEND)
+        lock = os.open(os.path.join(self.build, "nashi-build.lock"), os.O_RDWR)
+        self.addCleanup(os.close, log)
+        self.addCleanup(os.close, lock)
+        os.pwrite(lock, b"%d\n" % os.getpid(), 0)
+        job = TOOL_MODULE.Job(self.root, self.build, log, lock, 1, first["sources"], "26.2", self.objc4)
+        seconds, environment = TOOL_MODULE.RUNTIME_SECONDS, dict(os.environ)
+        self.addCleanup(setattr, TOOL_MODULE, "RUNTIME_SECONDS", seconds)
+        self.addCleanup(lambda: (os.environ.clear(), os.environ.update(environment)))
+        os.environ.update(self.env)
+        self.assertGreaterEqual(seconds, 600, "the runtime is built from some sixty sources")
+        TOOL_MODULE.RUNTIME_SECONDS = 2
+        began = time.monotonic()
+        self.assertEqual(job.runtime(), "the Objective-C runtime was not built: stopped: %s did not end within 2 s" % self.objc4)
+        self.assertGreaterEqual(time.monotonic() - began, 2)
+        self.stopped_runtime(first)
+
+    def test_a_signal_that_comes_as_the_runtime_build_ends_still_ends_the_job_before_it_keeps_a_copy(self):
+        self.assertEqual(self.run_to_end(mark="a")[0], 0)
+        first = self.built_record()
+        status, text = self.run_to_end(mark="b", runtime="stops-the-job")
+        self.assertEqual(status, 1, text)
+        self.assertRegex(text, r"(\A|: )stopped by signal %d; run toolchain/build again to continue\Z" % signal.SIGTERM)
+        self.assertEqual(self.built_record(), first)
+        self.assertEqual(os.listdir(os.path.join(self.build, "nashi-kept")), ["1"])
+        self.assertEqual(self.run_to_end(mark="c")[0], 0)
+        self.assertEqual(self.built_record()["kept"], self.kept(2))
 
     def test_a_tree_without_the_linker_ends_the_job_with_exit_3_and_the_last_good_build_stays(self):
         self.assertEqual(self.run_to_end(mark="a")[0], 0)

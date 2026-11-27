@@ -11,7 +11,10 @@ two compilers to that:
 - clang, as toolchain/build keeps it for the target beside the kept compiler (`good_clang`
   there): it is unpatched and reads a configuration file for `-target <arch>-nashi-linux-gnu`
   (toolchain/README.md, "The clang of the target"). The tests of it name the target and nothing
-  else: no runtime, no registration object, no library of the runtime.
+  else: no runtime, no registration object, no library of the runtime. The file is found by
+  the triple as it is written, so the two compilers are held to the same triples: what swiftc
+  takes for the target is what clang finds a file for, but for an OS version of one component,
+  which is stated here as the difference it is.
 - swiftc, the compiler toolchain/build kept of the last good build (found and judged as in
   test_target.py), for `@objc` classes, extensions and protocols.
 
@@ -25,7 +28,10 @@ against both builds of the runtime and counts its checks; the number is written 
 compiled by clang alone (objc_metadata/objc_only.m) is linked by the driver as well: none of its
 objects asks for the runtime's library, so the driver's link line has to. The same program is
 compiled and linked by the clang of the target alone, and the driver links it with that clang,
-found beside it, and the linker clang takes by default.
+found beside it, and the linker clang takes by default. A configuration file has no conditions,
+so a relocatable link would take the registration object into its output: it names the runtime's
+library by its file, which both linkers refuse in such a link, and the relocatable link that
+works is the one made without the file. Both are tried here.
 
 The objects of the larger program are compiled as test_objc4.py compiles its programs, by the
 pinned clang of the build tree, which has no configuration file and is told the runtime there.
@@ -95,6 +101,7 @@ class Case(unittest.TestCase):
         tool = test_target.load_tool()
         with open(test_target.PINS) as f:
             (pin,) = [entry["commit"] for entry in json.load(f)["repositories"] if entry["name"] == "swift"]
+        cls.tool = tool
         cls.swiftc, problem = test_target.compiler_to_try(tool, os.path.join(tool.toolchain_dir(), "build"), pin, test_target.PATCHES)
         if problem is not None:
             raise AssertionError(problem)
@@ -263,6 +270,37 @@ class Configuration(Case):
         self.assertEqual(self.runtimes(os.path.join(os.path.dirname(self.target_clang), "clang++"), "-target", "aarch64-nashi-linux-gnu"),
                          ["-fobjc-runtime=ios-" + self.version])
 
+    def compiles_for_ios(self, triple):
+        """Whether swiftc compiles sources written for iOS on `triple`: what the target is to it."""
+        source = os.path.join(self.work, "os.swift")
+        with open(source, "w") as f:
+            f.write('#if os(iOS)\n#warning("for iOS")\n#else\n#warning("for another")\n#endif\n')
+        run = subprocess.run([self.swiftc, "-frontend", "-typecheck", "-parse-stdlib", "-diagnostic-style", "llvm", "-target", triple, source],
+                             stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=SECONDS, cwd=self.work)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        (said,) = re.findall(r"warning: for (iOS|another)$", run.stderr, re.M)
+        return said == "iOS"
+
+    def test_swiftc_and_clang_take_the_same_triples_for_the_target(self):
+        # clang has a file per way to write the architecture, and finds it for an OS version with a minor component.
+        # For a version of one component it looks for no other name (toolchain/README.md): there the two differ.
+        self.assertEqual(sorted(self.tool.NASHI_TRIPLES), ["%s-nashi-linux-gnu" % arch for arch in ("aarch64", "arm64", "x86_64")])
+        ios, gnu = ["-fobjc-runtime=ios-" + self.version], ["-fobjc-runtime=gcc"]
+        for written in self.tool.NASHI_TRIPLES:
+            for version in ("", "17.0", "5.15.0", "0.5"):
+                triple = written.replace("-linux-", "-linux%s-" % version)
+                with self.subTest(triple=triple):
+                    self.assertEqual((self.compiles_for_ios(triple), self.runtimes(self.target_clang, "-target", triple)), (True, ios))
+            for version in ("17", "0"):
+                triple = written.replace("-linux-", "-linux%s-" % version)
+                with self.subTest(triple=triple):
+                    self.assertEqual((self.compiles_for_ios(triple), self.runtimes(self.target_clang, "-target", triple)), (True, gnu))
+        for triple in ("amd64-nashi-linux-gnu", "riscv64-nashi-linux-gnu", "armv7-nashi-linux-gnu", "i686-nashi-linux-gnu",
+                       "aarch64-nashi-linux-gnu2.31", "arm64-nashi-linux17.0-gnu2.31", "aarch64-nashi-linux-gnueabihf",
+                       "aarch64-nashi-linux-musl", "aarch64-nashiX-linux-gnu", "aarch64-Nashi-linux-gnu", "aarch64-unknown-linux-gnu"):
+            with self.subTest(triple=triple):
+                self.assertEqual((self.compiles_for_ios(triple), self.runtimes(self.target_clang, "-target", triple)), (False, gnu))
+
     def test_other_triples_keep_the_gnu_runtime_and_a_flag_still_names_another(self):
         for triple in ("aarch64-unknown-linux-gnu", "x86_64-unknown-linux-gnu", "aarch64-nashi-linux-musl"):
             with self.subTest(triple=triple):
@@ -292,20 +330,36 @@ class Configuration(Case):
             (job,) = [shlex.split(line) for line in run.stderr.splitlines() if '"input.o"' in line]
             return job
 
-        for flags in (("-target", arch + "-nashi-linux-gnu"), ("-target", arch + "-nashi-linux-gnu", "-shared"),
-                      ("-target", arch + "-nashi-linux-gnu", "-fuse-ld=lld")):
+        # The library is named by its file, the shared library: a relocatable link is refused it.
+        library = "-l:libobjc.so"
+        named = (library, "-lobjc", "nostart-stop-gc")
+        written = sorted(triple for triple, of in self.tool.NASHI_TRIPLES.items() if of == arch)
+        self.assertIn(arch + "-nashi-linux-gnu", written)
+        for flags in [("-target", triple) for triple in written] + [("-target", arch + "-nashi-linux-gnu", "-shared"),
+                                                                    ("-target", arch + "-nashi-linux-gnu", "-fuse-ld=lld"),
+                                                                    ("-target", arch + "-nashi-linux17.0-gnu")]:
             with self.subTest(flags=flags):
                 job = link(*flags)
                 self.assertEqual([arg for arg in job if arg.endswith("objcrt.o")], [objcrt])
                 self.assertLess(job.index("input.o"), job.index(objcrt))
-                self.assertEqual(job.count("-lobjc"), 1)
-                self.assertLess(job.index(objcrt), job.index("-lobjc"))
+                self.assertEqual(job.count(library), 1)
+                self.assertNotIn("-lobjc", job)
+                self.assertLess(job.index(objcrt), job.index(library))
                 self.assertEqual(job.count("nostart-stop-gc"), 1)
                 self.assertEqual(job[job.index("nostart-stop-gc") - 1], "-z")
         for flags in (("-target", arch + "-unknown-linux-gnu"), ("-target", arch + "-nashi-linux-gnu", "--no-default-config")):
             with self.subTest(flags=flags):
                 job = link(*flags)
-                self.assertEqual([arg for arg in job if arg.endswith("objcrt.o") or arg in ("-lobjc", "nostart-stop-gc")], [])
+                self.assertEqual([arg for arg in job if arg.endswith("objcrt.o") or arg in named], [])
+        # The file has no conditions (toolchain/README.md): without it a link without start
+        # files and a relocatable link have none of the three. With it the relocatable link is
+        # planned with the shared library, which the linker refuses (Program below).
+        for flag in ("-nostartfiles", "-nostdlib", "-r"):
+            with self.subTest(flag=flag):
+                job = link("-target", arch + "-nashi-linux-gnu", flag, "--no-default-config")
+                self.assertEqual([arg for arg in job if arg.endswith("objcrt.o") or arg in named], [])
+        job = link("-target", arch + "-nashi-linux-gnu", "-r")
+        self.assertEqual([arg for arg in job if arg in named], [library, "nostart-stop-gc"])
         # A compile job takes none of the three, and says nothing of them.
         out, err = self.run_checked([self.target_clang, "-target", arch + "-nashi-linux-gnu", "-Wall", "-Werror", "-c",
                                      os.path.join(SOURCES, "SwiftRuntimeStandIn.c"), "-o", os.path.join(self.work, "c-source.o")])
@@ -550,6 +604,42 @@ class Program(Case):
         self.assertNotEqual(status, 0)
         self.assertNotIn("done alone", out)
         self.assertIn("check failed: at_start != Nil", err)
+
+    def test_a_relocatable_link_with_the_configuration_file_is_refused_and_leaves_no_object(self):
+        # Such an object would hold objcrt.o, and the image linked from it would register twice.
+        # The directories of both libraries named objc are given: neither is taken into an object.
+        for variant in test_objc4.VARIANTS:
+            for linker in ((), ("-fuse-ld=lld",)):
+                for directories in ((), ("-L", os.path.join(self.toolchain.runtime[variant], "lib"))):
+                    with self.subTest(variant=variant, linker=linker, directories=directories):
+                        directory = self.directory("refused-" + variant)
+                        self.alone(variant, "whole")
+                        obj, merged = os.path.join(self.directory("plain-" + variant), "objc_only.o"), os.path.join(directory, "merged.o")
+                        run = subprocess.run([self.target_clang, "-target", self.triple, *linker, "-r", obj, *directories, "-o", merged],
+                                             stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=SECONDS, cwd=directory)
+                        self.assertEqual(run.returncode, 1, run.stderr)
+                        self.assertRegex(run.stderr, r"(attempted static link of dynamic object \S*libobjc\.so|"
+                                                     r"(cannot find|unable to find library) -l:libobjc\.so)")
+                        self.assertFalse(os.path.lexists(merged), merged)
+
+    def test_a_relocatable_link_made_without_the_configuration_file_gives_an_object_whose_image_registers_once(self):
+        # The link of the image adds the registration object, once.
+        for variant in test_objc4.VARIANTS:
+            for linker in ((), ("-fuse-ld=lld",)):
+                with self.subTest(variant=variant, linker=linker):
+                    directory = self.directory("relocatable-" + variant)
+                    self.alone(variant, "whole")
+                    lib = os.path.join(self.toolchain.runtime[variant], "lib")
+                    obj, merged = os.path.join(self.directory("plain-" + variant), "objc_only.o"), os.path.join(directory, "merged.o")
+                    self.run_checked([self.target_clang, "-target", self.triple, *linker, "--no-default-config", "-r", obj, "-o", merged])
+                    self.assertEqual(self.linked_sections(merged)["objc_classlist"], 8)
+                    self.assertEqual([line for line in self.llvm("llvm-nm", merged).splitlines() if "objc_elf_image_init" in line], [])
+                    program = os.path.join(directory, "from-merged")
+                    self.run_checked([self.target_clang, "-target", self.triple, *linker, merged, "-L", lib, "-Wl,-rpath," + lib,
+                                      "-o", program])
+                    self.assertEqual(len([line for line in self.llvm("llvm-nm", program).splitlines() if "objc_elf_image_init" in line]), 1)
+                    status, out, err = test_objc4.execute([program])
+                    self.assertEqual((status, out, err), (0, "done alone: 3 checks\n", ""))
 
     def test_a_shared_library_and_its_program_linked_by_clang_for_the_target_alone_each_register(self):
         for variant in test_objc4.VARIANTS:
