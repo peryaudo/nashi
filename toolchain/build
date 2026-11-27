@@ -154,6 +154,18 @@ further option; the job tries that with the hello-world, and the record names th
 beside it, and the compiler in the tree has none beside it and would take the clang of PATH,
 whose linker is another.
 
+The build tree of the library stays for the next job, whose ninja builds again what depends
+on a file that changed. Three things the library is made from are not followed so: the
+compilers (the tree is configured without the tools, so no source depends on swift-frontend or
+clang), what every shared library is linked with (objcrt.o, libobjc.so and libBlocksRuntime.so
+are flags of the link, not inputs of it), and the options of the configuration. Before it
+configures, a job therefore writes `nashi-inputs.json` (schema 1) into the tree: the command of
+the configuration, and the SHA-256 of swiftc, of the tools of STDLIB_TOOLS and of the three
+link inputs, each under its path. A job that finds a tree whose record is not the one it would
+write, or that has none, removes the tree first, which the log says, and builds the library
+whole. The record is written before the build, so a job that was cut off is continued by the
+next one when nothing of this changed.
+
 The two steps (cmake, then ninja) run as the runtime build does, each for at most
 STDLIB_SECONDS. A job in which one of them fails or is stopped, which leaves a file of
 STDLIB_FILES out, or whose tree lacks libBlocksRuntime.so or the runtime's libobjc.so, ends
@@ -255,6 +267,8 @@ RUNTIME_NAME = "nashi-objc4"  # where the Objective-C runtime is built, in the b
 RUNTIME_SECONDS = 1800
 STDLIB_NAME = "nashi-stdlib"  # where the standard library of the target is built, in the build directory
 STDLIB_SECONDS = 3600  # for each of its two steps; the build takes 3 minutes on 6 cores
+STDLIB_INPUTS = "nashi-inputs.json"  # in that tree: what its outputs were made from that ninja does not follow
+STDLIB_TOOLS = ("clang", "clang++", "ld.lld", "llvm-ar")  # of the build tree of LLVM: what builds the library, with swiftc
 # The Blocks runtime of a Nashi process: the one the build script builds for the host, from libdispatch.
 BLOCKS_LIBRARY = "libBlocksRuntime.so"
 # What the build of the standard library must leave in its lib/swift/nashi; {arch} and {triple} are filled in.
@@ -862,6 +876,32 @@ def stdlib_command(root, build, version):
             + ["-D%s=%s" % option for option in options])
 
 
+def stdlib_inputs(root, build, version, linked):
+    """The record of what the standard library of the target is made from that its build tree
+    does not follow by itself: the configuration, and the content of the compilers and of the
+    files `linked` that every shared library is linked with. A path that names no regular file
+    has None for its content.
+    """
+    paths = [compiler_path(build)] + [os.path.join(llvm_tree(build), "bin", name) for name in STDLIB_TOOLS] + sorted(linked)
+    digests = {}
+    for path in paths:
+        real = os.path.realpath(path)  # clang and lld are each one file under several names
+        if real in digests:
+            continue
+        try:
+            with os.fdopen(open_regular(real, os.O_RDONLY), "rb") as f:
+                digest = hashlib.sha256()
+                for block in iter(lambda: f.read(1 << 20), b""):
+                    digest.update(block)
+            digests[real] = digest.hexdigest()
+        except (FileNotFoundError, Failed):
+            digests[real] = None
+        except OSError as error:
+            raise Cannot("cannot read %s: %s" % (real, error))
+    return {"schema": 1, "command": stdlib_command(root, build, version),
+            "files": {path: digests[os.path.realpath(path)] for path in paths}}
+
+
 def stdlib_build_command(build, jobs):
     return [shutil.which("ninja"), "-C", stdlib_tree(build), "-j", str(jobs), "swift-stdlib-%s-%s" % (SUBDIR, platform.machine())]
 
@@ -954,6 +994,31 @@ class Job:
             self.say("toolchain/build: removing %s: it was configured from %s, and swift is now built from %s"
                      % (tree, homes[0] if len(homes) == 1 else "no one source directory", source))
             shutil.rmtree(tree)
+
+    def renew(self, tree, inputs):
+        """Remove the build tree `tree` of the standard library of the target unless its record
+        says that it was made from `inputs`, and leave that record in it for the build to come.
+        """
+        path = os.path.join(tree, STDLIB_INPUTS)
+        try:
+            with os.fdopen(open_regular(path, os.O_RDONLY), "rb") as f:
+                before = json.loads(f.read().decode("utf-8"))
+        except (OSError, ValueError, Failed):
+            before = None
+        try:
+            if os.path.lexists(tree) and before != inputs:
+                if not isinstance(before, dict) or not isinstance(before.get("files"), dict):
+                    reason = "it has no record of what it was built from"
+                else:
+                    changed = sorted(name for name, digest in inputs["files"].items() if before["files"].get(name) != digest)
+                    changed += ["the configuration"] if before.get("command") != inputs["command"] or not changed else []
+                    reason = "what it was built from differs: %s" % ", ".join(changed)
+                self.say("toolchain/build: removing %s: %s" % (tree, reason))
+                shutil.rmtree(tree)
+            os.makedirs(tree, exist_ok=True)
+            write_json(path, inputs)
+        except OSError as error:
+            raise Cannot("cannot renew the build tree of the standard library of the target, %s: %s" % (tree, error))
 
     def stopped(self):
         return "stopped by signal %d; run toolchain/build again to continue" % self.signal
@@ -1086,6 +1151,8 @@ class Job:
         if not stat.S_ISREG(kind(blocks) or 0):
             return "the build ended with status 0 but left no %s" % blocks
         self.retire(tree)
+        self.renew(tree, stdlib_inputs(self.root, self.build, self.version,
+                                       [os.path.join(runtime, "objcrt.o"), blocks] + list(libraries.values())))
         env = dict(limited_environment(self.jobs), PYTHONDONTWRITEBYTECODE="1")  # nothing is written into the copy
         for command, doing in ((stdlib_command(self.root, self.build, self.version), "configured"),
                                (stdlib_build_command(self.build, self.jobs), "built")):
