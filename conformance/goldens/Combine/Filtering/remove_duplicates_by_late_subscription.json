@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Filtering/remove_duplicates_by_late_subscription",
+  "records": [
+    {
+      "key": "events before the upstream hands over a subscription",
+      "kind": "value",
+      "value": ["upstream subscribed"]
+    },
+    {
+      "key": "events after the upstream hands over a subscription",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "value 1", "upstream got back max 0", "predicate 1 3", "value 3", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2606c30b1f125b5b3df6d115fd951ef5593af11d4d644d28bbf385b8793919ac"
+}

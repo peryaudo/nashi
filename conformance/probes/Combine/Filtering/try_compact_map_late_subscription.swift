@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Unspecified in the documentation: whether a subscriber of tryCompactMap receives a subscription before the upstream hands one over, and what happens to an element the upstream sends before it does.
+// Unspecified in the documentation: whether a subscriber of tryCompactMap receives a subscription before the upstream hands one over, and what it requests and delivers once the upstream does. No element is sent before the subscription: the oracle run showed that the simulator stops the process there.
 import Combine
 import ProbeKit
 
@@ -147,9 +147,9 @@ func probe_Combine_Filtering_try_compact_map_late_subscription(_ r: Recorder) {
     let publisher: Publishers.TryCompactMap<Source<Int, Oops>, String> = source.tryCompactMap { x in log.events.append("transform \(x)"); if x == 4 { throw Oops.bang }; return x % 2 == 1 ? "n\(x)" : nil }
     attach(publisher, log)
     r.record("events before the upstream hands over a subscription", log.events)
-    source.send(1)
-    r.record("events after a value without a subscription", log.events.count)
     source.subscription?(source.link)
+    r.record("events after the upstream hands over a subscription", log.events)
+    source.send(1)
     source.send(3)
     r.record("events", log.events)
 }
