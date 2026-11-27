@@ -138,5 +138,7 @@ func probe_Combine_Mapping_prop_MapKeyPath_keyPath_with_just(_ r: Recorder) {
     }
     let publisher: Publishers.MapKeyPath<Just<Roll>, String> = Just(Roll(die: 2, name: "j", up: true)).map(\.name)
     r.record("is the key path given", publisher.keyPath == \Roll.name)
-    r.record("value of the upstream read through it", publisher.upstream.output[keyPath: publisher.keyPath])
+    let upstream: Just<Roll> = publisher.upstream
+    let roll: Roll = upstream.output
+    r.record("value of the upstream read through it", roll[keyPath: publisher.keyPath])
 }

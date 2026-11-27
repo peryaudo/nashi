@@ -605,7 +605,10 @@ behavior of the overloads whose pages have no text.
   cannot show because its first element is zero: `scan_initial_result_not_first` and a holdout
   probe.
 - Whether each subscriber of scan starts from the initial result, or the second continues where the
-  first stopped: `scan_state_per_subscriber`.
+  first stopped: `scan_subject_two_sinks`, whose closure log shows which accumulator each sink's
+  first element met. `scan_state_per_subscriber` asks the same with a second subscriber that
+  arrives later, but the oracle quarantined it (its three runs did not agree), so it settles
+  nothing.
 
 `Publisher.tryScan(_:_:)`
 - Whether it cancels the upstream, and what it does with the elements and the completion the
@@ -660,7 +663,10 @@ behavior of the overloads whose pages have no text.
 - Whether tryScan lets go of its subscriber on cancel(), while the upstream and the subscription are
   still referred to: `try_scan_releases_on_cancel`.
 - Whether each subscriber of tryScan starts from the initial result, or the second continues where
-  the first stopped: `try_scan_state_per_subscriber`.
+  the first stopped: `try_scan_subject_two_sinks`, whose closure log shows which accumulator each
+  sink's first element met. `try_scan_state_per_subscriber` asks the same with a second subscriber
+  that arrives later, but the oracle quarantined it (its three runs did not agree), so it settles
+  nothing.
 - Whether tryScan keeps the result from before a throw: what a second subscriber receives after the
   closure threw for the first: `try_scan_after_throw_new_subscriber`.
 
