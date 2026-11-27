@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
+import NashiRuntime
+
 extension Publishers {
     /// A publisher that publishes one element of its upstream chosen with an ordering closure.
     public struct Comparison<Upstream>: Publisher where Upstream: Publisher {
@@ -12,19 +14,11 @@ extension Publishers {
         public let areInIncreasingOrder: (Upstream.Output, Upstream.Output) -> Bool
 
         public init(upstream: Upstream, areInIncreasingOrder: @escaping (Upstream.Output, Upstream.Output) -> Bool) {
-            self.upstream = upstream
-            self.areInIncreasingOrder = areInIncreasingOrder
+            nashiUnimplemented("Publishers.Comparison.init(upstream:areInIncreasingOrder:)")
         }
 
         public func receive<S>(subscriber: S) where S: Subscriber, Upstream.Output == S.Input, Upstream.Failure == S.Failure {
-            let areInIncreasingOrder = self.areInIncreasingOrder
-            upstream.subscribe(ReducingSubscription<Upstream.Output, Upstream.Output, Upstream.Failure, S>(
-                name: "Comparison", downstream: subscriber, initial: nil, mapFailure: { $0 }
-            ) { result, input in
-                if let kept = result, !areInIncreasingOrder(input, kept) { return .proceed }
-                result = input
-                return .proceed
-            })
+            nashiUnimplemented("Publishers.Comparison.receive(subscriber:)")
         }
     }
 
@@ -39,25 +33,11 @@ extension Publishers {
         public let areInIncreasingOrder: (Upstream.Output, Upstream.Output) throws -> Bool
 
         public init(upstream: Upstream, areInIncreasingOrder: @escaping (Upstream.Output, Upstream.Output) throws -> Bool) {
-            self.upstream = upstream
-            self.areInIncreasingOrder = areInIncreasingOrder
+            nashiUnimplemented("Publishers.TryComparison.init(upstream:areInIncreasingOrder:)")
         }
 
         public func receive<S>(subscriber: S) where S: Subscriber, Upstream.Output == S.Input, S.Failure == any Error {
-            let areInIncreasingOrder = self.areInIncreasingOrder
-            upstream.subscribe(ReducingSubscription<Upstream.Output, Upstream.Output, Upstream.Failure, S>(
-                name: "TryComparison", downstream: subscriber, initial: nil, mapFailure: { $0 }
-            ) { result, input in
-                if let kept = result {
-                    do {
-                        guard try areInIncreasingOrder(input, kept) else { return .proceed }
-                    } catch {
-                        return .fail(error)
-                    }
-                }
-                result = input
-                return .proceed
-            })
+            nashiUnimplemented("Publishers.TryComparison.receive(subscriber:)")
         }
     }
 }
@@ -65,33 +45,33 @@ extension Publishers {
 extension Publisher where Self.Output: Comparable {
     /// Publishes the least element when the upstream finishes.
     public func min() -> Publishers.Comparison<Self> {
-        Publishers.Comparison(upstream: self, areInIncreasingOrder: { $0 < $1 })
+        nashiUnimplemented("Publisher.min()")
     }
 
     /// Publishes the greatest element when the upstream finishes.
     public func max() -> Publishers.Comparison<Self> {
-        Publishers.Comparison(upstream: self, areInIncreasingOrder: { $1 < $0 })
+        nashiUnimplemented("Publisher.max()")
     }
 }
 
 extension Publisher {
     /// Publishes the least element by an ordering closure when the upstream finishes.
     public func min(by areInIncreasingOrder: @escaping (Self.Output, Self.Output) -> Bool) -> Publishers.Comparison<Self> {
-        Publishers.Comparison(upstream: self, areInIncreasingOrder: areInIncreasingOrder)
+        nashiUnimplemented("Publisher.min(by:)")
     }
 
     /// Publishes the greatest element by an ordering closure when the upstream finishes.
     public func max(by areInIncreasingOrder: @escaping (Self.Output, Self.Output) -> Bool) -> Publishers.Comparison<Self> {
-        Publishers.Comparison(upstream: self, areInIncreasingOrder: { areInIncreasingOrder($1, $0) })
+        nashiUnimplemented("Publisher.max(by:)")
     }
 
     /// Publishes the least element by an ordering closure that can throw.
     public func tryMin(by areInIncreasingOrder: @escaping (Self.Output, Self.Output) throws -> Bool) -> Publishers.TryComparison<Self> {
-        Publishers.TryComparison(upstream: self, areInIncreasingOrder: areInIncreasingOrder)
+        nashiUnimplemented("Publisher.tryMin(by:)")
     }
 
     /// Publishes the greatest element by an ordering closure that can throw.
     public func tryMax(by areInIncreasingOrder: @escaping (Self.Output, Self.Output) throws -> Bool) -> Publishers.TryComparison<Self> {
-        Publishers.TryComparison(upstream: self, areInIncreasingOrder: { try areInIncreasingOrder($1, $0) })
+        nashiUnimplemented("Publisher.tryMax(by:)")
     }
 }
