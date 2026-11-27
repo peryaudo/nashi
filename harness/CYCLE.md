@@ -11,7 +11,13 @@ workflows (their roles fix the models); never use built-in agent types.
 3. Once a day (compare `Last preflight:` in `PROGRESS.md`): `tools/preflight`. Record failures in
    `NOTES_FOR_HUMAN.md`. If the oracle has been unreachable for 24 hours
    (`harness/state/oracle-unreachable-since`), note that too and keep working on what needs no oracle.
-4. `make check`. If it fails:
+4. `make check` on main, the one full run of the cycle (a unit is otherwise judged for what its paths
+   can reach, and this run is what catches the rest). Do not wait for it: start it in the background
+   and go on with steps 5 and 6 while it runs, since every commit on main was already judged by the
+   merge queue or is a state file. Skip it altogether when main differs from the commit of the last
+   full pass (`harness/state/full-check-pass`, which holds that commit) only in the state files of
+   step 10; after a pass, write `git rev-parse main` there. When it reports a failure, launch nothing
+   further, let the workflows in flight finish, and then:
    - If the failure is `tools/usage-log --verify`: a role ran on the wrong model. Do not launch a
      workflow. Revert what that cycle merged (`git revert`, by explicit commits), write an ADR and a
      note in `NOTES_FOR_HUMAN.md`, then `tools/usage-log --cycle <n> --discarded ADR-<nnnn>`.
