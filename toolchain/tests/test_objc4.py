@@ -365,14 +365,14 @@ class Images(Case):
             with self.subTest(variant=variant):
                 program, plugin = self.images(variant, grown=False)
                 self.assertEqual(execute([program, plugin]),
-                                 (0, "layout: LibBase 16, own at 12, own2 at 16, Derived 24\ndone images: 61 checks\n", ""))
+                                 (0, "layout: LibBase 16, own at 12, own2 at 16, Derived 24\ndone images: 72 checks\n", ""))
 
     def test_the_ivars_of_a_subclass_move_when_the_superclass_in_another_image_has_grown(self):
         for variant in VARIANTS:
             with self.subTest(variant=variant):
                 program, plugin = self.images(variant, grown=True)
                 self.assertEqual(execute([program, plugin]),
-                                 (0, "layout: LibBase 64, own at 68, own2 at 72, Derived 80\ndone images: 61 checks\n", ""))
+                                 (0, "layout: LibBase 64, own at 68, own2 at 72, Derived 80\ndone images: 72 checks\n", ""))
 
     def imageinfo(self, variant, kind):
         """The program of imageinfo.m, with the entry `kind` of imageinfo_extra.c after its own if `kind` is given."""
