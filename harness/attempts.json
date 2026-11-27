@@ -1,4 +1,8 @@
 {
+ "Combine/Mapping": {
+  "fails": 0,
+  "moved": 0
+ },
  "Combine/Protocols": {
   "fails": 0,
   "moved": 0
@@ -184,6 +188,10 @@
   "moved": 0
  },
  "M2/acceptance-tests": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M2/blocks-runtime": {
   "fails": 0,
   "moved": 0
  },
