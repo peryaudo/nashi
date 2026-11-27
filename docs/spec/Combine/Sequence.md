@@ -895,7 +895,10 @@ R62).
   constant of type `PartialRangeFrom<Int>`), so it got no golden and was discarded in step 5
   (PROMPT.md §7.2). The runs do not show whether the call or the subscription ends the process.
   Settled by a probe that records a value after the call and before it subscribes, and by the
-  same call with `1...`, `...0`, and `..<1`, if the process survives.
+  same call with `1...`, `...0`, and `..<1`, if the process survives. Until then the
+  implementation does not trap: for any range it returns the publisher itself when the range
+  contains zero and an empty one otherwise, so this input delivers the value 5 and then
+  finishes, which diverges from the oracle's ending of the process.
 - Which subscription an empty sequence publisher or an empty record hands over: the
   implementation hands over `Subscriptions.empty`, as `Empty` does. Settled by a probe that
   compares the `combineIdentifier` of the subscription `[Int]().publisher` hands over with that
