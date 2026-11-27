@@ -1269,3 +1269,21 @@ together with these that record documented statements only:
   subscriber had no demand. The implementation delivers the replacement and the end once, at the
   first request. Inputs that would settle it: the logging publisher, a subscriber that requests
   nothing, a failure, then two requests.
+- An element the upstream sends to `replaceError(with:)` after the subscriber's demand was
+  requested and used up (as opposed to never requested). The implementation treats it as the
+  observed no-demand case and stops the process. Inputs that would settle it: the logging
+  publisher, a subscriber that requests `.max(1)` and returns `.none`, then the elements 1 and 3.
+- A request of `.none` to `replaceError(with:)` after the upstream failed while the subscriber had
+  no demand, and to `replaceEmpty(with:)` after the upstream finished empty while the subscriber had
+  no demand. The implementation delivers the replacement and the end for it as for any request.
+  Inputs that would settle it: the logging publisher, a subscriber that requests nothing, a failure
+  (or a finish), then `request(.none)`.
+- A completion the upstream sends before it handed over a subscription, for every operator of the
+  area. The implementation of `tryFilter`, `tryCompactMap`, and the `removeDuplicates` family
+  drops it and cancels a subscription handed over later; `replaceEmpty(with:)` and
+  `replaceError(with:)` ignore it; `filter` and `compactMap` pass it on. Inputs that would settle it: the logging publisher
+  with `handsOver: false`, `send(completion: .finished)`, then the subscription handed over.
+- Whether an element `replaceEmpty(with:)` drops because it arrived before the subscription counts
+  as the upstream not being empty. The implementation does not count it, so a later finish still
+  delivers the replacement. Inputs that would settle it: the logging publisher with
+  `handsOver: false`, one element, the subscription handed over, then a finish.
