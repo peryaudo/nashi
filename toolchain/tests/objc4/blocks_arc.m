@@ -8,6 +8,7 @@
 
 #include <objc/NSObject.h>
 #include <objc/runtime.h>
+#include "blocks.h"
 #include "check.h"
 
 static atomic_int deallocated;
@@ -83,7 +84,7 @@ int main(void)
         object = nil;
         CHECK(atomic_load(&deallocated) == 2);
         CHECK(other.action(1) == 2);
-        CHECK(object_getClass(other.action) == objc_getClass("_NSConcreteMallocBlock"));
+        CHECK(object_getClass(other.action) == (__bridge Class)(void *)_NSConcreteMallocBlock);
         other = nil;
     }
     CHECK(atomic_load(&deallocated) == 3);

@@ -77,13 +77,13 @@ int main(void)
     // The three kinds and their classes.
     IntBlock global = ^(int x) { return x + 1; };
     CHECK(object_getClass(global) == (Class)_NSConcreteGlobalBlock);
-    CHECK(objc_getClass("_NSConcreteGlobalBlock") == (Class)_NSConcreteGlobalBlock);
+    CHECK(objc_getClass(class_getName((Class)_NSConcreteGlobalBlock)) == (Class)_NSConcreteGlobalBlock);
     CHECK(class_getSuperclass((Class)_NSConcreteGlobalBlock) == base);
-    CHECK(objc_getClass("_NSConcreteStackBlock") == (Class)_NSConcreteStackBlock);
+    CHECK(objc_getClass(class_getName((Class)_NSConcreteStackBlock)) == (Class)_NSConcreteStackBlock);
     CHECK(class_getSuperclass((Class)_NSConcreteStackBlock) == base);
-    CHECK(objc_getClass("_NSConcreteMallocBlock") == (Class)_NSConcreteMallocBlock);
+    CHECK(objc_getClass(class_getName((Class)_NSConcreteMallocBlock)) == (Class)_NSConcreteMallocBlock);
     CHECK(class_getSuperclass((Class)_NSConcreteMallocBlock) == base);
-    CHECK_STR(class_getName(object_getClass(global)), "_NSConcreteGlobalBlock");
+    CHECK_STR(class_getName(object_getClass(global)), class_getName((Class)_NSConcreteGlobalBlock));
     CHECK([global isKindOfClass:[NSObject class]]);
     CHECK([global isKindOfClass:base]);
     CHECK([global respondsToSelector:@selector(copy)]);
@@ -115,7 +115,7 @@ int main(void)
     IntBlock heap = Block_copy(stack);
     CHECK(heap != stack);
     CHECK(object_getClass(heap) == (Class)_NSConcreteMallocBlock);
-    CHECK_STR(object_getClassName(heap), "_NSConcreteMallocBlock");
+    CHECK_STR(object_getClassName(heap), class_getName((Class)_NSConcreteMallocBlock));
     CHECK([object retainCount] == 2);
     CHECK(heap(5) == 22);
     factor = 100;

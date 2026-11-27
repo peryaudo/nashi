@@ -238,6 +238,8 @@
 	ldr	x10, [x16, #CACHE]		// x10 = mask|buckets
 	lsr	x11, x10, #48			// x11 = mask
 	and	x10, x10, #0xffffffffffff	// x10 = buckets
+	cbz	x10, \MissLabelDynamic		// no cache at all: not a class yet
+						// (_objc_elf_blocks_settle)
 	and	w12, w1, w11			// x12 = _cmd & mask
 
 	add	x13, x10, x12, LSL #4

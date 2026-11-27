@@ -37,7 +37,7 @@ clang -target aarch64-nashi-linux-gnu -fuse-ld=lld a.o <dir>/lib/objcrt.o -L <di
 | `objc-elf.h` | What the runtime's sources see in place of dyld, Mach-O and Darwin's libc: an image header, the section lookup, the image notifications, and the few libc functions glibc lacks. Written from what the runtime's own code uses; nothing is taken from dyld or from Darwin's libc. |
 | `objc-elf.mm` | The list of registered images and the lookups over it, the merging of an image's `objc_imageinfo` entries, the registration entry point (`_objc_elf_register_image`, which looks for a Blocks runtime in reach of the image and calls the runtime's `map_images` and `load_images` for the one image), the registration of the library's own image, the thread count, and the entry points of blocks as method implementations. |
 | `objc-blocks-elf.mm` | Blocks as objects: the class `NSBlock`, the classes made of the areas of the Blocks runtime, and what the Blocks runtime calls back (see "Blocks" below). |
-| `objc-msg-arm64-elf.S` | `runtime/Messengers.subproj/objc-msg-arm64.s` rewritten for an ELF assembler, for the one configuration the port builds. Same instructions; named macro arguments, ELF relocations, symbol types and sizes, and DWARF call frame information in place of compact unwind entries. |
+| `objc-msg-arm64-elf.S` | `runtime/Messengers.subproj/objc-msg-arm64.s` rewritten for an ELF assembler, for the one configuration the port builds. Same instructions, and one more in the cache lookup: a class without any cache (zeroed memory, see "Blocks") goes to the lookup in C instead of being read as a cache at address 0. Named macro arguments, ELF relocations, symbol types and sizes, and DWARF call frame information in place of compact unwind entries. |
 | `objc-probes.h` | The dtrace probes as macros that do nothing (generated from `objc-probes.d` on Darwin). |
 | `include/` | `TargetConditionals.h`, `Availability.h`, `AvailabilityMacros.h` for the Nashi target, written for the port: the target presents itself as the iOS simulator, and availability annotations expand to nothing because the target ships its own runtime. |
 | `libobjc.map` | Keeps the C++ symbols of the runtime out of the library's exports. |
@@ -86,7 +86,9 @@ All are conditional on `OBJC_ELF` (defined in `runtime/objc-config.h` for ELF on
   process has one thread (below).
 - `objc-runtime-new.mm`, `objc-private.h`, `objc-internal.h`: assembler-level names follow
   `__USER_LABEL_PREFIX__` instead of a written `_` (unconditional; the same on Darwin); no block
-  literal for the image-mutable callback; `calloc` for untagged memory.
+  literal for the image-mutable callback; `calloc` for untagged memory; `lookUpImpOrForward`
+  first calls `_objc_elf_blocks_settle` for a class that is all zero, and for any class while
+  the areas of a Blocks runtime are being made classes (see "Blocks").
 - `objc-exception.mm`: the exception type info and its vtable as ELF assembly, in the layout GNU
   libstdc++ reads; `__is_pointer_p` answers false.
 - `objc-errors.mm`: messages go to stderr; a fatal error ends in `abort()`; a fault, for which
@@ -141,14 +143,29 @@ libclosure is not vendored. The reasons, by PROMPT.md §2.2 item 6:
   references.
 
 **What the port does with it** (`objc-blocks-elf.mm`). The library does not depend on the Blocks
-runtime. When an image registers, the port looks the Blocks runtime up by name, first in what the
-whole process sees and then in what that image and its dependencies see, so a runtime that arrives
-with a library loaded later, or loaded for itself alone, is found before code of that image runs.
-The first time one is in reach:
+runtime. It looks the Blocks runtime up by name at two moments:
+
+- When an image registers: first in what the whole process sees and then in what that image and
+  its dependencies see, so a runtime that arrives with a registering library, even one loaded
+  for itself alone, is found before code of that image runs.
+- When a block reaches the runtime whose area is still zeroed memory, which is how a Blocks
+  runtime looks that came with a library that does not register (C with `-fblocks`, libdispatch,
+  a Swift library) after the last one that does: at the first message to such a block, which
+  `objc_retain`, `objc_release` and `objc_autorelease` send too, and in `objc_retainBlock`. The
+  names are then looked up in the object that holds the area and after that in what the whole
+  process sees. The messenger sends a class without a cache to `lookUpImpOrForward`, which
+  calls the port first. Functions that read a block's class without a message
+  (`class_getName(object_getClass(block))`, `objc_storeWeak`, `objc_setAssociatedObject`) do
+  not look, and crash on such a block if none of the above came before.
+
+The areas are made classes under a lock of the port, which a fork takes before the runtime's
+own; a thread that looks a method up meanwhile waits for it. The first time a Blocks runtime is
+in reach:
 
 - `_NSConcreteStackBlock`, `_NSConcreteMallocBlock` and `_NSConcreteGlobalBlock` become classes
   (`objc_initializeClassPair`, the metaclasses in storage of this library), subclasses of
-  `NSBlock`, which this library defines below `NSObject`. A block is then an object: it can be
+  `NSBlock`, which this library defines below `NSObject`; that name and that superclass are
+  what `../test/cacheflush-constant.m` of objc4 declares. A block is then an object: it can be
   sent messages, kept in a variable of type `id`, passed to a method, referred to weakly, and
   given associated objects.
 - `copy` is `_Block_copy`. For a block on the heap `retain` and `release` are `_Block_copy` and
@@ -159,7 +176,8 @@ The first time one is in reach:
   `objc_destructInstance` for a block it frees (weak references are cleared, associated objects
   released).
 
-Refused with a message and `abort()`: a second Blocks runtime in reach of a later image, a
+Refused with a message and `abort()`: a second Blocks runtime in reach of a later image or
+holding the area of a block that is sent a message, a
 Blocks runtime that lacks one of the names above, an area that is not empty, a class already
 registered under the name of one of the three classes, and `objc_retainBlock` in a process
 without a Blocks runtime.
@@ -174,10 +192,15 @@ clang -target aarch64-nashi-linux-gnu -fuse-ld=lld a.o <dir>/lib/objcrt.o -L <di
 
 Open:
 
-- **The names of the three classes** are those of the areas, which is what the Blocks runtime's
-  source calls them. What `NSStringFromClass` answers for a block of each kind on iOS has not
-  been observed; a probe that records it for a global block, a block that captures, and a copy
-  settles the names.
+- **The names of the three classes** are not taken from the documentation or from an oracle
+  observation: no source the project may use states them, so they are placeholders, the names
+  of the areas, and may differ from iOS. They are visible through `class_getName`,
+  `object_getClassName` and `objc_getClass`. A probe that records
+  `NSStringFromClass(type(of:))` for a global block, a block that captures, and a copy settles
+  them; the names are then three strings in `objc-blocks-elf.mm` (`StackBlockClassName` and the
+  two beside it), and no test spells them: the tests ask the runtime. Whether iOS has classes
+  between these three and `NSBlock` is not observed either; `class_getSuperclass` of each
+  answers `NSBlock` here.
 - **The other areas** (`_NSConcreteAutoBlock`, `_NSConcreteFinalizingBlock`,
   `_NSConcreteWeakBlockVariable`) are for garbage collection, which the Blocks runtime never
   turns on here; they stay empty.

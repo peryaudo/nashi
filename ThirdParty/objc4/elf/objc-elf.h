@@ -46,6 +46,7 @@
 #include <errno.h>
 #include <dlfcn.h>
 #include <assert.h>
+#include <atomic>
 #include <limits.h>
 #include <inttypes.h>
 #include <fcntl.h>
@@ -110,8 +111,14 @@ extern "C" void _Block_release(const void *block) __attribute__((weak));
 
 // objc-blocks-elf.mm: the Blocks runtime in reach of a registering image
 // (its dlopen handle, or nullptr), and objc_retainBlock.
+extern void _objc_elf_blocks_init(void);
 extern void _objc_elf_blocks_image(void *handle);
 extern void *_objc_elf_block_copy(const void *block);
+// True while areas of a Blocks runtime are being made classes;
+// lookUpImpOrForward then calls _objc_elf_blocks_settle, as it does for a
+// class that is all zero (an area of a Blocks runtime not met yet).
+extern std::atomic<bool> _objc_elf_blocks_settling;
+extern void _objc_elf_blocks_settle(const void *cls);
 
 // C11 Annex K's memset_s, which glibc lacks: a memset the compiler must
 // not remove. Returns nonzero without writing if the count exceeds the size.

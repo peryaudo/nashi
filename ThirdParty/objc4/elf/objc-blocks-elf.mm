@@ -26,23 +26,24 @@
 * Blocks as objects.
 *
 * A block's first word names one of the areas a Blocks runtime exports
-* (_NSConcreteStackBlock, _NSConcreteMallocBlock, _NSConcreteGlobalBlock),
-* which that runtime leaves zeroed for whoever brings Objective-C to make
-* classes of. On Darwin a framework above the runtime does that. Nothing
-* above this library exists at the time it is needed here (compiled code
-* retains and releases blocks through objc_retain and objc_release as soon
-* as it runs), so the port does it: it makes the three areas subclasses of
-* NSBlock and hands the Blocks runtime the functions that retain, release
-* and destruct on its behalf.
+* (_NSConcreteStackBlock, _NSConcreteMallocBlock, _NSConcreteGlobalBlock)
+* and leaves zeroed for an Objective-C runtime to make classes of. The
+* port makes them subclasses of NSBlock and hands the Blocks runtime the
+* functions that retain, release and destruct on its behalf.
 *
 * The Blocks runtime is not a dependency of this library. It is looked up
-* by name when an image registers: among what the whole process sees, and
-* then among what the registering image and its dependencies see. A process
-* has one; an image that reaches another one is refused.
+* by name: when an image registers, among what the whole process sees and
+* then among what that image and its dependencies see; and when a block
+* whose area is no class yet is sent a message or handed to
+* objc_retainBlock, in the object that holds the area. A process has one;
+* another one is refused.
 **********************************************************************/
 
 #include "objc-private.h"
 #include "NSObject.h"
+
+#include <atomic>
+#include <pthread.h>
 
 // What the Blocks runtime calls for an object a block captured, and for a
 // block it is about to free (Block_private.h of the Blocks runtime).
@@ -53,7 +54,7 @@ struct Block_callbacks_RR {
     void (*destructInstance)(const void *);
 };
 
-static struct {
+struct BlocksRuntime {
     void *stackArea;
     void *mallocArea;
     void *globalArea;
@@ -62,7 +63,20 @@ static struct {
     bool (*tryRetain)(const void *);
     bool (*isDeallocating)(const void *);
     void (*useRR2)(const Block_callbacks_RR *);
-} Blocks;
+    // The object that holds stackArea, for messages.
+    char object[1024];
+};
+
+// The Blocks runtime of the process. Written under BlocksLock; read by
+// the methods of blocks, which run once the areas are classes, and
+// elsewhere once BlocksAdopted is set.
+static BlocksRuntime Blocks;
+static std::atomic<bool> BlocksAdopted;
+
+// Held while the areas are made classes. Recursive, so that the thread
+// that makes them passes _objc_elf_blocks_settle if it sends a message.
+static pthread_mutex_t BlocksLock = PTHREAD_RECURSIVE_MUTEX_INITIALIZER_NP;
+std::atomic<bool> _objc_elf_blocks_settling;
 
 // The areas hold the classes. Their metaclasses are here: a metaclass
 // built in place wants as much room as a class does, and an area has room
@@ -78,6 +92,8 @@ static_assert(sizeof(objc_class) <= OBJC_MAX_CLASS_SIZE,
 * What holds for every block, and how a block that is not on the heap
 * answers: retaining and releasing one changes nothing. A block on the
 * heap answers with the methods below the class.
+* The name and the superclass are those test/cacheflush-constant.m of
+* objc4 declares.
 **********************************************************************/
 
 OBJC_VISIBLE
@@ -157,19 +173,9 @@ static const Block_callbacks_RR Callbacks = {
 
 
 /***********************************************************************
-* _objc_elf_blocks_image
-* Called for every registered image before its metadata is read, with
-* the image's dlopen handle (nullptr for the program and for this
-* library). The first time a Blocks runtime is in reach, its areas become
-* classes.
+* Finding the Blocks runtime. No lock is held here: the loader takes its
+* own for every call, and a registering image holds that one already.
 **********************************************************************/
-
-static void *lookup(void *handle, const char *name)
-{
-    void *found = dlsym(RTLD_DEFAULT, name);
-    if (!found && handle) found = dlsym(handle, name);
-    return found;
-}
 
 static const char *objectOf(const void *addr)
 {
@@ -178,29 +184,75 @@ static const char *objectOf(const void *addr)
     return "?";
 }
 
-static void *required(void *handle, const char *name, const void *runtime)
-{
-    void *found = lookup(handle, name);
-    if (!found) {
-        _objc_fatal("the Blocks runtime of the process (%s) has no %s; the "
-                    "runtime needs the BlocksRuntime of the Swift toolchain",
-                    objectOf(runtime), name);
+// Looks a name up in two scopes in turn. A scope is a dlopen handle,
+// RTLD_DEFAULT for what the whole process sees, or nullptr for none.
+struct Scopes {
+    void *first;
+    void *second;
+
+    void *lookup(const char *name) const {
+        void *found = dlsym(first, name);
+        if (!found && second) found = dlsym(second, name);
+        return found;
     }
-    return found;
+
+    void *required(const char *name, const char *object) const {
+        void *found = lookup(name);
+        if (!found) {
+            _objc_fatal("the Blocks runtime of the process (%s) has no %s; "
+                        "the runtime needs the BlocksRuntime of the Swift "
+                        "toolchain", object, name);
+        }
+        return found;
+    }
+};
+
+static bool findBlocksRuntime(const Scopes &scopes, BlocksRuntime &found)
+{
+    found.stackArea = scopes.lookup("_NSConcreteStackBlock");
+    if (!found.stackArea) return false;
+    const char *object = found.object;
+    snprintf(found.object, sizeof(found.object), "%s",
+             objectOf(found.stackArea));
+
+    found.mallocArea = scopes.required("_NSConcreteMallocBlock", object);
+    found.globalArea = scopes.required("_NSConcreteGlobalBlock", object);
+    found.copy = (void *(*)(const void *))
+        scopes.required("_Block_copy", object);
+    found.release = (void (*)(const void *))
+        scopes.required("_Block_release", object);
+    found.tryRetain = (bool (*)(const void *))
+        scopes.required("_Block_tryRetain", object);
+    found.isDeallocating = (bool (*)(const void *))
+        scopes.required("_Block_isDeallocating", object);
+    found.useRR2 = (void (*)(const Block_callbacks_RR *))
+        scopes.required("_Block_use_RR2", object);
+    return true;
 }
 
-static void makeBlockClass(void *area, void *metaArea, const char *name,
-                           bool heap)
+
+/***********************************************************************
+* Making the areas of a Blocks runtime classes.
+**********************************************************************/
+
+// What the three classes are called. Not observed on iOS yet (README,
+// "Open"): nothing else in the port or its tests spells these names.
+static const char * const StackBlockClassName = "_NSConcreteStackBlock";
+static const char * const MallocBlockClassName = "_NSConcreteMallocBlock";
+static const char * const GlobalBlockClassName = "_NSConcreteGlobalBlock";
+
+static void makeBlockClass(Class base, void *area, const char *areaName,
+                           void *metaArea, const char *name, bool heap)
 {
     for (size_t i = 0; i < OBJC_MAX_CLASS_SIZE; i++) {
         if (((const char *)area)[i] != 0) {
             _objc_fatal("%s of the Blocks runtime (%s) is in use already; "
                         "is a second Objective-C runtime in the process?",
-                        name, objectOf(area));
+                        areaName, Blocks.object);
         }
     }
 
-    Class cls = objc_initializeClassPair([NSBlock class], name,
+    Class cls = objc_initializeClassPair(base, name,
                                          (Class)area, (Class)metaArea);
     if (!cls) {
         _objc_fatal("the class %s for blocks cannot be made: a class of "
@@ -218,42 +270,115 @@ static void makeBlockClass(void *area, void *metaArea, const char *name,
     objc_registerClassPair(cls);
 }
 
-void _objc_elf_blocks_image(void *handle)
+static void adoptBlocksRuntime(const BlocksRuntime &found)
 {
-    void *stackArea = lookup(handle, "_NSConcreteStackBlock");
-    if (!stackArea) return;
+    // Initialized before the lock: no message is sent while it is held.
+    Class base = [NSBlock class];
+
+    pthread_mutex_lock(&BlocksLock);
 
     if (Blocks.stackArea) {
-        if (stackArea != Blocks.stackArea) {
+        if (found.stackArea != Blocks.stackArea) {
             _objc_fatal("a second Blocks runtime in the process: %s, after "
                         "%s, whose blocks the runtime has made objects",
-                        objectOf(stackArea), objectOf(Blocks.stackArea));
+                        found.object, Blocks.object);
         }
+        pthread_mutex_unlock(&BlocksLock);
         return;
     }
 
-    Blocks.mallocArea = required(handle, "_NSConcreteMallocBlock", stackArea);
-    Blocks.globalArea = required(handle, "_NSConcreteGlobalBlock", stackArea);
-    Blocks.copy = (void *(*)(const void *))
-        required(handle, "_Block_copy", stackArea);
-    Blocks.release = (void (*)(const void *))
-        required(handle, "_Block_release", stackArea);
-    Blocks.tryRetain = (bool (*)(const void *))
-        required(handle, "_Block_tryRetain", stackArea);
-    Blocks.isDeallocating = (bool (*)(const void *))
-        required(handle, "_Block_isDeallocating", stackArea);
-    Blocks.useRR2 = (void (*)(const Block_callbacks_RR *))
-        required(handle, "_Block_use_RR2", stackArea);
-    Blocks.stackArea = stackArea;
-
-    // Named after the areas, which is what the Blocks runtime calls them.
-    makeBlockClass(Blocks.stackArea, BlockMetaclasses[0],
-                   "_NSConcreteStackBlock", false);
-    makeBlockClass(Blocks.mallocArea, BlockMetaclasses[1],
-                   "_NSConcreteMallocBlock", true);
-    makeBlockClass(Blocks.globalArea, BlockMetaclasses[2],
-                   "_NSConcreteGlobalBlock", false);
+    _objc_elf_blocks_settling.store(true);
+    Blocks = found;
+    makeBlockClass(base, Blocks.stackArea, "_NSConcreteStackBlock",
+                   BlockMetaclasses[0], StackBlockClassName, false);
+    makeBlockClass(base, Blocks.mallocArea, "_NSConcreteMallocBlock",
+                   BlockMetaclasses[1], MallocBlockClassName, true);
+    makeBlockClass(base, Blocks.globalArea, "_NSConcreteGlobalBlock",
+                   BlockMetaclasses[2], GlobalBlockClassName, false);
     Blocks.useRR2(&Callbacks);
+    BlocksAdopted.store(true);
+    _objc_elf_blocks_settling.store(false);
+
+    pthread_mutex_unlock(&BlocksLock);
+}
+
+static void blocksAtforkPrepare(void) { pthread_mutex_lock(&BlocksLock); }
+static void blocksAtforkParent(void) { pthread_mutex_unlock(&BlocksLock); }
+static void blocksAtforkChild(void)
+{
+    // The owner would be a thread of the parent: made anew.
+    pthread_mutex_t fresh = PTHREAD_RECURSIVE_MUTEX_INITIALIZER_NP;
+    BlocksLock = fresh;
+}
+
+
+/***********************************************************************
+* _objc_elf_blocks_init
+* Called once, after the runtime's own fork handlers are registered, so
+* that BlocksLock is taken before the runtime's locks at a fork as it is
+* when the areas are made classes.
+**********************************************************************/
+void _objc_elf_blocks_init(void)
+{
+    if (pthread_atfork(blocksAtforkPrepare, blocksAtforkParent,
+                       blocksAtforkChild) != 0) {
+        _objc_fatal("pthread_atfork failed");
+    }
+}
+
+
+/***********************************************************************
+* _objc_elf_blocks_image
+* Called for every registered image before its metadata is read, with
+* the image's dlopen handle (nullptr for the program and for this
+* library). The first time a Blocks runtime is in reach, its areas become
+* classes.
+**********************************************************************/
+void _objc_elf_blocks_image(void *handle)
+{
+    BlocksRuntime found;
+    if (findBlocksRuntime(Scopes{RTLD_DEFAULT, handle}, found)) {
+        adoptBlocksRuntime(found);
+    }
+}
+
+
+/***********************************************************************
+* _objc_elf_blocks_settle
+* Called before a method is looked up in a class that is all zero, or in
+* any class while areas are being made classes. Zeroed memory where a
+* class should be is the area of a Blocks runtime that came into the
+* process without a registering image (a library without Objective-C,
+* loaded after the last one with it): the runtime is looked up in the
+* object that holds the area, then in what the whole process sees.
+**********************************************************************/
+
+static void settleArea(const void *area)
+{
+    void *owner = nullptr;
+    Dl_info info;
+    if (area && dladdr(area, &info) && info.dli_fname) {
+        // Null for the program itself, whose names RTLD_DEFAULT sees.
+        owner = dlopen(info.dli_fname, RTLD_NOLOAD | RTLD_LAZY);
+    }
+    BlocksRuntime found;
+    Scopes scopes = owner ? Scopes{owner, RTLD_DEFAULT}
+                          : Scopes{RTLD_DEFAULT, nullptr};
+    if (findBlocksRuntime(scopes, found)) {
+        adoptBlocksRuntime(found);
+    }
+    if (owner) dlclose(owner);
+}
+
+void _objc_elf_blocks_settle(const void *cls)
+{
+    if (((Class)cls)->isaBits() == 0) {
+        settleArea(cls);
+    } else {
+        // Wait for the thread that is making the classes (not itself).
+        pthread_mutex_lock(&BlocksLock);
+        pthread_mutex_unlock(&BlocksLock);
+    }
 }
 
 
@@ -263,8 +388,13 @@ void _objc_elf_blocks_image(void *handle)
 **********************************************************************/
 void *_objc_elf_block_copy(const void *block)
 {
+    // In the process when this library was loaded.
     if (_Block_copy) return _Block_copy(block);
-    if (Blocks.copy) return Blocks.copy(block);
+
+    if (!BlocksAdopted.load()) {
+        settleArea(block ? *(const void * const *)block : nullptr);
+    }
+    if (BlocksAdopted.load()) return Blocks.copy(block);
     _objc_fatal("objc_retainBlock: the process has no Blocks runtime "
                 "(_Block_copy)");
 }
