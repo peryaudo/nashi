@@ -8,10 +8,10 @@ The runtime of the target is the port of objc4 in ThirdParty/objc4. It learns of
 ThirdParty/objc4/elf/objcrt.h, the Mach-O names without the leading `__`. These tests hold the
 two compilers to that:
 
-- clang, the pinned one of the build tree (found and judged as in test_objc4.py), given
-  `-fobjc-runtime=ios-<version>` with the version of the pinned iOS runtime. It is unpatched, so
-  the flag is written out here; a plain `clang -target <arch>-nashi-linux-gnu` still emits the
-  metadata of the GNU runtime.
+- clang, as toolchain/build keeps it for the target beside the kept compiler (`good_clang`
+  there): it is unpatched and reads a configuration file for `-target <arch>-nashi-linux-gnu`
+  (toolchain/README.md, "The clang of the target"). The tests of it name the target and nothing
+  else: no runtime, no registration object, no library of the runtime.
 - swiftc, the compiler toolchain/build kept of the last good build (found and judged as in
   test_target.py), for `@objc` classes, extensions and protocols.
 
@@ -23,7 +23,12 @@ then used across the two languages (objc_metadata/main.m), in one image, with th
 shared library, and linked by swiftc's driver with unused sections collected. The program runs
 against both builds of the runtime and counts its checks; the number is written here. A program
 compiled by clang alone (objc_metadata/objc_only.m) is linked by the driver as well: none of its
-objects asks for the runtime's library, so the driver's link line has to.
+objects asks for the runtime's library, so the driver's link line has to. The same program is
+compiled and linked by the clang of the target alone, and the driver links it with that clang,
+found beside it, and the linker clang takes by default.
+
+The objects of the larger program are compiled as test_objc4.py compiles its programs, by the
+pinned clang of the build tree, which has no configuration file and is told the runtime there.
 
 The target has no standard library and no Swift runtime yet (toolchain/README.md). The Swift
 sources are therefore checked against a module named Swift compiled here from
@@ -41,6 +46,7 @@ import platform
 import re
 import shlex
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -95,6 +101,10 @@ class Case(unittest.TestCase):
         cls.clang, problem = test_objc4.pinned_clang()
         if problem is not None:
             raise AssertionError(problem)
+        try:
+            cls.target_clang = tool.good_clang(os.path.join(tool.toolchain_dir(), "build"))
+        except tool.Failed as error:
+            raise AssertionError("%s; run toolchain/build and wait for its exit line with status 0 (toolchain/README.md)" % error)
         cls.version = test_target.oracle_ios_version()
         cls.scanned = scanned_sections()
         cls.work = tempfile.mkdtemp(prefix="nashi-objc-metadata-test-")
@@ -212,12 +222,11 @@ class ObjectFiles(Case):
                 for symbol in both("NMFirst", "_TtC8NMStatic8NMSecond"):
                     self.assertRegex(ir, r'(?m)^@"%s" = (?!external |extern_weak |internal |private |hidden )' % re.escape(symbol))
 
-    def test_clang_emits_the_metadata_into_the_sections_the_runtime_scans_when_told_the_runtime(self):
-        for arch in ARCHES:
-            triple = arch + "-nashi-linux-gnu"
+    def test_clang_emits_the_metadata_into_the_sections_the_runtime_scans_for_the_target_alone(self):
+        for triple in [arch + suffix for arch in ARCHES for suffix in ("-nashi-linux-gnu", "-nashi-linux17.0-gnu")]:
             with self.subTest(triple=triple):
-                obj = os.path.join(self.directory("static"), "freestanding-%s.o" % arch)
-                out, err = self.run_checked([self.clang, "-target", triple, "-fobjc-runtime=ios-" + self.version, "-fPIC", "-O1", "-Wall",
+                obj = os.path.join(self.directory("static"), "freestanding-%s.o" % triple)
+                out, err = self.run_checked([self.target_clang, "-target", triple, "-fPIC", "-O1", "-Wall",
                                              "-Werror", "-c", os.path.join(SOURCES, "freestanding.m"), "-o", obj])
                 self.assertEqual(err, "")
                 sections = self.sections(obj)
@@ -232,6 +241,75 @@ class ObjectFiles(Case):
                 self.assertEqual((defined, undefined), (set(both("NMBase", "NMThird")), set()))
                 version, flags = self.image_info(obj)
                 self.assertEqual((version, (flags >> 8) & 0xff, flags & 0x40), (0, 0, 0x40))
+
+
+class Configuration(Case):
+    """The Objective-C runtime clang compiles for, by the triple it is given."""
+
+    def runtimes(self, clang, *flags):
+        """The -fobjc-runtime arguments of the compile job `clang` plans for an Objective-C source and `flags`."""
+        run = subprocess.run([clang, *flags, "-###", "-c", os.path.join(SOURCES, "freestanding.m")], stdin=subprocess.DEVNULL,
+                             capture_output=True, text=True, timeout=SECONDS, cwd=self.work)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        (job,) = [shlex.split(line) for line in run.stderr.splitlines() if '"-cc1"' in line]
+        return [arg for arg in job if arg.startswith("-fobjc-runtime=")]
+
+    def test_clang_compiles_for_the_runtime_of_the_pinned_ios_version_on_the_nashi_triples(self):
+        for arch in ARCHES:
+            for flags in (("-target", arch + "-nashi-linux-gnu"), ("--target=%s-nashi-linux-gnu" % arch,),
+                          ("-target", arch + "-nashi-linux17.0-gnu")):
+                with self.subTest(flags=flags):
+                    self.assertEqual(self.runtimes(self.target_clang, *flags), ["-fobjc-runtime=ios-" + self.version])
+        self.assertEqual(self.runtimes(os.path.join(os.path.dirname(self.target_clang), "clang++"), "-target", "aarch64-nashi-linux-gnu"),
+                         ["-fobjc-runtime=ios-" + self.version])
+
+    def test_other_triples_keep_the_gnu_runtime_and_a_flag_still_names_another(self):
+        for triple in ("aarch64-unknown-linux-gnu", "x86_64-unknown-linux-gnu", "aarch64-nashi-linux-musl"):
+            with self.subTest(triple=triple):
+                self.assertEqual(self.runtimes(self.target_clang, "-target", triple), ["-fobjc-runtime=gcc"])
+        nashi = ("-target", "aarch64-nashi-linux-gnu")
+        self.assertEqual(self.runtimes(self.target_clang, *nashi, "-fobjc-runtime=ios-9.0"), ["-fobjc-runtime=ios-9.0"])
+        self.assertEqual(self.runtimes(self.target_clang, *nashi, "--no-default-config"), ["-fobjc-runtime=gcc"])
+
+    def test_the_clang_of_the_build_tree_reads_no_configuration_file(self):
+        # Every worktree links the runtime's own library and the programs of test_objc4.py with it,
+        # each with a link line of its own.
+        self.assertNotEqual(os.path.dirname(os.path.realpath(self.clang)), os.path.dirname(os.path.realpath(self.target_clang)))
+        self.assertEqual(self.runtimes(self.clang, "-target", "aarch64-nashi-linux-gnu"), ["-fobjc-runtime=gcc"])
+
+    def test_a_link_of_the_target_gets_the_registration_object_the_library_and_keeps_the_sections(self):
+        arch = platform.machine()
+        with open(os.path.join(self.work, "input.o"), "w"):
+            pass
+        directory = os.path.dirname(self.target_clang)
+        objcrt = os.path.join(directory, "..", "lib", "swift", "nashi", arch, "objcrt.o")
+        self.assertTrue(os.path.isfile(objcrt), objcrt)
+
+        def link(*flags):
+            run = subprocess.run([self.target_clang, *flags, "-###", "input.o", "-o", "program"], stdin=subprocess.DEVNULL,
+                                 capture_output=True, text=True, timeout=SECONDS, cwd=self.work)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            (job,) = [shlex.split(line) for line in run.stderr.splitlines() if '"input.o"' in line]
+            return job
+
+        for flags in (("-target", arch + "-nashi-linux-gnu"), ("-target", arch + "-nashi-linux-gnu", "-shared"),
+                      ("-target", arch + "-nashi-linux-gnu", "-fuse-ld=lld")):
+            with self.subTest(flags=flags):
+                job = link(*flags)
+                self.assertEqual([arg for arg in job if arg.endswith("objcrt.o")], [objcrt])
+                self.assertLess(job.index("input.o"), job.index(objcrt))
+                self.assertEqual(job.count("-lobjc"), 1)
+                self.assertLess(job.index(objcrt), job.index("-lobjc"))
+                self.assertEqual(job.count("nostart-stop-gc"), 1)
+                self.assertEqual(job[job.index("nostart-stop-gc") - 1], "-z")
+        for flags in (("-target", arch + "-unknown-linux-gnu"), ("-target", arch + "-nashi-linux-gnu", "--no-default-config")):
+            with self.subTest(flags=flags):
+                job = link(*flags)
+                self.assertEqual([arg for arg in job if arg.endswith("objcrt.o") or arg in ("-lobjc", "nostart-stop-gc")], [])
+        # A compile job takes none of the three, and says nothing of them.
+        out, err = self.run_checked([self.target_clang, "-target", arch + "-nashi-linux-gnu", "-Wall", "-Werror", "-c",
+                                     os.path.join(SOURCES, "SwiftRuntimeStandIn.c"), "-o", os.path.join(self.work, "c-source.o")])
+        self.assertEqual(err, "")
 
 
 class Importer(Case):
@@ -313,6 +391,8 @@ class Driver(Case):
                     self.assertLess(job.index(os.path.join(directory, "objcrt.o")), job.index("input.o"))
                     self.assertTrue(self.holds(job, NO_START_STOP_GC), job)
                     self.assertEqual(job.count("nostart-stop-gc"), 1)
+                    # The line is complete: clang's configuration file for the target must not add to it.
+                    self.assertEqual(job.count("--no-default-config"), 1)
                     # objcrt.o calls the runtime; its library comes behind the objects that need it.
                     self.assertEqual(job.count("-lobjc"), 1)
                     self.assertLess(job.index("input.o"), job.index("-lobjc"))
@@ -322,6 +402,7 @@ class Driver(Case):
         self.assertEqual([arg for arg in job if arg.endswith(("objcrt.o", "swiftrt.o"))], [])
         self.assertNotIn("-lobjc", job)
         self.assertTrue(self.holds(job, NO_START_STOP_GC), job)
+        self.assertEqual(job.count("--no-default-config"), 1)
 
     def test_other_triples_keep_their_link_line(self):
         for triple in ("aarch64-unknown-linux-gnu", "x86_64-unknown-linux-gnu", "aarch64-nashi-linux-musl"):
@@ -330,6 +411,7 @@ class Driver(Case):
                 self.assertEqual([os.path.basename(arg) for arg in job if arg.endswith(("objcrt.o", "swiftrt.o"))], ["swiftrt.o"])
                 self.assertNotIn("nostart-stop-gc", job)
                 self.assertNotIn("-lobjc", job)
+                self.assertNotIn("--no-default-config", job)
 
 
 class Program(Case):
@@ -436,6 +518,94 @@ class Program(Case):
                 self.assertRegex(self.llvm("llvm-readelf", "-d", "-W", program), r"\(NEEDED\)\s+Shared library: \[libobjc\.so\.A\]")
                 status, out, err = test_objc4.execute([program])
                 self.assertEqual((status, out, err), (0, "done alone: 3 checks\n", ""))
+
+    def alone(self, variant, name, *flags):
+        """objc_only.m compiled and linked for the target by clang alone, with `flags` at the link; the program."""
+        directory = self.directory("plain-" + variant)
+        runtime = self.toolchain.runtime[variant]
+        lib = os.path.join(runtime, "lib")
+        obj = os.path.join(directory, "objc_only.o")
+        out, err = self.run_checked([self.target_clang, "-target", self.triple, "-Wall", "-Werror", "-Wno-unknown-warning-option",
+                                     "-I", os.path.join(runtime, "include"), "-I", test_objc4.SOURCES, "-c",
+                                     os.path.join(SOURCES, "objc_only.m"), "-o", obj])
+        self.assertEqual(err, "")
+        program = os.path.join(directory, name)
+        self.run_checked([self.target_clang, "-target", self.triple, *flags, obj, "-L", lib, "-Wl,-rpath," + lib, "-o", program])
+        return program
+
+    def test_a_program_compiled_and_linked_by_clang_for_the_target_alone_finds_its_class_at_start(self):
+        for variant in test_objc4.VARIANTS:
+            for name, flags in (("default-linker", ()), ("lld-collected", ("-fuse-ld=lld", "-Wl,--gc-sections"))):
+                with self.subTest(variant=variant, flags=flags):
+                    program = self.alone(variant, name, *flags)
+                    self.assertEqual(self.linked_sections(program)["objc_classlist"], 8)
+                    self.assertRegex(self.llvm("llvm-readelf", "-d", "-W", program), r"\(NEEDED\)\s+Shared library: \[libobjc\.so\.A\]")
+                    status, out, err = test_objc4.execute([program])
+                    self.assertEqual((status, out, err), (0, "done alone: 3 checks\n", ""))
+
+    def test_the_same_program_linked_without_the_configuration_file_registers_nothing(self):
+        # What the test above rests on: the class is found because the configuration file links objcrt.o.
+        program = self.alone("release", "unconfigured", "--no-default-config", "-Wl,--no-as-needed", "-lobjc")
+        status, out, err = test_objc4.execute([program])
+        self.assertNotEqual(status, 0)
+        self.assertNotIn("done alone", out)
+        self.assertIn("check failed: at_start != Nil", err)
+
+    def test_a_shared_library_and_its_program_linked_by_clang_for_the_target_alone_each_register(self):
+        for variant in test_objc4.VARIANTS:
+            with self.subTest(variant=variant):
+                main, classes = self.objects(variant)
+                directory = self.directory("plain-library-" + variant)
+                lib = os.path.join(self.toolchain.runtime[variant], "lib")
+                plain = [self.target_clang, "-target", self.triple, "-L", lib, "-Wl,-rpath," + lib]
+                self.run_checked(plain + ["-shared", *classes, "-o", os.path.join(directory, "libnmclasses.so")])
+                program = os.path.join(directory, "with-library")
+                self.run_checked(plain + [main, "-L", directory, "-lnmclasses", "-Wl,-rpath," + directory, "-o", program])
+                self.passes(program)
+
+    def test_the_driver_links_with_the_clang_beside_it_and_the_linker_of_its_choice_and_the_image_registers_once(self):
+        self.assertEqual(os.path.join(os.path.dirname(self.swiftc), "clang"), self.target_clang)
+        for variant in test_objc4.VARIANTS:
+            with self.subTest(variant=variant):
+                directory = self.directory("beside-" + variant)
+                alone = self.toolchain.compile(variant, directory, os.path.join(SOURCES, "objc_only.m"), ("-Werror",))
+                lib = os.path.join(self.toolchain.runtime[variant], "lib")
+                resources = self.resources(variant)
+                # Why the driver passes --no-default-config: its link line names objcrt.o, and with
+                # the configuration file the image holds a second one.
+                twice = os.path.join(directory, "twice")
+                self.run_checked([self.target_clang, "-target", self.triple, os.path.join(resources, "nashi", platform.machine(), "objcrt.o"),
+                                  alone, "-L", lib, "-lobjc", "-Wl,-rpath," + lib, "-o", twice])
+                status, out, err = test_objc4.execute([twice])
+                self.assertEqual((status, out), (-signal.SIGABRT, ""), err)
+                self.assertRegex(err, r"\(is objcrt\.o linked into it more than once\?\)\n$")
+                program = os.path.join(directory, "alone")
+                out, err = self.run_checked([self.swiftc, "-v", "-target", self.triple, "-resource-dir", resources,
+                                             "-L", lib, "-Xlinker", "-rpath", "-Xlinker", lib, alone, "-o", program])
+                (job,) = [shlex.split(line) for line in (out + err).splitlines() if " --target=%s " % self.triple in line + " "]
+                self.assertEqual(job[0], self.target_clang)
+                self.assertEqual(job.count("--no-default-config"), 1)
+                self.assertEqual([arg for arg in job if arg.startswith("-fuse-ld")], [])
+                self.assertEqual(self.linked_sections(program)["objc_classlist"], 8)
+                status, out, err = test_objc4.execute([program])
+                self.assertEqual((status, out, err), (0, "done alone: 3 checks\n", ""))
+
+    def test_the_driver_finds_the_registration_object_the_build_installed_and_clang_links_the_same_file(self):
+        arch = platform.machine()
+        with open(os.path.join(self.work, "input.o"), "w"):
+            pass
+        run = subprocess.run([self.swiftc, "-driver-print-jobs", "-target", self.triple, "input.o", "-o", "program"],
+                             stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=SECONDS, cwd=self.work)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        (objcrt,) = [arg for line in run.stdout.splitlines() for arg in shlex.split(line) if arg.endswith("objcrt.o")]
+        self.assertTrue(os.path.isfile(objcrt), objcrt)
+        self.assertEqual(os.path.realpath(objcrt), os.path.realpath(os.path.join(os.path.dirname(self.target_clang), "..", "lib", "swift",
+                                                                                "nashi", arch, "objcrt.o")))
+        # It is the registration object of the runtime of this tree: the names it defines and needs are the same.
+        built = os.path.join(self.toolchain.runtime["release"], "lib", "objcrt.o")
+        names = [[line.split()[-2:] for line in self.llvm("llvm-nm", "-g", path).splitlines()] for path in (objcrt, built)]
+        self.assertEqual(names[0], names[1])
+        self.assertTrue(names[0])
 
     def linked_sections(self, image):
         return {name: int(size, 16) for name, kind, size in SECTION.findall(self.llvm("llvm-readelf", "-S", "-W", image))

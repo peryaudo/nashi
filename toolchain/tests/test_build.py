@@ -8,8 +8,11 @@ for upstream's `utils/build-script` (STANDIN below) that records how it was call
 numbered steps it marks in the build tree, and leaves a stand-in `swiftc`. `df` and `du` on PATH
 are stand-ins that answer from files, so that the disk rule is tried at its boundary, and `clang`
 is a stand-in that records how the tool looked for libuuid and answers from a file. The patch
-series are `git format-patch` files made from commits on the fixture `swift` repository. Nothing
-here touches the real checkout or the real build tree.
+series are `git format-patch` files made from commits on the fixture `swift` repository. The
+stand-in build also leaves a `clang` and an `lld` under their names in a build tree of LLVM, and
+the Objective-C runtime is built by a stand-in as well (OBJC4 below, named with `--objc4`), which
+records how it was called and leaves an `objcrt.o`. Nothing here touches the real checkout or
+the real build tree.
 
 `make check` runs this file, and with it the tests of test_target.py, which try the compiler
 that the real build left, of test_objc4.py, which build the Objective-C runtime of
@@ -120,9 +123,52 @@ if kind != "none":
             if os.path.lexists(link):
                 os.unlink(link)
             os.symlink(target, link)
+# LLVM as upstream leaves it: clang and lld are each one file under several names.
+llvm = os.path.join(tree, "llvm-linux-" + os.uname().machine)
+os.makedirs(os.path.join(llvm, "bin"), exist_ok=True)
+os.makedirs(os.path.join(llvm, "lib", "clang", "21", "include"), exist_ok=True)
+with open(os.path.join(llvm, "lib", "clang", "21", "include", "stdarg.h"), "w") as f:
+    f.write("resource %s\n" % plan.get("mark", ""))
+for program, names in (("clang-21", ("clang", "clang++")), ("lld", ("ld.lld",))):
+    for name in (program,) + names:
+        if os.path.lexists(os.path.join(llvm, "bin", name)):
+            os.unlink(os.path.join(llvm, "bin", name))
+    if plan.get(program, "good") == "none":
+        continue
+    with open(os.path.join(llvm, "bin", program), "w") as f:
+        f.write("#!/bin/sh\n# %s %s\n" % (program, plan.get("mark", "")))
+    os.chmod(os.path.join(llvm, "bin", program), 0o755)
+    for name in names:
+        os.symlink(program, os.path.join(llvm, "bin", name))
 sys.stdout.write(plan.get("tail", ""))
 sys.stdout.flush()
 sys.exit(plan.get("exit", 0))
+'''
+
+OBJC4 = r'''#!/usr/bin/env python3
+import json, os, sys
+d = os.environ["STANDIN_DIR"]
+with open(os.path.join(d, "plan.json")) as f:
+    plan = json.load(f)
+argv = sys.argv[1:]
+with open(os.path.join(d, "runtime-calls.jsonl"), "a") as f:
+    f.write(json.dumps({"argv": argv, "cwd": os.getcwd()}) + "\n")
+kind = plan.get("runtime", "good")
+print("standin runtime: %s" % kind, flush=True)
+if kind == "fails":
+    sys.exit(1)
+lib = os.path.join(argv[argv.index("--out") + 1], "lib")
+os.makedirs(lib, exist_ok=True)
+target = os.path.join(lib, "objcrt.o")
+if os.path.isdir(target):
+    os.rmdir(target)
+elif os.path.lexists(target):
+    os.unlink(target)
+if kind == "directory":
+    os.mkdir(target)
+elif kind != "none":
+    with open(target, "w") as f:
+        f.write("" if kind == "empty" else "objcrt %s\n" % plan.get("mark", ""))
 '''
 
 FAKE_DF = r'''#!/bin/sh
@@ -270,6 +316,10 @@ class Case(unittest.TestCase):
             with open(os.path.join(cls.bin, name), "w") as f:
                 f.write(text)
             os.chmod(os.path.join(cls.bin, name), 0o755)
+        cls.objc4_standin = os.path.join(cls.base, "objc4-build")
+        with open(cls.objc4_standin, "w") as f:
+            f.write(OBJC4)
+        os.chmod(cls.objc4_standin, 0o755)
 
     @classmethod
     def make_patches(cls, work):
@@ -322,6 +372,7 @@ class Case(unittest.TestCase):
         self.log = os.path.join(self.build, "nashi-build.log")
         self.copy = os.path.join(self.root, "swift-nashi")
         self.series = self.patches
+        self.objc4 = self.objc4_standin
         self.standin = os.path.join(self.dir, "standin")
         os.mkdir(self.standin)
         self.env = dict(os.environ, NASHI_TOOLCHAIN_DIR=self.root, STANDIN_DIR=self.standin,
@@ -363,13 +414,17 @@ class Case(unittest.TestCase):
         except FileNotFoundError:
             return []
 
+    def sources(self):
+        """The options that name the fixtures of this test in place of what the tool takes by default."""
+        return ("--pins", self.pins, "--patches", self.series, "--objc4", self.objc4)
+
     def tool(self, *args, env=None):
         return subprocess.run((TOOL,) + args, env=env or self.env, capture_output=True, text=True, timeout=60,
                               stdin=subprocess.DEVNULL)
 
     def start(self, *args):
         """Start a job that must be accepted; its pid."""
-        run = self.tool("--pins", self.pins, "--patches", self.series, *args)
+        run = self.tool(*self.sources(), *args)
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         match = re.match(r"toolchain/build: started, pid ([0-9]+), ([0-9]+) compile jobs; log (\S+)\n\Z", run.stdout)
         self.assertIsNotNone(match, run.stdout)
@@ -380,7 +435,7 @@ class Case(unittest.TestCase):
     def refused(self, *args, status=1, env=None):
         """Try to start a job that must not be accepted; what the tool wrote."""
         before = len(self.calls())
-        run = self.tool("--pins", self.pins, "--patches", self.series, *args, env=env)
+        run = self.tool(*self.sources(), *args, env=env)
         self.assertEqual(run.returncode, status, run.stdout + run.stderr)
         self.assertNotIn("started", run.stdout)
         time.sleep(0.3)
@@ -560,7 +615,8 @@ class Background(Case):
 
     def test_status_takes_no_other_argument(self):
         for args in (("--status", "--jobs", "1"), ("--status", "--pins", self.pins), ("--status", "x"), ("--frobnicate",),
-                     ("--jobs",), ("--pins",), ("--status", "--patches", self.patches), ("--patches",)):
+                     ("--jobs",), ("--pins",), ("--status", "--patches", self.patches), ("--patches",),
+                     ("--status", "--objc4", self.objc4), ("--objc4",)):
             with self.subTest(args=args):
                 run = self.tool(*args)
                 self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
@@ -692,6 +748,9 @@ class Disk(Case):
 
     def test_the_estimate_covers_the_tree_with_the_two_kept_copies_it_can_hold(self):
         self.assertGreaterEqual(TREE_BYTES, 7918170112 + 2 * 503472128)  # toolchain/README.md, "Measured"
+
+    def test_the_estimate_covers_the_tree_with_two_kept_copies_that_hold_the_clang_of_the_target(self):
+        self.assertGreaterEqual(TREE_BYTES, 7918170112 + 2 * 812150784)  # toolchain/README.md, "Measured"
 
     def test_what_the_build_tree_already_holds_is_not_counted_twice(self):
         size = 1000 * GIB
@@ -839,7 +898,7 @@ class Refusals(Case):
     def test_libuuid_is_looked_for_where_the_builds_cmake_will_look(self):
         env = dict(self.env, CMAKE_INCLUDE_PATH="/inc/one:/inc/two", CMAKE_LIBRARY_PATH="/lib/one",
                    CPATH="/stray", C_INCLUDE_PATH="/stray", LIBRARY_PATH="/stray")
-        run = self.tool("--pins", self.pins, "--patches", self.series, env=env)
+        run = self.tool(*self.sources(), env=env)
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         self.assertEqual(self.finish()[0], 0)
         (call,) = self.calls("clang-calls.jsonl")
@@ -854,7 +913,7 @@ class Refusals(Case):
 
     def test_without_the_cmake_variables_no_directory_is_added(self):
         env = {k: v for k, v in self.env.items() if k not in ("CMAKE_INCLUDE_PATH", "CMAKE_LIBRARY_PATH")}
-        run = self.tool("--pins", self.pins, "--patches", self.series, env=env)
+        run = self.tool(*self.sources(), env=env)
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         self.assertEqual(self.finish()[0], 0)
         (call,) = self.calls("clang-calls.jsonl")
@@ -883,7 +942,7 @@ class Refusals(Case):
         error = self.refused(env=dict(self.env, PATH=path, CMAKE_INCLUDE_PATH=wrong, CMAKE_LIBRARY_PATH=library))
         self.assertIn("the host lacks the development files of libuuid", error)
         self.assertIn("not the header", error)
-        run = self.tool("--pins", self.pins, "--patches", self.series, env=dict(self.env, PATH=path, CMAKE_INCLUDE_PATH=include, CMAKE_LIBRARY_PATH=library))
+        run = self.tool(*self.sources(), env=dict(self.env, PATH=path, CMAKE_INCLUDE_PATH=include, CMAKE_LIBRARY_PATH=library))
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         self.assertEqual(self.finish()[0], 0)
 
@@ -1393,7 +1452,7 @@ class Patches(Case):
         self.assertEqual(self.run_to_end(mark="a")[0], 0)
         first = self.built_record()
         self.assertEqual(first, {"schema": 1, "sources": {"swift": self.record()}, "compiler": self.tree_swiftc(),
-                                 "kept": self.kept(1)})
+                                 "kept": self.kept(1), "clang": self.clang_of(1)})
         self.assertEqual(self.mark(self.kept(1)), "# mark a")
         self.assertEqual(self.to_try(), (self.kept(1), None))
         for plan in ({"exit": 3}, {"swiftc": "fails"}, {"swiftc": "wrong"}, {"swiftc": "none"}, {"swiftc": "kept-fails"}):
@@ -1524,6 +1583,7 @@ class Patches(Case):
         """Make the build tree what the tool left before it kept copies: a record without `kept`, and no copy."""
         record = self.built_record()
         del record["kept"]
+        del record["clang"]
         with open(os.path.join(self.build, "nashi-built.json"), "w") as f:
             json.dump(record, f)
         shutil.rmtree(os.path.join(self.build, "nashi-kept"))
@@ -1713,10 +1773,19 @@ class Patches(Case):
                 path = os.path.join(directory, name)
                 found[os.path.relpath(path, copy)] = os.readlink(path) if os.path.islink(path) else (
                     "directory" if os.path.isdir(path) else "file")
+        machine = platform.machine()
         self.assertEqual(found, {"bin": "directory", "bin/swift-frontend": "file", "bin/swiftc": "swift-frontend",
                                  "bin/swift-autolink-extract": "swift-frontend", "lib": "directory", "lib/swift": "directory",
                                  "lib/swift/shims": "directory", "lib/swift/shims/Shim.h": "file", "lib/swift/clang": "directory",
-                                 "lib/swift/clang/include": "directory", "lib/swift/clang/include/stddef.h": "file"})
+                                 "lib/swift/clang/include": "directory", "lib/swift/clang/include/stddef.h": "file",
+                                 # The clang of the target: clang and lld under their names, the resource
+                                 # directory, a configuration file per triple, and the registration object.
+                                 "bin/clang-21": "file", "bin/clang": "clang-21", "bin/clang++": "clang-21",
+                                 "bin/lld": "file", "bin/ld.lld": "lld",
+                                 "bin/aarch64-nashi-linux-gnu.cfg": "file", "bin/x86_64-nashi-linux-gnu.cfg": "file",
+                                 "lib/clang": "directory", "lib/clang/21": "directory", "lib/clang/21/include": "directory",
+                                 "lib/clang/21/include/stdarg.h": "file", "lib/swift/nashi": "directory",
+                                 "lib/swift/nashi/" + machine: "directory", "lib/swift/nashi/%s/objcrt.o" % machine: "file"})
         self.assertTrue(os.access(os.path.join(copy, "bin", "swift-frontend"), os.X_OK))
         self.assertTrue(os.path.islink(os.path.join(tree, "lib", "swift", "clang")))
         # A later job changes the tree, and what its links point to, and the copy is as it was.
@@ -1750,6 +1819,207 @@ class Patches(Case):
         self.assertEqual(self.built_record(), first)
         self.assertEqual(self.to_try(), (self.kept(1), None))
         self.assertEqual(self.mark(self.kept(1)), "# mark a")
+
+    # The clang of the target: the runtime's objcrt.o, and the clang kept with its configuration files.
+
+    def clang_of(self, number):
+        return os.path.join(os.path.dirname(self.kept(number)), "clang")
+
+    def llvm(self):
+        return os.path.join(self.build, "nashi", "llvm-linux-" + platform.machine())
+
+    def read(self, *parts):
+        with open(os.path.join(*parts)) as f:
+            return f.read()
+
+    def test_a_job_builds_the_runtime_with_the_built_clang_and_installs_objcrt_where_the_driver_looks(self):
+        self.assertEqual(self.run_to_end("--jobs", "1", mark="a")[0], 0)
+        (call,) = self.calls("runtime-calls.jsonl")
+        self.assertEqual(call["argv"], ["--clang", os.path.join(self.llvm(), "bin", "clang"),
+                                        "--out", os.path.join(self.build, "nashi-objc4"), "--jobs", "1"])
+        self.assertIn("standin runtime: good", self.log_lines())
+        place = os.path.join("lib", "swift", "nashi", platform.machine(), "objcrt.o")
+        tree = os.path.join(self.build, "nashi", "swift-linux-" + platform.machine())
+        first = os.path.dirname(os.path.dirname(self.kept(1)))
+        self.assertEqual((self.read(tree, place), self.read(first, place)), ("objcrt a\n", "objcrt a\n"))
+        self.assertEqual(os.listdir(os.path.dirname(os.path.join(tree, place))), ["objcrt.o"])
+        # A compiler that fails its hello-world gets no runtime, and the copy keeps the object it had.
+        self.assertEqual(self.run_to_end(mark="b", swiftc="wrong")[0], 1)
+        self.assertEqual(len(self.calls("runtime-calls.jsonl")), 1)
+        self.assertEqual((self.read(tree, place), self.read(first, place)), ("objcrt a\n", "objcrt a\n"))
+        self.assertEqual(self.run_to_end(mark="c")[0], 0)
+        self.assertEqual(len(self.calls("runtime-calls.jsonl")), 2)
+        second = os.path.dirname(os.path.dirname(self.kept(2)))
+        self.assertEqual((self.read(tree, place), self.read(first, place), self.read(second, place)),
+                         ("objcrt c\n", "objcrt a\n", "objcrt c\n"))
+
+    def test_the_kept_clang_has_a_configuration_file_for_each_nashi_triple_and_the_clang_of_the_tree_has_none(self):
+        self.assertEqual(self.run_to_end(mark="a")[0], 0)
+        clang = self.clang_of(1)
+        self.assertEqual(self.built_record()["clang"], clang)
+        self.assertEqual(TOOL_MODULE.good_clang(self.build), clang)
+        machine = platform.machine()
+        self.assertIn(machine, ("aarch64", "x86_64"))
+        head = ("# Written by toolchain/build: what clang needs for the Nashi target (toolchain/README.md).\n"
+                "-fobjc-runtime=ios-%s\n" % test_target.oracle_ios_version())
+        link = "$<CFGDIR>/../lib/swift/nashi/%s/objcrt.o\n$-lobjc\n$-Wl,-z,nostart-stop-gc\n" % machine
+        expected = {"%s-nashi-linux-gnu.cfg" % arch: head + (link if arch == machine else "") for arch in ("aarch64", "x86_64")}
+        directory = os.path.dirname(clang)
+        self.assertEqual({name: self.read(directory, name) for name in os.listdir(directory) if name.endswith(".cfg")}, expected)
+        # What <CFGDIR> stands for is the directory of the file, so the object named is the copy's own.
+        self.assertEqual(self.read(directory, "..", "lib", "swift", "nashi", machine, "objcrt.o"), "objcrt a\n")
+        for top, names, files in os.walk(os.path.join(self.build, "nashi")):
+            self.assertEqual([name for name in files if name.endswith(".cfg")], [], top)
+        self.assertEqual([os.readlink(os.path.join(directory, name)) for name in ("clang", "clang++", "ld.lld")],
+                         ["clang-21", "clang-21", "lld"])
+        for name in ("clang-21", "lld"):
+            self.assertFalse(os.path.islink(os.path.join(directory, name)))
+            self.assertTrue(os.access(os.path.join(directory, name), os.X_OK))
+        self.assertEqual((self.mark(clang), self.mark(os.path.join(directory, "ld.lld"))), ("# clang-21 a", "# lld a"))
+        self.assertEqual(self.read(directory, "..", "lib", "clang", "21", "include", "stdarg.h"), "resource a\n")
+        # A later job changes the tree, and the copy is as it was.
+        self.assertEqual(self.run_to_end(mark="b", swiftc="wrong")[0], 1)
+        self.assertEqual(self.mark(os.path.join(self.llvm(), "bin", "clang")), "# clang-21 b")
+        self.assertEqual((self.mark(clang), self.mark(os.path.join(directory, "ld.lld"))), ("# clang-21 a", "# lld a"))
+        self.assertEqual(self.read(directory, "..", "lib", "clang", "21", "include", "stdarg.h"), "resource a\n")
+        self.assertEqual(TOOL_MODULE.good_clang(self.build), clang)
+
+    def test_a_runtime_that_is_not_built_ends_the_job_with_exit_1_and_the_last_good_build_stays(self):
+        self.assertEqual(self.run_to_end(mark="a")[0], 0)
+        first = self.built_record()
+        built = os.path.join(self.build, "nashi-objc4", "lib", "objcrt.o")
+        left_none = "%s ended with status 0 but left no objcrt.o at %s" % (self.objc4, built)
+        for plan, text in (({"runtime": "fails"}, "the Objective-C runtime was not built: %s ended with status 1" % self.objc4),
+                           ({"runtime": "none"}, left_none), ({"runtime": "empty"}, left_none), ({"runtime": "directory"}, left_none),
+                           ({"clang-21": "none"}, "the build ended with status 0 but left no clang at %s"
+                            % os.path.join(self.llvm(), "bin", "clang"))):
+            with self.subTest(plan=plan):
+                self.assertEqual(self.run_to_end(mark="b", **plan), (1, text))
+                self.assertEqual(self.built_record(), first)
+                self.assertEqual(self.to_try(), (self.kept(1), None))
+                self.assertEqual(TOOL_MODULE.good_clang(self.build), self.clang_of(1))
+                self.assertEqual(os.listdir(os.path.join(self.build, "nashi-kept")), ["1"])
+        self.assertIn("standin runtime: fails", self.log_lines())
+        self.assertEqual(len(self.calls("runtime-calls.jsonl")), 5, "the runtime was built without a clang to build it with")
+        self.assertEqual(self.run_to_end(mark="c")[0], 0)
+        self.assertEqual(TOOL_MODULE.good_clang(self.build), self.clang_of(2))
+
+    def test_a_tree_without_the_linker_ends_the_job_with_exit_3_and_the_last_good_build_stays(self):
+        self.assertEqual(self.run_to_end(mark="a")[0], 0)
+        first = self.built_record()
+        status, text = self.run_to_end(mark="b", lld="none")
+        self.assertEqual(status, 3, text)
+        self.assertIn("cannot keep a copy of the compiler in %s: " % os.path.join(self.build, "nashi-kept"), text)
+        self.assertIn("ld.lld", text)
+        self.assertEqual(self.built_record(), first)
+        self.assertEqual(TOOL_MODULE.good_clang(self.build), self.clang_of(1))
+
+    def test_a_runtime_directory_of_another_kind_refuses_a_start_and_is_left_as_it_is(self):
+        self.assertEqual(self.run_to_end()[0], 0)
+        path, elsewhere = os.path.join(self.build, "nashi-objc4"), os.path.join(self.dir, "elsewhere")
+        os.rename(path, elsewhere)
+        for make in (lambda: os.symlink(elsewhere, path), lambda: os.symlink(elsewhere + "-absent", path),
+                     lambda: os.mkfifo(path), lambda: open(path, "w").close()):
+            with self.subTest():
+                make()
+                self.assertIn("%s is not a directory; move it away" % path, self.refused())
+                self.assertEqual(os.listdir(elsewhere), ["lib"])
+                os.unlink(path)
+        self.assertEqual(len(self.calls("runtime-calls.jsonl")), 1)
+        self.assertEqual(self.run_to_end()[0], 0)
+
+    def test_a_program_that_cannot_build_the_runtime_is_refused_before_anything_is_started(self):
+        def absent(path):
+            pass
+
+        def not_executable(path):
+            with open(path, "w") as f:
+                f.write("#!/bin/sh\nexit 0\n")
+
+        def directory(path):
+            os.mkdir(path)
+
+        for make in (absent, not_executable, directory):
+            with self.subTest(case=make.__name__):
+                self.objc4 = os.path.join(self.dir, "objc4-" + make.__name__)
+                make(self.objc4)
+                self.assertIn("%s, which builds the Objective-C runtime, is not an executable file" % self.objc4, self.refused())
+                self.assertFalse(os.path.exists(self.build))
+        self.assertTrue(os.access(TOOL_MODULE.OBJC4_BUILD, os.X_OK), "the program the tool runs by default")
+
+    def test_the_version_of_the_pinned_runtime_is_read_from_the_oracle_environment_or_refused(self):
+        self.assertEqual(TOOL_MODULE.ios_version(), test_target.oracle_ios_version())
+        path = os.path.join(self.dir, "ORACLE_ENV.json")
+        for text, version in (('{"runtime": {"version": "26.2"}}', "26.2"), ('{"runtime": {"version": "9.0"}}', "9.0")):
+            with open(path, "w") as f:
+                f.write(text)
+            self.assertEqual(TOOL_MODULE.ios_version(path), version)
+        for text in ("", "not json", "[]", "{}", '{"runtime": "26.2"}', '{"runtime": {}}', '{"runtime": {"version": 26.2}}',
+                     '{"runtime": {"version": "26"}}', '{"runtime": {"version": "26.2.1"}}', '{"runtime": {"version": "26.2\\n"}}',
+                     '{"runtime": {"version": "0.2"}}', '{"runtime": {"version": "26.2 -fobjc-runtime=gnustep"}}',
+                     '{"runtime": {"version": null}}'):
+            with self.subTest(text=text):
+                with open(path, "w") as f:
+                    f.write(text)
+                with self.assertRaisesRegex(TOOL_MODULE.Failed, "the version of the pinned runtime"):
+                    TOOL_MODULE.ios_version(path)
+        with self.assertRaisesRegex(TOOL_MODULE.Failed, "cannot read the version of the pinned runtime"):
+            TOOL_MODULE.ios_version(os.path.join(self.dir, "absent.json"))
+
+    def test_a_record_without_a_clang_or_a_copy_without_its_files_gives_no_clang(self):
+        self.assertEqual(self.run_to_end(mark="a")[0], 0)
+        clang, record = self.clang_of(1), self.built_record()
+        path = os.path.join(self.build, "nashi-built.json")
+        configuration = os.path.join(os.path.dirname(clang), "x86_64-nashi-linux-gnu.cfg")
+
+        def without_configuration():
+            os.rename(configuration, configuration + ".away")
+            return lambda: os.rename(configuration + ".away", configuration)
+
+        def configuration_is_a_directory():
+            os.rename(configuration, configuration + ".away")
+            os.mkdir(configuration)
+            return lambda: (os.rmdir(configuration), os.rename(configuration + ".away", configuration))
+
+        def without_the_program():
+            program = os.path.join(os.path.dirname(clang), "clang-21")
+            os.rename(program, program + ".away")
+            return lambda: os.rename(program + ".away", program)
+
+        def record_of(changed):
+            def change():
+                with open(path, "w") as f:
+                    json.dump(changed, f)
+
+                def restore():
+                    with open(path, "w") as f:
+                        json.dump(record, f)
+                return restore
+            return change
+
+        for change, said in ((without_configuration, "has no configuration file %s" % configuration),
+                             (configuration_is_a_directory, "has no configuration file %s" % configuration),
+                             (without_the_program, "names the clang %s, which is not there" % clang),
+                             (record_of({k: v for k, v in record.items() if k != "clang"}), "before it kept a clang for the target"),
+                             (record_of(dict(record, clang=os.path.join(self.llvm(), "bin", "clang"))),
+                              "before it kept a clang for the target")):
+            with self.subTest(said=said):
+                restore = change()
+                with self.assertRaises(TOOL_MODULE.Failed) as raised:
+                    TOOL_MODULE.good_clang(self.build)
+                self.assertIn(said, str(raised.exception))
+                restore()
+                self.assertEqual(TOOL_MODULE.good_clang(self.build), clang)
+
+    def test_a_copy_kept_for_a_record_of_the_tool_before_it_kept_copies_holds_no_clang(self):
+        self.assertEqual(self.run_to_end(mark="a")[0], 0)
+        self.strip_kept()
+        self.assertEqual(self.run_to_end(mark="b", swiftc="wrong")[0], 1)
+        self.assertEqual(self.built_record()["kept"], self.kept(1))
+        self.assertNotIn("clang", self.built_record())
+        self.assertEqual(sorted(os.listdir(os.path.dirname(self.kept(1)))), ["swiftc"])
+        with self.assertRaisesRegex(TOOL_MODULE.Failed, "before it kept a clang for the target"):
+            TOOL_MODULE.good_clang(self.build)
 
     def test_the_users_git_configuration_and_environment_do_not_reach_the_copy(self):
         home = os.path.join(self.dir, "home")

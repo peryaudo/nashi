@@ -1,0 +1,30 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nashi <nashi@example.invalid>
+Date: Fri, 27 Nov 2026 03:09:14 -0800
+Subject: [PATCH 9/9] Driver: link a Nashi image without clang's configuration
+ files
+
+The clang of the Nashi toolchain has a configuration file for the
+target, which gives a link by clang itself objcrt.o, the runtime's
+library and -z nostart-stop-gc. The driver hands clang a link line
+that names all three already, and an image that holds objcrt.o twice
+registers twice, which the runtime refuses. Pass --no-default-config
+with the target, so that the link is the same whichever clang runs it.
+
+diff --git a/lib/Driver/UnixToolChains.cpp b/lib/Driver/UnixToolChains.cpp
+index d8a5ba1754ae5ac6e48a1863182806a962485c7c..642b68dcff426f8e68a6be30f41e6b4ea022d5c4 100644
+--- a/lib/Driver/UnixToolChains.cpp
++++ b/lib/Driver/UnixToolChains.cpp
+@@ -342,6 +342,12 @@ toolchains::GenericUnix::constructInvocation(const DynamicLinkJobAction &job,
+   Arguments.push_back(
+       context.Args.MakeArgString("--target=" + getTriple().str()));
+ 
++  if (tripleIsNashi(getTriple())) {
++    // This link line is complete: a configuration file of clang for the
++    // target would name objcrt.o and the runtime's library a second time.
++    Arguments.push_back("--no-default-config");
++  }
++
+   // Delegate to Clang for sanitizers. It will figure out the correct linker
+   // options.
+   if (job.getKind() == LinkKind::Executable && context.OI.SelectedSanitizers) {
