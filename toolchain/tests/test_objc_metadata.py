@@ -21,7 +21,9 @@ when swiftc imports a header; the link line of swiftc's driver; and a program in
 compiled by clang and classes compiled by swiftc are found by `objc_getClass` before `main` and
 then used across the two languages (objc_metadata/main.m), in one image, with the classes in a
 shared library, and linked by swiftc's driver with unused sections collected. The program runs
-against both builds of the runtime and counts its checks; the number is written here.
+against both builds of the runtime and counts its checks; the number is written here. A program
+compiled by clang alone (objc_metadata/objc_only.m) is linked by the driver as well: none of its
+objects asks for the runtime's library, so the driver's link line has to.
 
 The target has no standard library and no Swift runtime yet (toolchain/README.md). The Swift
 sources are therefore checked against a module named Swift compiled here from
@@ -55,6 +57,7 @@ SWIFT_FLAGS = ("-parse-stdlib", "-disable-implicit-concurrency-module-import", "
 CLASS_FLAGS = ("-parse-as-library", "-O", "-enforce-exclusivity=unchecked", "-disable-objc-attr-requires-foundation-module",
                "-validate-tbd-against-ir=missing")
 SECTION = re.compile(r"^\s*\[\s*\d+\]\s+(\S+)\s+(\S+)\s+[0-9a-f]+\s+[0-9a-f]+\s+([0-9a-f]+)\s", re.M)
+SWIFT_SELECTORS = {"value", "init", "dealloc"}  # what the object of Freestanding.swift sends by selector
 NO_START_STOP_GC = ["-Xlinker", "-z", "-Xlinker", "nostart-stop-gc"]
 
 sys.path.insert(0, HERE)
@@ -178,9 +181,10 @@ class ObjectFiles(Case):
                 self.assertEqual({name: size for name, size in sections.items() if name != "objc_selrefs"},
                                  {"objc_classlist": 24, "objc_catlist": 8, "objc_protolist": 16, "objc_protorefs": 16,
                                   "objc_classrefs": 8, "objc_imageinfo": 8})
-                # value, alloc, init at least; every selector reference is one pointer.
-                self.assertGreaterEqual(sections["objc_selrefs"], 24)
-                self.assertEqual(sections["objc_selrefs"] % 8, 0)
+                # One pointer per selector the object sends, each selector once.
+                self.assertEqual(sections["objc_selrefs"], 8 * len(SWIFT_SELECTORS))
+                self.assertEqual(sorted(re.findall(r"\bL_selector\((\w+)\)", self.llvm("llvm-readelf", "-s", "-W", obj))),
+                                 sorted(SWIFT_SELECTORS))
                 self.assertEqual(set(sections) - self.scanned, set())
                 defined, undefined = self.class_symbols(obj)
                 self.assertEqual(defined, set(both("NMFirst", "_TtC8NMStatic8NMSecond")))
@@ -221,7 +225,8 @@ class ObjectFiles(Case):
                 self.assertEqual({name: size for name, size in sections.items() if name != "objc_selrefs"},
                                  {"objc_classlist": 16, "objc_catlist": 8, "objc_protolist": 8, "objc_classrefs": 8,
                                   "objc_superrefs": 8, "objc_imageinfo": 8})
-                self.assertGreaterEqual(sections["objc_selrefs"], 8)
+                # value is the one selector sent as a message; alloc and init go through objc_alloc_init.
+                self.assertEqual(sections["objc_selrefs"], 8)
                 self.assertEqual(set(sections) - self.scanned, set())
                 defined, undefined = self.class_symbols(obj)
                 self.assertEqual((defined, undefined), (set(both("NMBase", "NMThird")), set()))
@@ -260,14 +265,14 @@ class Importer(Case):
         # objc_alloc_init is an entry point of the runtime of iOS 12.2 and later; for iOS 7.0 clang
         # sends alloc and init as messages.
         for arch in ARCHES:
-            for triple, wanted in ((arch + "-nashi-linux-gnu", True), (arch + "-nashi-linux17.0-gnu", True)):
+            for triple in (arch + "-nashi-linux-gnu", arch + "-nashi-linux17.0-gnu"):
                 with self.subTest(triple=triple):
                     ir = os.path.join(self.directory("static"), "inline-%s.ll" % triple)
                     self.run_checked(self.swift_command(triple, "NMStatic", "Freestanding.swift", "Freestanding.h", "-emit-ir", "-o", ir))
                     with open(ir) as f:
                         text = f.read()
                     (body,) = re.findall(r"(?ms)^define [^\n]*@NMMakeBase\(\).*?^}", text)
-                    self.assertEqual("@objc_alloc_init(" in body, wanted, body)
+                    self.assertIn("@objc_alloc_init(", body)
                     self.assertNotIn("@objc_msgSend", body)
         ir = os.path.join(self.directory("static"), "inline-ios7.ll")
         self.run_checked(self.swift_command("aarch64-nashi-linux-gnu", "NMStatic", "Freestanding.swift", "Freestanding.h", "-emit-ir",
@@ -308,10 +313,14 @@ class Driver(Case):
                     self.assertLess(job.index(os.path.join(directory, "objcrt.o")), job.index("input.o"))
                     self.assertTrue(self.holds(job, NO_START_STOP_GC), job)
                     self.assertEqual(job.count("nostart-stop-gc"), 1)
+                    # objcrt.o calls the runtime; its library comes behind the objects that need it.
+                    self.assertEqual(job.count("-lobjc"), 1)
+                    self.assertLess(job.index("input.o"), job.index("-lobjc"))
 
     def test_without_start_files_no_registration_object_is_linked_and_the_sections_are_still_kept(self):
         job, resources = self.link_job("aarch64-nashi-linux-gnu", "-nostartfiles", "-o", "program")
         self.assertEqual([arg for arg in job if arg.endswith(("objcrt.o", "swiftrt.o"))], [])
+        self.assertNotIn("-lobjc", job)
         self.assertTrue(self.holds(job, NO_START_STOP_GC), job)
 
     def test_other_triples_keep_their_link_line(self):
@@ -320,6 +329,7 @@ class Driver(Case):
                 job, resources = self.link_job(triple, "-o", "program")
                 self.assertEqual([os.path.basename(arg) for arg in job if arg.endswith(("objcrt.o", "swiftrt.o"))], ["swiftrt.o"])
                 self.assertNotIn("nostart-stop-gc", job)
+                self.assertNotIn("-lobjc", job)
 
 
 class Program(Case):
@@ -407,10 +417,25 @@ class Program(Case):
                 out, err = self.run_checked([self.swiftc, "-target", self.triple, "-resource-dir", self.resources(variant),
                                              "-tools-directory", os.path.dirname(self.clang), "-use-ld=lld", "-Xlinker", "--gc-sections",
                                              "-L", lib, "-Xlinker", "-rpath", "-Xlinker", lib, main, classes, swift, "-o", program])
-                # Four classes of clang and two of swiftc; -lobjc came from the Swift object file.
+                # Four classes of clang and two of swiftc.
                 self.assertEqual(self.linked_sections(program)["objc_classlist"], 48)
                 self.assertRegex(self.llvm("llvm-readelf", "-d", "-W", program), r"\(NEEDED\)\s+Shared library: \[libobjc\.so\.A\]")
                 self.passes(program)
+
+    def test_a_program_of_objective_c_alone_linked_by_the_driver_finds_its_class_at_start(self):
+        for variant in test_objc4.VARIANTS:
+            with self.subTest(variant=variant):
+                directory = self.directory("alone-" + variant)
+                alone = self.toolchain.compile(variant, directory, os.path.join(SOURCES, "objc_only.m"), ("-Werror",))
+                lib = os.path.join(self.toolchain.runtime[variant], "lib")
+                program = os.path.join(directory, "alone")
+                self.run_checked([self.swiftc, "-target", self.triple, "-resource-dir", self.resources(variant),
+                                  "-tools-directory", os.path.dirname(self.clang), "-use-ld=lld",
+                                  "-L", lib, "-Xlinker", "-rpath", "-Xlinker", lib, alone, "-o", program])
+                self.assertEqual(self.linked_sections(program)["objc_classlist"], 8)
+                self.assertRegex(self.llvm("llvm-readelf", "-d", "-W", program), r"\(NEEDED\)\s+Shared library: \[libobjc\.so\.A\]")
+                status, out, err = test_objc4.execute([program])
+                self.assertEqual((status, out, err), (0, "done alone: 3 checks\n", ""))
 
     def linked_sections(self, image):
         return {name: int(size, 16) for name, kind, size in SECTION.findall(self.llvm("llvm-readelf", "-S", "-W", image))
