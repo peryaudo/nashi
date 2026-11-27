@@ -12,8 +12,9 @@ series are `git format-patch` files made from commits on the fixture `swift` rep
 here touches the real checkout or the real build tree.
 
 `make check` runs this file, and with it the tests of test_target.py, which try the compiler
-that the real build left, and of test_objc4.py, which build the Objective-C runtime of
-ThirdParty/objc4 with the clang of that build and run programs against it.
+that the real build left, of test_objc4.py, which build the Objective-C runtime of
+ThirdParty/objc4 with the clang of that build and run programs against it, and of
+test_objc_metadata.py, which hold both compilers to the Objective-C metadata that runtime reads.
 """
 import hashlib
 import importlib.machinery
@@ -184,6 +185,7 @@ def load_tool():
 TOOL_MODULE = load_tool()
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import test_objc4  # noqa: E402
+import test_objc_metadata  # noqa: E402
 import test_target  # noqa: E402
 TREE_BYTES = TOOL_MODULE.TREE_BYTES
 
@@ -1858,6 +1860,7 @@ def load_tests(loader, tests, pattern):
     """`make check` runs this file: the tests of the compiler's target and of the Objective-C runtime come with it."""
     tests.addTests(loader.loadTestsFromModule(test_target))
     tests.addTests(loader.loadTestsFromModule(test_objc4))
+    tests.addTests(loader.loadTestsFromModule(test_objc_metadata))
     return tests
 
 

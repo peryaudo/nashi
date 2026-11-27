@@ -1,0 +1,41 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nashi <nashi@example.invalid>
+Date: Thu, 26 Nov 2026 23:07:01 -0800
+Subject: [PATCH 7/8] ClangImporter: compile for the Objective-C runtime Nashi
+ ships
+
+Outside Darwin the importer compiled Objective-C for the runtime of
+iOS 7.0, so the inline functions of a header were given the entry
+points of that runtime. Nashi ships one Objective-C runtime, the port
+of the one in the iOS version the target deploys to by default. Name
+that version to clang for every Nashi triple, also for one that
+deploys to an earlier version: the runtime is Nashi's own and does
+not change with the deployment version. -Xcc -fobjc-runtime=... still
+overrides it.
+
+diff --git a/lib/ClangImporter/ClangImporter.cpp b/lib/ClangImporter/ClangImporter.cpp
+index 2815b8baf4c3a262efaf8ea09b52efc33c5d0ac9..03c829382bed18331c6ee1d83ebc2eb065c40ce7 100644
+--- a/lib/ClangImporter/ClangImporter.cpp
++++ b/lib/ClangImporter/ClangImporter.cpp
+@@ -587,10 +587,19 @@ void importer::getNormalInvocationArguments(
+ 
+   if (LangOpts.EnableObjCInterop) {
+     invocationArgStrs.insert(invocationArgStrs.end(), {"-fobjc-arc"});
+-    // TODO: Investigate whether 7.0 is a suitable default version.
+-    if (!triple.isOSDarwin())
++    if (tripleIsNashi(triple)) {
++      // Nashi ships one Objective-C runtime, that of the iOS version it
++      // deploys to by default, whatever version the triple names.
++      llvm::Triple unversioned(triple.getArchName(), triple.getVendorName(),
++                               "linux", "gnu");
++      invocationArgStrs.push_back(
++          "-fobjc-runtime=ios-" +
++          getVersionForTriple(unversioned).getAsString());
++    } else if (!triple.isOSDarwin()) {
++      // TODO: Investigate whether 7.0 is a suitable default version.
+       invocationArgStrs.insert(invocationArgStrs.end(),
+                                {"-fobjc-runtime=ios-7.0"});
++    }
+ 
+     invocationArgStrs.insert(invocationArgStrs.end(), {
+       "-x", EnableCXXInterop ? "objective-c++" : "objective-c",
