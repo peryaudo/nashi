@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+# Copyright (c) 2026 the Nashi project.
+#
+# @APPLE_LICENSE_HEADER_START@
+#
+# This file contains Original Code and/or Modifications of Original Code
+# as defined in and that are subject to the Apple Public Source License
+# Version 2.0 (the 'License'). You may not use this file except in
+# compliance with the License. Please obtain a copy of the License at
+# http://www.opensource.apple.com/apsl/ and read it before using this
+# file.
+#
+# The Original Code and all software distributed under the License are
+# distributed on an 'AS IS' basis, WITHOUT WARRANTY OF ANY KIND, EITHER
+# EXPRESS OR IMPLIED, AND APPLE HEREBY DISCLAIMS ALL SUCH WARRANTIES,
+# INCLUDING WITHOUT LIMITATION, ANY WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE, QUIET ENJOYMENT OR NON-INFRINGEMENT.
+# Please see the License for the specific language governing rights and
+# limitations under the License.
+#
+# @APPLE_LICENSE_HEADER_END@
+"""Builds the ELF port of objc4: libobjc.so.A, objcrt.o and the headers.
+
+    build --clang <clang> --out <dir> [--jobs <n>] [--debug]
+
+<clang> is the C compiler of the pinned toolchain; the C++ compiler is the
+clang++ beside it. <dir> is created or reused and afterwards holds
+
+    lib/libobjc.so.A    the runtime (soname libobjc.so.A)
+    lib/libobjc.so      a link to it, for -lobjc
+    lib/objcrt.o        the object every image with Objective-C links in
+    include/            <objc/*.h> and the platform headers they include
+    obj/                object files
+
+The target is the machine's own, as <arch>-nashi-linux-gnu. aarch64 is the
+one architecture the port has a messenger for (objc-msg-arm64-elf.S).
+
+Exit status: 0; 1 when a compiler or the linker failed; 2 for a wrong
+command line or an unsupported machine.
+"""
+import argparse
+import concurrent.futures
+import os
+import platform
+import shutil
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RUNTIME = os.path.join(os.path.dirname(HERE), "runtime")
+
+# Version of the runtime the compiler is told to generate metadata for:
+# the iOS release whose simulator is the reference of the Nashi target.
+OBJC_RUNTIME = "ios-26.2"
+
+# The headers upstream installs as <objc/...>.
+HEADERS = (
+    "objc.h", "runtime.h", "message.h", "objc-api.h", "objc-abi.h", "objc-internal.h", "objc-runtime.h", "objc-class.h",
+    "objc-exception.h", "objc-sync.h", "objc-auto.h", "objc-load.h", "NSObject.h", "NSObjCRuntime.h", "Object.h",
+    "Protocol.h", "hashtable.h", "hashtable2.h", "maptable.h", "objc-gdb.h", "objc-block-trampolines.h", "OldClasses.subproj/List.h",
+)
+PLATFORM_HEADERS = ("TargetConditionals.h", "Availability.h", "AvailabilityMacros.h")
+
+# In link order. objc-elf.mm is last: its constructor registers the library's
+# own image and must run after the static constructors of the other files.
+SOURCES = (
+    "runtime/hashtable2.mm", "runtime/maptable.mm", "runtime/NSObject.mm", "runtime/Object.mm", "runtime/Protocol.mm",
+    "runtime/objc-accessors.mm", "runtime/objc-auto.mm", "runtime/objc-cache.mm", "runtime/objc-class.mm",
+    "runtime/objc-errors.mm", "runtime/objc-exception.mm", "runtime/objc-file.mm", "runtime/objc-initialize.mm",
+    "runtime/objc-layout.mm", "runtime/objc-load.mm", "runtime/objc-loadmethod.mm", "runtime/objc-lockdebug.mm",
+    "runtime/objc-opt.mm", "runtime/objc-os.mm", "runtime/objc-references.mm", "runtime/objc-runtime-new.mm",
+    "runtime/objc-runtime.mm", "runtime/objc-sel.mm", "runtime/objc-sync.mm", "runtime/objc-typeencoding.mm",
+    "runtime/objc-weak.mm", "runtime/objc-zalloc.mm", "runtime/objc-magicsel.m",
+    "elf/objc-msg-arm64-elf.S",
+    "elf/objc-elf.mm",
+)
+ARCHITECTURES = ("aarch64",)
+
+
+class Failed(Exception):
+    pass
+
+
+def run(command):
+    done = subprocess.run(command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    if done.returncode != 0:
+        raise Failed("%s\n%s\nexit status %d" % (" ".join(command), done.stdout.rstrip(), done.returncode))
+    return done.stdout
+
+
+def flags(triple, include, debug):
+    common = ["-target", triple, "-fPIC", "-fvisibility=hidden", "-g", "-O0" if debug else "-O2",
+              "-D_GNU_SOURCE", "-I", include, "-I", HERE, "-I", RUNTIME, "-Wno-everything"]
+    common.append("-DOBJC_IS_DEBUG_BUILD=1" if debug else "-DNDEBUG=1")
+    objc = ["-fobjc-runtime=" + OBJC_RUNTIME, "-fblocks", "-Xclang", "-fblocks-runtime-optional", "-fdollars-in-identifiers",
+            "-fno-objc-convert-messages-to-runtime-calls", "-fobjc-exceptions"]
+    return {".mm": common + objc + ["-std=gnu++20", "-fno-rtti", "-fno-exceptions"],
+            ".m": common + objc + ["-std=gnu11"],
+            ".S": common,
+            ".c": common + ["-std=gnu11"]}
+
+
+def build(clang, out, jobs, debug):
+    machine = platform.machine()
+    if machine not in ARCHITECTURES:
+        print("build: the port has no messenger for %s (it has one for: %s)" % (machine, ", ".join(ARCHITECTURES)), file=sys.stderr)
+        return 2
+    clangxx = os.path.join(os.path.dirname(clang), "clang++")
+    for tool in (clang, clangxx):
+        if not (os.path.isfile(tool) and os.access(tool, os.X_OK)):
+            print("build: %s is not an executable file" % tool, file=sys.stderr)
+            return 2
+    triple = "%s-nashi-linux-gnu" % machine
+    include, objects, lib = (os.path.join(out, name) for name in ("include", "obj", "lib"))
+    for directory in (os.path.join(include, "objc"), objects, lib):
+        os.makedirs(directory, exist_ok=True)
+    for name in HEADERS:
+        shutil.copyfile(os.path.join(RUNTIME, name), os.path.join(include, "objc", os.path.basename(name)))
+    for name in PLATFORM_HEADERS:
+        shutil.copyfile(os.path.join(HERE, "include", name), os.path.join(include, name))
+    by_suffix = flags(triple, include, debug)
+
+    def compile_one(source):
+        suffix = os.path.splitext(source)[1]
+        target = os.path.join(objects, os.path.basename(source) + ".o")
+        compiler = clangxx if suffix == ".mm" else clang
+        run([compiler] + by_suffix[suffix] + ["-c", os.path.join(os.path.dirname(HERE), source), "-o", target])
+        return target
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
+        built = list(pool.map(compile_one, SOURCES))
+    library = os.path.join(lib, "libobjc.so.A")
+    run([clangxx, "-target", triple, "-shared", "-fuse-ld=lld", "-Wl,-soname,libobjc.so.A", "-Wl,--no-undefined",
+         "-Wl,-z,nodelete", "-Wl,-z,defs", "-Wl,--version-script=" + os.path.join(HERE, "libobjc.map"), "-o", library] + built + ["-lpthread", "-ldl"])
+    link = os.path.join(lib, "libobjc.so")
+    if os.path.lexists(link):
+        os.remove(link)
+    os.symlink("libobjc.so.A", link)
+    run([clang] + by_suffix[".c"] + ["-c", os.path.join(HERE, "objcrt.c"), "-o", os.path.join(lib, "objcrt.o")])
+    return 0
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="build", description="Build the ELF port of objc4.")
+    parser.add_argument("--clang", required=True, help="the C compiler of the pinned toolchain")
+    parser.add_argument("--out", required=True, help="the directory to build into")
+    parser.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
+    parser.add_argument("--debug", action="store_true", help="build without optimization and with assertions")
+    args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error("--jobs must be at least 1")
+    try:
+        return build(os.path.abspath(args.clang), os.path.abspath(args.out), args.jobs, args.debug)
+    except Failed as error:
+        print("build: %s" % error, file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

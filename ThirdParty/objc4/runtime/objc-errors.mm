@@ -36,11 +36,13 @@
 ExplicitInitLock<mutex_t> crashlog_lock;
 
 
+#if !OBJC_ELF
 #include <os/reason_private.h>
 #include <os/variant_private.h>
 
 #include <sandbox/private.h>
 #include <_simple.h>
+#endif
 
 // Return true if c is a UTF8 continuation byte
 static bool isUTF8Continuation(char c)
@@ -117,12 +119,14 @@ static bool also_do_stderr(void)
 static void _objc_syslog(const char *message)
 {
     bool do_stderr = true;
+#if !OBJC_ELF
 
     if (sandbox_check(getpid(), "network-outbound",
                       SANDBOX_FILTER_PATH, "/private/var/run/syslog")) {
         _simple_asl_log(ASL_LEVEL_ERR, nil, message);
         do_stderr = also_do_stderr();
     }
+#endif
 
     if (do_stderr) {
         write(STDERR_FILENO, message, strlen(message));
@@ -170,7 +174,12 @@ void _objc_fatalv(uint64_t reason, uint64_t flags, const char *fmt, va_list ap)
     }
     else {
         _objc_crashlog(buf1);
+#if OBJC_ELF
+        // The message is on stderr; no reason goes with a signal.
+        abort();
+#else
         abort_with_reason(OS_REASON_OBJC, reason, buf1, flags);
+#endif
     }
 }
 
@@ -209,6 +218,12 @@ static void _objc_fault_impl(bool doSyslog, bool doFault,
     if (doSyslog)
         _objc_syslog(buf2);
 
+#if OBJC_ELF
+    // No service takes fault reports: a fault that was not logged above is
+    // logged here, so that it is never dropped.
+    if (doFault && !doSyslog && !DisableFaults)
+        _objc_syslog(buf2);
+#else
     if (doFault && !DisableFaults) {
         // Don't be tempted to make this static; that would require
         // __cxa_guard_acquire/__cxa_guard_release, which we cannot call
@@ -227,6 +242,7 @@ static void _objc_fault_impl(bool doSyslog, bool doFault,
                                   NULL, 0, buf1, 0);
         }
     }
+#endif
 
     free(buf1);
     free(buf2);

@@ -33,6 +33,9 @@
 #include <utility>
 #include <TargetConditionals.h>
 #include "objc-config.h"
+#if OBJC_ELF
+#   include "objc-elf.h"
+#endif
 #include "objc-private.h"
 #include "objc-ptrauth.h"
 #include "objc-vm.h"
@@ -119,6 +122,7 @@ static inline uintptr_t mask16ShiftBits(uint16_t mask)
 #   include <Availability.h>
 #   include <TargetConditionals.h>
 
+#if !OBJC_ELF
 #   include <stdio.h>
 #   include <stdlib.h>
 #   include <stdint.h>
@@ -164,6 +168,9 @@ static inline uintptr_t mask16ShiftBits(uint16_t mask)
 // so we can't use them without deadlocks.
 void syslog(int, const char *, ...) UNAVAILABLE_ATTRIBUTE;
 void vsyslog(int, const char *, va_list) UNAVAILABLE_ATTRIBUTE;
+#else
+#   include "objc-probes.h"  // elf/objc-probes.h: no probes on ELF.
+#endif // !OBJC_ELF
 
 
 #define ALWAYS_INLINE inline __attribute__((always_inline))
@@ -296,7 +303,9 @@ T AtomicDecrement(volatile T *value)
         std::memory_order_seq_cst);
 }
 
+#if !OBJC_ELF
 #    include <CrashReporterClient.h>
+#endif
 
 #   if __cplusplus
 #       include <vector>
@@ -371,11 +380,13 @@ extern void _objc_fatal_with_reason(uint64_t reason, uint64_t flags,
 
 
 // OS headers
+#if !OBJC_ELF
 #include <mach-o/loader.h>
 #ifndef __LP64__
 #   define SEGMENT_CMD LC_SEGMENT
 #else
 #   define SEGMENT_CMD LC_SEGMENT_64
+#endif
 #endif
 
 #ifndef VM_MEMORY_OBJC_DISPATCHERS
@@ -409,7 +420,9 @@ using mutex_locker_t = mutex_t::locker;
 using conditional_mutex_locker_t = mutex_t::conditional_locker;
 
 // Mach-O things
-#ifndef __LP64__
+#if OBJC_ELF
+// headerType and segmentType are defined in objc-elf.h.
+#elif !defined(__LP64__)
 typedef struct mach_header headerType;
 typedef struct segment_command segmentType;
 typedef struct section sectionType;
@@ -419,7 +432,9 @@ typedef struct segment_command_64 segmentType;
 typedef struct section_64 sectionType;
 #endif
 #define headerIsBundle(hi) (hi->mhdr()->filetype == MH_BUNDLE)
+#if !OBJC_ELF
 #define libobjc_header ((headerType *)&_mh_dylib_header)
+#endif
 
 template<typename T>
 static T* getSectionData(const headerType* mhdr,
@@ -518,7 +533,7 @@ int _objc_asprintf(char **strp, const char *fmt, ...);
 #endif // HAVE_ASPRINTF
 
 
-#ifndef __BUILDING_OBJCDT__
+#if !defined(__BUILDING_OBJCDT__) && !OBJC_ELF
 // fork() safety requires careful tracking of all locks.
 // Our custom lock types check this in debug builds.
 // Disallow direct use of all other lock types.

@@ -197,6 +197,16 @@ Protocol *getPreoptimizedProtocol(const char *name)
     return nil;
 }
 
+Protocol *getSharedCachePreoptimizedProtocol(const char *name)
+{
+    return nil;
+}
+
+bool hasSharedCacheDyldInfo()
+{
+    return false;
+}
+
 unsigned int getPreoptimizedClassUnreasonableCount()
 {
     return 0;

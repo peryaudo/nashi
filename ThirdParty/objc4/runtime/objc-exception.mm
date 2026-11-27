@@ -31,6 +31,7 @@
 #include <objc/NSObject.h>
 
 #include <execinfo.h>
+#include <exception>
 
 // unwind library types and functions
 // Mostly adapted from Itanium C++ ABI: Exception Handling
@@ -164,6 +165,55 @@ bool _objc_exception_do_catch(struct objc_typeinfo *catch_tinfo,
 // Hand-built vtable for objc exception typeinfo.
 // "OLD" is GNU libcpp, "NEW" is libc++abi.
 
+#if OBJC_ELF
+
+// The layout GNU libstdc++ reads ("OLD" below). Its personality asks the
+// thrown type __is_pointer_p() before __do_catch(), and the answer must be
+// false, because _objc_exception_do_catch() adjusts the pointer itself.
+asm(
+    "\n .pushsection .rodata.objc_ehtype,\"a\",%progbits"
+    "\n .L_objc_ehtype_id_str: .asciz \"id\""
+    "\n .popsection"
+
+    "\n .pushsection .data.rel.ro.objc_ehtype,\"aw\",%progbits"
+    "\n .globl OBJC_EHTYPE_id"
+    "\n .globl objc_ehtype_vtable"
+    "\n .type OBJC_EHTYPE_id,%object"
+    "\n .type objc_ehtype_vtable,%object"
+    "\n .p2align 4"
+
+    "\n OBJC_EHTYPE_id:"
+    "\n  " PTR "(objc_ehtype_vtable+" TWOPTRSIZE ") "
+    "\n  " PTR ".L_objc_ehtype_id_str"
+    "\n  " PTR "0"
+    "\n .size OBJC_EHTYPE_id, .-OBJC_EHTYPE_id"
+
+    "\n objc_ehtype_vtable:"
+    "\n  " PTR "0"
+    // typeinfo's typeinfo
+    "\n  " PTR "OBJC_EHTYPE_id"
+    // destructor and in-place destructor
+    "\n  " PTR "_objc_exception_noop"
+    "\n  " PTR "_objc_exception_noop"
+    // __is_pointer_p
+    "\n  " PTR "_objc_exception_false"
+    // __is_function_p
+    "\n  " PTR "_objc_exception_false"
+    // __do_catch
+    "\n  " PTR "_objc_exception_do_catch"
+    // __do_upcast
+    "\n  " PTR "_objc_exception_false"
+    // die if the C++ library reads anything further
+    "\n  " PTR "_objc_exception_abort1"
+    "\n  " PTR "_objc_exception_abort2"
+    "\n  " PTR "_objc_exception_abort3"
+    "\n  " PTR "_objc_exception_abort4"
+    "\n .size objc_ehtype_vtable, .-objc_ehtype_vtable"
+    "\n .popsection"
+    );
+
+#else
+
 asm(
     "\n .cstring"
     "\n l_.id_str: .asciz \"id\""
@@ -202,6 +252,8 @@ asm(
     "\n  " PTR "__objc_exception_abort3"
     "\n  " PTR "__objc_exception_abort4"
     );
+
+#endif // OBJC_ELF
 
 
 

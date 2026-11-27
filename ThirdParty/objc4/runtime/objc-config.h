@@ -26,6 +26,15 @@
 
 #include <TargetConditionals.h>
 
+// Define OBJC_ELF=1 for the port to ELF and glibc (see elf/README.md):
+// images register themselves instead of being announced by dyld, and the
+// locks, thread-local storage and allocator are glibc's.
+#if defined(__ELF__) && defined(__linux__)
+#   define OBJC_ELF 1
+#else
+#   define OBJC_ELF 0
+#endif
+
 // Avoid the !NDEBUG double negative.
 #if !NDEBUG
 #   define DEBUG 1
@@ -55,7 +64,11 @@
 #endif
 
 // Define SUPPORT_PREOPT=1 to enable dyld shared cache optimizations
+#if OBJC_ELF
+#   define SUPPORT_PREOPT 0
+#else
 #   define SUPPORT_PREOPT 1
+#endif
 
 // Define SUPPORT_TAGGED_POINTERS=1 to enable tagged pointer objects
 // Be sure to edit tagged pointer SPI in objc-internal.h as well.
@@ -323,7 +336,7 @@
 // to a selref.
 #define CONFIG_SHARED_CACHE_RELATIVE_DIRECT_SELECTORS 1
 
-#if   TARGET_OS_MAC
+#if   TARGET_OS_MAC && !OBJC_ELF
 #define HAVE_CLOCK_GETTIME_NSEC_NP 1
 #else
 #define HAVE_CLOCK_GETTIME_NSEC_NP 0
@@ -341,7 +354,9 @@
 #define OBJC_THREADING_PTHREADS     2   // pure pthreads
 #define OBJC_THREADING_C11THREADS   3   // C11 threads
 
-#if   TARGET_OS_MAC
+#if OBJC_ELF
+#   define OBJC_THREADING_PACKAGE OBJC_THREADING_PTHREADS
+#elif TARGET_OS_MAC
 #   define OBJC_THREADING_PACKAGE OBJC_THREADING_DARWIN
 #elif __has_include(<threads.h>)
 #   define OBJC_THREADING_PACKAGE  OBJC_THREADING_C11THREADS

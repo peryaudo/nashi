@@ -35,8 +35,10 @@
 
 #include <TargetConditionals.h>
 
+#if __has_include(<os/feature_private.h>)
 #include <os/feature_private.h> // os_feature_enabled_simple()
 #include <os/variant_private.h> // os_variant_allows_internal_security_policies()
+#endif
 
 #include <strings.h>
 

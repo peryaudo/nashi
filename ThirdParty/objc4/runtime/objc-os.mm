@@ -42,7 +42,12 @@
 * Cover libc's __cxa_atexit with our own definition that runs nothing.
 * rdar://21734598  ER: Compiler option to suppress C++ static destructors
 **********************************************************************/
+#if OBJC_ELF
+// Hidden: an exported definition would cover libc's for the whole process.
+extern "C" __attribute__((visibility("hidden"))) int __cxa_atexit();
+#else
 extern "C" int __cxa_atexit();
+#endif
 extern "C" int __cxa_atexit() { return 0; }
 
 
@@ -52,8 +57,12 @@ extern "C" int __cxa_atexit() { return 0; }
 **********************************************************************/
 bool bad_magic(const headerType *mhdr)
 {
+#if OBJC_ELF
+    return mhdr->magic != OBJC_ELF_HEADER_MAGIC;
+#else
     return (mhdr->magic != MH_MAGIC  &&  mhdr->magic != MH_MAGIC_64  &&  
             mhdr->magic != MH_CIGAM  &&  mhdr->magic != MH_CIGAM_64);
+#endif
 }
 
 
@@ -98,8 +107,13 @@ static header_info * addHeader(const headerType *mhdr, const char *path,
         size_t info_size = 0;
         unsigned long seg_size;
         const objc_image_info *image_info = _getObjcImageInfo(mhdr, dyldObjCInfo, &info_size);
+#if OBJC_ELF
+        // No image of the new ABI has an __OBJC segment.
+        if (!image_info) return NULL;
+#else
         const uint8_t *objc_segment = getsegmentdata(mhdr,SEG_OBJC,&seg_size);
         if (!objc_segment  &&  !image_info) return NULL;
+#endif
 
         // Allocate a header_info entry.
         // Note we also allocate space for a single header_info_rw in the
@@ -130,6 +144,7 @@ static header_info * addHeader(const headerType *mhdr, const char *path,
 }
 
 
+#if !OBJC_ELF
 /***********************************************************************
 * linksToLibrary
 * Returns true if the image links directly to a dylib whose install name 
@@ -154,6 +169,7 @@ linksToLibrary(const header_info *hi, const char *name)
 
     return false;
 }
+#endif // !OBJC_ELF
 
 
 #if SUPPORT_GC_COMPAT
@@ -508,6 +524,7 @@ map_images_nolock(unsigned mhCount, const struct _dyld_objc_notify_mapped_info i
         // check the headers we get passed in for an MH_EXECUTABLE,
         // because dyld helpfully omits images that contain no ObjC,
         // and the main executable might not contain ObjC.
+#if !OBJC_ELF
         const headerType *mainExecutableHeader = (headerType *)_dyld_get_prog_image_header();
         if (mainExecutableHeader
             && mainExecutableHeader->cputype == CPU_TYPE_ARM64
@@ -515,6 +532,7 @@ map_images_nolock(unsigned mhCount, const struct _dyld_objc_notify_mapped_info i
                 == CPU_SUBTYPE_ARM64E)) {
             executableIsARM64e = true;
         }
+#endif
     }
 
     // If the main executable is ARM64e, make sure every image that is loaded
@@ -667,6 +685,10 @@ _objc_patch_root_of_class(const struct mach_header *originalMH, void* originalCl
     return patch_root_of_class_nolock(originalMH, originalClass, replacementMH, replacementClass);
 }
 
+#if !OBJC_ELF
+// On ELF the loader runs the library's static constructors itself, before
+// any image registers; see elf/objc-elf.mm.
+
 // FIXME: rdar://29241917&33734254 clang doesn't sign static initializers.
 struct UnsignedInitializer {
 private:
@@ -735,6 +757,7 @@ static void static_init()
         _objc_fatal("error: libobjc release build forbids static initializers, found %zu.", count);
 #endif
 }
+#endif // !OBJC_ELF
 
 // Invoke `call` on each global lock in the runtime that's expected to be
 // ordered with respect to other locks. The calls are made in the same order
@@ -910,13 +933,26 @@ void _objc_init(void)
     _objc_sync_init();
     accessors_init();
     side_tables_init();
+#if !OBJC_ELF
     static_init();
+#endif
     runtime_init();
     exception_init();
     cache_t::init();
 
     _imp_implementationWithBlock_init();
 
+#if OBJC_ELF
+    // On Darwin libSystem calls these around fork().
+    if (pthread_atfork(_objc_atfork_prepare, _objc_atfork_parent,
+                       _objc_atfork_child) != 0) {
+        _objc_fatal("pthread_atfork failed");
+    }
+#endif
+
+#if !OBJC_ELF
+    // On ELF each image calls _objc_elf_register_image (elf/objc-elf.mm),
+    // which calls map_images and load_images for it.
     _dyld_objc_callbacks_v4 callbacks = {
         4, // version
         map_images,
@@ -925,6 +961,7 @@ void _objc_init(void)
         _objc_patch_root_of_class,
     };
     _dyld_objc_register_callbacks((_dyld_objc_callbacks*)&callbacks);
+#endif
 
     didCallDyldNotifyRegister = true;
 }
@@ -936,6 +973,23 @@ void _objc_init(void)
 **********************************************************************/
 const header_info *_headerForAddress(const void *addr)
 {
+#if OBJC_ELF
+    header_info *hi;
+
+    for (hi = FirstHeader; hi != NULL; hi = hi->getNext()) {
+        bool found = false;
+        foreach_data_segment(hi->mhdr(), [&](const segmentType *seg, intptr_t slide) {
+            uintptr_t start = (uintptr_t)seg->vmaddr + slide;
+            if ((uintptr_t)addr >= start  &&  (uintptr_t)addr < start + seg->vmsize) {
+                found = true;
+            }
+        });
+        if (found) return hi;
+    }
+
+    // Not found
+    return 0;
+#else
     const char *segnames[] = { "__DATA", "__DATA_CONST", "__DATA_DIRTY", "__AUTH" };
     header_info *hi;
 
@@ -954,6 +1008,7 @@ const header_info *_headerForAddress(const void *addr)
 
     // Not found
     return 0;
+#endif
 }
 
 

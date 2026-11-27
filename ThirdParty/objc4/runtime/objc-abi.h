@@ -37,7 +37,9 @@
  * objc-abi.h: Declarations for functions used by compiler codegen.
  */
 
+#if __has_include(<malloc/malloc.h>)
 #include <malloc/malloc.h>
+#endif
 #include <TargetConditionals.h>
 #include <objc/objc.h>
 #include <objc/runtime.h>

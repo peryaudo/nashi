@@ -35,9 +35,12 @@
 #include "objc-file.h"
 #include "objc-probes.h"
 #include "objc-zalloc.h"
+#if !OBJC_ELF
 #include <Block.h>
+#endif
 #include <objc/message.h>
 
+#if !OBJC_ELF
 #include <mach/shared_region.h>
 
 extern "C" {
@@ -45,6 +48,7 @@ extern "C" {
 }
 
 #include <malloc_private.h>
+#endif
 
 #if SUPPORT_MUTABLE_SHARED_CACHE
 #include <os/thread_self_restrict.h>
@@ -190,14 +194,14 @@ STATIC_ASSERT((~ISA_INDEX_MAGIC_MASK & ISA_INDEX_MAGIC_VALUE) == 0);
 const uintptr_t objc_debug_indexed_isa_index_mask  = ISA_INDEX_MASK;
 const uintptr_t objc_debug_indexed_isa_index_shift  = ISA_INDEX_SHIFT;
 
-asm("\n .globl _objc_absolute_indexed_isa_magic_mask"                   \
-    "\n _objc_absolute_indexed_isa_magic_mask = " STRINGIFY2(ISA_INDEX_MAGIC_MASK));
-asm("\n .globl _objc_absolute_indexed_isa_magic_value" \
-    "\n _objc_absolute_indexed_isa_magic_value = " STRINGIFY2(ISA_INDEX_MAGIC_VALUE));
-asm("\n .globl _objc_absolute_indexed_isa_index_mask"                   \
-    "\n _objc_absolute_indexed_isa_index_mask = " STRINGIFY2(ISA_INDEX_MASK));
-asm("\n .globl _objc_absolute_indexed_isa_index_shift" \
-    "\n _objc_absolute_indexed_isa_index_shift = " STRINGIFY2(ISA_INDEX_SHIFT));
+asm("\n .globl " OBJC_SYMBOL_PREFIX "objc_absolute_indexed_isa_magic_mask"                   \
+    "\n " OBJC_SYMBOL_PREFIX "objc_absolute_indexed_isa_magic_mask = " STRINGIFY2(ISA_INDEX_MAGIC_MASK));
+asm("\n .globl " OBJC_SYMBOL_PREFIX "objc_absolute_indexed_isa_magic_value" \
+    "\n " OBJC_SYMBOL_PREFIX "objc_absolute_indexed_isa_magic_value = " STRINGIFY2(ISA_INDEX_MAGIC_VALUE));
+asm("\n .globl " OBJC_SYMBOL_PREFIX "objc_absolute_indexed_isa_index_mask"                   \
+    "\n " OBJC_SYMBOL_PREFIX "objc_absolute_indexed_isa_index_mask = " STRINGIFY2(ISA_INDEX_MASK));
+asm("\n .globl " OBJC_SYMBOL_PREFIX "objc_absolute_indexed_isa_index_shift" \
+    "\n " OBJC_SYMBOL_PREFIX "objc_absolute_indexed_isa_index_shift = " STRINGIFY2(ISA_INDEX_SHIFT));
 
 
 // And then we can use that index to get the class from this array.  Note
@@ -231,8 +235,8 @@ uintptr_t objc_indexed_classes_count = 0;
 
 // Packed non-pointer isa.
 
-asm("\n .globl _objc_absolute_packed_isa_class_mask" \
-    "\n _objc_absolute_packed_isa_class_mask = " STRINGIFY2(ISA_MASK));
+asm("\n .globl " OBJC_SYMBOL_PREFIX "objc_absolute_packed_isa_class_mask" \
+    "\n " OBJC_SYMBOL_PREFIX "objc_absolute_packed_isa_class_mask = " STRINGIFY2(ISA_MASK));
 
 // a better definition is
 //     (uintptr_t)ptrauth_strip((void *)ISA_MASK, ISA_SIGNING_KEY)
@@ -3576,9 +3580,13 @@ _objc_map_images(unsigned count, const char * const paths[],
         };
         infos.push_back(info);
     }
+#if OBJC_ELF
+    _dyld_objc_mark_image_mutable makeImageMutable = [](uint32_t) { };
+#else
     _dyld_objc_mark_image_mutable makeImageMutable = ^(uint32_t objcImageIndex) {
         // TODO: Implement this if the JIT ever puts refs in read-only data
     };
+#endif
     map_images(count, infos.data(), makeImageMutable);
 }
 
@@ -9828,10 +9836,15 @@ objc_uniformRandom(uint32_t n)
 void *
 _calloc_canonical(size_t size)
 {
+#if OBJC_ELF
+    // glibc's allocator does not tag memory.
+    return calloc(1, size);
+#else
     malloc_zone_malloc_options_t options = MALLOC_ZONE_MALLOC_OPTION_CLEAR;
     size = objc::RoundUpToAlignment(size, MALLOC_ZONE_MALLOC_DEFAULT_ALIGN);
     return malloc_zone_malloc_with_options(NULL,
         MALLOC_ZONE_MALLOC_DEFAULT_ALIGN, size, options);
+#endif
 }
 
 #if SUPPORT_FIXUP

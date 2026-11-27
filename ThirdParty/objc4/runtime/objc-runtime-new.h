@@ -29,7 +29,9 @@
 #include "PointerUnion.h"
 #include <bit>
 #include <cinttypes>
+#if !OBJC_ELF
 #include <os/overflow.h>
+#endif
 #include <ptrauth.h>
 #include <type_traits>
 
@@ -132,6 +134,10 @@
 #if   TARGET_OS_IPHONE && !TARGET_OS_SIMULATOR
 #define FAST_DATA_MASK          0x0f00007ffffffff8UL
 #define DEBUG_DATA_MASK         0x0000007ffffffff8UL
+#elif OBJC_ELF && __arm64__
+// User addresses have 48 bits.
+#define FAST_DATA_MASK          0x0f00fffffffffff8UL
+#define DEBUG_DATA_MASK         0x0000fffffffffff8UL
 #else
 #define FAST_DATA_MASK          0x0f007ffffffffff8UL
 #define DEBUG_DATA_MASK         0x00007ffffffffff8UL
