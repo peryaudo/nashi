@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Schedulers/sched_schedule_after",
+  "records": [
+    {
+      "key": "ran before run",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "scheduler calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ran after run",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sched schedule after 5000 tolerance 7 options nil", "-- stored 1, ran 0", "sched runs 0", "action runs", "sched ran 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88ef656d04160b940ca8131ba401114f8bffd0ca7a78c6003cbc246771d2fcf0"
+}

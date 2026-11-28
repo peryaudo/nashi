@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Schedulers/sched_schedule_after_interval_tolerance",
+  "records": [
+    {
+      "key": "ran before run",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "scheduler calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ran after run",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sched schedule after 5000 interval 2000 tolerance 300 options nil", "-- stored 1, ran 0", "sched runs 0", "action runs", "sched ran 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df022fc592219c94eac129dc16c1bc9575bbda5b17e813b73c704ae43e208ce1"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Schedulers/stride_encode",
+  "records": [
+    {
+      "key": "single",
+      "kind": "value",
+      "value": "{\"magnitude\":5}"
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": "[{\"magnitude\":5},{\"magnitude\":-2}]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02937b866e2a756981363608107cf49f165f2c312f69e3ecf4a4eb412a7c3d61"
+}

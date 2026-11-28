@@ -1,0 +1,63 @@
+{
+  "probe": "Combine/Schedulers/sched_convenience_reads_other",
+  "records": [
+    {
+      "key": "schedule(_:) now reads",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "schedule(_:) tolerance reads",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "schedule(after:_:) now reads",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "schedule(after:_:) tolerance reads",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "schedule(after:tolerance:_:) now reads",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "schedule(after:tolerance:_:) tolerance reads",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "schedule(after:interval:_:) now reads",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "schedule(after:interval:_:) tolerance reads",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "schedule(after:interval:tolerance:_:) now reads",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "schedule(after:interval:tolerance:_:) tolerance reads",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a schedule options nil", "b schedule after 6000 tolerance 7 options nil", "c schedule after 6000 tolerance 400 options nil", "d schedule after 6000 interval 2500 tolerance 7 options nil", "e schedule after 6000 interval 2500 tolerance 400 options nil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "015e3b1abecbb672e69ba1e3ecaf074c498ed10963212b676fa9493d04a77641"
+}

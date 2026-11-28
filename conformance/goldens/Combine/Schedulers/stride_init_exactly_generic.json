@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Schedulers/stride_init_exactly_generic",
+  "records": [
+    {
+      "key": "UInt16 magnitude",
+      "kind": "value",
+      "value": 300
+    },
+    {
+      "key": "Int32 magnitude",
+      "kind": "value",
+      "value": -300
+    },
+    {
+      "key": "through Numeric magnitude",
+      "kind": "value",
+      "value": 300
+    },
+    {
+      "key": "UInt64.max through Numeric is nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2e6636f15e6b7076b61979c6f5cd7e19a2b72504787a6bf4c011429c2a1b3d3"
+}

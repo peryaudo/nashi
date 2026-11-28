@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Schedulers/subscribe_on_nested_same_scheduler",
+  "records": [
+    {
+      "key": "outer scheduler is inner scheduler",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sched schedule options 8", "sched runs 0", "sched schedule options 7", "sched ran 0", "sched runs 1", "up gets subscriber", "sched ran 1", "-- subscribed and drained, scheduler calls 2", "up hands over 0", "down gets subscription", "up handed over 0", "down requests max 1", "sched schedule options 8", "down request returned", "sched runs 2", "sched schedule options 7", "sched ran 2", "sched runs 3", "up subscription 0 request max 1", "sched ran 3", "-- requested and drained, scheduler calls 4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b96bb875890d53be9cb647a582e1d7aab4d5f58643128aacc8868487f64a239"
+}

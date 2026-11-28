@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/receive_on_cancel_inside_receive",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription", "up handed over 0", "down requests max 3", "up subscription 0 request max 3", "down request returned", "up sends 1", "sched schedule options 7", "up gets back max 0", "up sends 2", "sched schedule options 7", "up gets back max 0", "up sends 3", "sched schedule options 7", "up gets back max 0", "-- sent: scheduler calls 3, pending 3, upstream subscribers 1, downstream has subscription true", "sched runs 0", "down gets 1", "down cancels", "up subscription 0 cancel", "down cancel returned", "down returns max 0", "sched ran 0", "sched runs 1", "sched ran 1", "sched runs 2", "sched ran 2", "-- drained: scheduler calls 3, pending 0, upstream subscribers 1, downstream has subscription true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a1b8f1dd17f91afcad5e091179bd563f2bc7b8865f9379fd9051180127f400e"
+}

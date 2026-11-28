@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/subscribe_on_typealias_completion",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sched schedule options 7", "sched runs 0", "down gets subscription", "sched ran 0", "down requests max 1", "sched schedule options 7", "sched runs 1", "sched ran 1", "down request returned", "down gets v1", "down returns max 0", "down gets failure boom"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52141ab28a11a9a2cfc621535f0b9488bfbb6c6b5da6bb201b1a0ef4b48afbb4"
+}

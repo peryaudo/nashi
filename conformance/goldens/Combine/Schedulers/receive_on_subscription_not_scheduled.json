@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Schedulers/receive_on_subscription_not_scheduled",
+  "records": [
+    {
+      "key": "downstream has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "scheduler calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription", "up handed over 0", "-- handed over: scheduler calls 0, pending 0, upstream subscribers 1, downstream has subscription true", "-- drained: scheduler calls 0, pending 0, upstream subscribers 1, downstream has subscription true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "996e28432605e984cbc19279976660b7a69af0cd47d59da9d824a1aa36bac88c"
+}

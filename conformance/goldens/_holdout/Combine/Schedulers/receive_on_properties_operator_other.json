@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Schedulers/receive_on_properties_operator_other",
+  "records": [
+    {
+      "key": "scheduler is the one given",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upstream is the one given",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "options",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "scheduler calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4b21b0de0b22c55ce4ce2664938fe93ac28c6519e8ad8055239ec463c642533"
+}

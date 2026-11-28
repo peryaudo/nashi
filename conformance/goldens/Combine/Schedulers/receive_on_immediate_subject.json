@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/receive_on_immediate_subject",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["before send", "sink 1", "after send", "sink finished", "after completion"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eda1698a09be26c3d5764f7b11642515675fb25ac54378b5ebca18e4a7541c51"
+}

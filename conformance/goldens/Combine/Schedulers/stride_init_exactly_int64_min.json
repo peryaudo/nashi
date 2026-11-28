@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Schedulers/stride_init_exactly_int64_min",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Int64.min is nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Int64.min magnitude",
+      "kind": "value",
+      "value": -9223372036854775808
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f11cf14af64be4a6347780138d2732c0a504f6a6332752266a229dfa9ec9f003"
+}

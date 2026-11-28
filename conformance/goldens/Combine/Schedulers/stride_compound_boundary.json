@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Schedulers/stride_compound_boundary",
+  "records": [
+    {
+      "key": "*= 0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "*= -1",
+      "kind": "value",
+      "value": -7
+    },
+    {
+      "key": "*= 1",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "+= zero",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "minus itself",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "minus itself is zero",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d77ce4462d2960ed026c4efc96a4c55de5d24f13343e10419f1bf2f28532e98"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Schedulers/immediate_negative_interval",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["before"]
+    },
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["before", "action", "after"]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65206acd64cdc56d7417694491439788622028a636555836df789acdb4aa1e2f"
+}

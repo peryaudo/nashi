@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/subscribe_on_erased",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sched schedule options 7", "-- subscribed, upstream subscribers 0, pending 1", "sched runs 0", "up gets subscriber", "sched ran 0", "-- drained, upstream subscribers 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2138dae15463395be58c093eae3185b69d2ee0c7d2c3700aa39813d40eb34de"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Schedulers/stride_sum_generic",
+  "records": [
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "696e96086116e22cf0d169c5107de0c092986ea2a8aa612fc1cbf62d744a579b"
+}

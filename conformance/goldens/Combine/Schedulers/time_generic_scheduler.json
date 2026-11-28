@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Schedulers/time_generic_scheduler",
+  "records": [
+    {
+      "key": "now equals now",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "distance equals minimumTolerance",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc632e2442a85c1ab1f55893feddb04a98f505017218d5d0a316a788c863017a"
+}

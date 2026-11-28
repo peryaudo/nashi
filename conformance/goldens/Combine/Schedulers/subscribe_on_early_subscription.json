@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Schedulers/subscribe_on_early_subscription",
+  "records": [
+    {
+      "key": "downstream has subscription before run",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sched schedule options 7", "-- subscribed: scheduler calls 1, pending 1, upstream subscribers 0, downstream has subscription false", "down has no subscription to request max 1", "down has no subscription to cancel", "-- requested and cancelled: scheduler calls 1, pending 1, upstream subscribers 0, downstream has subscription false", "sched runs 0", "up gets subscriber", "sched ran 0", "-- drained: scheduler calls 1, pending 0, upstream subscribers 1, downstream has subscription false", "up hands over 0", "down gets subscription", "up handed over 0", "-- handed over and drained: scheduler calls 1, pending 0, upstream subscribers 1, downstream has subscription true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfae455371ebf21f4dd663d1302eae2781626d569a86e5e1dd84982e4b5452c4"
+}

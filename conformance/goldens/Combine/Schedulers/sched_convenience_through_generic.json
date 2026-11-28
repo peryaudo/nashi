@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/sched_convenience_through_generic",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["-- direct", "own schedule", "own schedule after 5000", "-- generic", "required schedule options nil", "required schedule after 5000 tolerance 7 options nil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efc979d686d9ff9cbdbe9da44a1eb622f6966f3e1d2bd7017242430c88186209"
+}

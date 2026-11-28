@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Schedulers/stride_decode_roundtrip",
+  "records": [
+    {
+      "key": "single decodes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "single magnitude",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "array decodes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "array magnitudes",
+      "kind": "value",
+      "value": [5, -2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9c690b62df4d92f8049e16a075f15f88ded367dfa4886d45c765e4fb91d71d7"
+}

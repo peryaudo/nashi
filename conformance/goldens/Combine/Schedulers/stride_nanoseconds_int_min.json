@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Schedulers/stride_nanoseconds_int_min",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "magnitude",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6063841928227cd2393a65f21998d1f42f37568d973b6dac8a8237ad20d8700d"
+}

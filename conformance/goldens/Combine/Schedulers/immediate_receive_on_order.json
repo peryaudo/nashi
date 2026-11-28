@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/immediate_receive_on_order",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["before", "sink 10", "sink 20", "after"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58e448ff663da14b2e95b281ccc5419428fb1287017415dc065bb03314d69c7f"
+}

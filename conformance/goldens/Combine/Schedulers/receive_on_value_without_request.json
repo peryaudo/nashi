@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Schedulers/receive_on_value_without_request",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription", "up handed over 0", "-- handed over: scheduler calls 0, pending 0, upstream subscribers 1, downstream has subscription true"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription", "up handed over 0", "-- handed over: scheduler calls 0, pending 0, upstream subscribers 1, downstream has subscription true", "up sends 1", "sched schedule options 7", "up gets back max 0", "sched runs 0", "down gets 1", "down returns max 0", "sched ran 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72792f69fbe40da7444bb59115c83744cff533ec5476109bad973679b4d414de"
+}

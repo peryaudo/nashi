@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/compile_SchedulerTimeIntervalConvertible_nanoseconds",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81f008a40429b38d5d27a1c1f2ec252156dcc8f9a5b12e32410126a483c49daa"
+}

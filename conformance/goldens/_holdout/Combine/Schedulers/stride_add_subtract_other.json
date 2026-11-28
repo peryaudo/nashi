@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Schedulers/stride_add_subtract_other",
+  "records": [
+    {
+      "key": "+",
+      "kind": "value",
+      "value": [21, 9, 15]
+    },
+    {
+      "key": "-",
+      "kind": "value",
+      "value": [-9, -21, -15]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb8153f23dad53a30208fe9d7615f34e0fc379f7eccdfe75b5364e53960ba49e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/compile_Stride_minus",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05e336b26e4f2edabaef391e4d9260dc416933886c4f32f177e88ecba19d7804"
+}

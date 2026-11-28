@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/immediate_generic",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["before", "action", "after"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cd5a924a753df0b8b80b091e18140174f15c0de82dd8d6936f22e3fe4839a53"
+}

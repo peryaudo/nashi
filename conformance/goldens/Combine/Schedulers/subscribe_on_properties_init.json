@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Schedulers/subscribe_on_properties_init",
+  "records": [
+    {
+      "key": "scheduler is the one given",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upstream is the one given",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "options",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "scheduler calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2c0c5c2b81eb9d43a37ca26f39cfcbd4f52ce19075a2dd71feb456df121e4d2"
+}

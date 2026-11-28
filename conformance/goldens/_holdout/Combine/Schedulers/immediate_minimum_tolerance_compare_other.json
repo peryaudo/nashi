@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Schedulers/immediate_minimum_tolerance_compare_other",
+  "records": [
+    {
+      "key": "equals zero",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "less than positive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "greater than negative",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals seconds(0)",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17341f07858f5ea44b49485629d9ee36f19c0de5448c08d3c4d2be88fd200cec"
+}

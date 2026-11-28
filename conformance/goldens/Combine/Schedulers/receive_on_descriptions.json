@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Schedulers/receive_on_descriptions",
+  "records": [
+    {
+      "key": "subscription text",
+      "kind": "value",
+      "value": "ReceiveOn"
+    },
+    {
+      "key": "subscription playground",
+      "kind": "value",
+      "value": "ReceiveOn"
+    },
+    {
+      "key": "subscriber text",
+      "kind": "value",
+      "value": "ReceiveOn"
+    },
+    {
+      "key": "subscriber playground",
+      "kind": "value",
+      "value": "ReceiveOn"
+    },
+    {
+      "key": "subscription is the upstream's",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subscriber is the downstream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription", "up handed over 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9e1878f1fd721e69d88e3a5377f84d858a9d80a2c3c3acf1837b30e0ed07a3f"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Schedulers/immediate_repeating_result",
+  "records": [
+    {
+      "key": "is AnyCancellable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count after call",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "count after cancel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "count after second cancel",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d31f4f6f4e444c49aa72b05a6dbe3e6708a3271d331a634295553d0f53a5b707"
+}

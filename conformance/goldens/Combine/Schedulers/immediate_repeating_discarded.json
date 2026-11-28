@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Schedulers/immediate_repeating_discarded",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["before", "action", "after"]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b754285ddaffcc92878ecac87221a7590e002795e35ae43f29a3bf80a23469b0"
+}

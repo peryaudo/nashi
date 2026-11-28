@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/receive_on_sync_scheduler_subject_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["before send", "sched schedule options 9", "sched runs 0", "sink 101", "sched ran 0", "after send", "sched schedule options 9", "sched runs 1", "sink finished", "sched ran 1", "after completion"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09bffdec6b6ce9c07df615a3f92299f89208e2111657df00ddc39910cdcbe60a"
+}

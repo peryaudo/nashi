@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Schedulers/time_advanced_ignores_argument",
+  "records": [
+    {
+      "key": "a == b",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a == c",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b < a",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "052838174531cce24d2586ce4aa0733845cf6dda1efdd91c6069c6e87c8a038f"
+}

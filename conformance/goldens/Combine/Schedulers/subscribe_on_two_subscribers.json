@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Schedulers/subscribe_on_two_subscribers",
+  "records": [
+    {
+      "key": "scheduler calls after subscribing",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "scheduler calls after requests",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "scheduler calls after elements",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["first gets subscription", "first requests max 1", "first request returned", "first gets 1", "first returns max 0"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["second gets subscription", "second requests max 1", "second request returned", "second gets 1", "second returns max 0"]
+    },
+    {
+      "key": "upstream",
+      "kind": "value",
+      "value": ["up gets subscriber", "up gets subscriber", "up hands over 0", "up handed over 0", "up hands over 1", "up handed over 1", "up subscription 0 request max 1", "up subscription 1 request max 1", "up sends 1", "up gets back max 0", "up sends 1", "up gets back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c4b5c1d962d52e64e1c5df3bce56d3689789062ca4118b05fc7448b8af5fe0f"
+}

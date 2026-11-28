@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Schedulers/stride_compare_other",
+  "records": [
+    {
+      "key": "<",
+      "kind": "value",
+      "value": [true, false, false, true, true]
+    },
+    {
+      "key": "<=",
+      "kind": "value",
+      "value": [true, false, true, true, true]
+    },
+    {
+      "key": ">",
+      "kind": "value",
+      "value": [false, true, false, false, false]
+    },
+    {
+      "key": ">=",
+      "kind": "value",
+      "value": [false, true, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb6491f0e912bafd697ace8809fb1522df8ff3c210cacecc8a7022727af1c3a5"
+}

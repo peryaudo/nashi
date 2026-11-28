@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Schedulers/stride_init_exactly_too_large",
+  "records": [
+    {
+      "key": "UInt64(Int.max) + 1 is nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "UInt64.max is nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c49a4596742384506e68ec90b1ba9641b514b1064739331fda38ae3741817918"
+}

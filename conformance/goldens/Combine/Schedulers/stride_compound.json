@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Schedulers/stride_compound",
+  "records": [
+    {
+      "key": "+=",
+      "kind": "value",
+      "value": [7, 1, 4]
+    },
+    {
+      "key": "-=",
+      "kind": "value",
+      "value": [-1, -7, -4]
+    },
+    {
+      "key": "*=",
+      "kind": "value",
+      "value": [12, -12, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68f521fc7d1d0eb2a7b0f61813ee23987d5b9ba196d12af95339305a1a7f505f"
+}

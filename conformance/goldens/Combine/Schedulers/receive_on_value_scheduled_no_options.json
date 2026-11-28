@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/receive_on_value_scheduled_no_options",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription", "up handed over 0", "down requests max 1", "up subscription 0 request max 1", "down request returned", "up sends 1", "sched schedule options nil", "up gets back max 0", "-- sent: scheduler calls 1, pending 1, upstream subscribers 1, downstream has subscription true", "sched runs 0", "down gets 1", "down returns max 0", "sched ran 0", "-- drained: scheduler calls 1, pending 0, upstream subscribers 1, downstream has subscription true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10b7a64c05a46cff25063e6e68e64286ed301fbad0468be5e640f5ab82c58ced"
+}

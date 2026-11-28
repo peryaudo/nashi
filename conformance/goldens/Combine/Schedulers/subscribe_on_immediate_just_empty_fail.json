@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Schedulers/subscribe_on_immediate_just_empty_fail",
+  "records": [
+    {
+      "key": "just",
+      "kind": "value",
+      "value": ["1", "finished"]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": ["finished"]
+    },
+    {
+      "key": "fail",
+      "kind": "value",
+      "value": ["failure boom"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a09936a981da6dc5d571b93ea312dc00c4c507fa66cd774b8f67caaf48d53431"
+}

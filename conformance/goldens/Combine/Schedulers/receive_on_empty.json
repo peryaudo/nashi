@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/receive_on_empty",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["down gets subscription", "sched schedule options 7", "-- subscribed, pending 1", "sched runs 0", "down gets finished", "sched ran 0", "-- drained, pending 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3499996f805dcdd4ac943cb60a53c27d703c8eee21eb4caf8f9daa7cc41dc7d1"
+}
