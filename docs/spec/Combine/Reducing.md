@@ -1739,17 +1739,8 @@ No behavior is observed by the holdout alone.
   while the operator is delivering to it. Inputs that would settle it: the subscriber of the battery
   with a `receive(_:)` that calls `request(.max(1))` or `cancel()` on the subscription it holds,
   over the logging publisher.
-- A closure that sends another element into the upstream while it runs. The implementation holds
-  the element and folds it into the accumulated value after the closure returns, in the order the
-  elements arrived, so no element is skipped. Inputs that would settle it: a `PassthroughSubject`
-  as the upstream and a closure that calls `send` on it once.
-- A closure that finishes or fails the upstream while it runs (for `reduce`, `tryReduce`,
-  `collect()` over a `map` that finishes the subject, or `tryMin(by:)`). The implementation holds
-  the completion until the closure returns, folds the elements held before it, and then publishes
-  the value and the end as for any other completion; when the closure's own step ends the operator
-  (a thrown error, or `contains` finding a match), that outcome is published instead. Inputs that
-  would settle it: a `PassthroughSubject` and `reduce(0)` whose closure calls
-  `send(completion: .finished)` on the subject at the second element.
+- A closure that sends another element into the upstream while it runs. Inputs that would settle
+  it: a `PassthroughSubject` as the upstream and a closure that calls `send` on it once.
 - Calls from two threads at once (an element and a `cancel()`, or two requests). Inputs that would
   settle it: none that a probe may use, since the outcome depends on timing.
 - A demand that overflows when `collect(_:)` multiplies it by the count (a request of
