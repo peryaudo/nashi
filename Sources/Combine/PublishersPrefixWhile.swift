@@ -1,7 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
 
-import NashiRuntime
-
 extension Publishers {
     /// A publisher that republishes the elements of its upstream while a closure returns true.
     public struct PrefixWhile<Upstream>: Publisher where Upstream: Publisher {
@@ -14,11 +12,13 @@ extension Publishers {
         public let predicate: (Upstream.Output) -> Bool
 
         public init(upstream: Upstream, predicate: @escaping (Upstream.Output) -> Bool) {
-            nashiUnimplemented("Publishers.PrefixWhile.init(upstream:predicate:)")
+            self.upstream = upstream
+            self.predicate = predicate
         }
 
         public func receive<S>(subscriber: S) where S: Subscriber, Upstream.Failure == S.Failure, Upstream.Output == S.Input {
-            nashiUnimplemented("Publishers.PrefixWhile.receive(subscriber:)")
+            let predicate = self.predicate
+            upstream.subscribe(WhileSubscription<Upstream.Output, Upstream.Failure, S>(name: "PrefixWhile", mode: .prefix, downstream: subscriber, failure: { $0 }) { .success(predicate($0)) })
         }
     }
 
@@ -33,11 +33,13 @@ extension Publishers {
         public let predicate: (Upstream.Output) throws -> Bool
 
         public init(upstream: Upstream, predicate: @escaping (Upstream.Output) throws -> Bool) {
-            nashiUnimplemented("Publishers.TryPrefixWhile.init(upstream:predicate:)")
+            self.upstream = upstream
+            self.predicate = predicate
         }
 
         public func receive<S>(subscriber: S) where S: Subscriber, S.Failure == any Error, Upstream.Output == S.Input {
-            nashiUnimplemented("Publishers.TryPrefixWhile.receive(subscriber:)")
+            let predicate = self.predicate
+            upstream.subscribe(WhileSubscription<Upstream.Output, Upstream.Failure, S>(name: "TryPrefixWhile", mode: .prefix, downstream: subscriber, failure: { $0 }) { input in Result { try predicate(input) } })
         }
     }
 }
@@ -45,11 +47,11 @@ extension Publishers {
 extension Publisher {
     /// Republishes elements while a closure returns true.
     public func prefix(while predicate: @escaping (Self.Output) -> Bool) -> Publishers.PrefixWhile<Self> {
-        nashiUnimplemented("Publisher.prefix(while:)")
+        Publishers.PrefixWhile(upstream: self, predicate: predicate)
     }
 
     /// Republishes elements while a closure that can throw returns true.
     public func tryPrefix(while predicate: @escaping (Self.Output) throws -> Bool) -> Publishers.TryPrefixWhile<Self> {
-        nashiUnimplemented("Publisher.tryPrefix(while:)")
+        Publishers.TryPrefixWhile(upstream: self, predicate: predicate)
     }
 }
