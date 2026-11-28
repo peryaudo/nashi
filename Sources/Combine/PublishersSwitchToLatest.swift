@@ -81,7 +81,6 @@ where P: Publisher, P == Upstream.Output, Upstream: Publisher, P.Failure == Upst
     private var inner: (any Subscription)?
     private var innerHandedOver = false
     private var innerActive = false
-    private var innerCancelled = false
 
     init(downstream: Downstream) {
         self.downstream = downstream
@@ -109,7 +108,6 @@ where P: Publisher, P == Upstream.Output, Upstream: Publisher, P.Failure == Upst
             }
             latest = nextIndex
             innerHandedOver = false
-            innerCancelled = false
             innerActive = true
             return (inner, nextIndex)
         }
@@ -136,7 +134,6 @@ where P: Publisher, P == Upstream.Output, Upstream: Publisher, P.Failure == Upst
             let current = lock.withLock { () -> (any Subscription)?? in
                 guard !cancelled, !terminated else { return nil }
                 terminated = true
-                innerCancelled = true
                 defer { inner = nil }
                 return .some(inner)
             }
@@ -166,7 +163,7 @@ where P: Publisher, P == Upstream.Output, Upstream: Publisher, P.Failure == Upst
         let open = lock.withLock { () -> Bool? in
             guard !cancelled, index == latest else { return false }
             if demand == .unlimited { return true }
-            guard demand > 0 else { return innerHandedOver && !innerCancelled ? nil : false }
+            guard demand > 0 else { return inner == nil ? false : nil }
             demand -= 1
             return true
         }
