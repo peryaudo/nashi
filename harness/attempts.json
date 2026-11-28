@@ -251,6 +251,10 @@
   "fails": 0,
   "moved": 0
  },
+ "M2/root-class": {
+  "fails": 0,
+  "moved": 0
+ },
  "M2/stdlib-objc-interop": {
   "fails": 0,
   "moved": 0
