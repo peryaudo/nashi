@@ -429,9 +429,12 @@ toolchain/rebase <from-tag> <to-tag>                 # the series of patches/, m
 toolchain/rebase <from-tag> <to-tag> --out <dir>     # and written to <dir>/swift/ when no patch conflicts
 ```
 
-The tags are tags of `swiftlang/swift`. The tool fetches both with depth 1 into
-`$NASHI_TOOLCHAIN_DIR/swift-rebase` (a repository and a work tree of its own, 0.35 GiB; the
-checkout of `fetch` and the copy of `build` are not touched), applies the series to `<from-tag>`
+The tags are tags of `swiftlang/swift`. The tool asks the remote at every run which commit each
+tag stands for and fetches it with depth 1 into `$NASHI_TOOLCHAIN_DIR/swift-rebase` (a
+repository and a work tree of its own, 0.35 GiB; the checkout of `fetch` and the copy of `build`
+are not touched) unless it holds the tag as that commit: a tag an earlier run fetched from a
+mirror, or one the remote has moved since, is never judged in its place, and a run that cannot
+reach the remote judges nothing. It applies the series to `<from-tag>`
 exactly, as `build` does, and refuses a series that does not apply there. On `<to-tag>` it gives
 each patch to `git am --3way` and prints one line for it: `applied`; `dropped`, when the release
 holds the change already and the series becomes one patch shorter; or `conflict` with the files
