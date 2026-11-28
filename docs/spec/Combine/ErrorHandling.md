@@ -941,9 +941,8 @@ under "Unspecified" (requested plus returned from `receive(_:)`, less delivered)
 - catch and tryCatch, a second failure of the upstream: `up` failed with `.a` (or `.b`), the
   closure returned `new1`, which was subscribed to and handed over its subscription with unlimited
   demand outstanding, and `up` then sends a second failure (probes `catch_upstream_second_failure`
-  and `try_catch_upstream_second_failure`, removed). The host logged a fatal error of Combine
-  saying a completion arrived while it had no subscription (in `Catch.swift`, at two places, one
-  for each operator). Precondition: the upstream of `Catch`, or of `TryCatch` whose closure
+  and `try_catch_upstream_second_failure`, removed). The process ended for each
+  operator. Precondition: the upstream of `Catch`, or of `TryCatch` whose closure
   returned a publisher, sends a failure after its first failure has called the closure.
   Bounded by `catch_upstream_finished_after_failure` and `try_catch_upstream_finished_after_failure`
   (`.finished` instead in the same state: ignored), `catch_upstream_value_after_failure` and

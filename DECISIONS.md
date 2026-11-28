@@ -174,3 +174,11 @@ Decision (2026-11-25, cycle 15): completion condition (a) of M1 is read literall
 - Decision: this supersedes the open question of ADR-0033. The four members stay as merged. The run was stopped before it committed; its uncommitted files in `shard-0` (a patch 0024 that made the target's standard library send none of the four, the removal, tests) were discarded, nothing was recorded for the item, its BACKLOG line is ticked, and the shared toolchain tree it had built from 24 patches is rebuilt from main's 23. M2 completion no longer waits for it.
 - Rejected: keeping patch 0024 for its own sake (it costs the fast paths of bridged strings and is one more patch to rebase); letting the run finish and reverting it.
 - Still open from the same review, not must-fix: `NSMutableArray`, `NSDictionary`, `NSSet`, `NSEnumerator` are empty classes (`docs/known-gaps.md`) until their areas in M4.
+
+## ADR-0035 — A spec memo does not record the text or the source file of a crash of Apple's code
+
+- Date: 2026-11-28 (cycle 31, review of `Combine/ErrorHandling`)
+- Situation: the memo of `Combine/ErrorHandling` recorded, for a second failure of the upstream of `catch` and `tryCatch`, what the host log said of the fatal error and the name of the Apple source file it came from. The oracle returns the log of a crashed probe to its author (§7.2 item 5), but §2.1 item 3 lists what may be recorded of Apple's software: values of public APIs, screenshots, compiler diagnostics. The reviewer left the choice to the supervisor.
+- Decision: by the §3 row on doubtful actions, the conservative side. A memo says of such a case only that the process ended, with the precondition and the bounding probes (R64). The sentence was cut from `docs/spec/Combine/ErrorHandling.md` by the supervisor (PROMPT_AMENDMENTS item 22 (e)). The implementation stays: one subscription type for both operators follows from their documented behavior being the same up to the throwing closure, and the precondition it traps on is the one the probes bound.
+- Rejected: keeping the sentence as an observation (a file name of Apple's sources is not a public-API value); reverting the merged unit (nothing in `Sources/` depends on the sentence).
+
