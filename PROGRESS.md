@@ -3,12 +3,14 @@
 Current milestone: M2 (toolchain and ObjC runtime)
 Completed milestones: M0, M1
 Last preflight: 2026-11-28
-Last updated: 2026-11-28 (cycle 29)
+Last updated: 2026-11-28 (cycle 30)
 
 ## In progress
 
-- Nothing is in flight. Cycle 29 merged `Combine/Flattening` and
-  `M2/objc-headers-paraphrase`; `shard-0` is level with main.
+- Cycle 30 launched two runs in `shard-0`: `area-loop` on `Combine/ErrorHandling`
+  (run `wf_9c28733d-5a2`) and `task-loop` on `M2/uikit-importable` (critical, run
+  `wf_806adb85-7e1`). If this cycle ended without recording them, read
+  `harness/state/merge-log.jsonl` and the shard's log before launching either again.
 - `M2/bridge-private-selectors` is closed without running (PROMPT_AMENDMENTS item 28,
   ADR-0034): the four members known from swiftlang/swift stay. The shared toolchain tree
   is built from main's 23 patches (rebuilt in cycle 29).
