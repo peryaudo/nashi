@@ -12494,6 +12494,2791 @@
       "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
       "area": "Combine/Reducing",
       "compileProbe": "Combine/Reducing/compile_conformances_TryAllSatisfy"
+    },
+    {
+      "name": "Publisher.first()",
+      "kind": "method",
+      "declaration": "func first() -> Publishers.First<Self>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/first()",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Publisher_first"
+    },
+    {
+      "name": "Publisher.first(where:)",
+      "kind": "method",
+      "declaration": "func first(where predicate: @escaping (Self.Output) -> Bool) -> Publishers.FirstWhere<Self>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/first(where:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Publisher_first_where"
+    },
+    {
+      "name": "Publisher.tryFirst(where:)",
+      "kind": "method",
+      "declaration": "func tryFirst(where predicate: @escaping (Self.Output) throws -> Bool) -> Publishers.TryFirstWhere<Self>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/tryfirst(where:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Publisher_try_first_where"
+    },
+    {
+      "name": "Publisher.last()",
+      "kind": "method",
+      "declaration": "func last() -> Publishers.Last<Self>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/last()",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Publisher_last"
+    },
+    {
+      "name": "Publisher.last(where:)",
+      "kind": "method",
+      "declaration": "func last(where predicate: @escaping (Self.Output) -> Bool) -> Publishers.LastWhere<Self>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/last(where:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Publisher_last_where"
+    },
+    {
+      "name": "Publisher.tryLast(where:)",
+      "kind": "method",
+      "declaration": "func tryLast(where predicate: @escaping (Self.Output) throws -> Bool) -> Publishers.TryLastWhere<Self>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/trylast(where:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Publisher_try_last_where"
+    },
+    {
+      "name": "Publisher.dropFirst(_:)",
+      "kind": "method",
+      "declaration": "func dropFirst(_ count: Int = 1) -> Publishers.Drop<Self>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/dropfirst(_:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Publisher_drop_first"
+    },
+    {
+      "name": "Publisher.drop(while:)",
+      "kind": "method",
+      "declaration": "func drop(while predicate: @escaping (Self.Output) -> Bool) -> Publishers.DropWhile<Self>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/drop(while:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Publisher_drop_while"
+    },
+    {
+      "name": "Publisher.tryDrop(while:)",
+      "kind": "method",
+      "declaration": "func tryDrop(while predicate: @escaping (Self.Output) throws -> Bool) -> Publishers.TryDropWhile<Self>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/trydrop(while:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Publisher_try_drop_while"
+    },
+    {
+      "name": "Publisher.prefix(_:)",
+      "kind": "method",
+      "declaration": "func prefix(_ maxLength: Int) -> Publishers.Output<Self>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/prefix(_:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Publisher_prefix"
+    },
+    {
+      "name": "Publisher.prefix(while:)",
+      "kind": "method",
+      "declaration": "func prefix(while predicate: @escaping (Self.Output) -> Bool) -> Publishers.PrefixWhile<Self>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/prefix(while:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Publisher_prefix_while"
+    },
+    {
+      "name": "Publisher.tryPrefix(while:)",
+      "kind": "method",
+      "declaration": "func tryPrefix(while predicate: @escaping (Self.Output) throws -> Bool) -> Publishers.TryPrefixWhile<Self>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/tryprefix(while:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Publisher_try_prefix_while"
+    },
+    {
+      "name": "Publisher.output(at:)",
+      "kind": "method",
+      "declaration": "func output(at index: Int) -> Publishers.Output<Self>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/output(at:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Publisher_output_at"
+    },
+    {
+      "name": "Publisher.output(in:)",
+      "kind": "method",
+      "declaration": "func output<R>(in range: R) -> Publishers.Output<Self>",
+      "where": "R : RangeExpression, R.Bound == Int",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/output(in:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Publisher_output_in"
+    },
+    {
+      "name": "Publisher.append(_:)",
+      "kind": "method",
+      "declaration": "func append(_ elements: Self.Output...) -> Publishers.Concatenate<Self, Publishers.Sequence<[Self.Output], Self.Failure>>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/append(_:)-1qb8d",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Publisher_append_elements"
+    },
+    {
+      "name": "Publisher.append(_:)",
+      "kind": "method",
+      "declaration": "func append<S>(_ elements: S) -> Publishers.Concatenate<Self, Publishers.Sequence<S, Self.Failure>>",
+      "where": "S : Sequence, Self.Output == S.Element",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/append(_:)-69sdn",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Publisher_append_sequence"
+    },
+    {
+      "name": "Publisher.append(_:)",
+      "kind": "method",
+      "declaration": "func append<P>(_ publisher: P) -> Publishers.Concatenate<Self, P>",
+      "where": "P : Publisher, Self.Failure == P.Failure, Self.Output == P.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/append(_:)-5yh02",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Publisher_append_publisher"
+    },
+    {
+      "name": "Publisher.prepend(_:)",
+      "kind": "method",
+      "declaration": "func prepend(_ elements: Self.Output...) -> Publishers.Concatenate<Publishers.Sequence<[Self.Output], Self.Failure>, Self>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/prepend(_:)-7wk5l",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Publisher_prepend_elements"
+    },
+    {
+      "name": "Publisher.prepend(_:)",
+      "kind": "method",
+      "declaration": "func prepend<S>(_ elements: S) -> Publishers.Concatenate<Publishers.Sequence<S, Self.Failure>, Self>",
+      "where": "S : Sequence, Self.Output == S.Element",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/prepend(_:)-v9sb",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Publisher_prepend_sequence"
+    },
+    {
+      "name": "Publisher.prepend(_:)",
+      "kind": "method",
+      "declaration": "func prepend<P>(_ publisher: P) -> Publishers.Concatenate<P, Self>",
+      "where": "P : Publisher, Self.Failure == P.Failure, Self.Output == P.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/prepend(_:)-5dj9c",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Publisher_prepend_publisher"
+    },
+    {
+      "name": "Publisher.drop(untilOutputFrom:)",
+      "kind": "method",
+      "declaration": "func drop<P>(untilOutputFrom publisher: P) -> Publishers.DropUntilOutput<Self, P>",
+      "where": "P : Publisher, Self.Failure == P.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/drop(untiloutputfrom:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Publisher_drop_until_output"
+    },
+    {
+      "name": "Publisher.prefix(untilOutputFrom:)",
+      "kind": "method",
+      "declaration": "func prefix<P>(untilOutputFrom publisher: P) -> Publishers.PrefixUntilOutput<Self, P>",
+      "where": "P : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/prefix(untiloutputfrom:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Publisher_prefix_until_output"
+    },
+    {
+      "name": "Publishers.First",
+      "kind": "struct",
+      "declaration": "struct First<Upstream> where Upstream : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/first",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_type_First"
+    },
+    {
+      "name": "Publishers.First:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.First : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/first",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_First"
+    },
+    {
+      "name": "Publishers.First:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Publishers.First : Equatable",
+      "where": "Upstream : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/first",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_First"
+    },
+    {
+      "name": "Publishers.First.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Upstream.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/first/output",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_First"
+    },
+    {
+      "name": "Publishers.First.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/first/failure",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_First"
+    },
+    {
+      "name": "Publishers.First.init(upstream:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/first/init(upstream:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_First_init"
+    },
+    {
+      "name": "Publishers.First.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/first/upstream",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_First_upstream"
+    },
+    {
+      "name": "Publishers.First.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Publishers.First<Upstream>, rhs: Publishers.First<Upstream>) -> Bool",
+      "where": "Upstream : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/first/==(_:_:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_First_equal"
+    },
+    {
+      "name": "Publishers.First.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Upstream.Failure == S.Failure, Upstream.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_First"
+    },
+    {
+      "name": "Publishers.FirstWhere",
+      "kind": "struct",
+      "declaration": "struct FirstWhere<Upstream> where Upstream : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/firstwhere",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_type_FirstWhere"
+    },
+    {
+      "name": "Publishers.FirstWhere:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.FirstWhere : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/firstwhere",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_FirstWhere"
+    },
+    {
+      "name": "Publishers.FirstWhere.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Upstream.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/firstwhere/output",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_FirstWhere"
+    },
+    {
+      "name": "Publishers.FirstWhere.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/firstwhere/failure",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_FirstWhere"
+    },
+    {
+      "name": "Publishers.FirstWhere.init(upstream:predicate:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream, predicate: @escaping (Publishers.FirstWhere<Upstream>.Output) -> Bool)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/firstwhere/init(upstream:predicate:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_FirstWhere_init"
+    },
+    {
+      "name": "Publishers.FirstWhere.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/firstwhere/upstream",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_FirstWhere_upstream"
+    },
+    {
+      "name": "Publishers.FirstWhere.predicate",
+      "kind": "property",
+      "declaration": "let predicate: (Publishers.FirstWhere<Upstream>.Output) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/firstwhere/predicate",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_FirstWhere_predicate"
+    },
+    {
+      "name": "Publishers.FirstWhere.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Upstream.Failure == S.Failure, Upstream.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_FirstWhere"
+    },
+    {
+      "name": "Publishers.TryFirstWhere",
+      "kind": "struct",
+      "declaration": "struct TryFirstWhere<Upstream> where Upstream : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/tryfirstwhere",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_type_TryFirstWhere"
+    },
+    {
+      "name": "Publishers.TryFirstWhere:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.TryFirstWhere : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/tryfirstwhere",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_TryFirstWhere"
+    },
+    {
+      "name": "Publishers.TryFirstWhere.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Upstream.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/tryfirstwhere/output",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_TryFirstWhere"
+    },
+    {
+      "name": "Publishers.TryFirstWhere.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Error",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/tryfirstwhere/failure",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_TryFirstWhere"
+    },
+    {
+      "name": "Publishers.TryFirstWhere.init(upstream:predicate:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream, predicate: @escaping (Publishers.TryFirstWhere<Upstream>.Output) throws -> Bool)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/tryfirstwhere/init(upstream:predicate:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_TryFirstWhere_init"
+    },
+    {
+      "name": "Publishers.TryFirstWhere.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/tryfirstwhere/upstream",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_TryFirstWhere_upstream"
+    },
+    {
+      "name": "Publishers.TryFirstWhere.predicate",
+      "kind": "property",
+      "declaration": "let predicate: (Publishers.TryFirstWhere<Upstream>.Output) throws -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/tryfirstwhere/predicate",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_TryFirstWhere_predicate"
+    },
+    {
+      "name": "Publishers.TryFirstWhere.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, S.Failure == any Error, Upstream.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_TryFirstWhere"
+    },
+    {
+      "name": "Publishers.Last",
+      "kind": "struct",
+      "declaration": "struct Last<Upstream> where Upstream : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/last",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_type_Last"
+    },
+    {
+      "name": "Publishers.Last:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Last : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/last",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_Last"
+    },
+    {
+      "name": "Publishers.Last:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Last : Equatable",
+      "where": "Upstream : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/last",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_Last"
+    },
+    {
+      "name": "Publishers.Last.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Upstream.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/last/output",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_Last"
+    },
+    {
+      "name": "Publishers.Last.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/last/failure",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_Last"
+    },
+    {
+      "name": "Publishers.Last.init(upstream:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/last/init(upstream:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Last_init"
+    },
+    {
+      "name": "Publishers.Last.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/last/upstream",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Last_upstream"
+    },
+    {
+      "name": "Publishers.Last.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Publishers.Last<Upstream>, rhs: Publishers.Last<Upstream>) -> Bool",
+      "where": "Upstream : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/last/==(_:_:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Last_equal"
+    },
+    {
+      "name": "Publishers.Last.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Upstream.Failure == S.Failure, Upstream.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_Last"
+    },
+    {
+      "name": "Publishers.LastWhere",
+      "kind": "struct",
+      "declaration": "struct LastWhere<Upstream> where Upstream : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/lastwhere",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_type_LastWhere"
+    },
+    {
+      "name": "Publishers.LastWhere:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.LastWhere : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/lastwhere",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_LastWhere"
+    },
+    {
+      "name": "Publishers.LastWhere.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Upstream.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/lastwhere/output",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_LastWhere"
+    },
+    {
+      "name": "Publishers.LastWhere.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/lastwhere/failure",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_LastWhere"
+    },
+    {
+      "name": "Publishers.LastWhere.init(upstream:predicate:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream, predicate: @escaping (Publishers.LastWhere<Upstream>.Output) -> Bool)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/lastwhere/init(upstream:predicate:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_LastWhere_init"
+    },
+    {
+      "name": "Publishers.LastWhere.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/lastwhere/upstream",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_LastWhere_upstream"
+    },
+    {
+      "name": "Publishers.LastWhere.predicate",
+      "kind": "property",
+      "declaration": "let predicate: (Publishers.LastWhere<Upstream>.Output) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/lastwhere/predicate",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_LastWhere_predicate"
+    },
+    {
+      "name": "Publishers.LastWhere.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Upstream.Failure == S.Failure, Upstream.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_LastWhere"
+    },
+    {
+      "name": "Publishers.TryLastWhere",
+      "kind": "struct",
+      "declaration": "struct TryLastWhere<Upstream> where Upstream : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/trylastwhere",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_type_TryLastWhere"
+    },
+    {
+      "name": "Publishers.TryLastWhere:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.TryLastWhere : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/trylastwhere",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_TryLastWhere"
+    },
+    {
+      "name": "Publishers.TryLastWhere.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Upstream.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/trylastwhere/output",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_TryLastWhere"
+    },
+    {
+      "name": "Publishers.TryLastWhere.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Error",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/trylastwhere/failure",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_TryLastWhere"
+    },
+    {
+      "name": "Publishers.TryLastWhere.init(upstream:predicate:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream, predicate: @escaping (Publishers.TryLastWhere<Upstream>.Output) throws -> Bool)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/trylastwhere/init(upstream:predicate:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_TryLastWhere_init"
+    },
+    {
+      "name": "Publishers.TryLastWhere.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/trylastwhere/upstream",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_TryLastWhere_upstream"
+    },
+    {
+      "name": "Publishers.TryLastWhere.predicate",
+      "kind": "property",
+      "declaration": "let predicate: (Publishers.TryLastWhere<Upstream>.Output) throws -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/trylastwhere/predicate",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_TryLastWhere_predicate"
+    },
+    {
+      "name": "Publishers.TryLastWhere.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, S.Failure == any Error, Upstream.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_TryLastWhere"
+    },
+    {
+      "name": "Publishers.Drop",
+      "kind": "struct",
+      "declaration": "struct Drop<Upstream> where Upstream : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/drop",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_type_Drop"
+    },
+    {
+      "name": "Publishers.Drop:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Drop : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/drop",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_Drop"
+    },
+    {
+      "name": "Publishers.Drop:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Drop : Equatable",
+      "where": "Upstream : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/drop",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_Drop"
+    },
+    {
+      "name": "Publishers.Drop.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Upstream.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/drop/output",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_Drop"
+    },
+    {
+      "name": "Publishers.Drop.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/drop/failure",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_Drop"
+    },
+    {
+      "name": "Publishers.Drop.init(upstream:count:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream, count: Int)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/drop/init(upstream:count:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Drop_init"
+    },
+    {
+      "name": "Publishers.Drop.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/drop/upstream",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Drop_upstream"
+    },
+    {
+      "name": "Publishers.Drop.count",
+      "kind": "property",
+      "declaration": "let count: Int",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/drop/count",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Drop_count"
+    },
+    {
+      "name": "Publishers.Drop.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Publishers.Drop<Upstream>, rhs: Publishers.Drop<Upstream>) -> Bool",
+      "where": "Upstream : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/drop/==(_:_:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Drop_equal"
+    },
+    {
+      "name": "Publishers.Drop.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Upstream.Failure == S.Failure, Upstream.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_Drop"
+    },
+    {
+      "name": "Publishers.DropWhile",
+      "kind": "struct",
+      "declaration": "struct DropWhile<Upstream> where Upstream : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/dropwhile",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_type_DropWhile"
+    },
+    {
+      "name": "Publishers.DropWhile:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.DropWhile : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/dropwhile",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_DropWhile"
+    },
+    {
+      "name": "Publishers.DropWhile.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Upstream.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/dropwhile/output",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_DropWhile"
+    },
+    {
+      "name": "Publishers.DropWhile.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/dropwhile/failure",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_DropWhile"
+    },
+    {
+      "name": "Publishers.DropWhile.init(upstream:predicate:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream, predicate: @escaping (Publishers.DropWhile<Upstream>.Output) -> Bool)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/dropwhile/init(upstream:predicate:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_DropWhile_init"
+    },
+    {
+      "name": "Publishers.DropWhile.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/dropwhile/upstream",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_DropWhile_upstream"
+    },
+    {
+      "name": "Publishers.DropWhile.predicate",
+      "kind": "property",
+      "declaration": "let predicate: (Publishers.DropWhile<Upstream>.Output) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/dropwhile/predicate",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_DropWhile_predicate"
+    },
+    {
+      "name": "Publishers.DropWhile.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Upstream.Failure == S.Failure, Upstream.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_DropWhile"
+    },
+    {
+      "name": "Publishers.TryDropWhile",
+      "kind": "struct",
+      "declaration": "struct TryDropWhile<Upstream> where Upstream : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/trydropwhile",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_type_TryDropWhile"
+    },
+    {
+      "name": "Publishers.TryDropWhile:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.TryDropWhile : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/trydropwhile",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_TryDropWhile"
+    },
+    {
+      "name": "Publishers.TryDropWhile.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Upstream.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/trydropwhile/output",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_TryDropWhile"
+    },
+    {
+      "name": "Publishers.TryDropWhile.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Error",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/trydropwhile/failure",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_TryDropWhile"
+    },
+    {
+      "name": "Publishers.TryDropWhile.init(upstream:predicate:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream, predicate: @escaping (Publishers.TryDropWhile<Upstream>.Output) throws -> Bool)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/trydropwhile/init(upstream:predicate:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_TryDropWhile_init"
+    },
+    {
+      "name": "Publishers.TryDropWhile.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/trydropwhile/upstream",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_TryDropWhile_upstream"
+    },
+    {
+      "name": "Publishers.TryDropWhile.predicate",
+      "kind": "property",
+      "declaration": "let predicate: (Publishers.TryDropWhile<Upstream>.Output) throws -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/trydropwhile/predicate",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_TryDropWhile_predicate"
+    },
+    {
+      "name": "Publishers.TryDropWhile.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, S.Failure == any Error, Upstream.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_TryDropWhile"
+    },
+    {
+      "name": "Publishers.Output",
+      "kind": "struct",
+      "declaration": "struct Output<Upstream> where Upstream : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/output",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_type_Output"
+    },
+    {
+      "name": "Publishers.Output:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Output : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/output",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_Output"
+    },
+    {
+      "name": "Publishers.Output:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Output : Equatable",
+      "where": "Upstream : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/output",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_Output"
+    },
+    {
+      "name": "Publishers.Output.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Upstream.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/output/output",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_Output"
+    },
+    {
+      "name": "Publishers.Output.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/output/failure",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_Output"
+    },
+    {
+      "name": "Publishers.Output.init(upstream:range:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream, range: CountableRange<Int>)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/output/init(upstream:range:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Output_init"
+    },
+    {
+      "name": "Publishers.Output.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/output/upstream",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Output_upstream"
+    },
+    {
+      "name": "Publishers.Output.range",
+      "kind": "property",
+      "declaration": "let range: CountableRange<Int>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/output/range",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Output_range"
+    },
+    {
+      "name": "Publishers.Output.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Publishers.Output<Upstream>, rhs: Publishers.Output<Upstream>) -> Bool",
+      "where": "Upstream : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/output/==(_:_:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Output_equal"
+    },
+    {
+      "name": "Publishers.Output.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Upstream.Failure == S.Failure, Upstream.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_Output"
+    },
+    {
+      "name": "Publishers.PrefixWhile",
+      "kind": "struct",
+      "declaration": "struct PrefixWhile<Upstream> where Upstream : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/prefixwhile",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_type_PrefixWhile"
+    },
+    {
+      "name": "Publishers.PrefixWhile:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.PrefixWhile : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/prefixwhile",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_PrefixWhile"
+    },
+    {
+      "name": "Publishers.PrefixWhile.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Upstream.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/prefixwhile/output",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_PrefixWhile"
+    },
+    {
+      "name": "Publishers.PrefixWhile.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/prefixwhile/failure",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_PrefixWhile"
+    },
+    {
+      "name": "Publishers.PrefixWhile.init(upstream:predicate:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream, predicate: @escaping (Publishers.PrefixWhile<Upstream>.Output) -> Bool)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/prefixwhile/init(upstream:predicate:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_PrefixWhile_init"
+    },
+    {
+      "name": "Publishers.PrefixWhile.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/prefixwhile/upstream",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_PrefixWhile_upstream"
+    },
+    {
+      "name": "Publishers.PrefixWhile.predicate",
+      "kind": "property",
+      "declaration": "let predicate: (Publishers.PrefixWhile<Upstream>.Output) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/prefixwhile/predicate",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_PrefixWhile_predicate"
+    },
+    {
+      "name": "Publishers.PrefixWhile.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Upstream.Failure == S.Failure, Upstream.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_PrefixWhile"
+    },
+    {
+      "name": "Publishers.TryPrefixWhile",
+      "kind": "struct",
+      "declaration": "struct TryPrefixWhile<Upstream> where Upstream : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/tryprefixwhile",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_type_TryPrefixWhile"
+    },
+    {
+      "name": "Publishers.TryPrefixWhile:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.TryPrefixWhile : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/tryprefixwhile",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_TryPrefixWhile"
+    },
+    {
+      "name": "Publishers.TryPrefixWhile.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Upstream.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/tryprefixwhile/output",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_TryPrefixWhile"
+    },
+    {
+      "name": "Publishers.TryPrefixWhile.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Error",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/tryprefixwhile/failure",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_TryPrefixWhile"
+    },
+    {
+      "name": "Publishers.TryPrefixWhile.init(upstream:predicate:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream, predicate: @escaping (Publishers.TryPrefixWhile<Upstream>.Output) throws -> Bool)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/tryprefixwhile/init(upstream:predicate:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_TryPrefixWhile_init"
+    },
+    {
+      "name": "Publishers.TryPrefixWhile.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/tryprefixwhile/upstream",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_TryPrefixWhile_upstream"
+    },
+    {
+      "name": "Publishers.TryPrefixWhile.predicate",
+      "kind": "property",
+      "declaration": "let predicate: (Publishers.TryPrefixWhile<Upstream>.Output) throws -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/tryprefixwhile/predicate",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_TryPrefixWhile_predicate"
+    },
+    {
+      "name": "Publishers.TryPrefixWhile.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, S.Failure == any Error, Upstream.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_TryPrefixWhile"
+    },
+    {
+      "name": "Publishers.Concatenate",
+      "kind": "struct",
+      "declaration": "struct Concatenate<Prefix, Suffix> where Prefix : Publisher, Suffix : Publisher, Prefix.Failure == Suffix.Failure, Prefix.Output == Suffix.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/concatenate",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_type_Concatenate"
+    },
+    {
+      "name": "Publishers.Concatenate:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Concatenate : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/concatenate",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_Concatenate"
+    },
+    {
+      "name": "Publishers.Concatenate:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Concatenate : Equatable",
+      "where": "Prefix : Equatable, Suffix : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/concatenate",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_Concatenate"
+    },
+    {
+      "name": "Publishers.Concatenate.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Suffix.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/concatenate/output",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_Concatenate"
+    },
+    {
+      "name": "Publishers.Concatenate.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Suffix.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/concatenate/failure",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_Concatenate"
+    },
+    {
+      "name": "Publishers.Concatenate.init(prefix:suffix:)",
+      "kind": "init",
+      "declaration": "init(prefix: Prefix, suffix: Suffix)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/concatenate/init(prefix:suffix:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Concatenate_init"
+    },
+    {
+      "name": "Publishers.Concatenate.prefix",
+      "kind": "property",
+      "declaration": "let prefix: Prefix",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/concatenate/prefix",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Concatenate_prefix"
+    },
+    {
+      "name": "Publishers.Concatenate.suffix",
+      "kind": "property",
+      "declaration": "let suffix: Suffix",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/concatenate/suffix",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Concatenate_suffix"
+    },
+    {
+      "name": "Publishers.Concatenate.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Publishers.Concatenate<Prefix, Suffix>, rhs: Publishers.Concatenate<Prefix, Suffix>) -> Bool",
+      "where": "Prefix : Equatable, Suffix : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/concatenate/==(_:_:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_Concatenate_equal"
+    },
+    {
+      "name": "Publishers.Concatenate.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Suffix.Failure == S.Failure, Suffix.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_Concatenate"
+    },
+    {
+      "name": "Publishers.DropUntilOutput",
+      "kind": "struct",
+      "declaration": "struct DropUntilOutput<Upstream, Other> where Upstream : Publisher, Other : Publisher, Upstream.Failure == Other.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/dropuntiloutput",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_type_DropUntilOutput"
+    },
+    {
+      "name": "Publishers.DropUntilOutput:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.DropUntilOutput : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/dropuntiloutput",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_DropUntilOutput"
+    },
+    {
+      "name": "Publishers.DropUntilOutput:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Publishers.DropUntilOutput : Equatable",
+      "where": "Upstream : Equatable, Other : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/dropuntiloutput",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_DropUntilOutput"
+    },
+    {
+      "name": "Publishers.DropUntilOutput.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Upstream.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/dropuntiloutput/output",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_DropUntilOutput"
+    },
+    {
+      "name": "Publishers.DropUntilOutput.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/dropuntiloutput/failure",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_DropUntilOutput"
+    },
+    {
+      "name": "Publishers.DropUntilOutput.init(upstream:other:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream, other: Other)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/dropuntiloutput/init(upstream:other:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_DropUntilOutput_init"
+    },
+    {
+      "name": "Publishers.DropUntilOutput.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/dropuntiloutput/upstream",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_DropUntilOutput_upstream"
+    },
+    {
+      "name": "Publishers.DropUntilOutput.other",
+      "kind": "property",
+      "declaration": "let other: Other",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/dropuntiloutput/other",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_DropUntilOutput_other"
+    },
+    {
+      "name": "Publishers.DropUntilOutput.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Publishers.DropUntilOutput<Upstream, Other>, rhs: Publishers.DropUntilOutput<Upstream, Other>) -> Bool",
+      "where": "Upstream : Equatable, Other : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/dropuntiloutput/==(_:_:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_DropUntilOutput_equal"
+    },
+    {
+      "name": "Publishers.DropUntilOutput.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Upstream.Failure == S.Failure, Upstream.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_DropUntilOutput"
+    },
+    {
+      "name": "Publishers.PrefixUntilOutput",
+      "kind": "struct",
+      "declaration": "struct PrefixUntilOutput<Upstream, Other> where Upstream : Publisher, Other : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/prefixuntiloutput",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_type_PrefixUntilOutput"
+    },
+    {
+      "name": "Publishers.PrefixUntilOutput:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.PrefixUntilOutput : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/prefixuntiloutput",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_PrefixUntilOutput"
+    },
+    {
+      "name": "Publishers.PrefixUntilOutput.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Upstream.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/prefixuntiloutput/output",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_PrefixUntilOutput"
+    },
+    {
+      "name": "Publishers.PrefixUntilOutput.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/prefixuntiloutput/failure",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_PrefixUntilOutput"
+    },
+    {
+      "name": "Publishers.PrefixUntilOutput.init(upstream:other:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream, other: Other)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/prefixuntiloutput/init(upstream:other:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_PrefixUntilOutput_init"
+    },
+    {
+      "name": "Publishers.PrefixUntilOutput.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/prefixuntiloutput/upstream",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_PrefixUntilOutput_upstream"
+    },
+    {
+      "name": "Publishers.PrefixUntilOutput.other",
+      "kind": "property",
+      "declaration": "let other: Other",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/prefixuntiloutput/other",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_PrefixUntilOutput_other"
+    },
+    {
+      "name": "Publishers.PrefixUntilOutput.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Upstream.Failure == S.Failure, Upstream.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/SequenceOperators",
+      "compileProbe": "Combine/SequenceOperators/compile_conformances_PrefixUntilOutput"
     }
   ]
 }
