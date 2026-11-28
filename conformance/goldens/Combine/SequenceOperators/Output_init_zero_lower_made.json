@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/Output_init_zero_lower_made",
+  "records": [
+    {
+      "key": "lower bound",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "upper bound",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6cd31dabbce09d7405d494b73a1dd68805e3ca8b86e0b2ee4438b7a81e93518"
+}

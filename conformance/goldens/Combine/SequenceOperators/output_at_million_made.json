@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/output_at_million_made",
+  "records": [
+    {
+      "key": "lower bound is the index",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upper bound is one above the index",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5b03c345d130440e8025b5f4e56711e7d30860ad072d3102dc9ee7f15c1a392"
+}

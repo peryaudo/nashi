@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/Output_init_upper_int_max_made",
+  "records": [
+    {
+      "key": "lower bound matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upper bound matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e19d2e31d7d58e446ad788d17220ccabc1dfc61dd471fa88bedd0efab9dcab05"
+}
