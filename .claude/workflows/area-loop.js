@@ -1,7 +1,7 @@
 export const meta = {
   name: 'area-loop',
   description: 'Spec, probes, oracle, implement, adversarial review, fix, judge per API area (PROMPT.md 7.6)',
-  whenToUse: 'For BACKLOG items of kind area. args: {milestone, shardDir, items: [{id, module, critical, reviewers, sampled, baseline}]} from tools/next-work. A result that reached the fixer carries outOfScope: the must-fix findings whose file lies outside the unit, reported and left unfixed (queue each as its own item). An item with baseline true is a baseline area (its module has no target in Package.swift, PROMPT_AMENDMENTS item 24): no implementer runs, the reviewer reads the spec memo and the probes, findings in probes go to the spec author and the changed probes to the oracle again, the oracle also writes again every golden with a must-fix finding (a must-fix finding in a golden that is not the golden of one probe of the area is a sendback), the unit is merged through the baseline gate, and a result that reached the merge carries failingPublicProbes, the ids of the public probes that are FAIL or TRAP on Linux (list them in docs/known-gaps.md and queue them under the milestone that gives the module its target). Result statuses: merged; sendback (judged and failed, counts as a failure, and reverted: when the result has reverted false, harness/item revert is not known to have succeeded, the commits of the unit may still be in the shard, and the item must not run again until what revertProblem says has been done there); lost (an agent gave no usable answer, or the implementer left no commit for the reviewers to read: not judged, the item stays queued); waiting-for-oracle (the oracle cannot be reached: the item stays queued); refused (harness/merge-request refused the unit without judging it: its commits stay in the shard, it is not a failure and never recorded as merged, and running the workflow again does not clear it: follow harness/CYCLE.md step 7).',
+  whenToUse: 'For BACKLOG items of kind area. args: {milestone, shardDir, items: [{id, module, critical, reviewers, sampled, baseline}]} from tools/next-work. A result that reached the fixer carries outOfScope: the must-fix findings whose file lies outside the unit, reported and left unfixed (queue each as its own item). An item with baseline true is a baseline area (its module has no target in Package.swift, PROMPT_AMENDMENTS item 24): no implementer runs, the reviewer reads the spec memo and the probes, findings in probes go to the probe author and the changed probes to the oracle again, the oracle also writes again every golden with a must-fix finding (a must-fix finding in a golden that is not the golden of one probe of the area is a sendback), the unit is merged through the baseline gate, and a result that reached the merge carries failingPublicProbes, the ids of the public probes that are FAIL or TRAP on Linux (list them in docs/known-gaps.md and queue them under the milestone that gives the module its target). Result statuses: merged; sendback (judged and failed, counts as a failure, and reverted: when the result has reverted false, harness/item revert is not known to have succeeded, the commits of the unit may still be in the shard, and the item must not run again until what revertProblem says has been done there); lost (an agent gave no usable answer, or the implementer left no commit for the reviewers to read: not judged, the item stays queued); waiting-for-oracle (the oracle cannot be reached: the item stays queued); refused (harness/merge-request refused the unit without judging it: its commits stay in the shard, it is not a failure and never recorded as merged, and running the workflow again does not clear it: follow harness/CYCLE.md step 7).',
   phases: [{ title: 'Spec and probes' }, { title: 'Oracle' }, { title: 'Implement' }, { title: 'Review' }, { title: 'Fix' }, { title: 'Judge' }],
 }
 
@@ -9,6 +9,7 @@ const FABLE = 'claude-fable-5-2'
 const OPUS = 'claude-opus-5-5'
 const ROLES = {
   spec: { model: FABLE, agentType: 'nashi-spec-author' },
+  probes: { model: OPUS, agentType: 'nashi-probe-author' },
   implementer: { model: OPUS, agentType: 'nashi-implementer' },
   implementerCritical: { model: FABLE, agentType: 'nashi-implementer-critical' },
   reviewer: { model: FABLE, agentType: 'nashi-reviewer' },
@@ -300,19 +301,31 @@ async function finish(unit, base, critical, reviewerCount, area, baseline) {
 }
 
 // What the reviews keep finding in new areas (cycles 11 and 14: behaviors that only a holdout probe
-// observed, in all five areas of cycle 14), said to the spec author where it writes the probes.
+// observed, in all five areas of cycle 14), said to the probe author where it writes the probes.
 const PROBE_RULES = ' Three rules of RULEBOOK.md decide whether the unit passes review, so check each before you commit. R59: every "Unspecified" item of the memo gets a public probe whose inputs make the answers the memo leaves open come out differently and which records the value that tells them apart, so that its golden settles the item. R60: every behavior a holdout probe observes is also observed by a public probe with other inputs, so that the holdout never holds the only answer to anything; go through the holdout probes one by one and name the public probe of each, and state in the memo only the holdout coverage the files show.'
 const BASELINE_RULE = ' R61: in a baseline area the unit is the spec memo, the api-docs entries, the probes, and their goldens, and nothing under Sources/.'
+// The memo and the probes of an area are two stages with two authors (PROMPT_AMENDMENTS item 27):
+// the spec author writes the memo, the api-docs entries, and the declarations, and the probe author
+// then writes the probes from them.
 const SPEC = {
   type: 'object',
   properties: {
     specMemo: { type: 'string' },
-    publicProbeCount: { type: 'integer' },
-    holdoutProbeCount: { type: 'integer' },
     committed: { type: 'boolean' },
   },
-  required: ['specMemo', 'publicProbeCount', 'holdoutProbeCount', 'committed'],
+  required: ['specMemo', 'committed'],
 }
+const PROBES = {
+  type: 'object',
+  properties: {
+    publicProbeCount: { type: 'integer', description: 'the public probes of the area in the shard, those of an earlier run included' },
+    holdoutProbeCount: { type: 'integer', description: 'the holdout probes of the area in the shard, those of an earlier run included' },
+    committed: { type: 'boolean', description: 'true when every probe of the area in the shard is committed, by you or by an earlier run' },
+  },
+  required: ['publicProbeCount', 'holdoutProbeCount', 'committed'],
+}
+const MEMO_IS_NOT_YOURS = ' The memo is the spec author\'s: write the probes from it and from the documentation it cites, and do not change what it says of a behavior.'
+const NO_PROBES = ' Write no probe and no compile probe: the probe author writes them from your memo in the next stage, so state in the memo nothing of which probe covers what.'
 const ORACLE = {
   type: 'object',
   properties: {
@@ -386,7 +399,7 @@ Register ${which} with harness/oracle-request and wait until the goldens are ava
     oracle = await agent(
       `${read('PROMPT.md §7.1, §7.2, and §7.5–7.6')}${where(area)}
 The oracle rejected these probes of the area ${area}: ${JSON.stringify(oracle.rejected)}. A build error means the API name or type in the probe is wrong; a crash or timeout is an error in the probe. Fix each probe (and api-docs if a signature was wrong) or discard it, resubmit with harness/oracle-request until every remaining probe has a golden or is quarantined, and commit the probes and the goldens the oracle daemon wrote, never changing a golden.${leftover(area)} Report the final counts; list under rejected only probes you could not repair and therefore deleted.`,
-      { label: `${labels.fix} ${area}`, phase: 'Oracle', schema: ORACLE, ...ROLES.spec })
+      { label: `${labels.fix} ${area}`, phase: 'Oracle', schema: ORACLE, ...ROLES.probes })
     if (!oracle) return { stop: lost(labels.fix) }
     if (!oracle.oracleReachable) return { stop: { ...base, status: 'waiting-for-oracle' } }
   }
@@ -449,7 +462,7 @@ ${longRun(`state-${area}`, command)}cd ${args.shardDir} and run: ${command}. Set
   return { state: { publicProbes: answer.publicProbes, holdoutProbes: answer.holdoutProbes, withoutGolden: answer.publicWithoutGolden + answer.holdoutWithoutGolden } }
 }
 
-// What the spec author reports of the findings in probes and goldens.
+// What the probe author reports of the findings in probes and goldens.
 const PROBE_FIX = {
   type: 'object',
   properties: {
@@ -531,13 +544,21 @@ async function baselineArea(item) {
       : ''
     const spec = await agent(
       `${read('PROMPT.md §7.1 and §7.5–7.6')}${where(area)}
-Carry out steps 2–4 of PROMPT.md §7.6 for the baseline API area ${area} (PROMPT_AMENDMENTS item 24): the spec memo in docs/spec/, the api-docs entries, the compile probes, and the probes (about 20% of them in conformance/holdout/, at least one). The module ${item.module} has no target in Package.swift, so \`import ${item.module}\` in a probe is the toolchain's module: write no declarations and nothing under Sources/, and do not shape a probe so that it builds or passes on Linux, because the oracle's build decides whether its API names and types are right and the simulator decides its values.${earlier}${PROBE_RULES}${BASELINE_RULE} Do not read implementation bodies. Commit.`,
+Carry out steps 2–3 of PROMPT.md §7.6 for the baseline API area ${area} (PROMPT_AMENDMENTS item 24): the spec memo in docs/spec/ and the api-docs entries. The module ${item.module} has no target in Package.swift: write no declarations and nothing under Sources/.${NO_PROBES}${earlier}${BASELINE_RULE} Do not read implementation bodies. Commit.`,
       { label: `spec ${area}`, phase: 'Spec and probes', schema: SPEC, ...ROLES.spec })
     if (!spec) return lost('spec')
     if (spec.committed !== true && held.commits.length === 0) {
-      return { ...lost('spec'), reason: 'the spec author reported that it committed nothing and the unit holds no commit, so the oracle and the reviewer would have no probes' }
+      return { ...lost('spec'), reason: 'the spec author reported that it committed nothing and the unit holds no commit, so the probe author would have no memo' }
     }
-    if (spec.publicProbeCount < 1 || spec.holdoutProbeCount < 1) {
+    const probes = await agent(
+      `${read('PROMPT.md §7.1 and §7.5–7.6')}${where(area)}
+Carry out step 4 of PROMPT.md §7.6 for the baseline API area ${area} (PROMPT_AMENDMENTS item 24), from the spec memo ${spec.specMemo} and the api-docs entries of the area: the compile probes and the probes (about 20% of them in conformance/holdout/, at least one). The module ${item.module} has no target in Package.swift, so \`import ${item.module}\` in a probe is the toolchain's module: write no declarations and nothing under Sources/, and do not shape a probe so that it builds or passes on Linux, because the oracle's build decides whether its API names and types are right and the simulator decides its values.${MEMO_IS_NOT_YOURS}${earlier}${PROBE_RULES}${BASELINE_RULE} Do not read implementation bodies. Commit.`,
+      { label: `probes ${area}`, phase: 'Spec and probes', schema: PROBES, ...ROLES.probes })
+    if (!probes) return lost('probes')
+    if (probes.committed !== true) {
+      return { ...lost('probes'), reason: 'the probe author did not report that every probe of the area is committed, so the oracle and the reviewer would not have them' }
+    }
+    if (probes.publicProbeCount < 1 || probes.holdoutProbeCount < 1) {
       const undone = await revertUnit(area, item.critical)
       return { ...base, status: 'sendback', reason: 'the area has no public probes or no holdout probes', ...undone }
     }
@@ -568,7 +589,7 @@ Review the unit of the baseline API area ${area} (${memo}). Its module has no ta
   if (reviews.length !== reviewers.length || reviews.some(r => r === null)) return lost('review')
   const findings = reviews.flat()
 
-  // Probes and goldens are never the fixer's: their findings go to the spec author, and every
+  // Probes and goldens are never the fixer's: their findings go to the probe author, and every
   // probe it changes goes to the oracle again, which alone writes a golden.
   const probeFindings = findings.filter(inProbes)
   const otherFindings = findings.filter(f => !inProbes(f))
@@ -588,16 +609,16 @@ Review the unit of the baseline API area ${area} (${memo}). Its module has no ta
     const repaired = await agent(
       `${read('PROMPT.md §2.3, §7.1, §7.2, and §7.5–7.6')}${where(area)}
 The review of the baseline API area ${area} (${memo}) found these in its probes and goldens: ${JSON.stringify(probeFindings)}. For every must-fix finding correct the probe or write the one that is missing, and correct the spec memo or the api-docs entry when the same mistake is there, or say under declined why it is not a defect. Correct a probe only so that it observes iOS as the documentation describes, never so that it passes on Linux: a probe that fails there stays failing (PROMPT_AMENDMENTS item 24). Never edit, add, or delete a golden, and delete no probe: the oracle writes the golden of a changed probe again, and it writes again every golden with a must-fix finding of its own whatever you answer, so such a finding is neither counted under fixed nor listed under declined. List under changedProbes the id <Module>/<Area>/<name> of every probe whose source you changed or added, public and holdout, and an empty list when there is none.${PROBE_RULES}${BASELINE_RULE} Commit.`,
-      { label: `probe-review ${area}`, phase: 'Fix', schema: PROBE_FIX, ...ROLES.spec })
+      { label: `probe-review ${area}`, phase: 'Fix', schema: PROBE_FIX, ...ROLES.probes })
     if (!repaired) return lost('probe-review')
     if (!Array.isArray(repaired.changedProbes) || !repaired.changedProbes.every(id => typeof id === 'string' && id.startsWith(`${area}/`))) {
-      return { ...lost('probe-review'), reason: `the spec author's list of the probes it changed is not a list of probe ids of ${area}, so they cannot be sent to the oracle again` }
+      return { ...lost('probe-review'), reason: `the probe author's list of the probes it changed is not a list of probe ids of ${area}, so they cannot be sent to the oracle again` }
     }
     // Every must-fix finding in a probe is fixed or declined with a reason; one that the answer
     // leaves out would reach the merge unanswered.
     const owed = probeFindings.filter(f => f.mustFix === true).length - suspect.length
     if (!count(repaired.fixed) || !Array.isArray(repaired.declined) || repaired.fixed + repaired.declined.length < owed) {
-      return { ...lost('probe-review'), reason: `the spec author's answer accounts for fewer than the ${owed} must-fix findings in the probes of ${area} (fixed ${JSON.stringify(repaired.fixed)}, declined ${Array.isArray(repaired.declined) ? repaired.declined.length : JSON.stringify(repaired.declined)}), so the rest would be merged unanswered` }
+      return { ...lost('probe-review'), reason: `the probe author's answer accounts for fewer than the ${owed} must-fix findings in the probes of ${area} (fixed ${JSON.stringify(repaired.fixed)}, declined ${Array.isArray(repaired.declined) ? repaired.declined.length : JSON.stringify(repaired.declined)}), so the rest would be merged unanswered` }
     }
     fixed += repaired.fixed
     declined = declined.concat(repaired.declined)
@@ -638,7 +659,7 @@ const results = await pipeline(args.items, async item => {
 
   const spec = await agent(
     `${read('PROMPT.md §7.1 and §7.5–7.6')}${where(area)}
-Carry out steps 2–4 of PROMPT.md §7.6 for the API area ${area}: the spec memo in docs/spec/, the api-docs entries, the public declarations with nashiUnimplemented("<Type.member>") bodies, the compile probes, and the probes (about 20% of them in conformance/holdout/, at least one).${PROBE_RULES} Do not read implementation bodies. Check that the declarations build with harness/build-request. Commit.`,
+Carry out steps 2–3 of PROMPT.md §7.6 for the API area ${area}: the spec memo in docs/spec/, the api-docs entries, and the public declarations with nashiUnimplemented("<Type.member>") bodies.${NO_PROBES} Do not read implementation bodies. Check that the declarations build with harness/build-request. Commit.`,
     { label: `spec ${area}`, phase: 'Spec and probes', schema: SPEC, ...ROLES.spec })
   if (!spec) return lost('spec')
   if (spec.committed !== true) {
@@ -647,10 +668,18 @@ Carry out steps 2–4 of PROMPT.md §7.6 for the API area ${area}: the spec memo
     const held = await commitsOf(area, 'spec', 'Spec and probes', item.critical)
     if (held.problem) return { ...lost('spec'), ...held.problem }
     if (held.commits.length === 0) {
-      return { ...lost('spec'), reason: 'the spec author reported that it committed nothing and the unit holds no commit, so the oracle and the implementer would have no probes' }
+      return { ...lost('spec'), reason: 'the spec author reported that it committed nothing and the unit holds no commit, so the probe author would have no memo' }
     }
   }
-  if (spec.publicProbeCount < 1 || spec.holdoutProbeCount < 1) {
+  const probes = await agent(
+    `${read('PROMPT.md §7.1 and §7.5–7.6')}${where(area)}
+Carry out step 4 of PROMPT.md §7.6 for the API area ${area}, from the spec memo ${spec.specMemo}, the api-docs entries, and the public declarations of the area: the compile probes and the probes (about 20% of them in conformance/holdout/, at least one). When an earlier run of this unit left probes in the shard, write only what is missing.${MEMO_IS_NOT_YOURS}${PROBE_RULES} Do not read implementation bodies. Commit.`,
+    { label: `probes ${area}`, phase: 'Spec and probes', schema: PROBES, ...ROLES.probes })
+  if (!probes) return lost('probes')
+  if (probes.committed !== true) {
+    return { ...lost('probes'), reason: 'the probe author did not report that every probe of the area is committed, so the oracle and the implementer would not have them' }
+  }
+  if (probes.publicProbeCount < 1 || probes.holdoutProbeCount < 1) {
     const undone = await revertUnit(area, item.critical)
     return { ...base, status: 'sendback', reason: 'the area has no public probes or no holdout probes', ...undone }
   }

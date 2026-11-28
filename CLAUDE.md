@@ -49,7 +49,7 @@ It reimplements Apple's frameworks from official documentation and oracle observ
 
 - Everyone: `PROMPT_AMENDMENTS.md` and `RULEBOOK.md`.
 - Supervisor: all of `PROMPT.md`, then `PROMPT_AMENDMENTS.md`, `PROGRESS.md`, and `harness/CYCLE.md`.
-- Spec/Probe author: `PROMPT.md` §7.1 and §7.5–7.6. Do not read implementation code.
+- Spec author and Probe author (two roles, `PROMPT_AMENDMENTS.md` item 27): `PROMPT.md` §7.1 and §7.5–7.6. Do not read implementation code.
 - Implementer: `PROMPT.md` §2.3 and §7.6. Do not read `conformance/holdout/` or `conformance/goldens/_holdout/`.
 - Reviewer: `PROMPT.md` §2.3 and §4.4. Read only the diff; do not fix.
 

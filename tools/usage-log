@@ -25,6 +25,7 @@ FABLE, OPUS = "claude-fable-5-2", "claude-opus-5-5"
 ROLE_MODEL = {
     "supervisor": FABLE,
     "nashi-spec-author": FABLE,
+    "nashi-probe-author": OPUS,
     "nashi-reviewer": FABLE,
     "nashi-adjudicator": FABLE,
     "nashi-rule-amend": FABLE,
