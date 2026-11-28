@@ -11,9 +11,12 @@ names the public probe that asks the oracle. Probe names are relative to
 `conformance/probes/Combine/Combining/`; holdout probes are counted but never named here (RULEBOOK
 R56).
 
-The oracle has not run: no probe of the area has a golden, and this memo states no oracle
-observation and no answer to an Unspecified item. The declarations under `Sources/Combine/` are
-stubs whose bodies are `nashiUnimplemented` with the name of the API.
+The oracle has run: every public probe named below has a golden under
+`conformance/goldens/Combine/Combining/` except `combine_latest_same_subject`, which
+`conformance/quarantine.txt` lists because its three runs did not agree. No public probe ended the
+oracle host's process. The answers to the Unspecified items are in the goldens, and "Answers of the
+oracle run" below states, per operator, the ones the implementation under `Sources/Combine/` uses,
+each with a public probe whose golden shows it (RULEBOOK R63).
 
 ## Sources
 
@@ -1929,6 +1932,146 @@ The members of `Publishers.MergeMany`: initializers, properties, `==`, and its o
   holds: whether the result is equal to a Publishers.MergeMany made of all of them in that order:
   `MergeMany_merge_with_same_as_init`.
 
+## Answers of the oracle run
+
+What the goldens of the public probes show and the implementation follows. The battery of an
+operator with three or more publishers shows the same as the one with two wherever both have a
+probe of the name; a probe is named when one golden settles the point.
+
+Documented statements the simulator contradicts or narrows (RULEBOOK R2):
+- The pages of `combineLatest` say it never finishes when a publisher never publishes; the
+  simulator finishes the subscriber once all publishers have finished, whether or not each sent an
+  element (`combine_latest_empty`, `combine_latest_last_finishes_without_element`).
+- The pages of `zip` say it finishes when one publisher finishes; the simulator waits until the
+  elements of that publisher are all used (`zip_finish_with_unpaired`, `zip_one_finishes_first`).
+- The pages of `merge(with:)` say it republishes until all publishers have finished; the simulator
+  still passes on an element a publisher sends after the end, after a failure, and after
+  `cancel()` (`merge_after_completion`, `merge_upstream_failure`, `merge_cancel`).
+
+`combineLatest` (`Publishers.CombineLatest`, `CombineLatest3`, `CombineLatest4`)
+- The publishers are subscribed to in their order, each with an object of the operator, and only
+  then does the subscriber receive its subscription (`combine_latest_values`,
+  `combine_latest_inner_identity`). Nothing is requested before the subscriber requests; each
+  request is passed on, unchanged and in the order of the publishers, to every publisher that has
+  handed over a subscription by then, and a subscription handed over later is asked for nothing
+  (`combine_latest_demand_in_steps`, `combine_latest_late_subscription`,
+  `combine_latest_late_subscription_last`).
+- Every element replaces the latest element of its publisher, whether or not that publisher has
+  handed over a subscription (`combine_latest_value_before_subscription`). A tuple is delivered
+  only when every publisher has an element and demand is left; otherwise nothing is delivered,
+  and a later request delivers nothing by itself, the next element does
+  (`combine_latest_more_than_demand`, `combine_latest_value_without_demand`). The publisher is
+  handed back what the subscriber returned for the tuple, which also adds to the demand, and no
+  demand for an element that delivered nothing (`combine_latest_returned_demand`).
+- A publisher that finished keeps its latest element (`combine_latest_one_finishes_first`). The
+  subscriber is finished when the last publisher finishes, with or without demand
+  (`combine_latest_end_without_demand`, `combine_latest_finish_while_holding`). A failure cancels
+  the other publishers in their order, not the one that failed, and is then passed on
+  (`combine_latest_upstream_failure`, `combine_latest_failure_before_elements`,
+  `combine_latest4_failure_before_elements`); later events are ignored and every later element is
+  handed back no demand (`combine_latest_second_failure`, `combine_latest_after_completion`).
+- An end reached while the publishers are being subscribed to is passed on after the subscriber
+  has its subscription, and a subscription handed over after the end is neither used nor
+  cancelled (`combine_latest_first_is_fail`, `combine_latest_first_is_empty`,
+  `combine_latest_failure_before_subscription`, `combine_latest_completion_before_subscription`).
+  A second subscription of one publisher is cancelled (`combine_latest_second_subscription`).
+- `cancel()` cancels every publisher in their order once; after it no element and no request is
+  passed on, but the ends of the publishers still are: the subscriber is finished when all finish
+  and fails when one fails (`combine_latest_cancel`, `combine_latest_cancel_before_elements`,
+  `combine_latest_cancel_twice`). Requests after the end pass nothing on
+  (`combine_latest_request_after_result`). The subscriber stays referenced after `cancel()` and
+  after the end (`combine_latest_releases_on_cancel`, `combine_latest_releases_on_finish`).
+- The subscription has the text and playground description `CombineLatest` and a mirror without a
+  display style whose children are `downstream`, `upstreamSubscriptions`, `demand`, `buffers`; what
+  is subscribed to a publisher has the text `CombineLatest` and no mirror or playground description
+  of its own, and is not a subscription (`combine_latest_subscription_mirror`,
+  `combine_latest_inner_describable`, `combine_latest_inner_mirror`).
+
+`zip` (`Publishers.Zip`, `Zip3`, `Zip4`)
+- The publishers are subscribed to in their order; the subscriber receives its subscription when
+  the last of them has handed one over (`zip_values`, `zip_late_subscription`,
+  `zip_late_subscription_last`). Requests are passed on as for `combineLatest`
+  (`zip_demand_in_steps`).
+- Every element is queued for its publisher; as soon as every queue has one, the oldest of each
+  are delivered together, whatever the subscriber requested and even before it has a subscription
+  (`zip_values`, `zip_more_than_demand`, `zip_value_without_demand`,
+  `zip_value_before_subscription`). What the subscriber returns is requested from every other
+  publisher in their order and then handed back to the one that sent the element; otherwise the
+  element is handed back no demand (`zip_returned_demand`, `zip3_returned_demand`).
+- When a publisher has finished and none of its elements is left (at its end, or after the tuple
+  that used its last one), the other publishers that have not finished are cancelled in their
+  order and the subscriber is finished (`zip_empty`, `zip_finish_with_unpaired`,
+  `zip3_one_finishes_first`, `zip4_last_finishes_without_element`). A failure cancels every
+  publisher, the failing one included, and is then passed on (`zip_upstream_failure`,
+  `zip3_failure_before_elements`). After the end, and after `cancel()`, which cancels every
+  publisher once, nothing more is passed on in either direction and every element is handed back
+  no demand (`zip_after_completion`, `zip_cancel`, `zip_cancel_before_elements`,
+  `zip_cancel_twice`, `zip_request_after_result`).
+- A failure before every publisher has handed over a subscription, and an end reached while the
+  publishers are being subscribed to, wait for the last subscription: the subscriber receives its
+  subscription, that last subscription is cancelled, then every subscription the end cancels, and
+  the end is passed on; the subscriber's request in between passes nothing on
+  (`zip_failure_before_subscription`, `zip_first_is_fail`, `zip_first_is_empty`). An end of a
+  publisher that never handed over a subscription, reached after the publishers were subscribed
+  to, is passed on at once without the subscriber ever receiving a subscription, and a
+  subscription handed over after it is ignored (`zip_completion_before_subscription`). A second
+  subscription of one publisher is cancelled (`zip_second_subscription`).
+- The subscriber stays referenced after `cancel()` and after the end (`zip_releases_on_cancel`,
+  `zip_releases_on_finish`). The subscription and what is subscribed to a publisher have the text
+  and playground description `Zip`; the mirror of the subscription has no children, that of what is
+  subscribed has the one child `parentSubscription`, neither has a display style, and what is
+  subscribed is not a subscription (`zip_subscription_mirror`, `zip_inner_mirror`,
+  `zip_inner_describable`).
+
+`merge(with:)` (`Publishers.Merge`, `Merge3` to `Merge8`, `MergeMany`)
+- The subscriber receives its subscription first; then the publishers are subscribed to in their
+  order (`merge_values`, `Merge_merge_with_1_values`, `MergeMany_merge_with_values`). Each
+  subscription handed over, also one handed over late or after its publisher finished, is asked
+  at once for an unlimited number when the subscriber's demand is unlimited and for one element
+  otherwise, even when the subscriber has requested nothing (`merge_demand_in_steps`,
+  `merge_late_subscription`, `merge_completion_before_subscription`). A request is passed on only
+  when it makes the demand unlimited, as an unlimited request to every publisher in their order
+  (`merge3_demand_in_steps`).
+- Under unlimited demand an element is passed on and handed back no demand. Otherwise an element
+  that finds demand left is passed on, what the subscriber returns adds to the demand, and the
+  publisher is handed back one; an element that finds none replaces the one kept for its
+  publisher and is handed back no demand (`merge_returned_demand`, `merge_more_than_demand`,
+  `merge_value_without_demand`, `merge_many_one_publisher`). A request passes the kept elements
+  on in the order of the publishers while demand lasts, then asks each publisher whose element it
+  passed on for one more, or, when the demand became unlimited, every publisher for an unlimited
+  number (`merge_more_than_demand`, `merge3_more_than_demand`, `merge_sequence_demand`).
+- The subscriber is finished once every publisher has finished and no element is kept, at the last
+  end or at the request that passes the last kept element on; a subscription still held then is
+  cancelled first (`merge_values`, `merge_finish_while_holding`, `merge_request_after_result`,
+  `merge_completion_before_subscription`). A `MergeMany` of no publishers finishes its subscriber
+  at its first request (`merge_many_no_publishers`). The first failure cancels every publisher, the
+  failing one included, in their order, and is then passed on; a later failure is ignored
+  (`merge_upstream_failure`, `merge3_upstream_failure`, `merge_second_failure`).
+- `cancel()` cancels every publisher once; after it a failure is no longer passed on, but elements
+  and the finish of all publishers still are (`merge_cancel`, `merge_cancel_before_elements`,
+  `merge_cancel_twice`). A subscription handed over after a failure, and a second subscription
+  of one publisher, are cancelled (`merge_first_is_fail`,
+  `merge_failure_before_subscription`, `merge_second_subscription`).
+- The subscriber stays referenced after `cancel()` and after the end (`merge_releases_on_cancel`,
+  `merge_releases_on_finish`). The subscription and what is subscribed to a publisher have the text
+  and playground description `Merge`; the mirror of the subscription has no children, that of what
+  is subscribed has the one child `parentSubscription`, neither has a display style, and what is
+  subscribed is not a subscription (`merge_subscription_mirror`, `merge_inner_mirror`,
+  `merge_inner_describable`). `MergeMany` behaves as `Merge` in every probe the two share.
+- `merge(with:)` of a merge publisher returns the merge type with the publishers of the receiver
+  followed by the ones given, and that of `MergeMany` appends the one given
+  (`Merge_merge_with_1_same_as_init`, `MergeMany_merge_with_same_as_init`,
+  `merge_many_equal_from_operator`).
+
+Initializers, properties, and `==`
+- The initializers and the operators only store the publishers, in the order given, and run
+  nothing until a subscriber arrives (`CombineLatest_init_boundary`, `merge_stored`,
+  `prop_MergeMany_publishers`). The forms with a closure return `Publishers.Map` over the publisher
+  of the form without one, whose closure applies the given one to the tuple
+  (`combine_latest_transform_map_upstream`, `zip_transform_map_upstream`). Two publishers of one
+  type are equal when the publishers in each place are, `MergeMany` when its arrays are
+  (`merge_equal_same`, `combine_latest3_equal_different_last`, `merge_many_equal_different_order`).
+
 ## Compile probes
 
 One per entry of `api-docs`, named there under `compileProbe`; the conformances, the aliases, and
@@ -2011,8 +2154,9 @@ No behavior is observed by the holdout alone.
 
 ## Ended the process
 
-Nothing is recorded: the oracle has not run. RULEBOOK R64 applies to the probes listed for it under
-"Unspecified".
+Nothing is recorded: every public probe listed for RULEBOOK R64 under "Unspecified" ran to its end
+and has a golden (`merge_many_no_publishers` included); `combine_latest_same_subject` did not end
+the process and is quarantined only because its three runs disagreed.
 
 ## Not probed
 
@@ -2063,3 +2207,17 @@ What no probe of the area observes, with the inputs that would settle each (RULE
 - `!=`, beyond the value `unequal` that the `_equal_same` and `_equal_different_*` probes record.
 - The values of `description`, the mirror, and the playground description of the fourteen
   structures themselves; no page lists such a conformance for them.
+- Choices the implementation makes where no golden decides (RULEBOOK R62), each the reading that
+  assumes the least:
+  - All three operators cancel a subscription a publisher hands over after the subscriber called
+    `cancel()`. Inputs that would settle it: `cancel()` and then `a.subscription?(a.link)` over
+    `handsOver: false`, for each operator.
+  - `combineLatest` cancels the other publishers at a failure reached while the publishers are
+    still being subscribed to, before the subscriber has its subscription, and passes the failure
+    on after it. Inputs that would settle it: `a.combineLatest(Fail(error: .boom))`.
+  - `zip` passes on an end it held while the publishers were being subscribed to as soon as the
+    last publisher was subscribed to, when that publisher has not handed over a subscription by
+    then. Inputs that would settle it: `Empty().zip(b)` with `b` of `handsOver: false`.
+  - `merge(with:)` ignores requests after `cancel()` and after a failure, so an element kept then
+    is never passed on. Inputs that would settle it: `initial: nil`, `a.send(1)`, `cancel()`,
+    `request(.max(1))`.
