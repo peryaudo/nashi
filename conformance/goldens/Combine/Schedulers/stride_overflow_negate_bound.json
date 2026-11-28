@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Schedulers/stride_overflow_negate_bound",
+  "records": [
+    {
+      "key": "-(Int.min + 1)",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "-(Int.max)",
+      "kind": "value",
+      "value": -9223372036854775807
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6eef7be44a66412d0dc8ad9bb8274b2c25c2c9a39fb4436c9f75b6b1fae464b5"
+}

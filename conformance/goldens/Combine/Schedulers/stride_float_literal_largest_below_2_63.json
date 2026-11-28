@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Schedulers/stride_float_literal_largest_below_2_63",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "magnitude",
+      "kind": "value",
+      "value": 9223372036854774784
+    },
+    {
+      "key": "is Int(value)",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01ff64c8969e231f205d97765700744887438e24eef419aad4425156029ebf78"
+}

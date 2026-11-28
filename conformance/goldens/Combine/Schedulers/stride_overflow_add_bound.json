@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/stride_overflow_add_bound",
+  "records": [
+    {
+      "key": "+",
+      "kind": "value",
+      "value": [9223372036854775807, 9223372036854775807, 9223372036854775806, -1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d94c0cd4facf4a86add2048073ca8139dd1a1a0efa99fc409aabe9595f407923"
+}

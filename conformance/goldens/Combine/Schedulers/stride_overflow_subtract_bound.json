@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/stride_overflow_subtract_bound",
+  "records": [
+    {
+      "key": "-",
+      "kind": "value",
+      "value": [-9223372036854775808, -9223372036854775808, -9223372036854775807, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfe1b6ad21d6cdcf9bf505e80f0565d31313431a5f00cf548010d547072720b8"
+}
