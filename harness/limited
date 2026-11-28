@@ -32,7 +32,9 @@ memory, by SIGTERM to every process left in it, so the command seldom outlives s
 much. Otherwise nothing is added to what the command prints. The line, the
 request file, and `--limits` are stated in conformance/ProbeKit/Linux/README.md ("Builds that
 are ended"), where runner.py reads them; that file is the one statement of them (RULEBOOK R51).
-Where no scope can be made, the limits are those of ulimit and no such line is printed.
+Where no scope can be made, the limits are those of ulimit and no such line is printed; one
+line says so before the command runs (FALLBACK_LINE below). Every line of harness/limited's own
+starts with `harness/limited: `, and every one but those two says why the command was not run.
 
 `--limits` runs nothing and prints `{"cpus": <n>, "memory_max": <bytes>}`: what a command started
 here and now would get.
@@ -54,6 +56,9 @@ UNUSABLE = 2
 REQUEST = (".harness", "limited", "cpus")
 REQUEST_MAX = 16
 MEMORY_LINE = "harness/limited: the memory limit of %d bytes was reached and the kernel killed %d of the command's processes (memory.peak %s)"
+# Said before a command that is run under the limits of ulimit; every other line of this file's
+# own but MEMORY_LINE says that the command was not run.
+FALLBACK_LINE = "harness/limited: cgroup scope unavailable; falling back to ulimit"
 MAX_FD = 65536
 INSIDE = "--inside-the-scope"
 UNITS = {"": 1, "K": 1024, "M": 1024 ** 2, "G": 1024 ** 3, "T": 1024 ** 4}
@@ -154,7 +159,7 @@ def outside(command):
         os.execvp("systemd-run", ["systemd-run", "--user", "--scope", "-q", "-p", "MemoryMax=%d" % memory, "-p", "MemorySwapMax=0",
                                   "-p", "CPUQuota=%s" % quota, "-p", "TasksMax=%d" % tasks, "--",
                                   sys.executable, "-B", os.path.abspath(__file__), INSIDE, "%d" % memory] + command)
-    sys.stderr.write("harness/limited: cgroup scope unavailable; falling back to ulimit\n")
+    sys.stderr.write(FALLBACK_LINE + "\n")
     sys.stderr.flush()
     for limit, value in ((resource.RLIMIT_AS, memory), (resource.RLIMIT_NPROC, tasks)):
         hard = resource.getrlimit(limit)[1]
