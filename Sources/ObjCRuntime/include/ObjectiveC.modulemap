@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+// The headers of the Objective-C runtime as the module Apple names ObjectiveC.
+module ObjectiveC [system] {
+  umbrella "objc"
+  export *
+  module * {
+    export *
+  }
+}
