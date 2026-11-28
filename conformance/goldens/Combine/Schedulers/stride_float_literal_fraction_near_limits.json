@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/stride_float_literal_fraction_near_limits",
+  "records": [
+    {
+      "key": "magnitudes",
+      "kind": "value",
+      "value": [1000000000000000000, -1000000000000000000, 4503599627370495, -4503599627370495]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b612adb43956489a0b6f4e1a333a177d89d22d6d31b64c7c3a154fdd68776c53"
+}

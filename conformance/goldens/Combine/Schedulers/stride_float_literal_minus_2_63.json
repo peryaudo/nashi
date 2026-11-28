@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Schedulers/stride_float_literal_minus_2_63",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "magnitude",
+      "kind": "value",
+      "value": -9223372036854775808
+    },
+    {
+      "key": "is Int.min",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dea17b8194f77627c2d2022b674b9b94e9219e8aa11c8cb76c404fd29e0a2202"
+}
