@@ -1,0 +1,44 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nashi <nashi@example.invalid>
+Date: Fri, 27 Nov 2026 18:00:00 -0800
+Subject: [PATCH 19/22] Sema: use next() where next(isolation:) is absent
+
+`for await` calls AsyncIteratorProtocol.next(isolation:) where the
+runtime supports typed throws and next() elsewhere. On Apple's
+platforms the two come with the same OS, so asking for the runtime
+answers for the declaration as well. The Nashi target has its runtime
+at every deployment version and the declaration from iOS 18, as iOS
+does: a `for await` compiled for an earlier version chose
+next(isolation:) and was then refused as unavailable, where iOS
+compiles the loop with next(). Ask for the declaration too.
+
+diff --git a/lib/Sema/TypeCheckStmt.cpp b/lib/Sema/TypeCheckStmt.cpp
+index 84480f6d8d6c61652b5c3fe3751a3075a30e25fb..ba50055ccd585f12be4caee072c36d1d97b0cecb 100644
+--- a/lib/Sema/TypeCheckStmt.cpp
++++ b/lib/Sema/TypeCheckStmt.cpp
+@@ -26,6 +26,7 @@
+ #include "swift/AST/ASTVisitor.h"
+ #include "swift/AST/ASTWalker.h"
+ #include "swift/AST/Attr.h"
++#include "swift/AST/AvailabilityInference.h"
+ #include "swift/AST/ConformanceLookup.h"
+ #include "swift/AST/DiagnosticSuppression.h"
+ #include "swift/AST/DiagnosticsSema.h"
+@@ -3443,10 +3444,15 @@ FuncDecl *TypeChecker::getForEachIteratorNextFunction(
+     return nextElement;
+ 
+   // We can only call next(isolation:) if we are in an availability context
+-  // that supports typed throws.
++  // that supports typed throws, and in which next(isolation:) is itself
++  // available: a target whose runtime does not come with the OS has the first
++  // at every deployment version and the second from the version that
++  // introduced it.
+   auto availability =
+       AvailabilityContext::forLocation(loc, dc).getPlatformRange();
+-  if (availability.isContainedIn(ctx.getTypedThrowsAvailability()))
++  if (availability.isContainedIn(ctx.getTypedThrowsAvailability()) &&
++      availability.isContainedIn(
++          AvailabilityInference::availableRange(nextElement)))
+     return nextElement;
+ 
+   // Fall back to AsyncIteratorProtocol.next().

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Nashi <nashi@example.invalid>
 Date: Thu, 26 Nov 2026 12:00:00 -0800
-Subject: [PATCH 04/16] AST: give the Nashi target the availability platform of
+Subject: [PATCH 04/22] AST: give the Nashi target the availability platform of
  iOS
 
 Source written for iOS states what it needs with `@available(iOS ...)`

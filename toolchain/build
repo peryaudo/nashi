@@ -137,16 +137,28 @@ built (`stdlib_command` below holds the options, and says why each differs from 
 - the library is built with library evolution, as the host's is: a module without it is
   refused by every client that compiles for an earlier iOS version than the module was made
   for, and the triple of the target can name any;
-- what is built is the core: the modules Swift, SwiftOnoneSupport and _Builtin_float with
-  their libraries, and swiftrt.o. The overlay of the C library (Glibc) and what needs it
-  (_Concurrency, _StringProcessing, Synchronization, Distributed, Observation, the C++
-  interop modules) are not built for the target yet: their sources ask `os(Linux)`, which is
-  false there. swiftc says so for the two it imports by itself, in a warning and a remark.
+- the libraries are built for the iOS version of the pinned runtime, which a Nashi process
+  presents (`SWIFT_SDK_LINUX_NASHI_DEPLOYMENT_VERSION`): what their sources do only from a
+  version of the standard library on (`StdlibDeploymentTarget`) is held to that version, so
+  that the run-time check for it passes in a process of the target;
+- what is built is STDLIB_MODULES, each a module with its library, and swiftrt.o: the core
+  (Swift, SwiftOnoneSupport, _Builtin_float); the overlay of the C library (Glibc, with the
+  module map of glibc); the two modules swiftc imports by itself (_Concurrency, and
+  _StringProcessing with _RegexParser); and RegexBuilder, Synchronization and Observation.
+  The sources of the overlay and of Concurrency that ask `os(Linux)`, which is false for the
+  target, are told by the series that the C library is glibc all the same;
+- Concurrency runs its jobs on libdispatch, and no second one is built: the project finds
+  the libdispatch that the build script built for the host as a CMake package
+  (`dispatch_package` below) and links against it. It is a C library that loads the same
+  libBlocksRuntime.so, and its objects are no Objective-C objects;
+- not built for the target: Distributed, _Differentiation, _Volatile, the Runtime module
+  and the backtracer, the libraries of C++ interop, and the modules of the tests.
 
 The job then installs the library beside objcrt.o, in lib/swift/nashi of the build tree of
 swift: what the configuration left in its own lib/swift/nashi, and with it, in that directory
-and in its <arch> directory, the libobjc.so of the runtime under its names and
-libBlocksRuntime.so, which libswiftCore.so loads from where it lies. What an earlier job
+and in its <arch> directory, the libobjc.so of the runtime under its names, and
+libBlocksRuntime.so and libdispatch.so of the host, which the libraries of the target load
+from where they lie. What an earlier job
 installed there is removed first, but for objcrt.o. The kept copy holds lib/swift whole, so
 `swiftc -target <arch>-nashi-linux-gnu` of the copy compiles, links and runs a program with no
 further option; the job tries that with the hello-world, and the record names the directory as
@@ -158,18 +170,18 @@ The build tree of the library stays for the next job, whose ninja builds again w
 on a file that changed. Three things the library is made from are not followed so: the
 compilers (the tree is configured without the tools, so no source depends on swift-frontend or
 clang), what every shared library is linked with (objcrt.o, libobjc.so and libBlocksRuntime.so
-are flags of the link, not inputs of it), and the options of the configuration. Before it
-configures, a job therefore writes `nashi-inputs.json` (schema 1) into the tree: the command of
-the configuration, and the SHA-256 of swiftc, of the tools of STDLIB_TOOLS and of the three
-link inputs, each under its path. A job that finds a tree whose record is not the one it would
-write, or that has none, removes the tree first, which the log says, and builds the library
-whole. The record is written before the build, so a job that was cut off is continued by the
-next one when nothing of this changed.
+are flags of the link, not inputs of it; libdispatch.so is recorded with them), and the
+options of the configuration. Before it configures, a job therefore writes `nashi-inputs.json`
+(schema 1) into the tree: the command of the configuration, and the SHA-256 of swiftc, of the
+tools of STDLIB_TOOLS, of the three link inputs and of libdispatch.so, each under its path. A
+job that finds a tree whose record is not the one it would write, or that has none, removes
+the tree first, which the log says, and builds the library whole. The record is written before
+the build, so a job that was cut off is continued by the next one when nothing of this changed.
 
 The two steps (cmake, then ninja) run as the runtime build does, each for at most
 STDLIB_SECONDS. A job in which one of them fails or is stopped, which leaves a file of
-STDLIB_FILES out, or whose tree lacks libBlocksRuntime.so or the runtime's libobjc.so, ends
-with status 1 and keeps nothing.
+`stdlib_files` out, or whose tree lacks libBlocksRuntime.so, libdispatch.so, the package of
+libdispatch or the runtime's libobjc.so, ends with status 1 and keeps nothing.
 
 Starting
 --------
@@ -271,10 +283,14 @@ STDLIB_INPUTS = "nashi-inputs.json"  # in that tree: what its outputs were made 
 STDLIB_TOOLS = ("clang", "clang++", "ld.lld", "llvm-ar")  # of the build tree of LLVM: what builds the library, with swiftc
 # The Blocks runtime of a Nashi process: the one the build script builds for the host, from libdispatch.
 BLOCKS_LIBRARY = "libBlocksRuntime.so"
-# What the build of the standard library must leave in its lib/swift/nashi; {arch} and {triple} are filled in.
-STDLIB_FILES = ("Swift.swiftmodule/{triple}.swiftmodule", "SwiftOnoneSupport.swiftmodule/{triple}.swiftmodule",
-                "libswiftCore.so", "libswiftSwiftOnoneSupport.so", "{arch}/libswiftCore.so",
-                "{arch}/libswiftSwiftOnoneSupport.so", "{arch}/swiftrt.o")
+# The libdispatch of a Nashi process, on which Concurrency runs its jobs: the host's as well, a C library.
+DISPATCH_LIBRARY = "libdispatch.so"
+# The modules of the standard library of the target, each with the library of its name: the core,
+# the overlay of the C library, and what a Swift program imports by itself or by name.
+STDLIB_MODULES = ("Swift", "SwiftOnoneSupport", "_Builtin_float", "Glibc", "_Concurrency", "_StringProcessing",
+                  "_RegexParser", "RegexBuilder", "Synchronization", "Observation")
+# What the build of the standard library must leave in its lib/swift/nashi beside them; {arch} is filled in.
+STDLIB_FILES = ("{arch}/swiftrt.o", "{arch}/glibc.modulemap", "{arch}/SwiftGlibc.h")
 # What a path may not hold that is passed to CMake inside a list or a line of flags.
 UNPASSABLE = re.compile(r"[\s;\"'$\\]")
 # The runtime's library as a link by clang names it: by its file, which no relocatable link takes.
@@ -305,7 +321,7 @@ COMPILER_PATH_VARIABLES = ("CPATH", "C_INCLUDE_PATH", "LIBRARY_PATH")  # read by
 ARCHITECTURES = ("aarch64", "x86_64")
 GIB = 1 << 30
 # What a finished build tree takes: 7.4 GiB measured, two kept copies of the compilers of
-# 0.8 GiB each (toolchain/README.md), and 0.2 GiB for the standard library of the target (its
+# 0.8 GiB each (toolchain/README.md), and 0.4 GiB for the standard library of the target (its
 # build tree, and the library in the tree of swift and in both copies), rounded up.
 TREE_BYTES = 10 * GIB
 FREE_FRACTION = 10  # percent of the file system that stays available (PROMPT.md §4.5)
@@ -812,13 +828,36 @@ def nashi_triple(arch):
 
 
 def stdlib_files(arch):
-    """What the build of the standard library of the target leaves, below lib/swift/nashi."""
-    return [name.format(arch=arch, triple=nashi_triple(arch)) for name in STDLIB_FILES]
+    """What the build of the standard library of the target leaves, below lib/swift/nashi: the
+    module and the library of every name of STDLIB_MODULES, the library also in the directory
+    of the architecture, and the files of STDLIB_FILES.
+    """
+    files = []
+    for module in STDLIB_MODULES:
+        library = "libswift%s.so" % ("Core" if module == "Swift" else module)  # the library of the module Swift is the core
+        files += ["%s.swiftmodule/%s.swiftmodule" % (module, nashi_triple(arch)), library, "%s/%s" % (arch, library)]
+    return files + [name.format(arch=arch) for name in STDLIB_FILES]
 
 
 def library_files(arch):
     """What the job puts beside the standard library of the target, below lib/swift/nashi."""
-    return [os.path.join(where, name) for where in ("", arch) for name in (RUNTIME_LIBRARY, BLOCKS_LIBRARY)]
+    return [os.path.join(where, name) for where in ("", arch) for name in (RUNTIME_LIBRARY, BLOCKS_LIBRARY, DISPATCH_LIBRARY)]
+
+
+def host_library(build, name):
+    """A library the build script left beside the standard library of the host."""
+    swift = os.path.dirname(os.path.dirname(compiler_path(build)))
+    return os.path.join(swift, "lib", "swift", "linux", platform.machine(), name)
+
+
+def dispatch_package(build):
+    """Where the libdispatch that the build script built for the host states itself as a CMake
+    package, `dispatchConfig.cmake`: the project then links what is built here against that
+    library and builds none of its own.
+    """
+    swift = os.path.dirname(os.path.dirname(compiler_path(build)))
+    name = "libdispatch-linux-%s" % platform.machine()
+    return os.path.join(swift, name + "-prefix", "src", name + "-build", "cmake", "modules")
 
 
 def stdlib_tree(build):
@@ -839,7 +878,7 @@ def stdlib_command(root, build, version):
                      "-fobjc-runtime=ios-" + version,
                      "-DSWIFT_RUNTIME_OS_VERSION_MAJOR=" + major, "-DSWIFT_RUNTIME_OS_VERSION_MINOR=" + minor]
     link_flags = [os.path.join(runtime, "lib", "objcrt.o"), os.path.join(runtime, "lib", RUNTIME_LIBRARY),
-                  os.path.join(swift, "lib", "swift", "linux", arch, BLOCKS_LIBRARY), "-Wl,-z,nostart-stop-gc"]
+                  host_library(build, BLOCKS_LIBRARY), "-Wl,-z,nostart-stop-gc"]
     options = [
         # The project, as the build script configures it for the host.
         ("CMAKE_BUILD_TYPE", "Release"), ("CMAKE_C_COMPILER", shutil.which("clang")), ("CMAKE_CXX_COMPILER", shutil.which("clang++")),
@@ -862,15 +901,25 @@ def stdlib_command(root, build, version):
         ("SWIFT_STDLIB_ENABLE_UNICODE_DATA", "TRUE"), ("SWIFT_STDLIB_OS_VERSIONING", "TRUE"),
         ("SWIFT_STDLIB_SUPPORT_BACK_DEPLOYMENT", "TRUE"), ("SWIFT_STDLIB_OVERRIDABLE_RETAIN_RELEASE", "TRUE"),
         # The target: its triple and platform directory, interop, the runtime it is compiled and linked for.
-        ("SWIFT_SDK_LINUX_IS_NASHI", "TRUE"), ("SWIFT_STDLIB_ENABLE_OBJC_INTEROP", "TRUE"),
+        ("SWIFT_SDK_LINUX_IS_NASHI", "TRUE"), ("SWIFT_SDK_LINUX_NASHI_DEPLOYMENT_VERSION", version),
+        ("SWIFT_STDLIB_ENABLE_OBJC_INTEROP", "TRUE"),
         ("SWIFT_STDLIB_EXTRA_C_COMPILE_FLAGS", ";".join(compile_flags)),
         ("CMAKE_SHARED_LINKER_FLAGS", " ".join(link_flags)), ("SWIFT_USE_LINKER", "lld"),
-        # Not built for the target yet: the overlay of the C library, whose sources ask os(Linux), and
-        # what imports it; the libraries of C++ interop; a backtracer, which is a program of its own.
-        ("SWIFT_BUILD_DYNAMIC_SDK_OVERLAY", "FALSE"), ("SWIFT_BUILD_STATIC_SDK_OVERLAY", "FALSE"),
-        ("SWIFT_STDLIB_BUILD_ONLY_CORE_MODULES", "TRUE"), ("SWIFT_ENABLE_EXPERIMENTAL_CONCURRENCY", "FALSE"),
-        ("SWIFT_ENABLE_EXPERIMENTAL_STRING_PROCESSING", "FALSE"), ("SWIFT_ENABLE_EXPERIMENTAL_CXX_INTEROP", "FALSE"),
+        # Beside the core: the overlay of the C library, and the modules a Swift program gets without
+        # asking or asks for by name. Concurrency runs its jobs on the libdispatch that the build script
+        # built for the host, which is found as a CMake package so that none is built here.
+        ("SWIFT_BUILD_DYNAMIC_SDK_OVERLAY", "TRUE"), ("SWIFT_BUILD_STATIC_SDK_OVERLAY", "FALSE"),
+        ("SWIFT_STDLIB_BUILD_ONLY_CORE_MODULES", "FALSE"), ("SWIFT_ENABLE_EXPERIMENTAL_CONCURRENCY", "TRUE"),
+        ("SWIFT_CONCURRENCY_GLOBAL_EXECUTOR", "dispatch"), ("dispatch_DIR", dispatch_package(build)),
+        ("SWIFT_ENABLE_EXPERIMENTAL_STRING_PROCESSING", "TRUE"),
+        ("SWIFT_PATH_TO_STRING_PROCESSING_SOURCE", os.path.join(root, "swift-experimental-string-processing")),
+        ("SWIFT_ENABLE_SYNCHRONIZATION", "TRUE"), ("SWIFT_ENABLE_EXPERIMENTAL_OBSERVATION", "TRUE"),
+        # Not built for the target: the modules of the tests, the libraries of C++ interop, a
+        # backtracer (a program of its own), and the modules no part of Nashi asks for.
+        ("SWIFT_BUILD_TEST_SUPPORT_MODULES", "FALSE"), ("SWIFT_ENABLE_EXPERIMENTAL_CXX_INTEROP", "FALSE"),
         ("SWIFT_ENABLE_BACKTRACING", "FALSE"), ("SWIFT_ENABLE_RUNTIME_MODULE", "FALSE"),
+        ("SWIFT_ENABLE_EXPERIMENTAL_DISTRIBUTED", "FALSE"), ("SWIFT_ENABLE_EXPERIMENTAL_DIFFERENTIABLE_PROGRAMMING", "FALSE"),
+        ("SWIFT_ENABLE_VOLATILE", "FALSE"), ("SWIFT_SHOULD_BUILD_EMBEDDED_STDLIB", "FALSE"),
     ]
     return ([shutil.which("cmake"), "-G", "Ninja", "-S", copy_path(root, "swift"), "-B", stdlib_tree(build)]
             + ["-D%s=%s" % option for option in options])
@@ -1144,15 +1193,17 @@ class Job:
         arch = platform.machine()
         swift = os.path.dirname(os.path.dirname(compiler_path(self.build)))
         runtime, tree = os.path.join(self.build, RUNTIME_NAME, "lib"), stdlib_tree(self.build)
-        blocks = os.path.join(swift, "lib", "swift", "linux", arch, BLOCKS_LIBRARY)
+        blocks, dispatch = host_library(self.build, BLOCKS_LIBRARY), host_library(self.build, DISPATCH_LIBRARY)
+        package = os.path.join(dispatch_package(self.build), "dispatchConfig.cmake")
         libraries = {name: os.path.join(runtime, name) for name in sorted(os.listdir(runtime)) if name.startswith(RUNTIME_LIBRARY)}
         if RUNTIME_LIBRARY not in libraries or not os.path.isfile(libraries[RUNTIME_LIBRARY]):
             return "%s ended with status 0 but left no %s in %s" % (self.objc4, RUNTIME_LIBRARY, runtime)
-        if not stat.S_ISREG(kind(blocks) or 0):
-            return "the build ended with status 0 but left no %s" % blocks
+        for path in (blocks, dispatch, package):
+            if not stat.S_ISREG(kind(path) or 0):
+                return "the build ended with status 0 but left no %s" % path
         self.retire(tree)
         self.renew(tree, stdlib_inputs(self.root, self.build, self.version,
-                                       [os.path.join(runtime, "objcrt.o"), blocks] + list(libraries.values())))
+                                       [os.path.join(runtime, "objcrt.o"), blocks, dispatch] + list(libraries.values())))
         env = dict(limited_environment(self.jobs), PYTHONDONTWRITEBYTECODE="1")  # nothing is written into the copy
         for command, doing in ((stdlib_command(self.root, self.build, self.version), "configured"),
                                (stdlib_build_command(self.build, self.jobs), "built")):
@@ -1183,6 +1234,7 @@ class Job:
                 for name, path in libraries.items():
                     shutil.copy2(path, os.path.join(directory, name), follow_symlinks=False)
                 shutil.copy2(blocks, os.path.join(directory, BLOCKS_LIBRARY))
+                shutil.copy2(dispatch, os.path.join(directory, DISPATCH_LIBRARY))
         except shutil.Error as error:
             raise Cannot("cannot install the standard library of the target in %s: %s (%d files in all)"
                          % (home, error.args[0][0][2], len(error.args[0])))

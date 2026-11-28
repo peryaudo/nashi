@@ -1,0 +1,11 @@
+mutex: 36000 36001
+atomic: 8000 (exchanged: true, original: 8000) 1
+atomic flag: (oldValue: false, newValue: true) true
+observed: 0
+after another property: []
+after two changes: ["first"] 8
+tracked again: ["first", "second"] other property
+builder: 43 nashi overlays
+builder: 8 linux nothing
+builder: no match for 7-darwin
+reference: is ["22", "333"]

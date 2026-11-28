@@ -1,0 +1,35 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nashi <nashi@example.invalid>
+Date: Fri, 27 Nov 2026 18:00:00 -0800
+Subject: [PATCH 18/22] Driver: give clang the Nashi triple without a version
+
+The OS version of a Nashi triple is the iOS version the sources deploy
+to (aarch64-nashi-linux17.0-gnu: iOS 17.0). The driver handed the
+triple to the clang that links as it was written, and clang looks the C
+library and the compiler's own objects up by the triple: for a Linux
+triple with an OS version it finds no crtbeginS.o and no libgcc, so a
+program for an earlier iOS version had to be compiled and linked in two
+steps. No part of an image depends on that version. Link for the triple
+without it, with the architecture as it was written.
+
+diff --git a/lib/Driver/UnixToolChains.cpp b/lib/Driver/UnixToolChains.cpp
+index 642b68dcff426f8e68a6be30f41e6b4ea022d5c4..ba4858ec9ac1020fdf12b50bb5155eff5b7581fc 100644
+--- a/lib/Driver/UnixToolChains.cpp
++++ b/lib/Driver/UnixToolChains.cpp
+@@ -339,8 +339,15 @@ toolchains::GenericUnix::constructInvocation(const DynamicLinkJobAction &job,
+   }
+ 
+   // Explicitly pass the target to the linker
++  llvm::Triple linkTriple = getTriple();
++  if (tripleIsNashi(linkTriple)) {
++    // The OS version of a Nashi triple is the iOS version the sources deploy
++    // to and no part of what an image is linked against; clang finds the C
++    // library of a Linux triple that carries one nowhere.
++    linkTriple.setOSName(llvm::Triple::getOSTypeName(linkTriple.getOS()));
++  }
+   Arguments.push_back(
+-      context.Args.MakeArgString("--target=" + getTriple().str()));
++      context.Args.MakeArgString("--target=" + linkTriple.str()));
+ 
+   if (tripleIsNashi(getTriple())) {
+     // This link line is complete: a configuration file of clang for the

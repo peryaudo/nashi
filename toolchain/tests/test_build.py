@@ -140,6 +140,17 @@ if plan.get("blocks", "good") != "none":
     os.makedirs(os.path.dirname(blocks), exist_ok=True)
     with open(blocks, "w") as f:
         f.write("blocks %s\n" % plan.get("mark-blocks", plan.get("mark", "")))
+# libdispatch, built for the host beside it, and where its build states it as a CMake package.
+name = "libdispatch-linux-" + os.uname().machine
+for kind, path, text in (("dispatch", os.path.join(os.path.dirname(blocks), "libdispatch.so"), "dispatch %s\n"),
+                         ("dispatch-package", os.path.join(home, name + "-prefix", "src", name + "-build", "cmake", "modules",
+                                                           "dispatchConfig.cmake"), "# the package of libdispatch %s\n")):
+    if os.path.lexists(path):
+        os.unlink(path)
+    if plan.get(kind, "good") != "none":
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w") as f:
+            f.write(text % plan.get("mark-" + kind, plan.get("mark", "")))
 # LLVM as upstream leaves it: clang and lld are each one file under several names.
 llvm = os.path.join(tree, "llvm-linux-" + os.uname().machine)
 os.makedirs(os.path.join(llvm, "bin"), exist_ok=True)
@@ -257,8 +268,12 @@ if kind == "stops-the-job":
     os.kill(job, signal.SIGTERM)
 home = os.path.join(argv[argv.index("-C") + 1], "lib", "swift", "nashi")
 arch, triple = os.uname().machine, os.uname().machine + "-nashi-linux-gnu"
-files = ["Swift.swiftmodule/%s.swiftmodule" % triple, "SwiftOnoneSupport.swiftmodule/%s.swiftmodule" % triple, "libswiftCore.so",
-         "libswiftSwiftOnoneSupport.so", arch + "/libswiftCore.so", arch + "/libswiftSwiftOnoneSupport.so", arch + "/swiftrt.o"]
+files = []
+for module in ("Swift", "SwiftOnoneSupport", "_Builtin_float", "Glibc", "_Concurrency", "_StringProcessing", "_RegexParser",
+               "RegexBuilder", "Synchronization", "Observation"):
+    library = "libswift%s.so" % ("Core" if module == "Swift" else module)
+    files += ["%s.swiftmodule/%s.swiftmodule" % (module, triple), library, arch + "/" + library]
+files += [arch + "/swiftrt.o", arch + "/glibc.modulemap", arch + "/SwiftGlibc.h"]
 files += plan.get("stdlib-more", [])
 for index, file in enumerate(files):
     path = os.path.join(home, file)
@@ -331,6 +346,9 @@ def load_tool():
 
 
 TOOL_MODULE = load_tool()
+# The modules of the standard library of the target, stated here and held against the tool.
+MODULES = ("Swift", "SwiftOnoneSupport", "_Builtin_float", "Glibc", "_Concurrency", "_StringProcessing", "_RegexParser",
+           "RegexBuilder", "Synchronization", "Observation")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import test_objc4  # noqa: E402
 import test_objc_metadata  # noqa: E402
@@ -1898,11 +1916,12 @@ class Patches(Case):
                                  # The standard library of the target, with the libraries it loads beside it,
                                  # and the Blocks runtime where the build script left it for the host.
                                  **{"lib/swift/nashi/" + name: "file" for name in self.stdlib_names()},
-                                 "lib/swift/nashi/Swift.swiftmodule": "directory",
-                                 "lib/swift/nashi/SwiftOnoneSupport.swiftmodule": "directory",
+                                 **{"lib/swift/nashi/%s.swiftmodule" % module: "directory" for module in MODULES},
                                  "lib/swift/nashi/libobjc.so": "file", "lib/swift/nashi/%s/libobjc.so" % machine: "file",
                                  "lib/swift/linux": "directory", "lib/swift/linux/" + machine: "directory",
-                                 "lib/swift/linux/%s/libBlocksRuntime.so" % machine: "file"})
+                                 "lib/swift/linux/%s/libBlocksRuntime.so" % machine: "file",
+                                 "lib/swift/linux/%s/libdispatch.so" % machine: "file",
+                                 })
         self.assertTrue(os.access(os.path.join(copy, "bin", "swift-frontend"), os.X_OK))
         self.assertTrue(os.path.islink(os.path.join(tree, "lib", "swift", "clang")))
         # A later job changes the tree, and what its links point to, and the copy is as it was.
@@ -1958,7 +1977,30 @@ class Patches(Case):
         """The files a job installs below lib/swift/nashi beside objcrt.o, but for the links."""
         machine = platform.machine()
         return (TOOL_MODULE.stdlib_files(machine) + ["libobjc.so.A", machine + "/libobjc.so.A"]
-                + ["libBlocksRuntime.so", machine + "/libBlocksRuntime.so"])
+                + ["libBlocksRuntime.so", machine + "/libBlocksRuntime.so", "libdispatch.so", machine + "/libdispatch.so"])
+
+    def host_library(self, name):
+        machine = platform.machine()
+        return os.path.join(self.build, "nashi", "swift-linux-" + machine, "lib", "swift", "linux", machine, name)
+
+    def dispatch_package(self):
+        name = "libdispatch-linux-" + platform.machine()
+        return os.path.join(self.build, "nashi", "swift-linux-" + platform.machine(), name + "-prefix", "src", name + "-build",
+                            "cmake", "modules")
+
+    def test_the_files_of_the_standard_library_are_a_module_and_a_library_for_every_name_and_the_c_library_s_module_map(self):
+        machine = platform.machine()
+        triple = machine + "-nashi-linux-gnu"
+        expected = []
+        for module in MODULES:
+            library = "libswift%s.so" % ("Core" if module == "Swift" else module)
+            expected += ["%s.swiftmodule/%s.swiftmodule" % (module, triple), library, "%s/%s" % (machine, library)]
+        expected += [machine + "/swiftrt.o", machine + "/glibc.modulemap", machine + "/SwiftGlibc.h"]
+        self.assertEqual(sorted(TOOL_MODULE.stdlib_files(machine)), sorted(expected))
+        self.assertEqual(len(set(expected)), 33)
+        self.assertEqual(sorted(TOOL_MODULE.library_files(machine)),
+                         sorted(where + name for where in ("", machine + "/")
+                                for name in ("libobjc.so", "libBlocksRuntime.so", "libdispatch.so")))
 
     def tree_stdlib(self):
         return os.path.join(self.build, "nashi", "swift-linux-" + platform.machine(), "lib", "swift", "nashi")
@@ -1975,6 +2017,22 @@ class Patches(Case):
         runtime, version = os.path.join(self.build, "nashi-objc4"), TOOL_MODULE.ios_version()
         for name, value in (
                 ("SWIFT_SDK_LINUX_IS_NASHI", "TRUE"), ("SWIFT_STDLIB_ENABLE_OBJC_INTEROP", "TRUE"), ("SWIFT_SDKS", "LINUX"),
+                # The libraries are built for the iOS version a process of the target presents.
+                ("SWIFT_SDK_LINUX_NASHI_DEPLOYMENT_VERSION", version),
+                # Beside the core: the overlay of the C library, the two modules swiftc imports by itself, and
+                # Synchronization and Observation; Concurrency on the libdispatch of the host, found as a package.
+                ("SWIFT_BUILD_DYNAMIC_SDK_OVERLAY", "TRUE"), ("SWIFT_BUILD_STATIC_SDK_OVERLAY", "FALSE"),
+                ("SWIFT_STDLIB_BUILD_ONLY_CORE_MODULES", "FALSE"), ("SWIFT_ENABLE_EXPERIMENTAL_CONCURRENCY", "TRUE"),
+                ("SWIFT_CONCURRENCY_GLOBAL_EXECUTOR", "dispatch"), ("dispatch_DIR", self.dispatch_package()),
+                ("SWIFT_ENABLE_DISPATCH", "TRUE"),
+                ("SWIFT_ENABLE_EXPERIMENTAL_STRING_PROCESSING", "TRUE"),
+                ("SWIFT_PATH_TO_STRING_PROCESSING_SOURCE", os.path.join(self.root, "swift-experimental-string-processing")),
+                ("SWIFT_ENABLE_SYNCHRONIZATION", "TRUE"), ("SWIFT_ENABLE_EXPERIMENTAL_OBSERVATION", "TRUE"),
+                # Not built for the target.
+                ("SWIFT_BUILD_TEST_SUPPORT_MODULES", "FALSE"), ("SWIFT_ENABLE_EXPERIMENTAL_CXX_INTEROP", "FALSE"),
+                ("SWIFT_ENABLE_EXPERIMENTAL_DISTRIBUTED", "FALSE"), ("SWIFT_ENABLE_EXPERIMENTAL_DIFFERENTIABLE_PROGRAMMING", "FALSE"),
+                ("SWIFT_ENABLE_VOLATILE", "FALSE"), ("SWIFT_ENABLE_RUNTIME_MODULE", "FALSE"), ("SWIFT_ENABLE_BACKTRACING", "FALSE"),
+                ("SWIFT_SHOULD_BUILD_EMBEDDED_STDLIB", "FALSE"),
                 ("SWIFT_HOST_VARIANT_ARCH", machine), ("SWIFT_INCLUDE_TOOLS", "FALSE"), ("SWIFT_BUILD_DYNAMIC_STDLIB", "TRUE"),
                 ("SWIFT_STDLIB_ASSERTIONS", "FALSE"), ("SWIFT_STDLIB_BUILD_TYPE", "Release"), ("SWIFT_USE_LINKER", "lld"),
                 ("SWIFT_NATIVE_SWIFT_TOOLS_PATH", os.path.join(swift, "bin")),
@@ -2007,6 +2065,7 @@ class Patches(Case):
                 self.assertEqual(os.path.islink(os.path.join(directory, "libobjc.so")), home == self.tree_stdlib())
                 self.assertEqual(self.read(directory, "libobjc.so"), "libobjc a\n")
                 self.assertEqual(self.read(directory, "libBlocksRuntime.so"), "blocks a\n")
+                self.assertEqual(self.read(directory, "libdispatch.so"), "dispatch a\n")
             self.assertEqual(self.read(home, machine, "objcrt.o"), "objcrt a\n")
         self.assertEqual(TOOL_MODULE.good_stdlib(self.build), (self.kept(1), machine + "-nashi-linux-gnu"))
 
@@ -2051,6 +2110,9 @@ class Patches(Case):
                  ({"stdlib": "ninja-fails"}, "the standard library of the target was not built: %s ended with status 1" % ninja, 2),
                  ({"blocks": "none"}, "the build ended with status 0 but left no %s"
                   % os.path.join(swift, "lib", "swift", "linux", machine, "libBlocksRuntime.so"), 0),
+                 ({"dispatch": "none"}, "the build ended with status 0 but left no %s" % self.host_library("libdispatch.so"), 0),
+                 ({"dispatch-package": "none"}, "the build ended with status 0 but left no %s"
+                  % os.path.join(self.dispatch_package(), "dispatchConfig.cmake"), 0),
                  ({"libobjc": "none"}, "%s ended with status 0 but left no libobjc.so in %s"
                   % (self.objc4, os.path.join(self.build, "nashi-objc4", "lib")), 0)]
         plans += [({"stdlib": "lacks-%d" % index}, left % os.path.join(built, name), 2) for index, name in enumerate(files)]
@@ -2183,7 +2245,8 @@ class Patches(Case):
                     os.path.join(llvm, "ld.lld"): "#!/bin/sh\n# lld a\n", os.path.join(llvm, "llvm-ar"): None,
                     os.path.join(runtime, "objcrt.o"): "objcrt a\n", os.path.join(runtime, "libobjc.so"): "libobjc a\n",
                     os.path.join(runtime, "libobjc.so.A"): "libobjc a\n",
-                    os.path.join(swift, "lib", "swift", "linux", machine, "libBlocksRuntime.so"): "blocks a\n"}
+                    os.path.join(swift, "lib", "swift", "linux", machine, "libBlocksRuntime.so"): "blocks a\n",
+                    os.path.join(swift, "lib", "swift", "linux", machine, "libdispatch.so"): "dispatch a\n"}
         self.assertEqual(sorted(record["files"]), sorted(contents))
         for path, content in contents.items():
             with self.subTest(path=path):
@@ -2221,7 +2284,7 @@ class Patches(Case):
                   ("lld", [os.path.join(llvm, "ld.lld")]),
                   ("objcrt", [os.path.join(runtime, "objcrt.o")]),
                   ("libobjc", [os.path.join(runtime, "libobjc.so"), os.path.join(runtime, "libobjc.so.A")]),
-                  ("blocks", [blocks]))
+                  ("blocks", [blocks]), ("dispatch", [self.host_library("libdispatch.so")]))
         marks = {"mark-" + name: "a" for name, changed in inputs}  # every other input stays as the first job left it
         for name, changed in inputs:
             with self.subTest(changed=name):
@@ -2301,7 +2364,8 @@ class Patches(Case):
             self.assertIn("before it built the standard library of the target", str(raised.exception))
         with open(path, "w") as f:
             json.dump(record, f)
-        for name in TOOL_MODULE.stdlib_files(machine) + ["libobjc.so", machine + "/libBlocksRuntime.so"]:
+        for name in TOOL_MODULE.stdlib_files(machine) + ["libobjc.so", machine + "/libBlocksRuntime.so", "libdispatch.so",
+                                                         machine + "/libdispatch.so"]:
             with self.subTest(name=name):
                 target = os.path.join(self.stdlib_of(1), name)
                 os.rename(target, target + ".away")
@@ -2323,8 +2387,9 @@ class Patches(Case):
         first = os.path.dirname(os.path.dirname(self.kept(1)))
         self.assertEqual((self.read(tree, place), self.read(first, place)), ("objcrt a\n", "objcrt a\n"))
         self.assertEqual(sorted(os.listdir(os.path.dirname(os.path.join(tree, place)))),
-                         ["libBlocksRuntime.so", "libobjc.so", "libobjc.so.A", "libswiftCore.so", "libswiftSwiftOnoneSupport.so",
-                          "objcrt.o", "swiftrt.o"])
+                         sorted(["libBlocksRuntime.so", "libdispatch.so", "libobjc.so", "libobjc.so.A", "objcrt.o", "swiftrt.o",
+                                 "glibc.modulemap", "SwiftGlibc.h"]
+                                + ["libswift%s.so" % ("Core" if module == "Swift" else module) for module in MODULES]))
         # A compiler that fails its hello-world gets no runtime, and the copy keeps the object it had.
         self.assertEqual(self.run_to_end(mark="b", swiftc="wrong")[0], 1)
         self.assertEqual(len(self.calls("runtime-calls.jsonl")), 1)

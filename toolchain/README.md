@@ -11,12 +11,13 @@ tree of the fork are never in git and never inside a worktree. They lie in `$NAS
 | `PINS.json` | Every source repository of that release, with URL, tag and commit. |
 | `fetch` | Checks the pinned repositories out, and verifies a checkout. |
 | `patches/<repository>/` | The patch series of the fork: `git format-patch` files, applied in order by `build`. |
-| `build` | Applies the series to a copy of the checkout and builds swiftc and the standard library from it, as a background job; installs `objcrt.o` and sets clang up for the target; keeps the compilers of the last job that ended with status 0. |
+| `build` | Applies the series to a copy of the checkout and builds swiftc and the standard library from it, as a background job; installs `objcrt.o`, sets clang up for the target and builds the standard library of the target; keeps the compilers of the last job that ended with status 0. |
 | `tests/test_fetch.py` | Tests of `fetch` and `PINS.json`; `make check` runs them. |
-| `tests/test_build.py` | Tests of `build`, with stand-ins for the compiler build and the runtime build; `make check` runs them, and through this file the three below. |
+| `tests/test_build.py` | Tests of `build`, with stand-ins for the compiler build, the runtime build and the build of the target's library; `make check` runs them, and through this file the four below. |
 | `tests/test_target.py` | Tests of the target, with the compiler that `build` kept of the last good build; sources for them in `tests/target/`. |
 | `tests/test_objc4.py` | Tests of the Objective-C runtime of `ThirdParty/objc4`, built with the clang of the build tree; sources in `tests/objc4/`. |
 | `tests/test_objc_metadata.py` | Tests of the Objective-C metadata swiftc and clang emit for the target and of how an image registers it, with the compilers `build` kept; sources in `tests/objc_metadata/`. |
+| `tests/test_stdlib.py` | Tests of the standard library of the target, with the compilers `build` kept and the triple alone: programs that are compiled, linked and run; sources in `tests/stdlib/`. |
 
 ## The pins
 
@@ -97,6 +98,18 @@ component (`linux17`). Write the version with its minor component (`linux17.0`).
 | 0008 | The driver links `objcrt.o` into every executable and shared library, from `<resource-dir>/nashi/<arch>/` beside `swiftrt.o`, with `-lobjc` behind the inputs, unless `-nostartfiles` is given, and always passes `-z nostart-stop-gc` to the linker. |
 | 0009 | The driver passes `--no-default-config` to the clang that links: its link line is complete, and clang's configuration file for the target (below) would add `objcrt.o` a second time. |
 | 0010 | The target is the triples above and no other: the architecture and the environment are compared as they are written, because clang finds the configuration file of the target by the triple as it is written. |
+| 0011 | The driver compiles for the target with Objective-C interop on, as the frontend does by patch 0003. |
+| 0012 | `#available` compiles to the check of the platform iOS. |
+| 0013 | The Objective-C interop of the Swift runtime builds for ELF and glibc, and takes the bit of the stable ABI for a Swift class. |
+| 0014 | The runtime states the iOS version a process presents, the pinned one, and answers the availability check from it. |
+| 0015 | Declarations of the few types of Foundation and CoreFoundation that the runtime names (`stdlib/include/nashi`). |
+| 0016 | CMake options that make the Linux SDK of the standard library's build the target: the triple and the platform directory. |
+| 0017 | swiftc is its own driver: it hands its command line to no `swift-driver` beside it, which would know none of 0008 to 0011 and 0018, and does not warn at every call that there is none. |
+| 0018 | The driver hands the clang that links the triple without its OS version, with the architecture as it was written: the version is the iOS version the sources deploy to, and clang finds no C library for a Linux triple that carries one. |
+| 0019 | `for await` takes `next()` where `next(isolation:)` is not available as a declaration: on the target the runtime that supports it is there at every deployment version (below) and the declaration from iOS 18. |
+| 0020 | The overlay of the C library takes the branches of Linux on the target: its sources ask `os(Linux)`, which is false there, for what glibc on Linux declares in its own way. |
+| 0021 | Concurrency runs on the libdispatch of Linux on the target: the executors of Linux, no vouchers, and the headers of libdispatch read without `TARGET_OS_MAC`, which the Objective-C runtime of the target sets. |
+| 0022 | A CMake option names the iOS version the libraries of the target are built for, and `StdlibDeploymentTarget` is held to it. |
 
 Every other triple keeps what it had, among them `<arch>-unknown-linux-gnu`,
 `<arch>-unknown-linux17.0-gnu`, `<arch>-nashi-linux-musl` and `<arch>-nashi-linux-android`,
@@ -147,20 +160,15 @@ needs iOS 13 on x86_64); Nashi ships its own runtimes, so on the target they are
 every deployment version. At the default version the two differ only for features of a Swift
 runtime newer than the one iOS 26.2 ships, for which iOS asks a guard and the target does not.
 
-Not part of the target yet, and left to the backlog items that follow: a standard library built
-for it (of the target, `lib/swift/nashi` holds `objcrt.o` alone, so a source that needs the standard
-library does not compile for the target yet), a Swift runtime (`swiftrt.o`, `libswiftCore.so`) and
-the Objective-C runtime's library in the resource directory, so that a link needs no `-L`, and
-`canImport(UIKit)` (true once a module of that name is on the search path). Of availability, what is
-tested is the compile-time half. With the platform the compiler also emits a reference to a
-declaration of another module that is introduced after the deployment version as a weak one
-(`extern_weak`), as on iOS; no test covers that, and whether the ELF linker and loader treat
-such a symbol as the availability model needs is open until something links. The run-time answer of `#available(iOS n, *)` for a version above
-the deployment version comes from the standard library (`_stdlib_isOSVersionAtLeast`), which must
-answer for the iOS version Nashi presents when it is built for the target; so must the versions
-that the standard library's own declarations are introduced at. Availability attributes of
-imported C and Objective-C declarations go through the same platform, and are not tested until
-there is a standard library to import them with.
+Not part of the target yet, and left to the backlog items that follow: `canImport(UIKit)` (true
+once a module of that name is on the search path), and Foundation. With the availability
+platform the compiler also emits a reference to a declaration of another module that is
+introduced after the deployment version as a weak one (`extern_weak`), as on iOS; no test covers
+that, and whether the ELF linker and loader treat such a symbol as the availability model needs
+is open until a module of Nashi declares one. Availability attributes of imported C and
+Objective-C declarations go through the same platform, and are not tested until there are
+headers that carry them. The standard library of the target, and the run-time answer of
+`#available`, are "The standard library of the target" below.
 
 `tests/test_target.py` holds the target to this with the compiler that `build` kept of the last
 job that ended with status 0 ("While a job runs" below): the
@@ -168,8 +176,10 @@ conditions of both triples and of the triples that must not change, the platform
 availability diagnostics (below), an ELF
 object file for each architecture, and the `os(iOS)` part of acceptance test 4
 (`acceptance/4-ios-conditions/OSCondition.swift`), which passes the type checker for the target
-and stops at its `#error` for plain Linux. Until the target has a standard library the test
-compiles a module named `Swift` from `tests/target/MinimalStdlib.swift` for that. The tests fail,
+and stops at its `#error` for plain Linux. These tests are of the compiler alone and of both
+architectures, and the library of the target is built for the machine's: they compile a module
+named `Swift` from `tests/target/MinimalStdlib.swift` and turn off the two modules swiftc
+imports by itself, which that stand-in does not have. The tests fail,
 and so does `make check`, unless `build/nashi-built.json` says that the compiler it names was built
 from the pinned commit and from a series that begins with every patch of this tree: after a
 change to `patches/`, and on a machine without a build, run `toolchain/build` to its exit line
@@ -274,6 +284,90 @@ link by clang for the target refused by both linkers, and links a program from a
 object made with `--no-default-config`. The test fails, and says to run `toolchain/build`, on a record that names
 no clang.
 
+### The standard library of the target
+
+A job of `build` builds the standard library for `<arch>-nashi-linux-gnu` after the compiler and
+the Objective-C runtime, with the compilers it has just built, in `build/nashi-stdlib`, and
+keeps it with the compiler in `lib/swift/nashi` (the docstring of `build`, "The standard library
+of the target", states the configuration option by option). `swiftc -target
+<arch>-nashi-linux-gnu` of the kept copy then compiles, links and runs a program with no other
+option, and says nothing while it does. What the library holds:
+
+| Module | Library | |
+| --- | --- | --- |
+| `Swift`, `SwiftOnoneSupport`, `_Builtin_float` | `libswiftCore.so`, `libswiftSwiftOnoneSupport.so`, `libswift_Builtin_float.so` | The core, with Objective-C interop against `libobjc.so` beside it. |
+| `Glibc` | `libswiftGlibc.so` | The overlay of the C library, with `glibc.modulemap` and `SwiftGlibc.h` in the directory of the architecture. It declares for the target what it declares for Linux (patch 0020). |
+| `_Concurrency` | `libswift_Concurrency.so` | Imported by swiftc itself. Runs its jobs on `libdispatch.so` beside it, each inside an autorelease pool (patch 0021). |
+| `_StringProcessing`, `_RegexParser` | `libswift_StringProcessing.so`, `libswift_RegexParser.so` | Imported by swiftc itself: regex literals. |
+| `RegexBuilder`, `Synchronization`, `Observation` | `libswiftRegexBuilder.so`, `libswiftSynchronization.so`, `libswiftObservation.so` | Imported by name. |
+
+Every library is linked with `objcrt.o`, by lld, and loads what it needs from where it lies
+(`$ORIGIN`): `libobjc.so`, and `libBlocksRuntime.so` and `libdispatch.so`, which are the files
+the build script built for the host, copied. libdispatch is a C library whose objects are no
+Objective-C objects, and the Blocks runtime is the one of the Objective-C runtime
+(`ThirdParty/objc4/elf/README.md`), so a process holds one of each. The build of the target's
+library builds no libdispatch of its own: it finds the host's as a CMake package.
+
+Not built for the target: `Distributed`, `_Differentiation`, `_Volatile`, the `Runtime` module
+and the backtracer, the libraries of C++ interop (`Cxx`, `CxxStdlib`), the modules of the Swift
+project's tests, and the Swift overlay of libdispatch (`Dispatch`), which is no part of this
+build but of libdispatch's own. The compiler here is built without swift-syntax, so it has no macros: `@Observable`
+does not expand, and a source uses `ObservationRegistrar` itself.
+
+**The iOS version of the library.** A process of the target presents the pinned iOS version
+(patch 0014), and the libraries are built for that version (patch 0022). What their sources do
+only from a release of the standard library on, they write as `#available(StdlibDeploymentTarget
+x.y, *)`, which the build holds to the version it builds for; without that, Concurrency of
+Swift 6.4 asks for iOS 26.4 at every start of a job, is answered no by a process that presents
+26.2, and stops. A side of the same rule, as in upstream's own builds for an older OS: the
+public declarations that carry that macro themselves (in `_Concurrency` those of the executors,
+in `Swift` `isTriviallyIdentical(to:)` and a few more) are available to a client from 26.2,
+where iOS introduces them with 26.4 or 27.0. A source that the oracle compiled does not use
+them unguarded, so it compiles the same.
+
+**Earlier deployment versions.** The library is built with library evolution, so a client that
+compiles for an earlier iOS version imports it, and `swiftc -target <arch>-nashi-linux17.0-gnu`
+compiles, links and runs in one step (patch 0018). The Swift runtime is Nashi's at every
+deployment version ("What does not follow the iOS version" above), while the declarations of
+the library are introduced with the iOS versions of iOS. Where the compiler chooses between two
+declarations by the runtime alone, the two must be asked for both: `for await` (patch 0019).
+
+**Left open.**
+
+- The driver puts `-lobjc` on the link line and not the Blocks runtime. A Swift source that
+  hands a closure to Objective-C as a block, or awaits a completion handler, calls
+  `_Block_copy` and `_Block_release`, and its link names the library: `-lBlocksRuntime`
+  (the tasks program of `tests/test_stdlib.py` does). The driver should name it; the resource
+  directories that `tests/test_objc_metadata.py` makes hold no such library, so those tests
+  change with it.
+- The driver leaves the linker to clang, which takes the GNU linker of the machine
+  (`tests/test_objc_metadata.py` holds it to that). The compiler emits a key path, and the
+  conformance of a type to `AsyncSequence`, into a writable section named `.rodata`, and the
+  GNU ld of the measured machine (2.42) warns of the segment it makes of it (`has a LOAD
+  segment with RWX permissions`), for the host triple as for the target: a program of any
+  size links with that one warning. lld, with which the libraries are linked, makes no such
+  segment (`-use-ld=lld`); the driver should take it for the target, and the test that holds
+  it to clang's choice changes with that.
+- `timespec.init(_: Duration)` and its three companions of the overlay are declared, for the
+  target as for Linux, on the type as the module `SwiftOverlayShims` imports it, and a client
+  does not find them on `timespec`; this is the compiler's for both triples.
+- Foundation is not there: what Concurrency does only with it (an `NSError` handed to a
+  completion handler, `CFRunLoop` as the main executor) is not tried. The main executor of
+  the target is the main queue of libdispatch, which a run loop of Nashi will have to drain.
+
+`tests/test_stdlib.py` holds the library to this with the kept compilers and the triple alone.
+Programs: one of the core that prints the same for the target and the host; one of Swift and
+Objective-C on each other's objects; one of `async` code, regex literals and `import Glibc`,
+which compiles and links without a word from the compiler or the linker, for the pinned
+version and for 17.0 and 18.2, and prints the same for the host; one of Synchronization,
+Observation and RegexBuilder; and one of Concurrency with the Objective-C runtime (the pool of
+every job, a completion handler awaited by Swift, an `async` method called by Objective-C).
+The libraries: every module with its library and no other, what each loads and from where, the
+libdispatch and Blocks runtime of the host and no second ones, the names Concurrency asks
+libdispatch for, the interface of `Glibc` equal to the host's, the executors equal to the
+host's. The driver: interop on, its own driver and silent, the triple it links for with and
+without a version and for every other triple, and `#available` at run time.
+
 ## The patch series
 
 `patches/swift/` holds the fork's changes to `swiftlang/swift` as `git format-patch` files,
@@ -328,10 +422,11 @@ toolchain/build --status      # one line: running (exit 4), the exit line of the
 the checkout, and leaves the build tree in `$NASHI_TOOLCHAIN_DIR/build`, shared by main and every
 shard like the checkout. What is built:
 cmark, LLVM with clang and lld for AArch64 and X86, and swiftc with the standard library of the
-Linux host, as a release build with assertions in the compiler; no tests are run, and no early
+Linux host, then the Objective-C runtime and the standard library of the target ("The standard
+library of the target" above), as a release build with assertions in the compiler; no tests are run, and no early
 swift-driver, benchmarks, compiler-rt, clang-tools-extra or embedded standard library are built.
-The compiler is `$NASHI_TOOLCHAIN_DIR/build/nashi/swift-linux-<arch>/bin/swiftc`. Without a
-swift-driver beside it, it uses the driver built into the compiler and says so in a warning.
+The compiler is `$NASHI_TOOLCHAIN_DIR/build/nashi/swift-linux-<arch>/bin/swiftc`. Its driver is
+the one built into the compiler (patch 0017); no swift-driver is built.
 
 The job runs under `harness/limited` in a cgroup that bounds its memory to all but 2 GiB of the
 machine, with one compile job per 3 GiB of memory (at most the number of cores; `--jobs <n>` sets
@@ -343,7 +438,9 @@ toolchain/build: exit <status> after <seconds> s, build tree <bytes> bytes: <wha
 ```
 
 Status 0 means that the compiler was built, that a hello-world compiled with it ran and printed
-what it should, and that the copy the job kept of the compiler (below) did the same; the job then
+what it should, that the Objective-C runtime and the standard library of the target were built,
+and that the copy the job kept of the compiler (below) did the same, for the host and for the
+target; the job then
 writes `build/nashi-built.json` with the copy and the series it was built from. `kill <pid>` stops
 a job together with its build (exit line with status 1). A job that was stopped or killed, or a machine that went down, leaves the tree as it was:
 `toolchain/build` again continues with what is not built yet. A second job on the same tree is
@@ -425,6 +522,13 @@ the pinned commit, so every patched file is new), then the runtime (18 s when bu
 the copy. A kept copy with the clang of the target takes 812,150,784 bytes: 187 MB more for
 clang, 106 MB for lld, 15 MB for clang's resource directory. With that copy and one of the tool
 before, the tree takes 9,249,374,208 bytes.
+
+The build with 22 patches, by the tool that builds the whole library of the target: one job of
+2344 s (39 min), 985 steps for the compiler and the host's library again (0017 to 0019 change
+the compiler), then the runtime and the library of the target (271 steps for its ten
+modules). In a kept copy the library of the target takes 83,790,495 bytes
+(66,948,853 with the core alone) and the copy 893,498,602; the build tree of the library takes
+107,085,192. With that copy and one of the tool before, the tree takes 9,899,925,504 bytes.
 
 The build tree of the unpatched build takes 7,917,219,840 bytes (7.4 GiB by `du`): 4.8 GiB for LLVM, 2.6 GiB for
 Swift, the rest for cmark. A kept copy of the compiler of the patched build takes 503,472,128

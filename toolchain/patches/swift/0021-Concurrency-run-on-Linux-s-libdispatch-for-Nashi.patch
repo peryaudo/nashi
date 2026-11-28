@@ -1,0 +1,128 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nashi <nashi@example.invalid>
+Date: Fri, 27 Nov 2026 18:00:00 -0800
+Subject: [PATCH 21/22] Concurrency: run on Linux's libdispatch for Nashi
+
+The Nashi target has Objective-C interop and os(iOS), and its
+libdispatch is the one of Linux. Concurrency takes the first two to
+mean Apple's OS:
+
+- the executors of Apple's platforms look for CoreFoundation at its
+  path on Apple's OSs and fall back to dispatch, and the back deployment
+  of an isolated deinit calls pthread_main_np, which glibc lacks: where
+  os(iOS) holds and the C library is glibc, take the executors of Linux
+  and leave the back deployment out;
+- vouchers are taken to exist wherever interop is on, and voucher_copy,
+  voucher_adopt and os_release are then called, which only Apple's
+  libdispatch has: ask for Apple's platform as well;
+- the headers of libdispatch read TARGET_OS_MAC, which the Objective-C
+  runtime of the target sets, as Mach headers, Mach-O symbol names and
+  Objective-C objects: the sources of the runtime include them through
+  a header that leaves the macro unset for them.
+
+diff --git a/include/swift/Runtime/VoucherShims.h b/include/swift/Runtime/VoucherShims.h
+index 5fa21d3be95fb45a574e16337c9bc4a33a52e1e1..0ad130010c17b15fbaedfe729865ff031830e3db 100644
+--- a/include/swift/Runtime/VoucherShims.h
++++ b/include/swift/Runtime/VoucherShims.h
+@@ -33,8 +33,9 @@
+ // same Job twice without restoring it.
+ #define SWIFT_DEAD_VOUCHER ((voucher_t)-1)
+ 
+-// The OS has voucher support if it has the header or if it has ObjC interop.
+-#if (SWIFT_HAS_VOUCHER_HEADER || SWIFT_OBJC_INTEROP) && !SWIFT_THREADING_NONE
++// The OS has voucher support if it has the header or if it is Apple's and has
++// ObjC interop. Other platforms with ObjC interop have no vouchers.
++#if (SWIFT_HAS_VOUCHER_HEADER || (SWIFT_OBJC_INTEROP && defined(__APPLE__))) && !SWIFT_THREADING_NONE
+ #define SWIFT_HAS_VOUCHERS 1
+ #endif
+ 
+diff --git a/stdlib/public/Concurrency/CFExecutor.swift b/stdlib/public/Concurrency/CFExecutor.swift
+index e8f675bb04c66593b47f34590398da2aceda7d3d..bd011e93bd3b0d0a7d145577e6fbec8db7fcebeb 100644
+--- a/stdlib/public/Concurrency/CFExecutor.swift
++++ b/stdlib/public/Concurrency/CFExecutor.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-#if !$Embedded && os(anyAppleOS)
++#if !$Embedded && os(anyAppleOS) && !canImport(Glibc)
+ 
+ import Swift
+ 
+diff --git a/stdlib/public/Concurrency/CMakeLists.txt b/stdlib/public/Concurrency/CMakeLists.txt
+index d93b9a6382c12eaa96610f42ab4528909e5333f1..6fbf376ee8394ccdc8892aaf57f87b1e4dd160d3 100644
+--- a/stdlib/public/Concurrency/CMakeLists.txt
++++ b/stdlib/public/Concurrency/CMakeLists.txt
+@@ -36,6 +36,11 @@ if("${SWIFT_CONCURRENCY_GLOBAL_EXECUTOR}" STREQUAL "dispatch")
+       endif()
+     endif()
+     list(REMOVE_DUPLICATES swift_concurrency_dispatch_include_directories)
++    if(SWIFT_SDK_LINUX_IS_NASHI)
++      # Before the headers of libdispatch: nashi/dispatch/dispatch.h says why.
++      list(APPEND SWIFT_RUNTIME_CONCURRENCY_C_FLAGS
++        "-I${CMAKE_CURRENT_SOURCE_DIR}/nashi")
++    endif()
+     foreach(directory ${swift_concurrency_dispatch_include_directories})
+       list(APPEND SWIFT_RUNTIME_CONCURRENCY_C_FLAGS
+         "-I${directory}")
+diff --git a/stdlib/public/Concurrency/MainActor.swift b/stdlib/public/Concurrency/MainActor.swift
+index 6f5908e922ac992ea9fdbff95c32c312d8ea7ee0..58b1770c24698775e06ba32c0d676af995ed4722 100644
+--- a/stdlib/public/Concurrency/MainActor.swift
++++ b/stdlib/public/Concurrency/MainActor.swift
+@@ -163,7 +163,7 @@ extension MainActor {
+   }
+ }
+ 
+-#if os(anyAppleOS)
++#if os(anyAppleOS) && !canImport(Glibc)
+ @_extern(c, "pthread_main_np")
+ @usableFromInline
+ internal func pthread_main_np() -> CInt
+diff --git a/stdlib/public/Concurrency/PlatformExecutorDarwin.swift b/stdlib/public/Concurrency/PlatformExecutorDarwin.swift
+index b4d5e95862e0c26697618344deb40a873648ceb4..69f69a629e47f337dbe35f3cd18047cd648f311c 100644
+--- a/stdlib/public/Concurrency/PlatformExecutorDarwin.swift
++++ b/stdlib/public/Concurrency/PlatformExecutorDarwin.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-#if !$Embedded && !SWIFT_STDLIB_TASK_TO_THREAD_MODEL_CONCURRENCY && os(anyAppleOS)
++#if !$Embedded && !SWIFT_STDLIB_TASK_TO_THREAD_MODEL_CONCURRENCY && os(anyAppleOS) && !canImport(Glibc)
+ 
+ import Swift
+ 
+diff --git a/stdlib/public/Concurrency/PlatformExecutorLinux.swift b/stdlib/public/Concurrency/PlatformExecutorLinux.swift
+index 7ac32f3b37345d9422af035f87a741e9fed3654c..876f45e0c0c952d761e666381c76e42637104049 100644
+--- a/stdlib/public/Concurrency/PlatformExecutorLinux.swift
++++ b/stdlib/public/Concurrency/PlatformExecutorLinux.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-#if !$Embedded && (os(Linux) || os(Android))
++#if !$Embedded && (os(Linux) || os(Android) || (os(iOS) && canImport(Glibc)))
+ 
+ import Swift
+ 
+diff --git a/stdlib/public/Concurrency/nashi/dispatch/dispatch.h b/stdlib/public/Concurrency/nashi/dispatch/dispatch.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..bc879460eca22acc79bd8e6a52d69238d434d616
+--- /dev/null
++++ b/stdlib/public/Concurrency/nashi/dispatch/dispatch.h
+@@ -0,0 +1,16 @@
++// SPDX-License-Identifier: Apache-2.0
++//
++// <dispatch/dispatch.h> for the sources of the Concurrency runtime when they
++// are built for the Nashi target. The libdispatch of the target is the one of
++// Linux, whose objects are no Objective-C objects and which knows no Mach;
++// its headers take TARGET_OS_MAC, which the Objective-C runtime of the target
++// sets, to mean Mach headers, Mach-O symbol names and Objective-C objects.
++// They are read here as Linux reads them.
++
++#pragma push_macro("TARGET_OS_MAC")
++#undef TARGET_OS_MAC
++#pragma clang diagnostic push
++#pragma clang diagnostic ignored "-Wgnu-include-next"
++#include_next <dispatch/dispatch.h>
++#pragma clang diagnostic pop
++#pragma pop_macro("TARGET_OS_MAC")

@@ -7,7 +7,8 @@ against the Objective-C runtime of ThirdParty/objc4, and keeps it with the compi
 (`good_stdlib` there; its docstring, "The standard library of the target"). These tests take
 the kept compiler and the kept clang as test_target.py and test_objc_metadata.py do, and give
 `swiftc` the triple and nothing else of the toolchain: no resource directory, no search path, no
-library. Programs are compiled, linked by swiftc's driver, and run.
+library, and no flag that turns off the modules swiftc imports by itself. Programs are compiled,
+linked by swiftc's driver, and run.
 
 - stdlib/Pure.swift imports nothing and prints what does not depend on the platform. It is built
   for the target, unoptimized and optimized, and for the Linux host, whose standard library has
@@ -21,13 +22,36 @@ library. Programs are compiled, linked by swiftc's driver, and run.
   the runtime's functions by hand and uses no Foundation: the target has none yet, so what
   the standard library does only with Foundation's classes (a String as an NSString, an Array as
   an NSArray, an Error as an NSError) is not tried here.
-- The driver compiles for the target with interop on, as the frontend does.
+- stdlib/Overlays.swift is a program of what the library holds beside the core: `async` code,
+  regex literals and the overlay of the C library (`import Glibc`). `swiftc -target <triple>`
+  alone compiles and links it without a word from the compiler or the linker, for the pinned
+  iOS version and for an earlier one, and it prints stdlib/Overlays.expected for the target as
+  for the host. stdlib/Modules.swift does the same for Synchronization, Observation and
+  RegexBuilder, with stdlib/Modules.expected. Each expected file is what the program printed
+  for the Linux host, read line by line against the source.
+- stdlib/tasks/ is a program of Swift and Objective-C for what Concurrency does with the
+  Objective-C runtime: the autorelease pool of every job, Objective-C objects in tasks, a
+  completion handler of Objective-C awaited by Swift, and an `async` method of Swift called by
+  Objective-C. It counts its checks as the interop program does. Its link names the Blocks
+  runtime (`-lBlocksRuntime`): Swift calls it for the completion handlers, and the driver puts
+  only the Objective-C runtime on the link line.
+- The libraries: every module of the target with its library, each loaded from beside the
+  others; one libdispatch and one Blocks runtime, the host's; the overlay of the C library
+  declaring for the target what it declares for Linux; Concurrency asking for nothing that
+  only Apple's libdispatch has.
+- The driver compiles for the target with interop on, as the frontend does, says nothing of a
+  driver it is not, and hands its command line to no other driver.
 - The library is usable at every deployment version: a client that compiles for an earlier iOS
   version than the pinned one imports it, where a module built here without library evolution
   is refused. `#available` is answered at run time for the version of oracle/ORACLE_ENV.json.
-  A source is compiled for such a triple and linked for the triple without a version: the
-  driver hands the triple to clang as it is written, and clang finds no C library for one with
-  a version, so a link for it fails (`program_deployed_to` below).
+  The driver links such a client in one step: it hands clang the triple without the version,
+  for which clang finds the C library (`program_deployed_to` below).
+
+What the linker says is not the target's to decide: the driver leaves the linker to clang
+(test_objc_metadata.py), and the GNU linker of a machine may warn of a writable segment that
+can be executed in a program that holds a key path or a type that conforms to AsyncSequence,
+for the host as for the target. The programs that are held to silence hold neither, and a test
+holds the two triples to the same words for programs that do.
 
 The Objective-C runtime has a messenger for aarch64 alone, so no job of toolchain/build ends
 with status 0 on another machine, and every test here fails there and says so.
@@ -36,6 +60,7 @@ import json
 import os
 import platform
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -46,9 +71,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCES = os.path.join(HERE, "stdlib")
 SECONDS = 600
 CHECKS = 57
-NO_IMPLICIT = ("-Xfrontend", "-disable-implicit-concurrency-module-import",
-               "-Xfrontend", "-disable-implicit-string-processing-module-import")
-INTEROP_FLAGS = NO_IMPLICIT + ("-Xfrontend", "-disable-objc-attr-requires-foundation-module", "-module-name", "STInterop")
+TASK_CHECKS = 11
+OBJC_FLAGS = ("-Xfrontend", "-disable-objc-attr-requires-foundation-module")  # the programs declare the root class themselves
+INTEROP_FLAGS = OBJC_FLAGS + ("-module-name", "STInterop")
+# The modules of the target, each with a library of its name: stated here and held against what the kept copy holds.
+MODULES = ("Swift", "SwiftOnoneSupport", "_Builtin_float", "Glibc", "_Concurrency", "_StringProcessing", "_RegexParser",
+           "RegexBuilder", "Synchronization", "Observation")
+# What a library of the target may need that the system provides.
+SYSTEM_LIBRARIES = re.compile(r"(libc|libm|libstdc\+\+|libgcc_s|libpthread|libdl|librt|libutil|ld-linux-[a-z0-9_]+)\.so\.[0-9]+\Z")
 
 sys.path.insert(0, HERE)
 import test_objc4  # noqa: E402
@@ -109,16 +139,49 @@ class Case(unittest.TestCase):
         return target
 
     def program_deployed_to(self, version, name, source, *flags):
-        """Compile `source` for the target at the iOS `version` and link it for the target; the program.
+        """Compile and link `source` for the target at the iOS `version`, in one step; the program."""
+        return self.program(name, [source], *flags, triple=test_target.nashi_triple(self.arch, version))
 
-        The two steps are apart because the driver cannot link for a triple with a version: it gives
-        the triple to clang as it is, and clang finds no C library for `<arch>-nashi-linux<version>-gnu`.
-        """
+    def silent_program(self, name, sources, *flags, triple=None):
+        """As `program`, and neither the compiler nor the linker may have written a word."""
         directory = self.directory(name)
-        obj = os.path.join(directory, name + ".o")
-        self.checked([self.swiftc, "-target", test_target.nashi_triple(self.arch, version), *flags, "-module-name", "main",
-                      "-c", source, "-o", obj], cwd=directory)
-        return self.program(name, [obj])
+        target = os.path.join(directory, name)
+        command = [self.swiftc, "-target", triple or self.triple, *flags, *sources, "-o", target]
+        run = self.run_command(command, cwd=directory)
+        self.assertEqual((run.returncode, run.stdout, run.stderr), (0, "", ""), " ".join(command))
+        return target
+
+    def expected(self, name, least):
+        with open(os.path.join(SOURCES, name)) as f:
+            text = f.read()
+        self.assertGreater(text.count("\n"), least)
+        return text
+
+    def llvm(self, tool, *args):
+        clang, problem = test_objc4.pinned_clang()
+        self.assertIsNone(problem, problem)
+        return self.checked([os.path.join(os.path.dirname(clang), tool), *args])[0]
+
+    def dynamic(self, library):
+        """(the libraries `library` needs, its run paths, its soname or None), as its dynamic section states them."""
+        text = self.llvm("llvm-readelf", "-d", library)
+        sonames = re.findall(r"\(SONAME\)\s+Library soname: \[(.+)\]", text)
+        return (re.findall(r"\(NEEDED\)\s+Shared library: \[(.+)\]", text),
+                re.findall(r"\((?:RUNPATH|RPATH)\)\s+Library r(?:un)?path: \[(.+)\]", text), sonames[0] if sonames else None)
+
+    def symbols(self, library, which):
+        return {line.split()[-1] for line in self.llvm("llvm-nm", "-D", which, library).splitlines() if line.strip()}
+
+    def interface(self, home, module, triple, private=False):
+        """The declarations of a module as its interface file states them, without the lines that name how it was compiled."""
+        name = "%s.%sswiftinterface" % (triple, "private." if private else "")
+        with open(os.path.join(home, module + ".swiftmodule", name)) as f:
+            lines = f.read().splitlines()
+        head = [line for line in lines if line.startswith("// swift-")]
+        self.assertEqual(lines[:len(head)], head)
+        self.assertEqual(len([line for line in head if line.startswith("// swift-module-flags: ") and "-target %s " % triple in line]), 1)
+        self.assertGreater(len(lines), len(head) + 20)
+        return lines[len(head):]
 
     def output(self, program, *args):
         """What a program that must end with status 0 wrote to standard output, run in an empty directory."""
@@ -127,6 +190,9 @@ class Case(unittest.TestCase):
 
 
 class Library(Case):
+    def library_of(self, module):
+        return "libswift%s.so" % ("Core" if module == "Swift" else module)
+
     def test_the_kept_compiler_has_the_modules_and_libraries_of_the_target(self):
         present = set()
         for directory, names, files in os.walk(self.home):
@@ -136,6 +202,99 @@ class Library(Case):
                      self.arch + "/libswiftCore.so", self.arch + "/swiftrt.o", self.arch + "/objcrt.o",
                      self.arch + "/libobjc.so", self.arch + "/libBlocksRuntime.so"):
             self.assertIn(name, present)
+        # Beside the core: the overlay of the C library with the module map of glibc, the modules swiftc
+        # imports by itself, those a source names, and the libdispatch Concurrency runs on.
+        for module in MODULES:
+            for name in ("%s.swiftmodule/%s.swiftmodule" % (module, self.triple), self.library_of(module),
+                         "%s/%s" % (self.arch, self.library_of(module))):
+                self.assertIn(name, present)
+        for name in (self.arch + "/glibc.modulemap", self.arch + "/SwiftGlibc.h", "libdispatch.so", self.arch + "/libdispatch.so"):
+            self.assertIn(name, present)
+        # No module is there that the list above does not state, and no library without a module.
+        self.assertEqual(sorted(name for name in os.listdir(self.home) if name.endswith(".swiftmodule")),
+                         sorted(module + ".swiftmodule" for module in MODULES))
+        for directory in (self.home, os.path.join(self.home, self.arch)):
+            self.assertEqual(sorted(name for name in os.listdir(directory) if name.startswith("libswift") and name.endswith(".so")),
+                             sorted(self.library_of(module) for module in MODULES))
+
+    def test_every_library_of_the_target_is_loaded_with_what_it_needs_from_where_it_lies(self):
+        (objc,) = [name for name in os.listdir(self.home) if name.startswith("libobjc.so.")]
+        for directory in (self.home, os.path.join(self.home, self.arch)):
+            beside = set(os.listdir(directory))
+            for module in MODULES:
+                library = os.path.join(directory, self.library_of(module))
+                with self.subTest(library=library):
+                    needed, paths, soname = self.dynamic(library)
+                    self.assertEqual((paths, soname), (["$ORIGIN"], self.library_of(module)))
+                    # Linked with objcrt.o, which registers the image with the Objective-C runtime beside it.
+                    self.assertIn(objc, needed)
+                    self.assertIn("_objc_elf_register_image", self.symbols(library, "--undefined-only"))
+                    for name in needed:
+                        if not SYSTEM_LIBRARIES.match(name):
+                            self.assertIn(name, beside)
+            needed, paths, soname = self.dynamic(os.path.join(directory, self.library_of("_Concurrency")))
+            self.assertIn("libdispatch.so", needed)
+            self.assertIn("libswiftGlibc.so", needed)
+
+    def test_the_libdispatch_and_the_blocks_runtime_of_the_target_are_the_hosts_and_no_second_ones(self):
+        host = os.path.join(os.path.dirname(self.home), "linux", self.arch)
+        for name in ("libdispatch.so", "libBlocksRuntime.so"):
+            with open(os.path.join(host, name), "rb") as f:
+                expected = f.read()
+            self.assertGreater(len(expected), 1000)
+            for directory in (self.home, os.path.join(self.home, self.arch)):
+                with self.subTest(name=name, directory=directory):
+                    with open(os.path.join(directory, name), "rb") as f:
+                        self.assertEqual(f.read() == expected, True, "%s is not the library of the host" % os.path.join(directory, name))
+        # libdispatch is a C library: it loads the Blocks runtime, and neither the Objective-C runtime nor Swift.
+        needed, paths, soname = self.dynamic(os.path.join(self.home, "libdispatch.so"))
+        self.assertEqual(soname, "libdispatch.so")
+        self.assertIn("libBlocksRuntime.so", needed)
+        self.assertEqual([name for name in needed if "objc" in name or "swift" in name], [])
+        self.assertNotIn("_objc_elf_register_image", self.symbols(os.path.join(self.home, "libdispatch.so"), "--undefined-only"))
+
+    def test_concurrency_asks_libdispatch_for_what_the_one_of_linux_has_and_wraps_its_jobs_in_autorelease_pools(self):
+        library = os.path.join(self.home, "libswift_Concurrency.so")
+        wanted = self.symbols(library, "--undefined-only")
+        offered = self.symbols(os.path.join(self.home, "libdispatch.so"), "--defined-only")
+        asked = {name for name in wanted if "dispatch" in name}
+        self.assertIn("dispatch_async_f", asked)
+        self.assertIn("dispatch_main", asked)
+        # Every name is one the library exports: none carries the mark of a Mach-O alias, as the
+        # headers of libdispatch write them where TARGET_OS_MAC is set.
+        self.assertEqual(sorted(asked - offered), [])
+        # Nothing of Apple's libdispatch and C library alone.
+        for name in ("voucher_copy", "voucher_adopt", "os_release", "pthread_main_np", "qos_class_self"):
+            self.assertNotIn(name, wanted)
+        for name in ("objc_autoreleasePoolPush", "objc_autoreleasePoolPop"):
+            self.assertIn(name, wanted)
+
+    def test_the_overlay_of_the_c_library_declares_for_the_target_what_it_declares_for_linux(self):
+        host_home, host_triple = os.path.join(os.path.dirname(self.home), "linux"), "%s-unknown-linux-gnu" % self.arch
+        declared = self.interface(self.home, "Glibc", self.triple)
+        self.assertEqual(declared, self.interface(host_home, "Glibc", host_triple))
+        text = "\n".join(declared)
+        # What the sources of the overlay give to Linux alone, by asking os(Linux).
+        for name in ("public typealias sighandler_t = ", "public var SIG_DFL: ", "public var SEM_FAILED: ", "public var environ: ",
+                     "public init(_ duration: Swift::Duration)", "public enum POSIXErrorCode : ", "case ENOENT"):
+            self.assertIn(name, text)
+
+    def test_the_executors_of_the_target_are_those_of_linux(self):
+        host_home, host_triple = os.path.join(os.path.dirname(self.home), "linux"), "%s-unknown-linux-gnu" % self.arch
+
+        def factory(lines):
+            (start,) = [index for index, line in enumerate(lines) if "public struct PlatformExecutorFactory" in line]
+            return lines[start:lines.index("}", start) + 1]
+
+        target = self.interface(self.home, "_Concurrency", self.triple, private=True)
+        found = factory(target)
+        self.assertEqual(found, factory(self.interface(host_home, "_Concurrency", host_triple, private=True)))
+        # Stored once, as Linux has them; Apple's are computed at every call, by whether CoreFoundation is loaded.
+        self.assertEqual([line.strip() for line in found if "Executor:" in line],
+                         ["@_spi(ExperimentalCustomExecutors) public static let mainExecutor: any _Concurrency::MainExecutor",
+                          "@_spi(ExperimentalCustomExecutors) public static let defaultExecutor: any _Concurrency::TaskExecutor"])
+        # The back deployment of an isolated deinit asks the C library of Apple whether the thread is the main one.
+        self.assertEqual([line for line in target if "pthread_main_np" in line or "MainActorBackDeploy" in line], [])
 
     def test_the_library_is_linked_against_the_objective_c_runtime_beside_it_and_registers_its_classes(self):
         clang, problem = test_objc4.pinned_clang()
@@ -178,7 +337,7 @@ class Programs(Case):
         for name, triple, flags in (("pure-target", self.triple, ("-Onone",)), ("pure-target-optimized", self.triple, ("-O",)),
                                     ("pure-host", "%s-unknown-linux-gnu" % self.arch, ("-Onone",))):
             with self.subTest(triple=triple, flags=flags):
-                program = self.program(name, [source], *NO_IMPLICIT, "-module-name", "Pure", *flags, triple=triple)
+                program = self.program(name, [source], "-module-name", "Pure", *flags, triple=triple)
                 self.assertEqual(self.output(program, "one", "two"), expected)
 
     def test_the_triple_alone_is_enough_to_compile_link_and_run(self):
@@ -187,7 +346,79 @@ class Programs(Case):
         run = self.run_command([self.swiftc, "-target", self.triple, source, "-o", os.path.join(directory, "hello")], cwd=directory)
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertNotIn("error:", run.stderr)
+        # Nothing is said: of a module swiftc imports by itself and does not find, or of the driver.
+        self.assertEqual((run.stdout, run.stderr), ("", ""))
         self.assertEqual(self.output(os.path.join(directory, "hello")), "hello from 1 target\n")
+
+    def test_async_code_a_regex_literal_and_the_c_library_compile_link_and_run_with_the_triple_alone_and_no_warning(self):
+        expected, source = self.expected("Overlays.expected", 25), os.path.join(SOURCES, "Overlays.swift")
+        with open(source) as f:
+            text = f.read()
+        # What the program is there for: it would say nothing of the three without them.
+        for part in ("import Glibc\n", " async ", "await ", "#/", "actor "):
+            self.assertIn(part, text)
+        for name, flags in (("overlays", ()), ("overlays-optimized", ("-O",))):
+            with self.subTest(flags=flags):
+                self.assertEqual(self.output(self.silent_program(name, [source], *flags)), expected)
+
+    def test_the_same_program_prints_the_same_for_the_host(self):
+        program = self.program("overlays-host", [os.path.join(SOURCES, "Overlays.swift")], triple="%s-unknown-linux-gnu" % self.arch)
+        self.assertEqual(self.output(program), self.expected("Overlays.expected", 25))
+
+    def test_synchronization_observation_and_regex_builder_work_for_the_target_as_for_the_host(self):
+        expected, source = self.expected("Modules.expected", 10), os.path.join(SOURCES, "Modules.swift")
+        for name, triple, flags in (("modules", self.triple, ()), ("modules-optimized", self.triple, ("-O",)),
+                                    ("modules-host", "%s-unknown-linux-gnu" % self.arch, ())):
+            with self.subTest(triple=triple, flags=flags):
+                self.assertEqual(self.output(self.program(name, [source], *flags, triple=triple)), expected)
+
+    def test_what_the_linker_says_of_a_writable_constant_it_says_for_the_host_as_well(self):
+        # Why the programs held to silence hold no key path and no sequence of their own: the
+        # compiler puts a key path, and the conformance of a type to AsyncSequence, into a writable
+        # section named .rodata, and the GNU linker of some versions warns of the segment it makes
+        # of that. The warning is the linker's, for every triple; the target adds no word to it.
+        sources = {"key-path": ("print([3, 1, 2].map(\\.description).sorted())\n", '["1", "2", "3"]\n'),
+                   "sequence": ("struct Twice: AsyncSequence, AsyncIteratorProtocol {\n  var left = 2\n"
+                                "  mutating func next() async -> Int? { left -= 1; return left >= 0 ? left : nil }\n"
+                                "  func makeAsyncIterator() -> Twice { self }\n}\n"
+                                "var seen: [Int] = []\nfor await value in Twice() { seen.append(value) }\nprint(seen)\n", "[1, 0]\n")}
+        for kind, (text, printed) in sources.items():
+            with self.subTest(kind=kind):
+                directory = self.directory(kind)
+                source = self.source(directory, "main.swift", text)
+                said = {}
+                for name, triple in (("target", self.triple), ("host", "%s-unknown-linux-gnu" % self.arch)):
+                    program = os.path.join(directory, name)
+                    run = self.run_command([self.swiftc, "-target", triple, source, "-o", program], cwd=directory)
+                    self.assertEqual((run.returncode, run.stdout), (0, ""), run.stderr)
+                    self.assertEqual(self.output(program), printed)
+                    said[name] = run.stderr.replace(program, "<program>")
+                self.assertEqual(said["target"], said["host"])
+
+    def tasks(self, name, main, *flags):
+        directory = self.directory(name)
+        helpers = os.path.join(directory, "tasks.o")
+        self.checked([self.clang, "-target", self.triple, "-fno-objc-arc", "-fblocks", "-O1", "-Wall", "-Werror", "-c",
+                      os.path.join(SOURCES, "tasks", "tasks.m"), "-o", helpers])
+        return self.silent_program(name, [main, helpers], *OBJC_FLAGS, "-module-name", "TKTasks", *flags,
+                                   "-import-objc-header", os.path.join(SOURCES, "tasks", "Tasks.h"), "-lBlocksRuntime")
+
+    def test_concurrency_works_with_the_objective_c_runtime(self):
+        for name, flags in (("tasks", ("-Onone",)), ("tasks-optimized", ("-O",))):
+            with self.subTest(flags=flags):
+                program = self.tasks(name, os.path.join(SOURCES, "tasks", "main.swift"), *flags)
+                for attempt in range(3):  # threads take their turns as they come
+                    self.assertEqual(self.output(program), "checks: %d\n" % TASK_CHECKS)
+
+    def test_the_tasks_program_reports_a_check_that_fails(self):
+        directory = self.directory("tasks-wrong")
+        with open(os.path.join(SOURCES, "tasks", "main.swift")) as f:
+            text = f.read()
+        right = 'check(after == 0, "the pool of a job is popped when the job ends")'
+        self.assertEqual(text.count(right), 1)
+        main = self.source(directory, "main.swift", text.replace(right, right.replace("== 0", "== 1")))
+        out = self.output(self.tasks("tasks-wrong", main, "-Onone"))
+        self.assertRegex(out, r"\AFAILED \(main\.swift:[0-9]+\): the pool of a job is popped when the job ends\nchecks: %d\n\Z" % TASK_CHECKS)
 
     def interop(self, name, *flags):
         directory = self.directory(name)
@@ -231,6 +462,33 @@ class Driver(Case):
                 found = self.conditions("%s-unknown-linux-gnu" % arch)
                 self.assertEqual((found["_runtime(_ObjC)"], found["_runtime(_Native)"], found["os(iOS)"]), ("false", "true", "false"))
 
+    def test_swiftc_is_its_own_driver_says_nothing_of_it_and_hands_its_command_line_to_no_other(self):
+        # Upstream's swiftc runs a swift-driver that lies beside it in its place, and warns at every
+        # call when there is none. What a link for the target needs is in the driver built into the
+        # compiler alone, so this compiler does neither.
+        home = self.directory("own-driver")
+        frontend = os.path.realpath(self.swiftc)
+        os.mkdir(os.path.join(home, "bin"))
+        beside = os.path.join(home, "bin", os.path.basename(frontend))
+        try:
+            os.link(frontend, beside)
+        except OSError:
+            shutil.copy2(frontend, beside)
+        self.assertNotEqual(os.path.basename(frontend), "swiftc")
+        os.symlink(os.path.basename(frontend), os.path.join(home, "bin", "swiftc"))
+        os.symlink(os.path.join(os.path.dirname(os.path.dirname(self.swiftc)), "lib"), os.path.join(home, "lib"))
+        marker = os.path.join(home, "another-driver-ran")
+        for name in ("swift-driver", "swift-driver-new"):
+            path = self.source(os.path.join(home, "bin"), name, "#!/bin/sh\necho ran > '%s'\nexit 7\n" % marker)
+            os.chmod(path, 0o755)
+        source = self.source(home, "main.swift", "print(1)\n")
+        for swiftc in (os.path.join(home, "bin", "swiftc"), self.swiftc):
+            for triple in (self.triple, "%s-unknown-linux-gnu" % self.arch):
+                with self.subTest(swiftc=swiftc, triple=triple):
+                    run = self.run_command([swiftc, "-typecheck", "-target", triple, source], cwd=home)
+                    self.assertEqual((run.returncode, run.stdout, run.stderr), (0, "", ""))
+                    self.assertFalse(os.path.lexists(marker), "swiftc ran the swift-driver beside it")
+
     def test_objc_interop_can_still_be_turned_off_through_the_driver(self):
         out, err = self.checked([self.swiftc, "-typecheck", "-parse-stdlib", "-target", self.triple, "-Xfrontend", "-disable-objc-interop",
                                  test_target.CONDITIONS])
@@ -245,9 +503,9 @@ class Versions(Case):
         client = self.source(directory, "client.swift", "import Lib\nprint(answer(), [1, 2].count)\n")
         for name, flags in (("fragile", ()), ("resilient", ("-enable-library-evolution",))):
             home = self.directory(os.path.join("versions", name))
-            self.checked([self.swiftc, "-target", self.triple, *NO_IMPLICIT, "-parse-as-library", "-emit-module", "-module-name", "Lib",
+            self.checked([self.swiftc, "-target", self.triple, "-parse-as-library", "-emit-module", "-module-name", "Lib",
                           *flags, module, "-emit-module-path", os.path.join(home, "Lib.swiftmodule")])
-            run = self.run_command([self.swiftc, "-typecheck", "-target", earlier, *NO_IMPLICIT, "-I", home, client])
+            run = self.run_command([self.swiftc, "-typecheck", "-target", earlier, "-I", home, client])
             with self.subTest(module=name):
                 if name == "fragile":
                     # The standard library was made for the same triple as this module, and passes where it does not.
@@ -258,12 +516,78 @@ class Versions(Case):
                 else:
                     self.assertEqual(run.returncode, 0, run.stderr)
                     self.assertNotIn("error:", run.stderr)
+                    # The modules swiftc imports by itself are imported at the earlier version as well.
+                    self.assertEqual(run.stderr, "")
 
     def test_a_program_compiled_for_an_earlier_ios_version_links_and_runs(self):
         directory = self.directory("earlier")
         source = self.source(directory, "main.swift", 'print("deployed to an earlier version:", [3, 1, 2].sorted())\n')
-        program = self.program_deployed_to("17.0", "earlier", source, *NO_IMPLICIT)
+        program = self.program_deployed_to("17.0", "earlier", source)
         self.assertEqual(self.output(program), "deployed to an earlier version: [1, 2, 3]\n")
+
+    def jobs(self, triple):
+        """(the frontend's job, the linking job) of the driver for a program of `triple`, as it prints them."""
+        directory = self.directory("jobs")
+        source = self.source(directory, "main.swift", "print(1)\n")
+        out, err = self.checked([self.swiftc, "-driver-print-jobs", "-target", triple, source, "-o", os.path.join(directory, "main")])
+        self.assertEqual(err, "")
+        jobs = [shlex.split(line) for line in out.splitlines() if line.strip()]
+        (compile_job,) = [job for job in jobs if "-frontend" in job]
+        (link_job,) = [job for job in jobs if os.path.basename(job[0]).startswith("clang")]
+        return compile_job, link_job
+
+    def test_the_driver_links_for_the_triple_without_its_version_what_it_compiles_for_the_triple_with_it(self):
+        for written in ("aarch64", "arm64", "x86_64"):
+            for version in ("17.0", "17.4.1", "5.15.0"):
+                with self.subTest(arch=written, version=version):
+                    triple = test_target.nashi_triple(written, version)
+                    compile_job, link_job = self.jobs(triple)
+                    # The sources deploy to the version; the image is linked for no version, the architecture as it was written.
+                    self.assertEqual(compile_job[compile_job.index("-target") + 1], triple)
+                    self.assertEqual([arg for arg in link_job if arg.startswith("--target")], ["--target=%s-nashi-linux-gnu" % written])
+            compile_job, link_job = self.jobs(test_target.nashi_triple(written))
+            self.assertEqual([arg for arg in link_job if arg.startswith("--target")], ["--target=%s-nashi-linux-gnu" % written])
+
+    def test_the_driver_hands_every_other_triple_to_clang_as_it_is_written(self):
+        for triple in ("%s-unknown-linux17.0-gnu" % self.arch, "%s-unknown-linux-gnu" % self.arch, "%s-nashi-linux17.0-musl" % self.arch):
+            with self.subTest(triple=triple):
+                compile_job, link_job = self.jobs(triple)
+                self.assertEqual([arg for arg in link_job if arg.startswith("--target")], ["--target=" + triple])
+
+    def test_a_client_of_an_earlier_ios_version_is_compiled_linked_and_run_in_one_step_without_a_warning(self):
+        expected, source = self.expected("Overlays.expected", 25), os.path.join(SOURCES, "Overlays.swift")
+        for version in ("17.0", "18.2"):
+            with self.subTest(version=version):
+                program = self.silent_program("overlays-" + version, [source], triple=test_target.nashi_triple(self.arch, version))
+                self.assertEqual(self.output(program), expected)
+
+    def test_a_loop_over_an_async_sequence_compiles_for_the_versions_before_and_after_its_newer_method(self):
+        # AsyncIteratorProtocol.next(isolation:) is introduced with iOS 18, as on iOS, and the runtime
+        # that supports it is there at every version: the loop takes next() before 18 and compiles.
+        directory = self.directory("for-await")
+        source = self.source(directory, "main.swift", """\
+struct Countdown: AsyncSequence, AsyncIteratorProtocol {
+  var left: Int
+  mutating func next() async -> Int? {
+    left -= 1
+    return left >= 0 ? left * 10 + 1 : nil
+  }
+  @available(iOS 18.0, *)
+  mutating func next(isolation actor: isolated (any Actor)?) async -> Int? {
+    left -= 1
+    return left >= 0 ? left * 10 + 2 : nil
+  }
+  func makeAsyncIterator() -> Countdown { self }
+}
+var seen: [Int] = []
+for await value in Countdown(left: 3) { seen.append(value) }
+print(seen)
+""")
+        for version, expected in (("17.0", "[21, 11, 1]\n"), ("18.0", "[22, 12, 2]\n"), ("", "[22, 12, 2]\n")):
+            with self.subTest(version=version):
+                program = self.program("for-await-" + (version or "default"), [source],
+                                       triple=test_target.nashi_triple(self.arch, version))
+                self.assertEqual(self.output(program), expected)
 
     def asked(self):
         """The versions a program asks `#available` for, with the answer of the pinned iOS version."""
@@ -280,17 +604,15 @@ class Versions(Case):
         # Deployed to 17.0 every later version is asked at run time; at the default only those after the pinned one.
         for flags in (("-Onone",), ("-O",)):
             with self.subTest(deployed="17.0", flags=flags):
-                program = self.program_deployed_to("17.0", "available-earlier" + flags[0], source, *NO_IMPLICIT, *flags)
+                program = self.program_deployed_to("17.0", "available-earlier" + flags[0], source, *flags)
                 self.assertEqual(self.output(program), expected)
             with self.subTest(deployed=self.version, flags=flags):
-                self.assertEqual(self.output(self.program("available" + flags[0], [source], *NO_IMPLICIT, *flags)), expected)
+                self.assertEqual(self.output(self.program("available" + flags[0], [source], *flags)), expected)
 
     def test_available_compiles_to_the_check_of_the_platform_ios(self):
         directory = self.directory("available-ir")
         source = self.source(directory, "main.swift", 'if #available(iOS 99.5, *) { print("later") }\n')
-        out, err = self.checked([self.swiftc, "-frontend", "-emit-ir", "-target", self.triple,
-                                 "-disable-implicit-concurrency-module-import", "-disable-implicit-string-processing-module-import",
-                                 source, "-o", "-"])
+        out, err = self.checked([self.swiftc, "-frontend", "-emit-ir", "-target", self.triple, source, "-o", "-"])
         # The check of the standard library is compiled into the client, with the platform the client is compiled for.
         self.assertRegex(out, r"call swiftcc i1 @\"\$ss31_stdlib_isOSVersionAtLeast_AEIC\w+\"\(i64 99, i64 5, i64 0\)")
         self.assertEqual(re.findall(r"call i32 @__isPlatformVersionAtLeast\(i32 ([0-9]+), ", out), ["2"])  # 2: PLATFORM_IOS

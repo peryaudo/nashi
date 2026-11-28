@@ -1,0 +1,26 @@
+task group: 385
+async let: 100
+actor: 1225 600 625
+throwing: -3 4
+main actor: main actor
+detached: 144
+task local: bound bound none
+continuation: 81
+stream: [11, 22, 33, 44, 55]
+sleep: true true
+cancel: true true
+regex captures: 2026-11-27 2026 11 27
+regex names: overlays 8
+regex whole: true false
+regex replace: 2026-11-27|nashi|overlays=7|status=ok
+regex split: 6 3
+regex flags: 2 true
+regex at run time: true true
+strings: 7 No such file or directory
+errno: -1 true true 1
+math: 1.0 1.5 7.0 2.0 1
+clock: 0 true true
+signals: true true true
+semaphores: true 0
+environment: 0 set true
+files: true false true 0

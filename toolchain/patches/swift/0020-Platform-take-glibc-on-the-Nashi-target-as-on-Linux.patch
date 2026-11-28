@@ -1,0 +1,75 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nashi <nashi@example.invalid>
+Date: Fri, 27 Nov 2026 18:00:00 -0800
+Subject: [PATCH 20/22] Platform: take glibc on the Nashi target as on Linux
+
+The overlay of the C library asks os(Linux) for what glibc on Linux
+declares in its own way: the signal handlers, the value of SEM_FAILED,
+timespec and timeval with Duration, environ, and the POSIX error codes.
+On the Nashi target the C library is that glibc, and os(Linux) is false
+there because os(iOS) is true. These sources are compiled for no OS of
+Apple's, so os(iOS) with the module map of glibc at hand says that the
+target is Nashi's; take the branches of Linux there.
+
+diff --git a/stdlib/public/Platform/POSIXError.swift b/stdlib/public/Platform/POSIXError.swift
+index b379fac5a20cc71bab12a62af8cb218faa12096f..5415671fa7c96d0746d0669b0c7279a4ead9c7bd 100644
+--- a/stdlib/public/Platform/POSIXError.swift
++++ b/stdlib/public/Platform/POSIXError.swift
+@@ -10,7 +10,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
+-#if os(Linux) || os(Android)
++#if os(Linux) || os(Android) || (os(iOS) && canImport(SwiftGlibc))
+ 
+ /// Enumeration describing POSIX error codes.
+ public enum POSIXErrorCode: Int32, Sendable {
+diff --git a/stdlib/public/Platform/Platform.swift b/stdlib/public/Platform/Platform.swift
+index 8c35ca3c1db39217c5bfb0569942f7ef79231b93..0af842f997f380b4aac0db169ca5ff61dfb94eb9 100644
+--- a/stdlib/public/Platform/Platform.swift
++++ b/stdlib/public/Platform/Platform.swift
+@@ -257,7 +257,7 @@ public var SIG_DFL: sig_t? { return nil }
+ public var SIG_IGN: sig_t { return unsafeBitCast(1, to: sig_t.self) }
+ public var SIG_ERR: sig_t { return unsafeBitCast(-1, to: sig_t.self) }
+ public var SIG_HOLD: sig_t { return unsafeBitCast(3, to: sig_t.self) }
+-#elseif os(Linux) || os(PS4) || os(Android) || os(Haiku)
++#elseif os(Linux) || os(PS4) || os(Android) || os(Haiku) || (os(iOS) && canImport(SwiftGlibc))
+ #if !canImport(SwiftMusl)
+ public typealias sighandler_t = __sighandler_t
+ #endif
+@@ -313,7 +313,7 @@ public typealias Semaphore = UnsafeMutablePointer<sem_t>
+ 
+ /// The value returned by `sem_open()` in the case of failure.
+ public var SEM_FAILED: Semaphore? {
+-#if os(Linux) || os(FreeBSD) || os(OpenBSD) || os(PS4) || os(Android) || os(Cygwin) || os(Haiku) || os(WASI)
++#if os(Linux) || os(FreeBSD) || os(OpenBSD) || os(PS4) || os(Android) || os(Cygwin) || os(Haiku) || os(WASI) || (os(iOS) && canImport(SwiftGlibc))
+   // The value is ABI.  Value verified to be correct on Glibc.
+   return Semaphore(bitPattern: 0)
+ #else
+@@ -343,7 +343,7 @@ public func sem_open(
+ // time.h
+ //===----------------------------------------------------------------------===//
+ 
+-#if os(Linux)
++#if os(Linux) || (os(iOS) && canImport(SwiftGlibc))
+ 
+ @available(SwiftStdlib 5.7, *)
+ extension timespec {
+@@ -368,7 +368,7 @@ extension timeval {
+   @available(SwiftStdlib 5.7, *)
+   public init(_ duration: Duration) {
+     let comps = duration.components
+-#if os(Linux)
++#if os(Linux) || (os(iOS) && canImport(SwiftGlibc))
+     // Linux platforms define timeval as Int/Int, except on 32-bit platforms
+     // where _TIME_BITS=64 is defined. Abuse time_t as an alias for the correct
+     // suseconds_t type, as it is not an alias to the 64-bit type on 32-bit
+@@ -404,7 +404,7 @@ extension Duration {
+ public var environ: UnsafeMutablePointer<UnsafeMutablePointer<CChar>?> {
+   return _swift_stdlib_getEnviron()
+ }
+-#elseif os(Linux) && !canImport(SwiftMusl)
++#elseif (os(Linux) || (os(iOS) && canImport(SwiftGlibc))) && !canImport(SwiftMusl)
+ public var environ: UnsafeMutablePointer<UnsafeMutablePointer<CChar>?> {
+   return __environ
+ }
