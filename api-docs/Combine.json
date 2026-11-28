@@ -19157,7 +19157,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/flatmap(maxpublishers:_:)-3k7z5",
-      "area": "Combine/Flattening"
+      "area": "Combine/Flattening",
+      "compileProbe": "Combine/Flattening/compile_Publisher_flat_map"
     },
     {
       "name": "Publisher.flatMap(maxPublishers:_:)",
@@ -19175,7 +19176,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/flatmap(maxpublishers:_:)-4of8w",
-      "area": "Combine/Flattening"
+      "area": "Combine/Flattening",
+      "compileProbe": "Combine/Flattening/compile_Publisher_flat_map_inner_never"
     },
     {
       "name": "Publisher.flatMap(maxPublishers:_:)",
@@ -19193,7 +19195,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/flatmap(maxpublishers:_:)-qxf",
-      "area": "Combine/Flattening"
+      "area": "Combine/Flattening",
+      "compileProbe": "Combine/Flattening/compile_Publisher_flat_map_upstream_never"
     },
     {
       "name": "Publisher.flatMap(maxPublishers:_:)",
@@ -19211,7 +19214,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/flatmap(maxpublishers:_:)-hyb0",
-      "area": "Combine/Flattening"
+      "area": "Combine/Flattening",
+      "compileProbe": "Combine/Flattening/compile_Publisher_flat_map_both_never"
     },
     {
       "name": "Publisher.switchToLatest()",
@@ -19229,7 +19233,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/switchtolatest()-453ht",
-      "area": "Combine/Flattening"
+      "area": "Combine/Flattening",
+      "compileProbe": "Combine/Flattening/compile_Publisher_switch_to_latest"
     },
     {
       "name": "Publisher.switchToLatest()",
@@ -19247,7 +19252,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/switchtolatest()-1c51y",
-      "area": "Combine/Flattening"
+      "area": "Combine/Flattening",
+      "compileProbe": "Combine/Flattening/compile_Publisher_switch_to_latest_upstream_never"
     },
     {
       "name": "Publisher.switchToLatest()",
@@ -19265,7 +19271,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/switchtolatest()-20v3t",
-      "area": "Combine/Flattening"
+      "area": "Combine/Flattening",
+      "compileProbe": "Combine/Flattening/compile_Publisher_switch_to_latest_inner_never"
     },
     {
       "name": "Publisher.switchToLatest()",
@@ -19283,7 +19290,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/switchtolatest()-9eb3r",
-      "area": "Combine/Flattening"
+      "area": "Combine/Flattening",
+      "compileProbe": "Combine/Flattening/compile_Publisher_switch_to_latest_both_never"
     },
     {
       "name": "Publishers.FlatMap",
@@ -19300,7 +19308,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/flatmap",
-      "area": "Combine/Flattening"
+      "area": "Combine/Flattening",
+      "compileProbe": "Combine/Flattening/compile_type_FlatMap"
     },
     {
       "name": "Publishers.FlatMap:Publisher",
@@ -19317,7 +19326,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/flatmap",
-      "area": "Combine/Flattening"
+      "area": "Combine/Flattening",
+      "compileProbe": "Combine/Flattening/compile_conformances_FlatMap"
     },
     {
       "name": "Publishers.FlatMap.Output",
@@ -19334,7 +19344,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/flatmap/output",
-      "area": "Combine/Flattening"
+      "area": "Combine/Flattening",
+      "compileProbe": "Combine/Flattening/compile_conformances_FlatMap"
     },
     {
       "name": "Publishers.FlatMap.Failure",
@@ -19351,7 +19362,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/flatmap/failure",
-      "area": "Combine/Flattening"
+      "area": "Combine/Flattening",
+      "compileProbe": "Combine/Flattening/compile_conformances_FlatMap"
     },
     {
       "name": "Publishers.FlatMap.init(upstream:maxPublishers:transform:)",
@@ -19368,7 +19380,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/flatmap/init(upstream:maxpublishers:transform:)",
-      "area": "Combine/Flattening"
+      "area": "Combine/Flattening",
+      "compileProbe": "Combine/Flattening/compile_FlatMap_init"
     },
     {
       "name": "Publishers.FlatMap.upstream",
@@ -19385,7 +19398,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/flatmap/upstream",
-      "area": "Combine/Flattening"
+      "area": "Combine/Flattening",
+      "compileProbe": "Combine/Flattening/compile_FlatMap_upstream"
     },
     {
       "name": "Publishers.FlatMap.maxPublishers",
@@ -19402,7 +19416,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/flatmap/maxpublishers",
-      "area": "Combine/Flattening"
+      "area": "Combine/Flattening",
+      "compileProbe": "Combine/Flattening/compile_FlatMap_maxPublishers"
     },
     {
       "name": "Publishers.FlatMap.transform",
@@ -19419,7 +19434,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/flatmap/transform",
-      "area": "Combine/Flattening"
+      "area": "Combine/Flattening",
+      "compileProbe": "Combine/Flattening/compile_FlatMap_transform"
     },
     {
       "name": "Publishers.FlatMap.receive(subscriber:)",
@@ -19438,7 +19454,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
-      "area": "Combine/Flattening"
+      "area": "Combine/Flattening",
+      "compileProbe": "Combine/Flattening/compile_conformances_FlatMap"
     },
     {
       "name": "Publishers.SwitchToLatest",
@@ -19455,7 +19472,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/switchtolatest",
-      "area": "Combine/Flattening"
+      "area": "Combine/Flattening",
+      "compileProbe": "Combine/Flattening/compile_type_SwitchToLatest"
     },
     {
       "name": "Publishers.SwitchToLatest:Publisher",
@@ -19472,7 +19490,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/switchtolatest",
-      "area": "Combine/Flattening"
+      "area": "Combine/Flattening",
+      "compileProbe": "Combine/Flattening/compile_conformances_SwitchToLatest"
     },
     {
       "name": "Publishers.SwitchToLatest.Output",
@@ -19489,7 +19508,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/switchtolatest/output",
-      "area": "Combine/Flattening"
+      "area": "Combine/Flattening",
+      "compileProbe": "Combine/Flattening/compile_conformances_SwitchToLatest"
     },
     {
       "name": "Publishers.SwitchToLatest.Failure",
@@ -19506,7 +19526,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/switchtolatest/failure",
-      "area": "Combine/Flattening"
+      "area": "Combine/Flattening",
+      "compileProbe": "Combine/Flattening/compile_conformances_SwitchToLatest"
     },
     {
       "name": "Publishers.SwitchToLatest.init(upstream:)",
@@ -19523,7 +19544,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/switchtolatest/init(upstream:)",
-      "area": "Combine/Flattening"
+      "area": "Combine/Flattening",
+      "compileProbe": "Combine/Flattening/compile_SwitchToLatest_init"
     },
     {
       "name": "Publishers.SwitchToLatest.upstream",
@@ -19540,7 +19562,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/switchtolatest/upstream",
-      "area": "Combine/Flattening"
+      "area": "Combine/Flattening",
+      "compileProbe": "Combine/Flattening/compile_SwitchToLatest_upstream"
     },
     {
       "name": "Publishers.SwitchToLatest.receive(subscriber:)",
@@ -19559,7 +19582,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
-      "area": "Combine/Flattening"
+      "area": "Combine/Flattening",
+      "compileProbe": "Combine/Flattening/compile_conformances_SwitchToLatest"
     }
   ]
 }
