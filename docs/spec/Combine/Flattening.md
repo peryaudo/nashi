@@ -1,0 +1,593 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Combine/Flattening
+
+Spec memo for the operators of `Publisher` that republish the elements of publishers made from, or
+sent by, another publisher (the four `flatMap(maxPublishers:_:)` and the four `switchToLatest()`)
+and the two publishers they return (`Publishers.FlatMap`, `Publishers.SwitchToLatest`)
+(PROMPT.md §7.6 step 2). Every statement is an own-words summary of the cited page; nothing is
+quoted. "Unspecified" marks what the pages do not say; each such item states the inputs that make
+the open answers differ and the value that tells them apart.
+
+The oracle has not run for this area. The memo states no answer to an Unspecified item, and
+nothing in it comes from an observation.
+
+## Sources
+
+Fetched 2026-11-28, one page at a time, more than one second apart. The developer.apple.com pages
+were read as the page data the documentation site renders
+(`https://developer.apple.com/tutorials/data/documentation/<path>.json` for the page
+`https://developer.apple.com/documentation/<path>`). The exact URL of each symbol is in
+`api-docs/Combine.json` under `url`.
+
+| Tag | Page |
+|---|---|
+| [Publisher] | https://developer.apple.com/documentation/combine/publisher (the list that names the eight operators of the area: republishing elements by subscribing to new publishers) |
+| [fm] | https://developer.apple.com/documentation/combine/publisher/flatmap(maxpublishers:_:)-3k7z5 |
+| [fmInnerNever] | https://developer.apple.com/documentation/combine/publisher/flatmap(maxpublishers:_:)-4of8w |
+| [fmUpNever] | https://developer.apple.com/documentation/combine/publisher/flatmap(maxpublishers:_:)-qxf |
+| [fmBothNever] | https://developer.apple.com/documentation/combine/publisher/flatmap(maxpublishers:_:)-hyb0 |
+| [stl] | https://developer.apple.com/documentation/combine/publisher/switchtolatest()-453ht |
+| [stlUpNever] | https://developer.apple.com/documentation/combine/publisher/switchtolatest()-1c51y |
+| [stlInnerNever] | https://developer.apple.com/documentation/combine/publisher/switchtolatest()-20v3t |
+| [stlBothNever] | https://developer.apple.com/documentation/combine/publisher/switchtolatest()-9eb3r |
+| [FlatMap] | https://developer.apple.com/documentation/combine/publishers/flatmap and its member pages `init(upstream:maxpublishers:transform:)`, `output`, `failure`, `upstream`, `maxpublishers`, `transform` |
+| [SwitchToLatest] | https://developer.apple.com/documentation/combine/publishers/switchtolatest and its member pages `init(upstream:)`, `output`, `failure`, `upstream` |
+
+Neither type page lists `receive(subscriber:)` among its members, and the requests for
+`publishers/flatmap/receive(subscriber:)` and `publishers/switchtolatest/receive(subscriber:)`
+answered 404; the entries for it cite the page of the requirement of `Publisher`. Statements about
+`Publisher`, `Subscriber`, `Subscription`, and `Subscribers.Demand` rest on
+`docs/spec/Combine/Protocols.md`; about `sink` and `Just` on `docs/spec/Combine/Sink.md`; about
+`PassthroughSubject` and `CurrentValueSubject` on `docs/spec/Combine/Subjects.md`; about
+`Publishers.Sequence` on `docs/spec/Combine/Sequence.md`; about `Publishers.Map` and
+`Publishers.SetFailureType` on `docs/spec/Combine/Mapping.md`.
+
+## Scope
+
+- In: the 24 entries `api-docs/Combine.json` lists under the area `Combine/Flattening`: the 8
+  operators of `Publisher` (two names; the overloads share a name and differ in declaration,
+  `where`, and `url`), the 2 structures, their 2 conformances to `Publisher`, the 4 type aliases
+  `Output` and `Failure`, 2 initializers, 4 properties, and the 2 `receive(subscriber:)` that
+  `Publisher` requires (recorded with `requirementOf` and the protocol's page).
+- Availability: [fm], [stl], and both structures with all their members from iOS 13 (iPadOS 13,
+  Mac Catalyst 13, macOS 10.15, tvOS 13, watchOS 6, visionOS 1). The six other operators
+  ([fmInnerNever], [fmUpNever], [fmBothNever], [stlUpNever], [stlInnerNever], [stlBothNever]) from
+  iOS 14 (iPadOS 14, Mac Catalyst 14, macOS 11, tvOS 14, watchOS 7, visionOS 1). Nothing is
+  deprecated and nothing is marked beta.
+- Neither structure lists a conformance other than `Publisher`; in particular neither is
+  `Equatable`.
+- Out: `Publishers.Map` and `Publishers.SetFailureType` themselves (`Combine/Mapping`), which three
+  of the operators use in their result types; `merge` (`Combine/Combining`); `append` and `prepend`
+  (`Combine/SequenceOperators`); `catch` and the other operators that replace a publisher after a
+  failure (`Combine/ErrorHandling`); the scheduler-based operators.
+
+### The overloads
+
+The four `flatMap` differ in which of the two failures is `Never`; the closure's result type is `P`.
+
+| Page | Constraints | Result type |
+|---|---|---|
+| [fm] | `P.Failure` is the failure of the receiver (and a second generic parameter `T`, which is `P.Output`) | `Publishers.FlatMap<P, Self>` |
+| [fmInnerNever] | `P.Failure` is `Never` | `Publishers.FlatMap<Publishers.SetFailureType<P, Self.Failure>, Self>` |
+| [fmUpNever] | the failure of the receiver is `Never` | `Publishers.FlatMap<P, Publishers.SetFailureType<Self, P.Failure>>` |
+| [fmBothNever] | both are `Never` | `Publishers.FlatMap<P, Self>` |
+
+The four `switchToLatest` are all without parameters and require the output of the receiver to be
+a publisher.
+
+| Page | Constraints | Result type |
+|---|---|---|
+| [stl] | the failure of the receiver is the failure of its output | `Publishers.SwitchToLatest<Self.Output, Self>` |
+| [stlUpNever] | the failure of the receiver is `Never` | `Publishers.SwitchToLatest<Self.Output, Publishers.SetFailureType<Self, Self.Output.Failure>>` |
+| [stlInnerNever] | the failure of the output is `Never` | `Publishers.SwitchToLatest<Publishers.SetFailureType<Self.Output, Self.Failure>, Publishers.Map<Self, Publishers.SetFailureType<Self.Output, Self.Failure>>>` |
+| [stlBothNever] | both are `Never` | `Publishers.SwitchToLatest<Self.Output, Self>` |
+
+When exactly one failure is `Never` and the other is not, one overload applies. When both failures
+are the same error type that is not `Never`, only [fm] and [stl] apply. When both are `Never`,
+all four apply, and which one a call selects is a rule of the compiler, not a statement of a page;
+[fm] and [fmBothNever] have the same result type, and so have [stl] and [stlBothNever], so a call
+with both failures `Never` whose result is assigned to that type builds whichever is selected. A
+compile probe of [fmInnerNever], [fmUpNever], [stlUpNever], or [stlInnerNever] must use failures
+that leave only that overload, and must state the type of the result.
+
+### Decisions taken from the pages
+
+To be lifted into `DECISIONS.md` by the supervisor; a unit does not edit that file.
+
+- The overloads are one page each. `api-docs` has an entry per page. The pages of [fmUpNever],
+  [fmBothNever], and the four `switchToLatest` give constraints on the receiver in a line of
+  their own, outside the declaration (available when the failure is `Never`, and so on); `api-docs`
+  records them in `where`, before the constraints of the declaration, as `Self.Failure == Never`
+  is recorded for `Publisher.sink(receiveValue:)`. [stl] and [stlBothNever] have the same
+  declaration and differ in `where` and `url` only.
+- [fmInnerNever], [fmUpNever], and [fmBothNever] have the summary, the parameters, and the return
+  value of [fm] and no discussion; [stlUpNever], [stlInnerNever], and [stlBothNever] have the
+  discussion of [stl] without its example. The statements of [fm] and [stl] are taken for all
+  overloads, since the result types say that the other overloads only bring the two failures to
+  one type before they make the same publisher. Whether the events agree is asked below (F30,
+  S26).
+- The summary and the return value of [fm] speak of transforming the elements into "a publisher";
+  the discussion says that the closure makes a publisher for each element received and that the
+  subscriber gets the events of those publishers. The discussion is taken as the statement.
+- The parameter `maxPublishers` is described, on [fm] and on the page of the property, as the
+  greatest number of publisher subscriptions that exist at the same time, and nothing else is said
+  of it: not what counts as the end of one, not what happens to an element of the upstream that
+  arrives while that many exist, and not what `.none` means. All of that is Unspecified below.
+- `receive(subscriber:)` of each type is declared with the constraints `Publisher` requires for
+  that type's output and failure; the `where` clause in `api-docs` is written from those, since no
+  page states it.
+- The six iOS 14 operators are declared without an availability attribute, as
+  `Publisher.assign(to:)` is; `api-docs` records the availability of the page.
+- The example of [stl] and the first example of [SwitchToLatest] use `URLSession` and a dispatch
+  queue and state that their output depends on timing. Nothing of them is taken as a fixed
+  sequence of events.
+
+## Documented behavior
+
+`flatMap(maxPublishers:_:)` [fm] [fmInnerNever] [fmUpNever] [fmBothNever], `Publishers.FlatMap`
+[FlatMap]
+- For each element the upstream publishes, the closure is called with that element and returns a
+  publisher (an inner publisher). The subscriber of the operator receives the elements the inner
+  publishers publish.
+- An inner publisher may publish more than one element.
+- An inner publisher that finishes does not finish the stream the subscriber sees.
+- An inner publisher that fails makes the stream fail.
+- `maxPublishers` is the greatest number of subscriptions to inner publishers that exist at one
+  time. The operator's parameter has the default `.unlimited`; the initializer of the structure
+  has no default.
+- `Output` is the output of the inner publisher; `Failure` is the failure of the upstream (which
+  the structure requires to be the failure of the inner publisher).
+- `upstream` is the publisher the elements come from, `maxPublishers` the limit, and `transform`
+  the closure; the parameters of the initializer have the same names and descriptions.
+- Result types of the overloads: see the table above. [fmInnerNever] wraps the inner publisher in
+  `Publishers.SetFailureType` with the failure of the receiver; [fmUpNever] wraps the receiver in
+  `Publishers.SetFailureType` with the failure of the inner publisher.
+
+`switchToLatest()` [stl] [stlUpNever] [stlInnerNever] [stlBothNever], `Publishers.SwitchToLatest`
+[SwitchToLatest]
+- The upstream publishes publishers (inner publishers). The subscriber of the operator receives
+  the elements of the inner publisher the upstream sent most recently, as one stream of elements;
+  it does not see the publishers.
+- When the upstream sends a new inner publisher, the operator cancels its subscription to the
+  previous one.
+- An inner publisher that had finished before the next one arrived has delivered its elements;
+  the pages say so of the timing example (earlier requests that complete before they can be
+  cancelled show in the output).
+- `Output` is the output of the inner publisher and `Failure` its failure (which the structure
+  requires to be the failure of the upstream).
+- `upstream` is the publisher the inner publishers come from; the initializer takes it.
+- Result types of the overloads: see the table above. [stlUpNever] wraps the receiver in
+  `Publishers.SetFailureType` with the failure of the inner publisher; [stlInnerNever] maps the
+  receiver with `Publishers.Map` to inner publishers wrapped in `Publishers.SetFailureType` with
+  the failure of the receiver.
+
+What the pages state and a probe can record directly:
+- flatMap over an upstream of three elements whose inner publishers each publish two elements
+  and finish, with unlimited demand: the subscriber receives the six elements and no failure
+  (their order and the end are F12 and F17).
+- flatMap whose second inner publisher fails: the subscriber receives that failure.
+- flatMap whose first inner publisher finishes while the upstream has not ended: the subscriber
+  has not received a completion at that point.
+- `maxPublishers` of a publisher made by the operator without the argument is `.unlimited`; with
+  `.max(2)` it is `.max(2)`; of one made by the initializer it is the argument.
+- `upstream` of the result of [fm], [fmInnerNever], [fmBothNever], [stl], and [stlBothNever] has
+  the type of the receiver; of [fmUpNever] and [stlUpNever] the type
+  `Publishers.SetFailureType` over the receiver; of [stlInnerNever] the type `Publishers.Map` over
+  the receiver. With an `Equatable` receiver (a `Just`, a sequence publisher) a probe can record
+  whether `upstream`, or the `upstream` of that wrapper, is equal to the receiver; the pages say
+  what the property is, and that the operator stores the receiver itself there is the reading
+  taken (F1, S1).
+- `transform` of a `FlatMap` made by the initializer, called by the probe with an element,
+  returns what the closure given returns.
+- switchToLatest over a subject of subjects: after the upstream sent a first and then a second
+  inner subject, an element sent to the second reaches the subscriber, and the first has been
+  cancelled (when, and what an element sent to the first does, are S8 to S10).
+
+## Unspecified: confirm with a probe
+
+The pages give no sequence of calls for either operator: nothing about when the upstream or an
+inner publisher is subscribed to, what it is asked for, what it is handed back for an element,
+what happens without demand, the order of ends, cancellation, or what the subscriptions are.
+
+How the items below are meant to be observed (the probe author decides the helpers; this fixes
+only the vocabulary of the items):
+- A **logging publisher** is a publisher written in the probe that logs when it is subscribed to,
+  hands its subscriber a subscription that logs every `request(_:)` with its demand and every
+  `cancel()`, and sends an element, a completion, or a subscription only when the probe tells it
+  to, whatever was requested, and logs the demand each `receive(_:)` hands back. An item that
+  says "the upstream" or "an inner publisher" without naming a type means one of these, each with
+  a label of its own (`up`, `in1`, `in2`, ... in the order in which the closure returned them, or
+  in which the upstream sent them).
+- A **logging subscriber** is a subscriber written in the probe that logs every call it receives,
+  keeps its subscription, requests only what the probe tells it to, and returns from
+  `receive(_:)` the demand the probe chose (`.none` unless the item says otherwise).
+- All of them write to one log on one thread, so the order of the lines is the order of the
+  calls; "the record" is that log, taken at the points the item names.
+- Elements are chosen so that their origin shows: the upstream sends 1, 2, 3; inner publisher
+  `in<k>` sends 10k+1, 10k+2, ... (11, 12 for the first; 21, 22 for the second). The failure type
+  is an error enumeration of the probe with two cases, so that which failure arrived shows.
+- R65 applies to two cases that look harmless: a closure of flatMap that returns the same
+  subject for two elements, and a subject sent twice to switchToLatest without the first
+  subscription having ended, make two subscribers of one subject, and the simulator serves them in
+  an order that varies between runs. An item that needs one publisher object in two places uses a
+  logging publisher that sends to its subscribers one at a time on the probe's command, never a
+  subject, or records only what does not depend on the order (the number of elements, the set of
+  them sorted).
+
+The pages do not say that the process survives the following, and RULEBOOK R64 applies to any of
+them that ends the oracle host's process: `maxPublishers` of `.none` (F8); `request(.none)`
+through the subscription the subscriber received (F27, S23); a publisher that sends an element or
+an end before it handed over a subscription, hands over a second subscription, or sends after it
+ended (F28, F29, S24, S25); a call back into the operator from inside the subscriber or the
+closure (F31, S27). Each of these items names the nearest inputs that the pages do cover, which
+bound it.
+
+### flatMap
+
+Unless an item says otherwise, the operator is [fm] over a logging upstream with a closure that
+returns the next logging inner publisher and logs its argument, `maxPublishers` is left out, and
+the subscriber is a logging subscriber. The same sequence of events is asked of the publisher
+made with `Publishers.FlatMap.init(upstream:maxPublishers:transform:)` wherever an item says "also
+through the initializer".
+
+Subscription and what the upstream is asked for
+- F1. What `upstream`, `maxPublishers`, and `transform` of the result of the operator hold:
+  whether `upstream` is the receiver itself (an `Equatable` receiver compares equal), and whether
+  `transform` is the closure given (calling it with an element logs that element once and returns
+  the inner publisher the closure returns). Also for the publisher made through the initializer
+  with `.max(3)`. Whether the initializer or the operator calls the closure or subscribes to
+  anything (the record after the publisher was made and nothing was subscribed).
+- F2. The order of the first calls when the subscriber is attached: whether the upstream is
+  subscribed to at once; whether the subscriber receives its subscription before the upstream is
+  subscribed to, when the upstream hands over its subscription, or only later; whether the
+  subscriber receives it at all when the upstream never hands one over. Inputs: an upstream that
+  hands over its subscription inside `receive(subscriber:)`, and one that hands it over when the
+  probe says so, with the record taken before and after.
+- F3. What the upstream is asked for with `maxPublishers` left out, and when: at the handing over
+  of the upstream's subscription or at the first request of the subscriber, and whether as
+  `.unlimited`. Inputs: a subscriber that requests nothing, record; then `request(.max(1))`,
+  record.
+- F4. The same with `.max(1)`, `.max(2)`, and `.max(3)`: whether the upstream is asked for
+  exactly that number, once. Whether a request of the subscriber ever reaches the upstream (the
+  record after `request(.max(5))` and after `request(.unlimited)` must show the lines of the
+  upstream's subscription, or none).
+- F5. What the upstream is handed back from `receive(_:)` for an element, with `maxPublishers`
+  left out and with `.max(2)`; whether the answer depends on the demand of the subscriber
+  (subscriber with no request, with `.max(1)`, with `.unlimited`).
+- F6. With `.max(1)` and with `.max(2)`: what the upstream is asked for when an inner publisher
+  finishes (nothing, one more, the limit again), whether the request is made before or after
+  other effects of that completion, and whether it is made when the upstream has already
+  finished. Inputs: `.max(1)`, the upstream sends 1, `in1` sends 11 and finishes, record; the
+  upstream sends 2, `in2` sends 21 and finishes, record. With `.max(2)`: two inner publishers
+  active, the second finishes first.
+- F7. An upstream that sends more elements than it was asked for. Inputs: `.max(1)`, the upstream
+  sends 1 and then 2 while `in1` has not ended. Whether the closure is called for 2, whether
+  `in2` is subscribed to at once, held until `in1` ends, or never, and what the upstream is handed
+  back; then `in1` finishes, record.
+- F8. `maxPublishers` of `.none`. The pages state no precondition. Whether the upstream is
+  subscribed to and asked for anything, whether the closure is called for an element the upstream
+  sends anyway, and whether the subscriber receives anything; then the upstream finishes.
+  Bounded by: making the publisher with `.none` and reading `maxPublishers` without subscribing
+  (which the pages cover), and the same sequence with `.max(1)` (F4, F7).
+- F9. Whether the closure is called exactly once per element of the upstream, inside the
+  upstream's `receive(_:)` (the line of the closure lies between the upstream's send and the
+  demand handed back), and whether the inner publisher is subscribed to before that
+  `receive(_:)` returns.
+
+What an inner publisher is asked for, and elements without demand
+- F10. What an inner publisher is asked for when it hands over its subscription, when the
+  subscriber has requested `.unlimited`, `.max(3)`, and nothing: `.unlimited`, the subscriber's
+  outstanding demand, `.max(1)`, or nothing. Inputs: one upstream element, the three subscribers,
+  record after `in1` handed over its subscription. Whether the subscription of `in1` is requested
+  from inside `in1`'s `receive(subscription:)`.
+- F11. What an inner publisher is handed back from `receive(_:)` for an element, and whether a
+  further `request(_:)` reaches its subscription after an element was delivered, for the three
+  subscribers of F10.
+- F12. With unlimited demand and two inner publishers active: whether each element is delivered to
+  the subscriber inside the inner publisher's `receive(_:)`, in the order of arrival. Inputs:
+  `in1` sends 11, `in2` sends 21, `in1` sends 12, `in2` sends 22; the record shows each delivery
+  between the send and the demand handed back, or later.
+- F13. An element of an inner publisher that arrives when the subscriber has no outstanding
+  demand: delivered anyway, dropped, or held. Inputs: the subscriber requests nothing; `in1`
+  sends 11; record; the subscriber requests `.max(1)`; record. If it is held: whether a second
+  element of the same inner publisher (12, sent before the request) is held too, replaces the
+  first, or is dropped (the record after `request(.max(1))` twice, or after `request(.max(2))`
+  shows which elements arrive and in which order).
+- F14. Held elements of two inner publishers: the order in which they are delivered when demand
+  arrives (the order of arrival, or the order in which the inner publishers were subscribed to).
+  Inputs: no demand; `in2` sends 21, then `in1` sends 11; `request(.max(1))`, record;
+  `request(.max(1))`, record. And what each inner publisher is asked for after its held element
+  was delivered.
+- F15. Finite demand across inner publishers. Inputs: the subscriber requests `.max(2)`; `in1`
+  sends 11, `in2` sends 21, `in1` sends 12, record; then `request(.max(1))`, record. Whether the
+  third element is held and then delivered, and what `in1` and `in2` were asked for and handed
+  back at each step.
+- F16. The demand the subscriber returns from `receive(_:)`: whether it is added to the
+  outstanding demand. Inputs: `request(.max(1))`, a subscriber that returns `.max(1)` for its
+  first element and `.none` afterwards; `in1` sends 11, 12, 13; the record shows two elements
+  delivered and one held, or one and two. The same with a returned `.unlimited`.
+
+Completion order
+- F17. The upstream finishes while inner publishers are active: whether the subscriber is
+  finished only when the last inner publisher has finished, and whether elements of the inner
+  publishers sent after the upstream's end are delivered. Inputs: unlimited demand; the upstream
+  sends 1, 2 and finishes, record; `in1` sends 11 and finishes, record; `in2` sends 21 and
+  finishes, record.
+- F18. All inner publishers have finished and then the upstream finishes: whether the subscriber
+  is finished inside the upstream's completion. And an upstream that finishes without ever having
+  sent an element (also `Empty` as the upstream, with a sink).
+- F19. The upstream and every inner publisher have finished while an element is held for want of
+  demand: whether the completion reaches the subscriber at once (and the element is lost), or
+  only after the element was delivered. Inputs: no demand; the upstream sends 1 and finishes;
+  `in1` sends 11 and finishes; record; `request(.max(1))`; record.
+- F20. Whether the completion reaches a subscriber that never requested anything, when nothing is
+  held. Inputs: no demand; the upstream sends 1 and finishes; `in1` finishes without an element;
+  record.
+- F21. What follows an end: after the subscriber was finished, the upstream or an inner publisher
+  sends a further element or a further end, and the subscriber requests again. Whether anything
+  reaches the subscriber or a subscription, and what the sender is handed back.
+
+Failure
+- F22. An inner publisher fails while another is active and the upstream has not ended: whether
+  the failure reaches the subscriber at once, whether the upstream and the other inner publisher
+  are cancelled and in which order relative to each other and to the subscriber's
+  `receive(completion:)`, and whether the failing inner publisher's own subscription is
+  cancelled. Then: an element of the surviving inner publisher and of the upstream (delivered or
+  not, the closure called or not, what is handed back).
+- F23. The upstream fails while inner publishers are active: whether the subscriber fails at once
+  or after the inner publishers end, and whether the inner publishers are cancelled, in which
+  order.
+- F24. A failure while an element is held for want of demand (of an inner publisher, and of the
+  upstream): whether the failure is passed on at once and the element dropped. Inputs: as F19
+  with a failure in place of the last completion, and a request afterwards.
+- F25. A second failure: after an inner publisher failed, another inner publisher or the upstream
+  fails with the other error case. Whether the subscriber receives only the first.
+
+Cancellation
+- F26. `cancel()` through the subscription the subscriber received, with two inner publishers
+  active: whether the upstream and both inner publishers are cancelled and in which order; a
+  second `cancel()`; a `request(_:)` after it; elements and ends sent by the upstream and the
+  inner publishers afterwards (delivered or not, the closure called or not). Also `cancel()`
+  before the upstream sent anything, and `cancel()` before the upstream handed over its
+  subscription, followed by the handing over (whether that subscription is cancelled).
+
+Calls the pages set no rule for
+- F27. `request(.none)` through the subscription the subscriber received. Bounded by:
+  `request(.max(1))` as the first request (F13).
+- F28. An upstream that sends an element, a completion, or a failure before it handed over a
+  subscription; one that hands over a second subscription (whether the second is cancelled and
+  the first kept); one that sends after it finished (F21).
+- F29. An inner publisher that sends an element or an end before it handed over a subscription;
+  one that hands over a second subscription; one that sends more than it was asked for, for each
+  answer F10 can have (covered by F13 when the inner publisher is asked for nothing or one); one
+  that never hands over a subscription while `maxPublishers` is `.max(1)` and then finishes
+  (whether that counts as the end of one of the limited subscriptions).
+- F31. A call back into the operator. Inputs: a subscriber whose `receive(_:)` makes the upstream
+  send the next element, makes an inner publisher send, calls `request(.max(1))`, or calls
+  `cancel()` before it returns; a closure that makes the upstream send while it runs. The record
+  shows whether the nested event is handled inside the outer call or after it, and the order in
+  which the subscriber sees the elements.
+
+The other overloads and other publishers
+- F30. [fmInnerNever], [fmUpNever], [fmBothNever]: whether the sequence of events of F3, F5, F10,
+  F12, F17, and F22 (where a failure is possible: [fmInnerNever] only through the upstream,
+  [fmUpNever] only through an inner publisher, [fmBothNever] never) is the one of [fm]; what the
+  logging upstream of [fmUpNever] and the logging inner publisher of [fmInnerNever] see is seen
+  through `Publishers.SetFailureType`. For [fmInnerNever]: whether `transform` of the result,
+  called with an element, returns a `SetFailureType` whose `upstream` is the publisher the
+  closure returns (an `Equatable` inner publisher such as `Just`). For [fmUpNever]: whether the
+  `upstream` of the result's `upstream` is the receiver.
+- F32. Inner publishers that deliver everything while they are being subscribed to. Inputs, each
+  with a sink (unlimited demand) and with a logging subscriber of `.max(2)` followed by further
+  requests of `.max(1)`: `[1, 2, 3].publisher.flatMap { Just($0 * 10) }`;
+  `[1, 2, 3].publisher.flatMap { [$0 * 10 + 1, $0 * 10 + 2].publisher }`; the same with
+  `maxPublishers: .max(1)`; an upstream `PassthroughSubject` with sequence publishers as inner
+  publishers. The order of the elements, when the completion arrives, and which elements wait for
+  demand.
+- F33. `Empty` and `Fail` as inner publishers, and `Fail` as the upstream: an inner `Empty` that
+  completes at once between two inner publishers that publish, with `.max(1)`; an inner `Fail`
+  for the second of three upstream elements of a sequence publisher (whether the closure is
+  called for the third, and which elements arrive before the failure).
+- F34. Subjects as inner publishers, one subject per upstream element (never one subject twice,
+  see above): an inner `CurrentValueSubject` delivers its value when it is subscribed to (the
+  order relative to the upstream's next element), and `send(completion:)` on the upstream
+  subject while an inner subject is active.
+- F35. A second subscriber of the same `FlatMap` value: whether the upstream is subscribed to
+  again, the closure is called for each subscriber's elements, and the two streams are
+  independent. Each subscriber has a log of its own (R65); the upstream is a logging publisher
+  that sends to one subscriber at a time on command.
+
+What the subscriptions are
+- F36. The subscription the subscriber receives: whether it has a `description`, a custom mirror,
+  and a playground description, and their values (the text, the labels of the mirror's children
+  and its display style, the playground description); its `combineIdentifier` compared with the
+  one of a second subscription of the same publisher (different or equal).
+- F37. What the operator subscribes to the upstream (the subscriber the logging upstream
+  receives): the same questions as F36, whether it is also a `Subscription` or a `Cancellable`
+  (a cast), and whether it is the same object as, or has the `combineIdentifier` of, the
+  subscription the subscriber received.
+- F38. What the operator subscribes to an inner publisher: the same questions as F37, and whether
+  two inner publishers receive subscribers with different `combineIdentifier`s.
+- F39. What is released, and when: whether the subscriber (a class instance held weakly by the
+  probe) is released after a completion, a failure, and a `cancel()` while the probe still holds
+  the subscription it received and the logging publishers still hold what was subscribed to
+  them; and whether an object the closure captures is released then.
+
+### switchToLatest
+
+Unless an item says otherwise, the operator is [stl] over a logging upstream whose output type is
+the logging inner publisher, with a logging subscriber. The same sequence of events is asked of
+the publisher made with `Publishers.SwitchToLatest.init(upstream:)` wherever an item says "also
+through the initializer".
+
+Subscription and what the upstream is asked for
+- S1. What `upstream` of the result holds: whether it is the receiver itself (an `Equatable`
+  receiver, such as a `Just` of a `Just`, compares equal), also through the initializer. Whether
+  making the publisher subscribes to anything.
+- S2. The order of the first calls when the subscriber is attached: whether the upstream is
+  subscribed to at once; whether the subscriber receives its subscription before the upstream is
+  subscribed to, when the upstream hands over its subscription, or only later; whether it
+  receives one at all when the upstream never hands one over. Inputs as F2.
+- S3. What the upstream is asked for, and when: at the handing over of its subscription or at
+  the first request of the subscriber; `.unlimited`, the subscriber's demand, or `.max(1)`.
+  Whether later requests of the subscriber reach the upstream. Inputs: a subscriber that requests
+  nothing, record; `request(.max(1))`, record; `request(.unlimited)`, record.
+- S4. What the upstream is handed back from `receive(_:)` for an inner publisher, with a
+  subscriber of no demand, of `.max(1)`, and of `.unlimited`.
+- S5. Whether an inner publisher is subscribed to inside the upstream's `receive(_:)`, before it
+  returns, and whether it is subscribed to when the subscriber has requested nothing yet.
+
+What an inner publisher is asked for
+- S6. What the first inner publisher is asked for when it hands over its subscription, when the
+  subscriber has requested `.unlimited`, `.max(3)`, and nothing; and whether, in the last case, a
+  later `request(.max(2))` of the subscriber reaches the inner publisher's subscription, with
+  which demand.
+- S7. A request of the subscriber made before any inner publisher arrived: whether the first
+  inner publisher is then asked for it. A request made while an inner publisher is active:
+  whether it reaches that inner publisher's subscription unchanged. Inputs: `request(.max(2))`,
+  the upstream sends `in1`, record; `request(.max(1))`, record.
+- S8. The switch. Inputs: unlimited demand; the upstream sends `in1`; `in1` sends 11; the
+  upstream sends `in2`; record; `in1` sends 12; `in2` sends 21; record. The order of the
+  cancellation of `in1` and the subscribing to `in2` (the documented statement is that `in1` is
+  cancelled; whether before `in2` is subscribed to, or after), what `in1` is handed back for 12,
+  and whether 12 reaches the subscriber.
+- S9. What the new inner publisher is asked for after a switch with finite demand: what is left
+  of the subscriber's demand after the elements already delivered, the demand as first
+  requested, or `.unlimited`. Inputs: `request(.max(3))`; `in1` sends 11; the upstream sends
+  `in2`; record of what `in2`'s subscription is asked for; `in2` sends 21, 22, 23; record of what
+  arrives.
+- S10. An inner publisher that sends more than it was asked for, and one that sends when the
+  subscriber has no demand: delivered, dropped, or held; what it is handed back. Inputs: no
+  demand; the upstream sends `in1`; `in1` sends 11; record; `request(.max(1))`; record. And
+  `request(.max(1))`; `in1` sends 11, 12; record; `request(.max(1))`; record.
+- S11. The demand the subscriber returns from `receive(_:)`: whether it is handed back to the
+  inner publisher, added to the outstanding demand, and carried over a switch. Inputs:
+  `request(.max(1))`, a subscriber that returns `.max(1)` for its first element; `in1` sends 11
+  (record of what `in1` is handed back); the upstream sends `in2` (record of what `in2` is asked
+  for).
+- S12. An inner publisher that hands over its subscription late: the upstream sends `in1`, which
+  does not hand over a subscription, then `in2`. Whether `in1` is cancelled when it hands one over
+  afterwards, and whether an element it sends then reaches the subscriber.
+
+Completion order
+- S13. The upstream finishes while an inner publisher is active: whether the subscriber is
+  finished only when that inner publisher finishes, and whether its elements sent in between are
+  delivered. Inputs: unlimited demand; the upstream sends `in1` and finishes, record; `in1`
+  sends 11, record; `in1` finishes, record.
+- S14. An inner publisher finishes while the upstream has not ended: whether the subscriber is
+  left unfinished, whether a request of the subscriber made then is kept for the next inner
+  publisher, and whether the next inner publisher the upstream sends is subscribed to and its
+  elements delivered. Then the upstream finishes with no inner publisher active: whether the
+  subscriber is finished inside the upstream's completion.
+- S15. An upstream that finishes without ever having sent an inner publisher (also `Empty` as
+  the upstream, with a sink), and one whose completion reaches a subscriber that never requested
+  anything.
+- S16. A completion of an inner publisher that was replaced: `in1` finishes after the upstream
+  sent `in2`. Whether it is ignored (the subscriber stays unfinished after the upstream has
+  finished too, until `in2` finishes).
+- S17. What follows an end: after the subscriber was finished, the upstream sends a further
+  inner publisher (subscribed to or not), an inner publisher sends a further element, and the
+  subscriber requests again.
+
+Failure
+- S18. The active inner publisher fails: whether the failure reaches the subscriber at once,
+  whether the upstream is cancelled, in which order relative to the subscriber's
+  `receive(completion:)`, and whether the inner publisher's own subscription is cancelled. Then
+  the upstream sends a further inner publisher (subscribed to or not).
+- S19. The upstream fails while an inner publisher is active: whether the subscriber fails at
+  once or when the inner publisher ends, and whether the inner publisher is cancelled.
+- S20. A failure of an inner publisher that was replaced: `in1` fails after the upstream sent
+  `in2`. Whether the subscriber receives it. And a second failure with the other error case
+  after the first reached the subscriber.
+- S21. A failure when the subscriber has requested nothing: whether it is delivered.
+
+Cancellation
+- S22. `cancel()` through the subscription the subscriber received, with an inner publisher
+  active: whether the upstream and the inner publisher are cancelled and in which order; a
+  second `cancel()`; a `request(_:)` after it; an inner publisher the upstream sends afterwards
+  (subscribed to or not, cancelled or not) and an element of the old one. Also `cancel()` before
+  any inner publisher arrived, and before the upstream handed over its subscription, followed by
+  the handing over.
+
+Calls the pages set no rule for
+- S23. `request(.none)` through the subscription the subscriber received, before and while an
+  inner publisher is active. Bounded by: `request(.max(1))` in the same places (S7).
+- S24. An upstream that sends an inner publisher, a completion, or a failure before it handed
+  over a subscription; one that hands over a second subscription; one that sends after it
+  finished (S17).
+- S25. An inner publisher that sends an element or an end before it handed over a subscription,
+  and one that hands over a second subscription.
+- S27. A call back into the operator. Inputs: a subscriber whose `receive(_:)` makes the upstream
+  send the next inner publisher, calls `request(.max(1))`, or calls `cancel()` before it returns;
+  an inner publisher that sends an element from inside the `request(_:)` it receives. The record
+  shows whether the nested event is handled inside the outer call or after it, and whether the
+  element that was being delivered when the switch happened is followed by further elements of
+  the old inner publisher.
+
+The other overloads and other publishers
+- S26. [stlUpNever], [stlInnerNever], [stlBothNever]: whether the sequence of events of S3, S6,
+  S8, S13, and S18 or S19 (where a failure is possible: [stlUpNever] only through an inner
+  publisher, [stlInnerNever] only through the upstream, [stlBothNever] never) is the one of
+  [stl]; what the logging upstream of [stlUpNever] sees is seen through
+  `Publishers.SetFailureType`, and what the logging upstream and the logging inner publishers of
+  [stlInnerNever] see through `Publishers.Map` and `Publishers.SetFailureType`. For [stlUpNever]:
+  whether the `upstream` of the result's `upstream` is the receiver. For [stlInnerNever]: whether
+  the `upstream` of the result's `upstream` is the receiver, and whether its `transform`, called
+  with an inner publisher, returns a `SetFailureType` whose `upstream` is that publisher
+  (`Equatable` publishers such as `Just`).
+- S28. Inner publishers that deliver everything while they are being subscribed to. Inputs, each
+  with a sink and with a logging subscriber of `.max(2)` followed by further requests of
+  `.max(1)`: a sequence publisher of three sequence publishers of two elements each; a sequence
+  publisher of three `Just`; `Just(Just(1))`; an upstream `PassthroughSubject` of sequence
+  publishers. Which elements arrive, in which order, which are lost when demand is short, and
+  when the completion arrives.
+- S29. Subjects as inner publishers, each sent once: a `CurrentValueSubject` delivers its value
+  when it is subscribed to; elements sent to a replaced subject; `send(completion:)` on the
+  upstream subject while an inner subject is active. One inner publisher sent twice in a row
+  (the previous subscription cancelled and a new one made, or nothing done): with a logging
+  publisher, not a subject (see above).
+- S30. A second subscriber of the same `SwitchToLatest` value: whether the upstream is subscribed
+  to again and the two streams are independent. Each subscriber has a log of its own (R65).
+
+What the subscriptions are
+- S31. The subscription the subscriber receives: whether it has a `description`, a custom mirror,
+  and a playground description, and their values; its `combineIdentifier` compared with the one
+  of a second subscription of the same publisher.
+- S32. What the operator subscribes to the upstream: the same questions, whether it is also a
+  `Subscription` or a `Cancellable`, and whether it is the same object as, or has the
+  `combineIdentifier` of, the subscription the subscriber received.
+- S33. What the operator subscribes to an inner publisher: the same questions, and whether the
+  inner publisher after a switch receives a subscriber with a different `combineIdentifier`.
+- S34. What is released, and when: whether the subscriber (a class instance held weakly by the
+  probe) is released after a completion, a failure, and a `cancel()` while the probe still holds
+  the subscription it received and the logging publishers still hold what was subscribed to them;
+  and whether a replaced inner publisher (a class instance held weakly) is released after the
+  switch.
+
+## Ended the process
+
+Nothing recorded: the oracle has not run.
+
+## Not probed
+
+What the items above leave out, with the inputs that would settle each (RULEBOOK R62):
+
+- Elements, ends, requests, and cancellations from more than one thread at a time. Every item is
+  stated for one thread. Inputs: F12 and S8 with the inner publishers sending from two queues.
+- Demands near `Int.max` and their sums. Inputs: F15 and S9 with `request(.max(Int.max - 1))`
+  twice.
+- `maxPublishers` above three, and `.max(Int.max)`. Inputs: F4 and F6 with `.max(4)` and four
+  inner publishers.
+- More than two inner publishers active at once under `.unlimited`, beyond the three of F32.
+  Inputs: F12 and F22 with five inner publishers.
+- Inner publishers or upstreams that deliver on a scheduler (`Combine/Schedulers`,
+  `Combine/Timing`) or from `URLSession`, as the examples of [fm] and [stl] do; those examples
+  depend on the network and on timing.
+- The values of `description`, the mirror, and the playground description of the two structures
+  themselves; no page lists such a conformance for them.
+- Which overload a call selects when both failures are `Never` (a rule of the compiler; the result
+  types agree, see "The overloads").
+- The unused generic parameter `T` of [fm]: nothing can be said of it but that the declaration
+  builds with `T` inferred.
+- F31 and S27 beyond the inputs they name: a nested call two levels deep, and a closure of
+  flatMap that cancels the subscription.
