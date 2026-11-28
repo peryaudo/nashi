@@ -373,7 +373,8 @@ final class UIKitBuildToolTests: XCTestCase {
 
     /// The flags of the modules below are read strictly: a directory without them, text that is
     /// not JSON, another version, a missing, unknown, or duplicated key, a value of another kind,
-    /// and a compiler that is not there each fail the build by name.
+    /// a text no command can take as an argument (U+0000, a lone surrogate), and a compiler that
+    /// is not there each fail the build by name, before anything is made.
     func testTheFlagsOfTheModulesBelowAreHeldToTheirFormat() throws {
         let build = try ModuleBuild.made()
         let good = try JSONSerialization.jsonObject(with: Data(contentsOf: build.frameworks.appendingPathComponent("flags.json"))) as! [String: Any]
@@ -381,6 +382,12 @@ final class UIKitBuildToolTests: XCTestCase {
             var object = good
             change(&object)
             return String(decoding: try JSONSerialization.data(withJSONObject: object), as: UTF8.self)
+        }
+        let unpaired = "NASHI-UNPAIRED"
+        func surrogate(_ change: (inout [String: Any]) -> Void) throws -> String {
+            let written = try text(change)
+            XCTAssertEqual(written.components(separatedBy: unpaired).count, 2, written)
+            return written.replacingOccurrences(of: unpaired, with: "\\ud800")
         }
         let cases: [(String, String?, String)] = [
             ("absent", nil, "flags.json: No such file or directory"),
@@ -396,6 +403,12 @@ final class UIKitBuildToolTests: XCTestCase {
             ("triple", try text { $0["triple"] = 7 }, "triple is not a text"),
             ("flag", try text { $0["swiftc_flags"] = ["-I", 7] }, "swiftc_flags is not a list of texts"),
             ("flags", try text { $0["link_flags"] = "-L" }, "link_flags is not a list of texts"),
+            ("triple-nul", try text { $0["triple"] = "a\u{0}b" }, "triple holds a text that cannot be an argument of a command"),
+            ("triple-surrogate", try surrogate { $0["triple"] = unpaired }, "triple holds a text that cannot be an argument of a command"),
+            ("flag-nul", try text { $0["link_flags"] = ["-L", "a\u{0}b"] }, "link_flags holds a text that cannot be an argument of a command"),
+            ("flag-surrogate", try surrogate { $0["swiftc_flags"] = ["-I", unpaired] }, "swiftc_flags holds a text that cannot be an argument of a command"),
+            ("clang-flag-surrogate", try surrogate { $0["clang_flags"] = [unpaired] }, "clang_flags holds a text that cannot be an argument of a command"),
+            ("compiler-nul", try text { $0["swiftc"] = "/bin/a\u{0}b" }, "swiftc holds a text that cannot be an argument of a command"),
             ("compiler", try text { $0["swiftc"] = "/nonexistent/swiftc" }, "swiftc is /nonexistent/swiftc, which is not an executable file"),
             ("relative", try text { $0["clang"] = "clang" }, "clang is clang, which is not an executable file"),
         ]
@@ -455,11 +468,27 @@ final class UIKitBuildToolTests: XCTestCase {
         XCTAssertEqual(try Flags.read(build.frameworks), build.below)
     }
 
-    /// A wrong command line is status 2 and builds nothing.
+    /// A wrong command line is status 2 and builds nothing; --timeout is a whole number of seconds
+    /// from 1 to 86400, and both ends of that range are taken.
     func testAWrongCommandLineIsStatusTwo() throws {
         let build = try ModuleBuild.made()
         let work = try build.fresh("usage")
         let out = work.appendingPathComponent("out").path
+        let absent = work.appendingPathComponent("absent").path
+        for timeout in ["-1", "0", "86401", "10000000000", "1000000000000000000000000000000", "1.5", "inf", ""] {
+            let ended = try execute([moduleTool, "--frameworks", absent, "--out", out, "--timeout", timeout])
+            XCTAssertEqual(ended.status, 2, "--timeout \(timeout)\n" + ended.everything)
+            XCTAssertFalse(ended.signalled, "--timeout \(timeout)")
+            XCTAssertTrue(ended.errors.contains("build-module: error: argument --timeout: ") || ended.errors.contains("build-module: error: --timeout must be from 1 to 86400"), ended.errors)
+            XCTAssertFalse(ended.errors.contains("Traceback"), ended.errors)
+            XCTAssertFalse(FileManager.default.fileExists(atPath: out), "--timeout \(timeout)")
+        }
+        // Inside the range the command line is right, and the run goes on to fail at its input.
+        for timeout in ["1", "86400"] {
+            let ended = try execute([moduleTool, "--frameworks", absent, "--out", out, "--timeout", timeout])
+            expectFailure(ended, saying: "flags.json: No such file or directory")
+            XCTAssertFalse(FileManager.default.fileExists(atPath: out), "--timeout \(timeout)")
+        }
         for arguments in [["--out", out], ["--frameworks", build.frameworks.path], ["--frameworks", build.frameworks.path, "--out", out, "--timeout", "0"],
                           ["--frameworks", build.frameworks.path, "--out", out, "--timeout", "nan"], ["--frameworks", build.frameworks.path, "--out", out, "more"]] {
             let ended = try execute([moduleTool] + arguments)
