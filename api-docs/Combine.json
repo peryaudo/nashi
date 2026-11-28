@@ -19140,6 +19140,426 @@
       "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
       "area": "Combine/Combining",
       "compileProbe": "Combine/Combining/compile_conformances_Zip4"
+    },
+    {
+      "name": "Publisher.flatMap(maxPublishers:_:)",
+      "kind": "method",
+      "declaration": "func flatMap<T, P>(maxPublishers: Subscribers.Demand = .unlimited, _ transform: @escaping (Self.Output) -> P) -> Publishers.FlatMap<P, Self>",
+      "where": "T == P.Output, P : Publisher, Self.Failure == P.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/flatmap(maxpublishers:_:)-3k7z5",
+      "area": "Combine/Flattening"
+    },
+    {
+      "name": "Publisher.flatMap(maxPublishers:_:)",
+      "kind": "method",
+      "declaration": "func flatMap<P>(maxPublishers: Subscribers.Demand = .unlimited, _ transform: @escaping (Self.Output) -> P) -> Publishers.FlatMap<Publishers.SetFailureType<P, Self.Failure>, Self>",
+      "where": "P : Publisher, P.Failure == Never",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/flatmap(maxpublishers:_:)-4of8w",
+      "area": "Combine/Flattening"
+    },
+    {
+      "name": "Publisher.flatMap(maxPublishers:_:)",
+      "kind": "method",
+      "declaration": "func flatMap<P>(maxPublishers: Subscribers.Demand = .unlimited, _ transform: @escaping (Self.Output) -> P) -> Publishers.FlatMap<P, Publishers.SetFailureType<Self, P.Failure>>",
+      "where": "Self.Failure == Never, P : Publisher",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/flatmap(maxpublishers:_:)-qxf",
+      "area": "Combine/Flattening"
+    },
+    {
+      "name": "Publisher.flatMap(maxPublishers:_:)",
+      "kind": "method",
+      "declaration": "func flatMap<P>(maxPublishers: Subscribers.Demand = .unlimited, _ transform: @escaping (Self.Output) -> P) -> Publishers.FlatMap<P, Self>",
+      "where": "Self.Failure == Never, P : Publisher, P.Failure == Never",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/flatmap(maxpublishers:_:)-hyb0",
+      "area": "Combine/Flattening"
+    },
+    {
+      "name": "Publisher.switchToLatest()",
+      "kind": "method",
+      "declaration": "func switchToLatest() -> Publishers.SwitchToLatest<Self.Output, Self>",
+      "where": "Self.Failure == Self.Output.Failure, Self.Output : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/switchtolatest()-453ht",
+      "area": "Combine/Flattening"
+    },
+    {
+      "name": "Publisher.switchToLatest()",
+      "kind": "method",
+      "declaration": "func switchToLatest() -> Publishers.SwitchToLatest<Self.Output, Publishers.SetFailureType<Self, Self.Output.Failure>>",
+      "where": "Self.Failure == Never, Self.Output : Publisher",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/switchtolatest()-1c51y",
+      "area": "Combine/Flattening"
+    },
+    {
+      "name": "Publisher.switchToLatest()",
+      "kind": "method",
+      "declaration": "func switchToLatest() -> Publishers.SwitchToLatest<Publishers.SetFailureType<Self.Output, Self.Failure>, Publishers.Map<Self, Publishers.SetFailureType<Self.Output, Self.Failure>>>",
+      "where": "Self.Output : Publisher, Self.Output.Failure == Never",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/switchtolatest()-20v3t",
+      "area": "Combine/Flattening"
+    },
+    {
+      "name": "Publisher.switchToLatest()",
+      "kind": "method",
+      "declaration": "func switchToLatest() -> Publishers.SwitchToLatest<Self.Output, Self>",
+      "where": "Self.Failure == Never, Self.Output : Publisher, Self.Output.Failure == Never",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/switchtolatest()-9eb3r",
+      "area": "Combine/Flattening"
+    },
+    {
+      "name": "Publishers.FlatMap",
+      "kind": "struct",
+      "declaration": "struct FlatMap<NewPublisher, Upstream> where NewPublisher : Publisher, Upstream : Publisher, NewPublisher.Failure == Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/flatmap",
+      "area": "Combine/Flattening"
+    },
+    {
+      "name": "Publishers.FlatMap:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.FlatMap : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/flatmap",
+      "area": "Combine/Flattening"
+    },
+    {
+      "name": "Publishers.FlatMap.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = NewPublisher.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/flatmap/output",
+      "area": "Combine/Flattening"
+    },
+    {
+      "name": "Publishers.FlatMap.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/flatmap/failure",
+      "area": "Combine/Flattening"
+    },
+    {
+      "name": "Publishers.FlatMap.init(upstream:maxPublishers:transform:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream, maxPublishers: Subscribers.Demand, transform: @escaping (Upstream.Output) -> NewPublisher)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/flatmap/init(upstream:maxpublishers:transform:)",
+      "area": "Combine/Flattening"
+    },
+    {
+      "name": "Publishers.FlatMap.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/flatmap/upstream",
+      "area": "Combine/Flattening"
+    },
+    {
+      "name": "Publishers.FlatMap.maxPublishers",
+      "kind": "property",
+      "declaration": "let maxPublishers: Subscribers.Demand",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/flatmap/maxpublishers",
+      "area": "Combine/Flattening"
+    },
+    {
+      "name": "Publishers.FlatMap.transform",
+      "kind": "property",
+      "declaration": "let transform: (Upstream.Output) -> NewPublisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/flatmap/transform",
+      "area": "Combine/Flattening"
+    },
+    {
+      "name": "Publishers.FlatMap.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, NewPublisher.Output == S.Input, Upstream.Failure == S.Failure",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Flattening"
+    },
+    {
+      "name": "Publishers.SwitchToLatest",
+      "kind": "struct",
+      "declaration": "struct SwitchToLatest<P, Upstream> where P : Publisher, P == Upstream.Output, Upstream : Publisher, P.Failure == Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/switchtolatest",
+      "area": "Combine/Flattening"
+    },
+    {
+      "name": "Publishers.SwitchToLatest:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.SwitchToLatest : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/switchtolatest",
+      "area": "Combine/Flattening"
+    },
+    {
+      "name": "Publishers.SwitchToLatest.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = P.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/switchtolatest/output",
+      "area": "Combine/Flattening"
+    },
+    {
+      "name": "Publishers.SwitchToLatest.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = P.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/switchtolatest/failure",
+      "area": "Combine/Flattening"
+    },
+    {
+      "name": "Publishers.SwitchToLatest.init(upstream:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/switchtolatest/init(upstream:)",
+      "area": "Combine/Flattening"
+    },
+    {
+      "name": "Publishers.SwitchToLatest.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/switchtolatest/upstream",
+      "area": "Combine/Flattening"
+    },
+    {
+      "name": "Publishers.SwitchToLatest.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, P.Output == S.Input, Upstream.Failure == S.Failure",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Flattening"
     }
   ]
 }
