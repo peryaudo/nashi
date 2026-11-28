@@ -20,7 +20,8 @@ enum ReducingFold<Input, State, Failure> where Failure: Error {
 /// has requested anything, and otherwise at its first request. A failure of the upstream, or an
 /// error a fold throws (after the upstream is cancelled), is passed on at once. Nothing reaches the
 /// downstream before the upstream handed over a subscription or after the operator ended, except
-/// the delivery of a fold that decided the result while running. `lock` guards `status`, `state`,
+/// the delivery of a fold that decided the result while running; the undecided state a fold
+/// returns after the operator ended while it ran is dropped. `lock` guards `status`, `state`,
 /// `requested`, and `pending`.
 final class ReducingSubscription<Input, UpstreamFailure, State, Downstream>: Subscriber, Subscription, CustomStringConvertible, CustomReflectable, CustomPlaygroundDisplayConvertible
 where UpstreamFailure: Error, Downstream: Subscriber {
@@ -84,7 +85,13 @@ where UpstreamFailure: Error, Downstream: Subscriber {
             guard let upstream else { return .none }
             do {
                 let next = try step(current, input)
-                lock.withLock { state = next.state }
+                lock.withLock {
+                    if next.decided {
+                        state = next.state
+                    } else if case .subscribed = status {
+                        state = next.state
+                    }
+                }
                 if next.decided {
                     decide(upstream)
                 }
