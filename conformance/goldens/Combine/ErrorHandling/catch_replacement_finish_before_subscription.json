@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/catch_replacement_finish_before_subscription",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests max 1", "up#1 request max 1", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends failure Oops.a", "handler got Oops.a", "new subscribed #1", "new subscribe #1 returned", "up#1 end returned"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests max 1", "up#1 request max 1", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends failure Oops.a", "handler got Oops.a", "new subscribed #1", "new subscribe #1 returned", "up#1 end returned", "new#1 sends finished", "new#1 end returned", "-- replacement finished before subscription"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3a0a0a22a2b6bc06441f138fa0bbe5a26a35d17efa52501d6c10f90f10fe00e"
+}

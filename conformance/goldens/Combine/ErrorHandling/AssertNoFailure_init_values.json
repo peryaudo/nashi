@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/ErrorHandling/AssertNoFailure_init_values",
+  "records": [
+    {
+      "key": "upstream is the one given",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "prefix",
+      "kind": "value",
+      "value": "1P"
+    },
+    {
+      "key": "file",
+      "kind": "value",
+      "value": "F2.swift"
+    },
+    {
+      "key": "line",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b788593816e63abb6882d697f296ef6bc0481905768e78ae7de523fad8482ed"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/assert_make_subscribes_nothing",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "upstreams are the receiver",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e65d23eafefa6b671b06b989514ef687f8f9405a777dc99b6f3ce02a92141799"
+}

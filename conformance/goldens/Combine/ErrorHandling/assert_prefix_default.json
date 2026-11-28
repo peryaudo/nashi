@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/assert_prefix_default",
+  "records": [
+    {
+      "key": "prefix",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "prefix is empty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf35f01ef8409783cb49ab31bdd50561a9f0483acc2ec0ac03dca9bd1477dd8e"
+}

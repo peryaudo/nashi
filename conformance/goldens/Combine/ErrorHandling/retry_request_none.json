@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/retry_request_none",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests max 1", "up#1 request max 1", "up#1 handover returned", "up subscribe #1 returned"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests max 1", "up#1 request max 1", "up#1 handover returned", "up subscribe #1 returned", "sub requests max 0", "up#1 request max 0", "-- requested none"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8aef37502c1e2efe81b98ee9580ddcee37477bb67db63a317ead7d47347f78e"
+}

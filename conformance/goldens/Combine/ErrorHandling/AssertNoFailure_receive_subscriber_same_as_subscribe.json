@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/ErrorHandling/AssertNoFailure_receive_subscriber_same_as_subscribe",
+  "records": [
+    {
+      "key": "receive",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests max 2", "up#1 request max 2", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends 1", "sub value 1", "up#1 got back max 0", "up#1 sends finished", "sub finished", "up#1 end returned"]
+    },
+    {
+      "key": "subscribe",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests max 2", "up#1 request max 2", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends 1", "sub value 1", "up#1 got back max 0", "up#1 sends finished", "sub finished", "up#1 end returned"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff537875e92f6109fed2bf59d63b8fb486138604ddc274b2aa71372bc48e19ff"
+}

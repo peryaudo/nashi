@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/AssertNoFailure_file_empty",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "with directory",
+      "kind": "value",
+      "value": "dir/G.swift"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b4c55b661d7550b42bfa137efc85ccbdb7f152caf6a1c94c69a79cff54cd42a"
+}

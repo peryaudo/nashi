@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/try_catch_throw_without_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends failure Oops.a", "handler got Oops.a", "handler throws Oops.c", "sub failure Oops.c", "up#1 end returned", "-- closure threw"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c030d569b773793ad54544c1bea9a1d9fcb5fbd63893ce448378ff26c049656b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/assert_never_subject",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value 1", "sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddde8eb2f81141f1d25b3e8fc02f8bb27518db8f1d4e1a4c55a8be80117c5ff9"
+}

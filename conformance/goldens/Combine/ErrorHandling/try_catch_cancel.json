@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/try_catch_cancel",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests max 2", "up#1 request max 2", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends 1", "sub value 1", "up#1 got back max 0", "sub cancels", "up#1 cancel", "-- cancelled", "sub cancels", "-- cancelled again", "sub requests max 1", "-- requested after cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06d4882b0dce8f8b0f8afb0d2e44fb044860b6d4de0874231ef7edde52f10cbf"
+}

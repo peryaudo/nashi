@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/catch_cancel_after_replacement_failure_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests unlimited", "up#1 request unlimited", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends failure Oops.b", "handler got Oops.b", "new subscribed #1", "new#1 handed over", "new#1 request unlimited", "new#1 handover returned", "new subscribe #1 returned", "up#1 end returned", "new#1 sends failure Oops.c", "sub failure Oops.c", "new#1 end returned", "-- replacement failed", "sub cancels", "sub requests max 1", "-- cancelled and requested"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b30d26f8d3eefa329f287246d917f9f761219fc1c71e4b201fc4997ceaaf45e6"
+}

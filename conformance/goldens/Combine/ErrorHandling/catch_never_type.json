@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/catch_never_type",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value 1", "sink value 21"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1383913da7da461b7bf66898733ced94a50f11cd8cba158c8d41e6ea6e6e1e6c"
+}

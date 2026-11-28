@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/Retry_equal_documented",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, true, false, true, false]
+    },
+    {
+      "key": "not equal",
+      "kind": "value",
+      "value": [false, false, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cec437c5d586418c68f24e4c1f302cb770a7fc74415a25f705f79bb908c9d2cf"
+}

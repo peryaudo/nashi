@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/ErrorHandling/Catch_handler_operator",
+  "records": [
+    {
+      "key": "returned the closure's publisher",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replacements made",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["handler got Oops.b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "859a348f27db8e8806d2082f489e94630645b5fbdba85c598a29559615654192"
+}

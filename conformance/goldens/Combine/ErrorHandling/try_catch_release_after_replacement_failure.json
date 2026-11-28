@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/ErrorHandling/try_catch_release_after_replacement_failure",
+  "records": [
+    {
+      "key": "alive before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alive after switch",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alive after replacement failure",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests unlimited", "up#1 request unlimited", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends failure Oops.a", "handler got Oops.a", "new subscribed #1", "new#1 handed over", "new#1 request unlimited", "new#1 handover returned", "new subscribe #1 returned", "up#1 end returned", "new#1 sends failure Oops.b", "sub failure Oops.b", "new#1 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "261e3cc4cc81fa8723de6b540de7ed3070484fe539bbfd4e2aabc231ac8411a7"
+}

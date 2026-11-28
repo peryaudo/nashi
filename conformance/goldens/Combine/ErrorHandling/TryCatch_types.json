@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/ErrorHandling/TryCatch_types",
+  "records": [
+    {
+      "key": "Output is Int",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Failure is Other",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Failure is Oops",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Failure is any Error",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a135aa8436e9a9ed05afe76d3bfa3da88d211269faa3165cc2138bb54207c7e"
+}

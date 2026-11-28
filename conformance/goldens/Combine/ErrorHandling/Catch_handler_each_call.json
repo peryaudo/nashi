@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/ErrorHandling/Catch_handler_each_call",
+  "records": [
+    {
+      "key": "two different publishers",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["new", "new2"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["handler got Oops.a", "handler got Oops.c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c21afb317b876e59e163284e5200b780d4079ecc12ccfe7f2c1e455fa8af1790"
+}

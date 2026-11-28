@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/retry_negative_init_make",
+  "records": [
+    {
+      "key": "retries",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "retries is nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "423cf70d830b83de0107330df6743fdcab625266b463a9c537337dfd9c2b17de"
+}

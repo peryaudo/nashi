@@ -1,0 +1,58 @@
+{
+  "probe": "Combine/ErrorHandling/catch_subscription_description_after_switch_other",
+  "records": [
+    {
+      "key": "subscription after switch exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscription after switch is Subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscription after switch is Cancellable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscription after switch is CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscription after switch text",
+      "kind": "value",
+      "value": "Catch"
+    },
+    {
+      "key": "subscription after switch has custom mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscription after switch mirror labels",
+      "kind": "value",
+      "value": ["downstream", "demand"]
+    },
+    {
+      "key": "subscription after switch mirror displayStyle",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "subscription after switch has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscription after switch playground text",
+      "kind": "value",
+      "value": "Catch"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdef512dadd2a43fbe8bc9eee7c2aaf12f86b6dbec75e621ab46bb2501db945f"
+}

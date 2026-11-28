@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/retry_next_demand_partial_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests max 3", "up#1 request max 3", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends 4", "sub value 4", "up#1 got back max 0", "up#1 sends failure Oops.b", "up subscribed #2", "up#2 handed over", "up#2 request max 2", "up#2 handover returned", "up subscribe #2 returned", "up#1 end returned", "-- second attempt handed over"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "847de6e05c9468c118dd584ecd69d6175ae162773b4ba759408bb2c291105608"
+}

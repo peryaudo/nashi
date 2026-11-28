@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/retry_then_catch_other",
+  "records": [
+    {
+      "key": "subscriptions",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "up#1 request unlimited", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends failure Oops.b", "up subscribed #2", "up#2 handed over", "up#2 request unlimited", "up#2 handover returned", "up subscribe #2 returned", "up#1 end returned", "up#2 sends failure Oops.c", "handler got Oops.c", "sink value 0", "sink finished", "up#2 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cbd5a290379a4c1f4ab2a0e351d350b003322be87964ace0f12c7592777a90c"
+}

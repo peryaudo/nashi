@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/compile_type_Catch",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45a83c341aeffece085f0f47ce7faac4b8e86b65651a131b40e4222a001aaab8"
+}

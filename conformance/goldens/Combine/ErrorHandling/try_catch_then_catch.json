@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/try_catch_then_catch",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value 1", "catch got Other.x", "sink value 9", "sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e775803048f5626f5fc62070854949f603e891e4a2eedb00e0fdca8bfc1fb354"
+}

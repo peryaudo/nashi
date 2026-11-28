@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/assert_request_before_upstream_subscription",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up subscribe #1 returned", "-- attached", "up#1 handed over", "sub gets subscription", "sub requests max 2", "up#1 request max 2", "up#1 handover returned", "-- handed over"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a22b09414cefa760966e6dc7deda8b5516d68db816506abf0da3aaf035468ba"
+}

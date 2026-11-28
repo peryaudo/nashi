@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/Retry_equal_sequence",
+  "records": [
+    {
+      "key": "equal arrays",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "other order",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2be27141e6ec7d7a9e31880fc90b2f8e54b1a1b89f211214f76bbdb254c903b8"
+}

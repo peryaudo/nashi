@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/TryCatch_init_same_as_operator_other",
+  "records": [
+    {
+      "key": "operator",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests max 2", "up#1 request max 2", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends 4", "sub value 4", "up#1 got back max 0", "up#1 sends failure Oops.c", "handler got Oops.c", "handler throws Other.x", "sub failure Other.x", "up#1 end returned", "replacement 1 not made", "sub requests max 1", "replacement 1 not made"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3f39e186443fbe7c15dde6e8c4fb3e85353c71ce98a5629d53b1768263d2178"
+}

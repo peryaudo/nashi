@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/catch_requests",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "up#1 handover returned", "up subscribe #1 returned", "-- attached, nothing requested", "sub requests max 2", "up#1 request max 2", "-- requested max 2", "sub requests max 1", "up#1 request max 1", "-- requested max 1", "sub requests unlimited", "up#1 request unlimited", "-- requested unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1efca44fc7a2921eb13717ac0e02e89a5937ee8f0576ce91c4c04c72dca21615"
+}

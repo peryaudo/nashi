@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/Retry_retries_init",
+  "records": [
+    {
+      "key": "5",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "Int.max",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ff8470e8a842463a6a8f028a709e0050c018dacc6b123b589c9298eca67502e"
+}

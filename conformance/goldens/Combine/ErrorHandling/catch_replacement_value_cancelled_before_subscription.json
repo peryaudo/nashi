@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/catch_replacement_value_cancelled_before_subscription",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests max 2", "up#1 request max 2", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends failure Oops.a", "handler got Oops.a", "new subscribed #1", "new subscribe #1 returned", "up#1 end returned", "sub cancels", "new#1 handed over", "new#1 request max 2", "new#1 handover returned"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests max 2", "up#1 request max 2", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends failure Oops.a", "handler got Oops.a", "new subscribed #1", "new subscribe #1 returned", "up#1 end returned", "sub cancels", "new#1 handed over", "new#1 request max 2", "new#1 handover returned", "new#1 sends 21", "sub value 21", "new#1 got back max 0", "-- replacement element"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e1996953b86294cb297d8a7ea69430388f0910e0d206ec6d984b69825320c18"
+}

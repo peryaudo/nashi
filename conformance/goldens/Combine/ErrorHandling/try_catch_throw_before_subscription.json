@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/ErrorHandling/try_catch_throw_before_subscription",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["up subscribed #1", "up subscribe #1 returned"]
+    },
+    {
+      "key": "subscriptions received",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up subscribe #1 returned", "up#1 sends failure Oops.a", "up#1 end returned", "-- failed before subscription"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d80240914323b74a17aa44f291f34b1dc9ccd810e6609f64ed6ed205df9f69c"
+}

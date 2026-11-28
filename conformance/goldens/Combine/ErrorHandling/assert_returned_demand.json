@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/assert_returned_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests max 1", "up#1 request max 1", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends 1", "sub value 1", "sub returns max 2", "up#1 got back max 2", "-- first element", "up#1 sends 2", "sub value 2", "up#1 got back max 0", "up#1 sends 3", "sub value 3", "up#1 got back max 0", "-- two more within the demand"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a87f619c884e3d70a9a784812acb271ce0ae0d7431ba1e11afe4d0cfafbe651b"
+}

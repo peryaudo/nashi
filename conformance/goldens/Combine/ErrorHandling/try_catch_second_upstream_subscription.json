@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/ErrorHandling/try_catch_second_upstream_subscription",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests max 1", "up#1 request max 1", "up#1 handover returned", "up subscribe #1 returned"]
+    },
+    {
+      "key": "subscriptions received",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests max 1", "up#1 request max 1", "up#1 handover returned", "up subscribe #1 returned", "up#1.2 handed over", "up#1.2 cancel", "up#1.2 handover returned", "-- second subscription handed over", "sub requests max 1", "up#1 request max 1", "-- requested max 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6dac5a3273e2dde1617366d2b83451de18812c60ce19e39bf0e90cd532e4897a"
+}

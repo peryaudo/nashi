@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/catch_cancel_after_switch",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests unlimited", "up#1 request unlimited", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends failure Oops.a", "handler got Oops.a", "new subscribed #1", "new#1 handed over", "new#1 request unlimited", "new#1 handover returned", "new subscribe #1 returned", "up#1 end returned", "-- replacement took over", "sub cancels", "new#1 cancel", "-- cancelled"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd3bc8c699315c1630a1a7a5a32e1b0ff5c6fbbffe4d65fbfb68e410e423064c"
+}

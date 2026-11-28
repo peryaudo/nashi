@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/assert_after_retry",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "up#1 request unlimited", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends 1", "sink value 1", "up#1 got back max 0", "up#1 sends failure Oops.a", "up subscribed #2", "up#2 handed over", "up#2 request unlimited", "up#2 handover returned", "up subscribe #2 returned", "up#1 end returned", "up#2 sends 101", "sink value 101", "up#2 got back max 0", "up#2 sends finished", "sink finished", "up#2 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83df6931f7696bb88bf2e388e153fe7bb7f08309b128ec892d05ebb0e27bf4eb"
+}

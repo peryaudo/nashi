@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/ErrorHandling/assert_release_after_finished_other",
+  "records": [
+    {
+      "key": "alive before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alive after finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests unlimited", "up#1 request unlimited", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends 4", "sub value 4", "up#1 got back max 0", "up#1 sends finished", "sub finished", "up#1 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9da28a157641a9c8cd4aa422daecc59864a4d48b80f2b566c1e3a61243b040b4"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/catch_request_inside_receive",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests max 1", "up#1 request max 1", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends 1", "sub value 1", "sub requests max 1", "up#1 request max 1", "up#1 got back max 0", "up#1 sends 2", "sub value 2", "sub requests max 1", "up#1 request max 1", "up#1 got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "294cbb6486df5b31c7466f237808d909ee749a9f2586baa99794e90e81790110"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/ErrorHandling/AssertNoFailure_types",
+  "records": [
+    {
+      "key": "Output is Int",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Failure is Never",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Never Output is String",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Never Failure is Never",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e87ea1da7a9ff8403d41ed7f31a0511c35297370a5f20cdc4db3fc15951f97b1"
+}

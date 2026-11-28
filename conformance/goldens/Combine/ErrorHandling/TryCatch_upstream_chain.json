@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/TryCatch_upstream_chain",
+  "records": [
+    {
+      "key": "inner upstream is the receiver",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "078bedd0a32b91d5e089c16ad416e0fba273e44203c654bcf20a5643be3f3d58"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/ErrorHandling/assert_operator_values",
+  "records": [
+    {
+      "key": "prefix",
+      "kind": "value",
+      "value": "P"
+    },
+    {
+      "key": "file",
+      "kind": "value",
+      "value": "F.swift"
+    },
+    {
+      "key": "line",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcd1637011012d998ab7b5c4a3cee88927a6f1093b8c06636e25da0f6bb398f8"
+}

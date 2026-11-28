@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/try_catch_make_subscribes_nothing",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33ab71fb4e589cbb7428149f98377b38605a627b253b9a05e9df793636c50206"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/TryCatch_handler_returns_other",
+  "records": [
+    {
+      "key": "returned the closure's publisher",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["handler got Oops.c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fe8ab63d2b2767be458df27e9a60f9f7bd4ed400be127d6e174eee6f2e200cf"
+}

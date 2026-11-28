@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/catch_replacement_failure_other_type",
+  "records": [
+    {
+      "key": "replacements made",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests unlimited", "up#1 request unlimited", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends failure Oops.a", "handler got Oops.a", "new subscribed #1", "new#1 handed over", "new#1 request unlimited", "new#1 handover returned", "new subscribe #1 returned", "up#1 end returned", "new#1 sends failure Other.y", "sub failure Other.y", "new#1 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "764d98bc8e6cb2e33b4ca583ad19acc2d37f34188eb39836278cc62eca39c833"
+}

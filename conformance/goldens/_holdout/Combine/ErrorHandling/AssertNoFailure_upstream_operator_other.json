@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/AssertNoFailure_upstream_operator_other",
+  "records": [
+    {
+      "key": "logging upstream is the receiver",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Just upstream equals the receiver",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4420fc11062fc5acd5ad12c2a1e7f9dfca088e69ffdfe87e3243f95c4997ee4c"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/ErrorHandling/retry_equal_extra",
+  "records": [
+    {
+      "key": "operator equals initializer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Int.max equals nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Just operator equals initializer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "476219bf368d2bf495e6b3ecb53ea430f08927c1edd3cf514614167b16105d7f"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/catch_cancel_inside_receive_then_failure",
+  "records": [
+    {
+      "key": "replacements made",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests unlimited", "up#1 request unlimited", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends 1", "sub value 1", "sub cancels", "up#1 cancel", "up#1 got back max 0", "-- cancelled inside receive", "up#1 sends failure Oops.a", "up#1 end returned", "-- failed"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e40e6ff323e3dc3ad579462467d52450fbcc46e9a5d28fd83a90dd1fc3d03f9"
+}

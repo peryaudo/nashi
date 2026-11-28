@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/assert_doc_example",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value 1", "sink value 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5a45db8d1f3f206661831e5fe4ec9ccce025607d1d2afad833abfe6787ad4eb"
+}

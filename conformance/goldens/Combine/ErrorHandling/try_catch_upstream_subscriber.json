@@ -1,0 +1,68 @@
+{
+  "probe": "Combine/ErrorHandling/try_catch_upstream_subscriber",
+  "records": [
+    {
+      "key": "upstream got the subscriber itself",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "upstream subscriber is what the subscriber received",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upstream subscriber exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upstream subscriber is Subscription",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "upstream subscriber is Cancellable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "upstream subscriber is CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upstream subscriber text",
+      "kind": "value",
+      "value": "TryCatch"
+    },
+    {
+      "key": "upstream subscriber has custom mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upstream subscriber mirror labels",
+      "kind": "value",
+      "value": ["downstream", "demand"]
+    },
+    {
+      "key": "upstream subscriber mirror displayStyle",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "upstream subscriber has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upstream subscriber playground text",
+      "kind": "value",
+      "value": "TryCatch"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c031060793e31a6623ed5b33bb50b3fe00e7794687e35f12a4ca27b4aa06ddd9"
+}

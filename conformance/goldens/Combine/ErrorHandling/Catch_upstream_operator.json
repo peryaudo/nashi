@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/ErrorHandling/Catch_upstream_operator",
+  "records": [
+    {
+      "key": "logging upstream is the receiver",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Just upstream equals the receiver",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Just upstream output",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "670ab5e75cc787de97e99b22c44cc7632b8c7c9980c31e9af8b17dff5859cb87"
+}

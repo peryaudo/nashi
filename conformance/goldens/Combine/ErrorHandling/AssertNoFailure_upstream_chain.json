@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/AssertNoFailure_upstream_chain",
+  "records": [
+    {
+      "key": "inner upstream is the receiver",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "prefix",
+      "kind": "value",
+      "value": "C"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5aecff5f6e1b148cb891bae3429acb57288c977f07c5df0f2bb5e691568433fb"
+}

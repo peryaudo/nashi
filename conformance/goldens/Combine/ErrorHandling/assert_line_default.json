@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/assert_line_default",
+  "records": [
+    {
+      "key": "line is the line of the call",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4c6b4043920b742448fb156f956156bebb7956f27c041832ff5d0eaac776499"
+}

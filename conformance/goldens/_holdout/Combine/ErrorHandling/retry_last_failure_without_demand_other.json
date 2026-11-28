@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/retry_last_failure_without_demand_other",
+  "records": [
+    {
+      "key": "subscriptions",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends failure Oops.b", "up subscribed #2", "up#2 handed over", "up#2 handover returned", "up subscribe #2 returned", "up#1 end returned", "up#2 sends failure Oops.c", "sub failure Oops.c", "up#2 end returned", "-- last attempt failed"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3babc4b0575589676e7267399615a55223350164d543eee33ab00be0122136a9"
+}

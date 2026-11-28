@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/AssertNoFailure_line_bounds",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "max",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3395774ac76e19c2419407aa315e27ed3b8fc51fe2241e337034a529f9fb1c2b"
+}

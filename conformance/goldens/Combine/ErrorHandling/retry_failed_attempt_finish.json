@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/ErrorHandling/retry_failed_attempt_finish",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests unlimited", "up#1 request unlimited", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends failure Oops.a", "up subscribed #2", "up#2 handed over", "up#2 request unlimited", "up#2 handover returned", "up subscribe #2 returned", "up#1 end returned"]
+    },
+    {
+      "key": "subscriptions",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests unlimited", "up#1 request unlimited", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends failure Oops.a", "up subscribed #2", "up#2 handed over", "up#2 request unlimited", "up#2 handover returned", "up subscribe #2 returned", "up#1 end returned", "up#1 sends finished", "sub finished", "up#1 end returned", "-- failed attempt sent"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "faeb0487522977209bd2385c573ad558e7721d0561f1b05e3ef4d4ea798aed7f"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/assert_value_after_cancel",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests max 2", "up#1 request max 2", "up#1 handover returned", "up subscribe #1 returned", "sub cancels", "up#1 cancel"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests max 2", "up#1 request max 2", "up#1 handover returned", "up subscribe #1 returned", "sub cancels", "up#1 cancel", "up#1 sends 1", "sub value 1", "up#1 got back max 0", "-- element after cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4644b1d377cf3e5bdacf67e1078f96ae779862d0da5dc88638dbcecb6ac648ca"
+}

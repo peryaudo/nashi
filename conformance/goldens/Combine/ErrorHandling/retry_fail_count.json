@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/retry_fail_count",
+  "records": [
+    {
+      "key": "subscriptions",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink failure Oops.a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9990a3276ab5787017ef4defa8aa27ecd98ca8305e31e280b731d6517a83e5cc"
+}

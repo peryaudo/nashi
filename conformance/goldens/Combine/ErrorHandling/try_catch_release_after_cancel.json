@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/ErrorHandling/try_catch_release_after_cancel",
+  "records": [
+    {
+      "key": "alive before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alive after cancel",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests unlimited", "up#1 request unlimited", "up#1 handover returned", "up subscribe #1 returned", "up#1 cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25ae5a3e232a1d101e7f01a4f698da883e98f8faf830780b8556e0ddf68ce08e"
+}

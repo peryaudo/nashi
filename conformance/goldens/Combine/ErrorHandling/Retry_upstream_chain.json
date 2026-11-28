@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/ErrorHandling/Retry_upstream_chain",
+  "records": [
+    {
+      "key": "outer retries",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "inner retries",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "inner upstream is the receiver",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cf7f38454a72087c73447615564bb16f9cf38f104f8947cc1184410fbba2d28"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/assert_value_after_finished",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests unlimited", "up#1 request unlimited", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends finished", "sub finished", "up#1 end returned"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests unlimited", "up#1 request unlimited", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends finished", "sub finished", "up#1 end returned", "up#1 sends 1", "sub value 1", "up#1 got back max 0", "-- element after finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0d4f740d4fa74d8b95c8891d9f8ad843dd3eaf27926b77b61b030a0510c0b76"
+}

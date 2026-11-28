@@ -1,0 +1,73 @@
+{
+  "probe": "Combine/ErrorHandling/catch_replacement_subscriber",
+  "records": [
+    {
+      "key": "replacement got the subscriber itself",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "same as what the upstream got",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same as the subscriber's subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replacement subscriber exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replacement subscriber is Subscription",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "replacement subscriber is Cancellable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "replacement subscriber is CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replacement subscriber text",
+      "kind": "value",
+      "value": "Catch"
+    },
+    {
+      "key": "replacement subscriber has custom mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replacement subscriber mirror labels",
+      "kind": "value",
+      "value": ["downstream", "demand"]
+    },
+    {
+      "key": "replacement subscriber mirror displayStyle",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "replacement subscriber has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replacement subscriber playground text",
+      "kind": "value",
+      "value": "Catch"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02cc8c303dce5c6d135f9409eab3593499320e646c7f93e493a6b647dc6527e8"
+}

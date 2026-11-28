@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/assert_after_replace_error_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value 4", "sink value -1", "sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "637b98ea738cb192b7ae369745cf067b203f59c67d3df48f9487856fe0f78768"
+}

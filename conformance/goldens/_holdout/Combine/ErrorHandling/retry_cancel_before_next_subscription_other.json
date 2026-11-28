@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/retry_cancel_before_next_subscription_other",
+  "records": [
+    {
+      "key": "subscriptions",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up subscribe #1 returned", "up#1 handed over", "sub gets subscription", "sub requests max 2", "up#1 request max 2", "up#1 handover returned", "up#1 sends failure Oops.b", "up subscribed #2", "up subscribe #2 returned", "up#1 end returned", "sub cancels", "-- cancelled before the next attempt handed over", "up#2 handed over", "up#2 cancel", "up#2 handover returned", "-- second attempt handed over"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44cd42f990c6ebd0f15462ccc2422754a55f00dde30f1625d3e44fca113327d0"
+}

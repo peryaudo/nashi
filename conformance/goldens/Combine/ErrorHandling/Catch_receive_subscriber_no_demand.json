@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/Catch_receive_subscriber_no_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "up#1 handover returned", "up subscribe #1 returned", "-- received subscriber"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed0cb62a04c45cb74d23bc77b074720bc901c6165a2d76613b7c0bc0f6f255dd"
+}

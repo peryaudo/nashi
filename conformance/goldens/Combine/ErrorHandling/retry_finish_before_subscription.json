@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/retry_finish_before_subscription",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["up subscribed #1", "up subscribe #1 returned"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up subscribe #1 returned", "up#1 sends finished", "sub finished", "up#1 end returned", "-- finished before subscription"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b91772ae632d7aae387dc08974d58a9606482fabca7a4fa1ab75738313243b1"
+}

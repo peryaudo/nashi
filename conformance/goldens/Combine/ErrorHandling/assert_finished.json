@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/assert_finished",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests unlimited", "up#1 request unlimited", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends 1", "sub value 1", "up#1 got back max 0", "up#1 sends 2", "sub value 2", "up#1 got back max 0", "up#1 sends finished", "sub finished", "up#1 end returned", "-- finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc9a698090d92950569b5eb90fc05e1c216a136df7dd21c3f5100ff5a5c24251"
+}

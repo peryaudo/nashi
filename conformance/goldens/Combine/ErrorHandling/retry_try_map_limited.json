@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/retry_try_map_limited",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sub gets subscription", "sub requests max 3", "sub value 1", "sub value 2", "sub value 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77c1019f41b505acb4a4f81db40993b47436e331bc17d836b69f291591426b43"
+}

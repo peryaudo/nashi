@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/retry_just_sink_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value 4", "sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35e5e9e1550c435bf70f90e5adbd314bf9857669108d3528abe1fb88d427dcaa"
+}

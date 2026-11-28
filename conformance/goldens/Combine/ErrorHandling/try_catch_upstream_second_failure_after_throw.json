@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/try_catch_upstream_second_failure_after_throw",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests unlimited", "up#1 request unlimited", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends failure Oops.a", "handler got Oops.a", "handler throws Oops.c", "sub failure Oops.c", "up#1 end returned"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests unlimited", "up#1 request unlimited", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends failure Oops.a", "handler got Oops.a", "handler throws Oops.c", "sub failure Oops.c", "up#1 end returned", "up#1 sends failure Oops.b", "up#1 end returned", "-- after the end"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "414e9059f790cf8e24001f7ec5a3de3d43fa45d48785d75537d000938a832b3f"
+}

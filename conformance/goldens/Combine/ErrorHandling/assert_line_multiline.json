@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/ErrorHandling/assert_line_multiline",
+  "records": [
+    {
+      "key": "line of the receiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "line of the method name",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "line of the closing parenthesis",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ec1f28fd3c88f6c8adb3eece497f3c1b9943446bc13c79dc08e9de86b5d0cc6"
+}

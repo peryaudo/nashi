@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/try_catch_fail_empty",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["handler got Oops.a", "sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "487a60994c6f8f4f055edc3d331c04799e27dcce0d5d9934b0078012d0877761"
+}

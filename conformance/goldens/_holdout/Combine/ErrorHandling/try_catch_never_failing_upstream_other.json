@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/try_catch_never_failing_upstream_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value 4", "sink value 5", "sink finished", "-- sequence done", "sink value 6", "sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75ddadfab32df948fbeaf8319bddc07ec450f285c876e483a6dbc1978c0e7ad2"
+}

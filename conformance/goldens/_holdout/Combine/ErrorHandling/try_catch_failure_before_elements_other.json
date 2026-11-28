@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/try_catch_failure_before_elements_other",
+  "records": [
+    {
+      "key": "replacements made",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests max 1", "up#1 request max 1", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends failure Oops.b", "handler got Oops.b", "new subscribed #1", "new#1 handed over", "new#1 request max 1", "new#1 handover returned", "new subscribe #1 returned", "up#1 end returned", "-- failed"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f56ad5ce758318dcd864afa8eb40c1844bae6e8e06b4a036f69de05f702ff0e8"
+}

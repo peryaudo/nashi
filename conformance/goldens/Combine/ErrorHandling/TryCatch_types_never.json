@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/ErrorHandling/TryCatch_types_never",
+  "records": [
+    {
+      "key": "Output is String",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Failure is Never",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Failure is any Error",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc18b28029e66b42d5010e0dc327f868e618d5533aee931d8897a81e25f8ecd2"
+}

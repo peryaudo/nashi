@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/try_catch_replacement_values_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests max 2", "up#1 request max 2", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends failure Oops.b", "handler got Oops.b", "new subscribed #1", "new#1 handed over", "new#1 request max 2", "new#1 handover returned", "new subscribe #1 returned", "up#1 end returned", "new#1 sends 31", "sub value 31", "sub returns max 1", "new#1 got back max 1", "new#1 sends 32", "sub value 32", "new#1 got back max 0", "new#1 sends finished", "sub finished", "new#1 end returned", "-- replacement finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfc17453e02ae72b5db860ed3c934cb1b1f288f4caaf7af55e8dc2d0fd56db79"
+}

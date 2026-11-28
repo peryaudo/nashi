@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/ErrorHandling/assert_first_calls_late",
+  "records": [
+    {
+      "key": "subscriber has subscription before handover",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subscriber has subscription after handover",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up subscribe #1 returned", "-- attached", "up#1 handed over", "sub gets subscription", "up#1 handover returned", "-- handed over"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df42d4fa02d3ea78441bc89772d39a4e8ca35656774f23b16c4bd8bb91f3be0e"
+}

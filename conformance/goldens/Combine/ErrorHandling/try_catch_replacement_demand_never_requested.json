@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/try_catch_replacement_demand_never_requested",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends failure Oops.a", "handler got Oops.a", "new subscribed #1", "new#1 handed over", "new#1 handover returned", "new subscribe #1 returned", "up#1 end returned", "-- replacement took over", "sub requests max 1", "new#1 request max 1", "-- requested max 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45419022d5105089c00a6cc72dfac2de54b2f7169b107a8978f68a7dc43f6d1e"
+}

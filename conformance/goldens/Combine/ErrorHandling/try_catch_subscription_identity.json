@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/ErrorHandling/try_catch_subscription_identity",
+  "records": [
+    {
+      "key": "same identifier as upstream's",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is the upstream's object",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subscriptions received",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1171ae3cbf6b9a7e1f98d8f597576cb0cae64d60d81895be9e392b0479e2a35f"
+}

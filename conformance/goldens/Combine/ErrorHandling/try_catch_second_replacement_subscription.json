@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/ErrorHandling/try_catch_second_replacement_subscription",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests max 1", "up#1 request max 1", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends failure Oops.a", "handler got Oops.a", "new subscribed #1", "new#1 handed over", "new#1 request max 1", "new#1 handover returned", "new subscribe #1 returned", "up#1 end returned"]
+    },
+    {
+      "key": "subscriptions received",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "sub requests max 1", "up#1 request max 1", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends failure Oops.a", "handler got Oops.a", "new subscribed #1", "new#1 handed over", "new#1 request max 1", "new#1 handover returned", "new subscribe #1 returned", "up#1 end returned", "new#1.2 handed over", "new#1.2 cancel", "new#1.2 handover returned", "-- second replacement subscription handed over", "sub requests max 1", "new#1 request max 1", "-- requested max 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82fd80b5e4847c6e460d29e0377d90b8fdc48853dbd3da637bd815a8ce51469f"
+}

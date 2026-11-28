@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/retry_next_demand_never_requested",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "sub gets subscription", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends failure Oops.a", "up subscribed #2", "up#2 handed over", "up#2 handover returned", "up subscribe #2 returned", "up#1 end returned", "-- second attempt handed over", "sub requests max 1", "up#2 request max 1", "-- requested max 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4dfd97af30f7bda1acebeafe44ff405b5d717089947ebe64ca4dd3f3eea4ff2b"
+}

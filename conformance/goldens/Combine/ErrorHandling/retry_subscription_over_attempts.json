@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/ErrorHandling/retry_subscription_over_attempts",
+  "records": [
+    {
+      "key": "subscriptions received",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "same subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the second attempt's object",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4cc7d819c5f57e240aa3a57f8298c8819e4adc95b64b0fecdd5d288486d53512"
+}

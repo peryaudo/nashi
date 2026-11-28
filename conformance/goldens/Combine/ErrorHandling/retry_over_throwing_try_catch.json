@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/retry_over_throwing_try_catch",
+  "records": [
+    {
+      "key": "subscriptions",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up subscribed #1", "up#1 handed over", "up#1 request unlimited", "up#1 handover returned", "up subscribe #1 returned", "up#1 sends failure Oops.a", "handler got Oops.a", "handler throws Other.x", "up subscribed #2", "up#2 handed over", "up#2 request unlimited", "up#2 handover returned", "up subscribe #2 returned", "up#1 end returned", "up#2 sends failure Oops.a", "handler got Oops.a", "handler throws Other.x", "up subscribed #3", "up#3 handed over", "up#3 request unlimited", "up#3 handover returned", "up subscribe #3 returned", "up#2 end returned", "up#3 sends failure Oops.a", "handler got Oops.a", "handler throws Other.x", "sink failure Other.x", "up#3 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68fd7b0b0258245f323a97e2514b80866d78511616ab999d6a23346c5a7551e6"
+}
