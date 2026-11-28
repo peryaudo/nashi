@@ -7,11 +7,12 @@ Last updated: 2026-11-28 (cycle 29)
 
 ## In progress
 
-- Cycle 29 launched two runs in `shard-0`: `area-loop` on `Combine/Flattening` (run
-  `wf_91aa1c2a-11a`; second run after one sendback, from the memo again) and `task-loop`
-  on `M2/bridge-private-selectors` (run `wf_14006afa-1b9`, critical). If this cycle ended
-  without recording them, read `harness/state/merge-log.jsonl` and `git log main` for the
-  two ids before launching either again.
+- Cycle 29: `area-loop` on `Combine/Flattening` is in flight in `shard-0` (run
+  `wf_91aa1c2a-11a`; second run after one sendback). If this cycle ended without recording
+  it, read `harness/state/merge-log.jsonl` and `git log main` before launching it again.
+- `M2/bridge-private-selectors` is closed without running (PROMPT_AMENDMENTS item 28,
+  ADR-0034): the four members known from swiftlang/swift stay. Its run was stopped and its
+  uncommitted files discarded; `toolchain/build` was started again on main's 23 patches.
 - `M2/oracle-daemon-start` merged: the oracle stage of `area-loop` keeps a daemon alive
   itself, so the supervisor no longer pings. A new result status `oracle-refused` is in
   `harness/CYCLE.md` step 7.
@@ -19,8 +20,8 @@ Last updated: 2026-11-28 (cycle 29)
 - M2 acceptance tests: 1 and 2 rest on `M2/root-class`, 3 passes since `M2/bridge-minimal`
   (cycle 28: `NSString`, `NSArray`, the bridging of `String` and `Array`, under
   `Sources/Foundation/Bridge/`); 4 needs `M2/uikit-importable`, 5 `M2/combine-test-piece`,
-  6 `M2/patch-rebase`. M2 is not complete while `M2/bridge-private-selectors` (ADR-0033,
-  section 2.1 item 1) and `M2/objc-headers-paraphrase` (section 2.2 item 4) are open.
+  6 `M2/patch-rebase`. M2 is not complete while `M2/objc-headers-paraphrase` (section 2.2
+  item 4) is open.
 - M2 toolchain: twenty-three patches in `toolchain/patches/swift/` (the triple
   `<arch>-nashi-linux-gnu`; `toolchain/README.md`). A program that hands a closure to ObjC
   as a block needs `-lBlocksRuntime` by hand (`docs/known-gaps.md`). Do not start two jobs
@@ -39,7 +40,7 @@ Last updated: 2026-11-28 (cycle 29)
 
 1. `tools/next-work` gives `Combine/Flattening` (sendback) and the other Combine areas
    first; take one area per cycle beside the M2 tasks, and take the M2 tasks by hand in
-   this order: `M2/bridge-private-selectors` (critical, section 2), then
+   this order:
    `M2/objc-headers-paraphrase` (critical; same headers as nothing else, but not beside a
    task that builds the frameworks), `M2/uikit-importable`, `M2/combine-test-piece`,
    `M2/patch-rebase`. Two areas never run together (both edit `api-docs/Combine.json`),
