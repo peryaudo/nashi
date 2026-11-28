@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Schedulers/subscribe_on_immediate_sequence",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": ["finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccc2e0dbc2aa6a1b0e24e62a9093f6c20173f4674c67304c7cb1ddb9c5febf83"
+}

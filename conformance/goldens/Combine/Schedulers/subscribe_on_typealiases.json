@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Schedulers/subscribe_on_typealiases",
+  "records": [
+    {
+      "key": "Output is String",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Failure is Oops",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Output over Just is Double",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Failure over Just is Never",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b23577e44407d6d2ce87b2f67b460423490269601f3f8d46855ba23975e45196"
+}

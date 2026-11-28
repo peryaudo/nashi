@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/receive_on_cancel",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription", "up handed over 0", "down cancels", "up subscription 0 cancel", "down cancel returned", "-- cancelled: scheduler calls 0, pending 0, upstream subscribers 1, downstream has subscription true", "down cancels", "down cancel returned", "-- cancelled again: scheduler calls 0, pending 0, upstream subscribers 1, downstream has subscription true", "-- drained: scheduler calls 0, pending 0, upstream subscribers 1, downstream has subscription true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfe5003e734ca57da97389654a3ab432a5fda7b1894ff34531b763f4b143e09f"
+}

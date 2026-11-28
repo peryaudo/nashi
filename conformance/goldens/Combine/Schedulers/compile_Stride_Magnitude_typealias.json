@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/compile_Stride_Magnitude_typealias",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "101bd5a9e4cac0adc1b04967624152fe2d9ab284701dc65b1b93bb25e2d5471a"
+}

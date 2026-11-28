@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Schedulers/receive_on_value_before_subscription",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["up gets subscriber", "-- subscribed: scheduler calls 0, pending 0, upstream subscribers 1, downstream has subscription false"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "-- subscribed: scheduler calls 0, pending 0, upstream subscribers 1, downstream has subscription false", "up sends 1", "up gets back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "158230c689055d057d0954b16f53b676d67b29fa6866c7968e70e468d2a4e2dc"
+}

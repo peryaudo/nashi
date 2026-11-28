@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/immediate_minimum_tolerance",
+  "records": [
+    {
+      "key": "magnitude",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79f7ee3cd9af437957a13a1c84f6668cbf0058ca6f048e9c317fe4157aa7125e"
+}

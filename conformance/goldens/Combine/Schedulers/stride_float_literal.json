@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Schedulers/stride_float_literal",
+  "records": [
+    {
+      "key": "init",
+      "kind": "value",
+      "value": [2, 2, 2, 2, 3, 0, 0, -2, -2]
+    },
+    {
+      "key": "literals",
+      "kind": "value",
+      "value": [2, 2, 2, 2, 3, 0, 0, -2, -2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2610a6f119c2688a9ae3ceca0b3c3e0f6e72a5f68fb33cd782a1279a991d44f0"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/compile_ImmediateScheduler_schedule_after_interval_tolerance_options",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c05ea6a74277fd524fbb586cd914f24e776bc42c4d9fe03c990281539bcdd492"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Schedulers/subscribe_on_never_run",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sched schedule options 7", "-- subscribed: scheduler calls 1, pending 1, upstream subscribers 0, downstream has subscription false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73d9ffdc3c79f882e77e66988768cdd7514e63f037350850d65d3b4f7ac1c7a1"
+}

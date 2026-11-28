@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Schedulers/sched_schedule_after_interval_cancel",
+  "records": [
+    {
+      "key": "returned object is the scheduler's",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cancels seen by the scheduler's object",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "cancels after a second cancel",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sched schedule after 5000 interval 2000 tolerance 7 options nil", "-- cancel", "sched ticket 0 cancel", "sched ticket 0 cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c2203ce1555ce6bb6add4e5dfd55ab43ea52cd76b727b1e31d6571b9dab7f96"
+}

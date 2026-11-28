@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Schedulers/stride_magnitude_assign",
+  "records": [
+    {
+      "key": "after 9",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "equals Stride(9)",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after -9",
+      "kind": "value",
+      "value": -9
+    },
+    {
+      "key": "equals Stride(-9)",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals Stride(9) after -9",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93df33bad6e43ef3a730ddcfbfe9de1929a95853c203a2595be9b56833c57050"
+}

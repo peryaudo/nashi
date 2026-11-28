@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Schedulers/time_distance_same",
+  "records": [
+    {
+      "key": "magnitude",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "equals zero",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93ad399005646939af3eddd28fda09987d51253788e704e1ddb8fa7929a468f5"
+}

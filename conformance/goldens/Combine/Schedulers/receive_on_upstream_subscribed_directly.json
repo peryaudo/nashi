@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/receive_on_upstream_subscribed_directly",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription", "up handed over 0", "down requests max 1", "up subscription 0 request max 1", "down request returned", "up sends 1", "down gets 1", "down returns max 0", "up gets back max 0", "-- sent, scheduler calls 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abc391a0cdc5f2f486f6ba1535a97e3bdca60129986f6eeb81ce92ebef4c4224"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Schedulers/immediate_schedule_options",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["before", "action", "after"]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6de1302727ad9bcdaafaa0e360bed67b3140ed0843867010887c90a90f9afcb"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Schedulers/receive_on_immediate_sequence",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": ["finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e289f91edccb9f16d74077f5a7c0ef4a464eff11542541efb3d161008de2290"
+}

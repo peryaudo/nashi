@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/compile_Stride_times_assign",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7c0aa28c5f47a36f4341d5219ed458f2bc15da277e209475599abae043ec1f7"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Schedulers/sched_schedule_plain_twice",
+  "records": [
+    {
+      "key": "ran before run",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "scheduler calls",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "ran after run",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sched schedule options nil", "sched schedule options nil", "-- stored 2, ran 0", "sched runs 0", "first action runs", "sched ran 0", "sched runs 1", "second action runs", "sched ran 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02d076b8a1ab67a43ee319e86d722a20e7db40d73cf35ce32fcfc28a013f4101"
+}

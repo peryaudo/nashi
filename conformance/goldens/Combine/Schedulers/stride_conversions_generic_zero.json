@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Schedulers/stride_conversions_generic_zero",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0]
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3dff4760d0c99de71766b80eb2e49fef636eeb8fd214237c172aa03c886f5395"
+}

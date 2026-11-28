@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Schedulers/stride_codable_in_structure",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\"delay\":{\"magnitude\":6},\"name\":\"h\"}"
+    },
+    {
+      "key": "decodes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "magnitude",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c65e3e35c3694f7c08c10c23b5a91e33b97a5c83c693d9ecb83163d4ca5e6871"
+}

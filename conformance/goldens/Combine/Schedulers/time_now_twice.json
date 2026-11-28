@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Schedulers/time_now_twice",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "less",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a645ed9ec87e4ddcc1bbaad891c9019e51867145520a8dd2341fa47e77b9fca"
+}

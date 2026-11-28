@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Schedulers/receive_on_init_sink",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": ["finished"]
+    },
+    {
+      "key": "scheduler calls",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sched schedule options 7", "sched runs 0", "sched ran 0", "sched schedule options 7", "sched runs 1", "sched ran 1", "sched schedule options 7", "sched runs 2", "sched ran 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3b7f1682746760ad3a05bb7df50a12ec1ff7bdcd3213f908c0b48eb00a161a8"
+}

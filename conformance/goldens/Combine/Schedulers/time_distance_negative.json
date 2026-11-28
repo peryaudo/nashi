@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Schedulers/time_distance_negative",
+  "records": [
+    {
+      "key": "now to earlier",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "earlier to now",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "now to same",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a716712382b415a08524efd11ff91e60d8ad563193ec395631fb63148ea21a68"
+}

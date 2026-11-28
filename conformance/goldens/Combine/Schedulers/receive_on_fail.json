@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/receive_on_fail",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["down gets subscription", "sched schedule options 7", "-- subscribed, pending 1", "sched runs 0", "down gets failure boom", "sched ran 0", "-- drained, pending 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "491a4c7f57e43dbb219bfab8d96ed11baf80c0d93bebb81a679b9198f474eb6f"
+}

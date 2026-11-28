@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/compile_Scheduler_SchedulerOptions",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a7cf5313f696eb7ce373fc6c745b24b191a4af52779f3517aec262ebdaafa42"
+}

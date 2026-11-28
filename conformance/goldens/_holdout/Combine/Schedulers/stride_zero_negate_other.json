@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Schedulers/stride_zero_negate_other",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "negated",
+      "kind": "value",
+      "value": -21
+    },
+    {
+      "key": "negate()",
+      "kind": "value",
+      "value": -21
+    },
+    {
+      "key": "negate() equals -Stride(21)",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d58306b88c7d82b71db6c7f495ccfa7601809eb6dff1747560d602a4f8ae869"
+}

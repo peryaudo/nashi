@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/receive_on_reentrant_send",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["down gets subscription", "down requests max 3", "down request returned", "-- subject sends 1", "sched schedule options 7", "-- pending 1", "sched runs 0", "down gets 1", "-- subject sends 2 inside receive", "sched schedule options 7", "-- subject send 2 returned", "down returns max 0", "sched ran 0", "sched runs 1", "down gets 2", "down returns max 0", "sched ran 1", "-- drained, scheduler calls 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b7473a2a7c1aa877f5b73ddedfbe9c42e545df3f7c3cfebda05e38934371b78"
+}

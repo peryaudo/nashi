@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Schedulers/receive_on_now_reads",
+  "records": [
+    {
+      "key": "now reads after element",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tolerance reads after element",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "now reads after completion",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tolerance reads after completion",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription", "up handed over 0", "down requests max 1", "up subscription 0 request max 1", "down request returned", "up sends 1", "sched schedule options 7", "up gets back max 0", "sched runs 0", "down gets 1", "down returns max 0", "sched ran 0", "up sends finished", "sched schedule options 7", "up finish returned", "sched runs 1", "down gets finished", "sched ran 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb5de65fa27984b88fa46c81006eff9307e14902e29a8bee72da8b58fcd3175d"
+}

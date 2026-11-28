@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/subscribe_on_receive_subscriber_direct",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sched schedule options 7", "-- received subscriber, upstream subscribers 0, pending 1", "sched runs 0", "up gets subscriber", "sched ran 0", "-- drained, upstream subscribers 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0490792a2a271742a0e8e00e8d7363798c541a50bd4f1fff3ce38f7255facb72"
+}

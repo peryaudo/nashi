@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Schedulers/stride_decode_texts_other",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["31", "{\"magnitude\":31}", "31.5", "\"31\""]
+    },
+    {
+      "key": "decodes",
+      "kind": "value",
+      "value": [false, true, false, false]
+    },
+    {
+      "key": "magnitudes",
+      "kind": "value",
+      "value": [0, 31, 0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1a59f366ac687a7aa3645aee967fe95ccfcbc522f5d538c37892d1b11a5bcaf"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Schedulers/subscribe_on_sync_just_empty_fail_other",
+  "records": [
+    {
+      "key": "just",
+      "kind": "value",
+      "value": ["101", "finished"]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": ["finished"]
+    },
+    {
+      "key": "fail",
+      "kind": "value",
+      "value": ["failure bang"]
+    },
+    {
+      "key": "scheduler calls",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fae80dc0d8239fdafcd56bdf53f086382adb321d7d638a9ffea22500e33bc32d"
+}

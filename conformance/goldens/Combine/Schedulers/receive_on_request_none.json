@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Schedulers/receive_on_request_none",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription", "up handed over 0", "-- handed over: scheduler calls 0, pending 0, upstream subscribers 1, downstream has subscription true"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription", "up handed over 0", "-- handed over: scheduler calls 0, pending 0, upstream subscribers 1, downstream has subscription true", "down requests max 0", "up subscription 0 request max 0", "down request returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6830dbc4ecdac1d2afe78911d54854066777c08e5623caa8b2a16578060f72c"
+}

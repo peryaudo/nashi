@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Schedulers/immediate_convenience_after_interval",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["before", "action", "after"]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af5c77f4448250521a8ba95c760447f9f1f048a1922bff064550c5941916e250"
+}

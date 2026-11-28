@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/immediate_nested_after_other",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["before", "outer begins", "first inner", "second inner", "outer ends", "after"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "743a6a01d031dfff1d1a6d41b3e034e4d883682e75c1081b58b8960e2d95badd"
+}

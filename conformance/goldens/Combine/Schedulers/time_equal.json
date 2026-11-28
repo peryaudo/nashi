@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Schedulers/time_equal",
+  "records": [
+    {
+      "key": "now == now",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "now == later",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "now != now",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "now != later",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "943857df2c982a23c4ba810ab21dbd60d394cc6e9bb3e08aa5e1eaab38ccf275"
+}

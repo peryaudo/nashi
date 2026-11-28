@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Schedulers/stride_conversions_generic",
+  "records": [
+    {
+      "key": "magnitudes",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0]
+    },
+    {
+      "key": "equal to direct",
+      "kind": "value",
+      "value": [true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "117f8a4644643feed98fa87aeae02bae25c13d537b74f27046a2f70752eb2adf"
+}

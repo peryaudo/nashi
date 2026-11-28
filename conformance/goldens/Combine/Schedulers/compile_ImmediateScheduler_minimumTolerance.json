@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/compile_ImmediateScheduler_minimumTolerance",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1c0219533bda34864019c31d477ed750aefa23c93c2ca7325efdc83158d2e22"
+}

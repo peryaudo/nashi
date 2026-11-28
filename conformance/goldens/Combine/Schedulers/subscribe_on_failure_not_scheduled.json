@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/subscribe_on_failure_not_scheduled",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sched schedule options 7", "sched runs 0", "up gets subscriber", "sched ran 0", "up hands over 0", "down gets subscription", "up handed over 0", "-- ready: scheduler calls 1, pending 0, upstream subscribers 1, downstream has subscription true", "down requests max 3", "sched schedule options 7", "down request returned", "sched runs 1", "up subscription 0 request max 3", "sched ran 1", "-- request carried out: scheduler calls 2, pending 0, upstream subscribers 1, downstream has subscription true", "up sends 1", "down gets 1", "down returns max 0", "up gets back max 0", "up sends failure boom", "down gets failure boom", "up fail returned", "-- sent: scheduler calls 2, pending 0, upstream subscribers 1, downstream has subscription true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0f8558f7bc3bc90a1e41676bc5f029b2fa8161f6b3df62d5cb54f4bb6e5cc6b"
+}

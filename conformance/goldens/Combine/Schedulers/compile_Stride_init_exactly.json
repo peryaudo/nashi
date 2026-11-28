@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/compile_Stride_init_exactly",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58ef5232140e7cc8ca5f2b2d5fc4036c9013b11fc64cc12a40d9beb0f3c1bd92"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Schedulers/stride_literal_types_use",
+  "records": [
+    {
+      "key": "float",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "integer",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "float bounds",
+      "kind": "value",
+      "value": [2147483647, -2147483647]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25c31eded61de1d8d7cac9b5a4dd047fbc575e80f06811b980c49815c45ece65"
+}

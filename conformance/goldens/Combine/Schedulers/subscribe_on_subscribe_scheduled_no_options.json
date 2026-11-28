@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/subscribe_on_subscribe_scheduled_no_options",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sched schedule options nil", "-- subscribed: scheduler calls 1, pending 1, upstream subscribers 0, downstream has subscription false", "sched runs 0", "up gets subscriber", "sched ran 0", "-- drained: scheduler calls 1, pending 0, upstream subscribers 1, downstream has subscription false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15b554e095f81932cc061439621edb0a294a7067ce29bb9b5c61c5298d294c32"
+}

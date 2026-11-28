@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Schedulers/stride_numeric_generic",
+  "records": [
+    {
+      "key": "square",
+      "kind": "value",
+      "value": 36
+    },
+    {
+      "key": "flip",
+      "kind": "value",
+      "value": -6
+    },
+    {
+      "key": "square of flip",
+      "kind": "value",
+      "value": 36
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dab2ea45ef81c702867e84afa9722736f928f118c855fa51b655daf5e318a68c"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Schedulers/stride_init_exactly",
+  "records": [
+    {
+      "key": "Int8 is nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Int8 magnitude",
+      "kind": "value",
+      "value": -5
+    },
+    {
+      "key": "UInt8 is nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "UInt8 magnitude",
+      "kind": "value",
+      "value": 200
+    },
+    {
+      "key": "UInt64(Int.max) is nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "UInt64(Int.max) magnitude",
+      "kind": "value",
+      "value": 9223372036854775807
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b57211adc293c27b3758710074b5aeb1ecde4545f23bad7107a65a98aa5f1cd9"
+}

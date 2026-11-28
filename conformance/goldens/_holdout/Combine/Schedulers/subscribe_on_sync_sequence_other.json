@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Schedulers/subscribe_on_sync_sequence_other",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [101, 102, 103]
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": ["finished"]
+    },
+    {
+      "key": "scheduler calls",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sched schedule options 9", "sched runs 0", "sched schedule options 9", "sched runs 1", "sched ran 1", "sched ran 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cac78ee883cc321347bb5bb41b733de4d335dc52c9244101f61f7e833156ea31"
+}

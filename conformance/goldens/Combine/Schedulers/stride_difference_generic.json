@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Schedulers/stride_difference_generic",
+  "records": [
+    {
+      "key": "difference",
+      "kind": "value",
+      "value": -6
+    },
+    {
+      "key": "difference reversed",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "scaled",
+      "kind": "value",
+      "value": 12
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4024241cacd10e5c871029063f059e0243aeec761086faece24399af4d9363af"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Schedulers/time_sorted",
+  "records": [
+    {
+      "key": "sorted equal to now",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "min equals now",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "max equals now",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad6027431fd0664063670eee2aa09984279d49c02edeb9751f9583e66b8c0c95"
+}

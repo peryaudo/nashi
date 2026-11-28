@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Schedulers/receive_on_three_values_in_order_other",
+  "records": [
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription", "up handed over 0", "down requests max 3", "up subscription 0 request max 3", "down request returned", "up sends 101", "sched schedule options 9", "up gets back max 0", "up sends 102", "sched schedule options 9", "up gets back max 0", "up sends 103", "sched schedule options 9", "up gets back max 0", "-- sent: scheduler calls 3, pending 3, upstream subscribers 1, downstream has subscription true", "sched runs 0", "down gets 101", "down returns max 0", "sched ran 0", "sched runs 1", "down gets 102", "down returns max 0", "sched ran 1", "sched runs 2", "down gets 103", "down returns max 0", "sched ran 2", "-- drained: scheduler calls 3, pending 0, upstream subscribers 1, downstream has subscription true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5bc5f23ea741a92e6558a12f572eafe9ec12f0e6e0e32d5c05e3e41649798f60"
+}

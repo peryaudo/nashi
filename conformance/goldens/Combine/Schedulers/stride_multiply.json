@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/stride_multiply",
+  "records": [
+    {
+      "key": "*",
+      "kind": "value",
+      "value": [12, -12, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7e202c0eb42575737104811dedd8413169567645951d4a8fc8611325e592fc2"
+}

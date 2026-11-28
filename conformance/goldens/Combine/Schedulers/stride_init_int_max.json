@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/stride_init_int_max",
+  "records": [
+    {
+      "key": "magnitude",
+      "kind": "value",
+      "value": 9223372036854775807
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3137e55217c1fb5bdc1576c09ee2cb813fffa9a83dd687cd574366860c8672d"
+}

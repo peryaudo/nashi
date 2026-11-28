@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/stride_milliseconds_other",
+  "records": [
+    {
+      "key": "magnitudes",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28c00ea331268dd71ac497def81ee85493445dbe7323bdb7a8a35c4c5e56e125"
+}

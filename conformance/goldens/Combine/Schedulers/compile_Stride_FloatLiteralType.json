@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/compile_Stride_FloatLiteralType",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be769d5e533023c74147321cbfb1c6a4ef3ecdcbe0545269b5957e6666a29acf"
+}

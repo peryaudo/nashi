@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/receive_on_generic",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription", "up handed over 0", "down requests max 1", "up subscription 0 request max 1", "down request returned", "up sends 1", "sched schedule options 7", "up gets back max 0", "sched runs 0", "down gets 1", "down returns max 0", "sched ran 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "245cd5c67ed9b3f98f64592526b0c96ae9dad872d6089f92b6b03141b7009ef1"
+}

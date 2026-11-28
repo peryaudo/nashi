@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Schedulers/stride_typealiases",
+  "records": [
+    {
+      "key": "FloatLiteralType is Double",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "IntegerLiteralType is Int",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Magnitude is Int",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e06f8a0b9524f5a86dd2ad9c15ac20fd3cd151751bd6624a467c55b71084ac33"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Schedulers/immediate_minimum_tolerance_twice",
+  "records": [
+    {
+      "key": "two reads equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copy reads equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "magnitudes",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9ae6f30291f1d30a4ac6d13a9d215efa6a47098f9856669122dff67e6b0af10"
+}

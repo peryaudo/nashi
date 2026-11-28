@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Schedulers/receive_on_subscribe_sync",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "scheduler calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "-- subscribed: scheduler calls 0, pending 0, upstream subscribers 1, downstream has subscription false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd6fbdfc028061e3a346e674ee4427e011db0688ca51a3d97013303583cd95bc"
+}

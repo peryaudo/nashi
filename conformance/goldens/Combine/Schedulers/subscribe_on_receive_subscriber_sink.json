@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/subscribe_on_receive_subscriber_sink",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sched schedule options 7", "sched runs 0", "sched schedule options 7", "sched runs 1", "sched ran 1", "sched ran 0", "sink 1", "sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4876b8a37543651b61b265686e95b1b9320f9e2110d37e80c3650119c5fbb3b1"
+}

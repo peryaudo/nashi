@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Schedulers/stride_equal",
+  "records": [
+    {
+      "key": "==",
+      "kind": "value",
+      "value": [true, false, true, false]
+    },
+    {
+      "key": "!=",
+      "kind": "value",
+      "value": [false, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84f1051dd09eeedbec9e66f6919c075f91199f42357d72c3cd4a517f22cccef6"
+}

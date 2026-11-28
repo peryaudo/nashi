@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Schedulers/stride_magnitude_type_use",
+  "records": [
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "a > b",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "max magnitude",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae409ee753df7c03638da68db122b2d4bcfe7f923ef3d03a38ce5195a20e7d8f"
+}

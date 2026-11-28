@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Schedulers/receive_on_two_subscribers_other",
+  "records": [
+    {
+      "key": "scheduler calls after subscribing",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "scheduler calls after send",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "scheduler calls after drain",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["first gets subscription", "first requests max 1", "first request returned", "first gets 101", "first returns max 0"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["second gets subscription", "second requests max 1", "second request returned", "second gets 101", "second returns max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a72a00d534c2ef5dfcb7c512b291bcc1cb8a8629b67022b2e326e4b16a055fd"
+}

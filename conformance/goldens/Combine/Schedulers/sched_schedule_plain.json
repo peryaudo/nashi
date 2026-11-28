@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Schedulers/sched_schedule_plain",
+  "records": [
+    {
+      "key": "ran before run",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "scheduler calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ran after run",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sched schedule options nil", "-- stored 1, ran 0", "sched runs 0", "action runs", "sched ran 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4af8f2cda80dd874e3dcf60de778d02acaa32a8342917fdfb53006f544c23293"
+}

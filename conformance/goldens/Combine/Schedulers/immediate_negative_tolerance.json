@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Schedulers/immediate_negative_tolerance",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["before"]
+    },
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["before", "action", "after"]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b328f2b0096d9aec19c80cada7190d2ae35320ea31ffc950b724c277c2ddb57"
+}

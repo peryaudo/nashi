@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Schedulers/time_distance_advanced",
+  "records": [
+    {
+      "key": "now to later",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "later to now",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "later to later",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3bcd9979e50fd7aa0085d5e0ada534612065b4885cacc4baee33408dc7891c2"
+}

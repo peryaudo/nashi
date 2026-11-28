@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/stride_in_scheduler_calls",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["float literal", "integer literal", "nanoseconds"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4db1363f9e6340b4a801bcd09b6f51e16e64c37a89a56c18e8615f879ea770e5"
+}

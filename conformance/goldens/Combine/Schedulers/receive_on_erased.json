@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/receive_on_erased",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["down gets subscription", "down requests max 1", "down request returned", "sched schedule options 7", "-- sent, pending 1", "sched runs 0", "down gets 1", "down returns max 0", "sched ran 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e74f81e68aca1f877a1c7b47000a9bb0cd57172e50a9b7a93d1da4d6be1edbc0"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Schedulers/receive_on_properties_no_options",
+  "records": [
+    {
+      "key": "operator options are nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initializer options are nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "scheduler calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1932f2c0fe1c3336ac7f0bc34d27351c202c06825188807f4f465f838fcae4c6"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Schedulers/subscribe_on_subscription_handover_other",
+  "records": [
+    {
+      "key": "downstream has subscription before run",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sched schedule options 9", "-- subscribed: scheduler calls 1, pending 1, upstream subscribers 0, downstream has subscription false", "sched runs 0", "up gets subscriber", "sched ran 0", "-- drained: scheduler calls 1, pending 0, upstream subscribers 1, downstream has subscription false", "up hands over 0", "down gets subscription", "up handed over 0", "-- handed over: scheduler calls 1, pending 0, upstream subscribers 1, downstream has subscription true", "-- drained again: scheduler calls 1, pending 0, upstream subscribers 1, downstream has subscription true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81e014d29e7ea3502a287bf6a65d7342ad65876ccdb9a0c5559b05055a872998"
+}

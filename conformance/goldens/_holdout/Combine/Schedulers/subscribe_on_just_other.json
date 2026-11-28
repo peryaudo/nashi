@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/subscribe_on_just_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sched schedule options 9", "-- subscribed, pending 1", "sched runs 0", "down gets subscription", "sched ran 0", "-- drained, pending 0", "down requests max 1", "sched schedule options 9", "down request returned", "-- requested, pending 1", "sched runs 1", "down gets 101", "down returns max 0", "down gets finished", "sched ran 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5de901eea3ab5fdf2ddce82b9da8406b9d5dbf4d4c8375904ba08cefac4644f"
+}

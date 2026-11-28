@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/compile_Stride_equal",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7df72d9ff5d36b9c7f8e778ded717bd6f242462e4c5577a75116b2b92dcd3790"
+}

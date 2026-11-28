@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/stride_nanoseconds",
+  "records": [
+    {
+      "key": "magnitudes",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b52f0be358d69546a4a3678b58b186cec1866dfdd155e3d98b9eb6ac9f7341c5"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/receive_on_options_each_call",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription", "up handed over 0", "down requests max 2", "up subscription 0 request max 2", "down request returned", "up sends 1", "sched schedule options 7", "up gets back max 0", "up sends 2", "sched schedule options 7", "up gets back max 0", "up sends finished", "sched schedule options 7", "up finish returned", "sched runs 0", "down gets 1", "down returns max 0", "sched ran 0", "sched runs 1", "down gets 2", "down returns max 0", "sched ran 1", "sched runs 2", "down gets finished", "sched ran 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f70c67ec7f7dff0b204118eff6cbe382ceeca558fd629b86187632d5613cd1d6"
+}

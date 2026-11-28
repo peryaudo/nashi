@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/compile_ImmediateScheduler_SchedulerOptions",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ad879920c6a6d4f1ea924357fba1eca0e06fa304aee0f9763f6e58ea2ef553e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/receive_on_after_completion_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription", "up handed over 0", "down requests max 3", "up subscription 0 request max 3", "down request returned", "up sends 101", "sched schedule options 9", "up gets back max 0", "up sends finished", "sched schedule options 9", "up finish returned", "sched runs 0", "down gets 101", "down returns max 0", "sched ran 0", "sched runs 1", "down gets finished", "sched ran 1", "-- delivered: scheduler calls 2, pending 0, upstream subscribers 1, downstream has subscription true", "up sends 102", "up gets back max 0", "up sends finished", "up finish returned", "-- sent after completion: scheduler calls 2, pending 0, upstream subscribers 1, downstream has subscription true", "-- drained: scheduler calls 2, pending 0, upstream subscribers 1, downstream has subscription true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c7adcacbb0aaaa7eae06e7abe90ff580a54d4e42bbe024ed5e09a506608729d"
+}

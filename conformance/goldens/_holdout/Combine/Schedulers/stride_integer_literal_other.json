@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Schedulers/stride_integer_literal_other",
+  "records": [
+    {
+      "key": "init",
+      "kind": "value",
+      "value": [19, -19, 0]
+    },
+    {
+      "key": "literals",
+      "kind": "value",
+      "value": [19, -19]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7282ed9a57dd3ec9632f5a0f8abc22bbd0930ca9e388bb6f6ce2b7f27fe08eff"
+}

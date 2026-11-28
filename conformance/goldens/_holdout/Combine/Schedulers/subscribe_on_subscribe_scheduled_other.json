@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Schedulers/subscribe_on_subscribe_scheduled_other",
+  "records": [
+    {
+      "key": "upstream subscribers before run",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "upstream subscribers after run",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sched schedule options 9", "-- subscribed: scheduler calls 1, pending 1, upstream subscribers 0, downstream has subscription false", "sched runs 0", "up gets subscriber", "sched ran 0", "-- drained: scheduler calls 1, pending 0, upstream subscribers 1, downstream has subscription false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f03db731b791f9a6d5b93ab967a93b7f46720be3b672ad034e88670a2f8c54ad"
+}

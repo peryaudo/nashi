@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Schedulers/compile_Stride_nanoseconds",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b82860767451fe1c9e6f29e37fae7e810dc43969776f0f1219209ddf583c1ddb"
+}
