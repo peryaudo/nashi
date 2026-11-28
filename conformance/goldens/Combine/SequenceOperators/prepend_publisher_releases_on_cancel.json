@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/prepend_publisher_releases_on_cancel",
+  "records": [
+    {
+      "key": "subscriber alive after subscribing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscriber alive after cancel()",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ca51428d6dcf7425e851471a0b94292e942ccd03e09a6763f0b5a7dad6aecd6"
+}

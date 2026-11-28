@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/drop_while_failure_before_subscription",
+  "records": [
+    {
+      "key": "events after the failure without a subscription",
+      "kind": "value",
+      "value": ["upstream subscribed", "upstream sends failure boom"]
+    },
+    {
+      "key": "events after the subscription was handed over",
+      "kind": "value",
+      "value": ["upstream subscribed", "upstream sends failure boom", "subscription", "upstream request unlimited"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "upstream sends failure boom", "subscription", "upstream request unlimited", "predicate 1", "upstream got back max 1", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47b7561bb68d370e8a1b06a3098c1105de9032f4944cfd17d8fd4b8f378be703"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/prop_First_upstream_boundary",
+  "records": [
+    {
+      "key": "elements of the upstream",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80c7b7881fa7c4cbe10923230d353bbd099ecd11abfd91a3ca4199c244904106"
+}

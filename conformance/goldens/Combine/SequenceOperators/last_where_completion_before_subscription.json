@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/last_where_completion_before_subscription",
+  "records": [
+    {
+      "key": "events after the completion without a subscription",
+      "kind": "value",
+      "value": ["upstream subscribed", "upstream sends finished"]
+    },
+    {
+      "key": "events after the subscription was handed over",
+      "kind": "value",
+      "value": ["upstream subscribed", "upstream sends finished", "subscription", "upstream request unlimited"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "upstream sends finished", "subscription", "upstream request unlimited", "predicate 1", "upstream got back max 0", "upstream sends finished", "value 1", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec9a85d4acc93ecb7e00bf6056b7a59fcc39b823ee6ee0ed8f5f60c035515306"
+}

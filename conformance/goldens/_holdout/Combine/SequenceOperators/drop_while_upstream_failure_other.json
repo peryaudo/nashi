@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/drop_while_upstream_failure_other",
+  "records": [
+    {
+      "key": "events up to the failure",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 11", "upstream got back max 1", "predicate 12", "upstream got back max 1", "upstream sends failure bang", "failure bang"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 11", "upstream got back max 1", "predicate 12", "upstream got back max 1", "upstream sends failure bang", "failure bang", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35beb5af87f6c46844894bc414f408fe8003653cad5ce3a3034bae6f4d88538f"
+}

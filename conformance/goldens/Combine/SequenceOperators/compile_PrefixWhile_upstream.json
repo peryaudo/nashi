@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/compile_PrefixWhile_upstream",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76e207fded4204e7d52114a70fcf6edd3e171e28b97d27cd4245e024b37fdc79"
+}

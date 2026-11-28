@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/prefix_while_inner_identity",
+  "records": [
+    {
+      "key": "something subscribed to the upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it is the downstream subscriber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "PrefixWhile"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "894874e3ab1109342aa9d4825ec62b8335b815929c4385209590363cde22fccf"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/drop_until_output_other_inner_identity",
+  "records": [
+    {
+      "key": "something subscribed to the second publisher",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it is what is subscribed to the upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "DropUntilOutput"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c989315553dcfbe02a99f902070c8b1968a82441275d8be60cf6cdc923c0f145"
+}

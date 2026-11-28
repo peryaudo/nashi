@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/TryPrefixWhile_init_same_as_operator",
+  "records": [
+    {
+      "key": "made with the initializer",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 1", "value 1", "upstream got back max 0", "predicate 2", "value 2", "upstream got back max 0", "predicate 3", "upstream cancel", "finished", "upstream got back max 0", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    },
+    {
+      "key": "made with the operator",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 1", "value 1", "upstream got back max 0", "predicate 2", "value 2", "upstream got back max 0", "predicate 3", "upstream cancel", "finished", "upstream got back max 0", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c1bc7ea3550dc5366a8af177b08e1036da9cef3e62a9914d3a5eed73d6713d7"
+}

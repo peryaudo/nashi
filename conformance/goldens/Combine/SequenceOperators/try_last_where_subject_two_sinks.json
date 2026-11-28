@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/SequenceOperators/try_last_where_subject_two_sinks",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value 3", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value 3", "finished"]
+    },
+    {
+      "key": "closure calls with one sink",
+      "kind": "value",
+      "value": ["predicate 1", "predicate 2"]
+    },
+    {
+      "key": "closure calls with two sinks, sorted",
+      "kind": "value",
+      "value": ["predicate 3", "predicate 3", "predicate 4", "predicate 4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a88583358db202a97a1a9dbfce64073330141d2d17547a816f6d80b399149e04"
+}

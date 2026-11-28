@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/try_prefix_while_request_after_result",
+  "records": [
+    {
+      "key": "events up to the end",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 1", "value 1", "upstream got back max 0", "predicate 2", "value 2", "upstream got back max 0", "predicate 3", "upstream cancel", "finished", "upstream got back max 0", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 1", "value 1", "upstream got back max 0", "predicate 2", "value 2", "upstream got back max 0", "predicate 3", "upstream cancel", "finished", "upstream got back max 0", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6b2092c0976b8c9a06f7e13d925e0854e76069c2aa3f8c46d21bdc8dc6d7dab"
+}

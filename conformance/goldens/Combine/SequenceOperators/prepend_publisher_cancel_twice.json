@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/prepend_publisher_cancel_twice",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["prefix subscribed", "subscription", "prefix request unlimited", "value 8", "prefix got back max 0", "value 9", "prefix got back max 0", "prefix sends finished", "upstream subscribed", "upstream request unlimited", "value 1", "upstream got back max 0", "upstream cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7a477da61abadfd6b8c787c2b77c89361332baa8ddff93702970d11d8de3f92"
+}

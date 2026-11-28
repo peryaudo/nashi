@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/first_equal_from_operator",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "179fca36024d8db7f89f286cc2cb9e97d88706c4a9f0b9b8d65b56365f12851c"
+}

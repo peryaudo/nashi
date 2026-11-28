@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/try_prefix_while_sequence_demand",
+  "records": [
+    {
+      "key": "events after subscribing without a request",
+      "kind": "value",
+      "value": ["subscription"]
+    },
+    {
+      "key": "events after a demand of one",
+      "kind": "value",
+      "value": ["subscription", "predicate 1", "value 1"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "predicate 1", "value 1", "predicate 2", "value 2", "predicate 3", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38ea9e4ea9b70c8596b8510ba86c5690544b98e4a94e13fbe9e5882ebbc9f93c"
+}

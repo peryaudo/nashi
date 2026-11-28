@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/drop_while_returned_demand_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 1", "predicate 11", "upstream got back max 1", "predicate 12", "upstream got back max 1", "predicate 13", "value 13", "upstream got back max 1", "value 14", "upstream got back max 1", "value 15", "upstream got back max 1", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ec11e82facb436b4246937427750065bcf27b511de8514b8a8b2435828489bb"
+}

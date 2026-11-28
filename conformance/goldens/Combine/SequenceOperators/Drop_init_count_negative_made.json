@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/Drop_init_count_negative_made",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2b72d04428d6ff4d72b4e7599ff371d193ffa4d0f44916795b15dea6047091f"
+}

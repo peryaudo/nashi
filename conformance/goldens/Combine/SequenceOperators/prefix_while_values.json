@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/prefix_while_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 1", "value 1", "upstream got back max 0", "predicate 2", "value 2", "upstream got back max 0", "predicate 3", "upstream cancel", "finished", "upstream got back max 0", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c507b1898f75cc7b43ac600418db124fc9a6355d2e47e59d26099099a3c1d86"
+}

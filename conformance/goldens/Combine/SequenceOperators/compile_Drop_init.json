@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/compile_Drop_init",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2fd9fad43751215275fe3e24c4e1acc826c459b737c0541e1c875186d640d068"
+}

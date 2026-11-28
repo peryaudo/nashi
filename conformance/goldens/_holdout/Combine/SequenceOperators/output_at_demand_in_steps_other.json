@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/output_at_demand_in_steps_other",
+  "records": [
+    {
+      "key": "events after subscribing without a request",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription"]
+    },
+    {
+      "key": "events after the first request",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 3"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 3", "upstream request max 2", "upstream request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec36ed576ff17565720ed3bf668cb4b5a9d277fb53bcf5812145735a76705e24"
+}

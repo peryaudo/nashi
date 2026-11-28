@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/append_publisher_subscription_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42f32fbdbeb5cb240eb2fcbd8a605edcb9aab98a877f478cb6aa8cb868072f39"
+}

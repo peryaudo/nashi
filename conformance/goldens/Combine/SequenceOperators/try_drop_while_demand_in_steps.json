@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/try_drop_while_demand_in_steps",
+  "records": [
+    {
+      "key": "events after subscribing without a request",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription"]
+    },
+    {
+      "key": "events after the first request",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 2"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 2", "upstream request max 1", "upstream request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b25889df45e4cd9b984875892d0f6fca7bcbf656e60c075b8b843ff5b45acfb"
+}

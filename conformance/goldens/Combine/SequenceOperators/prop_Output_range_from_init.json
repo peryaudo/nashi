@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/SequenceOperators/prop_Output_range_from_init",
+  "records": [
+    {
+      "key": "lower bound",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upper bound",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "is empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d285e43d5d789464816b095eb56b02c60339fa41d9ac72b2a7d733b55b98e284"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/drop_until_output_other_sends_twice",
+  "records": [
+    {
+      "key": "events after the first element of the second publisher",
+      "kind": "value",
+      "value": ["subscription", "other subscribed", "other request max 1", "upstream subscribed", "upstream request unlimited", "upstream got back max 0", "other got back max 0"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "other subscribed", "other request max 1", "upstream subscribed", "upstream request unlimited", "upstream got back max 0", "other got back max 0", "other got back max 0", "other sends finished", "value 2", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "117d4079cefaf882c5d3745bd29b6b733601ae49c4d5462691ff31c45939ad33"
+}

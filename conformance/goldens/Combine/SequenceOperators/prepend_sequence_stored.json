@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/prepend_sequence_stored",
+  "records": [
+    {
+      "key": "events before any call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "suffix is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "prefix holds",
+      "kind": "value",
+      "value": [8, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "426936a1974edb7888cda27e6d9795acf10b95b6805ed767a8ee16db9a5133db"
+}

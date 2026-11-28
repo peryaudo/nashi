@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/compile_Concatenate_equal",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f85fd2a5634935868b2cfe6e601dc95285fcf821b4a159110f9a9fd30d9bc423"
+}

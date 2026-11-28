@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/last_cancel_other",
+  "records": [
+    {
+      "key": "events up to cancel()",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream got back max 0", "upstream got back max 0", "upstream cancel"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream got back max 0", "upstream got back max 0", "upstream cancel", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2299de5bad72de0733c433af4a28724ebd351bd586db62f737b5b56c790f0c23"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/output_equal_different_range",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unequal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3717ff7a8a8b47559a55ecffa87ec97b87a2e936e774bf05fa093f481e5b6237"
+}

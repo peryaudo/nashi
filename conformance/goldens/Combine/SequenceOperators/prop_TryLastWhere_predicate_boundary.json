@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/prop_TryLastWhere_predicate_boundary",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["predicate 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9814b418f4c7e23fb259fb615c22bb5a8e8144388e2f1254a20ed12249970425"
+}

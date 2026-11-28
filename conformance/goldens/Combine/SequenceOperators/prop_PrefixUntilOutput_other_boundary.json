@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/prop_PrefixUntilOutput_other_boundary",
+  "records": [
+    {
+      "key": "elements of the second publisher",
+      "kind": "value",
+      "value": ["a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61ee812c282705b369c1df47bd58fe09e7d9cd18af5e0f26b62ac48bbae9587c"
+}

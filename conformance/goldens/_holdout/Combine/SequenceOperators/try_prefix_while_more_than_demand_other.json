@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/try_prefix_while_more_than_demand_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 3", "predicate 11", "value 11", "upstream got back max 0", "predicate 12", "value 12", "upstream got back max 0", "predicate 13", "upstream cancel", "finished", "upstream got back max 0", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b366a34a3b46422aeecd70115ad3a03e71325923e6379c965b6bbd0b064e4be"
+}

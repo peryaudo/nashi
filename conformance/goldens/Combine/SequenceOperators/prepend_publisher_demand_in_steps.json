@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/prepend_publisher_demand_in_steps",
+  "records": [
+    {
+      "key": "events after subscribing without a request",
+      "kind": "value",
+      "value": ["prefix subscribed", "subscription"]
+    },
+    {
+      "key": "events after the first request",
+      "kind": "value",
+      "value": ["prefix subscribed", "subscription", "prefix request max 2"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["prefix subscribed", "subscription", "prefix request max 2", "prefix request max 1", "prefix request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3e9bf31a707b2fb80a1ea6bb2ee4d0545db8749051b310a91df325addcf107f"
+}

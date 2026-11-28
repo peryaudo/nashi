@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/Last_init_same_as_operator",
+  "records": [
+    {
+      "key": "made with the initializer",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream got back max 0", "upstream got back max 0", "upstream got back max 0", "upstream got back max 0", "upstream got back max 0", "upstream sends finished", "value 5", "finished"]
+    },
+    {
+      "key": "made with the operator",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream got back max 0", "upstream got back max 0", "upstream got back max 0", "upstream got back max 0", "upstream got back max 0", "upstream sends finished", "value 5", "finished"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed514a0c127bad7c624d1eb64186bcec0fcd6fb0941d592da3203bbd8784e7cd"
+}

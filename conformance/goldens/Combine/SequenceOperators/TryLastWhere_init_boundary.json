@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/TryLastWhere_init_boundary",
+  "records": [
+    {
+      "key": "events at the call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "420e00927e15ece9288c468ac2466e94337359515af778de52d84b3333f93988"
+}

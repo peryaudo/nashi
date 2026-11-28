@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/output_at_subject_two_sinks",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value 3", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b2a877e5eaa364ea19c1d413a8c2ae0a99803f2e1e3d113685f239374df8cd3"
+}

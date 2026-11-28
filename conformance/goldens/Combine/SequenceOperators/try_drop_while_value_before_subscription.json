@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/try_drop_while_value_before_subscription",
+  "records": [
+    {
+      "key": "events after a value without a subscription",
+      "kind": "value",
+      "value": ["upstream subscribed", "upstream got back max 0"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "upstream got back max 0", "subscription", "upstream request unlimited", "predicate 2", "upstream got back max 1", "predicate 3", "value 3", "upstream got back max 0", "value 4", "upstream got back max 0", "value 5", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "319263e3a5fa3d0648d6d61eb68ceab6b09a7e2e91bafe680f478cb54fc91212"
+}

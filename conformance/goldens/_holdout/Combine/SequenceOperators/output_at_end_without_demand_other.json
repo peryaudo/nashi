@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/output_at_end_without_demand_other",
+  "records": [
+    {
+      "key": "events before any request",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream got back max 1", "upstream got back max 1", "upstream got back max 1", "value 14", "upstream cancel", "finished", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream got back max 1", "upstream got back max 1", "upstream got back max 1", "value 14", "upstream cancel", "finished", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc8a9490eee70591a6ab601d7b640dfe967418f06bae6bb98263ef403cc0c8a7"
+}

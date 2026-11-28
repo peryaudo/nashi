@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/prepend_sequence_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 8", "value 9", "upstream subscribed", "upstream request unlimited", "value 1", "upstream got back max 0", "value 2", "upstream got back max 0", "value 3", "upstream got back max 0", "value 4", "upstream got back max 0", "value 5", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18c18cdd13c6cfc5846f61e3b5e6e8d4a36eed259258eeb2bc0352a6ad905510"
+}

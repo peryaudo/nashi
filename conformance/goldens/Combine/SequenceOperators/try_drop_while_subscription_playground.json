@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/try_drop_while_subscription_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "TryDropWhile"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3031f9c9dc51b9315c2d711fccb81089d35ff2fa4d2a0156f702831c73f06d4d"
+}

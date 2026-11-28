@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/prefix_while_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the upstream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "PrefixWhile"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e73c386cbdc6af5f2974831bb2a15d65df40ccd4d1f110052012afe0173d3b8"
+}

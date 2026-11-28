@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/prop_TryPrefixWhile_upstream_boundary",
+  "records": [
+    {
+      "key": "elements of the upstream",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53c041b71f6c0941912473006d2c8cbbeec352c39e3d5d3dd9cdc5c248d94e27"
+}

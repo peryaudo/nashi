@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/append_publisher_inner_identity",
+  "records": [
+    {
+      "key": "something subscribed to the upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it is the downstream subscriber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Concatenate"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2643f6a880d092e7d3e550394c523b0850c95df93b5face4157f9b3090e9876b"
+}

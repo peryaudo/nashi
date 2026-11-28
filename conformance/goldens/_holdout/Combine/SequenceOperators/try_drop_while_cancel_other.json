@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/try_drop_while_cancel_other",
+  "records": [
+    {
+      "key": "events up to cancel()",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 11", "upstream got back max 1", "predicate 12", "upstream got back max 1", "upstream cancel"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 11", "upstream got back max 1", "predicate 12", "upstream got back max 1", "upstream cancel", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea2c66b5753962b2f4c5e0ad4eb44d9730ebc24cab996235c5e3c835f8ce7442"
+}

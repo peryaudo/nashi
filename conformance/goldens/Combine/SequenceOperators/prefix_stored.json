@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/SequenceOperators/prefix_stored",
+  "records": [
+    {
+      "key": "events before any call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "range lower bound",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "range upper bound",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8ef2c7b4f6fed32b80f00abb327a5dc82dcc29428948896e99197fc69c28237"
+}

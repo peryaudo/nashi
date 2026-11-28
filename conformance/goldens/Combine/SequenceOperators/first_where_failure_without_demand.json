@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/first_where_failure_without_demand",
+  "records": [
+    {
+      "key": "events before any request",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 1", "upstream got back max 0", "predicate 2", "upstream got back max 0", "upstream sends failure boom", "failure boom"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 1", "upstream got back max 0", "predicate 2", "upstream got back max 0", "upstream sends failure boom", "failure boom"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13ff71e5e9a9e56ed34ad3fa6d4c1ba00cb8bce78db195b0ca684c05bfd2b6f8"
+}

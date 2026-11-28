@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/output_at_equal_output_in",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37e92f5a18706cec98dee2cec672f239f3026bfdc98ea0e096ff271e6c603f1a"
+}

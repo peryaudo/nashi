@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/try_drop_while_closure_finishes_upstream",
+  "records": [
+    {
+      "key": "events after the element whose closure finished the upstream",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 1", "upstream got back max 1", "predicate 2", "upstream got back max 1", "predicate 3", "upstream sends finished", "finished", "closure goes on", "value 3", "upstream got back max 0"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 1", "upstream got back max 1", "predicate 2", "upstream got back max 1", "predicate 3", "upstream sends finished", "finished", "closure goes on", "value 3", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c93b046a6233b6d321598a8e610ef99494f65439e5999120fc9e090781fc91d5"
+}

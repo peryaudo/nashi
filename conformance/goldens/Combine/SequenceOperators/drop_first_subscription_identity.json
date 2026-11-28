@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/drop_first_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the upstream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Drop"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27a4d1c43a1f4976310f89d5c3726a2bfd4dbbd928fa1597eeeca51e135b312a"
+}

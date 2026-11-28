@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/prepend_publisher_more_than_demand_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["prefix subscribed", "subscription", "prefix request max 3", "value 18", "prefix got back max 0", "value 19", "prefix got back max 0", "prefix sends finished", "upstream subscribed", "upstream request max 1", "value 11", "upstream got back max 0", "value 12", "upstream got back max 0", "value 13", "upstream got back max 0", "value 14", "upstream got back max 0", "value 15", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8d938d23319715815567b6264f81b1a7dd0a6c6fc3198b0df3f12fb936335b4"
+}

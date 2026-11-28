@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/append_publisher_empty",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "suffix subscribed", "suffix request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc2dd73aab276a4265fecc133b7fc49957b1506a16637af55e61aafa36cf3433"
+}

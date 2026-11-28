@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/prop_PrefixUntilOutput_upstream",
+  "records": [
+    {
+      "key": "is the publisher given",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b2a63734c6074175dca1adea6198b2f18dc63b526a5e8fdb6aacb84d467f088"
+}

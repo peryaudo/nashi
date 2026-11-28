@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/last_subscription_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Last"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad3385c828a6319f967af1d2b6daececfc5eac0e4de7edfc4b2d1718c6a1b2d1"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/prefix_while_inner_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["downstream"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2cce7ca45b99b718a08312319c729119e2d69c4d8559df5ec19f6b9384d767a8"
+}

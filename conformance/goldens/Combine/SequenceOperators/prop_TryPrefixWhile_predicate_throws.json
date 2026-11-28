@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/prop_TryPrefixWhile_predicate_throws",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "threw bang, equal to what the closure threw: true"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["predicate 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f8d667dbe5319e6ca93a301f63c03ba291a944bbc0fbc42baf0711bc657b4c6"
+}

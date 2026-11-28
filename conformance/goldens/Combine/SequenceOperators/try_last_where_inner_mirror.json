@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/try_last_where_inner_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["downstream", "result", "initial", "status"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bbe31852b2ca6453ba6a2be48da008bd55b1c2e46cf3aea69f4a39fd5435ecb"
+}

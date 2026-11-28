@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/append_elements_sequence_demand",
+  "records": [
+    {
+      "key": "events after subscribing without a request",
+      "kind": "value",
+      "value": ["subscription"]
+    },
+    {
+      "key": "events after a demand of one",
+      "kind": "value",
+      "value": ["subscription", "value 1"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 1", "value 2", "value 3", "value 4", "value 5", "value 8", "value 9", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74e166c0cbe41637bca4a97b7ca7df0e113b99d3dc6661f954341ea97e7122ce"
+}

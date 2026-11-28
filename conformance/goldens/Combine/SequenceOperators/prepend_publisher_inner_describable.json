@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/SequenceOperators/prepend_publisher_inner_describable",
+  "records": [
+    {
+      "key": "something subscribed to the prefix side",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CustomReflectable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CustomPlaygroundDisplayConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Subscription",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45b786646db8a6484f88fa019a73bfbf1aab9a0c7e8e974933a35db653d04dcc"
+}

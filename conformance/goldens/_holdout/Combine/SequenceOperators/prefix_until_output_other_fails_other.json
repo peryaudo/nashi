@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/prefix_until_output_other_fails_other",
+  "records": [
+    {
+      "key": "events after the second publisher failed",
+      "kind": "value",
+      "value": ["other subscribed", "other request max 1", "upstream subscribed", "subscription", "upstream request unlimited", "value 11", "upstream got back max 0", "other sends failure bang"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["other subscribed", "other request max 1", "upstream subscribed", "subscription", "upstream request unlimited", "value 11", "upstream got back max 0", "other sends failure bang", "value 12", "upstream got back max 0", "value 13", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dec61dc09fd944064c3db7df7286482f4d4e01cfbc8432e2ac6074773d4567ab"
+}

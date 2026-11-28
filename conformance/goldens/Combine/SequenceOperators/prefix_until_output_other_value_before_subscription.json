@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/prefix_until_output_other_value_before_subscription",
+  "records": [
+    {
+      "key": "events after the element without a subscription",
+      "kind": "value",
+      "value": ["other subscribed", "upstream subscribed", "subscription", "upstream request unlimited", "value 1", "upstream got back max 0", "other got back max 0"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["other subscribed", "upstream subscribed", "subscription", "upstream request unlimited", "value 1", "upstream got back max 0", "other got back max 0", "value 2", "upstream got back max 0", "other request max 1", "value 3", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e36f96a8b49a5a7d26f8673a6026bb54044eff63d6fedeb7c88039fd4c4ece0"
+}

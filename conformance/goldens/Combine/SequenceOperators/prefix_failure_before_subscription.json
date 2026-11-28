@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/prefix_failure_before_subscription",
+  "records": [
+    {
+      "key": "events after the failure without a subscription",
+      "kind": "value",
+      "value": ["upstream subscribed", "upstream sends failure boom"]
+    },
+    {
+      "key": "events after the subscription was handed over",
+      "kind": "value",
+      "value": ["upstream subscribed", "upstream sends failure boom", "subscription", "upstream request unlimited"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "upstream sends failure boom", "subscription", "upstream request unlimited", "value 1", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ea291a5f6ae6723352e90fcb6e18311429707340ad8e02ec8afcbedb0939bc3"
+}

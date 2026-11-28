@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/try_last_where_empty",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4726df931538ed33d1b09a8e4491092259f56c60855bfd74dd10472c593e4dab"
+}

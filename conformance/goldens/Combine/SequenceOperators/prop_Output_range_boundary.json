@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/SequenceOperators/prop_Output_range_boundary",
+  "records": [
+    {
+      "key": "lower bound",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "upper bound",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "is empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77a0e82aa2394ad985e22d53858fc8cfc3cc645747b95702e8f4171bb03e10b4"
+}

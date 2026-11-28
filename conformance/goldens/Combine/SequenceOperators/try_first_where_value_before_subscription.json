@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/try_first_where_value_before_subscription",
+  "records": [
+    {
+      "key": "events after a value without a subscription",
+      "kind": "value",
+      "value": ["upstream subscribed", "upstream got back max 0"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "upstream got back max 0", "subscription", "upstream request unlimited", "predicate 2", "upstream got back max 0", "predicate 3", "upstream cancel", "value 3", "finished", "upstream got back max 0", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "899b5a1ed2a0856a1b45668c56dd8d8655b27e8fef1321cb2062127242c11f79"
+}

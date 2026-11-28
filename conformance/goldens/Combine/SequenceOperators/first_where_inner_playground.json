@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/first_where_inner_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "TryFirst"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fb490c6a3097a4483a5f15663450787be62714239ec3ecbaf12f179539b60aa"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/prepend_publisher_prefix_finishes_without_demand",
+  "records": [
+    {
+      "key": "events before any request",
+      "kind": "value",
+      "value": ["prefix subscribed", "subscription", "prefix sends finished", "upstream subscribed"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["prefix subscribed", "subscription", "prefix sends finished", "upstream subscribed", "upstream request max 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d307eead081f354c10ff9cd4752953a8f0ea86b7ed06b960faf356292f3ba530"
+}

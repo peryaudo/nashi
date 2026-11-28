@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/try_prefix_while_cancel_before_elements_other",
+  "records": [
+    {
+      "key": "events up to cancel()",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream cancel"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream cancel", "upstream got back max 0", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d011395f0830d0a2270968271fd8551fdc072aea6efda2ebf058d63ce96911bb"
+}

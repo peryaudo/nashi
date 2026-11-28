@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/SequenceOperators/prop_Output_range_of_prefix",
+  "records": [
+    {
+      "key": "lower bound",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "upper bound",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "is empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fed19452c9fc356b2bbef74d3660223db6c3439f2f09a282be368100a6ff7bc2"
+}

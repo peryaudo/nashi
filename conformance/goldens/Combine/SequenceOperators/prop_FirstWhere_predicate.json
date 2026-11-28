@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/prop_FirstWhere_predicate",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["predicate 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3baaac579e92a63230cff55905e65aeb2808e29f3d98f7024c10a8ee90e6858"
+}

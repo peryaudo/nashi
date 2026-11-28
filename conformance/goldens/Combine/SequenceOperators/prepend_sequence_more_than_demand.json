@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/prepend_sequence_more_than_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 8", "value 9", "upstream subscribed", "value 1", "upstream got back max 0", "value 2", "upstream got back max 0", "value 3", "upstream got back max 0", "value 4", "upstream got back max 0", "value 5", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "606e6f8ae4b9c9bcbe3baffb89618dac4359d0d5f3a628a0700095ca480a7158"
+}

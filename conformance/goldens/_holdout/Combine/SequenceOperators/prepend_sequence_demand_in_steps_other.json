@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/prepend_sequence_demand_in_steps_other",
+  "records": [
+    {
+      "key": "events after subscribing without a request",
+      "kind": "value",
+      "value": ["subscription"]
+    },
+    {
+      "key": "events after the first request",
+      "kind": "value",
+      "value": ["subscription", "value 18", "value 19", "upstream subscribed", "upstream request max 1"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 18", "value 19", "upstream subscribed", "upstream request max 1", "upstream request max 2", "upstream request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03c66b7ac745b50d7d5b679194023a521b13ff2bab8fdb536639781ecac5b932"
+}

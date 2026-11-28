@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/prepend_publisher_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the prefix side",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Concatenate"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80182b6e9154ac0d19ddac5f98c112fbbf28057df80f2a3c1cb29bda7771cbf3"
+}

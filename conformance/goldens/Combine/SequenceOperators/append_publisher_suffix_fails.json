@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/append_publisher_suffix_fails",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "value 1", "upstream got back max 0", "upstream sends finished", "suffix subscribed", "suffix request unlimited", "value 2", "suffix got back max 0", "suffix sends failure boom", "failure boom", "suffix got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a62c0211225ebaff7b234f08b355115daf487b965baab5030ca3912b1a963faf"
+}

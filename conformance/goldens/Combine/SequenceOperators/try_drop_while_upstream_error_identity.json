@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/try_drop_while_upstream_error_identity",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["is Oops true", "equals what was sent true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2286c253150d4f39cdee6f54c1ca56cad8edadd985ddc3ac1a553acd67f0e62"
+}

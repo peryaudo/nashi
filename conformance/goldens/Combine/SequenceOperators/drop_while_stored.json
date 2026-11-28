@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/SequenceOperators/drop_while_stored",
+  "records": [
+    {
+      "key": "events before any call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "predicate of 1",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "predicate of 3",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "events after the calls",
+      "kind": "value",
+      "value": ["predicate 1", "predicate 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2c5d98bceb0046616aa7c1133a03ed1615869a8678db223c2cb91cc59a9b637"
+}

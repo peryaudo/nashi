@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/compile_Last_equal",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6f4de0034bd7da605bc7ccd716d9b5173c9754b287d7b38c409c6d07579dd1f"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/drop_first_inner_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Drop"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53fdd9ee4d17d464da4a405c136a7021fccea69c4d081cf7456c26eedc316a48"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/prefix_until_output_other_inner_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6beb2c6eed70bf68bda55d827a88856d5eb16141b48e1409051d6c5d4184266f"
+}

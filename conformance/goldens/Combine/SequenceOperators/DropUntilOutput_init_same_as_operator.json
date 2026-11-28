@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/DropUntilOutput_init_same_as_operator",
+  "records": [
+    {
+      "key": "made with the initializer",
+      "kind": "value",
+      "value": ["subscription", "other subscribed", "other request max 1", "upstream subscribed", "upstream request unlimited", "upstream got back max 0", "upstream got back max 0", "other got back max 0", "value 3", "upstream got back max 0", "value 4", "upstream got back max 0", "upstream sends finished", "finished"]
+    },
+    {
+      "key": "made with the operator",
+      "kind": "value",
+      "value": ["subscription", "other subscribed", "other request max 1", "upstream subscribed", "upstream request unlimited", "upstream got back max 0", "upstream got back max 0", "other got back max 0", "value 3", "upstream got back max 0", "value 4", "upstream got back max 0", "upstream sends finished", "finished"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af16603d716673d4b3f1f695078d3a6cf077defd06a4e8bb8dc621108cb00962"
+}

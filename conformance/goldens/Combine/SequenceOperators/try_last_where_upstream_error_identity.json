@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/try_last_where_upstream_error_identity",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["is Oops true", "equals what was sent true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef7eff97f67235c8cabb4ce9408cd3c01e7b0fdfd775143b607d77881ea8fc30"
+}

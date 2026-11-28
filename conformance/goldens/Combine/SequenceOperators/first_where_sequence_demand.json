@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/first_where_sequence_demand",
+  "records": [
+    {
+      "key": "events after subscribing without a request",
+      "kind": "value",
+      "value": ["subscription", "predicate 1", "predicate 2", "predicate 3"]
+    },
+    {
+      "key": "events after a demand of one",
+      "kind": "value",
+      "value": ["subscription", "predicate 1", "predicate 2", "predicate 3", "value 3", "finished"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "predicate 1", "predicate 2", "predicate 3", "value 3", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "648e782c57e3c3fc36591cb8bbbff60df68fb8a0bbcc6227c0054f1849d15a69"
+}

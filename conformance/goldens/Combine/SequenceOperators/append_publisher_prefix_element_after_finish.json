@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/append_publisher_prefix_element_after_finish",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "value 1", "upstream got back max 0", "upstream sends finished", "suffix subscribed", "suffix request unlimited", "value 2", "suffix got back max 0", "upstream got back max 0", "value 4", "suffix got back max 0", "suffix sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5fd1af4cc343c472a704dbed1191b8c41be0af79008fea681f39690cc960b00"
+}

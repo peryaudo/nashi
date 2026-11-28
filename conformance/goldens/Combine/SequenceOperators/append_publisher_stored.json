@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/append_publisher_stored",
+  "records": [
+    {
+      "key": "events before any call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "prefix is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "suffix is the publisher given",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a61d8288374383e7105f0c05917c75ecee8f0beaccd043f97ae02159381d0786"
+}

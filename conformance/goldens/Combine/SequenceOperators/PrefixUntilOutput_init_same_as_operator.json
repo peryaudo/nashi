@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/PrefixUntilOutput_init_same_as_operator",
+  "records": [
+    {
+      "key": "made with the initializer",
+      "kind": "value",
+      "value": ["other subscribed", "other request max 1", "upstream subscribed", "subscription", "upstream request unlimited", "value 1", "upstream got back max 0", "value 2", "upstream got back max 0", "upstream cancel", "finished", "other got back max 0", "upstream got back max 0", "upstream sends finished"]
+    },
+    {
+      "key": "made with the operator",
+      "kind": "value",
+      "value": ["other subscribed", "other request max 1", "upstream subscribed", "subscription", "upstream request unlimited", "value 1", "upstream got back max 0", "value 2", "upstream got back max 0", "upstream cancel", "finished", "other got back max 0", "upstream got back max 0", "upstream sends finished"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0346b0a2fbf4ca5b4eaabe6060d6009a513bdfb899c9d2da5ed92fa5e0c9ae8"
+}

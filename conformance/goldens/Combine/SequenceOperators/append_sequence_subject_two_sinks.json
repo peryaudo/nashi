@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/append_sequence_subject_two_sinks",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value 1", "value 2", "value 3", "value 4", "value 8", "value 9", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value 3", "value 4", "value 8", "value 9", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebab660d6332cf4b5e2b7ca3ac070a839e700afec2e1e5264798ac1674c32313"
+}

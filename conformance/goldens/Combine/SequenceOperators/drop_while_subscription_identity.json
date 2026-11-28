@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/drop_while_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the upstream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "DropWhile"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16a0d172c7c2649d21b5926c0203e48ae749f11d302ba3f57913555b914a11e8"
+}

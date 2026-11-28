@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/last_where_subscription_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["downstream", "result", "initial", "status"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c018f88193843f73d909881bbddd44a05ecc9713dbe153d3bc61bfb4c3fc066"
+}

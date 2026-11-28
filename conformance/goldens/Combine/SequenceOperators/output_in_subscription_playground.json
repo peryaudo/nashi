@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/output_in_subscription_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Output"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce47ee3d72c091161011d2801cc7081e8634c7c896cec4db1f11dbf5e2df9719"
+}

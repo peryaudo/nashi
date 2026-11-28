@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/prefix_while_closure_finishes_upstream",
+  "records": [
+    {
+      "key": "events after the element whose closure finished the upstream",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 1", "value 1", "upstream got back max 0", "predicate 2", "upstream sends finished", "finished", "closure goes on", "value 2", "upstream got back max 0", "upstream got back max 0"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 1", "value 1", "upstream got back max 0", "predicate 2", "upstream sends finished", "finished", "closure goes on", "value 2", "upstream got back max 0", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fcd45d3848be41eb4d4a62321d0c6d6128952b5a9031ce0d7fc7c62a56adbc5"
+}

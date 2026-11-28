@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/prop_PrefixWhile_upstream_subscribed_directly",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "value 1", "upstream got back max 0", "value 2", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c052a54d3ddbabac378d34e3d9ff02ec02210e66a8ba4c0e482bcb31783c6555"
+}

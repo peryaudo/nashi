@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/prop_Last_upstream",
+  "records": [
+    {
+      "key": "is the publisher given",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2842669eb8e79af0927884f785da70d0aaac41c78de2af772c9a08ac77f9a2ab"
+}

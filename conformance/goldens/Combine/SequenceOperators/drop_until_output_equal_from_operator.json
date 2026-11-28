@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/drop_until_output_equal_from_operator",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5f6c7ed3a54380ee2597f9f309c6b1b0b7f2aa7d7ccfd700014978d406354ba"
+}

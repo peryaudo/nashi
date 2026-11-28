@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/prefix_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the upstream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Output"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5aada5ffe0f10a57e5ae448932dff0d6d59ad16492861df17549641665ba1d6"
+}

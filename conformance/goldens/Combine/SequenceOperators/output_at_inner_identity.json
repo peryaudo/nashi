@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/output_at_inner_identity",
+  "records": [
+    {
+      "key": "something subscribed to the upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it is the downstream subscriber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Output"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b3de17ef8f6d6ab5fd95f43ff42317cde3fc9b02ddcda2f0560f95fcb9fdc0e"
+}

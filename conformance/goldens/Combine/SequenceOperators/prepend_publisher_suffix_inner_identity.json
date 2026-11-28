@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/prepend_publisher_suffix_inner_identity",
+  "records": [
+    {
+      "key": "something subscribed to the suffix side",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it is what was subscribed to the prefix side",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Concatenate"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "677a4a09e58c5f0b225266e8cdde510ec6dbc2679476a0e52a55b56b31c77b52"
+}

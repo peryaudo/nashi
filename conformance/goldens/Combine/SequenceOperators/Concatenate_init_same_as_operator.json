@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/Concatenate_init_same_as_operator",
+  "records": [
+    {
+      "key": "made with the initializer",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "value 1", "upstream got back max 0", "value 2", "upstream got back max 0", "upstream sends finished", "suffix subscribed", "suffix request unlimited", "value 8", "suffix got back max 0", "value 9", "suffix got back max 0", "suffix sends finished", "finished"]
+    },
+    {
+      "key": "made with the operator",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "value 1", "upstream got back max 0", "value 2", "upstream got back max 0", "upstream sends finished", "suffix subscribed", "suffix request unlimited", "value 8", "suffix got back max 0", "value 9", "suffix got back max 0", "suffix sends finished", "finished"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca7bb16d2a020e0419f19787efda1ef1e0f5ee5865e3d43f77dda1b18ac495dd"
+}

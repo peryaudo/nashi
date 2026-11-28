@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/output_in_empty_range",
+  "records": [
+    {
+      "key": "events after subscribing without a request",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription"]
+    },
+    {
+      "key": "events after a request of one",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 1"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 1", "upstream got back max 1", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35c53a4cf5ebf13cf433ce5a0428b8a2a2a3839e9826263f0c376641c8daa68a"
+}

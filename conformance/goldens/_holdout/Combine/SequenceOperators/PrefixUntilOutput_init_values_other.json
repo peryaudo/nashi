@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/PrefixUntilOutput_init_values_other",
+  "records": [
+    {
+      "key": "events after the second publisher sent an element",
+      "kind": "value",
+      "value": ["other subscribed", "other request max 1", "upstream subscribed", "subscription", "upstream request unlimited", "value 11", "upstream got back max 0", "value 12", "upstream got back max 0", "upstream cancel", "finished", "other got back max 0"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["other subscribed", "other request max 1", "upstream subscribed", "subscription", "upstream request unlimited", "value 11", "upstream got back max 0", "value 12", "upstream got back max 0", "upstream cancel", "finished", "other got back max 0", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10ef3dae1886ed9650c84810859d0bdafca3c587eb6e88b7cf1c7586e1ed383e"
+}

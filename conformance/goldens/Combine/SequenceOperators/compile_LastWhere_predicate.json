@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/compile_LastWhere_predicate",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9aa5cf4519790488657d2d4dc3d4fc551ba32cd6f150bee53b323207bb52cd57"
+}

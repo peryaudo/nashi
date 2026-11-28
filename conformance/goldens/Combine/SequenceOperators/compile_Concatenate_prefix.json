@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/compile_Concatenate_prefix",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b478d97a6299973bfb47c4168557dd3c45482cec14b113e18941996dfc46ce2"
+}

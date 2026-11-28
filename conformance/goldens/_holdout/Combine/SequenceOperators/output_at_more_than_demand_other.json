@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/output_at_more_than_demand_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 3", "upstream got back max 1", "upstream got back max 1", "upstream got back max 1", "value 14", "upstream cancel", "finished", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7fd8ab5e022f23312927e3ecfb61fa1f4f9f61c3a68c8399152a78c803dc1282"
+}

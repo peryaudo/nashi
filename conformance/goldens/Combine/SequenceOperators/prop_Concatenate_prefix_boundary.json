@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/prop_Concatenate_prefix_boundary",
+  "records": [
+    {
+      "key": "elements of the sequence publisher",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f25a495b73628cf4b8ee9c884957d8d9f8f7a152721cb290ccc65e94876aa81e"
+}

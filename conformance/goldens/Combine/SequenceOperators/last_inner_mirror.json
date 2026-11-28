@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/last_inner_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["downstream", "result", "initial", "status"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cca287abe89a98b48f9b945905b97b8415ace7435d4bc42f52ce5b7efe32926b"
+}

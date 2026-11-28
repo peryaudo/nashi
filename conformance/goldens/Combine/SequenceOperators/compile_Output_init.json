@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/compile_Output_init",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ee47bf8f55049616e70a8bc71b7e12dfb1762241ab2800c541aa6ea5ded89be"
+}

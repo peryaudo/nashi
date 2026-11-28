@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/prop_LastWhere_predicate",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["predicate 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b89b4b01394dfab9405994ab2d17c14acedf47dc80c3685a3d92429caf84e71b"
+}

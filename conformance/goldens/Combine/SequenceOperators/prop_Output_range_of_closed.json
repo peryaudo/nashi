@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/SequenceOperators/prop_Output_range_of_closed",
+  "records": [
+    {
+      "key": "lower bound",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upper bound",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "is empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f16339847f3ebc052ae94e46886fff7f17692e34518cb5e65ee79b9998ced472"
+}

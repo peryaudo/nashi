@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/prefix_until_output_cancel_twice",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["other subscribed", "other request max 1", "upstream subscribed", "subscription", "upstream request unlimited", "value 1", "upstream got back max 0", "upstream cancel", "other cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa9c0e4cf033fc8196744390b5c8e318d6af93b4385cf441b7498a9a9be3d28e"
+}

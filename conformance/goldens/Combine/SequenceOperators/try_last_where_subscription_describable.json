@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/SequenceOperators/try_last_where_subscription_describable",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CustomReflectable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CustomPlaygroundDisplayConvertible",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cccc4d512f9dd6b9055fa2c3c85a8b4b0f1ad8c322d5ccca89348a86479d2c5d"
+}

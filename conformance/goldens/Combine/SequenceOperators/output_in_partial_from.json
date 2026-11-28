@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/output_in_partial_from",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream got back max 1", "upstream got back max 1", "upstream got back max 1", "value 4", "upstream got back max 0", "value 5", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60b9c66f86abb5315544bbaa28a071089be997700eaee6b4743a60a09ba2b1e0"
+}

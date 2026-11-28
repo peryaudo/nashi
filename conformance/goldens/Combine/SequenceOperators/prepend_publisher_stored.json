@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/prepend_publisher_stored",
+  "records": [
+    {
+      "key": "events before any call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "suffix is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "prefix is the publisher given",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eff40c3d523ccc3919cdf4ea2729ef4c47e374fef04e2eacd6395eab34e5c455"
+}

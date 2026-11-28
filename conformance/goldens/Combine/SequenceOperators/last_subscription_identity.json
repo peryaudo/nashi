@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/last_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the upstream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Last"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a8cac9a1bc21960015ea4b166df2bf40ae54ea44ccea7cc0ef0a3141ee64ab3"
+}

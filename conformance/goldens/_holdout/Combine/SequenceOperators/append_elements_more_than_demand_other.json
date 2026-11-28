@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/append_elements_more_than_demand_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 3", "value 11", "upstream got back max 0", "value 12", "upstream got back max 0", "value 13", "upstream got back max 0", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7cb4c71f72b97f544f225dfb95ddf5e90285573714ff5704c4ce2cc221c9cbb"
+}

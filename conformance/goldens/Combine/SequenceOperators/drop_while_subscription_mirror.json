@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/drop_while_subscription_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28c5912116a75db6413bd83c0fe583b449157d6ac44d4fbb4d903904fe4bcd08"
+}

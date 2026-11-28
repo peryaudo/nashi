@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/prefix_until_output_failure_without_demand",
+  "records": [
+    {
+      "key": "events before any request",
+      "kind": "value",
+      "value": ["other subscribed", "other request max 1", "upstream subscribed", "subscription", "value 1", "upstream got back max 0", "value 2", "upstream got back max 0", "upstream sends failure boom", "other cancel", "failure boom"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["other subscribed", "other request max 1", "upstream subscribed", "subscription", "value 1", "upstream got back max 0", "value 2", "upstream got back max 0", "upstream sends failure boom", "other cancel", "failure boom"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "500848a94ff770e337ba0784825a91e0c196c7f6255866e6f92838b26714ac3f"
+}

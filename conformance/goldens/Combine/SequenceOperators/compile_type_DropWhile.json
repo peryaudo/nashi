@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/compile_type_DropWhile",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7c9558a6ee26a01652a9b737ac59d8c19d66eb5397ddf15765ebcf18644fdd0"
+}

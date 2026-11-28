@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/prepend_elements_empty",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 8", "value 9", "upstream subscribed", "upstream request unlimited", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bffcdb6baa54ae543f5398f1bceb6946e3f878a8b2121ab73e3c8633cda6ed7b"
+}
