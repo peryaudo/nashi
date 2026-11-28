@@ -156,6 +156,13 @@ do {
         objc_setAssociatedObject(owner, key, RTTracked(), .OBJC_ASSOCIATION_RETAIN)
         objc_removeAssociatedObjects(owner)
         check(RTTracked.live() == before, "objc_removeAssociatedObjects releases them")
+        do {
+            let held = RTTracked()
+            objc_setAssociatedObject(owner, key, held, .OBJC_ASSOCIATION_ASSIGN)
+            check(RTTracked.live() == before + 1 && objc_getAssociatedObject(owner, key) as? RTTracked === held, "an assigned associated object is found while it lives")
+        }
+        check(RTTracked.live() == before, "and the association does not keep it alive")
+        objc_setAssociatedObject(owner, key, nil, .OBJC_ASSOCIATION_ASSIGN)
     }
     check(objc_AssociationPolicy.OBJC_ASSOCIATION_ASSIGN.rawValue == 0 && objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN_NONATOMIC.rawValue == 1
           && objc_AssociationPolicy.OBJC_ASSOCIATION_COPY_NONATOMIC.rawValue == 3 && objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN.rawValue == 0o1401
@@ -208,6 +215,12 @@ do {
     }
     check(weakly == nil, "is nil when the object is gone")
     check(text(RTPlainRootClassName()) == "NSObject", "the headers read as C")
+    // What a client declares with OBJC_ENUM, OBJC_OPTIONS, OBJC_EXTERN and OBJC_EXPORT (Helpers.h).
+    let light: RTShade? = RTShade(rawValue: 4)
+    check(light == .light && RTShade.dark.rawValue == -1 && MemoryLayout<RTShade>.size == MemoryLayout<Int>.size, "an OBJC_ENUM is an enumeration of its integer type")
+    let both: RTSides = [.left, .right]
+    check(both.rawValue == 3 && both.contains(.right) && !RTSides.left.contains(.right) && RTSides(rawValue: 2) == .right, "an OBJC_OPTIONS is a set of options")
+    check(RTPlainSides(.light) == both && RTPlainSides(.dark) == .left && RTPlainValue == 7, "a function and a variable declared with OBJC_EXPORT and OBJC_EXTERN")
 }
 
 RTPlainChecks()

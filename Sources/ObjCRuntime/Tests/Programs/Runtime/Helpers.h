@@ -20,6 +20,20 @@ long RTChecks(void);
 const char * _Nonnull RTPlainRootClassName(void);
 long RTPlainChecks(void);
 
+// What a client declares with the macros of <objc/objc-api.h>: an enumeration and options as
+// the documentation shows NS_ENUM and NS_OPTIONS used, a variable and a function that plain.c
+// defines.
+typedef OBJC_ENUM(long, RTShade) {
+    RTShadeDark = -1,
+    RTShadeLight = 4
+};
+typedef OBJC_OPTIONS(unsigned long, RTSides) {
+    RTSidesLeft = 1 << 0,
+    RTSidesRight = 1 << 1
+};
+OBJC_EXTERN const long RTPlainValue;
+OBJC_EXPORT RTSides RTPlainSides(RTShade shade);
+
 #if defined(__OBJC__)
 
 #include <objc/NSObject.h>

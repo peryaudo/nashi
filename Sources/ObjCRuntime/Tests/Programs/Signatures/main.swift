@@ -163,6 +163,8 @@ field(&description.types, UnsafeMutablePointer<CChar>?.self)
 same(type(of: objc_AssociationPolicy(rawValue: 1 as UInt)), objc_AssociationPolicy?.self)
 same(type(of: [objc_AssociationPolicy.OBJC_ASSOCIATION_ASSIGN, .OBJC_ASSOCIATION_RETAIN_NONATOMIC, .OBJC_ASSOCIATION_COPY_NONATOMIC,
                .OBJC_ASSOCIATION_RETAIN, .OBJC_ASSOCIATION_COPY]), [objc_AssociationPolicy].self)
+same(type(of: objc_AssociationPolicy.OBJC_ASSOCIATION_COPY.rawValue), UInt.self)
+same(objc_AssociationPolicy.RawValue.self, UInt.self)
 same(type(of: OBJC_SYNC_SUCCESS), Int.self)
 same(type(of: OBJC_SYNC_NOT_OWNING_THREAD_ERROR), Int.self)
 same(type(of: OBJC_API_VERSION), Int32.self)

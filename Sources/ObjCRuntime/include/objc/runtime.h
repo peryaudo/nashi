@@ -118,16 +118,21 @@ OBJC_EXPORT ptrdiff_t ivar_getOffset(Ivar _Nonnull v);  // iOS 2.0
 
 // Topic: Associative References
 
-// https://developer.apple.com/documentation/objectivec/objc_associationpolicy lists the cases
-// and states no values. The values are the numbers the runtime library tells the policies
-// apart by: facts read in Apple's objc4 sources (runtime/runtime.h), not a text taken from them.
-typedef OBJC_ENUM(uintptr_t, objc_AssociationPolicy) {
+// https://developer.apple.com/documentation/objectivec/objc_associationpolicy declares
+// `enum objc_AssociationPolicy : uintptr_t` and lists five cases in this order; Swift has it as
+// an enumeration whose initializer takes a raw value and can fail, which is what clang's
+// enum_extensibility(open) says. The page of objc_setAssociatedObject names the type without
+// `enum`, hence the type definition. Neither the page nor the pages of the cases state a value:
+// each value is the number libobjc knows the policy by, a fact read in Apple's objc4 sources
+// (runtime/runtime.h).
+enum __attribute__((enum_extensibility(open))) objc_AssociationPolicy : uintptr_t {
     OBJC_ASSOCIATION_ASSIGN = 0,
-    OBJC_ASSOCIATION_COPY = 0x303,
+    OBJC_ASSOCIATION_COPY = 771,
     OBJC_ASSOCIATION_COPY_NONATOMIC = 3,
-    OBJC_ASSOCIATION_RETAIN = 0x301,
+    OBJC_ASSOCIATION_RETAIN = 769,
     OBJC_ASSOCIATION_RETAIN_NONATOMIC = 1
 };
+typedef enum objc_AssociationPolicy objc_AssociationPolicy;
 
 OBJC_EXPORT void objc_setAssociatedObject(id _Nonnull object, const void * _Nonnull key, id _Nullable value, objc_AssociationPolicy policy);  // iOS 3.1
 OBJC_EXPORT id _Nullable objc_getAssociatedObject(id _Nonnull object, const void * _Nonnull key);  // iOS 3.1
