@@ -1,7 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
 
-import NashiRuntime
-
 /// A type that says when and how a closure is executed.
 public protocol Scheduler<SchedulerTimeType> {
     associatedtype SchedulerTimeType: Strideable where SchedulerTimeType.Stride: SchedulerTimeIntervalConvertible
@@ -19,24 +17,25 @@ public protocol Scheduler<SchedulerTimeType> {
     func schedule(after date: SchedulerTimeType, interval: SchedulerTimeType.Stride, tolerance: SchedulerTimeType.Stride, options: SchedulerOptions?, _ action: @escaping () -> Void) -> any Cancellable
 }
 
+/// The forms without options pass `nil`; those without a tolerance pass `minimumTolerance`.
 extension Scheduler {
     public func schedule(_ action: @escaping () -> Void) {
-        nashiUnimplemented("Scheduler.schedule(_:)")
+        schedule(options: nil, action)
     }
 
     public func schedule(after date: SchedulerTimeType, _ action: @escaping () -> Void) {
-        nashiUnimplemented("Scheduler.schedule(after:_:)")
+        schedule(after: date, tolerance: minimumTolerance, options: nil, action)
     }
 
     public func schedule(after date: SchedulerTimeType, tolerance: SchedulerTimeType.Stride, _ action: @escaping () -> Void) {
-        nashiUnimplemented("Scheduler.schedule(after:tolerance:_:)")
+        schedule(after: date, tolerance: tolerance, options: nil, action)
     }
 
     public func schedule(after date: SchedulerTimeType, interval: SchedulerTimeType.Stride, _ action: @escaping () -> Void) -> any Cancellable {
-        nashiUnimplemented("Scheduler.schedule(after:interval:_:)")
+        schedule(after: date, interval: interval, tolerance: minimumTolerance, options: nil, action)
     }
 
     public func schedule(after date: SchedulerTimeType, interval: SchedulerTimeType.Stride, tolerance: SchedulerTimeType.Stride, _ action: @escaping () -> Void) -> any Cancellable {
-        nashiUnimplemented("Scheduler.schedule(after:interval:tolerance:_:)")
+        schedule(after: date, interval: interval, tolerance: tolerance, options: nil, action)
     }
 }
