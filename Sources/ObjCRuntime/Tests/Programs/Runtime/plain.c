@@ -14,6 +14,18 @@ _Static_assert(__builtin_types_compatible_p(__typeof__(YES), BOOL) && __builtin_
 _Static_assert(__builtin_types_compatible_p(__typeof__(&objc_msgSend), void (*)(void)) && __builtin_types_compatible_p(IMP, void (*)(void)), "cast before a call");
 _Static_assert(__builtin_types_compatible_p(__typeof__(&objc_msgSendSuper), void (*)(void)) && __builtin_types_compatible_p(__typeof__(&method_invoke), void (*)(void)), "cast before a call");
 
+// What OBJC_ENUM and OBJC_OPTIONS name is, in C, the integer type given, and the constants are
+// of that type; objc_AssociationPolicy is an enumeration of uintptr_t in every language.
+_Static_assert(__builtin_types_compatible_p(RTShade, long) && __builtin_types_compatible_p(RTSides, unsigned long), "the name is the integer type");
+_Static_assert(__builtin_types_compatible_p(__typeof__(RTShadeDark), long) && __builtin_types_compatible_p(__typeof__(RTSidesLeft), unsigned long), "and so are the constants");
+_Static_assert(__builtin_types_compatible_p(objc_AssociationPolicy, enum objc_AssociationPolicy) && (objc_AssociationPolicy)-1 > 0, "enum objc_AssociationPolicy : uintptr_t");
+
+const long RTPlainValue = 7;
+
+RTSides RTPlainSides(RTShade shade) {
+    return shade == RTShadeDark ? RTSidesLeft : RTSidesLeft | RTSidesRight;
+}
+
 const char *RTPlainRootClassName(void) {
     return class_getName(objc_lookUpClass("NSObject"));
 }
@@ -42,6 +54,10 @@ long RTPlainChecks(void) {
     CHECK(OBJC_SYNC_SUCCESS == 0 && OBJC_SYNC_NOT_OWNING_THREAD_ERROR == -1 && sizeof(objc_AssociationPolicy) == sizeof(uintptr_t), "C: the constants");
     CHECK(OBJC_ASSOCIATION_ASSIGN == 0 && OBJC_ASSOCIATION_RETAIN_NONATOMIC == 1 && OBJC_ASSOCIATION_COPY_NONATOMIC == 3 && OBJC_ASSOCIATION_RETAIN == 01401
           && OBJC_ASSOCIATION_COPY == 01403, "C: the association policies");
+    RTSides both = RTSidesLeft | RTSidesRight;
+    RTShade shade = RTShadeLight;
+    CHECK(RTPlainSides(shade) == both && both == 3 && RTPlainSides(RTShadeDark) == RTSidesLeft && RTShadeDark == -1 && RTPlainValue == 7,
+          "C: an enumeration, options, a variable and a function declared with the macros");
     CHECK(sizeof(NSInteger) == sizeof(long) && sizeof(NSUInteger) == sizeof(long) && NSIntegerMax == LONG_MAX, "C: the integer types");
     return 0;
 }

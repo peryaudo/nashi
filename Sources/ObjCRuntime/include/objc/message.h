@@ -18,8 +18,14 @@
 #include <objc/objc.h>
 #include <objc/runtime.h>
 
-// The receiver of a message to super and the superclass that answers it. Neither field owns
-// what it points to. OBJC_SUPER is declared as its page declares it, without a value.
+// The receiver of a message to super and the superclass that answers it. The page of the
+// structure lists the two fields in this order, and their pages,
+// https://developer.apple.com/documentation/objectivec/objc_super-swift.struct/receiver and
+// https://developer.apple.com/documentation/objectivec/objc_super-swift.struct/super_class,
+// declare them `id receiver;` and `Class super_class;`. Swift has them there as
+// Unmanaged<AnyObject> and AnyClass: neither is optional, so neither is null, and neither field
+// owns what it points to, written here as every declaration of these headers is, behind the
+// type. OBJC_SUPER is declared as its page declares it, without a value.
 struct objc_super {
     id _Nonnull __unsafe_unretained receiver;
     Class _Nonnull __unsafe_unretained super_class;

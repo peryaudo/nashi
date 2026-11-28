@@ -12,6 +12,9 @@
 
 _Static_assert(__builtin_types_compatible_p(__typeof__(YES), BOOL) && __builtin_types_compatible_p(__typeof__(NO), BOOL), "YES and NO are BOOL");
 _Static_assert(OBJC_OLD_DISPATCH_PROTOTYPES == 0 && __builtin_types_compatible_p(IMP, void (*)(void)), "cast before a call");
+// In Objective-C what OBJC_ENUM and OBJC_OPTIONS name is the enumeration of that name, of the integer type given.
+_Static_assert(__builtin_types_compatible_p(RTShade, enum RTShade) && __builtin_types_compatible_p(RTSides, enum RTSides), "the name is the enumeration");
+_Static_assert(sizeof(RTShade) == sizeof(long) && (RTShade)-1 < 0 && sizeof(RTSides) == sizeof(unsigned long) && (RTSides)-1 > 0, "of the integer type given");
 
 static long checks;
 

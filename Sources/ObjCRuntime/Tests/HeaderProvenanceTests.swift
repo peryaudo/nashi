@@ -366,6 +366,41 @@ final class HeaderProvenanceTests: XCTestCase {
         XCTAssertEqual(objc4.passages.repeated(by: ReadSource(Array(alone.utf8)), named: "objc.h").count, run.count - passageLines + 1)
     }
 
+    /// The four constructs that are written from their documentation pages (ADR-0032:
+    /// OBJC_EXTERN, OBJC_ENUM and OBJC_OPTIONS, objc_AssociationPolicy, objc_super) share with
+    /// objc4 the single lines listed here and no other: a line of one of them that becomes a
+    /// line of objc4 again, in any of its files, is found, and so is a listed line that is
+    /// no longer shared or no longer there.
+    func testTheConstructsWrittenFromTheirPagesShareOnlyTheListedLinesWithObjc4() throws {
+        let objc4 = try objc4()
+        var lines = Set<String>()
+        for file in objc4.files { lines.formUnion(ReadSource(file.bytes).code.map(\.text)) }
+        XCTAssertGreaterThan(lines.count, 10000)
+        let headers = try sources(below: moduleHeaders)
+        let constructs: [(header: String, count: Int, belongs: (String) -> Bool, shared: [String])] = [
+            ("objc/objc-api.h", 6, { $0.hasPrefix("#defineOBJC_EXTERN") || $0.hasPrefix("#defineOBJC_ENUM(") || $0.hasPrefix("#defineOBJC_OPTIONS(") },
+             ["#defineOBJC_EXTERNextern\"C\"", "#defineOBJC_EXTERNextern"]),
+            ("objc/runtime.h", 7, { !$0.hasPrefix("OBJC_EXPORT") && ($0.contains("objc_AssociationPolicy") || $0.hasPrefix("OBJC_ASSOCIATION_")) },
+             ["OBJC_ASSOCIATION_ASSIGN=0,", "OBJC_ASSOCIATION_COPY_NONATOMIC=3,"]),
+            ("objc/message.h", 3, { $0 == "structobjc_super{" || $0.hasSuffix("receiver;") || $0.hasSuffix("super_class;") },
+             ["structobjc_super{"]),
+        ]
+        for construct in constructs {
+            let header = try XCTUnwrap(headers.first { $0.name == construct.header }, construct.header)
+            let own = ReadSource(header.bytes).code.map(\.text).filter(construct.belongs)
+            XCTAssertEqual(own.count, construct.count, "\(construct.header): \(own)")
+            XCTAssertEqual(own.filter { lines.contains($0) }, construct.shared, construct.header)
+        }
+        // The lines of objc4 for the same constructs, read in its own headers by the same rule, are all found.
+        for (construct, namesake) in zip(constructs, ["runtime/objc-api.h", "runtime/runtime.h", "runtime/message.h"]) {
+            let file = try XCTUnwrap(objc4.files.first { $0.name == namesake }, namesake)
+            let theirs = ReadSource(file.bytes).code.map(\.text).filter(construct.belongs)
+            XCTAssertGreaterThanOrEqual(theirs.count, 3, "\(namesake): \(theirs)")
+            XCTAssertEqual(theirs.filter { lines.contains($0) }, theirs, namesake)
+            XCTAssertGreaterThan(Set(theirs).subtracting(construct.shared).count, 0, namesake)
+        }
+    }
+
     /// Every header of the module is Nashi's own file under Apache-2.0 and names no other license.
     func testEveryHeaderOfTheModuleIsUnderApache() throws {
         for header in try sources(below: moduleHeaders) {

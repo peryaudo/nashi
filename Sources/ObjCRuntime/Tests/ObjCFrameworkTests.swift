@@ -188,6 +188,16 @@ final class Frameworks: @unchecked Sendable {
         return try execute([flags.clang, "-target", flags.triple] + flags.clang_flags + (standard.map { ["-std=" + $0] } ?? [])
                        + ["-Wall", "-Werror", counted ? "-fobjc-arc" : "-fno-objc-arc", "-fsyntax-only", source.path], in: work)
     }
+
+    /// Checks the syntax of a C source text against the headers, or with a `standard` of C++
+    /// that of a C++ text of that standard: no Objective-C in either; how the compiler ended.
+    func checkPlain(_ text: String, name: String, standard: String? = nil) throws -> Ended {
+        let work = try fresh(name)
+        let source = work.appendingPathComponent(standard == nil ? "source.c" : "source.cpp")
+        try text.write(to: source, atomically: true, encoding: .utf8)
+        return try execute([flags.clang, "-target", flags.triple] + flags.clang_flags + (standard.map { ["-std=" + $0] } ?? [])
+                       + ["-Wall", "-Werror", "-fsyntax-only", source.path], in: work)
+    }
 }
 
 nonisolated(unsafe) private var workDirectory: String?
@@ -291,7 +301,7 @@ final class ObjectiveCModuleTests: FrameworkTestCase {
     func testDeclarationsHaveTheDocumentedSwiftTypes() throws {
         let frameworks = try frameworks()
         let ended = try execute([try frameworks.program("Signatures", in: runtimePrograms).path], seconds: 120)
-        XCTAssertEqual(ended.output, "compared: 189\n")
+        XCTAssertEqual(ended.output, "compared: 191\n")
         XCTAssertEqual(ended.errors, "")
         XCTAssertEqual(ended.status, 0)
     }
@@ -317,7 +327,7 @@ final class ObjectiveCModuleTests: FrameworkTestCase {
     /// The module used from Swift, from Objective-C with and without automatic reference counting,
     /// and from C.
     func testRuntimeFromSwiftObjectiveCAndC() throws {
-        try expectChecks(122, of: try frameworks().program("Runtime", in: runtimePrograms))
+        try expectChecks(128, of: try frameworks().program("Runtime", in: runtimePrograms))
     }
 
     /// OBJC_OLD_DISPATCH_PROTOTYPES is 0 for Objective-C unless the client defines it: IMP and
@@ -399,6 +409,152 @@ final class ObjectiveCModuleTests: FrameworkTestCase {
                                                      name: "cxx-nullptr", counted: false, standard: "gnu++11")
         XCTAssertEqual(literal.status, 0, literal.everything)
         XCTAssertEqual(literal.everything, "")
+    }
+
+    /// OBJC_EXTERN and OBJC_EXPORT begin a declaration, as `extern` does (in Objective-C an
+    /// initializer behind them is refused), and in Objective-C++ the declared name has the
+    /// language linkage of C.
+    func testExternAndExportDeclareWithTheLinkageOfC() throws {
+        let frameworks = try frameworks()
+        let include = "#include <objc/objc-api.h>\n"
+        for macro in ["OBJC_EXTERN", "OBJC_EXPORT"] {
+            for standard in [nil, "gnu++98", "gnu++17"] {
+                let mode = macro + "-" + (standard ?? "objc")
+                let twice = try frameworks.checkObjectiveC(include + "\(macro) int v;\n\(macro) int v;\n\(macro) int f(void);\nint g(void) { return v + f(); }\n",
+                                                           name: "extern-twice-\(mode)", counted: false, standard: standard)
+                XCTAssertEqual(twice.status, 0, "\(mode): \(twice.everything)")
+                XCTAssertEqual(twice.everything, "", mode)
+            }
+            let defined = try frameworks.checkObjectiveC(include + "\(macro) int v = 1;\n", name: "extern-defined-\(macro)", counted: false)
+            XCTAssertEqual(defined.status, 1, "\(macro): \(defined.everything)")
+            XCTAssertTrue(defined.errors.contains("error: 'extern' variable has an initializer"), "\(macro): \(defined.errors)")
+            for standard in ["gnu++98", "gnu++17"] {
+                let mode = macro + "-" + standard
+                let same = try frameworks.checkObjectiveC(include + "\(macro) int f(void);\nextern \"C\" int f(void);\n\(macro) int v;\nextern \"C\" int v;\n",
+                                                          name: "extern-c-\(mode)", counted: false, standard: standard)
+                XCTAssertEqual(same.status, 0, "\(mode): \(same.everything)")
+                XCTAssertEqual(same.everything, "", mode)
+                for (kind, text) in [("function", "\(macro) int f(void);\nextern \"C++\" int f(void);\n"), ("variable", "\(macro) int v;\nextern \"C++\" int v;\n")] {
+                    let other = try frameworks.checkObjectiveC(include + text, name: "extern-cxx-\(kind)-\(mode)", counted: false, standard: standard)
+                    XCTAssertEqual(other.status, 1, "\(mode) \(kind): \(other.everything)")
+                    XCTAssertTrue(other.errors.contains("has a different language linkage"), "\(mode) \(kind): \(other.errors)")
+                }
+            }
+        }
+        // The comparison above tells the linkages apart: without the macro the same lines are refused in C++.
+        let plain = try frameworks.checkObjectiveC("extern int f(void);\nextern \"C\" int f(void);\n", name: "extern-plain", counted: false, standard: "gnu++17")
+        XCTAssertEqual(plain.status, 1, plain.everything)
+        XCTAssertTrue(plain.errors.contains("has a different language linkage"), plain.errors)
+    }
+
+    /// `typedef OBJC_ENUM(type, name) { ... };` and the same with OBJC_OPTIONS declare, in
+    /// Objective-C and Objective-C++, a type `name` of the integer type given. An enumeration
+    /// takes a value that is none of its constants, and options take their combinations, without
+    /// a word of the warning that an enumeration declared without the macros gets; in C++ the
+    /// combination of two options is of the option type.
+    func testEnumerationAndOptionMacrosDeclareWhatTheyAreUsedFor() throws {
+        let frameworks = try frameworks()
+        let strict = "#include <objc/objc-api.h>\n#pragma clang diagnostic error \"-Wassign-enum\"\n"
+        let declared = "typedef OBJC_ENUM(short, Shade) { ShadeDark = -1, ShadeLight = 4 };\ntypedef OBJC_OPTIONS(unsigned char, Sides) { SidesLeft = 1, SidesRight = 2 };\n"
+        let sized = "char a[sizeof(Shade) == sizeof(short) && (Shade)-1 < 0 && sizeof(Sides) == 1 && (Sides)-1 > 0 ? 1 : -1];\n"
+        let used = "Shade shade(void) { Shade other = 9; return other; }\nSides sides(void) { Sides both = 3; return both; }\nSides joined(void) { Sides both = SidesLeft | SidesRight; return both; }\n"
+        for standard in [nil, "gnu++11", "gnu++17"] {
+            let mode = standard ?? "objc"
+            let own = try frameworks.checkObjectiveC(strict + declared + sized + (standard == nil ? used : "Sides joined(void) { Sides both = SidesLeft | SidesRight; return both; }\nShade shade(void) { return ShadeLight; }\n"),
+                                                     name: "enum-macros-\(mode)", counted: false, standard: standard)
+            XCTAssertEqual(own.status, 0, "\(mode): \(own.everything)")
+            XCTAssertEqual(own.everything, "", mode)
+            // The name is taken: a second type of that name is refused.
+            for name in ["Shade", "Sides"] {
+                let again = try frameworks.checkObjectiveC(strict + declared + "typedef struct { int x; } \(name);\n", name: "enum-macros-again-\(name)-\(mode)", counted: false, standard: standard)
+                XCTAssertEqual(again.status, 1, "\(mode) \(name): \(again.everything)")
+                XCTAssertTrue(again.errors.contains("error: "), "\(mode) \(name): \(again.errors)")
+            }
+        }
+        // In Objective-C the name is the enumeration of that name; in C++ an option type is the integer type.
+        let tagged = try frameworks.checkObjectiveC(strict + declared + "_Static_assert(__builtin_types_compatible_p(Shade, enum Shade) && __builtin_types_compatible_p(Sides, enum Sides), \"the enumerations\");\n",
+                                                    name: "enum-macros-tagged", counted: false)
+        XCTAssertEqual(tagged.status, 0, tagged.everything)
+        let integer = try frameworks.checkObjectiveC(strict + declared + "static_assert(__is_same(Sides, unsigned char) && __is_enum(Shade) && __is_same(__underlying_type(Shade), short), \"the types\");\n",
+                                                     name: "enum-macros-integer", counted: false, standard: "gnu++17")
+        XCTAssertEqual(integer.status, 0, integer.everything)
+        // Outside Objective-C the name is the integer type and the constants are of it: the same
+        // declarations and uses are taken without a word, in C and in C++.
+        for standard in [nil, "gnu++11", "gnu++17"] {
+            let mode = standard ?? "c"
+            let types = standard == nil
+                ? "_Static_assert(__builtin_types_compatible_p(Shade, short) && __builtin_types_compatible_p(Sides, unsigned char) && __builtin_types_compatible_p(__typeof__(ShadeDark), short), \"the types\");\n"
+                : "static_assert(__is_same(Shade, short) && __is_same(Sides, unsigned char) && __is_same(__underlying_type(__typeof__(ShadeDark)), short), \"the types\");\n"
+            let plain = try frameworks.checkPlain(strict + declared + sized + used + types, name: "enum-macros-plain-\(mode)", standard: standard)
+            XCTAssertEqual(plain.status, 0, "\(mode): \(plain.everything)")
+            XCTAssertEqual(plain.everything, "", mode)
+            let objective = try frameworks.checkPlain("#include <objc/objc-api.h>\n#ifdef __OBJC__\n#error Objective-C\n#endif\n", name: "enum-macros-language-\(mode)", standard: standard)
+            XCTAssertEqual(objective.status, 0, "\(mode): \(objective.everything)")
+        }
+        // What the macros stand for in Objective-C is what the compiler refuses outside it.
+        for standard in [nil, "gnu++17"] {
+            let refused = try frameworks.checkPlain("typedef enum Shade : short Shade;\nenum Shade : short { ShadeDark = -1 };\n", name: "enum-forward-\(standard ?? "c")", standard: standard)
+            XCTAssertEqual(refused.status, 1, refused.everything)
+            XCTAssertTrue(refused.errors.contains("is only permitted as a standalone declaration"), refused.errors)
+        }
+        let accepted = try frameworks.checkObjectiveC("typedef enum Shade : short Shade;\nenum Shade : short { ShadeDark = -1 };\n", name: "enum-forward-objc", counted: false)
+        XCTAssertEqual(accepted.status, 0, accepted.everything)
+        // The same uses of an enumeration declared without the macros are what the warning is for.
+        for (name, line) in [("value", "enum Plain { PlainDark = -1, PlainLight = 4 };\nenum Plain plain(void) { enum Plain other = 9; return other; }\n"),
+                             ("combination", "enum Plain { PlainLeft = 1, PlainRight = 2 };\nenum Plain plain(void) { enum Plain both = 3; return both; }\n")] {
+            let refused = try frameworks.checkObjectiveC(strict + line, name: "enum-plain-\(name)", counted: false)
+            XCTAssertEqual(refused.status, 1, "\(name): \(refused.everything)")
+            XCTAssertTrue(refused.errors.contains("integer constant not in range of enumerated type"), "\(name): \(refused.errors)")
+        }
+        // Options are closed over their combinations and no further.
+        let beyond = try frameworks.checkObjectiveC(strict + declared + "Sides sides(void) { Sides other = 8; return other; }\n", name: "enum-options-beyond", counted: false)
+        XCTAssertEqual(beyond.status, 1, beyond.everything)
+        XCTAssertTrue(beyond.errors.contains("integer constant not in range of enumerated type"), beyond.errors)
+    }
+
+    /// objc_AssociationPolicy is, in Objective-C and Objective-C++, the enumeration its page
+    /// declares: `enum objc_AssociationPolicy : uintptr_t`, named without `enum` as the page of
+    /// objc_setAssociatedObject names it, and one that takes a value that is none of its cases.
+    func testTheAssociationPolicyIsTheEnumerationItsPageDeclares() throws {
+        let frameworks = try frameworks()
+        let include = "#include <objc/runtime.h>\n#pragma clang diagnostic error \"-Wassign-enum\"\n"
+        let uses = "void f(id o, const void *k) { enum objc_AssociationPolicy tagged = OBJC_ASSOCIATION_COPY; objc_AssociationPolicy named = tagged; objc_setAssociatedObject(o, k, o, named); }\n"
+            + "objc_AssociationPolicy g(void) { objc_AssociationPolicy other = 2; return other; }\n"
+        let objc = try frameworks.checkObjectiveC(include + uses + "_Static_assert(__builtin_types_compatible_p(objc_AssociationPolicy, enum objc_AssociationPolicy)"
+            + " && __builtin_types_compatible_p(__typeof__(+(objc_AssociationPolicy)0), uintptr_t), \"the page's declaration\");\n", name: "policy-objc", counted: true)
+        XCTAssertEqual(objc.status, 0, objc.everything)
+        XCTAssertEqual(objc.everything, "")
+        for standard in ["gnu++11", "gnu++17"] {
+            let cxx = try frameworks.checkObjectiveC("#include <objc/runtime.h>\nvoid f(id o, const void *k) { enum objc_AssociationPolicy tagged = OBJC_ASSOCIATION_COPY; objc_AssociationPolicy named = tagged; objc_setAssociatedObject(o, k, o, named); }\n"
+                + "static_assert(__is_enum(objc_AssociationPolicy) && __is_same(__underlying_type(objc_AssociationPolicy), uintptr_t) && __is_same(objc_AssociationPolicy, enum objc_AssociationPolicy), \"the page's declaration\");\n"
+                + "static_assert(OBJC_ASSOCIATION_ASSIGN == 0 && OBJC_ASSOCIATION_RETAIN_NONATOMIC == 1 && OBJC_ASSOCIATION_COPY_NONATOMIC == 3 && OBJC_ASSOCIATION_RETAIN == 01401 && OBJC_ASSOCIATION_COPY == 01403, \"the values\");\n",
+                name: "policy-\(standard)", counted: true, standard: standard)
+            XCTAssertEqual(cxx.status, 0, "\(standard): \(cxx.everything)")
+            XCTAssertEqual(cxx.everything, "", standard)
+        }
+        let wrong = try frameworks.checkObjectiveC(include + "_Static_assert(__builtin_types_compatible_p(__typeof__(+(objc_AssociationPolicy)0), unsigned int), \"another type\");\n", name: "policy-wrong", counted: false)
+        XCTAssertEqual(wrong.status, 1, wrong.everything)
+        XCTAssertTrue(wrong.errors.contains("static assertion failed"), wrong.errors)
+    }
+
+    /// The fields of objc_super have the Swift types their pages state, and the structure the
+    /// initializer its page states: the receiver is unmanaged and neither field is optional.
+    func testTheFieldsOfObjcSuperHaveTheDocumentedSwiftTypes() throws {
+        let frameworks = try frameworks()
+        let preamble = "import ObjectiveC\nfunc same<T>(_ declared: T.Type, _ documented: T.Type) {}\n"
+        let right = try frameworks.typeCheck(preamble + "same(type(of: \\objc_super.receiver), WritableKeyPath<objc_super, Unmanaged<AnyObject>>.self)\n"
+            + "same(type(of: \\objc_super.super_class), WritableKeyPath<objc_super, AnyClass>.self)\n"
+            + "same(type(of: objc_super.init(receiver:super_class:)), ((Unmanaged<AnyObject>, AnyClass) -> objc_super).self)\n", name: "super-fields")
+        XCTAssertEqual(right.status, 0, right.everything)
+        XCTAssertEqual(right.everything, "")
+        for (name, wrong) in [("optional-receiver", "same(type(of: \\objc_super.receiver), WritableKeyPath<objc_super, Unmanaged<AnyObject>?>.self)"),
+                              ("owned-receiver", "same(type(of: \\objc_super.receiver), WritableKeyPath<objc_super, AnyObject>.self)"),
+                              ("optional-class", "same(type(of: \\objc_super.super_class), WritableKeyPath<objc_super, AnyClass?>.self)"),
+                              ("order", "same(type(of: objc_super.init(super_class:receiver:)), ((AnyClass, Unmanaged<AnyObject>) -> objc_super).self)")] {
+            let ended = try frameworks.typeCheck(preamble + wrong + "\n", name: "super-" + name)
+            XCTAssertEqual(ended.status, 1, "\(wrong)\n\(ended.everything)")
+            XCTAssertTrue(ended.errors.contains("error: "), "\(wrong)\n\(ended.errors)")
+        }
     }
 
     /// A client of ObjectiveC alone has the forward handler and the unimplemented members of the
