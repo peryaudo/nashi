@@ -20309,7 +20309,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/scheduler",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_protocol_Scheduler"
     },
     {
       "name": "Scheduler.SchedulerTimeType",
@@ -20327,7 +20328,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/scheduler/schedulertimetype",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Scheduler_SchedulerTimeType"
     },
     {
       "name": "Scheduler.SchedulerOptions",
@@ -20344,7 +20346,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/scheduler/scheduleroptions",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Scheduler_SchedulerOptions"
     },
     {
       "name": "Scheduler.now",
@@ -20361,7 +20364,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/scheduler/now",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Scheduler_now"
     },
     {
       "name": "Scheduler.minimumTolerance",
@@ -20378,7 +20382,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/scheduler/minimumtolerance",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Scheduler_minimumTolerance"
     },
     {
       "name": "Scheduler.schedule(options:_:)",
@@ -20395,7 +20400,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/scheduler/schedule(options:_:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Scheduler_schedule_options"
     },
     {
       "name": "Scheduler.schedule(after:tolerance:options:_:)",
@@ -20412,7 +20418,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/scheduler/schedule(after:tolerance:options:_:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Scheduler_schedule_after_tolerance_options"
     },
     {
       "name": "Scheduler.schedule(after:interval:tolerance:options:_:)",
@@ -20429,7 +20436,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/scheduler/schedule(after:interval:tolerance:options:_:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Scheduler_schedule_after_interval_tolerance_options"
     },
     {
       "name": "Scheduler.schedule(_:)",
@@ -20446,7 +20454,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/scheduler/schedule(_:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Scheduler_schedule"
     },
     {
       "name": "Scheduler.schedule(after:_:)",
@@ -20463,7 +20472,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/scheduler/schedule(after:_:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Scheduler_schedule_after"
     },
     {
       "name": "Scheduler.schedule(after:tolerance:_:)",
@@ -20480,7 +20490,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/scheduler/schedule(after:tolerance:_:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Scheduler_schedule_after_tolerance"
     },
     {
       "name": "Scheduler.schedule(after:interval:_:)",
@@ -20497,7 +20508,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/scheduler/schedule(after:interval:_:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Scheduler_schedule_after_interval"
     },
     {
       "name": "Scheduler.schedule(after:interval:tolerance:_:)",
@@ -20514,7 +20526,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/scheduler/schedule(after:interval:tolerance:_:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Scheduler_schedule_after_interval_tolerance"
     },
     {
       "name": "SchedulerTimeIntervalConvertible",
@@ -20531,7 +20544,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/schedulertimeintervalconvertible",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_protocol_SchedulerTimeIntervalConvertible"
     },
     {
       "name": "SchedulerTimeIntervalConvertible.seconds(_:)",
@@ -20548,7 +20562,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/schedulertimeintervalconvertible/seconds(_:)-3g8ay",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_SchedulerTimeIntervalConvertible_seconds_int"
     },
     {
       "name": "SchedulerTimeIntervalConvertible.seconds(_:)",
@@ -20565,7 +20580,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/schedulertimeintervalconvertible/seconds(_:)-2cv8t",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_SchedulerTimeIntervalConvertible_seconds_double"
     },
     {
       "name": "SchedulerTimeIntervalConvertible.milliseconds(_:)",
@@ -20582,7 +20598,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/schedulertimeintervalconvertible/milliseconds(_:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_SchedulerTimeIntervalConvertible_milliseconds"
     },
     {
       "name": "SchedulerTimeIntervalConvertible.microseconds(_:)",
@@ -20599,7 +20616,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/schedulertimeintervalconvertible/microseconds(_:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_SchedulerTimeIntervalConvertible_microseconds"
     },
     {
       "name": "SchedulerTimeIntervalConvertible.nanoseconds(_:)",
@@ -20616,7 +20634,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/schedulertimeintervalconvertible/nanoseconds(_:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_SchedulerTimeIntervalConvertible_nanoseconds"
     },
     {
       "name": "ImmediateScheduler",
@@ -20633,7 +20652,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_type_ImmediateScheduler"
     },
     {
       "name": "ImmediateScheduler:Scheduler",
@@ -20650,7 +20670,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_conformances_ImmediateScheduler"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType",
@@ -20667,7 +20688,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_type_SchedulerTimeType"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType:Strideable",
@@ -20684,7 +20706,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_conformances_SchedulerTimeType"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType:Comparable",
@@ -20701,7 +20724,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_conformances_SchedulerTimeType"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType:Equatable",
@@ -20718,7 +20742,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_conformances_SchedulerTimeType"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.distance(to:)",
@@ -20735,7 +20760,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype/distance(to:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_SchedulerTimeType_distance"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.advanced(by:)",
@@ -20752,7 +20778,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype/advanced(by:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_SchedulerTimeType_advanced"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride",
@@ -20769,7 +20796,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype/stride",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_type_Stride"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride:ExpressibleByFloatLiteral",
@@ -20786,7 +20814,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype/stride",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_conformances_Stride"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride:ExpressibleByIntegerLiteral",
@@ -20803,7 +20832,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype/stride",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_conformances_Stride"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride:Comparable",
@@ -20820,7 +20850,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype/stride",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_conformances_Stride"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride:Equatable",
@@ -20837,7 +20868,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype/stride",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_conformances_Stride"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride:AdditiveArithmetic",
@@ -20854,7 +20886,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype/stride",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_conformances_Stride"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride:Numeric",
@@ -20871,7 +20904,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype/stride",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_conformances_Stride"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride:SignedNumeric",
@@ -20888,7 +20922,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype/stride",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_conformances_Stride"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride:Decodable",
@@ -20905,7 +20940,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype/stride",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_conformances_Stride"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride:Encodable",
@@ -20922,7 +20958,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype/stride",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_conformances_Stride"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride:SchedulerTimeIntervalConvertible",
@@ -20939,7 +20976,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype/stride",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_conformances_Stride"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride.FloatLiteralType",
@@ -20956,7 +20994,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype/stride/floatliteraltype",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Stride_FloatLiteralType"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride.IntegerLiteralType",
@@ -20973,7 +21012,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype/stride/integerliteraltype",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Stride_IntegerLiteralType"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride.Magnitude",
@@ -20990,7 +21030,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype/stride/magnitude-swift.typealias",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Stride_Magnitude_typealias"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride.magnitude",
@@ -21007,7 +21048,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype/stride/magnitude-swift.property",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Stride_magnitude"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride.init(_:)",
@@ -21024,7 +21066,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype/stride/init(_:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Stride_init"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride.init(integerLiteral:)",
@@ -21041,7 +21084,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype/stride/init(integerliteral:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Stride_init_integer_literal"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride.init(floatLiteral:)",
@@ -21058,7 +21102,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype/stride/init(floatliteral:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Stride_init_float_literal"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride.init(exactly:)",
@@ -21076,7 +21121,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype/stride/init(exactly:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Stride_init_exactly"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride.seconds(_:)",
@@ -21093,7 +21139,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype/stride/seconds(_:)-9uwki",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Stride_seconds_int"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride.seconds(_:)",
@@ -21110,7 +21157,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype/stride/seconds(_:)-8lm65",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Stride_seconds_double"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride.milliseconds(_:)",
@@ -21127,7 +21175,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype/stride/milliseconds(_:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Stride_milliseconds"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride.microseconds(_:)",
@@ -21144,7 +21193,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype/stride/microseconds(_:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Stride_microseconds"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride.nanoseconds(_:)",
@@ -21161,7 +21211,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedulertimetype/stride/nanoseconds(_:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Stride_nanoseconds"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride.==(_:_:)",
@@ -21179,7 +21230,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Stride_equal"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride.<(_:_:)",
@@ -21197,7 +21249,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/comparable/_(_:_:)-9jp4d",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Stride_less"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride.+(_:_:)",
@@ -21215,7 +21268,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/additivearithmetic/+(_:_:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Stride_plus"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride.-(_:_:)",
@@ -21233,7 +21287,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/additivearithmetic/-(_:_:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Stride_minus"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride.*(_:_:)",
@@ -21251,7 +21306,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/numeric/*(_:_:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Stride_times"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride.*=(_:_:)",
@@ -21269,7 +21325,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/numeric/*=(_:_:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Stride_times_assign"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride.init(from:)",
@@ -21287,7 +21344,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Stride_init_from"
     },
     {
       "name": "ImmediateScheduler.SchedulerTimeType.Stride.encode(to:)",
@@ -21305,7 +21363,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Stride_encode"
     },
     {
       "name": "ImmediateScheduler.SchedulerOptions",
@@ -21322,7 +21381,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/scheduleroptions",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_ImmediateScheduler_SchedulerOptions"
     },
     {
       "name": "ImmediateScheduler.shared",
@@ -21339,7 +21399,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/shared",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_ImmediateScheduler_shared"
     },
     {
       "name": "ImmediateScheduler.now",
@@ -21356,7 +21417,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/now",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_ImmediateScheduler_now"
     },
     {
       "name": "ImmediateScheduler.minimumTolerance",
@@ -21373,7 +21435,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/minimumtolerance",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_ImmediateScheduler_minimumTolerance"
     },
     {
       "name": "ImmediateScheduler.schedule(options:_:)",
@@ -21390,7 +21453,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedule(options:_:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_ImmediateScheduler_schedule_options"
     },
     {
       "name": "ImmediateScheduler.schedule(after:tolerance:options:_:)",
@@ -21407,7 +21471,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedule(after:tolerance:options:_:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_ImmediateScheduler_schedule_after_tolerance_options"
     },
     {
       "name": "ImmediateScheduler.schedule(after:interval:tolerance:options:_:)",
@@ -21424,7 +21489,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/immediatescheduler/schedule(after:interval:tolerance:options:_:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_ImmediateScheduler_schedule_after_interval_tolerance_options"
     },
     {
       "name": "Publisher.receive(on:options:)",
@@ -21442,7 +21508,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/receive(on:options:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Publisher_receive_on"
     },
     {
       "name": "Publishers.ReceiveOn",
@@ -21459,7 +21526,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/receiveon",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_type_ReceiveOn"
     },
     {
       "name": "Publishers.ReceiveOn:Publisher",
@@ -21476,7 +21544,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/receiveon",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_conformances_ReceiveOn"
     },
     {
       "name": "Publishers.ReceiveOn.Output",
@@ -21493,7 +21562,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/receiveon/output",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_conformances_ReceiveOn"
     },
     {
       "name": "Publishers.ReceiveOn.Failure",
@@ -21510,7 +21580,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/receiveon/failure",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_conformances_ReceiveOn"
     },
     {
       "name": "Publishers.ReceiveOn.receive(subscriber:)",
@@ -21529,7 +21600,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_conformances_ReceiveOn"
     },
     {
       "name": "Publishers.ReceiveOn.init(upstream:scheduler:options:)",
@@ -21546,7 +21618,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/receiveon/init(upstream:scheduler:options:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_ReceiveOn_init"
     },
     {
       "name": "Publishers.ReceiveOn.upstream",
@@ -21563,7 +21636,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/receiveon/upstream",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_ReceiveOn_upstream"
     },
     {
       "name": "Publishers.ReceiveOn.scheduler",
@@ -21580,7 +21654,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/receiveon/scheduler",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_ReceiveOn_scheduler"
     },
     {
       "name": "Publishers.ReceiveOn.options",
@@ -21597,7 +21672,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/receiveon/options",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_ReceiveOn_options"
     },
     {
       "name": "Publisher.subscribe(on:options:)",
@@ -21615,7 +21691,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/subscribe(on:options:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_Publisher_subscribe_on"
     },
     {
       "name": "Publishers.SubscribeOn",
@@ -21632,7 +21709,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/subscribeon",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_type_SubscribeOn"
     },
     {
       "name": "Publishers.SubscribeOn:Publisher",
@@ -21649,7 +21727,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/subscribeon",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_conformances_SubscribeOn"
     },
     {
       "name": "Publishers.SubscribeOn.Output",
@@ -21666,7 +21745,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/subscribeon/output",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_conformances_SubscribeOn"
     },
     {
       "name": "Publishers.SubscribeOn.Failure",
@@ -21683,7 +21763,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/subscribeon/failure",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_conformances_SubscribeOn"
     },
     {
       "name": "Publishers.SubscribeOn.receive(subscriber:)",
@@ -21702,7 +21783,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_conformances_SubscribeOn"
     },
     {
       "name": "Publishers.SubscribeOn.init(upstream:scheduler:options:)",
@@ -21719,7 +21801,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/subscribeon/init(upstream:scheduler:options:)",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_SubscribeOn_init"
     },
     {
       "name": "Publishers.SubscribeOn.upstream",
@@ -21736,7 +21819,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/subscribeon/upstream",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_SubscribeOn_upstream"
     },
     {
       "name": "Publishers.SubscribeOn.scheduler",
@@ -21753,7 +21837,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/subscribeon/scheduler",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_SubscribeOn_scheduler"
     },
     {
       "name": "Publishers.SubscribeOn.options",
@@ -21770,7 +21855,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/subscribeon/options",
-      "area": "Combine/Schedulers"
+      "area": "Combine/Schedulers",
+      "compileProbe": "Combine/Schedulers/compile_SubscribeOn_options"
     }
   ]
 }
