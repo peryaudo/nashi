@@ -10,6 +10,8 @@ Last updated: 2026-11-28 (cycle 29)
 - Cycle 29: `area-loop` on `Combine/Flattening` is in flight in `shard-0` (run
   `wf_91aa1c2a-11a`; second run after one sendback). If this cycle ended without recording
   it, read `harness/state/merge-log.jsonl` and `git log main` before launching it again.
+  The same holds for `task-loop` on `M2/objc-headers-paraphrase` (run `wf_b59401ef-e9d`,
+  critical), launched in its place after the task below was closed.
 - `M2/bridge-private-selectors` is closed without running (PROMPT_AMENDMENTS item 28,
   ADR-0034): the four members known from swiftlang/swift stay. Its run was stopped and its
   uncommitted files discarded; `toolchain/build` was started again on main's 23 patches.
