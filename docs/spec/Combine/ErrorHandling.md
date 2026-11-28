@@ -276,8 +276,9 @@ What the pages state and a probe can record directly:
 - `line` of the result of `assertNoFailure()` is the line of the call: with the call and a
   `#line` on one source line, the two are equal (record the comparison, a boolean). `file` of the
   result of `assertNoFailure()` compared, as text, with a `StaticString` that the probe initializes
-  from `#file` in the same file: equal (record the comparison only; never the text, which may be
-  an absolute path).
+  from `#file` in the same file: equal by the reading of the declaration (record the comparison
+  only; never the text, which may be an absolute path). The oracle run contradicts it: the
+  comparison is false (`assert_no_failure_default_file`, "Answered by the oracle run").
 - `upstream` of each of the four results has the type of the receiver; with an `Equatable`
   receiver a probe can record whether it is equal to the receiver. The pages say what the
   property is, and that the operator stores the receiver itself there is the reading taken (C1,
@@ -333,8 +334,8 @@ The pages do not say that the process survives the following, and RULEBOOK R64 a
 them that ends the oracle host's process. Earlier runs recorded that `request(.none)` ended the
 process on the subscriptions of `flatMap`, `switchToLatest`, and `Just`, that an element beyond
 the demand and a completion before a subscription ended it for `switchToLatest`, and that a
-limited request ended it for a `collect` with a negative count; none of these is known of the
-four operators here. The calls: `request(.none)` through the subscription the subscriber received
+limited request ended it for a `collect` with a negative count; before the oracle run none of
+these was known of the four operators here (what the run showed is under "Ended the process"). The calls: `request(.none)` through the subscription the subscriber received
 (C19, T12, R19, A9); an element the subscriber has no outstanding demand for (C8, R8, A5); an
 element or a completion from a publisher that has not handed over a subscription, a second
 subscription, or an event after an end (C20, C21, R20, R21, A10, A11); a negative count of
@@ -957,8 +958,14 @@ under "Unspecified" (requested plus returned from `receive(_:)`, less delivered)
   `retry_beyond_demand_second`, removed; the same state without the element and with
   `request(.max(1))` survives in `retry_next_demand_used_up`); (c) `up#1` has not handed over a
   subscription, so the subscriber has none and has requested nothing, and sends 1 (probe
-  `retry_value_before_subscription`, removed). Precondition: the current attempt sends an
-  element, before `cancel()`, while the subscriber's outstanding demand is zero, in any attempt.
+  `retry_value_before_subscription`, removed). Precondition: an attempt sends an element while
+  the stream is live (before `cancel()` and before the end reached the subscriber) and the
+  subscriber's outstanding demand is zero, whichever attempt sends it: the current one before or
+  after its handover, or one that already failed. The goldens show `retry` telling no attempt
+  from another while the stream is live (the completions and the element of a failed attempt
+  count like those of the current one: `retry_old_attempt_finished`, `retry_old_attempt_failure`,
+  `retry_old_attempt_value`), so the precondition does not tell them apart either; the states it
+  reaches only by that analogy are under "Not probed".
   Bounded by `retry_first_calls` (the state of (a) without the element),
   `retry_returned_demand` (elements within the demand), `retry_next_demand_used_up` (the state of
   (b) without the element), `retry_second_attempt_value_before_subscription` (an element of
@@ -1000,7 +1007,7 @@ What the items above leave out, with the inputs that would settle each (RULEBOOK
   twice before the failure.
 - `retry` without limit over an upstream that fails as soon as it is subscribed to
   (`Publishers.Retry(upstream: Fail(...), retries: nil)`): by [Retry] it never ends, so nothing
-  can be recorded. The same for a negative count until R13 has shown what it means.
+  can be recorded. The same for a negative count, which R13 showed never runs out.
 - How deep the calls nest when a synchronous upstream is retried many times (`retry(10000)` over
   the chain of R23): a matter of the stack. Inputs: R23 with a count of ten thousand.
 - An upstream or a replacement that delivers on a scheduler (`Combine/Schedulers`,
@@ -1009,7 +1016,9 @@ What the items above leave out, with the inputs that would settle each (RULEBOOK
 - The values of `description`, the mirror, and the playground description of the four
   structures themselves; no page lists such a conformance for them.
 - The text of `file` of `assertNoFailure()` with the default argument: it may be an absolute
-  path. Only its equality with `#file` of the same source file is asked ("Documented behavior").
+  path. Only its comparison with `#file` of the same source file is recorded, and it is false;
+  that the default is `#filePath` is a reading, not an observation. Inputs: the text of `file`
+  compared with a `StaticString` from `#filePath` in the same file.
 - A closure of `catch` or `tryCatch` that calls back into the operator: one that subscribes a
   second subscriber to the same `Catch` publisher, or cancels the subscriber's subscription
   before it returns. Inputs: C6 with a closure that calls `cancel()` on the subscription the
@@ -1025,9 +1034,12 @@ What the items above leave out, with the inputs that would settle each (RULEBOOK
   `tryCatch` at zero outstanding demand after some demand was used up, after `cancel()`, or after
   the failure (inputs: `request(.max(1))`, `up` sends 1, then 2; the same after `cancel()` with
   nothing requested; after the switch with the demand used up, `up` sends 9); an element of
-  `retry` at zero outstanding demand after `cancel()` or from a failed attempt while the next one
-  is live (inputs: `retry_cancel_then_value` and `retry_old_attempt_value` with `.max(0)`
-  outstanding); a second failure of the upstream of `catch` before the replacement handed over
+  `retry` at zero outstanding demand after `cancel()` (taken: dropped, as with demand), and one
+  from a failed attempt while the next one is live or between the failure and the next handover
+  (taken: the process ends, as for the current attempt, since the goldens show no attempt told
+  apart from another while the stream is live; inputs: `retry(2)`, `request(.max(1))`, `up#1`
+  sends 1 and fails, `up#2` hands over, then `up#1` sends 9; the same before `up#2` hands over;
+  and `retry_cancel_then_value` with `.max(0)` outstanding); a second failure of the upstream of `catch` before the replacement handed over
   its subscription (inputs: `catch_upstream_second_failure` with a replacement that does not hand
   one over); and a failure through `assertNoFailure` before the upstream handed over a
   subscription (listed above).
