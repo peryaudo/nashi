@@ -18,11 +18,14 @@ is. <swiftc> is the swiftc of Nashi's toolchain, with the clang of the target be
     include/module.modulemap the module maps of the two (the *.modulemap files beside the headers)
     include/<Module>.swiftmodule   NashiRuntime, ObjectiveC, Foundation
     lib/libNashiRuntime.so   Sources/NashiRuntime
-    lib/libswiftObjectiveC.so      the Swift half of ObjectiveC (Sources/ObjCRuntime/*.swift); the
-                             Objective-C half is the runtime library of the toolchain, libobjc
-    lib/libFoundation.so     Sources/Foundation/<part>/*.m, compiled without automatic reference
-                             counting, the assembly of the machine (*-arm64.S on aarch64), and
+    lib/libswiftObjectiveC.so      the module's own library: Sources/ObjCRuntime/*.swift, *.m and
+                             the assembly of the machine, which hold what the root class needs
+                             beyond the runtime library of the toolchain, libobjc
+    lib/libFoundation.so     Sources/Foundation/<part>/*.m, the assembly of the machine, and
                              Sources/Foundation/<part>/*.swift
+
+Objective-C sources are compiled without automatic reference counting; assembly is written per
+architecture, in files named <what>-<architecture>.S (*-arm64.S on aarch64).
     toolchain/usr            a link to the directory of the toolchain, the layout
                              toolchain/acceptance/run takes with --toolchain
     flags.json               {"version": 1, "triple", "swiftc", "clang", "swiftc_flags",
@@ -200,19 +203,24 @@ def build(out, swiftc, timeout):
              "-Xlinker", "-rpath", "-Xlinker", "$ORIGIN", "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % library,
              "-Xlinker", "--no-undefined", *extra, *sources, "-o", os.path.join(lib, "lib%s.so" % library)], timeout)
 
+    def compiled(directory, prefix):
+        """The objects of the Objective-C sources of `directory` and of its assembly for the machine."""
+        made = []
+        assembly = [source for source in regular_files(directory, ".S") if source.endswith("-%s.S" % ASSEMBLY_NAMES.get(machine, machine))]
+        for source in regular_files(directory, ".m") + assembly:
+            target = os.path.join(objects, "%s-%s.o" % (prefix, os.path.basename(source)))
+            run([clang, "-target", triple, "-fPIC", "-O2", "-fno-objc-arc", "-fblocks", "-fvisibility=hidden", "-Wall", "-Werror",
+                 "-isystem", include, "-c", source, "-o", target], timeout)
+            made.append(target)
+        return made
+
     swift_library("NashiRuntime", "NashiRuntime", regular_files(os.path.join(SOURCES, "NashiRuntime"), ".swift"), [])
-    swift_library("ObjectiveC", "swiftObjectiveC", regular_files(HERE, ".swift"), ["-import-underlying-module"])
+    swift_library("ObjectiveC", "swiftObjectiveC", regular_files(HERE, ".swift") + compiled(HERE, "ObjectiveC"), ["-import-underlying-module"])
 
     foundation_swift, foundation_objects = [], []
     for part in parts("Foundation"):
         foundation_swift += regular_files(part, ".swift")
-        # Assembly is written per architecture, in files named <what>-<architecture>.S.
-        assembly = [source for source in regular_files(part, ".S") if source.endswith("-%s.S" % ASSEMBLY_NAMES.get(machine, machine))]
-        for source in regular_files(part, ".m") + assembly:
-            target = os.path.join(objects, "Foundation-%s-%s.o" % (os.path.basename(part), os.path.basename(source)))
-            run([clang, "-target", triple, "-fPIC", "-O2", "-fno-objc-arc", "-fblocks", "-fvisibility=hidden", "-Wall", "-Werror",
-                 "-isystem", include, "-c", source, "-o", target], timeout)
-            foundation_objects.append(target)
+        foundation_objects += compiled(part, "Foundation-%s" % os.path.basename(part))
     swift_library("Foundation", "Foundation", foundation_swift + foundation_objects, ["-import-underlying-module"])
 
     os.makedirs(os.path.join(out, "toolchain"))

@@ -3,8 +3,8 @@
 // (https://developer.apple.com/documentation/objectivec/nsobject-swift.class/forwardingtarget(for:),
 // https://developer.apple.com/documentation/objectivec/nsobject-swift.class/doesnotrecognizeselector(_:)).
 // The runtime library hands such a message to the handler set with objc_setForwardHandler,
-// with the registers still holding the message's arguments; Foundation sets the handler when
-// it is loaded.
+// with the registers still holding the message's arguments; the module's library sets the
+// handler when it is loaded, so that forwarding does not depend on Foundation.
 //
 // - The receiver is asked for forwardingTargetForSelector:. An object other than nil and the
 //   receiver gets the message in the receiver's place, with the same arguments.
@@ -17,7 +17,7 @@
 //   only to a receiver that responds to it; one that has no doesNotRecognizeSelector: ends
 //   the process here, with the line the runtime library writes for an unrecognized selector.
 
-#import <Foundation/NSObject.h>
+#import <objc/NSObject.h>
 #import <objc/runtime.h>
 #include <stdio.h>
 #include <stdlib.h>

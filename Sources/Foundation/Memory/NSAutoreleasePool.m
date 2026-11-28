@@ -4,12 +4,18 @@
 // holds one pool of the runtime, opened when the object is initialized and closed when it
 // is deallocated. Each thread keeps its pool objects as a stack, the innermost first.
 //
-// The documentation says what draining the innermost pool does and that an object is added
-// to the top pool. Adding to or draining a pool that is not the innermost one of its
-// thread, and retaining or autoreleasing a pool (which need NSException), are unimplemented.
+// -addObject: keeps the object in a list of the receiver, which the receiver releases, last
+// added first, before it closes its pool of the runtime: the runtime's top pool may be one a
+// block opened inside the receiver (@autoreleasepool, autoreleasepool(invoking:)), which
+// ends before the receiver does. The documentation does not say in which order a pool
+// releases what was added to it and what was autoreleased into it.
+//
+// Adding to or draining a pool object that is not the innermost one of its thread, and
+// retaining or autoreleasing a pool (which need NSException), are unimplemented.
 
 #import <Foundation/NSAutoreleasePool.h>
 #import "../Root/NashiUnimplemented.h"
+#include <stdlib.h>
 
 // The entry points the compiler itself emits for @autoreleasepool and for autorelease.
 extern void * _Nullable objc_autoreleasePoolPush(void);
@@ -22,6 +28,9 @@ static __thread NSAutoreleasePool *innermost;
     void *_runtimePool;
     NSAutoreleasePool *_outer;
     BOOL _opened;
+    id *_added;
+    size_t _addedCount;
+    size_t _addedCapacity;
 }
 
 - (instancetype)init {
@@ -43,7 +52,16 @@ static __thread NSAutoreleasePool *innermost;
     if (innermost != self) {
         NASHI_UNIMPLEMENTED("NSAutoreleasePool.addObject:");
     }
-    objc_autorelease(anObject);
+    if (_addedCount == _addedCapacity) {
+        size_t capacity = _addedCapacity ? 2 * _addedCapacity : 8;
+        id *grown = realloc(_added, capacity * sizeof(id));
+        if (grown == NULL) {
+            abort();
+        }
+        _added = grown;
+        _addedCapacity = capacity;
+    }
+    _added[_addedCount++] = anObject;
 }
 
 - (void)drain {
@@ -63,6 +81,13 @@ static __thread NSAutoreleasePool *innermost;
         if (innermost != self) {
             NASHI_UNIMPLEMENTED("NSAutoreleasePool.drain");
         }
+        // An object that is released here may add another to the receiver.
+        while (_addedCount > 0) {
+            [_added[--_addedCount] release];
+        }
+        free(_added);
+        _added = NULL;
+        _addedCapacity = 0;
         innermost = _outer;
         objc_autoreleasePoolPop(_runtimePool);
     }
