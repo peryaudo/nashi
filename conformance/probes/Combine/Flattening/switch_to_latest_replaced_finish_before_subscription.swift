@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-// Unspecified in the documentation: what request(.none) through the subscription the subscriber of switchToLatest received does before any inner publisher arrived, as the last call of the probe (memo item S23 (a); the pages state no precondition).
+// Unspecified in the documentation: what switchToLatest does when an inner publisher that was replaced before it handed over a subscription sends .finished, and whether an element of the latest inner publisher still arrives; the nearest state to the latest inner publisher finishing before handing over, which bounds it (memo item S25 (b)).
 import Combine
 import ProbeKit
 
-func probe_Combine_Flattening_switch_to_latest_request_none_before_inner(_ r: Recorder) {
+func probe_Combine_Flattening_switch_to_latest_replaced_finish_before_subscription(_ r: Recorder) {
     enum Oops: Error, Equatable {
         case boom
         case bang
@@ -252,11 +252,16 @@ func probe_Combine_Flattening_switch_to_latest_request_none_before_inner(_ r: Re
     }
     let log = Log()
     let up = Source<Source<Int, Oops>, Oops>(log, "up")
+    let in1 = Source<Int, Oops>(log, "in1", handsOver: false)
+    let in2 = Source<Int, Oops>(log, "in2")
     let publisher: Publishers.SwitchToLatest<Source<Int, Oops>, Source<Source<Int, Oops>, Oops>> = up.switchToLatest()
-    let sub = attach(publisher, log, initial: nil)
-    log.mark("attached")
-    r.record("events before the request", log.events)
-    sub.request(.none)
+    let sub = attach(publisher, log)
+    up.send(in1)
+    up.send(in2)
+    log.mark("switched")
+    in1.send(completion: .finished)
+    log.mark("in1 finished")
+    in2.send(21)
     r.record("events", log.events)
     withExtendedLifetime(sub) {}
 }
