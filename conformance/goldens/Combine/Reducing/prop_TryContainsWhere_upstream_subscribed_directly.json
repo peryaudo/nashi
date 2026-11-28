@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/prop_TryContainsWhere_upstream_subscribed_directly",
+  "records": [
+    {
+      "key": "elements from the upstream",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "completions from the upstream",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30e5dc6f9c3a856307d4380830727c505425b02585588259f852a22bf778375e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/compile_conformances_CollectByCount",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db1564fc8edb90887badd9c976fe1f0c7f8d134a017c6cdfdbc2d64f9eae4e8c"
+}

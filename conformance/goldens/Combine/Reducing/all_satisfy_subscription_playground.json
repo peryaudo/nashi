@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/all_satisfy_subscription_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "AllSatisfy"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5bcf5fbc291dc34124db1737402a54e3f0ec8a8762abd3492e9b05ea28e779b0"
+}

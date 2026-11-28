@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/prop_IgnoreOutput_upstream_boundary",
+  "records": [
+    {
+      "key": "elements of the upstream",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ed5e59512c5934521d3a32327172dbbb76dfa8f570abc1a29f695f75380ce7d"
+}

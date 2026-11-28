@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Reducing/prop_TryComparison_areInIncreasingOrder_boundary",
+  "records": [
+    {
+      "key": "result in increasing order",
+      "kind": "value",
+      "value": "Optional(false)"
+    },
+    {
+      "key": "result in decreasing order",
+      "kind": "value",
+      "value": "Optional(true)"
+    },
+    {
+      "key": "result for equal elements",
+      "kind": "value",
+      "value": "Optional(false)"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["areInIncreasingOrder 2 1", "areInIncreasingOrder 1 2", "areInIncreasingOrder 3 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84c1c1e00c64b6cb7035a55c16e1862cc5deb1ea897a208547284d98d7da363d"
+}

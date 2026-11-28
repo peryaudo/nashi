@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/collect_by_count_subscription_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "CollectByCount"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7aa6f6abb873b4c6ecab1f6d8cc8576ad926aeed30c9d09175b2f8ec236d3a66"
+}

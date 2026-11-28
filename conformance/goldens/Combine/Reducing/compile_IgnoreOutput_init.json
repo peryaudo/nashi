@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/compile_IgnoreOutput_init",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3503f51bb29a609076645ea12244ffb208a69659dfa6db96155523b64bc15016"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/ignore_output_releases_on_finish",
+  "records": [
+    {
+      "key": "subscriber alive after subscribing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscriber alive after the completion",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ad3d82948579993e91451f3cc712433f8a0d44dee196dc3ec3e03239ac39caf"
+}

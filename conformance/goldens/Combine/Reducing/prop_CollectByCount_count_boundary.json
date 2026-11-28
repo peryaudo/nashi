@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/prop_CollectByCount_count_boundary",
+  "records": [
+    {
+      "key": "count for zero",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "count for a negative number",
+      "kind": "value",
+      "value": -3
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71dc0bcc44067d72e3d6b53bb2002ba9d5cabbeb97bc22cce084c2be159271da"
+}

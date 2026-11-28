@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/prop_ContainsWhere_predicate",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["predicate 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cffbb944d9a25100d4ad12a74548de4d8017fd224afc04a98a7224dd8578ef3b"
+}

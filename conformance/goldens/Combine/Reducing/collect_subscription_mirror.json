@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/collect_subscription_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["count"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec3b31d9902f2325784d0d9289d78a9f58fc4c4dac5dca4313143784f2c0ae29"
+}

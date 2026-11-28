@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/contains_match_without_demand_other",
+  "records": [
+    {
+      "key": "events before any request",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "== 5 2", "upstream got back max 0", "== 7 2", "upstream got back max 0", "== 2 2", "upstream cancel", "upstream got back max 0"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "== 5 2", "upstream got back max 0", "== 7 2", "upstream got back max 0", "== 2 2", "upstream cancel", "upstream got back max 0", "value true", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b27861b6e7007773907d8177b9edd0d5ba0e930544ccffbcef01d2b8c14d760"
+}

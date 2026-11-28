@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/TryAllSatisfy_init_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 1", "upstream got back max 0", "predicate 2", "upstream cancel", "value false", "finished", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be856e290fd13c9fcbe52c2c001b1588851b2e03adde3b6a728dc74d2e7b2216"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/collect_sequence_demand",
+  "records": [
+    {
+      "key": "events after subscribing without a request",
+      "kind": "value",
+      "value": ["subscription"]
+    },
+    {
+      "key": "events after a demand of one",
+      "kind": "value",
+      "value": ["subscription", "value [1, 2, 3]", "finished"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value [1, 2, 3]", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b8c41875025ab2c443a29a0a139cd4b803e0245d329dfc628467db4352de4ac"
+}

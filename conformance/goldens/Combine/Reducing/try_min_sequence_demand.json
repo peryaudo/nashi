@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/try_min_sequence_demand",
+  "records": [
+    {
+      "key": "events after subscribing without a request",
+      "kind": "value",
+      "value": ["subscription", "areInIncreasingOrder 1 3", "areInIncreasingOrder 2 1"]
+    },
+    {
+      "key": "events after a demand of one",
+      "kind": "value",
+      "value": ["subscription", "areInIncreasingOrder 1 3", "areInIncreasingOrder 2 1", "value 1", "finished"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "areInIncreasingOrder 1 3", "areInIncreasingOrder 2 1", "value 1", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "097d73e396a0d1f1670ce79427b08879caa9f3e2b1c0d1fffb0597ef8c26eeb9"
+}

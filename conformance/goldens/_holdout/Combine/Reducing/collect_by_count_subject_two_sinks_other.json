@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Reducing/collect_by_count_subject_two_sinks_other",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value [7, 8]", "value [9]", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value [8, 9]", "finished"]
+    },
+    {
+      "key": "closure calls with one sink",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "closure calls with two sinks, sorted",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a115ca5256b8308c0aea3119a6fade7081c990f7e1febd152a7826da56fbb90"
+}

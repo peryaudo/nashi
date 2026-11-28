@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Reducing/max_stored",
+  "records": [
+    {
+      "key": "events before any call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "areInIncreasingOrder of 1 and 2",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "areInIncreasingOrder of 2 and 1",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "events after the calls",
+      "kind": "value",
+      "value": ["< 2a 1a", "< 1a 2a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc8d2ec4457205a147fd70874b79210c1b4a94428c46eaaa48b5d6d203ebb96b"
+}

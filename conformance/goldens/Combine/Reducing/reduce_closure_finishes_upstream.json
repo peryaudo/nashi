@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/reduce_closure_finishes_upstream",
+  "records": [
+    {
+      "key": "events after the element whose closure finished the upstream",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "nextPartialResult 100 1", "upstream got back max 0", "nextPartialResult 201 2", "upstream sends finished", "value 201", "finished", "closure goes on", "upstream got back max 0"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "nextPartialResult 100 1", "upstream got back max 0", "nextPartialResult 201 2", "upstream sends finished", "value 201", "finished", "closure goes on", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc711b8f207fbb59eeecb7e3a6f2ead939d564693adda31aa552a60dbffe7c71"
+}
