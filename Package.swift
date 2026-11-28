@@ -32,8 +32,11 @@ let package = Package(
         // ObjectiveC (Sources/ObjCRuntime) and Foundation (Sources/Foundation) need Objective-C interop,
         // which the official toolchain that builds this package does not have: Sources/ObjCRuntime/build-frameworks
         // builds them for the Nashi target with Nashi's compilers. The package holds their tests, which run that
-        // build and the programs below each part's Tests/Programs against it.
+        // build and the programs below each part's Tests/Programs against it. The tests of the bridge lie in their
+        // part of Foundation, as a target of their own with a build of their own: a test target that another one
+        // depends on is no longer run.
         .testTarget(name: "ObjCFrameworkTests", path: "Sources/ObjCRuntime/Tests", exclude: ["Programs"]),
+        .testTarget(name: "FoundationBridgeTests", path: "Sources/Foundation/Bridge/Tests", exclude: ["Programs"]),
         .target(name: "ProbeKit", path: "conformance/ProbeKit/Sources"),
         .testTarget(name: "ProbeKitTests", dependencies: ["ProbeKit"], path: "conformance/ProbeKit/Tests"),
         .target(name: "OracleHostCore", dependencies: ["ProbeKit"], path: "oracle/OracleHost/Sources/Core"),

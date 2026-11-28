@@ -18630,6 +18630,556 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsautoreleasepool/drain",
       "area": "Foundation/Memory"
+    },
+    {
+      "name": "NSString",
+      "kind": "class",
+      "declaration": "class NSString",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "NSString.length",
+      "kind": "property",
+      "declaration": "var length: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/length",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "NSString.character(at:)",
+      "kind": "method",
+      "declaration": "func character(at index: Int) -> unichar",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/character(at:)",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "NSString.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/init()",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "NSString.getCharacters(_:range:)",
+      "kind": "method",
+      "declaration": "func getCharacters(_ buffer: UnsafeMutablePointer<unichar>, range: NSRange)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/getcharacters(_:range:)",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "NSString:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSString : NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "unichar",
+      "kind": "typealias",
+      "declaration": "typealias unichar = UInt16",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unichar",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "NSRange",
+      "kind": "typealias",
+      "declaration": "typealias NSRange = _NSRange",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsrange-swift.typealias",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "_NSRange",
+      "kind": "struct",
+      "declaration": "typedef struct _NSRange { ... } NSRange;",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsrange-c.struct",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "_NSRange.location",
+      "kind": "property",
+      "declaration": "NSUInteger location;",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsrange-c.struct/location",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "_NSRange.length",
+      "kind": "property",
+      "declaration": "NSUInteger length;",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsrange-c.struct/length",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "NSArray",
+      "kind": "class",
+      "declaration": "class NSArray",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsarray",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "NSArray.count",
+      "kind": "property",
+      "declaration": "var count: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsarray/count",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "NSArray.object(at:)",
+      "kind": "method",
+      "declaration": "func object(at index: Int) -> Any",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsarray/object(at:)",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "NSArray.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsarray/init()",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "NSArray:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSArray : NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsarray",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "NSArray:NSFastEnumeration",
+      "kind": "conformance",
+      "declaration": "extension NSArray : NSFastEnumeration",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsarray",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "NSFastEnumeration",
+      "kind": "protocol",
+      "declaration": "protocol NSFastEnumeration",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfastenumeration",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "NSFastEnumeration.countByEnumerating(with:objects:count:)",
+      "kind": "method",
+      "declaration": "func countByEnumerating(with state: UnsafeMutablePointer<NSFastEnumerationState>, objects buffer: AutoreleasingUnsafeMutablePointer<AnyObject?>, count len: Int) -> Int",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfastenumeration/countbyenumerating(with:objects:count:)",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "NSFastEnumerationState",
+      "kind": "struct",
+      "declaration": "struct NSFastEnumerationState",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfastenumerationstate",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "NSFastEnumerationState.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfastenumerationstate/init()",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "NSFastEnumerationState.init(state:itemsPtr:mutationsPtr:extra:)",
+      "kind": "init",
+      "declaration": "init(state: UInt, itemsPtr: AutoreleasingUnsafeMutablePointer<AnyObject?>?, mutationsPtr: UnsafeMutablePointer<UInt>?, extra: (UInt, UInt, UInt, UInt, UInt))",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfastenumerationstate/init(state:itemsptr:mutationsptr:extra:)",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "NSFastEnumerationState.state",
+      "kind": "property",
+      "declaration": "var state: UInt",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfastenumerationstate/state",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "NSFastEnumerationState.itemsPtr",
+      "kind": "property",
+      "declaration": "var itemsPtr: AutoreleasingUnsafeMutablePointer<AnyObject?>?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfastenumerationstate/itemsptr",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "NSFastEnumerationState.mutationsPtr",
+      "kind": "property",
+      "declaration": "var mutationsPtr: UnsafeMutablePointer<UInt>?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfastenumerationstate/mutationsptr",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "NSFastEnumerationState.extra",
+      "kind": "property",
+      "declaration": "var extra: (UInt, UInt, UInt, UInt, UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfastenumerationstate/extra",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "String:_ObjectiveCBridgeable",
+      "kind": "conformance",
+      "declaration": "extension String : _ObjectiveCBridgeable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/BridgeObjectiveC.swift",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "String._ObjectiveCType",
+      "kind": "typealias",
+      "declaration": "typealias _ObjectiveCType = NSString",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/BridgeObjectiveC.swift",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "String._bridgeToObjectiveC()",
+      "kind": "method",
+      "declaration": "func _bridgeToObjectiveC() -> NSString",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/BridgeObjectiveC.swift",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "String._forceBridgeFromObjectiveC(_:result:)",
+      "kind": "method",
+      "declaration": "static func _forceBridgeFromObjectiveC(_ source: NSString, result: inout String?)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/BridgeObjectiveC.swift",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "String._conditionallyBridgeFromObjectiveC(_:result:)",
+      "kind": "method",
+      "declaration": "static func _conditionallyBridgeFromObjectiveC(_ source: NSString, result: inout String?) -> Bool",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/BridgeObjectiveC.swift",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "String._unconditionallyBridgeFromObjectiveC(_:)",
+      "kind": "method",
+      "declaration": "static func _unconditionallyBridgeFromObjectiveC(_ source: NSString?) -> String",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/BridgeObjectiveC.swift",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "Array:_ObjectiveCBridgeable",
+      "kind": "conformance",
+      "declaration": "extension Array : _ObjectiveCBridgeable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/BridgeObjectiveC.swift",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "Array._ObjectiveCType",
+      "kind": "typealias",
+      "declaration": "typealias _ObjectiveCType = NSArray",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/BridgeObjectiveC.swift",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "Array._bridgeToObjectiveC()",
+      "kind": "method",
+      "declaration": "func _bridgeToObjectiveC() -> NSArray",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/BridgeObjectiveC.swift",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "Array._forceBridgeFromObjectiveC(_:result:)",
+      "kind": "method",
+      "declaration": "static func _forceBridgeFromObjectiveC(_ source: NSArray, result: inout Array?)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/BridgeObjectiveC.swift",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "Array._conditionallyBridgeFromObjectiveC(_:result:)",
+      "kind": "method",
+      "declaration": "static func _conditionallyBridgeFromObjectiveC(_ source: NSArray, result: inout Array?) -> Bool",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/BridgeObjectiveC.swift",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "Array._unconditionallyBridgeFromObjectiveC(_:)",
+      "kind": "method",
+      "declaration": "static func _unconditionallyBridgeFromObjectiveC(_ source: NSArray?) -> Array",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/BridgeObjectiveC.swift",
+      "area": "Foundation/Bridge"
     }
   ]
 }
