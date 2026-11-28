@@ -239,6 +239,10 @@
   "fails": 0,
   "moved": 0
  },
+ "M2/objc-headers-provenance": {
+  "fails": 0,
+  "moved": 0
+ },
  "M2/objc-metadata-elf": {
   "fails": 0,
   "moved": 0
@@ -252,6 +256,10 @@
   "moved": 0
  },
  "M2/objc4-vendor": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M2/oracle-daemon-start": {
   "fails": 0,
   "moved": 0
  },
