@@ -13,10 +13,11 @@ say; each such item names the public probe that asks the oracle. Probe names are
 `conformance/probes/Combine/Reducing/`; holdout probes are counted but never named here (RULEBOOK
 R56).
 
-No probe of the area has a golden, and every declaration under `Sources/Combine/` for this area
-has the body `nashiUnimplemented`. One statement below is an oracle observation, taken from
-`DECISIONS.md` ADR-0030: the simulator serves two sinks of one `PassthroughSubject` in an order
-that varies between runs. Everything else is from the cited pages.
+Every declaration under `Sources/Combine/` for this area has the body `nashiUnimplemented`. Two
+statements below are oracle observations: the one taken from `DECISIONS.md` ADR-0030, that the
+simulator serves two sinks of one `PassthroughSubject` in an order that varies between runs, and
+the section "Ended the process", which records a probe that ended the oracle host's process and
+what the goldens of the probes around it show. Everything else is from the cited pages.
 
 ## Sources
 
@@ -314,8 +315,12 @@ with a count below one. If the oracle host's process ends in one of them, RULEBO
 The probes of the last group bound each other: `collect_by_count_count_zero` (count zero, a request
 of three, no element), `collect_by_count_count_zero_elements` (count zero, an unlimited request, two
 elements), `collect_by_count_count_negative` (negative count, an unlimited request, no element),
-`collect_by_count_count_negative_elements` (the same with two elements), and
-`collect_by_count_count_negative_demand` (negative count, a request of three, no element).
+`collect_by_count_count_negative_elements` (the same with two elements),
+`collect_by_count_count_negative_no_request` (negative count, no request, no element),
+`collect_by_count_count_negative_request_after_end` and
+`collect_by_count_count_negative_request_after_cancel` (negative count, an unlimited request, then
+the end or `cancel()`, then a request of three). A sixth probe, a negative count with a request of
+three as the first request, ended the process; see "Ended the process".
 
 The pages say which value comes out and when, that the `try` forms fail with the error thrown, and
 for some operators what the upstream is asked for. When the upstream is asked, what it is handed
@@ -496,9 +501,15 @@ that leaves out is under "Not probed".
   unlimited number: whether it publishes an array for each, one array of both when the upstream
   finishes, or nothing, and what the upstream is handed back for each element:
   `collect_by_count_count_negative_elements`.
-- What collect(_:) with a negative count asks the upstream for when its subscriber requests three
-  arrays (the product of the request and the count is negative), and what the subscriber receives
-  when the upstream then finishes without an element: `collect_by_count_count_negative_demand`.
+- What collect(_:) with a negative count asks the upstream for when its subscriber requests
+  nothing, and what the subscriber receives when the upstream then finishes without an element:
+  `collect_by_count_count_negative_no_request`.
+- Whether collect(_:) with a negative count, whose subscriber requested an unlimited number, passes
+  a request of three arrays upstream after it delivered the end, ignores it, or ends the process as
+  it does for that request before the end: `collect_by_count_count_negative_request_after_end`.
+- Whether collect(_:) with a negative count, whose subscriber requested an unlimited number, passes
+  a request of three arrays upstream after cancel(), ignores it, or ends the process as it does for
+  that request before cancel(): `collect_by_count_count_negative_request_after_cancel`.
 
 `Publisher.ignoreOutput()`
 - What the upstream is handed back for each element it sends to ignoreOutput():
@@ -1928,8 +1939,8 @@ build on Linux confirms the declaration:
 
 ## Probes and holdout
 
-714 public probes, 86 of them compile probes, and 180 holdout probes (20.1% of the 894). The
-section above has 563 Unspecified items, each with its public probe. Every initializer and
+716 public probes, 86 of them compile probes, and 180 holdout probes (20.1% of the 896). The
+section above has 565 Unspecified items, each with its public probe. Every initializer and
 property has a plain case, a boundary, and a use with another API (`<Type>_init_values`,
 `_init_boundary`, `_init_same_as_operator`; `prop_<Type>_<property>`, `_boundary`, and `_from_init`
 or `_subscribed_directly`), every `==` a case of equal publishers, one or two of unequal ones, and
@@ -1943,6 +1954,42 @@ these that record documented statements only:
 `prop_Contains_output`, `collect_equal_same`, `collect_by_count_equal_same`,
 `ignore_output_equal_same`, `count_equal_same`, `contains_equal_same`.
 No behavior is observed by the holdout alone.
+
+## Ended the process
+
+One public probe ended the oracle host's process and has no golden; it is discarded (PROMPT.md §7.6
+step 5, RULEBOOK R64) and the three probes named below take its place.
+
+- Call: `request(_:)` on the subscription that a subscriber of `collect(_:)` received, made by the
+  subscriber inside its `receive(subscription:)`.
+- Receiver: the subscription of a `Publishers.CollectByCount<Source<Int, Oops>>` over the logging
+  publisher, made with `collect(-3)`; the upstream had handed over its subscription, nothing had
+  been requested before, no element had been sent, and the upstream had not ended.
+- Inputs: `.max(3)`.
+- What the host reported: the start of the probe and then the end of the process; no record was
+  written, so the report does not name the statement. The statements before the request (making
+  the publisher, reading `count`, subscribing, receiving the subscription) and the end of the
+  upstream that follows it are the statements of `collect_by_count_count_negative_no_request`,
+  which has a golden; the request is the only statement in which the two differ.
+- Precondition, as a property of the receiver and the input: the request is limited and its
+  product with the count of the publisher is negative (a count below zero and a request of at
+  least one array), while the subscription is live (the upstream has handed over its subscription
+  and has not ended, and the subscriber has not cancelled). It rests on
+  `docs/spec/Combine/Protocols.md`: `Subscribers.Demand.max(_:)` with a negative count is a fatal
+  error by its page, and a positive demand times a negative integer ended the process there. That
+  `collect(_:)` multiplies the request by the count is an inference from the goldens: a request of
+  three with a count of zero asks the upstream for `max 0` (`collect_by_count_count_zero`), and
+  the requests of `collect_by_count_demand_in_steps` with a positive count. No golden contradicts
+  it.
+- Goldens on each side: one step short of the call, no request at all, then the end
+  (`collect_by_count_count_negative_no_request`: nothing is asked of the upstream, the end is
+  passed on); the nearest other input, an unlimited request (`collect_by_count_count_negative`:
+  the upstream is asked for an unlimited number); the nearest other count, zero, with the same
+  request (`collect_by_count_count_zero`); the nearest other states, the same request after the
+  end and after `cancel()` (`collect_by_count_count_negative_request_after_end`,
+  `collect_by_count_count_negative_request_after_cancel`: the request adds no event and the
+  process goes on, so the precondition does not hold once the subscription has ended or been
+  cancelled).
 
 ## Not probed
 
@@ -1971,11 +2018,19 @@ No behavior is observed by the holdout alone.
 - A demand that overflows when `collect(_:)` multiplies it by the count (a request of
   `.max(Int.max)` with a count of two). Inputs that would settle it: `collect_by_count_demand_in_steps`
   with that request.
-- `collect(_:)` with a count below one and a subscriber that requests one array or returns a
-  demand from `receive(_:)`, and a negative count other than -3. Inputs that would settle it:
-  `collect_by_count_count_negative_demand` with `initial: .max(1)`,
-  `collect_by_count_returned_demand` with a count of zero and of -3, and
+- `collect(_:)` with a count below one and a subscriber that returns a demand from `receive(_:)`,
+  a count of zero with a request of one array, and a negative count other than -3 with an unlimited
+  request. Inputs that would settle it: `collect_by_count_returned_demand` with a count of zero and
+  of -3, `collect_by_count_count_zero` with `initial: .max(1)`, and
   `collect_by_count_count_negative` with a count of -1 and of `Int.min`.
+- `collect(_:)` with a negative count and a limited request of at least one array in a state other
+  than the three probed (before any other request and before the end: the process ended; after the
+  end and after `cancel()`: ignored): a limited request that follows an unlimited one while the
+  upstream is still live, and a first request made later than `receive(subscription:)`. Inputs
+  that would settle them: `collect_by_count_count_negative` with
+  `subscriber.subscription?.request(.max(3))` before the end, and
+  `collect_by_count_count_negative_no_request` with that request before the end. By RULEBOOK R64 these are cases
+  reached by analogy, and the precondition of "Ended the process" is not stated for them.
 - A completion before a subscription when the subscriber requested nothing, and a second
   completion before the subscription. Inputs that would settle it:
   `<operator>_completion_before_subscription` with `initial: nil`, and with
