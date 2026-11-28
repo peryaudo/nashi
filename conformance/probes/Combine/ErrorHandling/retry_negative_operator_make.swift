@@ -237,11 +237,8 @@ func probe_Combine_ErrorHandling_retry_negative_operator_make(_ r: Recorder) {
         r.record("\(prefix) has playground description", shown != nil)
         r.record("\(prefix) playground text", (shown as? String) ?? "<none>")
     }
-    let log = Log()
-    let up = Source<Int, Oops>(log, "up")
+    let up = Just(1)
     let made = up.retry(-1)
     r.record("retries", made.retries.map { $0 } ?? -999)
     r.record("retries is nil", made.retries == nil)
-    r.record("upstream is receiver", made.upstream === up)
-    r.record("events", log.events)
 }

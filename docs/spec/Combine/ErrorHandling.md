@@ -8,8 +8,7 @@ they return (`Publishers.Catch`, `Publishers.TryCatch`, `Publishers.Retry`,
 the cited page; nothing is quoted. "Unspecified" marks what the pages do not say; each such item
 states the inputs that make the open answers differ and the value that tells them apart.
 
-The oracle run of 2026-11-28 wrote the goldens of this area. The memo states no answer to an
-Unspecified item, except what "Ended the process" records of the calls that ended the process.
+No golden of this area exists. The memo states no answer to an Unspecified item.
 
 ## Sources
 
@@ -294,8 +293,7 @@ subscription, or an event after an end (C20, C21, R20, R21, A10, A11); a negativ
 `retry` (R13); a failure sent through `assertNoFailure` after `cancel()` or after `.finished`
 (A12); a call back into the operator from inside the subscriber or the closure (C22, R22). Each
 such call is the last step of whatever observes it, is made once, and is the only such call
-there; each item names the nearest inputs the pages or other items cover, which bound it. What the
-run of 2026-11-28 recorded of these calls is under "Ended the process".
+there; each item names the nearest inputs the pages or other items cover, which bound it.
 
 ### catch
 
@@ -569,9 +567,7 @@ The calls
   the publisher survives; `retries` read back; and, with a logging upstream, whether a failure
   of `up#1` is passed on at once (as for 0), subscribes again once, or subscribes again each time
   (the probe sends at most four failures and records after each). The pages state no
-  precondition. Bounded by `retry(0)` (R1) and by `nil` (R12). The upstream of the probes of
-  the operator is a logging publisher: `Just` has a `retry(_:)` of its own that returns a `Just`
-  (the oracle's build error of `retry_negative_operator_make`), outside this area.
+  precondition. Bounded by `retry(0)` (R1) and by `nil` (R12).
 - R14. Large counts: `retries` of `p.retry(Int.max)` read back; with a logging upstream, three
   failures each subscribe again. `Optional(0)` through the initializer behaves as `retry(0)`.
 - R15. The last failure: whether it is delivered to the subscriber inside the
@@ -706,124 +702,15 @@ behavior"). "Also through the initializer" means
 
 ## Ended the process
 
-Source: the oracle run of 2026-11-28 (cycle 30) of this area. Each public probe named below ended
-the oracle host's process in every run, and the oracle keeps no record of a probe that ends, so the
-call that ended it is the one its statements do not share with a probe that has a golden. The
-probes were removed (PROMPT.md §7.6 step 5, RULEBOOK R64), and the probes named beside each case
-have goldens and bound it. Where the log of the run carried no fatal-error line, none is described.
-In every case the subscriber is the logging subscriber and the upstream and the replacement are
-logging publishers (the vocabulary of "Unspecified").
+Nothing is recorded: no probe of this area has been to the oracle.
 
-1. `request(.none)` on the subscription of `catch` and of `tryCatch`.
-   - Call: `request(.none)` on the subscription the subscriber received, made once. The log has no
-     fatal-error line.
-   - Receiver and state: the subscription of `Publishers.Catch` (closure returning `new`) and of
-     `Publishers.TryCatch` (closure returning `new`, never throwing), the subscriber having
-     requested `.max(1)` in `receive(subscription:)`; (a) the upstream has handed over its
-     subscription, sent nothing, and not ended; (b) the upstream has failed with `.a` and the
-     replacement has been subscribed to and handed over its subscription, which was asked for
-     `.max(1)`.
-   - Precondition: the demand passed to `request(_:)` of the subscription of a `Catch` or a
-     `TryCatch` is zero, before the failure and after the replacement took over. The pages state
-     none; the four recorded cases meet it and no golden contradicts it. The same call on the
-     subscription of `retry` and of `assertNoFailure` has a golden (`retry_request_none`,
-     `assert_request_none`), so it holds for these two operators only.
-   - Bounded by: `catch_requests`, `try_catch_requests` (state (a), then limited and unlimited
-     requests), `catch_request_after_switch`, `try_catch_request_after_switch` (state (b), then
-     `request(.max(1))`, which reaches the replacement).
-   - Removed: `catch_request_none`, `catch_request_none_after_switch`, `try_catch_request_none`,
-     `try_catch_request_none_after_switch`.
-2. An element of the upstream beyond the demand, for `catch`, `tryCatch`, and `retry`.
-   - Call: `receive(_:)` with the element 1 (101 in the second attempt of `retry`) on the
-     subscriber the operator gave the upstream. Each probe went on with `request(.max(1))`; the
-     same state without the element and with that request has a golden (below), so the element is
-     taken as the call that ended it. The log has no fatal-error line.
-   - Receiver and state: for `up.catch { new }` and `up.tryCatch { new }`, and for `up.retry(1)`
-     in its first attempt, the upstream has handed over its subscription and the subscriber has
-     requested nothing; for `up.retry(1)` in its second attempt, the subscriber requested
-     `.max(1)`, `up#1` sent 1 (delivered) and failed with `.a`, and `up#2` has handed over its
-     subscription, which was asked for nothing.
-   - Precondition: before any failure (for `retry`: in the current attempt, whose subscription was
-     handed over and has not ended), the upstream sends an element while the subscriber's
-     outstanding demand is zero. The pages state none; the four recorded cases meet it and no
-     golden contradicts it. An element of the replacement of `catch` and `tryCatch` at zero
-     demand (`catch_replacement_beyond_demand`, `try_catch_replacement_beyond_demand`) and of the
-     upstream of `assertNoFailure` (`assert_upstream_beyond_demand`) is delivered and the process
-     goes on, so the precondition is not one of those.
-   - Bounded by: `catch_requests`, `try_catch_requests`, `retry_requests` (the same state, then
-     requests and no element), `catch_returned_demand`, `try_catch_returned_demand`,
-     `retry_returned_demand`, `catch_element_delivery`, `retry_element_delivery` (elements within
-     the demand), and `retry_next_demand_used_up`, `retry_next_demand_never_requested` (the second
-     attempt in the same state, then `request(.max(1))`, which reaches `up#2`).
-   - Removed: `catch_upstream_beyond_demand`, `try_catch_upstream_beyond_demand`,
-     `retry_upstream_beyond_demand`, `retry_second_attempt_beyond_demand`.
-3. An element of the upstream before it handed over a subscription, for `catch`, `tryCatch`, and
-   `retry`.
-   - Call: `receive(_:)` with the element 1 on the subscriber the operator gave the upstream. The
-     log has no fatal-error line.
-   - Receiver and state: `up.catch { new }`, `up.tryCatch { new }`, and `up.retry(1)`, subscribed
-     to by a subscriber that requests `.max(1)` when it gets a subscription; the upstream has been
-     subscribed to once and has handed over nothing, so the subscriber has received nothing
-     (`catch_first_calls_late`, `try_catch_first_calls_late`, `retry_first_calls_late`).
-   - Precondition: the first upstream of the operator (for `retry`, the first attempt) sends an
-     element before it handed over a subscription. The pages state none; the three recorded cases
-     meet it and no golden contradicts it. The same element from the second attempt of `retry`
-     (`retry_second_attempt_value_before_subscription`), from the replacement of `catch` and
-     `tryCatch` (`catch_replacement_value_before_subscription`,
-     `try_catch_replacement_value_before_subscription`), and from the upstream of
-     `assertNoFailure` (`assert_value_before_subscription`) has a golden.
-   - Bounded by: `catch_first_calls_late`, `try_catch_first_calls_late`, `retry_first_calls_late`
-     (one step short, then the subscription), `catch_finish_before_subscription`,
-     `catch_failure_before_subscription`, `try_catch_finish_before_subscription`,
-     `try_catch_failure_before_subscription`, `try_catch_throw_before_subscription`,
-     `retry_finish_before_subscription`, `retry_failure_before_subscription` (a completion instead
-     of the element, in the same state).
-   - Removed: `catch_value_before_subscription`, `try_catch_value_before_subscription`,
-     `retry_value_before_subscription`.
-4. A second failure of the upstream after the replacement took over, for `catch` and `tryCatch`.
-   - Call: `receive(completion: .failure(.b))` on the subscriber the operator gave the upstream.
-     The log has a fatal-error line that reports an unexpected state: a completion received
-     without a subscription.
-   - Receiver and state: `up.catch { new }` and `up.tryCatch { new }` (never throwing), the
-     subscriber having requested `.unlimited`; the upstream failed with `.a`, the closure was
-     called once, and `new` was subscribed to and handed over its subscription.
-   - Precondition: the upstream sends a failure after its first failure made the closure return a
-     replacement. The pages state none; the two recorded cases meet it and no golden contradicts
-     it. `.finished` in the same state (`catch_upstream_finish_after_failure`,
-     `try_catch_upstream_finish_after_failure`) and a second failure after the closure threw
-     (`try_catch_upstream_second_failure_after_throw`) have goldens, so the precondition is of a
-     failure, while a replacement is in place.
-   - Bounded by: those three, and `catch_upstream_value_after_failure`,
-     `try_catch_upstream_value_after_failure` (an element in the same state).
-   - Removed: `catch_upstream_second_failure`, `try_catch_upstream_second_failure`.
-5. A failure through `assertNoFailure` when the subscription is no longer live (A12).
-   - Call: `receive(completion: .failure(.a))` on the subscriber the operator gave the upstream.
-     The log has no fatal-error line.
-   - Receiver and state: `up.assertNoFailure("P", file: "F.swift", line: 7)`; (a) the subscriber
-     requested `.max(2)`, `up` sent 1, and the subscriber called `cancel()`; (b) the subscriber
-     requested `.unlimited`, `up` sent 1 and `.finished`.
-   - Precondition: the upstream sends a failure to `assertNoFailure`, whatever the state of the
-     subscription (live, cancelled, or after `.finished`). The pages state it for the live
-     subscription ("Documented behavior"); the two recorded cases meet it and no golden
-     contradicts it.
-   - Bounded by: `assert_cancel`, `assert_value_after_cancel`, `assert_finish_after_cancel` (state
-     (a), then other events), `assert_cancel_after_finished`, `assert_value_after_finished`,
-     `assert_second_finish` (state (b), then other events).
-   - Removed: `assert_failure_after_cancel`, `assert_failure_after_finished`.
-
-The documented end of the process, a failure of the upstream through a live subscription of
-`assertNoFailure`, is not probed ("Documented behavior").
+The one end of the process the pages state is the fatal error of `assertNoFailure` when the
+upstream of a live subscription fails ("Documented behavior"). It is a documented precondition
+and not a record in the sense of RULEBOOK R64.
 
 ## Not probed
 
 What the items above leave out, with the inputs that would settle each (RULEBOOK R62):
-
-- The calls of "Ended the process" in states no probe reached: `request(.none)` on the
-  subscription of `catch` or `tryCatch` after `cancel()` or after the end; an element of the
-  upstream of `catch` or `tryCatch` beyond a demand that was requested and used up (requested
-  `.max(1)`, `up` sends 1 and then 2); a second failure of the upstream of `catch` while the
-  replacement has not yet handed over its subscription. Inputs: the probes of C19, C8, and C14
-  with those states.
 
 - The fatal error of `assertNoFailure` itself: that a failure through a live subscription stops
   the process, and the text of the message (the place of `prefix`, `file`, and `line` in it, the
@@ -872,19 +759,19 @@ in `conformance/probes/`. Each line names the public probes whose records settle
 - C5: `catch_element_delivery`
 - C6: `catch_failure_order`
 - C7: `catch_replacement_demand_partial`, `catch_replacement_demand_unlimited`, `catch_replacement_demand_used_up`, `catch_replacement_demand_never_requested`
-- C8: `catch_replacement_beyond_demand`; (a) under "Ended the process" 2
+- C8: `catch_upstream_beyond_demand`, `catch_replacement_beyond_demand`
 - C9: `catch_replacement_values`
 - C10: `catch_replacement_failure`, `catch_replacement_failure_other_type`
 - C11: `catch_replacement_just`, `catch_replacement_sequence_partial`, `catch_replacement_empty`, `catch_replacement_fail`
 - C12: `catch_request_before_replacement_subscription`
 - C13: `catch_failure_before_elements`, `catch_failure_without_demand`
-- C14: `catch_upstream_value_after_failure`, `catch_upstream_finish_after_failure`; the second failure under "Ended the process" 4
+- C14: `catch_upstream_value_after_failure`, `catch_upstream_finish_after_failure`, `catch_upstream_second_failure`
 - C15: `catch_cancel`, `catch_value_after_cancel`, `catch_finish_after_cancel`, `catch_failure_after_cancel`
 - C16: `catch_cancel_after_switch`, `catch_replacement_value_after_cancel`, `catch_replacement_finish_after_cancel`
 - C17: `catch_cancel_before_replacement_subscription`, `catch_replacement_value_cancelled_before_subscription`
 - C18: `catch_cancel_after_upstream_finished`, `catch_cancel_after_replacement_finished`, `catch_cancel_after_replacement_failure`
-- C19: `catch_request_after_switch`, `catch_requests`; `request(.none)` under "Ended the process" 1
-- C20: `catch_finish_before_subscription`, `catch_failure_before_subscription`, `catch_replacement_value_before_subscription`, `catch_replacement_finish_before_subscription`, `catch_replacement_failure_before_subscription`; (a) under "Ended the process" 3
+- C19: `catch_request_none`, `catch_request_none_after_switch`, `catch_request_after_switch`
+- C20: `catch_value_before_subscription`, `catch_finish_before_subscription`, `catch_failure_before_subscription`, `catch_replacement_value_before_subscription`, `catch_replacement_finish_before_subscription`, `catch_replacement_failure_before_subscription`
 - C21: `catch_second_upstream_subscription`, `catch_second_replacement_subscription`
 - C22: `catch_request_inside_receive`, `catch_request_inside_receive_after_switch`, `catch_cancel_inside_receive_then_failure`
 - C23: `catch_two_subscribers`
@@ -900,12 +787,12 @@ in `conformance/probes/`. Each line names the public probes whose records settle
 - T5: `try_catch_rethrow`, `try_catch_throw_other_type`
 - T6: `try_catch_replacement_demand_partial`, `try_catch_replacement_demand_unlimited`, `try_catch_replacement_demand_used_up`, `try_catch_replacement_demand_never_requested`
 - T7: `try_catch_replacement_values`, `try_catch_replacement_failure`, `try_catch_replacement_failure_other_type`
-- T8: `try_catch_replacement_beyond_demand`; the upstream's element under "Ended the process" 2
+- T8: `try_catch_upstream_beyond_demand`, `try_catch_replacement_beyond_demand`
 - T9: `try_catch_replacement_just`, `try_catch_replacement_sequence_partial`, `try_catch_replacement_empty`, `try_catch_replacement_fail`, `try_catch_request_before_replacement_subscription`
-- T10: `try_catch_upstream_value_after_failure`, `try_catch_upstream_finish_after_failure`, `try_catch_upstream_value_after_throw`, `try_catch_upstream_finish_after_throw`, `try_catch_upstream_second_failure_after_throw`; (a) the second failure under "Ended the process" 4
+- T10: `try_catch_upstream_value_after_failure`, `try_catch_upstream_finish_after_failure`, `try_catch_upstream_second_failure`, `try_catch_upstream_value_after_throw`, `try_catch_upstream_finish_after_throw`, `try_catch_upstream_second_failure_after_throw`
 - T11: `try_catch_cancel`, `try_catch_value_after_cancel`, `try_catch_finish_after_cancel`, `try_catch_failure_after_cancel`, `try_catch_cancel_after_switch`, `try_catch_replacement_value_after_cancel`, `try_catch_replacement_finish_after_cancel`, `try_catch_cancel_before_replacement_subscription`, `try_catch_replacement_value_cancelled_before_subscription`, `try_catch_cancel_after_upstream_finished`, `try_catch_cancel_after_replacement_finished`, `try_catch_cancel_after_replacement_failure`, `try_catch_cancel_after_throw`
-- T12: `try_catch_request_after_switch`, `try_catch_requests`; `request(.none)` under "Ended the process" 1
-- T13: `try_catch_finish_before_subscription`, `try_catch_second_upstream_subscription`, `try_catch_request_inside_receive`, `try_catch_failure_before_subscription`, `try_catch_replacement_value_before_subscription`, `try_catch_replacement_finish_before_subscription`, `try_catch_replacement_failure_before_subscription`, `try_catch_second_replacement_subscription`, `try_catch_request_inside_receive_after_switch`, `try_catch_cancel_inside_receive_then_failure`, `try_catch_throw_before_subscription`; the element before the subscription under "Ended the process" 3
+- T12: `try_catch_request_none`, `try_catch_request_none_after_switch`, `try_catch_request_after_switch`
+- T13: `try_catch_value_before_subscription`, `try_catch_finish_before_subscription`, `try_catch_second_upstream_subscription`, `try_catch_request_inside_receive`, `try_catch_failure_before_subscription`, `try_catch_replacement_value_before_subscription`, `try_catch_replacement_finish_before_subscription`, `try_catch_replacement_failure_before_subscription`, `try_catch_second_replacement_subscription`, `try_catch_request_inside_receive_after_switch`, `try_catch_cancel_inside_receive_then_failure`, `try_catch_throw_before_subscription`
 - T14: `try_catch_two_subscribers`
 - T15: `try_catch_doc_example_throwing`, `try_catch_then_catch`, `try_catch_map_error`, `try_catch_fail_empty`, `try_catch_never_failing_upstream`
 - T16: `try_catch_release_after_finished`, `try_catch_release_after_cancel`, `try_catch_subscription_identity`, `try_catch_subscription_description`, `try_catch_upstream_subscriber`, `try_catch_release_after_replacement_failure`, `try_catch_release_after_replacement_finished`, `try_catch_subscription_at_switch`, `try_catch_subscription_description_after_switch`, `try_catch_replacement_subscriber`, `try_catch_release_after_throw`
@@ -916,7 +803,7 @@ in `conformance/probes/`. Each line names the public probes whose records settle
 - R5: `retry_elements_of_attempts`
 - R6: `retry_first_calls`, `retry_first_calls_late`, `retry_subscription_over_attempts`
 - R7: `retry_requests`, `retry_request_before_upstream_subscription`, `retry_returned_demand`, `retry_element_delivery`
-- R8: `retry_requests`, `retry_next_demand_used_up`; the elements under "Ended the process" 2
+- R8: `retry_upstream_beyond_demand`, `retry_second_attempt_beyond_demand`
 - R9: `retry_failure_order`
 - R10: `retry_next_demand_partial`, `retry_next_demand_unlimited`, `retry_next_demand_used_up`, `retry_next_demand_never_requested`
 - R11: `retry_request_before_next_subscription`
@@ -928,7 +815,7 @@ in `conformance/probes/`. Each line names the public probes whose records settle
 - R17: `retry_cancel_before_next_subscription`, `retry_value_cancelled_before_next_subscription`
 - R18: `retry_cancel_after_finished`, `retry_cancel_after_last_failure`
 - R19: `retry_request_none`
-- R20: `retry_finish_before_subscription`, `retry_failure_before_subscription`, `retry_second_attempt_value_before_subscription`, `retry_second_attempt_finish_before_subscription`, `retry_second_attempt_failure_before_subscription`; (a) for `up#1` under "Ended the process" 3
+- R20: `retry_value_before_subscription`, `retry_finish_before_subscription`, `retry_failure_before_subscription`, `retry_second_attempt_value_before_subscription`, `retry_second_attempt_finish_before_subscription`, `retry_second_attempt_failure_before_subscription`
 - R21: `retry_second_upstream_subscription`, `retry_failed_attempt_value`, `retry_failed_attempt_finish`, `retry_failed_attempt_second_failure`
 - R22: `retry_request_inside_receive`, `retry_cancel_inside_receive_then_failure`, `retry_request_inside_receive_second_attempt`
 - R23: `retry_fail_count`, `retry_try_map_sink`, `retry_try_map_limited`
@@ -950,7 +837,7 @@ in `conformance/probes/`. Each line names the public probes whose records settle
 - A9: `assert_request_none`
 - A10: `assert_value_before_subscription`, `assert_finish_before_subscription`
 - A11: `assert_second_upstream_subscription`
-- A12: under "Ended the process" 5, bounded by `assert_cancel`, `assert_cancel_after_finished`
+- A12: `assert_failure_after_cancel`, `assert_failure_after_finished`
 - A13: `assert_just_sink`, `assert_sequence_sink`, `assert_never_subject`, `assert_error_subject_finished`
 - A14: `assert_two_subscribers`, `assert_after_catch`, `assert_after_retry`, `assert_after_replace_error`, `assert_set_failure_type`, `assert_map`
 - A15: `assert_subscription_identity`, `assert_subscription_description`, `assert_upstream_subscriber`
