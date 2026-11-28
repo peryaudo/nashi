@@ -46,6 +46,7 @@ parentheses is where the rule comes from.
 - R59. For every "Unspecified" item of the spec memo, write a public probe whose inputs make the answers the memo leaves open come out differently and which records the value that tells them apart, so that the golden settles the item (trial findings of cycle 11, §7.6).
 - R60. Give every behavior a holdout probe observes a public probe that observes the same behavior with other inputs, and state in the memo only the holdout coverage that the files show, so that the holdout never holds the only answer to an item (trial findings of cycle 11, §7.4).
 - R61. In a baseline area write only the spec memo, the `api-docs` entries, the probes, and their goldens, and nothing under `Sources/` (PROMPT_AMENDMENTS item 24).
+- R64. When a probe ends the oracle host's process and the fault is not in the probe's own code, the author does not only discard it: the memo records under "Ended the process" the call, the type and state of its receiver, and the inputs, and public probes that stop one step short of that call or give it the nearest other inputs and states take its place, so that goldens bound the case on every side, and the implementation then traps for exactly the recorded case and treats every case reached only by analogy (another type, another state, another input) as "Not probed" under R62 (review findings of cycles 19 to 25, §7.2 step 5, §7.6 step 5, R2).
 
 ## Working together
 
