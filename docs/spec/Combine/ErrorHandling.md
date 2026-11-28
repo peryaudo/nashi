@@ -11,8 +11,9 @@ the cited page; nothing is quoted. "Unspecified" marks what the pages do not say
 states the inputs that make the open answers differ and the value that tells them apart.
 
 An earlier run of the area (cycle 30) was sent back and reverted together with its probes. The
-goldens in the tree are those of the oracle run of cycle 31; the memo states no answer to an
-Unspecified item except the cases recorded under "Ended the process".
+goldens in the tree are those of the oracle run of cycle 31; what they answer of the Unspecified
+items is under "Answered by the oracle run", and the calls that ended the process under "Ended the
+process".
 
 ## Sources
 
@@ -790,6 +791,111 @@ behavior"). "Also through the initializer" means
   whether its `description` or mirror shows `prefix`, `file`, or `line` (if a text shows `file`,
   it is recorded only for a `file` the probe gave as a literal).
 - A16. What is released, and when: the questions of C28, after `.finished` and after `cancel()`.
+
+## Answered by the oracle run
+
+Source: the public goldens of the oracle run of 2026-11-28 (cycle 31). Each line names the probe
+whose golden shows the answer; the implementation follows these.
+
+catch and tryCatch (C1 to C28, T1 to T16; every `catch_X` and `try_catch_X` golden with the same
+`X` agrees, so one name stands for both)
+- One object of the operator is the subscription the subscriber receives; what is subscribed to the
+  upstream and to the replacement are not subscriptions, and both have its `combineIdentifier`
+  (`catch_inner_subscribers`). All three have the text `Catch` (`TryCatch`), a custom mirror with
+  the children `downstream` and `demand` and no display style, and the same playground text
+  (`catch_subscription_description`, `try_catch_subscription_description`). The subscriber
+  receives no new subscription at the switch (`catch_subscription_identity`).
+- The subscriber receives its subscription when the upstream hands its own over, not before
+  (`catch_first_calls_late_handover`); each request reaches the current publisher as it is
+  (`catch_requests`); the demand the subscriber returns from `receive(_:)` is handed back to the
+  sender (`catch_returned_demand`, `catch_replacement_elements`); elements are delivered inside the
+  sender's `receive(_:)` (`catch_delivery_inside_receive`).
+- At a failure of the upstream the closure is called inside its `receive(completion:)` and the
+  replacement is subscribed to before that returns; the ended upstream receives no `cancel()`
+  (`catch_failure_order`). When the replacement hands over its subscription it is asked, inside
+  that call, for the demand still outstanding, and for nothing when none is
+  (`catch_replacement_demand_max3`, `_unlimited`, `_used_up`, `_none`); a request made before the
+  handover is added to it (`catch_request_before_replacement_subscription`). A replacement that
+  delivers during its subscription does so inside the upstream's `receive(completion:)`
+  (`catch_replacement_just`, `_empty`, `_fail`, `_sequence_partial_demand`).
+- A closure that throws ends the subscriber with the thrown error inside the upstream's
+  `receive(completion:)`, also with nothing requested, and the upstream receives no `cancel()`
+  (`try_catch_throw_order`, `try_catch_throw_without_demand`).
+- Elements are delivered in every state: after `cancel()` (`catch_cancel_then_value`), from the
+  upstream after its failure (`catch_upstream_value_after_failure`, `try_catch_value_after_throw`),
+  from the replacement beyond the demand (`catch_replacement_beyond_demand`) and before its
+  handover (`catch_replacement_value_before_subscription`). A completion reaches the subscriber
+  only from the publisher that is current and handed over: completions before a handover, after
+  `cancel()`, of the upstream after its failure, and after the closure threw are ignored, and an
+  upstream that fails before it handed over a subscription does not call the closure
+  (`catch_upstream_failure_before_subscription`, `catch_replacement_finished_before_subscription`,
+  `catch_cancel_then_failure`, `catch_cancel_after_replacement`,
+  `catch_upstream_finished_after_failure`, `try_catch_second_failure_after_throw`).
+- `cancel()` reaches the current subscription once; a second `cancel()` and later requests reach
+  nothing (`catch_cancel_before_failure`, `catch_cancel_after_replacement`). Between the failure
+  and the replacement's handover `cancel()` does nothing: the replacement is still asked for the
+  outstanding demand and its elements arrive (`catch_cancel_before_replacement_subscription`). After
+  the end nothing reaches either subscription (`catch_cancel_after_replacement_finished`).
+- A second subscription of the upstream or the replacement is cancelled and not passed on
+  (`catch_upstream_second_subscription`, `catch_replacement_second_subscription`).
+- The subscriber stays referenced after `.finished`, a failure, and `cancel()`
+  (`catch_release_after_finished`, `_after_cancel`, `_after_replacement_failure`).
+
+retry (R1 to R30)
+- `retry(n)` with `n` at least zero subscribes `n + 1` times to an upstream that fails every time,
+  and the subscriber receives the last failure (`retry_count_0` to `retry_count_3`,
+  `retry_count_init`, `retry_zero_init`); attempts that delivered elements use up a retry as well
+  (`retry_elements_use_up_retry`). A negative count, through the operator or the initializer, never
+  runs out: four failures give five subscriptions (`retry_negative_operator_failures`,
+  `retry_negative_init_failures`); `retries` reads back the count given
+  (`Retry_negative_retries_value`).
+- One object of the operator is what every attempt is subscribed to and the subscription the
+  subscriber receives, once over all attempts; it is a subscription, its text is `Retry`, its
+  custom mirror has no children and no display style (`retry_inner_subscribers`,
+  `retry_subscription_identity`, `retry_subscription_description`, `retry_subscription_once`).
+- At a failure with retries left the upstream is subscribed to again inside the failed attempt's
+  `receive(completion:)`, without a `cancel()` of that attempt; the next attempt is asked, inside
+  its handover, for the demand still outstanding, and for nothing when none is
+  (`retry_failure_order`, `retry_next_demand_max3`, `_unlimited`, `_used_up`, `_none`). A failure
+  before a handover also subscribes again (`retry_failure_before_subscription`).
+- Requests reach the current attempt as they are, `request(.none)` included (`retry_requests`,
+  `retry_request_none`). The demand the subscriber returns from `receive(_:)` is sent as a request
+  to the current attempt, and the sender is handed back `.max(0)` (`retry_returned_demand`).
+- Any completion of any attempt, also of a failed one, counts while the stream is live: `.finished`
+  of the old attempt ends the stream, a second failure of it uses up a retry
+  (`retry_old_attempt_finished`, `retry_old_attempt_failure`); an element of the old attempt is
+  delivered (`retry_old_attempt_value`). A `.finished` before any handover reaches the subscriber,
+  which then has no subscription (`retry_finished_before_subscription`).
+- After `cancel()` or the end, elements and completions are dropped, a subscription handed over is
+  cancelled, and requests and a second `cancel()` reach nothing (`retry_cancel_then_value`,
+  `retry_cancel_then_failure`, `retry_cancel_before_next_subscription`, `retry_cancel_first_attempt`,
+  `retry_cancel_after_finished`). A second subscription during one attempt is cancelled
+  (`retry_second_handover`). The subscriber is released after `.finished`, the last failure, and
+  `cancel()` (`retry_release_after_finished`, `_after_last_failure`, `_after_cancel`).
+
+retry of Just (J1 to J7)
+- `Just.retry(_:)` returns the receiver unchanged for every count, negative ones included: the
+  same element and end, `==` true whatever the counts, and the same events and subscription as the
+  receiver (`just_retry_values`, `just_retry_equal_counts`, `just_retry_negative_one`,
+  `just_retry_int_min`, `just_retry_events_logging`). The subscription of `Just` has a custom
+  mirror with one unlabelled child (`just_retry_subscription_description`).
+
+assertNoFailure (A1 to A16)
+- The subscriber receives the upstream's own subscription, and every second subscription the
+  upstream hands over (`assert_no_failure_subscription_description`,
+  `assert_no_failure_second_subscription`); what is subscribed to the upstream is not a
+  subscription, has the text `AssertNoFailure` and a custom mirror with the children `file`,
+  `line`, `prefix` (`assert_no_failure_inner_subscriber`). Elements, `.finished`, requests,
+  `cancel()`, and returned demand pass through unchanged in every state, `request(.none)` and
+  elements beyond the demand included (`assert_no_failure_after_finished`,
+  `assert_no_failure_events_after_cancel`, `assert_no_failure_beyond_demand`,
+  `assert_no_failure_returned_demand`). The subscriber stays referenced
+  (`assert_no_failure_release_after_cancel`, `_after_finished`).
+- `file` of `assertNoFailure()` differs, as text, from `#file` of the probe's source file
+  (`assert_no_failure_default_file`): the probe is Swift 6, where `#file` is the file's ID, and the
+  default of the declaration is read as Swift 5 reads `#file`, the path of the file
+  (`#filePath`). `line` is the line of the call, and with the call written over several lines the
+  line of the method name (`assert_no_failure_default_line`, `assert_no_failure_line_multiline`).
 
 ## Ended the process
 

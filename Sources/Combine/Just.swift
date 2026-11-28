@@ -45,7 +45,7 @@ public struct Just<Output>: Publisher {
         }
 
         var customMirror: Mirror {
-            Mirror(self, children: ["value": value])
+            Mirror(self, unlabeledChildren: [value])
         }
 
         var playgroundDescription: Any {
@@ -62,6 +62,6 @@ extension Just: Equatable where Output: Equatable {
 
 extension Just {
     public func retry(_ times: Int) -> Just<Output> {
-        nashiUnimplemented("Just.retry(_:)")
+        self
     }
 }
