@@ -81,12 +81,17 @@ where Downstream: Subscriber, Context: Scheduler {
     }
 
     func receive(_ input: Input) -> Subscribers.Demand {
-        guard let target = lock.withLock({ downstream }) else { return .none }
+        let target = lock.withLock { () -> Downstream? in
+            guard case .subscribed = status else { return nil }
+            return downstream
+        }
+        guard let target else { return .none }
         return target.receive(input)
     }
 
     func receive(completion: Subscribers.Completion<Failure>) {
         let target = lock.withLock { () -> Downstream? in
+            guard case .subscribed = status else { return nil }
             let target = downstream
             downstream = nil
             status = .terminal
