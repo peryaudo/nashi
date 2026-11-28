@@ -2174,6 +2174,17 @@ step 5, RULEBOOK R64) and the three probes named below take its place.
   `reduce_closure_sends_element` without the flag that stops the closure from sending again.
 - A closure of a `try` operator that throws after it made the upstream send or finish. Inputs that
   would settle it: `try_reduce_closure_finishes_upstream` with `throw Oops.bang` after the call.
+- A closure that makes the upstream send an element or finish while the subscriber has requested
+  nothing, and an inner element that decides the result while the outer one does not (or the
+  reverse); the twenty re-entrancy probes attach with an unlimited request and make both elements
+  decide. The implementation drops the state an outer closure returns without deciding once the
+  operator ended while it ran, so the result published at the first request is the one the inner
+  element decided, or the one that stood when the upstream finished, as it is with demand; a
+  result the outer closure decides replaces it, as the second delivery with demand shows
+  (`contains_where_closure_finishes_upstream`). Inputs that
+  would settle it: `contains_where_closure_sends_element` and `reduce_closure_finishes_upstream`
+  with `initial: nil`, an outer closure for element 1 that returns false, and `request(.max(1))`
+  after the elements.
 - Calls from two threads at once (an element and a `cancel()`, or two requests). Inputs that would
   settle it: none that a probe may use, since the outcome depends on timing.
 - A demand that overflows when `collect(_:)` multiplies it by the count (a request of
