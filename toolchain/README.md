@@ -12,12 +12,15 @@ tree of the fork are never in git and never inside a worktree. They lie in `$NAS
 | `fetch` | Checks the pinned repositories out, and verifies a checkout. |
 | `patches/<repository>/` | The patch series of the fork: `git format-patch` files, applied in order by `build`. |
 | `build` | Applies the series to a copy of the checkout and builds swiftc and the standard library from it, as a background job; installs `objcrt.o`, sets clang up for the target and builds the standard library of the target; keeps the compilers of the last job that ended with status 0. |
+| `rebase` | Applies the series, made on one Swift release, to another, and says of each patch whether it applied ("Tracking upstream" below). |
 | `tests/test_fetch.py` | Tests of `fetch` and `PINS.json`; `make check` runs them. |
 | `tests/test_build.py` | Tests of `build`, with stand-ins for the compiler build, the runtime build and the build of the target's library; `make check` runs them, and through this file the four below. |
 | `tests/test_target.py` | Tests of the target, with the compiler that `build` kept of the last good build; sources for them in `tests/target/`. |
 | `tests/test_objc4.py` | Tests of the Objective-C runtime of `ThirdParty/objc4`, built with the clang of the build tree; sources in `tests/objc4/`. |
 | `tests/test_objc_metadata.py` | Tests of the Objective-C metadata swiftc and clang emit for the target and of how an image registers it, with the compilers `build` kept; sources in `tests/objc_metadata/`. |
 | `tests/test_stdlib.py` | Tests of the standard library of the target, with the compilers `build` kept and the triple alone: programs that are compiled, linked and run; sources in `tests/stdlib/`. |
+| `tests/test_acceptance.py` | Tests that give the kept compilers to the runner of the acceptance tests of M2. |
+| `tests/test_rebase.py` | Tests of `rebase`, on a fixture repository with releases that merge, conflict and hold a patch already. |
 
 ## The pins
 
@@ -44,7 +47,8 @@ Left out, on purpose:
 
 To move to another Swift release: change `SWIFT_VERSION` (an ADR, PROMPT.md §3), take the list
 from that release's configuration file, resolve each tag with `git ls-remote`, and rewrite
-`PINS.json`. `toolchain/fetch --check-pins` and the tests hold the two files together.
+`PINS.json`. `toolchain/fetch --check-pins` and the tests hold the two files together. The patch
+series moves with it as "Tracking upstream" below says.
 
 ## Fetching and checking
 
@@ -414,6 +418,72 @@ dates of the patches).
 A build tree of swift that was configured from another source directory (the unpatched checkout,
 before there was a series) is removed by the job, which the log says; LLVM and cmark are built
 from the checkout and are kept.
+
+## Tracking upstream
+
+The series is made on the pinned release. `rebase` says, with git alone and in under a minute,
+what becomes of it on another one (PROMPT.md §6.1; acceptance test 6 of M2):
+
+```
+toolchain/rebase <from-tag> <to-tag>                 # the series of patches/, made on <from-tag>, tried on <to-tag>
+toolchain/rebase <from-tag> <to-tag> --out <dir>     # and written to <dir>/swift/ when no patch conflicts
+```
+
+The tags are tags of `swiftlang/swift`. The tool fetches both with depth 1 into
+`$NASHI_TOOLCHAIN_DIR/swift-rebase` (a repository and a work tree of its own, 0.35 GiB; the
+checkout of `fetch` and the copy of `build` are not touched), applies the series to `<from-tag>`
+exactly, as `build` does, and refuses a series that does not apply there. On `<to-tag>` it gives
+each patch to `git am --3way` and prints one line for it: `applied`; `dropped`, when the release
+holds the change already and the series becomes one patch shorter; or `conflict` with the files
+git could not merge. A patch that conflicts is left out and the following ones are tried without
+it, so the first conflict is the one to resolve; a later one may only follow from it. Exit
+status: 0 when no patch conflicts; 1 when one does; 2 for a wrong command line; 3 when the tool
+could not do its work; 4 for a refusal, when nothing was judged (`rebase --help` lists them).
+`--patches <dir>` names another series than that of the tree, and `--out` writes one in the
+same layout, exported with the options of "The patch series" above.
+
+`applied` means that the text merged, and no more. Whether the series still builds and holds
+the target to what this file states is judged by `build` and the tests.
+
+### Moving the fork to a new release
+
+1. `toolchain/rebase swift-<pinned>-RELEASE swift-<new>-RELEASE --out <dir>`, outside every
+   worktree.
+2. Exit status 0: go to step 4 with `<dir>/swift`.
+3. Exit status 1: take the first patch that conflicts. In a clone of `swiftlang/swift` at the
+   new tag, outside every worktree, apply the patches before it and then that one with
+   `git am --3way`, resolve the files it names by hand, `git am --continue`, and go on with the
+   rest of the series the same way. Export the commits as "The patch series" says. A patch
+   whose purpose the new release serves itself is left out.
+4. Change `SWIFT_VERSION` and `PINS.json` ("The pins" above), replace the files of
+   `patches/swift/` with the new ones, and run `toolchain/fetch`, `toolchain/build` and
+   `make check`. PROMPT.md §3 allows the move only at the completion of a milestone and only
+   if `make check` passes.
+
+The export names each file and folds each subject as git does for a series of that length, so
+after a move the names of some files differ from those of the tree before it; all files are
+replaced together.
+
+### Measured (acceptance test 6)
+
+The tree holds no series made on an earlier release: the fork began on 6.4.3. The series of
+the previous release was therefore made by the tool itself, in the other direction, and the
+test is the way back. On 2026-11-28, with the series of 23 patches:
+
+| Run | Result |
+| --- | --- |
+| `rebase swift-6.4.3-RELEASE swift-6.4.2-RELEASE --out <a>` | 23 of 23 applied (exit 0). |
+| `rebase swift-6.4.2-RELEASE swift-6.4.3-RELEASE --patches <a> --out <b>` | 23 of 23 applied (exit 0), in 5 s with both tags fetched. `<b>` is the series of the tree: every patch has the same bytes once the lines of a folded subject are joined (the tree keeps the folding of shorter series, "The patch series" above). |
+| `rebase swift-6.4.3-RELEASE swift-6.3.3-RELEASE` | 20 of 23 applied, 3 conflicting (exit 1): 0004 in `lib/AST/PlatformKindUtils.cpp` and `lib/Basic/Platform.cpp`; 0021 in four files of `stdlib/public/Concurrency`; 0022 in `stdlib/cmake/modules/AddSwiftStdlib.cmake`. |
+
+What this shows and what it does not. Between 6.4.2 and 6.4.3 upstream changed no file the
+series changes (the series written for 6.4.2 has the bytes of the tree's), so the run from the
+previous release to the pinned one passes without a merge having had anything to decide. The
+third run is the measure of a larger step: over a minor release, 20 patches merge by
+themselves and three need a hand, in the availability tables, in the executors of Concurrency
+and in the CMake module of the standard library, which are the places to expect it again. It
+runs backwards because there is no series made on 6.3.3 to run forwards; none of the runs
+built a compiler.
 
 ## Building
 

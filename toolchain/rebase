@@ -1,0 +1,382 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Apply the patch series of the Swift fork, made on one Swift release, to another (PROMPT.md §9.1, M2 test 6).
+
+    toolchain/rebase <from-tag> <to-tag>     apply the series made on <from-tag> to <to-tag>
+        --patches <dir>     the series, <dir>/swift/<nnnn>-<words>.patch (default: toolchain/patches)
+        --out <dir>         write the series as it stands on <to-tag> to <dir>/swift/
+        --pins <file>       use <file> instead of toolchain/PINS.json
+        --mirror <dir>      fetch <dir>/<owner>/<name>.git instead of github.com
+
+The tags are tags of the `swift` repository that toolchain/PINS.json names. The series is the one
+toolchain/build builds, in the form its `series` checks. Nothing but git runs: no patch is edited,
+no conflict is resolved, nothing is built.
+
+What a run does
+---------------
+1. Fetches each tag with depth 1 into $NASHI_TOOLCHAIN_DIR/swift-rebase/repository.git, a
+   repository of this tool alone; a tag that is there is not fetched again. The tag that
+   PINS.json pins must stand for the pinned commit. The checkout of toolchain/fetch and the
+   copy of toolchain/build are neither read nor written.
+2. Checks <from-tag> out into $NASHI_TOOLCHAIN_DIR/swift-rebase/work, which it removes and makes
+   anew at every run, and applies the series there exactly (`git am --no-3way`), as
+   toolchain/build does. A series that does not apply there was not made on <from-tag>: the run
+   is refused and judges nothing.
+3. Checks <to-tag> out and gives each patch in order to `git am --3way`, which merges the
+   change of the patch with what upstream changed between the two tags. One line per patch
+   on standard output:
+
+       <file name>: applied
+       <file name>: dropped (<to-tag> holds the change already)
+       <file name>: conflict (<the files in conflict, or what git said>)
+
+   `applied`: the patch is a commit on <to-tag>. `dropped`: the merge left nothing to commit,
+   so the series on <to-tag> is one patch shorter. `conflict`: git could not merge; the patch
+   is left out and the next one is tried on the tree without it, so a patch that needs one
+   left out before it conflicts as well. The first conflict is the one to resolve.
+4. Ends with one line that counts the three, and with --out, when no patch conflicts, writes
+   the commits on <to-tag> as toolchain/README.md says a series is exported, to <dir>/swift/,
+   so that <dir> can be the --patches of another run. <dir> must be absent or empty. With a
+   conflict nothing is written.
+
+`applied` says that the text merged. Whether the series still builds and does what it is for
+is judged by toolchain/build and the tests of toolchain/tests/ once it is in toolchain/patches.
+
+A start is refused when the file system of $NASHI_TOOLCHAIN_DIR would be left with less than
+10% available after WORK_BYTES more (PROMPT.md §4.5), and when another run holds the lock.
+
+Exit status: 0 when no patch conflicts; 1 when at least one does, after every patch was tried;
+2 for a wrong command line or environment; 3 when the tool could not do its work (reported as
+`toolchain/rebase: cannot ...` or `toolchain/rebase: internal error (...)`, never as a verdict);
+4 for a refusal, when nothing was judged (the pins or the series are not of their form, a tag
+does not exist or is not at its pin, the series was not made on <from-tag>, the disk, the lock).
+"""
+import errno
+import fcntl
+import importlib.machinery
+import importlib.util
+import os
+import shutil
+import stat
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPOSITORY = "swift"  # the one repository toolchain/build builds patched
+HOME_SUFFIX = "-rebase"
+STORE_NAME = "repository.git"
+WORK_NAME = "work"
+EXPORT_NAME = "export"
+LOCK_NAME = "nashi-rebase.lock"
+GIT_SECONDS = 600
+FETCH_SECONDS = 3600
+GIB = 1 << 30
+# What the tool's directory takes: three tags of swift at depth 1 (50 MB) and one checkout
+# (0.3 GiB) measured, rounded up.
+WORK_BYTES = 1 * GIB
+APPLIED, DROPPED, CONFLICT = "applied", "dropped", "conflict"
+EXPORT_OPTIONS = ("--zero-commit", "--no-signature", "--full-index", "--no-stat")  # toolchain/README.md
+
+
+class Refused(Exception):
+    """Nothing was judged (exit 4)."""
+
+
+class Usage(Exception):
+    """A wrong command line or environment (exit 2)."""
+
+
+class Cannot(Exception):
+    """The tool could not do its work (exit 3)."""
+
+
+def load(name):
+    """The tool toolchain/<name> as a module: the pins and the series have one statement of their form each."""
+    loader = importlib.machinery.SourceFileLoader("nashi_toolchain_%s_for_rebase" % name, os.path.join(HERE, name))
+    module = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
+    sys.dont_write_bytecode = True
+    loader.exec_module(module)
+    return module
+
+
+FETCH = load("fetch")
+BUILD = load("build")
+
+
+def borrowed(call, *args):
+    """What a function of the other two tools answers, with their verdicts and failures as this tool's."""
+    try:
+        return call(*args)
+    except (FETCH.Failed, BUILD.Failed) as error:
+        raise Refused(str(error))
+    except (FETCH.Usage, BUILD.Usage) as error:
+        raise Usage(str(error))
+    except (FETCH.Cannot, BUILD.Cannot) as error:
+        raise Cannot(str(error).replace("cannot ", "", 1) if str(error).startswith("cannot ") else str(error))
+
+
+def git(where, *args, check=True, transfer=False):
+    """Run git in the directory `where`; the finished process. Only a transfer reads the user's configuration."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    env.update(BUILD.GIT_IDENTITY, LC_ALL="C", GIT_NO_REPLACE_OBJECTS="1", GIT_ATTR_NOSYSTEM="1")
+    if transfer:
+        del env["GIT_CONFIG_GLOBAL"], env["GIT_CONFIG_NOSYSTEM"]
+    argv = ("git",) + FETCH.GIT_OPTIONS + ("-c", "commit.gpgsign=false", "-c", "core.autocrlf=false", "-c", "gc.auto=0",
+                                          "-c", "core.attributesFile=" + os.devnull) + args
+    seconds = FETCH_SECONDS if transfer else GIT_SECONDS
+    try:
+        run = subprocess.run(argv, cwd=where, env=env, stdin=subprocess.DEVNULL, capture_output=True, timeout=seconds)
+    except subprocess.TimeoutExpired:
+        raise Cannot("run git %s in %s: it did not end within %d s" % (args[0], where, seconds))
+    except OSError as error:
+        raise Cannot("run git: %s" % error)
+    if run.returncode < 0:
+        raise Cannot("run git %s in %s: it was ended by signal %d" % (args[0], where, -run.returncode))
+    if check and run.returncode != 0:
+        raise Cannot("run git %s in %s: it exited with status %d%s"
+                     % (args[0], where, run.returncode, BUILD.last_line(run.stderr)))
+    return run
+
+
+def text(run):
+    return run.stdout.decode("utf-8", "replace").strip()
+
+
+def head(where):
+    return text(git(where, "rev-parse", "--verify", "HEAD^{commit}"))
+
+
+# -------------------------------------------------------------------------------- the directory
+
+def directory(path, what):
+    """Make sure `path` is a directory of the tool's own, creating it when nothing is there."""
+    mode = BUILD.kind(path)
+    if mode is None:
+        os.mkdir(path)
+    elif not stat.S_ISDIR(mode):
+        raise Refused("%s is not a directory; move it away (%s)" % (path, what))
+
+
+def discard(path):
+    """Remove what an earlier run left at `path`, which is the tool's own; a link is removed, not followed."""
+    mode = BUILD.kind(path)
+    if mode is None:
+        return
+    if stat.S_ISDIR(mode):
+        shutil.rmtree(path)
+    else:
+        os.unlink(path)
+
+
+def take_lock(home):
+    path = os.path.join(home, LOCK_NAME)
+    try:
+        lock = os.open(path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK, 0o644)
+    except OSError as error:
+        raise Refused("%s cannot be opened as the lock file (%s); move it away" % (path, error.strerror))
+    if not stat.S_ISREG(os.fstat(lock).st_mode):
+        raise Refused("%s is not a regular file; move it away" % path)
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError as error:
+        if error.errno not in (errno.EAGAIN, errno.EACCES):
+            raise
+        raise Refused("another toolchain/rebase is running in %s" % home)
+    return lock
+
+
+def obtain(store, tag, entry, mirror):
+    """The commit `tag` stands for in the store, fetched from the repository of `entry` when it is not there."""
+    ref = "refs/tags/" + tag
+    found = git(store, "rev-parse", "--verify", "--quiet", ref + "^{commit}", check=False)
+    if found.returncode != 0:
+        remote = FETCH.remote_of(entry, mirror)
+        run = git(store, "fetch", "--quiet", "--depth", "1", "--no-tags", "--force", remote, "+%s:%s" % (ref, ref),
+                  check=False, transfer=True)
+        if run.returncode != 0:
+            said = run.stderr.decode("utf-8", "replace")
+            if "couldn't find remote ref" in said:
+                raise Refused("%s has no tag %s" % (remote, tag))
+            raise Cannot("fetch the tag %s of %s: git exited with status %d%s"
+                         % (tag, remote, run.returncode, BUILD.last_line(run.stderr)))
+        found = git(store, "rev-parse", "--verify", ref + "^{commit}")
+    commit = text(found)
+    if tag == entry["tag"] and commit != entry["commit"]:
+        git(store, "update-ref", "-d", ref)
+        raise Refused("the tag %s is the commit %s, but the pin is %s" % (tag, commit, entry["commit"]))
+    return commit
+
+
+# ------------------------------------------------------------------------------------ the series
+
+def conflict_of(work, run):
+    """What to say of a patch `git am --3way` stopped at: the files left in conflict, or git's own line."""
+    listed = git(work, "diff", "--name-only", "--diff-filter=U", "-z").stdout.split(b"\0")
+    names = sorted(name.decode("utf-8", "replace") for name in listed if name)
+    if names:
+        return ", ".join(names)
+    return BUILD.why(run.stderr + b"\n" + run.stdout)[2:] or "git am exited with status %d" % run.returncode
+
+
+def made_on(work, patches, tag):
+    """Refuse unless the series applies exactly to the commit checked out in `work`, which is `tag`."""
+    for name, path, digest in patches:
+        run = git(work, "am", "--quiet", "--committer-date-is-author-date", "--no-3way", path, check=False)
+        if run.returncode != 0:
+            raise Refused("the series was not made on %s: %s does not apply there (git am exited with status %d%s)"
+                          % (tag, path, run.returncode, BUILD.why(run.stderr + b"\n" + run.stdout)))
+
+
+def apply(work, patches):
+    """Give each patch to `git am --3way` on the commit checked out in `work`: [(name, outcome, detail)]."""
+    results = []
+    for name, path, digest in patches:
+        before = head(work)
+        run = git(work, "am", "--quiet", "--committer-date-is-author-date", "--3way", path, check=False)
+        if run.returncode == 0:
+            results.append((name, APPLIED if head(work) != before else DROPPED, None))
+            continue
+        detail = conflict_of(work, run)
+        git(work, "am", "--abort")
+        left = [entry for entry in git(work, "status", "--porcelain=v1", "-z", "--untracked-files=all").stdout.split(b"\0") if entry]
+        if head(work) != before or left:
+            raise Cannot("go on after %s: `git am --abort` did not restore %s" % (name, work))
+        results.append((name, CONFLICT, detail))
+    return results
+
+
+def export(home, work, base, out):
+    """Write the commits of `work` since `base` as a series to <out>/swift/; the number of patches."""
+    staging = os.path.join(home, EXPORT_NAME)
+    discard(staging)
+    os.mkdir(staging)
+    git(work, "format-patch", "--quiet", *EXPORT_OPTIONS, "-o", staging, base)
+    names = sorted(os.listdir(staging))
+    target = os.path.join(out, REPOSITORY)
+    os.makedirs(target)
+    for name in names:
+        shutil.copyfile(os.path.join(staging, name), os.path.join(target, name))
+    shutil.rmtree(staging)
+    if names:
+        try:
+            written = BUILD.series(out)[REPOSITORY]
+        except (BUILD.Failed, BUILD.Cannot) as error:
+            raise Cannot("write a series toolchain/build takes to %s: %s" % (out, error))
+        if [name for name, path, digest in written] != names:
+            raise Cannot("write the series to %s: it holds other files than were written" % out)
+    return len(names)
+
+
+# --------------------------------------------------------------------------------------- command
+
+def parse(argv):
+    options = {"patches": BUILD.PATCHES, "out": None, "pins": os.path.join(HERE, "PINS.json"), "mirror": None}
+    tags, given, args = [], set(), list(argv)
+    while args:
+        arg = args.pop(0)
+        if arg in ("--patches", "--out", "--pins", "--mirror"):
+            if not args:
+                raise Usage("%s needs a path" % arg)
+            if arg in given:
+                raise Usage("%s is given twice" % arg)
+            given.add(arg)
+            options[arg[2:]] = args.pop(0)
+        elif arg in ("-h", "--help"):
+            print(__doc__.strip())
+            raise SystemExit(0)
+        elif arg.startswith("-"):
+            raise Usage("unknown option %s" % arg)
+        else:
+            tags.append(arg)
+    if len(tags) != 2:
+        raise Usage("two tags are needed, <from-tag> and <to-tag>; %d were given" % len(tags))
+    for tag in tags:
+        if not FETCH.TAG.match(tag):
+            raise Usage("%r is not the name of a tag" % tag)
+    if tags[0] == tags[1]:
+        raise Usage("<from-tag> and <to-tag> are both %s" % tags[0])
+    for name in ("mirror", "out"):
+        if options[name] is not None and not os.path.isabs(options[name]):
+            raise Usage("--%s needs an absolute path, not %r" % (name, options[name]))
+    if options["mirror"] is not None and not os.path.isdir(options["mirror"]):
+        raise Usage("--mirror needs the path of a directory, not %r" % options["mirror"])
+    out = options["out"]
+    if out is not None:
+        mode = BUILD.kind(out)
+        if mode is not None and (not stat.S_ISDIR(mode) or os.listdir(out)):
+            raise Usage("--out needs a directory that is empty or not there yet, not %s" % out)
+        if mode is None and not os.path.isdir(os.path.dirname(out)):
+            raise Usage("--out: there is no directory %s to make %s in" % (os.path.dirname(out), out))
+    options["from"], options["to"] = tags
+    return options
+
+
+def run(argv):
+    options = parse(argv)
+    entries = borrowed(FETCH.load_pins, options["pins"])
+    entry = [entry for entry in entries if entry["name"] == REPOSITORY][0]
+    patches = borrowed(BUILD.series, options["patches"])[REPOSITORY]
+    root = borrowed(FETCH.toolchain_dir, FETCH.Git(read_only=False))
+    os.makedirs(root, exist_ok=True)
+    home = os.path.join(root, REPOSITORY + HOME_SUFFIX)
+    directory(home, "the directory of toolchain/rebase")
+    lock = take_lock(home)
+    try:
+        return rebase(options, entry, patches, home)
+    finally:
+        os.close(lock)
+
+
+def rebase(options, entry, patches, home):
+    size, available = borrowed(BUILD.disk, home)
+    if BUILD.low(size, available - WORK_BYTES):
+        raise Refused("the file system of %s has %d of %d bytes available, and %d more in use would leave less than "
+                      "%d%% available" % (home, available, size, WORK_BYTES, BUILD.FREE_FRACTION))
+    store, work = os.path.join(home, STORE_NAME), os.path.join(home, WORK_NAME)
+    if BUILD.kind(store) is None:
+        git(home, "init", "--quiet", "--bare", store)
+    directory(store, "the repository of toolchain/rebase")
+    commits = {tag: obtain(store, tag, entry, options["mirror"]) for tag in (options["from"], options["to"])}
+    print("toolchain/rebase: %s is %s, %s is %s" % (options["from"], commits[options["from"]], options["to"],
+                                                     commits[options["to"]]), flush=True)
+    discard(work)
+    git(store, "worktree", "prune")
+    git(store, "worktree", "add", "--quiet", "--detach", "--force", work, commits[options["from"]])
+    made_on(work, patches, options["from"])
+    git(work, "checkout", "--quiet", "--force", "--detach", commits[options["to"]])
+    results = apply(work, patches)
+    for name, outcome, detail in results:
+        note = {APPLIED: "", DROPPED: " (%s holds the change already)" % options["to"], CONFLICT: " (%s)" % detail}[outcome]
+        print("%s: %s%s" % (name, outcome, note), flush=True)
+    count = {outcome: len([1 for result in results if result[1] == outcome]) for outcome in (APPLIED, DROPPED, CONFLICT)}
+    summary = ("toolchain/rebase: %d of %d patches applied to %s, %d dropped, %d conflicting"
+               % (count[APPLIED], len(results), options["to"], count[DROPPED], count[CONFLICT]))
+    if count[CONFLICT]:
+        print(summary + ("; no series written" if options["out"] is not None else ""))
+        return 1
+    if options["out"] is not None:
+        written = export(home, work, commits[options["to"]], options["out"])
+        summary += "; %d written to %s" % (written, os.path.join(options["out"], REPOSITORY))
+    print(summary)
+    return 0
+
+
+def main(argv):
+    try:
+        return run(argv)
+    except Refused as error:
+        print("toolchain/rebase: refused: %s" % error, file=sys.stderr)
+        return 4
+    except Usage as error:
+        print("toolchain/rebase: %s (see toolchain/rebase --help)" % error, file=sys.stderr)
+        return 2
+    except Cannot as error:
+        print("toolchain/rebase: cannot %s" % error, file=sys.stderr)
+        return 3
+    except Exception as error:  # the machinery itself failed: never a verdict (R54)
+        print("toolchain/rebase: internal error (%s: %s)" % (type(error).__name__, error), file=sys.stderr)
+        return 3
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

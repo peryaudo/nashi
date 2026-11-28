@@ -22,9 +22,9 @@ is there and leaves the files of a standard library. The stand-in `swiftc` recor
 that the real build left, of test_objc4.py, which build the Objective-C runtime of
 ThirdParty/objc4 with the clang of that build and run programs against it, of
 test_objc_metadata.py, which hold both compilers to the Objective-C metadata that runtime reads,
-of test_stdlib.py, which build and run programs against the standard library of the target, and
+of test_stdlib.py, which build and run programs against the standard library of the target,
 of test_acceptance.py, which give those compilers to the runner of the acceptance tests of M2
-and judge test 5.
+and judge test 5, and of test_rebase.py, which try toolchain/rebase on a fixture repository.
 """
 import hashlib
 import importlib.machinery
@@ -353,6 +353,7 @@ MODULES = ("Swift", "SwiftOnoneSupport", "_Builtin_float", "Glibc", "_Concurrenc
            "RegexBuilder", "Synchronization", "Observation")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import test_acceptance  # noqa: E402
+import test_rebase  # noqa: E402
 import test_objc4  # noqa: E402
 import test_objc_metadata  # noqa: E402
 import test_stdlib  # noqa: E402
@@ -2787,6 +2788,7 @@ def load_tests(loader, tests, pattern):
     tests.addTests(loader.loadTestsFromModule(test_objc_metadata))
     tests.addTests(loader.loadTestsFromModule(test_stdlib))
     tests.addTests(loader.loadTestsFromModule(test_acceptance))
+    tests.addTests(loader.loadTestsFromModule(test_rebase))
     return tests
 
 
