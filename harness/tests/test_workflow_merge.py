@@ -26,7 +26,7 @@ finding outside the unit. The workflows list the unit's commits before and after
 command they give the helper is taken from the prompt and run against the real harness/item.
 
 WorkflowBaselineTest covers what area-loop does with a baseline area (PROMPT_AMENDMENTS.md item 24):
-no implementer, a reviewer that reads the spec and probe commits, probe findings that go to the spec
+no implementer, a reviewer that reads the spec and probe commits, probe findings that go to the probe
 author and back to the oracle and never to the fixer, a golden with a must-fix finding that the
 oracle writes again, a merge through the baseline gate, the failing
 public probes in the result, and a retry that continues from the commits an earlier run left.
@@ -39,7 +39,7 @@ merge that went on after its helper was lost is read by the next helper and not 
 workflows ask a second helper once when the first gave no answer (RULEBOOK R53).
 WorkflowGoldenCheckTest covers the check that no golden of the area is uncommitted before the review,
 with its `git status` command run in a real repository. SpecAuthorRulesTest covers RULEBOOK R59 to
-R61 in the spec author's prompts.
+R61 in the probe author's prompts.
 """
 import importlib.machinery
 import importlib.util
@@ -120,7 +120,8 @@ CASES = {
     "area-loop": (
         {"milestone": "M1", "shardDir": SHARD,
          "items": [{"id": "M1/unit", "module": "UIKit", "critical": False, "reviewers": 1, "sampled": False}]},
-        [["spec ", {"specMemo": "docs/spec/x.md", "publicProbeCount": 4, "holdoutProbeCount": 1, "committed": True}]], True),
+        [["spec ", {"specMemo": "docs/spec/x.md", "committed": True}],
+         ["probes ", {"publicProbeCount": 4, "holdoutProbeCount": 1, "committed": True}]], True),
     "burndown": (
         {"milestone": "M1", "shardDir": SHARD,
          "groups": [{"id": "M1/unit", "module": "UIKit", "area": "UIKit/Area", "probes": ["p"], "hint": "h", "critical": False, "reviewers": 1}]},
@@ -514,7 +515,7 @@ class WorkflowMergeTest(unittest.TestCase):
 
 # Answers that make each workflow send a unit back without asking the merge queue, if it can.
 SENDBACK_BEFORE_MERGE = {
-    "area-loop": ([["spec ", {"specMemo": "docs/spec/x.md", "publicProbeCount": 4, "holdoutProbeCount": 0, "committed": True}]],
+    "area-loop": ([["probes ", {"publicProbeCount": 4, "holdoutProbeCount": 0, "committed": True}]],
                   "the area has no public probes or no holdout probes"),
     "compile-fix": ([["rebuild ", {"errorCount": 1, "files": [{"file": "Sources/A.swift", "errors": ["e"]}]}]],
                     "no progress for two consecutive rounds"),
@@ -1207,7 +1208,7 @@ class WorkflowCommitCheckTest(unittest.TestCase):
         result, calls = self.launch("area-loop", [["spec ", spec], ["commits spec ", listed(EARLIER)]] + self.lists(listed(EARLIER), listed(EARLIER, NEW)))
         self.assertEqual(result["status"], "merged")
         labels = [c["label"] for c in calls]
-        self.assertEqual(labels[:3], ["spec M1/unit", "commits spec M1/unit", "oracle M1/unit"])
+        self.assertEqual(labels[:4], ["spec M1/unit", "commits spec M1/unit", "probes M1/unit", "oracle M1/unit"])
 
     def test_area_loop_is_lost_at_the_spec_stage_when_the_commits_cannot_be_listed(self):
         spec = dict(CASES["area-loop"][1][0][1], committed=False)
@@ -1220,7 +1221,7 @@ class WorkflowCommitCheckTest(unittest.TestCase):
 
     def test_area_loop_does_not_list_the_commits_of_a_spec_author_that_committed(self):
         _, calls = self.launch("area-loop", HAS_DIFF)
-        self.assertEqual([c["label"] for c in calls][:2], ["spec M1/unit", "oracle M1/unit"])
+        self.assertEqual([c["label"] for c in calls][:3], ["spec M1/unit", "probes M1/unit", "oracle M1/unit"])
 
     def fixer(self, calls):
         fixers = [c for c in calls if c["phase"] == "Fix"]
@@ -1283,7 +1284,8 @@ class WorkflowCommitCheckTest(unittest.TestCase):
 # ---- Baseline areas (PROMPT_AMENDMENTS.md item 24) ----
 AREA = "Foundation/IndexSet"
 BASELINE_ITEM = {"id": AREA, "module": "Foundation", "critical": False, "reviewers": 1, "sampled": False, "baseline": True}
-SPEC_DONE = {"specMemo": "docs/spec/Foundation/IndexSet.md", "publicProbeCount": 4, "holdoutProbeCount": 1, "committed": True}
+SPEC_DONE = {"specMemo": "docs/spec/Foundation/IndexSet.md", "committed": True}
+PROBES_DONE = {"publicProbeCount": 4, "holdoutProbeCount": 1, "committed": True}
 ORACLE_DONE = {"goldens": 5, "quarantined": [], "rejected": [], "oracleReachable": True}
 BASELINE_MERGE = 'harness/merge-request --item Foundation/IndexSet --reviewers 1 --area Foundation/IndexSet --baseline --json; echo "exit=$?"'
 PLAIN_MERGE = 'harness/merge-request --item Foundation/IndexSet --reviewers 1 --area Foundation/IndexSet --json; echo "exit=$?"'
@@ -1331,7 +1333,7 @@ class WorkflowBaselineTest(unittest.TestCase):
             f.write(RUNNER)
 
     # A first run: the unit holds no commit before the spec author and two when the reviewer comes.
-    FRESH = [["commits held ", listed()], ["commits review ", listed(EARLIER, NEW)], ["spec ", SPEC_DONE], ["oracle ", ORACLE_DONE],
+    FRESH = [["commits held ", listed()], ["commits review ", listed(EARLIER, NEW)], ["spec ", SPEC_DONE], ["probes ", PROBES_DONE], ["oracle ", ORACLE_DONE],
              ["failing ", FAILING], ["merge ", MERGED], ["revert ", REVERTED]]
     # A retry: an earlier run left its spec and golden commits in the shard.
     RETRY = [["commits held ", listed(EARLIER, NEW)], ["state ", state()], ["commits review ", listed(EARLIER, NEW)],
@@ -1375,7 +1377,7 @@ class WorkflowBaselineTest(unittest.TestCase):
 
     def test_a_baseline_area_runs_no_implementer_and_merges_through_the_baseline_gate(self):
         result, calls = self.launch([])
-        self.assertEqual(self.labels(calls), ["commits held " + AREA, "spec " + AREA, "oracle " + AREA, "goldens review " + AREA,
+        self.assertEqual(self.labels(calls), ["commits held " + AREA, "spec " + AREA, "probes " + AREA, "oracle " + AREA, "goldens review " + AREA,
                                               "commits review " + AREA, "review1 " + AREA, "failing " + AREA, "merge " + AREA])
         self.assert_no_implementer(calls)
         self.assertEqual((result["status"], result["baseline"], result["module"], result["reviewers"]), ("merged", True, "Foundation", 1))
@@ -1393,13 +1395,13 @@ class WorkflowBaselineTest(unittest.TestCase):
                 if item is None:
                     del args_item["baseline"]
                 args = {"milestone": "M1", "shardDir": SHARD, "items": [args_item]}
-                answers = [["spec ", SPEC_DONE], ["merge ", MERGED]] + HAS_DIFF
+                answers = [["spec ", SPEC_DONE], ["probes ", PROBES_DONE], ["merge ", MERGED]] + HAS_DIFF
                 proc = subprocess.run([self.node, self.runner, os.path.join(WORKFLOWS, "area-loop.js"), json.dumps(args), json.dumps(answers)],
                                       text=True, capture_output=True, timeout=60)
                 self.assertEqual(proc.returncode, 0, proc.stderr)
                 out = json.loads(proc.stdout)
                 result, calls = out["result"][0], out["calls"]
-                self.assertEqual(self.labels(calls), ["spec " + AREA, "oracle " + AREA, "goldens implement " + AREA, "commits before " + AREA, "impl " + AREA,
+                self.assertEqual(self.labels(calls), ["spec " + AREA, "probes " + AREA, "oracle " + AREA, "goldens implement " + AREA, "commits before " + AREA, "impl " + AREA,
                                                       "commits after " + AREA,
                                                       "review1 " + AREA, "fix " + AREA, "merge " + AREA])
                 self.assertEqual(result["status"], "merged")
@@ -1423,21 +1425,40 @@ class WorkflowBaselineTest(unittest.TestCase):
         _, calls = self.launch([])
         spec = self.one(calls, "spec ")
         self.assertEqual((spec["agentType"], spec["phase"]), ("nashi-spec-author", "Spec and probes"))
-        for phrase in ("steps 2–4 of PROMPT.md §7.6 for the baseline API area Foundation/IndexSet (PROMPT_AMENDMENTS item 24)",
+        self.assertEqual(spec["model"], "claude-fable-5-2")
+        for phrase in ("steps 2–3 of PROMPT.md §7.6 for the baseline API area Foundation/IndexSet (PROMPT_AMENDMENTS item 24)",
                        "The module Foundation has no target in Package.swift", "write no declarations and nothing under Sources/",
-                       "conformance/holdout/", 'trailer "Item: Foundation/IndexSet"'):
+                       "Write no probe and no compile probe", 'trailer "Item: Foundation/IndexSet"'):
             self.assertIn(phrase, spec["prompt"])
-        self.assertNotIn("nashiUnimplemented", spec["prompt"])
-        self.assertNotIn("harness/build-request", spec["prompt"])
-        self.assertNotIn("An earlier run of this unit", spec["prompt"])
+        self.assertNotIn("conformance/holdout/", spec["prompt"])
+        probes = self.one(calls, "probes ")
+        self.assertEqual((probes["agentType"], probes["model"], probes["phase"]), ("nashi-probe-author", "claude-opus-5-5", "Spec and probes"))
+        for phrase in ("step 4 of PROMPT.md §7.6 for the baseline API area Foundation/IndexSet (PROMPT_AMENDMENTS item 24)",
+                       "from the spec memo docs/spec/Foundation/IndexSet.md", "The module Foundation has no target in Package.swift",
+                       "write no declarations and nothing under Sources/", "conformance/holdout/", "do not change what it says of a behavior",
+                       'trailer "Item: Foundation/IndexSet"'):
+            self.assertIn(phrase, probes["prompt"])
+        for call in (spec, probes):
+            self.assertNotIn("nashiUnimplemented", call["prompt"])
+            self.assertNotIn("harness/build-request", call["prompt"])
+            self.assertNotIn("An earlier run of this unit", call["prompt"])
+
+    def test_a_probe_author_without_an_answer_or_with_probes_uncommitted_loses_the_unit(self):
+        result, calls = self.launch([["probes ", None]])
+        self.assert_not_merged(result, calls, "lost")
+        self.assertEqual(result["stage"], "probes")
+        result, calls = self.launch([["probes ", dict(PROBES_DONE, committed=False)]])
+        self.assert_not_merged(result, calls, "lost", "probes")
+        self.assertIn("every probe of the area is committed", result["reason"])
+        self.assertEqual(self.labels(calls), ["commits held " + AREA, "spec " + AREA, "probes " + AREA])
 
     def test_an_area_without_probes_in_both_sets_is_sendback_and_reverted(self):
         for counts in ({"publicProbeCount": 0}, {"holdoutProbeCount": 0}):
             with self.subTest(counts=counts):
-                result, calls = self.launch([["spec ", dict(SPEC_DONE, **counts)]])
+                result, calls = self.launch([["probes ", dict(PROBES_DONE, **counts)]])
                 self.assert_not_merged(result, calls, "sendback")
                 self.assertIs(result["reverted"], True)
-                self.assertEqual(self.labels(calls), ["commits held " + AREA, "spec " + AREA, "revert " + AREA])
+                self.assertEqual(self.labels(calls), ["commits held " + AREA, "spec " + AREA, "probes " + AREA, "revert " + AREA])
 
     def test_a_spec_author_without_an_answer_or_a_commit_loses_the_unit(self):
         result, calls = self.launch([["spec ", None]])
@@ -1454,13 +1475,13 @@ class WorkflowBaselineTest(unittest.TestCase):
         self.assertEqual(self.labels(calls)[-1], "oracle " + AREA)
         self.assertIs(result["baseline"], True)
 
-    def test_probes_the_oracle_rejects_go_to_the_spec_author(self):
+    def test_probes_the_oracle_rejects_go_to_the_probe_author(self):
         rejected = dict(ORACLE_DONE, rejected=[{"probe": "Foundation/IndexSet/x", "reason": "build error"}])
         result, calls = self.launch([["oracle ", rejected], ["probe-fix ", ORACLE_DONE]])
         self.assertEqual(result["status"], "merged")
         repair = self.one(calls, "probe-fix ")
-        self.assertEqual(repair["agentType"], "nashi-spec-author")
-        self.assertEqual(self.labels(calls)[2:4], ["oracle " + AREA, "probe-fix " + AREA])
+        self.assertEqual((repair["agentType"], repair["model"]), ("nashi-probe-author", "claude-opus-5-5"))
+        self.assertEqual(self.labels(calls)[3:5], ["oracle " + AREA, "probe-fix " + AREA])
 
     # The review
 
@@ -1497,14 +1518,14 @@ class WorkflowBaselineTest(unittest.TestCase):
 
     # Findings: probes are never the fixer's
 
-    def test_probe_findings_go_to_the_spec_author_and_the_rest_to_the_fixer(self):
+    def test_probe_findings_go_to_the_probe_author_and_the_rest_to_the_fixer(self):
         found = [PUBLIC_PROBE, MEMO, HELD_PROBE, GOLDEN, API_DOCS, MISSING_PROBE]
         result, calls = self.launch([["review1 ", {"findings": found}], ["probe-review ", PROBE_FIXED], ["oracle-again ", ORACLE_DONE], ["fix ", FIXED, "Fix"]])
-        self.assertEqual(self.labels(calls), ["commits held " + AREA, "spec " + AREA, "oracle " + AREA, "goldens review " + AREA,
+        self.assertEqual(self.labels(calls), ["commits held " + AREA, "spec " + AREA, "probes " + AREA, "oracle " + AREA, "goldens review " + AREA,
                                               "commits review " + AREA, "review1 " + AREA, "probe-review " + AREA, "oracle-again " + AREA,
                                               "goldens merge " + AREA, "fix " + AREA, "failing " + AREA, "merge " + AREA])
         author, fixer = self.one(calls, "probe-review "), self.one(calls, "fix ")
-        self.assertEqual((author["agentType"], author["phase"]), ("nashi-spec-author", "Fix"))
+        self.assertEqual((author["agentType"], author["phase"]), ("nashi-probe-author", "Fix"))
         self.assertEqual((fixer["agentType"], fixer["phase"]), ("nashi-fixer", "Fix"))
         in_probes = ("PROBLEM-IN-A-PUBLIC-PROBE", "PROBLEM-IN-A-HOLDOUT-PROBE", "PROBLEM-IN-A-GOLDEN", "PROBLEM-OF-A-MISSING-PROBE")
         elsewhere = ("PROBLEM-IN-THE-MEMO", "PROBLEM-IN-API-DOCS")
@@ -1663,7 +1684,7 @@ class WorkflowBaselineTest(unittest.TestCase):
         rejected = dict(ORACLE_DONE, rejected=[{"probe": "Foundation/IndexSet/shift_basic", "reason": "build error"}])
         result, calls = self.launch(review + [["oracle-again ", rejected], ["probe-refix ", ORACLE_DONE]])
         self.assertEqual(result["status"], "merged")
-        self.assertEqual(self.one(calls, "probe-refix ")["agentType"], "nashi-spec-author")
+        self.assertEqual(self.one(calls, "probe-refix ")["agentType"], "nashi-probe-author")
         result, calls = self.launch(review + [["oracle-again ", rejected], ["probe-refix ", dict(ORACLE_DONE, oracleReachable=False)]])
         self.assert_not_merged(result, calls, "waiting-for-oracle")
 
@@ -1734,7 +1755,7 @@ class WorkflowBaselineTest(unittest.TestCase):
         self.assertEqual(self.labels(calls), ["commits held " + AREA, "state " + AREA, "goldens review " + AREA, "commits review " + AREA, "review1 " + AREA,
                                               "failing " + AREA, "merge " + AREA])
         for call in calls:
-            self.assertNotEqual(call["agentType"], "nashi-spec-author", call["label"])
+            self.assertNotIn(call["agentType"], ("nashi-spec-author", "nashi-probe-author"), call["label"])
             self.assertNotIn("harness/oracle-request", call["prompt"], call["label"])
         self.assert_no_implementer(calls)
         self.assertEqual((result["status"], result["failingPublicProbes"]), ("merged", FAILING_IDS))
@@ -1771,16 +1792,16 @@ class WorkflowBaselineTest(unittest.TestCase):
     def test_a_retry_without_probes_in_both_sets_has_the_spec_author_continue(self):
         for counts in (dict(public=0, holdout=0), dict(public=3, holdout=0), dict(public=0, holdout=2)):
             with self.subTest(counts=counts):
-                result, calls = self.launch([["state ", state(**counts)], ["spec ", SPEC_DONE], ["oracle ", ORACLE_DONE]], base=self.RETRY)
-                self.assertEqual(self.labels(calls)[:4], ["commits held " + AREA, "state " + AREA, "spec " + AREA, "oracle " + AREA])
+                result, calls = self.launch([["state ", state(**counts)], ["spec ", SPEC_DONE], ["probes ", PROBES_DONE], ["oracle ", ORACLE_DONE]], base=self.RETRY)
+                self.assertEqual(self.labels(calls)[:5], ["commits held " + AREA, "state " + AREA, "spec " + AREA, "probes " + AREA, "oracle " + AREA])
                 self.assertEqual(result["status"], "merged")
-                spec = self.one(calls, "spec ")
-                for phrase in ("An earlier run of this unit left 2 commits in the shard under the same trailer", "write only what is missing",
-                               "do not write again or rewrite a memo, an api-docs entry, or a probe that is already committed"):
-                    self.assertIn(phrase, spec["prompt"])
+                for prefix in ("spec ", "probes "):
+                    for phrase in ("An earlier run of this unit left 2 commits in the shard under the same trailer", "write only what is missing",
+                                   "do not write again or rewrite a memo, an api-docs entry, or a probe that is already committed"):
+                        self.assertIn(phrase, self.one(calls, prefix)["prompt"])
         # Its spec author has nothing left to commit: the unit goes on with what it holds.
-        result, calls = self.launch([["state ", state(public=0, holdout=0)], ["spec ", dict(SPEC_DONE, committed=False)], ["oracle ", ORACLE_DONE]],
-                                    base=self.RETRY)
+        result, calls = self.launch([["state ", state(public=0, holdout=0)], ["spec ", dict(SPEC_DONE, committed=False)], ["probes ", PROBES_DONE],
+                                     ["oracle ", ORACLE_DONE]], base=self.RETRY)
         self.assertEqual(result["status"], "merged")
 
     def test_a_retry_whose_state_is_not_known_is_lost_and_writes_nothing(self):
@@ -1882,7 +1903,7 @@ class NodeTest(unittest.TestCase):
     def plain(self, extra, shard=SHARD):
         """area-loop on the same area as an ordinary one; returns (its result, the calls)."""
         item = {key: value for key, value in BASELINE_ITEM.items() if key != "baseline"}
-        answers = extra + [["spec ", SPEC_DONE], ["oracle ", ORACLE_DONE], ["merge ", MERGED], ["revert ", REVERTED]] + HAS_DIFF
+        answers = extra + [["spec ", SPEC_DONE], ["probes ", PROBES_DONE], ["oracle ", ORACLE_DONE], ["merge ", MERGED], ["revert ", REVERTED]] + HAS_DIFF
         result, calls = self.workflow("area-loop", {"milestone": "M1", "shardDir": shard, "items": [item]}, answers)
         self.assertEqual(len(result), 1)
         return result[0], calls
@@ -2432,7 +2453,7 @@ class WorkflowGoldenCheckTest(NodeTest):
 
 
 class SpecAuthorRulesTest(NodeTest):
-    """R59 to R61 stand in the spec author's prompt (holdout-only behaviors were found again in all
+    """R59 to R61 stand in the probe author's prompt (holdout-only behaviors were found again in all
     five areas of cycle 14)."""
 
     # (rule, what RULEBOOK.md says under that number, what the prompt says of it)
@@ -2447,7 +2468,7 @@ class SpecAuthorRulesTest(NodeTest):
             self.assertEqual(len(re.findall(r"(?m)^- %s\. %s" % (number, re.escape(text)), rulebook)), 1, number)
 
     def test_the_agent_definition_states_the_three_rules(self):
-        with open(os.path.join(ROOT, ".claude", "agents", "nashi-spec-author.md"), encoding="utf-8") as f:
+        with open(os.path.join(ROOT, ".claude", "agents", "nashi-probe-author.md"), encoding="utf-8") as f:
             text = f.read()
         for number, _, said in self.RULES:
             lines = [line for line in text.splitlines() if line.startswith("- %s: " % number)]
@@ -2466,16 +2487,23 @@ class SpecAuthorRulesTest(NodeTest):
     def test_every_prompt_in_which_the_spec_author_writes_probes_states_them(self):
         review = [["review1 ", {"findings": [PUBLIC_PROBE]}], ["probe-review ", PROBE_FIXED], ["oracle-again ", ORACLE_DONE]]
         _, calls = self.baseline(review)
-        for prefix in ("spec ", "probe-review "):
+        for prefix in ("probes ", "probe-review "):
             call = self.one(calls, prefix)
-            self.assertEqual(call["agentType"], "nashi-spec-author")
+            self.assertEqual(call["agentType"], "nashi-probe-author")
             self.assert_rules(call["prompt"], ("R59", "R60", "R61"), prefix)
         _, calls = self.plain([])
         # An ordinary area has declarations under Sources/, so R61 is not said of it.
-        self.assert_rules(self.one(calls, "spec ")["prompt"], ("R59", "R60"), "spec of an ordinary area")
+        self.assert_rules(self.one(calls, "probes ")["prompt"], ("R59", "R60"), "probes of an ordinary area")
+        # The spec author writes no probes, so the two rules of probes are not said to it.
+        for calls in (self.baseline(review)[1], self.plain([])[1]):
+            memo = self.one(calls, "spec ")
+            self.assertEqual((memo["agentType"], memo["model"]), ("nashi-spec-author", "claude-fable-5-2"))
+            self.assertNotIn("R59", memo["prompt"])
+            self.assertNotIn("R60", memo["prompt"])
+            self.assertIn("Write no probe and no compile probe", memo["prompt"])
         # The rules come before the instruction to commit.
         for calls in (self.baseline(review)[1], self.plain([])[1]):
-            prompt = self.one(calls, "spec ")["prompt"]
+            prompt = self.one(calls, "probes ")["prompt"]
             self.assertLess(prompt.index(" R60: "), prompt.rindex("Commit."))
 
 
