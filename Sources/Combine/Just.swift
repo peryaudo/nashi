@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
+import NashiRuntime
+
 /// A publisher that gives each subscriber one element and then finishes.
 public struct Just<Output>: Publisher {
     public typealias Failure = Never
@@ -55,5 +57,11 @@ public struct Just<Output>: Publisher {
 extension Just: Equatable where Output: Equatable {
     public static func == (lhs: Just<Output>, rhs: Just<Output>) -> Bool {
         lhs.output == rhs.output
+    }
+}
+
+extension Just {
+    public func retry(_ times: Int) -> Just<Output> {
+        nashiUnimplemented("Just.retry(_:)")
     }
 }
