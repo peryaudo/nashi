@@ -31,7 +31,7 @@ extension Publishers {
 extension Publisher {
     /// Republishes this publisher and stops the process with a fatal error when it fails.
     ///
-    /// The default `file` is `#filePath`; the oracle shows only that it is not the `#file` text.
+    /// The default `file` is the full path of the calling file, as the simulator records it.
     public func assertNoFailure(_ prefix: String = "", file: StaticString = #filePath, line: UInt = #line) -> Publishers.AssertNoFailure<Self> {
         Publishers.AssertNoFailure(upstream: self, prefix: prefix, file: file, line: line)
     }
