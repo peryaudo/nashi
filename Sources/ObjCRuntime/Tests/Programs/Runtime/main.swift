@@ -109,6 +109,7 @@ do {
     check(text(class_getName(Sample.self)) == "RTSample" && text(object_getClassName(sample)) == "RTSample", "the name of a class")
     check(object_getClass(sample) == Sample.self && class_getSuperclass(Sample.self) == NSObject.self && class_getSuperclass(NSObject.self) == nil, "the class of an object and its superclass")
     check(objc_getClass("RTSample") as? AnyClass == Sample.self && objc_lookUpClass("RTSample") == Sample.self && objc_lookUpClass("RTMissing") == nil, "a class by name")
+    check(OBJC_OLD_DISPATCH_PROTOTYPES == 1, "Swift sees the older dispatch prototypes, with which IMP is an opaque pointer")
     check(!class_isMetaClass(Sample.self) && class_isMetaClass(object_getClass(Sample.self)) && object_isClass(Sample.self) && !object_isClass(sample), "metaclasses")
     check(class_respondsToSelector(Sample.self, #selector(Sample.ping)) && class_getInstanceMethod(Sample.self, #selector(Sample.ping)).map(method_getName) == #selector(Sample.ping), "the methods of a class")
     check(class_getInstanceSize(NSObject.self) == MemoryLayout<Int>.size && class_getInstanceSize(Sample.self) > class_getInstanceSize(NSObject.self), "the size of an instance")

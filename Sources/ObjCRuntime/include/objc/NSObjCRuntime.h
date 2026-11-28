@@ -4,8 +4,8 @@
 // https://developer.apple.com/documentation/objectivec/nsuinteger and
 // https://developer.apple.com/documentation/objectivec/objective-c-constants.
 
-#ifndef _OBJC_NSOBJCRUNTIME_H_
-#define _OBJC_NSOBJCRUNTIME_H_
+#ifndef NASHI_OBJC_NSOBJCRUNTIME_H
+#define NASHI_OBJC_NSOBJCRUNTIME_H
 
 #include <limits.h>
 #include <objc/objc.h>

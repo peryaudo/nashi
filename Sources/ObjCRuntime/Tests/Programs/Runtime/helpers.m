@@ -10,6 +10,9 @@
 #error helpers.m is compiled with automatic reference counting
 #endif
 
+_Static_assert(__builtin_types_compatible_p(__typeof__(YES), BOOL) && __builtin_types_compatible_p(__typeof__(NO), BOOL), "YES and NO are BOOL");
+_Static_assert(OBJC_OLD_DISPATCH_PROTOTYPES == 0 && __builtin_types_compatible_p(IMP, void (*)(void)), "cast before a call");
+
 static long checks;
 
 void RTCheck(int holds, const char *what, const char *file, int line) {
@@ -93,4 +96,16 @@ void RTAutomaticChecks(void) {
     Ivar ivar = class_getInstanceVariable([RTTracked class], "_count");
     CHECK(ivar != NULL && strcmp(ivar_getName(ivar), "_count") == 0 && ivar_getOffset(ivar) == sizeof(void *), "its instance variable");
     CHECK(sizeof(BOOL) == 1 && YES && !NO && nil == Nil, "BOOL, YES, NO, nil and Nil");
+
+    id nothing = nil;
+    Class none = Nil;
+    __weak id weakly = nil;
+    void (^block)(void) = nil;
+    SEL selector = @selector(self);
+    CHECK(YES == 1 && NO == 0 && nothing == nil && none == Nil && weakly == nil && block == nil && !nil && !Nil && [nothing self] == nil,
+          "YES is 1, NO is 0, and nil and Nil are no object, no class and no block");
+    NSObject *object = [[NSObject alloc] init];
+    struct objc_super up = { .receiver = object, .super_class = [NSObject class] };
+    CHECK(((id (*)(struct objc_super *, SEL))objc_msgSendSuper)(&up, selector) == object && ((id (*)(id, SEL))objc_msgSend)(object, selector) == object,
+          "objc_super by its fields under automatic reference counting");
 }

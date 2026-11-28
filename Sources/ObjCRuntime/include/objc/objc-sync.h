@@ -3,12 +3,13 @@
 // https://developer.apple.com/documentation/objectivec/objc_sync_enter,
 // https://developer.apple.com/documentation/objectivec/objc_sync_exit and
 // https://developer.apple.com/documentation/objectivec/objective-c-enums.
-// The two values are those of Apple's objc4 sources (objc-sync.h). The pages of the two
-// functions state no Swift declaration; they are left available to Swift here, since the
-// pages do not say that they are unavailable.
+// The last page names the two results and states no values: the values are the numbers the
+// runtime library returns, facts read in Apple's objc4 sources (runtime/objc-sync.h), not a
+// text taken from them. The pages of the two functions state no Swift declaration; they are
+// left available to Swift here, since the pages do not say that they are unavailable.
 
-#ifndef _OBJC_SYNC_H_
-#define _OBJC_SYNC_H_
+#ifndef NASHI_OBJC_OBJC_SYNC_H
+#define NASHI_OBJC_OBJC_SYNC_H
 
 #include <objc/objc.h>
 

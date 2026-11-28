@@ -316,7 +316,41 @@ final class ObjectiveCModuleTests: FrameworkTestCase {
     /// The module used from Swift, from Objective-C with and without automatic reference counting,
     /// and from C.
     func testRuntimeFromSwiftObjectiveCAndC() throws {
-        try expectChecks(114, of: try frameworks().program("Runtime", in: runtimePrograms))
+        try expectChecks(122, of: try frameworks().program("Runtime", in: runtimePrograms))
+    }
+
+    /// OBJC_OLD_DISPATCH_PROTOTYPES is 0 for Objective-C unless the client defines it: IMP and
+    /// the functions that send a message then take no arguments and are cast before a call.
+    /// A client that defines it as something else calls them as they are.
+    func testDispatchFunctionsAreCastUnlessTheClientAsksForTheOlderPrototypes() throws {
+        let frameworks = try frameworks()
+        let include = "#include <objc/message.h>\n"
+        let calls = [("msgSend", "return objc_msgSend(o, s);"), ("imp", "return i(o, s);"),
+                     ("msgSendSuper", "struct objc_super up = { o, object_getClass(o) }; return objc_msgSendSuper(&up, s);"),
+                     ("method_invoke", "return method_invoke(o, class_getInstanceMethod(object_getClass(o), s));")]
+        func source(_ prefix: String, _ value: Int, _ line: String) -> String {
+            prefix + include + "_Static_assert(OBJC_OLD_DISPATCH_PROTOTYPES == \(value), \"the value\");\nid f(id o, SEL s, IMP i) {\n    \(line)\n}\n"
+        }
+        for counted in [false, true] {
+            let mode = counted ? "counted" : "manual"
+            let cast = try frameworks.checkObjectiveC(source("", 0, "(void)i; return ((id (*)(id, SEL))objc_msgSend)(o, s);"), name: "dispatch-cast-\(mode)", counted: counted)
+            XCTAssertEqual(cast.status, 0, cast.everything)
+            XCTAssertEqual(cast.everything, "")
+            for (name, line) in calls {
+                for (chosen, prefix) in [("default", ""), ("zero", "#define OBJC_OLD_DISPATCH_PROTOTYPES 0\n")] {
+                    let refused = try frameworks.checkObjectiveC(source(prefix, 0, "(void)i; " + line), name: "dispatch-\(chosen)-\(name)-\(mode)", counted: counted)
+                    XCTAssertEqual(refused.status, 1, "\(chosen): \(line)\n\(refused.everything)")
+                    XCTAssertTrue(refused.errors.contains("error: too many arguments to function call, expected 0, have "), "\(chosen): \(line)\n\(refused.errors)")
+                    XCTAssertFalse(refused.errors.contains("static assertion failed"), "\(chosen): \(line)\n\(refused.errors)")
+                }
+                let older = try frameworks.checkObjectiveC(source("#define OBJC_OLD_DISPATCH_PROTOTYPES 1\n", 1, "(void)i; " + line), name: "dispatch-older-\(name)-\(mode)", counted: counted)
+                XCTAssertEqual(older.status, 0, "\(line)\n\(older.everything)")
+                XCTAssertEqual(older.everything, "", line)
+            }
+        }
+        let wrong = try frameworks.checkObjectiveC(source("", 1, "(void)i; (void)s; return o;"), name: "dispatch-value", counted: false)
+        XCTAssertEqual(wrong.status, 1, wrong.everything)
+        XCTAssertTrue(wrong.errors.contains("static assertion failed"), wrong.errors)
     }
 
     /// A client of ObjectiveC alone has the forward handler and the unimplemented members of the

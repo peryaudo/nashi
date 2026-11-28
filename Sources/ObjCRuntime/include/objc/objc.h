@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 // The basic types of Objective-C and the functions on selectors and objects, declared from
 // https://developer.apple.com/documentation/objectivec/objective-c-runtime ("Class-Definition
-// Data Structures", "Instance Data Types", "Boolean Value", "Working with Selectors") and
-// https://developer.apple.com/documentation/objectivec/objective-c-data-types.
+// Data Structures", "Instance Data Types", "Boolean Value", "Working with Selectors", "Constants")
+// and https://developer.apple.com/documentation/objectivec/objective-c-data-types.
 // The functions are those of the runtime library (libobjc); this file implements nothing.
 
-#ifndef _OBJC_OBJC_H_
-#define _OBJC_OBJC_H_
+#ifndef NASHI_OBJC_OBJC_H
+#define NASHI_OBJC_OBJC_H
 
 #include <objc/objc-api.h>
 
@@ -18,47 +18,45 @@ struct objc_object {
 
 typedef struct objc_object *id;
 typedef struct objc_selector *SEL;
-#if !OBJC_OLD_DISPATCH_PROTOTYPES
-typedef void (*IMP)(void /* id, SEL, ... */);
-#else
+
+// https://developer.apple.com/documentation/objectivec/imp: the start of the function that
+// implements a method, which takes the receiver, the selector, and then the arguments of the
+// method. Objective-C declares it as a function without parameters, to be cast to the type of the
+// method before it is called; with the older prototypes (<objc/objc-api.h>) it is the variadic
+// function the page describes, which is how Swift comes to see an OpaquePointer.
+#if OBJC_OLD_DISPATCH_PROTOTYPES
 typedef id _Nullable (*IMP)(id _Nonnull, SEL _Nonnull, ...);
+#else
+typedef void (*IMP)(void);
 #endif
 
-// BOOL is the type the compiler gives the literals YES and NO for the target, which it states
-// in __OBJC_BOOL_IS_BOOL: bool, as the documentation declares it for iOS on arm64, or
-// signed char.
-#define OBJC_BOOL_DEFINED
+// https://developer.apple.com/documentation/objectivec/bool: BOOL is bool, except on a target
+// for which the compiler says in __OBJC_BOOL_IS_BOOL that its Objective-C literals are signed
+// char. OBJC_BOOL_DEFINED is declared as its page declares it, without a value.
 #if defined(__OBJC_BOOL_IS_BOOL) && !__OBJC_BOOL_IS_BOOL
+typedef signed char BOOL;
 #define OBJC_BOOL_IS_BOOL 0
 #define OBJC_BOOL_IS_CHAR 1
-typedef signed char BOOL;
 #else
-#define OBJC_BOOL_IS_BOOL 1
 typedef bool BOOL;
+#define OBJC_BOOL_IS_BOOL 1
 #endif
+#define OBJC_BOOL_DEFINED
 
-#if __has_feature(objc_bool)
+// https://developer.apple.com/documentation/objectivec/boolean-values: YES is 1 and NO is 0.
+// They are the Boolean literals of Objective-C that the clang of Nashi's toolchain has in every
+// language it compiles; their type is BOOL.
 #define YES __objc_yes
 #define NO __objc_no
-#else
-#define YES ((BOOL)1)
-#define NO ((BOOL)0)
-#endif
 
-#ifndef Nil
-#if __has_feature(cxx_nullptr)
+// https://developer.apple.com/documentation/objectivec/null-values: nil is no object and Nil is
+// no class. Both are the null pointer constant of the language that reads this file.
+#ifdef __cplusplus
+#define nil nullptr
 #define Nil nullptr
 #else
-#define Nil ((void *)0)
-#endif
-#endif
-
-#ifndef nil
-#if __has_feature(cxx_nullptr)
-#define nil nullptr
-#else
 #define nil ((void *)0)
-#endif
+#define Nil ((void *)0)
 #endif
 
 typedef const void *objc_objectptr_t;

@@ -5,8 +5,8 @@
 // objc_addExceptionHandler and objc_removeExceptionHandler are for macOS alone and are
 // not declared.
 
-#ifndef _OBJC_EXCEPTION_H_
-#define _OBJC_EXCEPTION_H_
+#ifndef NASHI_OBJC_OBJC_EXCEPTION_H
+#define NASHI_OBJC_OBJC_EXCEPTION_H
 
 #include <objc/objc.h>
 
