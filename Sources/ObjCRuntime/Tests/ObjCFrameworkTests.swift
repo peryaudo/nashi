@@ -1,0 +1,445 @@
+// SPDX-License-Identifier: Apache-2.0
+
+// Tests of the modules over the Objective-C runtime: ObjectiveC (Sources/ObjCRuntime) and the
+// root class and memory management of Foundation (Sources/Foundation/Root, Memory). The modules
+// are built for the Nashi target by Sources/ObjCRuntime/build-frameworks with the compilers
+// toolchain/build kept, once for the whole run; every test then compiles programs against that
+// build with the flags it states (flags.json), runs them, and holds them to what they must
+// print. A machine without Nashi's toolchain fails these tests: nothing is skipped.
+//
+// The programs are below each part's Tests/Programs. A program prints one line for each of its
+// checks that fails and, last, `checks: <n>`; the number is stated here, so a check that is no
+// longer made fails the test as one that fails does.
+
+import Foundation
+import XCTest
+
+private let repository = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+    .deletingLastPathComponent().deletingLastPathComponent()
+private let runtimePrograms = repository.appendingPathComponent("Sources/ObjCRuntime/Tests/Programs")
+private let rootPrograms = repository.appendingPathComponent("Sources/Foundation/Root/Tests/Programs")
+private let memoryPrograms = repository.appendingPathComponent("Sources/Foundation/Memory/Tests/Programs")
+private let buildTool = repository.appendingPathComponent("Sources/ObjCRuntime/build-frameworks")
+
+struct Ended {
+    var status: Int32
+    var signalled: Bool
+    var output: String
+    var errors: String
+
+    var everything: String { output + errors }
+}
+
+struct TestFailure: Error, CustomStringConvertible {
+    var description: String
+}
+
+/// Runs a command to its end and answers how it ended; a command that outlives `seconds` is killed.
+func execute(_ command: [String], in directory: URL? = nil, seconds: TimeInterval = 900) throws -> Ended {
+    let process = Process()
+    process.executableURL = URL(fileURLWithPath: command[0])
+    process.arguments = Array(command.dropFirst())
+    process.currentDirectoryURL = directory
+    process.standardInput = FileHandle.nullDevice
+    let output = Pipe(), errors = Pipe()
+    process.standardOutput = output
+    process.standardError = errors
+    let collected = Collected()
+    let readers = DispatchGroup()
+    for (index, handle) in [output.fileHandleForReading, errors.fileHandleForReading].enumerated() {
+        readers.enter()
+        DispatchQueue.global().async {
+            collected.set(index, handle.readDataToEndOfFile())
+            readers.leave()
+        }
+    }
+    try process.run()
+    let child = process.processIdentifier
+    let watchdog = DispatchWorkItem { kill(child, SIGKILL) }
+    DispatchQueue.global().asyncAfter(deadline: .now() + seconds, execute: watchdog)
+    process.waitUntilExit()
+    watchdog.cancel()
+    readers.wait()
+    return Ended(status: process.terminationStatus, signalled: process.terminationReason == .uncaughtSignal,
+                 output: String(decoding: collected.get(0), as: UTF8.self), errors: String(decoding: collected.get(1), as: UTF8.self))
+}
+
+/// What the two readers of `execute` read, each on a thread of its own.
+private final class Collected: @unchecked Sendable {
+    private let lock = NSLock()
+    private var data = [Data(), Data()]
+
+    func set(_ index: Int, _ value: Data) {
+        lock.lock()
+        data[index] = value
+        lock.unlock()
+    }
+
+    func get(_ index: Int) -> Data {
+        lock.lock()
+        defer { lock.unlock() }
+        return data[index]
+    }
+}
+
+/// The modules as build-frameworks made them, and what a client passes to use them.
+final class Frameworks: @unchecked Sendable {
+    struct Flags: Decodable, Sendable {
+        var version: Int
+        var triple: String
+        var swiftc: String
+        var clang: String
+        var swiftc_flags: [String]
+        var clang_flags: [String]
+        var link_flags: [String]
+    }
+
+    let directory: URL
+    let flags: Flags
+    private let lock = NSLock()
+    private var programs = 0
+
+    /// The one build of the run, or why there is none.
+    static let shared: Result<Frameworks, TestFailure> = {
+        let work = FileManager.default.temporaryDirectory.appendingPathComponent("nashi-framework-tests-\(getpid())")
+        workDirectory = work.path
+        atexit { if let path = workDirectory { try? FileManager.default.removeItem(atPath: path) } }
+        do {
+            try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
+            let built = work.appendingPathComponent("frameworks")
+            let ended = try execute([buildTool.path, "--out", built.path])
+            guard ended.status == 0, !ended.signalled, ended.everything.isEmpty else {
+                return .failure(TestFailure(description: "build-frameworks ended with status \(ended.status) and said:\n\(ended.everything)"))
+            }
+            let flags = try JSONDecoder().decode(Flags.self, from: Data(contentsOf: built.appendingPathComponent("flags.json")))
+            return .success(Frameworks(directory: work, flags: flags))
+        } catch {
+            return .failure(TestFailure(description: "build-frameworks could not be run: \(error)"))
+        }
+    }()
+
+    private init(directory: URL, flags: Flags) {
+        self.directory = directory
+        self.flags = flags
+    }
+
+    var built: URL { directory.appendingPathComponent("frameworks") }
+
+    func fresh(_ name: String) throws -> URL {
+        lock.lock()
+        programs += 1
+        let number = programs
+        lock.unlock()
+        let made = directory.appendingPathComponent("\(number)-\(name)")
+        try FileManager.default.createDirectory(at: made, withIntermediateDirectories: true)
+        return made
+    }
+
+    /// The command that compiles one Objective-C or C source of a program.
+    func clangCommand(_ source: URL, counted: Bool, into object: URL, including: URL) -> [String] {
+        [flags.clang, "-target", flags.triple] + flags.clang_flags
+            + ["-Wall", "-Werror", "-fblocks", counted ? "-fobjc-arc" : "-fno-objc-arc", "-I", including.path, "-c", source.path, "-o", object.path]
+    }
+
+    /// Builds the program of a directory as an app target is built: the sources named in `manual`
+    /// and every C source without automatic reference counting, every other Objective-C source
+    /// with it, and the Swift sources with `Helpers.h` as their bridging header when there is one.
+    /// The compilers must not say a word. Answers the program.
+    func program(_ name: String, in programs: URL, manual: Set<String> = ["manual.m"]) throws -> URL {
+        let sources = programs.appendingPathComponent(name)
+        let work = try fresh(name)
+        let names = try FileManager.default.contentsOfDirectory(atPath: sources.path).sorted()
+        var objects: [String] = []
+        for file in names where file.hasSuffix(".m") || file.hasSuffix(".c") {
+            let object = work.appendingPathComponent(file + ".o")
+            let command = clangCommand(sources.appendingPathComponent(file), counted: file.hasSuffix(".m") && !manual.contains(file), into: object, including: sources)
+            let ended = try execute(command, in: work)
+            guard ended.status == 0, ended.everything.isEmpty else {
+                throw TestFailure(description: "\(command.joined(separator: " "))\nstatus \(ended.status)\n\(ended.everything)")
+            }
+            objects.append(object.path)
+        }
+        let swift = names.filter { $0.hasSuffix(".swift") }.map { sources.appendingPathComponent($0).path }
+        let header = names.contains("Helpers.h") ? ["-import-objc-header", sources.appendingPathComponent("Helpers.h").path] : []
+        let target = work.appendingPathComponent(name)
+        let command = [flags.swiftc, "-target", flags.triple] + flags.swiftc_flags + ["-module-name", name] + header + swift + objects
+            + flags.link_flags + ["-o", target.path]
+        let ended = try execute(command, in: work)
+        guard ended.status == 0, ended.everything.isEmpty else {
+            throw TestFailure(description: "\(command.joined(separator: " "))\nstatus \(ended.status)\n\(ended.everything)")
+        }
+        return target
+    }
+
+    /// Type-checks a Swift source text against the modules; how the compiler ended.
+    func typeCheck(_ text: String, name: String) throws -> Ended {
+        let work = try fresh(name)
+        let source = work.appendingPathComponent("main.swift")
+        try text.write(to: source, atomically: true, encoding: .utf8)
+        return try execute([flags.swiftc, "-target", flags.triple] + flags.swiftc_flags + ["-typecheck", source.path], in: work)
+    }
+
+    /// Checks the syntax of an Objective-C source text against the headers; how the compiler ended.
+    func checkObjectiveC(_ text: String, name: String, counted: Bool) throws -> Ended {
+        let work = try fresh(name)
+        let source = work.appendingPathComponent("source.m")
+        try text.write(to: source, atomically: true, encoding: .utf8)
+        return try execute([flags.clang, "-target", flags.triple] + flags.clang_flags
+                       + ["-Wall", "-Werror", counted ? "-fobjc-arc" : "-fno-objc-arc", "-fsyntax-only", source.path], in: work)
+    }
+}
+
+nonisolated(unsafe) private var workDirectory: String?
+
+class FrameworkTestCase: XCTestCase {
+    func frameworks(file: StaticString = #filePath, line: UInt = #line) throws -> Frameworks {
+        switch Frameworks.shared {
+        case .success(let frameworks): return frameworks
+        case .failure(let failure): throw failure
+        }
+    }
+
+    /// Runs a program that must end with status 0, write nothing to standard error, and print
+    /// exactly `checks: <count>`.
+    func expectChecks(_ count: Int, of program: URL, file: StaticString = #filePath, line: UInt = #line) throws {
+        let ended = try execute([program.path], seconds: 120)
+        XCTAssertEqual(ended.output, "checks: \(count)\n", file: file, line: line)
+        XCTAssertEqual(ended.errors, "", file: file, line: line)
+        XCTAssertTrue(ended.status == 0 && !ended.signalled, "status \(ended.status)", file: file, line: line)
+    }
+
+    /// Runs a program with an argument that makes it reach an unimplemented member: it must end
+    /// by the trap of `nashiUnimplemented` naming exactly `api`, and never come back from the member.
+    func expectUnimplemented(_ api: String, of program: URL, reaching argument: String, file: StaticString = #filePath, line: UInt = #line) throws {
+        let ended = try execute([program.path, argument], seconds: 120)
+        XCTAssertTrue(ended.signalled, "\(argument): the process ended with status \(ended.status), not by a trap", file: file, line: line)
+        XCTAssertEqual(ended.output, "", "\(argument): the member returned", file: file, line: line)
+        XCTAssertTrue(ended.errors.contains("nashi: unimplemented API reached: \(api) (declared at "), "\(argument): \(ended.errors)", file: file, line: line)
+    }
+}
+
+// MARK: - The build
+
+final class FrameworkBuildTests: FrameworkTestCase {
+    func testBuildHoldsTheModulesTheirLibrariesAndTheFlags() throws {
+        let frameworks = try frameworks()
+        let built = frameworks.built
+        for library in ["libNashiRuntime.so", "libswiftObjectiveC.so", "libFoundation.so"] {
+            XCTAssertTrue(FileManager.default.fileExists(atPath: built.appendingPathComponent("lib/\(library)").path), library)
+        }
+        for module in ["NashiRuntime", "ObjectiveC", "Foundation"] {
+            XCTAssertTrue(FileManager.default.fileExists(atPath: built.appendingPathComponent("include/\(module).swiftmodule").path), module)
+        }
+        XCTAssertEqual(frameworks.flags.version, 1)
+        XCTAssertTrue(frameworks.flags.triple.hasSuffix("-nashi-linux-gnu"), frameworks.flags.triple)
+        XCTAssertEqual(frameworks.flags.swiftc_flags, ["-I", built.appendingPathComponent("include").path])
+        XCTAssertEqual(frameworks.flags.clang_flags, ["-isystem", built.appendingPathComponent("include").path])
+        let lib = built.appendingPathComponent("lib").path
+        XCTAssertEqual(frameworks.flags.link_flags, ["-L", lib, "-Xlinker", "-rpath", "-Xlinker", lib])
+    }
+
+    func testFoundationHeaderIncludesEveryHeaderOfEveryPart() throws {
+        let frameworks = try frameworks()
+        let umbrella = try String(contentsOf: frameworks.built.appendingPathComponent("include/Foundation/Foundation.h"), encoding: .utf8)
+        var expected: [String] = []
+        let foundation = repository.appendingPathComponent("Sources/Foundation")
+        for part in try FileManager.default.contentsOfDirectory(atPath: foundation.path).sorted() {
+            let headers = foundation.appendingPathComponent(part).appendingPathComponent("include/Foundation")
+            guard FileManager.default.fileExists(atPath: headers.path) else { continue }
+            expected += try FileManager.default.contentsOfDirectory(atPath: headers.path).filter { $0.hasSuffix(".h") }
+        }
+        XCTAssertTrue(expected.contains("NSObject.h") && expected.contains("NSZone.h") && expected.contains("NSAutoreleasePool.h"), "\(expected)")
+        let included = umbrella.split(separator: "\n").filter { $0.hasPrefix("#include <Foundation/") }.map { String($0.dropFirst("#include <Foundation/".count).dropLast()) }
+        XCTAssertEqual(included, expected.sorted())
+        for name in expected {
+            XCTAssertTrue(FileManager.default.fileExists(atPath: frameworks.built.appendingPathComponent("include/Foundation/\(name)").path), name)
+        }
+    }
+
+    func testRefusesADirectoryItDidNotMake() throws {
+        let frameworks = try frameworks()
+        let foreign = try frameworks.fresh("foreign")
+        let kept = foreign.appendingPathComponent("kept.txt")
+        try "kept".write(to: kept, atomically: true, encoding: .utf8)
+        let ended = try execute([buildTool.path, "--out", foreign.path, "--swiftc", frameworks.flags.swiftc])
+        XCTAssertEqual(ended.status, 1)
+        XCTAssertTrue(ended.errors.contains("holds something this tool did not make"), ended.errors)
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: foreign.path), ["kept.txt"])
+        XCTAssertEqual(try String(contentsOf: kept, encoding: .utf8), "kept")
+    }
+
+    func testWithoutACompilerThereIsNoBuildAndNoDirectory() throws {
+        let frameworks = try frameworks()
+        let out = frameworks.directory.appendingPathComponent("never-made")
+        let ended = try execute([buildTool.path, "--out", out.path, "--swiftc", frameworks.directory.appendingPathComponent("no-such/bin/swiftc").path])
+        XCTAssertEqual(ended.status, 3)
+        XCTAssertTrue(ended.errors.contains("is not an executable file"), ended.errors)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: out.path))
+    }
+
+    func testWrongCommandLineIsStatusTwo() throws {
+        XCTAssertEqual(try execute([buildTool.path]).status, 2)
+        XCTAssertEqual(try execute([buildTool.path, "--out", "x", "--timeout", "0"]).status, 2)
+    }
+}
+
+// MARK: - ObjectiveC
+
+final class ObjectiveCModuleTests: FrameworkTestCase {
+    /// Every declaration of the module has the Swift type the documentation states for it.
+    func testDeclarationsHaveTheDocumentedSwiftTypes() throws {
+        let frameworks = try frameworks()
+        let ended = try execute([try frameworks.program("Signatures", in: runtimePrograms).path], seconds: 120)
+        XCTAssertEqual(ended.output, "compared: 189\n")
+        XCTAssertEqual(ended.errors, "")
+        XCTAssertEqual(ended.status, 0)
+    }
+
+    /// The comparison of the program Signatures takes one type alone: with another nullability, or
+    /// another integer type, the same line does not compile.
+    func testTheComparisonOfSignaturesIsExact() throws {
+        let frameworks = try frameworks()
+        let preamble = "import ObjectiveC\nfunc same<T>(_ declared: T.Type, _ documented: T.Type) {}\n"
+        let right = try frameworks.typeCheck(preamble + "same(type(of: class_getName), ((AnyClass?) -> UnsafePointer<CChar>).self)\n", name: "exact-right")
+        XCTAssertEqual(right.status, 0, right.everything)
+        for (name, wrong) in [("nonnull-parameter", "same(type(of: class_getName), ((AnyClass) -> UnsafePointer<CChar>).self)"),
+                              ("nullable-result", "same(type(of: class_getName), ((AnyClass?) -> UnsafePointer<CChar>?).self)"),
+                              ("integer", "same(type(of: class_getVersion), ((AnyClass?) -> Int).self)"),
+                              ("selector", "same(type(of: sel_getName), ((OpaquePointer) -> UnsafePointer<CChar>).self)"),
+                              ("bool-pointer", "same(objc_hook_getClass.self, (@convention(c) (UnsafePointer<CChar>, AutoreleasingUnsafeMutablePointer<AnyClass?>) -> Bool).self)")] {
+            let ended = try frameworks.typeCheck(preamble + wrong + "\n", name: "exact-" + name)
+            XCTAssertEqual(ended.status, 1, "\(wrong)\n\(ended.everything)")
+            XCTAssertTrue(ended.errors.contains("error: cannot convert value of type"), "\(wrong)\n\(ended.errors)")
+        }
+    }
+
+    /// The module used from Swift, from Objective-C with and without automatic reference counting,
+    /// and from C.
+    func testRuntimeFromSwiftObjectiveCAndC() throws {
+        try expectChecks(114, of: try frameworks().program("Runtime", in: runtimePrograms))
+    }
+
+    /// What the documentation gives no Swift declaration is not callable from Swift.
+    func testWhatHasNoSwiftDeclarationIsUnavailableInSwift() throws {
+        let frameworks = try frameworks()
+        let available = try frameworks.typeCheck("import ObjectiveC\n_ = NSObject()\n_ = objc_lookUpClass(\"NSObject\")\n", name: "available")
+        XCTAssertEqual(available.status, 0, available.everything)
+        for (name, line) in [("msgSend", "_ = objc_msgSend"), ("msgSendSuper", "_ = objc_msgSendSuper"), ("method_invoke", "_ = method_invoke"),
+                             ("future-class", "_ = objc_getFutureClass(\"X\")"), ("object_copy", "_ = object_copy(NSObject(), 0)"),
+                             ("object_dispose", "_ = object_dispose(NSObject())"), ("constructInstance", "_ = objc_constructInstance(NSObject.self, nil)"),
+                             ("alloc", "_ = NSObject.alloc()"), ("new", "_ = NSObject.new()"), ("retain", "_ = NSObject().retain()"),
+                             ("release", "NSObject().release()"), ("autorelease", "_ = NSObject().autorelease()"), ("retainCount", "_ = NSObject().retainCount()"),
+                             ("class", "_ = NSObject().class()"), ("enumerateClasses", "objc_enumerateClasses(nil, nil, nil, nil) { _, _ in }")] {
+            let ended = try frameworks.typeCheck("import ObjectiveC\n" + line + "\n", name: "unavailable-" + name)
+            XCTAssertEqual(ended.status, 1, "\(line)\n\(ended.everything)")
+            XCTAssertTrue(ended.errors.contains("unavailable") || ended.errors.contains("has no member"), "\(line)\n\(ended.errors)")
+        }
+    }
+
+    /// What the runtime does only without automatic reference counting is refused with it.
+    func testManualReferenceCountingIsRefusedUnderAutomaticCounting() throws {
+        let frameworks = try frameworks()
+        let preamble = "#import <objc/NSObject.h>\n#import <objc/runtime.h>\nvoid f(NSObject *o) {\n"
+        let manual = try frameworks.checkObjectiveC(preamble + "[[o retain] release]; (void)[o retainCount]; (void)[[o retain] autorelease]; object_dispose(object_copy(o, 0));\n}\n", name: "manual-accepted", counted: false)
+        XCTAssertEqual(manual.status, 0, manual.everything)
+        for (name, line) in [("retain", "[o retain];"), ("release", "[o release];"), ("autorelease", "[o autorelease];"), ("retainCount", "(void)[o retainCount];"),
+                             ("object_copy", "(void)object_copy(o, 0);"), ("object_dispose", "object_dispose(o);")] {
+            let ended = try frameworks.checkObjectiveC(preamble + line + "\n}\n", name: "counted-" + name, counted: true)
+            XCTAssertEqual(ended.status, 1, "\(line)\n\(ended.everything)")
+            XCTAssertTrue(ended.errors.contains("error:"), "\(line)\n\(ended.errors)")
+        }
+    }
+}
+
+// MARK: - Foundation: the root class
+
+final class FoundationRootTests: FrameworkTestCase {
+    func testCopyingAndForwarding() throws {
+        try expectChecks(23, of: try frameworks().program("Root", in: rootPrograms))
+    }
+
+    func testMembersThatNeedMoreOfFoundationAreUnimplemented() throws {
+        let program = try frameworks().program("Root", in: rootPrograms)
+        for (argument, api) in [("description", "NSObject.description"), ("class-description", "NSObject.description()"),
+                                ("debugDescription", "NSObject.debugDescription"), ("class-debugDescription", "NSObject.debugDescription()"),
+                                ("methodSignature", "NSObject.methodSignatureForSelector:"), ("instanceMethodSignature", "NSObject.instanceMethodSignatureForSelector:"),
+                                ("forwardInvocation", "NSObject.forwardInvocation:")] {
+            try expectUnimplemented(api, of: program, reaching: argument)
+        }
+    }
+
+    /// A message nobody answers ends the process as an unrecognized selector, named with its class,
+    /// and not as an unimplemented member.
+    func testAnUnrecognizedSelectorEndsTheProcessByItsName() throws {
+        let program = try frameworks().program("Root", in: rootPrograms)
+        for (argument, named) in [("unrecognized", "-[NSObject sum:::::::::]: unrecognized selector"), ("unrecognized-class", "+[NSObject sum:::::::::]: unrecognized selector"),
+                                  ("no-target", "-[FRProxy sum:::::::::]: unrecognized selector"),
+                                  // The root class of Swift has a doesNotRecognizeSelector: of its own, with its own words.
+                                  ("unrecognized-swift", "Unrecognized selector -[Root.Native sum:::::::::]")] {
+            let ended = try execute([program.path, argument], seconds: 120)
+            XCTAssertTrue(ended.signalled, "\(argument): status \(ended.status)")
+            XCTAssertEqual(ended.output, "", argument)
+            XCTAssertTrue(ended.errors.contains(named), "\(argument): \(ended.errors)")
+            XCTAssertFalse(ended.errors.contains("unimplemented"), "\(argument): \(ended.errors)")
+        }
+    }
+
+    /// The argument that reaches nothing comes back: the checks above see a member that returns.
+    func testAProgramThatReachesNothingReturns() throws {
+        let ended = try execute([try frameworks().program("Root", in: rootPrograms).path, "nothing"], seconds: 120)
+        XCTAssertEqual(ended.output, "returned from nothing\n")
+        XCTAssertEqual(ended.status, 0)
+    }
+}
+
+// MARK: - Foundation: memory management
+
+final class FoundationMemoryTests: FrameworkTestCase {
+    func testAutoreleasePoolObjects() throws {
+        try expectChecks(17, of: try frameworks().program("Pools", in: memoryPrograms))
+    }
+
+    func testWhatAPoolCannotDoIsUnimplemented() throws {
+        let program = try frameworks().program("Pools", in: memoryPrograms)
+        for (argument, api) in [("retain", "NSAutoreleasePool.retain"), ("autorelease", "NSAutoreleasePool.autorelease"),
+                                ("drain-outer", "NSAutoreleasePool.drain"), ("add-outer", "NSAutoreleasePool.addObject:")] {
+            try expectUnimplemented(api, of: program, reaching: argument)
+        }
+        let ended = try execute([program.path, "nothing"], seconds: 120)
+        XCTAssertEqual(ended.output, "returned from nothing\n")
+        XCTAssertEqual(ended.status, 0)
+    }
+
+    func testThePoolClassIsForManualReferenceCountingInObjectiveCAlone() throws {
+        let frameworks = try frameworks()
+        let source = "#import <Foundation/Foundation.h>\nvoid f(void) {\n    NSAutoreleasePool *pool = [[NSAutoreleasePool alloc] init];\n    [pool drain];\n}\n"
+        let manual = try frameworks.checkObjectiveC(source, name: "pool-manual", counted: false)
+        XCTAssertEqual(manual.status, 0, manual.everything)
+        let counted = try frameworks.checkObjectiveC(source, name: "pool-counted", counted: true)
+        XCTAssertEqual(counted.status, 1, counted.everything)
+        XCTAssertTrue(counted.errors.contains("'NSAutoreleasePool' is unavailable"), counted.errors)
+        let swift = try frameworks.typeCheck("import Foundation\n_ = NSAutoreleasePool()\n", name: "pool-swift")
+        XCTAssertEqual(swift.status, 1, swift.everything)
+        XCTAssertTrue(swift.errors.contains("'NSAutoreleasePool' is unavailable"), swift.errors)
+    }
+}
+
+// MARK: - The acceptance tests of M2
+
+final class RootClassAcceptanceTests: FrameworkTestCase {
+    /// Acceptance tests 1 and 2 of toolchain/acceptance pass with the modules: an `@objc` method
+    /// called through `#selector` and `perform`, and Swift and Objective-C calling each other.
+    func testAcceptanceTestsOneAndTwoPass() throws {
+        let frameworks = try frameworks()
+        var command = [repository.appendingPathComponent("toolchain/acceptance/run").path,
+                       "--toolchain", frameworks.built.appendingPathComponent("toolchain").path, "--target", frameworks.flags.triple]
+        command += frameworks.flags.swiftc_flags.map { "--swiftc-flag=" + $0 }
+        command += frameworks.flags.clang_flags.map { "--clang-flag=" + $0 }
+        command += frameworks.flags.link_flags.map { "--link-flag=" + $0 }
+        let ended = try execute(command, seconds: 1800)
+        let lines = ended.output.split(separator: "\n").map(String.init)
+        XCTAssertEqual(lines.count, 5, ended.everything)
+        XCTAssertEqual(lines.first { $0.hasPrefix("1 ") }, "1 selector-perform: pass", ended.errors)
+        XCTAssertEqual(lines.first { $0.hasPrefix("2 ") }, "2 objc-interop: pass", ended.errors)
+    }
+}

@@ -1,0 +1,252 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Builds Nashi's modules over the Objective-C runtime for the Nashi target.
+
+    Sources/ObjCRuntime/build-frameworks --out <dir> [--swiftc <swiftc>] [--timeout <seconds>]
+
+The package (Package.swift) is still built with the official toolchain, which has no
+Objective-C interop, so these modules are built here, with Nashi's compilers, until the package
+is. <swiftc> is the swiftc of Nashi's toolchain, with the clang of the target beside it; without
+--swiftc both are those toolchain/build kept of its last job that ended with status 0
+(toolchain/README.md, "While a job runs"). The triple is the machine's, <arch>-nashi-linux-gnu.
+
+<dir> is created, or emptied of what an earlier run made, and afterwards holds
+
+    include/objc/            the headers of Sources/ObjCRuntime/include/objc
+    include/Foundation/      the headers of every Sources/Foundation/<part>/include/Foundation, and
+                             Foundation.h, written here: it includes each of them
+    include/module.modulemap the module maps of the two (the *.modulemap files beside the headers)
+    include/<Module>.swiftmodule   NashiRuntime, ObjectiveC, Foundation
+    lib/libNashiRuntime.so   Sources/NashiRuntime
+    lib/libswiftObjectiveC.so      the Swift half of ObjectiveC (Sources/ObjCRuntime/*.swift); the
+                             Objective-C half is the runtime library of the toolchain, libobjc
+    lib/libFoundation.so     Sources/Foundation/<part>/*.m, compiled without automatic reference
+                             counting, the assembly of the machine (*-arm64.S on aarch64), and
+                             Sources/Foundation/<part>/*.swift
+    toolchain/usr            a link to the directory of the toolchain, the layout
+                             toolchain/acceptance/run takes with --toolchain
+    flags.json               {"version": 1, "triple", "swiftc", "clang", "swiftc_flags",
+                             "clang_flags", "link_flags"}: what a client passes to compile against
+                             the modules and to link and run with them
+
+A Swift client says `import Foundation` or `import ObjectiveC` and is compiled with swiftc_flags
+and linked with link_flags; an Objective-C client includes <Foundation/Foundation.h> or
+<objc/...> and is compiled with clang_flags, which name the headers as system headers: they
+declare the dispatch functions otherwise than the compiler knows them, as the documentation
+does. The libraries are linked by name through the modules; link_flags name their directory,
+also as the run path.
+
+Exit status: 0; 1 when a compiler failed or a source is not what is expected (the diagnostic is
+on standard error); 2 for a wrong command line; 3 when there is no toolchain to build with.
+"""
+import argparse
+import importlib.machinery
+import importlib.util
+import json
+import os
+import platform
+import shutil
+import stat
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SOURCES = os.path.dirname(HERE)
+ROOT = os.path.dirname(SOURCES)
+FAILED, USAGE, NO_TOOLCHAIN = 1, 2, 3
+MADE = ("include", "lib", "obj", "toolchain", "flags.json")
+MARKER = ".nashi-frameworks"
+ASSEMBLY_NAMES = {"aarch64": "arm64"}
+
+
+class Failed(Exception):
+    pass
+
+
+class NoToolchain(Exception):
+    pass
+
+
+def kept_swiftc():
+    """The swiftc toolchain/build kept of its last good job, with the library of the target."""
+    path = os.path.join(ROOT, "toolchain", "build")
+    loader = importlib.machinery.SourceFileLoader("nashi_toolchain_build", path)
+    spec = importlib.util.spec_from_loader(loader.name, loader)
+    tool = importlib.util.module_from_spec(spec)
+    sys.dont_write_bytecode = True
+    try:
+        loader.exec_module(tool)
+    except OSError as error:
+        raise NoToolchain("cannot read %s: %s" % (path, error.strerror))
+    build = os.path.join(tool.toolchain_dir(), "build")
+    try:
+        swiftc, _ = tool.good_stdlib(build)
+        tool.good_clang(build)
+    except tool.Failed as error:
+        raise NoToolchain("%s; run toolchain/build to its exit line with status 0 (toolchain/README.md)" % error)
+    return swiftc
+
+
+def run(command, timeout):
+    try:
+        done = subprocess.run(command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        raise Failed("%s\ndid not end within %d seconds" % (" ".join(command), timeout))
+    except OSError as error:
+        raise Failed("%s\ncould not be run: %s" % (" ".join(command), error.strerror))
+    said = done.stdout.decode("utf-8", "replace")
+    if done.returncode != 0:
+        raise Failed("%s\n%sexit status %d" % (" ".join(command), said, done.returncode))
+    if said.strip():
+        raise Failed("%s\n%sthe compiler said something; the modules must build without a word" % (" ".join(command), said))
+
+
+def regular_files(directory, suffix):
+    """The files of `directory` that end with `suffix`, sorted. Anything of that name that is not
+    a regular file (a link, a directory) is an error: it would be built or left out unseen."""
+    found = []
+    for name in sorted(os.listdir(directory)):
+        if not name.endswith(suffix) or name.startswith("."):
+            continue
+        path = os.path.join(directory, name)
+        if not stat.S_ISREG(os.lstat(path).st_mode):
+            raise Failed("%s is not a regular file" % path)
+        found.append(path)
+    return found
+
+
+def parts(framework):
+    """The directories of a framework's parts that hold sources (Sources/Foundation/<part>)."""
+    top = os.path.join(SOURCES, framework)
+    return [os.path.join(top, name) for name in sorted(os.listdir(top))
+            if stat.S_ISDIR(os.lstat(os.path.join(top, name)).st_mode) and not name.startswith(".")]
+
+
+def empty(out):
+    """Make `out` an empty directory of this tool's: one that does not exist yet, is empty, or
+    carries the marker of an earlier run, of which everything this tool makes is removed."""
+    if os.path.lexists(out):
+        if not stat.S_ISDIR(os.lstat(out).st_mode):
+            raise Failed("%s is not a directory" % out)
+        if os.listdir(out) and not os.path.lexists(os.path.join(out, MARKER)):
+            raise Failed("%s holds something this tool did not make; name an empty directory" % out)
+        for name in MADE:
+            path = os.path.join(out, name)
+            if os.path.islink(path) or os.path.isfile(path):
+                os.remove(path)
+            elif os.path.isdir(path):
+                shutil.rmtree(path)
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, MARKER), "w") as f:
+        f.write("made by Sources/ObjCRuntime/build-frameworks\n")
+
+
+def stage_headers(include):
+    """Put the headers and module maps together; the Objective-C sources of Foundation by part."""
+    maps = []
+    objc = os.path.join(include, "objc")
+    os.makedirs(objc)
+    runtime_include = os.path.join(HERE, "include")
+    for header in regular_files(os.path.join(runtime_include, "objc"), ".h"):
+        shutil.copyfile(header, os.path.join(objc, os.path.basename(header)))
+    maps += regular_files(runtime_include, ".modulemap")
+    foundation = os.path.join(include, "Foundation")
+    os.makedirs(foundation)
+    names = {}
+    for part in parts("Foundation"):
+        part_include = os.path.join(part, "include")
+        if not os.path.isdir(part_include):
+            continue
+        maps += regular_files(part_include, ".modulemap")
+        headers = os.path.join(part_include, "Foundation")
+        for header in regular_files(headers, ".h") if os.path.isdir(headers) else []:
+            name = os.path.basename(header)
+            if name == "Foundation.h" or name in names:
+                raise Failed("%s: %s" % (header, "Foundation.h is written by this tool" if name == "Foundation.h" else "also %s" % names[name]))
+            names[name] = header
+            shutil.copyfile(header, os.path.join(foundation, name))
+    with open(os.path.join(foundation, "Foundation.h"), "w") as f:
+        f.write("// SPDX-License-Identifier: Apache-2.0\n// Every header of Foundation. Written by Sources/ObjCRuntime/build-frameworks.\n\n")
+        f.write("#ifndef _FOUNDATION_FOUNDATION_H_\n#define _FOUNDATION_FOUNDATION_H_\n\n")
+        f.write("".join("#include <Foundation/%s>\n" % name for name in sorted(names)))
+        f.write("\n#endif\n")
+    if not names:
+        raise Failed("no header of Foundation was found below %s" % os.path.join(SOURCES, "Foundation"))
+    with open(os.path.join(include, "module.modulemap"), "w") as out:
+        for path in maps:
+            with open(path) as f:
+                out.write(f.read().rstrip("\n") + "\n\n")
+
+
+def build(out, swiftc, timeout):
+    machine = platform.machine()
+    triple = "%s-nashi-linux-gnu" % machine
+    clang = os.path.join(os.path.dirname(swiftc), "clang")
+    for tool in (swiftc, clang):
+        if not (os.path.isfile(tool) and os.access(tool, os.X_OK)):
+            raise NoToolchain("%s is not an executable file" % tool)
+    empty(out)
+    include, lib, objects = (os.path.join(out, name) for name in ("include", "lib", "obj"))
+    os.makedirs(lib)
+    os.makedirs(objects)
+    stage_headers(include)
+
+    # A module that others compile against at any deployment version is built with library
+    # evolution, as the standard library of the target is (toolchain/README.md).
+    def swift_library(module, library, sources, extra):
+        run([swiftc, "-target", triple, "-module-name", module, "-parse-as-library", "-O", "-enable-library-evolution",
+             "-emit-module", "-emit-module-path", os.path.join(include, module + ".swiftmodule"),
+             "-emit-library", "-module-link-name", library, "-I", include, "-L", lib,
+             "-Xlinker", "-rpath", "-Xlinker", "$ORIGIN", "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % library,
+             "-Xlinker", "--no-undefined", *extra, *sources, "-o", os.path.join(lib, "lib%s.so" % library)], timeout)
+
+    swift_library("NashiRuntime", "NashiRuntime", regular_files(os.path.join(SOURCES, "NashiRuntime"), ".swift"), [])
+    swift_library("ObjectiveC", "swiftObjectiveC", regular_files(HERE, ".swift"), ["-import-underlying-module"])
+
+    foundation_swift, foundation_objects = [], []
+    for part in parts("Foundation"):
+        foundation_swift += regular_files(part, ".swift")
+        # Assembly is written per architecture, in files named <what>-<architecture>.S.
+        assembly = [source for source in regular_files(part, ".S") if source.endswith("-%s.S" % ASSEMBLY_NAMES.get(machine, machine))]
+        for source in regular_files(part, ".m") + assembly:
+            target = os.path.join(objects, "Foundation-%s-%s.o" % (os.path.basename(part), os.path.basename(source)))
+            run([clang, "-target", triple, "-fPIC", "-O2", "-fno-objc-arc", "-fblocks", "-fvisibility=hidden", "-Wall", "-Werror",
+                 "-isystem", include, "-c", source, "-o", target], timeout)
+            foundation_objects.append(target)
+    swift_library("Foundation", "Foundation", foundation_swift + foundation_objects, ["-import-underlying-module"])
+
+    os.makedirs(os.path.join(out, "toolchain"))
+    os.symlink(os.path.dirname(os.path.dirname(swiftc)), os.path.join(out, "toolchain", "usr"))
+    flags = {"version": 1, "triple": triple, "swiftc": swiftc, "clang": clang,
+             "swiftc_flags": ["-I", include], "clang_flags": ["-isystem", include],
+             "link_flags": ["-L", lib, "-Xlinker", "-rpath", "-Xlinker", lib]}
+    with open(os.path.join(out, "flags.json"), "w") as f:
+        json.dump(flags, f, indent=1)
+        f.write("\n")
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="build-frameworks", description="Build Nashi's modules over the Objective-C runtime for the Nashi target.")
+    parser.add_argument("--out", required=True, help="the directory to build into")
+    parser.add_argument("--swiftc", help="the swiftc of Nashi's toolchain (default: the one toolchain/build kept)")
+    parser.add_argument("--timeout", type=int, default=900, help="seconds each compiler may take")
+    args = parser.parse_args()
+    if args.timeout < 1:
+        parser.error("--timeout must be at least 1")
+    try:
+        swiftc = os.path.abspath(args.swiftc) if args.swiftc else kept_swiftc()
+        build(os.path.abspath(args.out), swiftc, args.timeout)
+    except NoToolchain as error:
+        print("build-frameworks: %s" % error, file=sys.stderr)
+        return NO_TOOLCHAIN
+    except Failed as error:
+        print("build-frameworks: %s" % error, file=sys.stderr)
+        return FAILED
+    except OSError as error:
+        print("build-frameworks: %s: %s" % (error.filename or "a file", error.strerror), file=sys.stderr)
+        return FAILED
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

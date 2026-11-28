@@ -29,6 +29,11 @@ let package = Package(
         .testTarget(name: "NashiRuntimeTests", dependencies: ["NashiRuntime"]),
         // The framework modules, each named as Apple's is (PROMPT.md §6.1).
         .target(name: "Combine", dependencies: ["NashiRuntime"]),
+        // ObjectiveC (Sources/ObjCRuntime) and Foundation (Sources/Foundation) need Objective-C interop,
+        // which the official toolchain that builds this package does not have: Sources/ObjCRuntime/build-frameworks
+        // builds them for the Nashi target with Nashi's compilers. The package holds their tests, which run that
+        // build and the programs below each part's Tests/Programs against it.
+        .testTarget(name: "ObjCFrameworkTests", path: "Sources/ObjCRuntime/Tests", exclude: ["Programs"]),
         .target(name: "ProbeKit", path: "conformance/ProbeKit/Sources"),
         .testTarget(name: "ProbeKitTests", dependencies: ["ProbeKit"], path: "conformance/ProbeKit/Tests"),
         .target(name: "OracleHostCore", dependencies: ["ProbeKit"], path: "oracle/OracleHost/Sources/Core"),

@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: Apache-2.0
+// The headers of Foundation as the module of that name. <Foundation/Foundation.h> is made when
+// the headers are put together: it includes every header of the directory.
+module Foundation [system] {
+  umbrella header "Foundation/Foundation.h"
+  export *
+  module * {
+    export *
+  }
+}
