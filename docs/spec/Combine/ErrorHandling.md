@@ -8,9 +8,8 @@ they return (`Publishers.Catch`, `Publishers.TryCatch`, `Publishers.Retry`,
 the cited page; nothing is quoted. "Unspecified" marks what the pages do not say; each such item
 states the inputs that make the open answers differ and the value that tells them apart.
 
-The oracle run of 2026-11-28 wrote the goldens of this area. The answers its goldens give to the
-Unspecified items, which the implementation follows, are under "Answers of the oracle run"; the
-calls that ended the process are under "Ended the process".
+The oracle run of 2026-11-28 wrote the goldens of this area. The memo states no answer to an
+Unspecified item, except what "Ended the process" records of the calls that ended the process.
 
 ## Sources
 
@@ -231,8 +230,7 @@ What the pages state and a probe can record directly:
   `#line` on one source line, the two are equal (record the comparison, a boolean). `file` of the
   result of `assertNoFailure()` compared, as text, with a `StaticString` that the probe initializes
   from `#file` in the same file: equal (record the comparison only; never the text, which may be
-  an absolute path). The simulator contradicts this reading: the two are not equal, and `file`
-  is not empty (`assert_file_default`).
+  an absolute path).
 - `upstream` of each of the four results has the type of the receiver; with an `Equatable`
   receiver a probe can record whether it is equal to the receiver. The pages say what the
   property is, and that the operator stores the receiver itself there is the reading taken (C1,
@@ -706,142 +704,6 @@ behavior"). "Also through the initializer" means
   it is recorded only for a `file` the probe gave as a literal).
 - A16. What is released, and when: the questions of C28, after `.finished` and after `cancel()`.
 
-## Answers of the oracle run
-
-Source: the goldens of the oracle run of 2026-11-28. Each line gives the answer and, in
-parentheses, a public probe whose golden shows it; "Public probes of each item" lists the rest.
-
-`catch` and `tryCatch` (the two agree wherever both were probed, T2 and T6 included):
-- C1, T1: `upstream` is the receiver and `handler` the closure given; making the publisher calls
-  and subscribes to nothing (`Catch_upstream_operator`, `catch_make_subscribes_nothing`).
-- C2, T2: the operator subscribes to the upstream at once; the subscriber gets its subscription
-  inside the upstream's handover, and nothing is requested of its own accord
-  (`catch_first_calls`, `catch_first_calls_late`).
-- C3, C19, T2, T12: every request reaches the current publisher's subscription as it is, inside
-  the call (`catch_requests`, `catch_request_after_switch`); `request(.none)` ended the process
-  ("Ended the process" 1).
-- C4, T2: the demand the subscriber hands back for an element is handed back to the publisher
-  that sent it, and counted (`catch_returned_demand`, `catch_replacement_values`).
-- C5: each element is delivered inside the sender's `receive(_:)` (`catch_element_delivery`).
-- C6, T3: at the failure the closure is called inside the upstream's `receive(completion:)`, and
-  the replacement is subscribed to before that call returns; the upstream's subscription gets no
-  `cancel()`, and the subscriber receives no new subscription (`catch_failure_order`,
-  `catch_subscription_at_switch`).
-- C7, T6: when the replacement hands over its subscription, it is asked for the demand not yet
-  met: none when nothing is left, `.max(2)` after one of three, `.unlimited` after unlimited
-  (`catch_replacement_demand_partial`, `catch_replacement_demand_used_up`).
-- C8, T8: an element of the replacement at zero demand is delivered, and the count stays at zero
-  (`catch_replacement_beyond_demand`); one of the upstream ended the process ("Ended the
-  process" 2).
-- C9, C10, T7: the replacement's elements, `.finished`, and failure (of either failure type)
-  reach the subscriber as sent (`catch_replacement_values`, `catch_replacement_failure_other_type`).
-- C11, T9: `Just`, a sequence, `Empty`, and `Fail` as replacements deliver inside their
-  subscription, within the demand left (`catch_replacement_just`,
-  `catch_replacement_sequence_partial`).
-- C12: a request between the failure and the replacement's subscription is added to the demand
-  and asked of the replacement at its handover (`catch_request_before_replacement_subscription`).
-- C13: a failure before any element, or with nothing requested, still switches; nothing is asked
-  of the replacement when nothing is left (`catch_failure_without_demand`).
-- C14, T10: after the switch (or after the closure threw) an element of the upstream is still
-  delivered, and its `.finished` (or a failure after a throw) is ignored
-  (`catch_upstream_value_after_failure`, `try_catch_upstream_second_failure_after_throw`); a
-  second failure after a replacement ended the process ("Ended the process" 4).
-- C15, C16, T11: `cancel()` reaches the current subscription once; afterwards requests and a
-  second `cancel()` reach nothing and completions are ignored, but elements are still delivered
-  (`catch_cancel`, `catch_value_after_cancel`, `catch_replacement_value_after_cancel`).
-- C17: `cancel()` between the failure and the replacement's handover does nothing: the
-  replacement's subscription is then taken and asked for the demand left, and its elements are
-  delivered (`catch_cancel_before_replacement_subscription`).
-- C18: after the end, `cancel()` and requests reach nothing (`catch_cancel_after_replacement_finished`).
-- C20, T13: a completion of the upstream or of the replacement before its subscription is
-  ignored; an element of the replacement before its subscription is delivered
-  (`catch_failure_before_subscription`, `catch_replacement_value_before_subscription`).
-- C21, T13: a second subscription from the upstream or the replacement is cancelled inside its
-  handover (`catch_second_upstream_subscription`, `catch_second_replacement_subscription`).
-- C22: calls from inside `receive(_:)` are passed on at once; a `cancel()` from inside makes the
-  later failure ignored (`catch_request_inside_receive`, `catch_cancel_inside_receive_then_failure`).
-- C23, T14: each subscriber has its own state and closure call (`catch_two_subscribers`).
-- C24: a closure may return the upstream itself, which is subscribed to again; chains act per
-  operator (`catch_replacement_returns_upstream`, `catch_chain`).
-- C26, T16: the subscriber receives one object of the operator, not the upstream's, and keeps it
-  across the switch; its description and playground description are `Catch` (`TryCatch`), and
-  its mirror has the children `downstream` and `demand` (`catch_subscription_description`).
-- C27: what the upstream and the replacement are subscribed with is not a `Subscription`, has the
-  identifier of the subscription the subscriber received, and shows the same texts and mirror
-  (`catch_upstream_subscriber`, `catch_replacement_subscriber`).
-- C28: the subscriber stays alive after the end and after `cancel()` (`catch_release_after_cancel`).
-- T4, T5: a throw delivers the thrown error as the failure inside the upstream's
-  `receive(completion:)`, also with nothing requested; nothing is subscribed to
-  (`try_catch_throw_order`, `try_catch_rethrow`).
-
-`retry`:
-- R1, R14: `retry(n)` subscribes `n + 1` times for an upstream that always fails, and the failure
-  of the last attempt reaches the subscriber (`retry_count_3`, `retry_count_init_zero`).
-- R2: `upstream` is the receiver (`Retry_upstream`).
-- R3, R5: an attempt that delivered elements uses up a retry like any other; the elements of all
-  attempts are delivered as sent (`retry_attempt_with_elements`, `retry_elements_of_attempts`).
-- R4: `.finished` ends it and nothing is subscribed again (`retry_finished`).
-- R6, R28: the subscriber receives one object of the operator at the first handover and keeps it
-  over the attempts; its texts are `Retry` and its mirror has no children
-  (`retry_subscription_over_attempts`, `retry_subscription_description`).
-- R7, R19: requests, `request(.none)` included, reach the current attempt as they are; the demand
-  the subscriber hands back for an element is requested of the current attempt, and the attempt
-  is handed back `.none` (`retry_returned_demand`, `retry_request_none`).
-- R8: an element beyond the demand ended the process ("Ended the process" 2).
-- R9: at a failure with retries left the upstream is subscribed to again inside the failed
-  attempt's `receive(completion:)`, with no `cancel()` of that attempt (`retry_failure_order`).
-- R10, R11: the next attempt is asked at its handover for the demand not yet met, requests made
-  before it included (`retry_next_demand_partial`, `retry_request_before_next_subscription`).
-- R12, R13: `nil` and a negative count both subscribe again after every failure; `retries` of
-  `retry(-1)` reads back as `Optional(-1)` (`retry_unlimited_nil`, `retry_negative_behavior`).
-- R15: the last failure is delivered inside the last attempt's `receive(completion:)`, also with
-  nothing requested, and that attempt gets no `cancel()` (`retry_last_failure_without_demand`).
-- R16, R17, R18: `cancel()` reaches the current attempt once; after it, and after the end,
-  requests, elements, and completions reach nothing, and a subscription handed over later is
-  cancelled (`retry_cancel_second_attempt`, `retry_cancel_before_next_subscription`).
-- R20: before an attempt hands over, its `.finished` reaches the subscriber (even one that has no
-  subscription yet), its failure subscribes again, and an element of a later attempt is
-  delivered (`retry_finish_before_subscription`, `retry_second_attempt_value_before_subscription`).
-- R21: a second subscription is cancelled; an earlier attempt that sends after a later one began
-  is treated as the current one: its element is delivered, its `.finished` ends the stream, and
-  its failure subscribes again (`retry_failed_attempt_finish`, `retry_failed_attempt_second_failure`).
-- R22: calls from inside are passed on at once (`retry_request_inside_receive`).
-- R23 to R26: the interactions behave as the rules above give (`retry_try_map_limited`,
-  `retry_subject`, `retry_two_subscribers`, `retry_over_catch`).
-- R27: `retry(n)` equals `Publishers.Retry(upstream:retries: n)`, and `Int.max` is not `nil`
-  (`retry_equal_extra`).
-- R29: every attempt is subscribed with that same object, which is a `Subscription`
-  (`retry_upstream_subscribers_per_attempt`).
-- R30: the subscriber is let go after `.finished`, after the last failure, and after `cancel()`
-  (`retry_release_after_cancel`).
-
-`assertNoFailure`:
-- A1: the four properties hold what was given, unchanged (`AssertNoFailure_init_values`,
-  `AssertNoFailure_prefix_unusual`).
-- A2: the default `line` is the line of the method name (`assert_line_multiline`).
-- A3 to A11: the subscriber receives the upstream's own subscription, and every request,
-  `cancel()`, element, demand handed back, and `.finished` passes through unchanged in every
-  state, before a subscription, after `cancel()`, after `.finished`, and for a second
-  subscription included (`assert_subscription_identity`, `assert_second_upstream_subscription`,
-  `assert_second_finish`).
-- A12: a failure after `cancel()` or `.finished` ended the process ("Ended the process" 5).
-- A13, A14: upstreams that cannot fail and the chains pass everything through (`assert_just_sink`,
-  `assert_after_retry`).
-- A15: what the upstream is subscribed with is not a `Subscription`, has its own identifier, has
-  the texts `AssertNoFailure`, and its mirror has the children `file`, `line`, `prefix`
-  (`assert_upstream_subscriber`).
-- A16: the subscriber stays alive after `.finished` and after `cancel()` (`assert_release_after_cancel`).
-- The default `file` of `assertNoFailure()` is not equal to `#file` of the calling file while
-  not empty (`assert_file_default`): the simulator's default is not the probe's `#file` text.
-
-A golden that rests on a type of another area: `Just(1).retry(1) == Just(1).retry(2)` is `true`
-(`Retry_equal_documented`), because `Just` has a `retry(_:)` of its own that returns a `Just`
-(R13), so that comparison is of two `Just` values. Nashi declares no `Just.retry(_:)` yet (it has
-no entry in `api-docs`), so on Linux the call resolves to `Publisher.retry(_:)` and this record
-fails until the area of `Just` adds it. `==` of `Publishers.Retry` itself does compare `retries`:
-`nil` and `0` made with the initializer are not equal (`Retry_equal_documented`), nor are
-`Int.max` and `nil` (`retry_equal_extra`).
-
 ## Ended the process
 
 Source: the oracle run of 2026-11-28 (cycle 30) of this area. Each public probe named below ended
@@ -997,23 +859,6 @@ What the items above leave out, with the inputs that would settle each (RULEBOOK
   subscriber kept.
 - More than two replacements in a chain and more than three attempts of a retry with elements in
   each. Inputs: C24 with four `catch` in a row; R5 with `retry(5)`.
-
-Choices the implementation makes where no golden decides (RULEBOOK R62), each with the inputs
-that would settle it:
-- The default `file` of `assertNoFailure()` is declared as `#filePath`, the full path of the
-  calling file, since the simulator's default is not the `#file` text of a Swift 6 probe
-  (`assert_file_default`). Inputs: compare the default with `#filePath` and with `#fileID` of the
-  same file, recording only the booleans.
-- The trap of "Ended the process" 4 is taken for every failure of the upstream after the closure
-  returned a replacement, also after `cancel()` or after the replacement ended. Inputs: the probe
-  of C14 with a second failure after `cancel()`, and after the replacement's `.finished`.
-- `retry` has one subscriber for all attempts and cannot tell which attempt sent an element, so
-  the trap of "Ended the process" 2 is taken for an element at zero demand while any attempt's
-  subscription is held, also one from an earlier attempt (R21). Inputs: R21 with `up#1` sending
-  an element after `up#2` handed over a subscription that was asked for nothing.
-- A negative count never runs out and is not decremented, so no count wraps; `nil` likewise.
-- The message of the fatal error of `assertNoFailure` is `prefix` followed by the failure as
-  `String(describing:)` gives it, raised with `file` and `line`.
 
 ## Public probes of each item
 
