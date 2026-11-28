@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/compile_Publisher_switch_to_latest_inner_never",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "940a78e90c01eaa5f7bfce6d43d96e783965022af6cf4d5e7edfb4837f47fd33"
+}

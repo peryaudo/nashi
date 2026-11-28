@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/flat_map_sequences_max1_sink",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value 11", "sink value 12", "sink value 21", "sink value 22", "sink value 31", "sink value 32", "sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76c828c7204457aa538fc79b1a580a2dbe380904a9f6fd700b856cec3fc13c1b"
+}

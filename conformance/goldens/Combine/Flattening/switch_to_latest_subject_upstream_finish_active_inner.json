@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_subject_upstream_finish_active_inner",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["-- upstream finished", "sink value 11", "-- inner sent 11", "sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8297b873e58bafd8b5470d04e70b729fed62d05567ea82a3fd4db2d0166091c"
+}

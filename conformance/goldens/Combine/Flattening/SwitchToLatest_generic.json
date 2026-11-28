@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/SwitchToLatest_generic",
+  "records": [
+    {
+      "key": "collected",
+      "kind": "value",
+      "value": ["[5, 6]"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ba9052ccddb7ae78adaf75d12deaf3c5d8e6707acf4b1055b1967dea6ea265b"
+}

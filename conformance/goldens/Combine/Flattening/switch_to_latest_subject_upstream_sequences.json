@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_subject_upstream_sequences",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value 11", "sink value 12", "-- sent the first", "sink value 21", "sink value 22", "sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d09b6522cfe5982488e488e40a41f957534686a652d4aad6beca7aef70598567"
+}

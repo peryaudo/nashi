@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_switch_cancels",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request unlimited", "up sends in1", "in1 subscribed", "in1 handed over", "in1 request unlimited", "up got back max 0", "up sends in2", "in1 cancel", "in2 subscribed", "in2 handed over", "in2 request unlimited", "up got back max 0", "in2 sends 21", "subscriber value 21", "in2 got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e14194f000a2c5ec540c3ce97c565128e21adcf47a7d06b09828258c64782da5"
+}

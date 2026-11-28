@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Flattening/flat_map_cancel",
+  "records": [
+    {
+      "key": "a second cancel and a request",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request unlimited", "up sends 1", "transform 1", "in1 subscribed", "in1 handed over", "in1 request unlimited", "up got back max 0", "-- one active", "subscriber cancels", "in1 cancel", "up cancel", "-- cancelled", "subscriber cancels", "subscriber requests max 1"]
+    },
+    {
+      "key": "then an element of the upstream",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request unlimited", "up sends 1", "transform 1", "in1 subscribed", "in1 handed over", "in1 request unlimited", "up got back max 0", "-- one active", "subscriber cancels", "in1 cancel", "up cancel", "-- cancelled", "up sends 2", "up got back max 0"]
+    },
+    {
+      "key": "then an element of in1",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request unlimited", "up sends 1", "transform 1", "in1 subscribed", "in1 handed over", "in1 request unlimited", "up got back max 0", "-- one active", "subscriber cancels", "in1 cancel", "up cancel", "-- cancelled", "in1 sends 11", "subscriber value 11", "in1 got back max 0"]
+    },
+    {
+      "key": "then in1 finishes",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request unlimited", "up sends 1", "transform 1", "in1 subscribed", "in1 handed over", "in1 request unlimited", "up got back max 0", "-- one active", "subscriber cancels", "in1 cancel", "up cancel", "-- cancelled", "in1 sends finished", "in1 end returned"]
+    },
+    {
+      "key": "then the upstream finishes",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request unlimited", "up sends 1", "transform 1", "in1 subscribed", "in1 handed over", "in1 request unlimited", "up got back max 0", "-- one active", "subscriber cancels", "in1 cancel", "up cancel", "-- cancelled", "up sends finished", "up end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50dfbca0e03b88dc129a0083108df9857a586d0e8a6d0b356cb362301ac89032"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Flattening/flat_map_subscription_identity",
+  "records": [
+    {
+      "key": "both received one",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identifiers differ",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56d42db75d0032cb2d14e1a73dfc88b28f86b33d0f97cff20aa68209cab5880e"
+}

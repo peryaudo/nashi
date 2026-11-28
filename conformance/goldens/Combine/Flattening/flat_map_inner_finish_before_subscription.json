@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/flat_map_inner_finish_before_subscription",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request unlimited", "up sends 1", "transform 1", "in1 subscribed", "up got back max 0", "in1 sends finished", "in1 end returned", "-- finished before handing over", "in1 handed over", "in1 request unlimited", "up sends finished", "up end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d8322d85ff111879485d7208ecbf09ed6430af6222686f6e260255e47e86d20"
+}

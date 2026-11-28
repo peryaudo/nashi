@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/flat_map_returned_demand_max1_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests max 1", "up subscribed", "up handed over", "up request unlimited", "up sends 101", "transform 101", "in1 subscribed", "in1 handed over", "in1 request max 1", "up got back max 0", "in1 sends 111", "subscriber value 111", "subscriber returns max 1", "in1 got back max 1", "in1 sends 112", "subscriber value 112", "in1 got back max 1", "in1 sends 113", "in1 got back max 0", "-- three sent", "subscriber requests max 2", "subscriber value 113", "in1 request max 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47c90018ca748850bf6d5be1bbd5b677a1eb9419d5dd0ee27a6cfcbf3d054bca"
+}

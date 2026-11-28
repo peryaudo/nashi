@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Flattening/SwitchToLatest_init_same_as_operator",
+  "records": [
+    {
+      "key": "operator",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests max 2", "up subscribed", "up handed over", "up request unlimited", "up sends in1", "in1 subscribed", "in1 handed over", "in1 request max 2", "up got back max 0", "in1 sends 11", "subscriber value 11", "in1 got back max 0", "up sends in2", "in1 cancel", "in2 subscribed", "in2 handed over", "in2 request max 1", "up got back max 0", "in2 sends 21", "subscriber value 21", "in2 got back max 0"]
+    },
+    {
+      "key": "same through the initializer",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c0bf41049a5aebe893fd1cc8e55f017ad719b80b820172b82e8da8a888a3e63"
+}

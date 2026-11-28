@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Flattening/flat_map_made_not_subscribed",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["-- made by the operator", "-- made by the initializer"]
+    },
+    {
+      "key": "inner publishers made",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a52e2276a6a19dafb1d02af28d79304a460ec2f6d8feb00968111fe085eb2387"
+}

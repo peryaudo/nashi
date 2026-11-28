@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Flattening/prop_FlatMap_maxPublishers_boundary",
+  "records": [
+    {
+      "key": "operator",
+      "kind": "value",
+      "value": "max 0"
+    },
+    {
+      "key": "initializer",
+      "kind": "value",
+      "value": "max 0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42ccc7011c3cba7dcd3463769b17a630a7dd991cfb5ad7a7a08781c8ef54323c"
+}

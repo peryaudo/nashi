@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Flattening/flat_map_inner_never_transform",
+  "records": [
+    {
+      "key": "transform wraps the closure's publisher",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upstream is the receiver",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c771268b32b0cde83ff5807a12a57379ea58e0968ad37dcafc776fd8e8541a14"
+}

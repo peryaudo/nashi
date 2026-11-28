@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/flat_map_cancel_pending_inner",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request unlimited", "up sends 1", "transform 1", "in1 subscribed", "up got back max 0", "-- in1 has not handed over", "subscriber cancels", "up cancel", "-- cancelled", "in1 handed over", "in1 request unlimited", "-- in1 handed over", "in1 sends 11", "subscriber value 11", "in1 got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87ada0af3e2789c9dc3bcc2f32332581f6988f75788a7817bcdff0a52b3afe43"
+}

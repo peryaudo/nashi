@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/prop_FlatMap_upstream_subscribed_directly",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value 4", "sink value 5", "sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a216e7edb32a1969e4d6ba6d4fe16b0518fdc33d823a56e2ed3d7a4add380cb"
+}

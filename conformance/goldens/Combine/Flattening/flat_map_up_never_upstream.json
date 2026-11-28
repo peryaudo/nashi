@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Flattening/flat_map_up_never_upstream",
+  "records": [
+    {
+      "key": "upstream of upstream is the receiver",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upstream compares with another Just",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06e32307b2453138fc3c2b6291ba65adad5aa4a7b0c36d86dfdddec4f4c4784b"
+}

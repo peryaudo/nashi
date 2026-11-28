@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Flattening/flat_map_upstream_got_back",
+  "records": [
+    {
+      "key": "no request",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "up subscribed", "up handed over", "up request unlimited", "up sends 1", "transform 1", "in1 subscribed", "in1 handed over", "in1 request max 1", "up got back max 0", "up sends 2", "transform 2", "in2 subscribed", "in2 handed over", "in2 request max 1", "up got back max 0"]
+    },
+    {
+      "key": "max 1",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests max 1", "up subscribed", "up handed over", "up request unlimited", "up sends 1", "transform 1", "in1 subscribed", "in1 handed over", "in1 request max 1", "up got back max 0", "up sends 2", "transform 2", "in2 subscribed", "in2 handed over", "in2 request max 1", "up got back max 0"]
+    },
+    {
+      "key": "unlimited",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request unlimited", "up sends 1", "transform 1", "in1 subscribed", "in1 handed over", "in1 request unlimited", "up got back max 0", "up sends 2", "transform 2", "in2 subscribed", "in2 handed over", "in2 request unlimited", "up got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a699fa243b100ed1824b98784b29bcb7c518980aa1dbca0878daece584ec00ab"
+}

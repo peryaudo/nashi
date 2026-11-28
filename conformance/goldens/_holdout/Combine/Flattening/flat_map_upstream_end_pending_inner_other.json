@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Flattening/flat_map_upstream_end_pending_inner_other",
+  "records": [
+    {
+      "key": "one inner publisher",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request unlimited", "up sends 101", "transform 101", "in2 subscribed", "in2 handed over", "in2 request unlimited", "up got back max 0", "up sends finished", "up end returned", "-- up finished", "in1 has no subscriber", "-- in1 handed over", "in1 sends 111", "in1 has no subscriber", "-- in1 sent 11", "in1 sends finished", "in1 has no subscriber", "-- in1 finished"]
+    },
+    {
+      "key": "with a second that handed over",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request unlimited", "up sends 101", "transform 101", "in2 subscribed", "in2 handed over", "in2 request unlimited", "up got back max 0", "up sends 102", "transform 102", "in2 subscribed", "in2#2 handed over", "in2#2 request unlimited", "up got back max 0", "up sends finished", "up end returned", "-- up finished", "in1 has no subscriber", "-- in1 handed over", "in1 sends 111", "in1 has no subscriber", "-- in1 sent 11", "in1 sends finished", "in1 has no subscriber", "-- in1 finished", "in2 sends finished", "in2 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcb20e215a92a6d344d6c02713d27105614ee32ab177e75582cdcc8a72f1f546"
+}

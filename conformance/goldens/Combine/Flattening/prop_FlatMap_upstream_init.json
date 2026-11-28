@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/prop_FlatMap_upstream_init",
+  "records": [
+    {
+      "key": "equal to the upstream given",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a43084a1db9faf96a57d4083fe1256ff71c2b6e9b8b0cc7a22d6b2c75c3aacd"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_upstream_property",
+  "records": [
+    {
+      "key": "upstream is the receiver",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upstream compares with another",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14d5a415372ca1c6ac48bc94ad58d97f6c0e890238d67cd22b85992951e90cb1"
+}

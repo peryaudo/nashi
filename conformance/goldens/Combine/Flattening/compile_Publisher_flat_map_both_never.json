@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/compile_Publisher_flat_map_both_never",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02a77ce9dd1d7755f784a4480511affc79ad16c953454fdf56c1d3363c3f19e6"
+}

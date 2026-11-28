@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/compile_type_SwitchToLatest",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7fa2f218673d3f3325a64ea04abc922a0a306a75cc6966a1ae1b43e9e77786f"
+}

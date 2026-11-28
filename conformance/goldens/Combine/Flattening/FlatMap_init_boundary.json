@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/FlatMap_init_boundary",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request max 1", "up sends 1", "transform 1", "in1 subscribed", "in1 handed over", "in1 request unlimited", "up got back max 0", "up sends 2", "transform 2", "in2 subscribed", "in2 handed over", "in2 request unlimited", "up got back max 0", "-- two sent", "in1 sends finished", "up request max 1", "in1 end returned", "in2 sends 21", "subscriber value 21", "in2 got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39fc04a6824e6a46e5571cb69bf8b964c246b9218c646cabd1b2e4ea7edf1498"
+}

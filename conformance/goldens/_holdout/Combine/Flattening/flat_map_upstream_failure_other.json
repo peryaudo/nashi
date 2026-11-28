@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/flat_map_upstream_failure_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request unlimited", "up sends 101", "transform 101", "in1 subscribed", "in1 handed over", "in1 request unlimited", "up got back max 0", "-- one active", "up sends failure bang", "in1 cancel", "subscriber failure bang", "up end returned", "-- up failed", "in1 sends 111", "subscriber value 111", "in1 got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "daa2b91d5937d63797fd0e77d55e210e2fa5d8ff2e0116d0c5c2aeba64b91ea7"
+}

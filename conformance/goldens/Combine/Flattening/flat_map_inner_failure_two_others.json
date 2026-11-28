@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Flattening/flat_map_inner_failure_two_others",
+  "records": [
+    {
+      "key": "subscriber",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "-- three active", "subscriber failure boom", "-- in2 failed", "subscriber value 12", "subscriber value 31"]
+    },
+    {
+      "key": "up",
+      "kind": "value",
+      "value": ["up subscribed @2", "up handed over @2", "up request unlimited @2", "up sends 1 @2", "transform 1 @2", "up got back max 0 @2", "up sends 2 @2", "transform 2 @2", "up got back max 0 @2", "up sends 3 @2", "transform 3 @2", "up got back max 0 @2", "up sends 4 @7", "up got back max 0 @7"]
+    },
+    {
+      "key": "in1",
+      "kind": "value",
+      "value": ["in1 subscribed @2", "in1 handed over @2", "in1 request unlimited @2", "in1 cancel @3", "in1 sends 12 @5", "in1 got back max 0 @6"]
+    },
+    {
+      "key": "in2",
+      "kind": "value",
+      "value": ["in2 subscribed @2", "in2 handed over @2", "in2 request unlimited @2", "in2 sends failure boom @3", "in2 end returned @4"]
+    },
+    {
+      "key": "in3",
+      "kind": "value",
+      "value": ["in3 subscribed @2", "in3 handed over @2", "in3 request unlimited @2", "in3 cancel @3", "in3 sends 31 @6", "in3 got back max 0 @7"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ca7822cd1ba3ede1a67e65a6e2e80ba25cf4f313ff7fe1f0ac764a3d677ebf3"
+}

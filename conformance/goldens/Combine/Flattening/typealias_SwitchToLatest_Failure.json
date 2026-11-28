@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Flattening/typealias_SwitchToLatest_Failure",
+  "records": [
+    {
+      "key": "Failure is Oops",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Failure is Never",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a78dea8fe50c3a24111ca61a42eab9f31b35b5a0459a35c8dad544d62145f737"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_sequences_sink",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value 11", "sink value 12", "sink value 21", "sink value 22", "sink value 31", "sink value 32", "sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8037c08eccb8fe081c5fed3b1622eb1c97c046fe6e68e19a5c29cd8f5e32b28a"
+}

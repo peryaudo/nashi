@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Flattening/flat_map_upstream_failure_two_active",
+  "records": [
+    {
+      "key": "subscriber",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "-- two active", "subscriber failure boom", "-- up failed", "subscriber value 11", "subscriber value 21"]
+    },
+    {
+      "key": "up",
+      "kind": "value",
+      "value": ["up subscribed @2", "up handed over @2", "up request unlimited @2", "up sends 1 @2", "transform 1 @2", "up got back max 0 @2", "up sends 2 @2", "transform 2 @2", "up got back max 0 @2", "up sends failure boom @3", "up end returned @4"]
+    },
+    {
+      "key": "in1",
+      "kind": "value",
+      "value": ["in1 subscribed @2", "in1 handed over @2", "in1 request unlimited @2", "in1 cancel @3", "in1 sends 11 @5", "in1 got back max 0 @6"]
+    },
+    {
+      "key": "in2",
+      "kind": "value",
+      "value": ["in2 subscribed @2", "in2 handed over @2", "in2 request unlimited @2", "in2 cancel @3", "in2 sends 21 @6", "in2 got back max 0 @7"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff5bffaa039a8084c8a751baea2ce7c5775767a54f947ca0be024f8270460710"
+}

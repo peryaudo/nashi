@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/flat_map_inner_failure_only",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request unlimited", "up sends 1", "transform 1", "in1 subscribed", "in1 handed over", "in1 request unlimited", "up got back max 0", "in1 sends 11", "subscriber value 11", "in1 got back max 0", "in1 sends failure boom", "subscriber failure boom", "in1 end returned", "-- in1 failed", "up sends 2", "up got back max 0", "up sends finished", "up end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11372a6f52f687c14cb75b0088fe5f463bf0359df234308fa24be76dfbfd921d"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Flattening/flat_map_finite_demand",
+  "records": [
+    {
+      "key": "subscriber",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests max 2", "subscriber value 11", "subscriber value 21", "-- three sent", "subscriber requests max 1", "subscriber value 12", "-- after a request of one"]
+    },
+    {
+      "key": "up",
+      "kind": "value",
+      "value": ["up subscribed @2", "up handed over @2", "up request unlimited @2", "up sends 1 @2", "transform 1 @2", "up got back max 0 @2", "up sends 2 @2", "transform 2 @2", "up got back max 0 @2"]
+    },
+    {
+      "key": "in1",
+      "kind": "value",
+      "value": ["in1 subscribed @2", "in1 handed over @2", "in1 request max 1 @2", "in1 sends 11 @2", "in1 got back max 1 @3", "in1 sends 12 @4", "in1 got back max 0 @4", "in1 request max 1 @7"]
+    },
+    {
+      "key": "in2",
+      "kind": "value",
+      "value": ["in2 subscribed @2", "in2 handed over @2", "in2 request max 1 @2", "in2 sends 21 @3", "in2 got back max 1 @4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ddaaf9207e3b01bc21575096358de827372fb1efb29862c16216f97fb553e9d"
+}

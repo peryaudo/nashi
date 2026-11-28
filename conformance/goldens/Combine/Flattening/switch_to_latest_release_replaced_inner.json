@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_release_replaced_inner",
+  "records": [
+    {
+      "key": "in1 alive while active",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "in1 alive after the switch",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request unlimited", "up sends in1", "in1 subscribed", "in1 handed over", "in1 request unlimited", "up got back max 0", "up sends in2", "in1 cancel", "in2 subscribed", "in2 handed over", "in2 request unlimited", "up got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53d8569d962e85fc07fc7de3ef02c7e95af05620ea971892dfd2293e88c97fe2"
+}

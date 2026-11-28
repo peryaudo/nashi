@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/flat_map_just_sink",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value 10", "sink value 20", "sink value 30", "sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3f154022ac74ca585a04eb5a845292e9651f384b61f08d1bc2e244761e448ec"
+}

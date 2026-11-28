@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/typealias_SwitchToLatest_Failure_completion",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["failure bang"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d921bb40bf43790384f39c4bd24ee3c3b2c9293529a76437495a158d81792034"
+}

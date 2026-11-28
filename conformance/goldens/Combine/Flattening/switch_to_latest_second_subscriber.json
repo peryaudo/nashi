@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_second_subscriber",
+  "records": [
+    {
+      "key": "sources",
+      "kind": "value",
+      "value": ["up subscribed", "up handed over", "up request unlimited", "up subscribed", "up#2 handed over", "up#2 request unlimited", "up sends in1", "in1 subscribed", "in1 handed over", "in1 request unlimited", "up got back max 0", "up sends in2", "in2 subscribed", "in2 handed over", "in2 request unlimited", "up got back max 0", "in1 sends 11", "in1 got back max 0", "in2 sends 21", "in2 got back max 0", "up sends finished", "up end returned", "in1 sends finished", "in1 end returned"]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["first gets subscription", "first requests unlimited", "first value 11", "first finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["second gets subscription", "second requests unlimited", "second value 21"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74c993aca36c5d3ac35591e3ea2aad4ff8326064335af8611f208c40c97cabab"
+}

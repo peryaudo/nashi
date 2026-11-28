@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Flattening/prop_FlatMap_transform_init",
+  "records": [
+    {
+      "key": "transform 0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "transform -2",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "221447ebf3d655435b4f242c7231bba3b459025173c9a6c3e027f0573119c665"
+}

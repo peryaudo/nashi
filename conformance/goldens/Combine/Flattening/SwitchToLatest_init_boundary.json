@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/SwitchToLatest_init_boundary",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "up subscribed", "up handed over", "up request unlimited", "-- attached", "up sends finished", "subscriber finished", "up end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e73f5bd724f2ce1c6a5fba1563a11d7eb68099bd882ac3d7f693aefdd681823c"
+}

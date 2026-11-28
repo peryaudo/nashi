@@ -1,0 +1,73 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_inner_subscriber",
+  "records": [
+    {
+      "key": "is a Subscription",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is a Cancellable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "same identifier as the subscriber's subscription",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "same identifier as the upstream's subscriber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "inner publishers see different identifiers",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner subscriber exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner subscriber is CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner subscriber text",
+      "kind": "value",
+      "value": "SwitchToLatest"
+    },
+    {
+      "key": "inner subscriber has custom mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner subscriber mirror labels",
+      "kind": "value",
+      "value": ["parentSubscription"]
+    },
+    {
+      "key": "inner subscriber mirror displayStyle",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "inner subscriber has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner subscriber playground text",
+      "kind": "value",
+      "value": "SwitchToLatest"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae2f37600d2ed4da10683e06dfc0d33f978ff81fbb84a418b28550122630c6c6"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_release_after_failure",
+  "records": [
+    {
+      "key": "alive while active",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alive after the failure",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87edc8ac56e6a6a5ee209c035a8a32db04be45b8c904023230b9aa2e30648406"
+}

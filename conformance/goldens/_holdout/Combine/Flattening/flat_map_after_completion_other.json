@@ -1,0 +1,128 @@
+{
+  "probe": "Combine/Flattening/flat_map_after_completion_other",
+  "records": [
+    {
+      "key": "upstream element: subscriber",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "subscriber value 111", "subscriber value 121", "subscriber finished", "-- finished"]
+    },
+    {
+      "key": "upstream element: up",
+      "kind": "value",
+      "value": ["up subscribed @2", "up handed over @2", "up request unlimited @2", "up sends 101 @2", "transform 101 @2", "up got back max 0 @2", "up sends 102 @2", "transform 102 @2", "up got back max 0 @2", "up sends finished @2", "up end returned @2", "up sends 103 @6", "up got back max 0 @6"]
+    },
+    {
+      "key": "upstream element: in1",
+      "kind": "value",
+      "value": ["in1 subscribed @2", "in1 handed over @2", "in1 request unlimited @2", "in1 sends 111 @2", "in1 got back max 0 @3", "in1 sends finished @3", "in1 end returned @3"]
+    },
+    {
+      "key": "upstream element: in2",
+      "kind": "value",
+      "value": ["in2 subscribed @2", "in2 handed over @2", "in2 request unlimited @2", "in2 sends 121 @3", "in2 got back max 0 @4", "in2 sends finished @4", "in2 end returned @5"]
+    },
+    {
+      "key": "inner element: subscriber",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "subscriber value 111", "subscriber value 121", "subscriber finished", "-- finished", "subscriber value 112"]
+    },
+    {
+      "key": "inner element: up",
+      "kind": "value",
+      "value": ["up subscribed @2", "up handed over @2", "up request unlimited @2", "up sends 101 @2", "transform 101 @2", "up got back max 0 @2", "up sends 102 @2", "transform 102 @2", "up got back max 0 @2", "up sends finished @2", "up end returned @2"]
+    },
+    {
+      "key": "inner element: in1",
+      "kind": "value",
+      "value": ["in1 subscribed @2", "in1 handed over @2", "in1 request unlimited @2", "in1 sends 111 @2", "in1 got back max 0 @3", "in1 sends finished @3", "in1 end returned @3", "in1 sends 112 @6", "in1 got back max 0 @7"]
+    },
+    {
+      "key": "inner element: in2",
+      "kind": "value",
+      "value": ["in2 subscribed @2", "in2 handed over @2", "in2 request unlimited @2", "in2 sends 121 @3", "in2 got back max 0 @4", "in2 sends finished @4", "in2 end returned @5"]
+    },
+    {
+      "key": "upstream end: subscriber",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "subscriber value 111", "subscriber value 121", "subscriber finished", "-- finished"]
+    },
+    {
+      "key": "upstream end: up",
+      "kind": "value",
+      "value": ["up subscribed @2", "up handed over @2", "up request unlimited @2", "up sends 101 @2", "transform 101 @2", "up got back max 0 @2", "up sends 102 @2", "transform 102 @2", "up got back max 0 @2", "up sends finished @2", "up end returned @2", "up sends finished @6", "up end returned @6"]
+    },
+    {
+      "key": "upstream end: in1",
+      "kind": "value",
+      "value": ["in1 subscribed @2", "in1 handed over @2", "in1 request unlimited @2", "in1 sends 111 @2", "in1 got back max 0 @3", "in1 sends finished @3", "in1 end returned @3"]
+    },
+    {
+      "key": "upstream end: in2",
+      "kind": "value",
+      "value": ["in2 subscribed @2", "in2 handed over @2", "in2 request unlimited @2", "in2 sends 121 @3", "in2 got back max 0 @4", "in2 sends finished @4", "in2 end returned @5"]
+    },
+    {
+      "key": "inner end: subscriber",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "subscriber value 111", "subscriber value 121", "subscriber finished", "-- finished"]
+    },
+    {
+      "key": "inner end: up",
+      "kind": "value",
+      "value": ["up subscribed @2", "up handed over @2", "up request unlimited @2", "up sends 101 @2", "transform 101 @2", "up got back max 0 @2", "up sends 102 @2", "transform 102 @2", "up got back max 0 @2", "up sends finished @2", "up end returned @2"]
+    },
+    {
+      "key": "inner end: in1",
+      "kind": "value",
+      "value": ["in1 subscribed @2", "in1 handed over @2", "in1 request unlimited @2", "in1 sends 111 @2", "in1 got back max 0 @3", "in1 sends finished @3", "in1 end returned @3", "in1 sends finished @6", "in1 end returned @6"]
+    },
+    {
+      "key": "inner end: in2",
+      "kind": "value",
+      "value": ["in2 subscribed @2", "in2 handed over @2", "in2 request unlimited @2", "in2 sends 121 @3", "in2 got back max 0 @4", "in2 sends finished @4", "in2 end returned @5"]
+    },
+    {
+      "key": "request: subscriber",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "subscriber value 111", "subscriber value 121", "subscriber finished", "-- finished", "subscriber requests max 1"]
+    },
+    {
+      "key": "request: up",
+      "kind": "value",
+      "value": ["up subscribed @2", "up handed over @2", "up request unlimited @2", "up sends 101 @2", "transform 101 @2", "up got back max 0 @2", "up sends 102 @2", "transform 102 @2", "up got back max 0 @2", "up sends finished @2", "up end returned @2"]
+    },
+    {
+      "key": "request: in1",
+      "kind": "value",
+      "value": ["in1 subscribed @2", "in1 handed over @2", "in1 request unlimited @2", "in1 sends 111 @2", "in1 got back max 0 @3", "in1 sends finished @3", "in1 end returned @3"]
+    },
+    {
+      "key": "request: in2",
+      "kind": "value",
+      "value": ["in2 subscribed @2", "in2 handed over @2", "in2 request unlimited @2", "in2 sends 121 @3", "in2 got back max 0 @4", "in2 sends finished @4", "in2 end returned @5"]
+    },
+    {
+      "key": "cancel: subscriber",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "subscriber value 111", "subscriber value 121", "subscriber finished", "-- finished", "subscriber cancels"]
+    },
+    {
+      "key": "cancel: up",
+      "kind": "value",
+      "value": ["up subscribed @2", "up handed over @2", "up request unlimited @2", "up sends 101 @2", "transform 101 @2", "up got back max 0 @2", "up sends 102 @2", "transform 102 @2", "up got back max 0 @2", "up sends finished @2", "up end returned @2"]
+    },
+    {
+      "key": "cancel: in1",
+      "kind": "value",
+      "value": ["in1 subscribed @2", "in1 handed over @2", "in1 request unlimited @2", "in1 sends 111 @2", "in1 got back max 0 @3", "in1 sends finished @3", "in1 end returned @3"]
+    },
+    {
+      "key": "cancel: in2",
+      "kind": "value",
+      "value": ["in2 subscribed @2", "in2 handed over @2", "in2 request unlimited @2", "in2 sends 121 @3", "in2 got back max 0 @4", "in2 sends finished @4", "in2 end returned @5"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a36b9d1a28a56e855703824b11775f3a363caca4674bda00b317aecb88ec0ee"
+}
