@@ -3,11 +3,14 @@
 Current milestone: M2 (toolchain and ObjC runtime)
 Completed milestones: M0, M1
 Last preflight: 2026-11-27
-Last updated: 2026-11-27 (cycle 25)
+Last updated: 2026-11-27 (cycle 26)
 
 ## In progress
 
-- Nothing is in flight. `Combine/Reducing` is the first open item: it was sent back twice
+- Cycle 26 launched `area-loop` on `Combine/Reducing` (run `wf_25b03587-ba6`) and launches
+  `task-loop` on `M2/stdlib-overlays` once its full `make check` has ended; if this cycle
+  ends without a record below, read `harness/state/merge-log.jsonl` for what merged.
+  `Combine/Reducing`: it was sent back twice
   by faults of the judge (ADR-0027, ADR-0029; not counted, reverted in the shard), both
   fixes are merged, and its 893 goldens are in the oracle cache, so the oracle step takes
   minutes. If a holdout probe of it does not compile, the gate now judges that probe alone.
