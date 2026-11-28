@@ -718,7 +718,8 @@ holdout files name it. Holdout probes are counted but never named here (RULEBOOK
   `flat_map_cancel_before_elements`, `flat_map_cancel_before_upstream_subscription`, and a holdout
   probe.
 - F41: `flat_map_cancel_pending_inner`.
-- F27: `flat_map_request_none`.
+- F27: ended the process (see "Ended the process"); bounded by `flat_map_first_calls` and
+  `flat_map_value_without_demand`.
 - F28: `flat_map_upstream_value_before_subscription`,
   `flat_map_upstream_finish_before_subscription`, `flat_map_upstream_failure_before_subscription`,
   `flat_map_upstream_second_subscription`, `flat_map_upstream_send_after_finish`.
@@ -754,7 +755,9 @@ holdout files name it. Holdout probes are counted but never named here (RULEBOOK
 - S7: `switch_to_latest_request_before_inner`.
 - S8: `switch_to_latest_switch`, and a holdout probe.
 - S9: `switch_to_latest_demand_after_switch`, and a holdout probe.
-- S10: `switch_to_latest_value_without_demand`, `switch_to_latest_beyond_demand`.
+- S10: ended the process (see "Ended the process"); bounded by
+  `switch_to_latest_value_after_request`, `switch_to_latest_demand_used_up`,
+  `switch_to_latest_demand_max2`, `switch_to_latest_replaced_value_without_demand`.
 - S11: `switch_to_latest_returned_demand`, and a holdout probe.
 - S12: `switch_to_latest_late_inner_subscription`, and a holdout probe.
 - S13: `switch_to_latest_upstream_finishes_first`, and a holdout probe.
@@ -771,7 +774,8 @@ holdout files name it. Holdout probes are counted but never named here (RULEBOOK
 - S21: `switch_to_latest_failure_without_demand`.
 - S22: `switch_to_latest_cancel`, `switch_to_latest_cancel_before_inner`,
   `switch_to_latest_cancel_before_upstream_subscription`, and a holdout probe.
-- S23: `switch_to_latest_request_none_before_inner`, `switch_to_latest_request_none_active`.
+- S23: ended the process (see "Ended the process"); bounded by `switch_to_latest_first_calls`
+  and `switch_to_latest_request_before_inner`.
 - S24: `switch_to_latest_upstream_value_before_subscription`,
   `switch_to_latest_upstream_finish_before_subscription`,
   `switch_to_latest_upstream_failure_before_subscription`,
@@ -779,9 +783,9 @@ holdout files name it. Holdout probes are counted but never named here (RULEBOOK
   and a holdout probe.
 - S25: `switch_to_latest_inner_value_before_subscription`,
   `switch_to_latest_inner_value_before_subscription_finite`,
-  `switch_to_latest_inner_finish_before_subscription`,
-  `switch_to_latest_inner_failure_before_subscription`,
-  `switch_to_latest_inner_second_subscription`.
+  `switch_to_latest_inner_second_subscription`; (b) and (c) ended the process (see "Ended the
+  process"), bounded by `switch_to_latest_replaced_finish_before_subscription`,
+  `switch_to_latest_replaced_failure_before_subscription`, and the probes named there.
 - S27: `switch_to_latest_reentrant_upstream_send`, `switch_to_latest_reentrant_request`,
   `switch_to_latest_reentrant_cancel`, `switch_to_latest_reentrant_inner_request`, and a holdout
   probe.
@@ -803,15 +807,10 @@ holdout files name it. Holdout probes are counted but never named here (RULEBOOK
 - S34: `switch_to_latest_release_after_finish`, `switch_to_latest_release_after_failure`,
   `switch_to_latest_release_after_cancel`, `switch_to_latest_release_replaced_inner`.
 
-The calls the memo names under RULEBOOK R64 are each the last call of their probe, or, where the
-probe goes on, followed only by a record and the request the item names: F27 in
-`flat_map_request_none`; S23 (a) and (b) in `switch_to_latest_request_none_before_inner` and
-`switch_to_latest_request_none_active`; S10 (a) and (b) in `switch_to_latest_value_without_demand`
-and `switch_to_latest_beyond_demand`; S25 (b) and (c) in
-`switch_to_latest_inner_finish_before_subscription` and
-`switch_to_latest_inner_failure_before_subscription`. Each of these probes records the log before
-that call under a key of its own. The public probes that bound them with the nearest inputs the
-pages cover, named for the record that RULEBOOK R64 asks for if one of them ends the process: F8 by
+The calls the memo names under RULEBOOK R64 that ended the process in the oracle run (F27, S23
+(a) and (b), S10 (a) and (b), S25 (b) and (c)) have no probe of their own any more; they are
+recorded under "Ended the process". The public probes that bound them and the other R64 items with
+the nearest inputs the pages cover: F8 by
 `prop_FlatMap_maxPublishers_boundary`, `flat_map_upstream_demand_max1`, and
 `flat_map_upstream_beyond_max`; F13 by `flat_map_returned_demand_max1` (`.max(1)` requested, then
 one element); F27 by `flat_map_value_without_demand` and `flat_map_first_calls` (no request, then
@@ -819,7 +818,9 @@ one element); F27 by `flat_map_value_without_demand` and `flat_map_first_calls` 
 `switch_to_latest_request_before_inner` (`request(_:)` of one or two before any inner publisher and
 while one is active); S10 by `switch_to_latest_value_after_request` (`request(.max(1))`, then one
 element) and `switch_to_latest_demand_max2` (`request(.max(2))`, then two elements), with
-`switch_to_latest_demand_used_up`; S25 (b) and (c) by `switch_to_latest_pending_inner_upstream_end`
+`switch_to_latest_demand_used_up` and `switch_to_latest_replaced_value_without_demand`; S25 (b)
+and (c) by `switch_to_latest_replaced_finish_before_subscription`,
+`switch_to_latest_replaced_failure_before_subscription`, `switch_to_latest_pending_inner_upstream_end`
 (S35), `switch_to_latest_late_inner_subscription` (S12), `switch_to_latest_inner_finishes_first`
 (S14), and `switch_to_latest_inner_failure` (S18); F28, F29, S24, and S25 by the probes of the same
 calls made in the order the protocol asks (F2, F10, F21, S2, S6, S17); F31 and S27 by the same
@@ -922,7 +923,7 @@ the publishers; the probes of [fmBothNever] and [stlBothNever] state the result 
 
 ## Probes and holdout
 
-246 public probes, 18 of them compile probes, and 61 holdout probes (19.9% of the 307). Every
+242 public probes, 18 of them compile probes, and 61 holdout probes (20.1% of the 303). Every
 Unspecified item has at least one public probe ("Probes per item"); every overload, the
 initializers, the properties, the aliases, the conformances, and `receive(subscriber:)` have at
 least three public probes besides their compile probe. The probes use the logging publisher and
@@ -939,9 +940,53 @@ so no behavior is observed by the holdout alone (RULEBOOK R60).
 
 ## Ended the process
 
-Nothing is recorded: no probe of this run has been to the oracle. What the run of cycle 28
-reported is under "Reported by the run of cycle 28" and is not a record in the sense of RULEBOOK
-R64 until it is observed again.
+Source: the oracle run of 2026-11-28 (cycle 29) of this area. Each public probe below ended the
+oracle host's process in every run; the oracle keeps no record of a probe that ends, so the call
+that ended it is the one its prefix does not share with a probe that has a golden. The probes were
+removed, and the probes named beside each case bound it (RULEBOOK R64). The reports of cycle 28
+above are borne out.
+
+- flatMap, `request(.none)`: the subscriber of `up.flatMap(...)` (a logging upstream that has
+  handed over its subscription, no element yet), having requested nothing, calls
+  `request(.none)` on the subscription it received (probe `flat_map_request_none`, removed).
+  Precondition: the demand passed to `request(_:)` of the subscription is zero. Bounded by
+  `flat_map_first_calls` (the same state, then `request(.max(1))`) and
+  `flat_map_value_without_demand`.
+- switchToLatest, `request(.none)`: the subscriber of `up.switchToLatest()`, having requested
+  nothing, calls `request(.none)` on the subscription it received, (a) before the upstream sent
+  any inner publisher and (b) after the upstream sent one that handed over its subscription
+  (probes `switch_to_latest_request_none_before_inner` and `switch_to_latest_request_none_active`,
+  removed). Precondition: the demand passed to `request(_:)` of the subscription is zero, in
+  either state. Bounded by `switch_to_latest_first_calls` and
+  `switch_to_latest_request_before_inner` (the same states, then `request(.max(1))` or
+  `request(.max(2))`).
+- switchToLatest, an element beyond the demand: the latest inner publisher, whose subscription was
+  handed over and not cancelled, sends an element while the subscriber's outstanding demand
+  (requested plus returned from `receive(_:)`, less delivered) is zero: (a) nothing requested,
+  `in1` sends 11; (b) `request(.max(1))`, `in1` sends 11 and then 12 (probes
+  `switch_to_latest_value_without_demand` and `switch_to_latest_beyond_demand`, removed; each sent
+  `request(.max(1))` after the element, and the same state without the element and with that
+  request survives in `switch_to_latest_value_after_request` and
+  `switch_to_latest_demand_used_up`, so the element is taken as the call that ended it).
+  Precondition: an element arrives from the inner publisher whose subscription is the current one
+  while the subscriber's outstanding demand is zero. Bounded by
+  `switch_to_latest_value_after_request`, `switch_to_latest_demand_used_up`, and
+  `switch_to_latest_demand_max2` (elements within the demand), by
+  `switch_to_latest_inner_value_before_subscription_finite` (an element before the subscription,
+  within the subscriber's demand, delivered), and by
+  `switch_to_latest_replaced_value_without_demand` (a replaced, cancelled inner publisher sends
+  at zero demand: not delivered, handed back `.max(0)`, the process goes on).
+- switchToLatest, an end before the subscription: the latest inner publisher, subscribed to but
+  not yet having handed over a subscription, the upstream not finished, sends (b) `.finished` or
+  (c) a failure (probes `switch_to_latest_inner_finish_before_subscription` and
+  `switch_to_latest_inner_failure_before_subscription`, removed). Precondition: the inner
+  publisher the upstream sent last sends a completion before it handed over a subscription.
+  Bounded by `switch_to_latest_pending_inner_upstream_end` (the same state, the upstream finishes
+  instead), `switch_to_latest_inner_value_before_subscription` (an element instead),
+  `switch_to_latest_inner_finishes_first` and `switch_to_latest_inner_failure` (the end after
+  the subscription), and `switch_to_latest_replaced_finish_before_subscription` and
+  `switch_to_latest_replaced_failure_before_subscription` (the same end from an inner publisher
+  that was replaced first: ignored, and the latest one's element is still delivered).
 
 ## Not probed
 
