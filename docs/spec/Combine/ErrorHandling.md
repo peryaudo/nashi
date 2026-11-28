@@ -10,8 +10,9 @@ a page of its own for in this module and no other area holds: `retry(_:)` of `Ju
 the cited page; nothing is quoted. "Unspecified" marks what the pages do not say; each such item
 states the inputs that make the open answers differ and the value that tells them apart.
 
-No golden of this area exists in the tree: an earlier run of the area (cycle 30) was sent back
-and reverted together with its probes. The memo states no answer to an Unspecified item.
+An earlier run of the area (cycle 30) was sent back and reverted together with its probes. The
+goldens in the tree are those of the oracle run of cycle 31; the memo states no answer to an
+Unspecified item except the cases recorded under "Ended the process".
 
 ## Sources
 
@@ -792,8 +793,80 @@ behavior"). "Also through the initializer" means
 
 ## Ended the process
 
-Nothing is recorded: the probes of this area have not yet been run by the oracle, and the tree
-holds no golden of it (the run of cycle 30 was reverted).
+Source: the oracle run of 2026-11-28 (cycle 31) of this area. Each public probe below ended the
+oracle host's process; the oracle keeps no record of a probe that ends, so the call that ended it
+is the one its prefix does not share with a probe that has a golden. The probes were removed, and
+the probes named beside each case bound it (RULEBOOK R64). "Outstanding demand" is as defined
+under "Unspecified" (requested plus returned from `receive(_:)`, less delivered).
+
+- catch and tryCatch, `request(.none)`: the subscriber of `up.catch(...)` or `up.tryCatch(...)`
+  (a logging upstream that handed over its subscription), having requested `.max(1)`, calls
+  `request(.none)` on the subscription it received, (a) after `up` sent 1 and before any failure
+  and (b) after `up` failed with no element and the replacement handed over its subscription
+  (probes `catch_request_none_before_failure`, `catch_request_none_after_replacement`,
+  `try_catch_request_none_before_failure`, `try_catch_request_none_after_replacement`, removed).
+  Precondition: the demand passed to `request(_:)` of the subscription of `Catch` or `TryCatch`
+  is zero, in either state. Bounded by `catch_requests` and `try_catch_requests` (requests of
+  `.max(2)`, `.max(1)`, `.unlimited` before any failure), `catch_returned_demand` and
+  `try_catch_returned_demand` (a state like (a), requested `.max(1)` and `up` sends 1, without the request), and
+  `catch_replacement_demand_used_up` and `try_catch_replacement_demand_used_up` (after the
+  switch, `request(.max(1))` reaches the replacement). The same call survives on the
+  subscriptions of `retry` and `assertNoFailure`: `retry_request_none` and
+  `assert_no_failure_request_none` pass `.max(0)` on to the upstream.
+- catch and tryCatch, an element of the upstream without demand: (a) the subscriber requested
+  nothing and `up`, which handed over its subscription, sends 1 (probes
+  `catch_upstream_beyond_demand` and `try_catch_upstream_beyond_demand`, removed; each sent
+  `request(.max(1))` after the element, and that request without the element survives in
+  `catch_requests` and `try_catch_requests`, so the element is taken as the call that ended it);
+  (b) `up` has not handed over a subscription, so the subscriber has none and has requested
+  nothing, and sends 1 (probes `catch_upstream_value_before_subscription` and
+  `try_catch_upstream_value_before_subscription`, removed). Precondition: the upstream sends an
+  element, before any failure of it and before `cancel()`, while the subscriber's outstanding
+  demand is zero. Bounded by `catch_first_calls` and `try_catch_first_calls` (the state of (a)
+  without the element), `catch_returned_demand` and `try_catch_returned_demand` (elements within
+  the demand), `catch_upstream_finished_before_subscription`,
+  `catch_upstream_failure_before_subscription`, `try_catch_upstream_finished_before_subscription`,
+  `try_catch_upstream_failure_before_subscription_returning`, and
+  `try_catch_upstream_failure_before_subscription_throwing` (a completion instead of the element
+  in the state of (b): the subscriber sees nothing and the process goes on), and
+  `catch_replacement_beyond_demand` and `try_catch_replacement_beyond_demand` (the replacement
+  sends at zero outstanding demand: delivered, handed back `.max(0)`, the process goes on).
+- catch and tryCatch, a second failure of the upstream: `up` failed with `.a` (or `.b`), the
+  closure returned `new1`, which was subscribed to and handed over its subscription with unlimited
+  demand outstanding, and `up` then sends a second failure (probes `catch_upstream_second_failure`
+  and `try_catch_upstream_second_failure`, removed). The host logged a fatal error of Combine
+  saying a completion arrived while it had no subscription (in `Catch.swift`, at two places, one
+  for each operator). Precondition: the upstream of `Catch`, or of `TryCatch` whose closure
+  returned a publisher, sends a failure after its first failure has called the closure.
+  Bounded by `catch_upstream_finished_after_failure` and `try_catch_upstream_finished_after_failure`
+  (`.finished` instead in the same state: ignored), `catch_upstream_value_after_failure` and
+  `try_catch_upstream_value_after_failure` (an element instead: delivered),
+  `try_catch_second_failure_after_throw` (a second failure after the closure threw: ignored), and
+  `catch_returns_upstream_itself` (a failure of the replacement: delivered to the subscriber).
+- retry, an element without demand: (a) the subscriber of `up.retry(1)` requested nothing and
+  `up#1`, which handed over its subscription, sends 1 (probe `retry_beyond_demand_first`,
+  removed; it sent `request(.max(1))` after the element, and that request without the element
+  survives in `retry_requests`); (b) the subscriber requested `.max(1)`, `up#1` sent 1 and
+  failed, `up#2` handed over its subscription, and `up#2` sends 101 (probe
+  `retry_beyond_demand_second`, removed; the same state without the element and with
+  `request(.max(1))` survives in `retry_next_demand_used_up`); (c) `up#1` has not handed over a
+  subscription, so the subscriber has none and has requested nothing, and sends 1 (probe
+  `retry_value_before_subscription`, removed). Precondition: the current attempt sends an
+  element, before `cancel()`, while the subscriber's outstanding demand is zero, in any attempt.
+  Bounded by `retry_first_calls` (the state of (a) without the element),
+  `retry_returned_demand` (elements within the demand), `retry_next_demand_used_up` (the state of
+  (b) without the element), `retry_second_attempt_value_before_subscription` (an element of
+  `up#2` before its subscription, with unlimited demand outstanding: delivered), and
+  `retry_finished_before_subscription` and `retry_failure_before_subscription` (a completion
+  instead of the element in the state of (c)).
+- assertNoFailure, a failure after the end: the subscriber of `up.assertNoFailure()` requested
+  `.unlimited`, `up` sent 1, and then (a) the subscriber called `cancel()` or (b) `up` sent
+  `.finished`, after which `up` sends `.failure(.a)` (probes
+  `assert_no_failure_failure_after_cancel` and `assert_no_failure_failure_after_finished`,
+  removed). Precondition: the upstream sends a failure, also after `cancel()` and after
+  `.finished`. Bounded by `assert_no_failure_events_after_cancel` and
+  `assert_no_failure_after_finished`, which stop one step short (the element and `.finished` the
+  upstream sends in those states still reach the subscriber).
 
 The one end of the process the pages state is the fatal error of `assertNoFailure` when the
 upstream of a live subscription fails ("Documented behavior"). It is a documented precondition
@@ -841,3 +914,14 @@ What the items above leave out, with the inputs that would settle each (RULEBOOK
   Inputs: J2 with a `Just` of an object of the probe and `===` on `output`.
 - More than two replacements in a chain and more than three attempts of a retry with elements in
   each. Inputs: C24 with four `catch` in a row; R5 with `retry(5)`.
+- The states next to the cases of "Ended the process" that no probe reaches and that the stated
+  preconditions cover only by analogy (RULEBOOK R64): an element of the upstream of `catch` or
+  `tryCatch` at zero outstanding demand after some demand was used up, after `cancel()`, or after
+  the failure (inputs: `request(.max(1))`, `up` sends 1, then 2; the same after `cancel()` with
+  nothing requested; after the switch with the demand used up, `up` sends 9); an element of
+  `retry` at zero outstanding demand after `cancel()` or from a failed attempt while the next one
+  is live (inputs: `retry_cancel_then_value` and `retry_old_attempt_value` with `.max(0)`
+  outstanding); a second failure of the upstream of `catch` before the replacement handed over
+  its subscription (inputs: `catch_upstream_second_failure` with a replacement that does not hand
+  one over); and a failure through `assertNoFailure` before the upstream handed over a
+  subscription (listed above).
