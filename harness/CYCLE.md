@@ -110,6 +110,15 @@ workflows (their roles fix the models); never use built-in agent types.
      - bound: when the item's last three merge-log lines all have `status: lost`, stop retrying it:
        write the three reasons in `docs/stuck/<id>.md` and a note in `NOTES_FOR_HUMAN.md`, and take
        other work until the cause named there is gone.
+   - `oracle-refused` (`area-loop` only: `harness/oracle-request` answered with status 2, 3 or 4,
+     which running again does not clear): record nothing with `tools/next-work`. It is not a failure
+     and never recorded as merged, and the unit's commits stay in the shard. Read the result's
+     `exitStatus`, `reason` and `detail`. Status 2: an entry among the area's probes is repaired by
+     the probe author on the next run; anything else the detail names is put right in the shard
+     first. Status 3: decide by PROMPT.md §7.2 item 6 and §3, write the ADR, and do not launch the
+     item until `oracle/ORACLE_ENV.json` and the Mac agree. Status 4: launch again only once the
+     cause the detail names is gone. Bound: three such results in a row with the same status for
+     one item go to `docs/stuck/<id>.md` and a note in `NOTES_FOR_HUMAN.md`.
    - Review yield is no longer recorded: no unit has a second reviewer (PROMPT_AMENDMENTS item 23).
    - Append every finding as one JSON line `{"unit", "module", "kind", "mustFix", "problem"}` to
      `harness/review-findings.jsonl`; when a kind reaches 5 occurrences, launch `rule-amend`.
