@@ -1,7 +1,7 @@
 export const meta = {
   name: 'area-loop',
   description: 'Spec, probes, oracle, implement, adversarial review, fix, judge per API area (PROMPT.md 7.6)',
-  whenToUse: 'For BACKLOG items of kind area. args: {milestone, shardDir, items: [{id, module, critical, reviewers, sampled, baseline}]} from tools/next-work. A result that reached the fixer carries outOfScope: the must-fix findings whose file lies outside the unit, reported and left unfixed (queue each as its own item). An item with baseline true is a baseline area (its module has no target in Package.swift, PROMPT_AMENDMENTS item 24): no implementer runs, the reviewer reads the spec memo and the probes, findings in probes go to the probe author and the changed probes to the oracle again, the oracle also writes again every golden with a must-fix finding (a must-fix finding in a golden that is not the golden of one probe of the area is a sendback), the unit is merged through the baseline gate, and a result that reached the merge carries failingPublicProbes, the ids of the public probes that are FAIL or TRAP on Linux (list them in docs/known-gaps.md and queue them under the milestone that gives the module its target). Result statuses: merged; sendback (judged and failed, counts as a failure, and reverted: when the result has reverted false, harness/item revert is not known to have succeeded, the commits of the unit may still be in the shard, and the item must not run again until what revertProblem says has been done there); lost (an agent gave no usable answer, or the implementer left no commit for the reviewers to read: not judged, the item stays queued); waiting-for-oracle (the oracle cannot be reached: the item stays queued); refused (harness/merge-request refused the unit without judging it: its commits stay in the shard, it is not a failure and never recorded as merged, and running the workflow again does not clear it: follow harness/CYCLE.md step 7).',
+  whenToUse: 'For BACKLOG items of kind area. args: {milestone, shardDir, items: [{id, module, critical, reviewers, sampled, baseline}]} from tools/next-work. A result that reached the fixer carries outOfScope: the must-fix findings whose file lies outside the unit, reported and left unfixed (queue each as its own item). An item with baseline true is a baseline area (its module has no target in Package.swift, PROMPT_AMENDMENTS item 24): no implementer runs, the reviewer reads the spec memo and the probes, findings in probes go to the probe author and the changed probes to the oracle again, the oracle also writes again every golden with a must-fix finding (a must-fix finding in a golden that is not the golden of one probe of the area is a sendback), the unit is merged through the baseline gate, and a result that reached the merge carries failingPublicProbes, the ids of the public probes that are FAIL or TRAP on Linux (list them in docs/known-gaps.md and queue them under the milestone that gives the module its target). Result statuses: merged; sendback (judged and failed, counts as a failure, and reverted: when the result has reverted false, harness/item revert is not known to have succeeded, the commits of the unit may still be in the shard, and the item must not run again until what revertProblem says has been done there); lost (an agent gave no usable answer, harness/oracle-request ended without an answer of the oracle, or the implementer left no commit for the reviewers to read: not judged, the item stays queued); waiting-for-oracle (harness/oracle-request exited with status 6, the Mac cannot be reached: the item stays queued, and so does its job); refused (harness/merge-request refused the unit without judging it: its commits stay in the shard, it is not a failure and never recorded as merged, and running the workflow again does not clear it: follow harness/CYCLE.md step 7).',
   phases: [{ title: 'Spec and probes' }, { title: 'Oracle' }, { title: 'Implement' }, { title: 'Review' }, { title: 'Fix' }, { title: 'Judge' }],
 }
 
@@ -329,12 +329,42 @@ const NO_PROBES = ' Write no probe and no compile probe: the probe author writes
 const ORACLE = {
   type: 'object',
   properties: {
+    exitStatus: { type: 'integer', description: 'the number after "exit=" on the last line the last run of harness/oracle-request printed; -1 when there is no such line' },
     goldens: { type: 'integer' },
     quarantined: { type: 'array', items: { type: 'string' } },
     rejected: { type: 'array', items: { type: 'object', properties: { probe: { type: 'string' }, reason: { type: 'string' } }, required: ['probe', 'reason'] } },
-    oracleReachable: { type: 'boolean' },
+    oracleReachable: { type: 'boolean', description: 'false only when that exit status is 6' },
+    detail: { type: 'string' },
   },
-  required: ['goldens', 'quarantined', 'rejected', 'oracleReachable'],
+  required: ['exitStatus', 'goldens', 'quarantined', 'rejected', 'oracleReachable'],
+}
+// The request for every probe of the area, of both sets. What has run with its present source in this
+// environment is answered from the daemon's cache (PROMPT.md 4.5), so the command is the same for a
+// first run, for a retry, and after probes were changed, and it writes every golden of the area
+// again. The time limit is only a bound: while the Mac cannot be reached the request ends with
+// status 6 after five minutes, whatever the limit (harness/oracle-request).
+const oracleCommand = area => `harness/oracle-request --timeout 86400 --area ${area}; echo "exit=$?"`
+// harness/oracle-request exits with 0 when every probe asked for has a golden and with 1 when one
+// has none (quarantined, build error, crash, timeout); these two are answers of the oracle. 6 is a
+// Mac that cannot be reached, with the job left queued. Any other status, or none, is a request
+// that was not answered: the machinery failed, or the agent did not wait for the exit line.
+const ORACLE_UNREACHABLE = 6
+const oracleAnswered = status => status === 0 || status === 1
+const oraclePrompt = area => {
+  const command = oracleCommand(area)
+  return `${longRun(`oracle-${area}`, command)}cd ${args.shardDir} and run: ${command}. Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line. It asks the oracle for every probe of the area ${area}, public and holdout: a probe whose source has already run is answered from the cache and only what is new or changed runs on the Mac, which can take hours. While the command waits it keeps the oracle daemon running, so start no daemon, send no ping, and do not look into the queue. Before its exit line it prints the result as one JSON object; when that has a member "holdout_result", the full result with the probes of both sets is the file of that name below the root worktree. Exit status 0 means every probe has a golden, and 1 that some probe has none: its entry says whether it was quarantined or rejected (build error, crash, timeout) and holds the diagnostic. Exit status 6 means the Mac cannot be reached and the job stays queued: set oracleReachable to false then, and only then, and to true for every other status. For any status other than 0, 1, and 6, and when there is no exit line, put what the command printed in detail and report 0 goldens; do not run it again.`
+}
+// The result that ends the unit when the request was not answered, or null. stage names the agent.
+function oracleStop(oracle, base, stage) {
+  if (oracle.exitStatus === ORACLE_UNREACHABLE) return { ...base, status: 'waiting-for-oracle' }
+  const detail = typeof oracle.detail === 'string' && oracle.detail ? { detail: oracle.detail } : {}
+  if (!oracleAnswered(oracle.exitStatus)) {
+    return { ...base, status: 'lost', stage, reason: `harness/oracle-request did not answer for the probes of the area (relayed exit status ${JSON.stringify(oracle.exitStatus)}; 0 and 1 are answers and 6 is a Mac that cannot be reached), so it is not known which probes have goldens; a request that is still going under .harness/long/ in the shard is waited for by the next run of the item`, ...detail }
+  }
+  if (oracle.oracleReachable !== true) {
+    return { ...base, status: 'lost', stage, reason: `the agent reported that the oracle cannot be reached although harness/oracle-request exited with status ${oracle.exitStatus}, which is an answer of the oracle; only status 6 is a Mac that cannot be reached`, ...detail }
+  }
+  return null
 }
 
 // The goldens of an area are the oracle daemon's files under these two directories. Only commits are
@@ -387,21 +417,28 @@ The oracle daemon wrote goldens of the area ${area} that nobody committed, so th
 // The oracle stage: {oracle} with the final counts, or {stop} with the result that ends the unit.
 // which names the probes to register; labels names the two agents, so that a second pass after the
 // review is told from the first.
+// The request runs detached and is waited for in calls that each return (longRun): in cycles 25 to 27
+// the helper ran it as a background task of its own session, answered before it had ended that the
+// oracle could not be reached, and the task and with it the request ended with that answer.
 async function oracleStage(area, base, critical, which, labels) {
   const lost = stage => ({ ...base, status: 'lost', stage })
   let oracle = await agent(
     `${read('PROMPT.md §7.2')}${where(area)}
-Register ${which} with harness/oracle-request and wait until the goldens are available. Commit the goldens the oracle daemon wrote, without changing them.${leftover(area)} Report how many goldens were produced, which probes were quarantined, and which were rejected (build error, crash, timeout) with the diagnostic for each. If the oracle cannot be reached, say so; the jobs stay queued.`,
+Register ${which} with harness/oracle-request and wait until the goldens are available, however long that takes.
+${oraclePrompt(area)} Commit the goldens the oracle daemon wrote, without changing them.${leftover(area)} Report how many goldens were produced, which probes were quarantined, and which were rejected (build error, crash, timeout) with the diagnostic for each.`,
     { label: `${labels.oracle} ${area}`, phase: 'Oracle', schema: ORACLE, ...helperFor(critical) })
   if (!oracle) return { stop: lost(labels.oracle) }
-  if (!oracle.oracleReachable) return { stop: { ...base, status: 'waiting-for-oracle' } }
+  let stop = oracleStop(oracle, base, labels.oracle)
+  if (stop) return { stop }
   if (oracle.rejected.length > 0) {
     oracle = await agent(
       `${read('PROMPT.md §7.1, §7.2, and §7.5–7.6')}${where(area)}
-The oracle rejected these probes of the area ${area}: ${JSON.stringify(oracle.rejected)}. A build error means the API name or type in the probe is wrong; a crash or timeout is an error in the probe. Fix each probe (and api-docs if a signature was wrong) or discard it, resubmit with harness/oracle-request until every remaining probe has a golden or is quarantined, and commit the probes and the goldens the oracle daemon wrote, never changing a golden.${leftover(area)} Report the final counts; list under rejected only probes you could not repair and therefore deleted.`,
+The oracle rejected these probes of the area ${area}: ${JSON.stringify(oracle.rejected)}. A build error means the API name or type in the probe is wrong; a crash or timeout is an error in the probe. Fix each probe (and api-docs if a signature was wrong) or discard it, and resubmit with harness/oracle-request until every remaining probe has a golden or is quarantined.
+${oraclePrompt(area)} Commit the probes and the goldens the oracle daemon wrote, never changing a golden.${leftover(area)} Report the final counts and the exit status of the last run; list under rejected only probes you could not repair and therefore deleted.`,
       { label: `${labels.fix} ${area}`, phase: 'Oracle', schema: ORACLE, ...ROLES.probes })
     if (!oracle) return { stop: lost(labels.fix) }
-    if (!oracle.oracleReachable) return { stop: { ...base, status: 'waiting-for-oracle' } }
+    stop = oracleStop(oracle, base, labels.fix)
+    if (stop) return { stop }
   }
   return { oracle }
 }
