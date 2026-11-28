@@ -3,11 +3,14 @@
 Current milestone: M2 (toolchain and ObjC runtime)
 Completed milestones: M0, M1
 Last preflight: 2026-11-27
-Last updated: 2026-11-27 (cycle 26)
+Last updated: 2026-11-27 (cycle 27, launched)
 
 ## In progress
 
-- Nothing is in flight. `harness/oracle-daemon` does not start by itself for a workflow's
+- Cycle 27 launched in `shard-0`: `area-loop` on `Combine/SequenceOperators` and `task-loop`
+  on `M2/libdispatch-notice`, with the full `make check` running on `c26d7313`. If this
+  cycle ended without a marker, read `harness/state/merge-log.jsonl` for what merged and
+  record it by `harness/CYCLE.md` step 7. `harness/oracle-daemon` does not start by itself for a workflow's
   run job: when `area-loop` returns `waiting-for-oracle` at once, run
   `harness/oracle-request --kind ping`, see that `oracle/queue/` is empty, and launch a
   fresh run (it continues from the probes the earlier run committed). Twice now.
