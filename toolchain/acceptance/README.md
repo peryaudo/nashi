@@ -146,5 +146,23 @@ installed. It judges test 5 only, which imports nothing and so needs nothing of 
 must build and pass, and must fail when its expected file or its sources are changed. So
 `5-combine-piece/expected.txt` is the output of a real build. The expected files of tests 1-4 are
 predictions, written from the sources, until Nashi's toolchain is built, and what the runner says
-of those four tests with the official toolchain is not judged. The whole runner with Nashi's
-toolchain is not part of `make check` until that toolchain exists.
+of those four tests with the official toolchain is not judged.
+
+## Test 5 with Nashi's toolchain
+
+`toolchain/tests/test_acceptance.py` gives the runner the compilers `toolchain/build` kept of its
+last job that ended with status 0 (a directory whose `usr` is a link to the kept copy) and
+`--target <arch>-nashi-linux-gnu`, with no flag: test 5 imports nothing. `make check` runs it
+through `toolchain/tests/test_build.py`, and it fails when there is no such toolchain. It holds
+that test 5 is `pass` for the target, unoptimized, optimized and for an earlier iOS version; that
+the program needs the standard library and the Objective-C runtime of the target; that sources
+added to a copy of the piece see the conditions of the target with `--target` and those of Linux
+with the host's triple; and that a copy of the piece with one behavior broken, another expected
+file, or a source that does not compile fails. What the runner says there of tests 1-4 is not
+judged: they need Nashi's `Foundation` and `UIKit`, and the tests of those modules give the
+runner their flags.
+
+When a check of test 5 fails, the program stops itself after its last line, and the runner's line
+is how it ended, with the number of failed checks (`Fatal error: 2 checks failed`). The `FAILED`
+lines are lost when standard output is a file, as it is under the runner; run the program in a
+terminal to read them.
