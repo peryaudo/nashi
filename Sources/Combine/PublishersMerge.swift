@@ -580,8 +580,17 @@ where Downstream: Subscriber {
             return .none
         case .counted:
             let more = downstream.receive(input)
-            lock.withLock { demand += more }
-            return .max(1)
+            let others = lock.withLock { () -> [any Subscription]? in
+                let wasUnlimited = demand == .unlimited
+                demand += more
+                guard !terminated, !wasUnlimited, demand == .unlimited else { return nil }
+                return subscriptions.indices.filter { $0 != index }.compactMap { subscriptions[$0] }
+            }
+            guard let others else { return .max(1) }
+            for other in others {
+                other.request(.unlimited)
+            }
+            return .unlimited
         }
     }
 

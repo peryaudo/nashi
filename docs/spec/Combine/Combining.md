@@ -2221,3 +2221,9 @@ What no probe of the area observes, with the inputs that would settle each (RULE
   - `merge(with:)` ignores requests after `cancel()` and after a failure, so an element kept then
     is never passed on. Inputs that would settle it: `initial: nil`, `a.send(1)`, `cancel()`,
     `request(.max(1))`.
+  - `merge(with:)` treats a demand that becomes unlimited through what `receive(_:)` returns as
+    it treats one that becomes unlimited through a request: the publisher that sent the element
+    is handed back `.unlimited` and every other publisher is asked for `.unlimited`, so no later
+    element is lost. Inputs that would settle it: a subscriber that requests `.max(1)` and returns
+    `.unlimited` from `receive(_:)`, then `a.send(1)`, `a.send(2)`, `a.send(3)`, `b.send(11)`,
+    `b.send(12)`, with the demand each `Source` receives logged.
