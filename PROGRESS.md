@@ -7,17 +7,15 @@ Last updated: 2026-11-27 (cycle 25)
 
 ## In progress
 
-- Cycle 25 has one `task-loop` run in flight in `shard-0`: `M2/conform-build-memory` (run
-  `wf_cf150a2c-287`, since 21:30 UTC on 2026-11-27). If this file still says so when a cycle
-  starts, that cycle ended without its marker: look in `harness/state/merge-log.jsonl` and
-  `.worktrees/shard-0/.harness/long/` for a merge still running, and take a merged unit's
-  findings from `journal.jsonl` of its run under
-  `~/.claude/projects/-home-tetsui-guest-nashi/<session>/subagents/workflows/`.
-- No area is launched before `M2/conform-build-memory` has merged (ADR-0029): the build of
-  the probe stage meets the 8 GiB of `harness/limited`, a compiler process is killed, and the
-  runner reads that as a failed build. `Combine/Reducing` was sent back by it in cycle 25
-  (not counted, reverted in the shard); its 893 goldens are in the oracle cache, so the next
-  run's oracle step takes minutes.
+- Nothing is in flight. `Combine/Reducing` is the first open item: it was sent back twice
+  by faults of the judge (ADR-0027, ADR-0029; not counted, reverted in the shard), both
+  fixes are merged, and its 893 goldens are in the oracle cache, so the oracle step takes
+  minutes. If a holdout probe of it does not compile, the gate now judges that probe alone.
+- `M2/conform-build-memory` (merged at `5ce6b6e9`, scope full) changed the probe judge: the
+  probes are built in parts sized from the memory limit of `harness/limited`, and a build
+  the limit ended is asked again with fewer jobs and ends with status 6, which is not a
+  verdict on a probe (read such a sendback as `lost`). The first full `make check` of cycle
+  26 is the first on main after it: note its time and compare with 30 min.
 - The 20 target-app clones (1.9 GB, gitignored) exist only under `shard-0/apps/`.
 - M2 toolchain: the patched compiler is built with sixteen patches in
   `toolchain/patches/swift/` (the triple `<arch>-nashi-linux-gnu`; `toolchain/README.md`).
@@ -41,8 +39,7 @@ Last updated: 2026-11-27 (cycle 25)
 1. A cycle takes at most two workflow runs (one area beside one toolchain task in `shard-0`)
    and commits its state files as soon as they are launched: cycle 24 took seven runs, met
    the 12-hour bound of `harness/supervisor`, and left its state uncommitted. Next by
-   `tools/next-work`: `Combine/SequenceOperators` beside the toolchain item that follows
-   `M2/stdlib-objc-interop` (`M2/root-class`, which needs the standard library). Two areas
+   `tools/next-work`: `Combine/Reducing` beside `M2/stdlib-overlays`. Two areas
    never run together (both edit `api-docs/Combine.json`), nor two toolchain tasks.
 2. `Combine/Mapping` left two probes quarantined (`scan_state_per_subscriber`,
    `try_scan_state_per_subscriber`); the cause is in the probes (one log shared by two
@@ -70,6 +67,18 @@ To stop, set `STOP_AFTER_MILESTONE` or `STOP_AFTER_DAYS` in `~/.nashi.env`; to s
 kill the `nashi-supervisor` window.
 
 ## Recently completed
+- 2026-11-27 (cycle 25, about 6.5 hours, no stop at a usage limit): four workflow runs,
+  three units merged with one reviewer each (27 findings, 8 must-fix, all fixed). The full
+  run is the merge queue's on `f0156ab1` (ADR-0028). `M2/conform-pending-cost` (critical; 6,
+  1; left in the queue by cycle 24). `M2/stdlib-objc-interop` (`task-loop`, critical; 10, 2):
+  `toolchain/build` builds the core standard library of the target with ObjC interop against
+  the ported runtime. `M2/conform-build-memory` (`task-loop`, critical; 11, 5): the probe
+  stage is built in parts, a build the memory limit ended is retried and reported as such.
+  `Combine/Reducing` ran twice and is not merged: `waiting-for-oracle` (no daemon ran; a
+  ping through the gateway started one), then a sendback by a build the 8 GiB limit killed
+  (ADR-0029, not counted). Supervisor: cycle 24's state recovered and committed, ADR-0028
+  and ADR-0029, open findings in `docs/known-gaps.md`.
+
 - 2026-11-27 (cycle 24, 12 hours, ended by the bound of `harness/supervisor` without a marker;
   recorded by cycle 25): seven workflow runs, five units merged with one reviewer each (31
   findings, 8 must-fix, all fixed or queued). The full `make check` passed on main before the
@@ -96,15 +105,3 @@ kill the `nashi-supervisor` window.
   2 quarantined. `rule-amend-23`: no change. Supervisor: objc4 row of the notices corrected,
   toolchain items interleaved with the areas in the backlog, open findings in
   `docs/known-gaps.md`.
-
-- 2026-11-26 (cycle 22, about 5.5 hours, no stop at a usage limit): two workflow runs, three
-  units merged with one reviewer each (25 findings, 9 must-fix, all fixed). The full
-  `make check` passed on main before the cycle. `M3/subjects-memo` (`task-loop`; 12, 4): the
-  Subjects memo states the oracle's answers and names the unobserved choices.
-  `M2/target-availability` (`task-loop`, critical; 7, 1): patches 0004 and 0005, iOS
-  availability with the deployment version an iOS triple of the same version gives, and
-  `targetEnvironment(simulator)`; the compiler was rebuilt. `Combine/Published` (`area-loop`;
-  6, 4): `@Published`, `Published.Publisher`, `assign(to:)`, `ObservableObject`,
-  `ObservableObjectPublisher`; 147 public and 37 holdout probes, 184 goldens, all public
-  probes pass through the ordinary gate, in 2 h 16 min. Supervisor: ADR-0026, open findings
-  listed in `docs/known-gaps.md`.

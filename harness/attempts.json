@@ -207,6 +207,10 @@
   "fails": 0,
   "moved": 0
  },
+ "M2/conform-build-memory": {
+  "fails": 0,
+  "moved": 0
+ },
  "M2/conform-filtered-build": {
   "fails": 0,
   "moved": 0
