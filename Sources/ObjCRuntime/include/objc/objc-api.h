@@ -68,27 +68,17 @@
 #endif
 
 // https://developer.apple.com/documentation/objectivec/objc_enum and
-// https://developer.apple.com/documentation/objectivec/objc_options declare the two macros with
-// the parameters (_type, _name) and say no more. They are used as
-// https://developer.apple.com/documentation/swift/grouping-related-objective-c-constants shows
-// NS_ENUM and NS_OPTIONS used, `typedef OBJC_ENUM(<integer type>, <name>) { <constants> };`:
-// that is a fact read in Apple's objc4 sources (runtime/runtime.h) and in swiftlang/swift
-// (lib/ClangImporter/ImportEnumInfo.cpp imports an enumeration by the name of the macro that
-// declared it, these two among them). What stands between `typedef` and the braces follows
-// from that use and from the compiler:
-// - In Objective-C, which is also what Swift reads, the type is an enumeration of the name:
-//   it is declared as the type's name and then begun again, the one way to do both in that
-//   place. What the page says of each kind is said with the attributes clang documents
-//   (swiftlang/llvm-project, clang/include/clang/Basic/AttrDocs.td): a variable of an
-//   enumeration may hold a value that is none of its constants (enum_extensibility(open)),
-//   and options are combined (flag_enum).
-// - Outside Objective-C the clang of the toolchain refuses an enumeration with a type that
-//   is declared as a name before it is begun (its diagnostic elaborated-enum-base): the name
-//   is the integer type, and the constants are an enumeration of that type without a name.
-// - C++ gives the combination of two enumerators an integer type, which an enumeration does
-//   not take back, so an option type is the integer type in Objective-C++ too.
-#ifdef __OBJC__
+// https://developer.apple.com/documentation/objectivec/objc_options give the parameters
+// (_type, _name); the macros are used as `typedef OBJC_ENUM(<type>, <name>) { <constants> };`,
+// the use https://developer.apple.com/documentation/swift/grouping-related-objective-c-constants
+// shows for NS_ENUM and NS_OPTIONS. ADR-0032 says where each form below is from.
+#if defined(__cplusplus) && __cplusplus < 201103L
+#define OBJC_ENUM(_type, _name) _type _name; enum : _type
+#elif defined(__OBJC__)
 #define OBJC_ENUM(_type, _name) enum __attribute__((enum_extensibility(open))) _name : _type _name; enum _name : _type
+#elif defined(__cplusplus)
+// The enumeration Objective-C++ gets; C++ has its name as a type without a type definition.
+#define OBJC_ENUM(_type, _name) _type __objc_enum_type_##_name; enum __attribute__((enum_extensibility(open))) _name : _type
 #else
 #define OBJC_ENUM(_type, _name) _type _name; enum : _type
 #endif
