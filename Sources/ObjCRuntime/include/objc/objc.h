@@ -50,13 +50,25 @@ typedef bool BOOL;
 #define NO __objc_no
 
 // https://developer.apple.com/documentation/objectivec/null-values: nil is no object and Nil is
-// no class. Both are the null pointer constant of the language that reads this file.
-#ifdef __cplusplus
+// no class. Each is the null pointer constant of the language that reads this file, unless the
+// client has defined the name already.
+#ifndef nil
+#if defined(__cplusplus) && __cplusplus >= 201103L
 #define nil nullptr
-#define Nil nullptr
+#elif defined(__cplusplus)
+#define nil __null
 #else
 #define nil ((void *)0)
+#endif
+#endif
+#ifndef Nil
+#if defined(__cplusplus) && __cplusplus >= 201103L
+#define Nil nullptr
+#elif defined(__cplusplus)
+#define Nil __null
+#else
 #define Nil ((void *)0)
+#endif
 #endif
 
 typedef const void *objc_objectptr_t;

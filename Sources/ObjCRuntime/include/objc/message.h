@@ -29,7 +29,7 @@ struct objc_super {
 #if OBJC_OLD_DISPATCH_PROTOTYPES
 OBJC_EXPORT id _Nullable objc_msgSend(id _Nullable self, SEL _Nonnull op, ...);  // iOS 2.0
 OBJC_EXPORT id _Nullable objc_msgSendSuper(struct objc_super * _Nonnull super, SEL _Nonnull op, ...);  // iOS 2.0
-OBJC_EXPORT id _Nullable method_invoke(id _Nonnull receiver, Method _Nonnull m, ...);  // iOS 2.0
+OBJC_EXPORT id _Nullable method_invoke(id _Nullable receiver, Method _Nonnull m, ...);  // iOS 2.0
 #else
 OBJC_EXPORT void objc_msgSend(void);  // iOS 2.0
 OBJC_EXPORT void objc_msgSendSuper(void);  // iOS 2.0
