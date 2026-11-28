@@ -3,9 +3,11 @@
 // https://developer.apple.com/documentation/objectivec/objective-c-macros and
 // https://developer.apple.com/documentation/objectivec/objective-c-constants.
 // Macros for garbage collection and for macOS alone are not declared: iOS has neither.
+// The pages name each macro and say what it is for; what each expands to here is written for
+// the clang of Nashi's toolchain.
 
-#ifndef _OBJC_OBJC_API_H_
-#define _OBJC_OBJC_API_H_
+#ifndef NASHI_OBJC_OBJC_API_H
+#define NASHI_OBJC_OBJC_API_H
 
 #include <stdbool.h>
 #include <stddef.h>
@@ -14,19 +16,22 @@
 #define OBJC_API_VERSION 2
 #define OBJC_NO_GC 1
 #define OBJC_NO_GC_API 1
-// In Swift IMP is an opaque pointer, which a pointer to a variadic function is imported as;
-// in Objective-C the dispatch functions take no parameters and are cast before a call. The
-// switch between the two is the one Apple's objc4 sources use (objc-api.h).
-#if !defined(OBJC_OLD_DISPATCH_PROTOTYPES)
-#if __swift__
+// https://developer.apple.com/documentation/objectivec/dispatch-function-prototypes: when this
+// is 0, IMP and the functions that send a message are declared without parameters and are cast
+// to the type of the method before a call (<objc/objc.h>, <objc/message.h>). C and Objective-C
+// get 0, as the pages of those declarations show them. Swift gets 1, the value it has there in
+// Apple's objc4 sources (a fact read in runtime/objc-api.h, not a text taken from it); IMP is
+// then a pointer to a variadic function, which Swift imports as the documented OpaquePointer.
+#if defined(OBJC_OLD_DISPATCH_PROTOTYPES)
+// The client has chosen.
+#elif defined(__swift__)
 #define OBJC_OLD_DISPATCH_PROTOTYPES 1
 #else
 #define OBJC_OLD_DISPATCH_PROTOTYPES 0
 #endif
-#endif
 #define NS_ENFORCE_NSOBJECT_DESIGNATED_INITIALIZER 1
 
-#if defined(__cplusplus)
+#ifdef __cplusplus
 #define OBJC_EXTERN extern "C"
 #else
 #define OBJC_EXTERN extern
@@ -54,7 +59,8 @@
 #define OBJC_ARC_UNAVAILABLE
 #endif
 
-#define OBJC_ENUM(_type, _name) enum _name : _type _name; enum _name : _type
-#define OBJC_OPTIONS(_type, _name) enum __attribute__((flag_enum)) _name : _type _name; enum __attribute__((flag_enum)) _name : _type
+// `typedef OBJC_ENUM(<integer type>, <name>) { ... };` declares an enumeration of that type.
+#define OBJC_ENUM(type, name) enum name : type name; enum name : type
+#define OBJC_OPTIONS(type, name) enum __attribute__((flag_enum)) name : type name; enum __attribute__((flag_enum)) name : type
 
 #endif

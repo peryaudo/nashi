@@ -9,8 +9,8 @@
 // unavailable in Swift. The class is implemented by the runtime library (libobjc); what
 // Foundation adds to it is declared in <Foundation/NSObject.h>.
 
-#ifndef _OBJC_NSOBJECT_H_
-#define _OBJC_NSOBJECT_H_
+#ifndef NASHI_OBJC_NSOBJECT_H
+#define NASHI_OBJC_NSOBJECT_H
 
 #if defined(__OBJC__)
 

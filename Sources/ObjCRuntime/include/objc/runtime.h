@@ -6,10 +6,10 @@
 // version that introduced it. Nullability is that of each function's Swift declaration.
 // A function for which the documentation states no Swift declaration is unavailable in Swift.
 // The functions are those of the runtime library (libobjc); this file implements nothing.
-// The values of objc_AssociationPolicy are those of Apple's objc4 sources (runtime.h).
+// The declarations stand under the topics of the first page, in its order.
 
-#ifndef _OBJC_RUNTIME_H_
-#define _OBJC_RUNTIME_H_
+#ifndef NASHI_OBJC_RUNTIME_H
+#define NASHI_OBJC_RUNTIME_H
 
 #include <objc/objc.h>
 
@@ -21,7 +21,7 @@ typedef struct objc_object Protocol;
 
 #define OBJC_NO_SWIFT OBJC_SWIFT_UNAVAILABLE("the documentation states no Swift declaration")
 
-// Class-Definition Data Structures
+// Topic: Class-Definition Data Structures
 
 typedef struct objc_method *Method;
 typedef struct objc_ivar *Ivar;
@@ -38,7 +38,7 @@ typedef struct {
     const char * _Nonnull value;
 } objc_property_attribute_t;
 
-// Working with Classes
+// Topic: Working with Classes
 
 OBJC_EXPORT const char * _Nonnull class_getName(Class _Nullable cls);  // iOS 2.0
 OBJC_EXPORT Class _Nullable class_getSuperclass(Class _Nullable cls);  // iOS 2.0
@@ -70,20 +70,20 @@ OBJC_EXPORT int class_getVersion(Class _Nullable cls);  // iOS 2.0
 OBJC_EXPORT void class_setVersion(Class _Nullable cls, int version);  // iOS 2.0
 OBJC_EXPORT Class _Nonnull objc_getFutureClass(const char * _Nonnull name) OBJC_NO_SWIFT;  // iOS 2.0
 
-// Adding Classes
+// Topic: Adding Classes
 
 OBJC_EXPORT Class _Nullable objc_allocateClassPair(Class _Nullable superclass, const char * _Nonnull name, size_t extraBytes);  // iOS 2.0
 OBJC_EXPORT void objc_disposeClassPair(Class _Nonnull cls);  // iOS 2.0
 OBJC_EXPORT void objc_registerClassPair(Class _Nonnull cls);  // iOS 2.0
 OBJC_EXPORT Class _Nonnull objc_duplicateClass(Class _Nonnull original, const char * _Nonnull name, size_t extraBytes);  // iOS 2.0
 
-// Instantiating Classes
+// Topic: Instantiating Classes
 
 OBJC_EXPORT id _Nullable class_createInstance(Class _Nullable cls, size_t extraBytes) OBJC_RETURNS_RETAINED;  // iOS 2.0
 OBJC_EXPORT id _Nullable objc_constructInstance(Class _Nullable cls, void * _Nullable bytes) OBJC_NO_SWIFT OBJC_ARC_UNAVAILABLE;  // iOS 3.0
 OBJC_EXPORT void * _Nullable objc_destructInstance(id _Nullable obj) OBJC_NO_SWIFT OBJC_ARC_UNAVAILABLE;  // iOS 3.0
 
-// Working with Instances
+// Topic: Working with Instances
 
 OBJC_EXPORT id _Nullable object_copy(id _Nullable obj, size_t size) OBJC_NO_SWIFT OBJC_ARC_UNAVAILABLE;  // iOS 2.0
 OBJC_EXPORT id _Nullable object_dispose(id _Nullable obj) OBJC_NO_SWIFT OBJC_ARC_UNAVAILABLE;  // iOS 2.0
@@ -97,7 +97,7 @@ OBJC_EXPORT Class _Nullable object_getClass(id _Nullable obj);  // iOS 2.0
 OBJC_EXPORT Class _Nullable object_setClass(id _Nullable obj, Class _Nonnull cls);  // iOS 2.0
 OBJC_EXPORT BOOL object_isClass(id _Nullable obj);  // iOS 8.0
 
-// Obtaining Class Definitions
+// Topic: Obtaining Class Definitions
 
 OBJC_EXPORT int objc_getClassList(Class _Nonnull * _Nullable buffer, int bufferCount);  // iOS 2.0
 OBJC_EXPORT Class __unsafe_unretained _Nonnull * _Nullable objc_copyClassList(unsigned int * _Nullable outCount);  // iOS 3.1
@@ -110,27 +110,30 @@ OBJC_EXPORT void objc_enumerateClasses(const void * _Nullable image, const char 
                                        void (^ _Nonnull OBJC_NOESCAPE block)(Class _Nonnull aClass, BOOL * _Nonnull stop)) OBJC_NO_SWIFT;  // iOS 16.0
 #endif
 
-// Working with Instance Variables
+// Topic: Working with Instance Variables
 
 OBJC_EXPORT const char * _Nullable ivar_getName(Ivar _Nonnull v);  // iOS 2.0
 OBJC_EXPORT const char * _Nullable ivar_getTypeEncoding(Ivar _Nonnull v);  // iOS 2.0
 OBJC_EXPORT ptrdiff_t ivar_getOffset(Ivar _Nonnull v);  // iOS 2.0
 
-// Associative References
+// Topic: Associative References
 
+// https://developer.apple.com/documentation/objectivec/objc_associationpolicy lists the cases
+// and states no values. The values are the numbers the runtime library tells the policies
+// apart by: facts read in Apple's objc4 sources (runtime/runtime.h), not a text taken from them.
 typedef OBJC_ENUM(uintptr_t, objc_AssociationPolicy) {
     OBJC_ASSOCIATION_ASSIGN = 0,
-    OBJC_ASSOCIATION_RETAIN_NONATOMIC = 1,
+    OBJC_ASSOCIATION_COPY = 0x303,
     OBJC_ASSOCIATION_COPY_NONATOMIC = 3,
-    OBJC_ASSOCIATION_RETAIN = 01401,
-    OBJC_ASSOCIATION_COPY = 01403
+    OBJC_ASSOCIATION_RETAIN = 0x301,
+    OBJC_ASSOCIATION_RETAIN_NONATOMIC = 1
 };
 
 OBJC_EXPORT void objc_setAssociatedObject(id _Nonnull object, const void * _Nonnull key, id _Nullable value, objc_AssociationPolicy policy);  // iOS 3.1
 OBJC_EXPORT id _Nullable objc_getAssociatedObject(id _Nonnull object, const void * _Nonnull key);  // iOS 3.1
 OBJC_EXPORT void objc_removeAssociatedObjects(id _Nonnull object);  // iOS 3.1
 
-// Working with Methods
+// Topic: Working with Methods
 
 OBJC_EXPORT SEL _Nonnull method_getName(Method _Nonnull m);  // iOS 2.0
 OBJC_EXPORT IMP _Nonnull method_getImplementation(Method _Nonnull m);  // iOS 2.0
@@ -143,7 +146,7 @@ OBJC_EXPORT void method_getArgumentType(Method _Nonnull m, unsigned int index, c
 OBJC_EXPORT IMP _Nonnull method_setImplementation(Method _Nonnull m, IMP _Nonnull imp);  // iOS 2.0
 OBJC_EXPORT void method_exchangeImplementations(Method _Nonnull m1, Method _Nonnull m2);  // iOS 2.0
 
-// Working with Libraries
+// Topic: Working with Libraries
 
 struct mach_header;
 typedef void (*objc_func_loadImage)(const struct mach_header * _Nonnull header);
@@ -154,11 +157,11 @@ OBJC_EXPORT const char * _Nullable class_getImageName(Class _Nullable cls);  // 
 OBJC_EXPORT const char * _Nonnull * _Nullable objc_copyClassNamesForImage(const char * _Nonnull image, unsigned int * _Nullable outCount);  // iOS 2.0
 OBJC_EXPORT void objc_addLoadImageFunc(objc_func_loadImage _Nonnull func);  // iOS 13.0
 
-// Working with Selectors
+// Topic: Working with Selectors
 
 OBJC_EXPORT BOOL sel_isEqual(SEL _Nonnull lhs, SEL _Nonnull rhs);  // iOS 2.0
 
-// Working with Protocols
+// Topic: Working with Protocols
 
 OBJC_EXPORT Protocol * _Nullable objc_getProtocol(const char * _Nonnull name);  // iOS 2.0
 OBJC_EXPORT Protocol * __unsafe_unretained _Nonnull * _Nullable objc_copyProtocolList(unsigned int * _Nullable outCount);  // iOS 2.0
@@ -177,14 +180,14 @@ OBJC_EXPORT objc_property_t _Nullable protocol_getProperty(Protocol * _Nonnull p
 OBJC_EXPORT Protocol * __unsafe_unretained _Nonnull * _Nullable protocol_copyProtocolList(Protocol * _Nonnull proto, unsigned int * _Nullable outCount);  // iOS 2.0
 OBJC_EXPORT BOOL protocol_conformsToProtocol(Protocol * _Nullable proto, Protocol * _Nullable other);  // iOS 2.0
 
-// Working with Properties
+// Topic: Working with Properties
 
 OBJC_EXPORT const char * _Nonnull property_getName(objc_property_t _Nonnull property);  // iOS 2.0
 OBJC_EXPORT const char * _Nullable property_getAttributes(objc_property_t _Nonnull property);  // iOS 2.0
 OBJC_EXPORT char * _Nullable property_copyAttributeValue(objc_property_t _Nonnull property, const char * _Nonnull attributeName);  // iOS 4.3
 OBJC_EXPORT objc_property_attribute_t * _Nullable property_copyAttributeList(objc_property_t _Nonnull property, unsigned int * _Nullable outCount);  // iOS 4.3
 
-// Using Objective-C Language Features
+// Topic: Using Objective-C Language Features
 
 OBJC_EXPORT void objc_enumerationMutation(id _Nonnull obj);  // iOS 2.0
 OBJC_EXPORT void objc_setEnumerationMutationHandler(void (* _Nullable handler)(id _Nonnull));  // iOS 2.0

@@ -3,8 +3,8 @@
 // https://developer.apple.com/documentation/objectivec/protocol. The class is the runtime
 // library's own; it has no documented member.
 
-#ifndef _OBJC_PROTOCOL_H_
-#define _OBJC_PROTOCOL_H_
+#ifndef NASHI_OBJC_PROTOCOL_H
+#define NASHI_OBJC_PROTOCOL_H
 
 #if defined(__OBJC__)
 
