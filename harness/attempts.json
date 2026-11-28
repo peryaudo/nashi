@@ -31,6 +31,10 @@
   "fails": 1,
   "moved": 0
  },
+ "Combine/Schedulers": {
+  "fails": 0,
+  "moved": 0
+ },
  "Combine/Sequence": {
   "fails": 0,
   "moved": 0
@@ -280,6 +284,10 @@
   "moved": 0
  },
  "M2/oracle-daemon-start": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M2/patch-rebase": {
   "fails": 0,
   "moved": 0
  },
