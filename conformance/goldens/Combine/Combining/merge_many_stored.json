@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Combining/merge_many_stored",
+  "records": [
+    {
+      "key": "events before any call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "publishers[0] is a",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "publishers[1] is b",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39aa2345ddc6a712b1de8f9febce3bb33bab7f6d7d8564b62059fdbfeca66c55"
+}

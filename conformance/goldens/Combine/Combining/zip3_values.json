@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/zip3_values",
+  "records": [
+    {
+      "key": "events before any publisher finished",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "subscription", "a request unlimited", "b request unlimited", "c request unlimited", "a got back max 0", "a got back max 0", "b got back max 0", "value (1, \"a\", 21)", "c got back max 0", "a got back max 0", "b got back max 0"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "subscription", "a request unlimited", "b request unlimited", "c request unlimited", "a got back max 0", "a got back max 0", "b got back max 0", "value (1, \"a\", 21)", "c got back max 0", "a got back max 0", "b got back max 0", "a sends finished", "b sends finished", "c sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a68e0c1fc85aabad4e60f165670d8f04254157438bc5c9f1768b30a355a1b7bb"
+}

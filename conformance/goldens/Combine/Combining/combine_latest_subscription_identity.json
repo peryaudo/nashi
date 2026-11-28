@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/combine_latest_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the first publisher",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "CombineLatest"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b915305a4c2b5f26d927f121f0777d3545d5b6ae54ae92b26f519c1f9c3381a"
+}

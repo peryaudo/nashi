@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/combine_latest_inner_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "054a87596f1c746d641d97d701bab688d3d9a9b6b4d05de4257fa08db667dc63"
+}

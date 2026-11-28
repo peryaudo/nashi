@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/zip_after_completion_other",
+  "records": [
+    {
+      "key": "events at the end",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "subscription", "a request unlimited", "b request unlimited", "a got back max 0", "value (101, \"p\")", "b got back max 0", "a sends finished", "b cancel", "finished", "b sends finished"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "subscription", "a request unlimited", "b request unlimited", "a got back max 0", "value (101, \"p\")", "b got back max 0", "a sends finished", "b cancel", "finished", "b sends finished", "a got back max 0", "b sends failure bang"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08368ca3c63a21056a92c8a13dc642073588eb6bfd758604c62a4ad8e14c3cc6"
+}

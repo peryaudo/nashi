@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/MergeMany_init_variadic_boundary",
+  "records": [
+    {
+      "key": "events at the call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "value 1", "a got back max 0", "a sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7189fd8091774755f749a0d292ed40a5890fe16a1ce3638b6a56553a8cb4b23a"
+}

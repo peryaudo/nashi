@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/combine_latest_cancel",
+  "records": [
+    {
+      "key": "events after cancel()",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "subscription", "a request unlimited", "b request unlimited", "a got back max 0", "value (1, \"a\")", "b got back max 0", "a cancel", "b cancel"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "subscription", "a request unlimited", "b request unlimited", "a got back max 0", "value (1, \"a\")", "b got back max 0", "a cancel", "b cancel", "a got back max 0", "a sends finished", "b sends failure boom", "failure boom"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f3789a8bf26b8dc8f6d2e8c1b51316f5cd60582410fa2bd2440da307871b6a9"
+}

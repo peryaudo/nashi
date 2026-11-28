@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/zip3_inner_identity",
+  "records": [
+    {
+      "key": "something subscribed to the publisher",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it is the downstream subscriber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Zip"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c7d5ec74cc2c2362fe6805f07eb2b02092f0e2f82dde36fe6fe64f564914946"
+}

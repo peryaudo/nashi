@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/combine_latest_just",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value (1, \"a\")", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e0e86cb4feefa5a0dec0aa1a0792122816e1e466d134fd3bc26603fd152a654"
+}

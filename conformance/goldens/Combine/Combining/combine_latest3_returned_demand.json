@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/combine_latest3_returned_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "subscription", "a request max 1", "b request max 1", "c request max 1", "a got back max 0", "b got back max 0", "value (1, \"a\", 21)", "c got back max 1", "value (2, \"a\", 21)", "a got back max 1", "value (2, \"b\", 21)", "b got back max 1", "value (3, \"b\", 21)", "a got back max 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e19727a3ebba6d677878bf05b5b18046143e981b657ba8dbdc2af644998dbed"
+}

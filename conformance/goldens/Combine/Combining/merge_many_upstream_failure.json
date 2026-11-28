@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/merge_many_upstream_failure",
+  "records": [
+    {
+      "key": "events after the failure",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "value 1", "a got back max 0", "value 11", "b got back max 0", "a sends failure boom", "a cancel", "b cancel", "failure boom"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "value 1", "a got back max 0", "value 11", "b got back max 0", "a sends failure boom", "a cancel", "b cancel", "failure boom", "value 12", "b got back max 0", "b sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c191e84435b8c49069bc9e0709963d3171e79f21d19607d3d01dda7612e715f"
+}

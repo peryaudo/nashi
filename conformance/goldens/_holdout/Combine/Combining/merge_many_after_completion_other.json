@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/merge_many_after_completion_other",
+  "records": [
+    {
+      "key": "events at the end",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "value 101", "a got back max 0", "value 111", "b got back max 0", "a sends finished", "b sends finished", "finished"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "value 101", "a got back max 0", "value 111", "b got back max 0", "a sends finished", "b sends finished", "finished", "value 105", "a got back max 0", "b sends failure bang"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94507ce6d1686cedcbb56a668c475238119bc0196f25652af5b48239b37b0745"
+}

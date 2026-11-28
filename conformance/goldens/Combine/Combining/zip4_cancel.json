@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/zip4_cancel",
+  "records": [
+    {
+      "key": "events after cancel()",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "d subscribed", "subscription", "a request unlimited", "b request unlimited", "c request unlimited", "d request unlimited", "a got back max 0", "b got back max 0", "c got back max 0", "value (1, \"a\", 21, \"k\")", "d got back max 0", "a cancel", "b cancel", "c cancel", "d cancel"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "d subscribed", "subscription", "a request unlimited", "b request unlimited", "c request unlimited", "d request unlimited", "a got back max 0", "b got back max 0", "c got back max 0", "value (1, \"a\", 21, \"k\")", "d got back max 0", "a cancel", "b cancel", "c cancel", "d cancel", "a got back max 0", "a sends finished", "b sends failure boom"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d7129b8b35cbe681c0b1e5d2db2a50b8358d9dc8330144b207d9f47b6c9e635"
+}

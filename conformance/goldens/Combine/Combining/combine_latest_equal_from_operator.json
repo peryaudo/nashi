@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/combine_latest_equal_from_operator",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "902a4ca563dec607c6648dfe558875a6f6c8913178a779c858d76d078abbea8a"
+}

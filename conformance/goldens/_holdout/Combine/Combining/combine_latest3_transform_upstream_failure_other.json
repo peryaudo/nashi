@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/combine_latest3_transform_upstream_failure_other",
+  "records": [
+    {
+      "key": "events after the failure",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "subscription", "a request unlimited", "b request unlimited", "c request unlimited", "a got back max 0", "b got back max 0", "transform 101 p 121", "value 101-p-121", "c got back max 0", "a sends failure bang", "b cancel", "c cancel", "failure bang"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "subscription", "a request unlimited", "b request unlimited", "c request unlimited", "a got back max 0", "b got back max 0", "transform 101 p 121", "value 101-p-121", "c got back max 0", "a sends failure bang", "b cancel", "c cancel", "failure bang", "b got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74fe0e6cd9e4252e128342bf0c6418ade366e8612c62bf4c6e1b8bd0c11151f1"
+}

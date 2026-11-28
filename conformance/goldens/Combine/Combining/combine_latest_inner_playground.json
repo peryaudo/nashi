@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/combine_latest_inner_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<none>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29fd96dda00d3e67630b1fa43fd04140418d64e8e7d4a7c97fb10b6ca695a10e"
+}

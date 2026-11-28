@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/merge4_empty",
+  "records": [
+    {
+      "key": "events after the first publisher finished",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "c subscribed", "c request unlimited", "d subscribed", "d request unlimited", "a sends finished"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "c subscribed", "c request unlimited", "d subscribed", "d request unlimited", "a sends finished", "b sends finished", "c sends finished", "d sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5dbe7a9e460a5206a8614e55cfe6b8c19461afb16f2426ba642a8373894c27e9"
+}

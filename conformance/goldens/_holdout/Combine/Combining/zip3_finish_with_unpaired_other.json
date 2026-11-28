@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Combining/zip3_finish_with_unpaired_other",
+  "records": [
+    {
+      "key": "events after the first publisher finished with two elements unused",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "subscription", "a request unlimited", "b request unlimited", "c request unlimited", "a got back max 0", "a got back max 0", "a sends finished"]
+    },
+    {
+      "key": "events after the others sent one element each",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "subscription", "a request unlimited", "b request unlimited", "c request unlimited", "a got back max 0", "a got back max 0", "a sends finished", "b got back max 0", "value (101, \"p\", 121)", "c got back max 0"]
+    },
+    {
+      "key": "events after they sent a second",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "subscription", "a request unlimited", "b request unlimited", "c request unlimited", "a got back max 0", "a got back max 0", "a sends finished", "b got back max 0", "value (101, \"p\", 121)", "c got back max 0", "b got back max 0", "value (102, \"q\", 122)", "b cancel", "c cancel", "finished", "c got back max 0"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "subscription", "a request unlimited", "b request unlimited", "c request unlimited", "a got back max 0", "a got back max 0", "a sends finished", "b got back max 0", "value (101, \"p\", 121)", "c got back max 0", "b got back max 0", "value (102, \"q\", 122)", "b cancel", "c cancel", "finished", "c got back max 0", "b sends finished", "c sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ea6d3bcb1caeb715703f6c28e7e68b5cf6165cc4eb1078c235ff4ac06815b3d"
+}

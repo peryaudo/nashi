@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/combine_latest_transform_map_upstream",
+  "records": [
+    {
+      "key": "upstream of the map is equal to the publisher made of the same parts",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "transform of the map applied to a tuple",
+      "kind": "value",
+      "value": "4-d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c228f8c5de60d23cc59e21996497eb6a33c063e6e8eef4a45c3d7821befc0da6"
+}

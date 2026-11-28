@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/Zip3_init_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "subscription", "a request unlimited", "b request unlimited", "c request unlimited", "a got back max 0", "a got back max 0", "b got back max 0", "value (1, \"a\", 21)", "c got back max 0", "a got back max 0", "b got back max 0", "a sends finished", "b sends finished", "c sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f048560e70b107d71d1728c696f32dcc23762ad0f2b66d9c61b78975339547a7"
+}

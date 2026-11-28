@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/merge_failure_without_demand_other",
+  "records": [
+    {
+      "key": "events after the failure",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request max 1", "b subscribed", "b request max 1", "a sends failure bang", "a cancel", "b cancel", "failure bang"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request max 1", "b subscribed", "b request max 1", "a sends failure bang", "a cancel", "b cancel", "failure bang", "b got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6bb7961caac51883fefb2d1880e48651d34cf337e11c264a5c5806bdb1903d33"
+}

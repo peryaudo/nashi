@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/Merge4_merge_with_1_values_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "c subscribed", "c request unlimited", "d subscribed", "d request unlimited", "e subscribed", "e request unlimited", "value 101", "a got back max 0", "value 111", "b got back max 0", "value 121", "c got back max 0", "value 131", "d got back max 0", "value 141", "e got back max 0", "a sends finished", "b sends finished", "c sends finished", "d sends finished", "e sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44ddb0ae61350abe224c5657a99bbad2d2ab3da31db6daf706d8aa5d1c35d8e0"
+}

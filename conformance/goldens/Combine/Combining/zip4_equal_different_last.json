@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/zip4_equal_different_last",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unequal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8376dcaec3ec8f8e5771762427808df624342af7d8444d4944d895a5862ec929"
+}

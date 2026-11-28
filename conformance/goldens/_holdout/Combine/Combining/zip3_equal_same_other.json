@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/zip3_equal_same_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unequal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ceaea713016dda5f8139c1844ba8a8c4a6fe093ee88420efde47d92f4e3c66ff"
+}

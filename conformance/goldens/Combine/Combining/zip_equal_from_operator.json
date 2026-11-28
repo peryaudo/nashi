@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/zip_equal_from_operator",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63dbcc5df43b0ae7de1cc5cd13fd02b5e2fbd95b6cf054604e3f07d1fe66f316"
+}

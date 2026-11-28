@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Combining/zip_inner_describable",
+  "records": [
+    {
+      "key": "something subscribed to the publisher",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CustomReflectable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CustomPlaygroundDisplayConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Subscription",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e3d630acc41c21efbecaf73b24f9bca510ffd965fb7dc244e3a0c7879703d80"
+}

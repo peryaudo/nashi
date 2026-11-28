@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/combine_latest_first_is_fail",
+  "records": [
+    {
+      "key": "events after subscribing",
+      "kind": "value",
+      "value": ["b subscribed", "subscription", "failure boom"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["b subscribed", "subscription", "failure boom", "b got back max 0", "b sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d6d48fcd1e346796cd1001e3de3de0b83401222addf64a05899d16fb32653e3"
+}

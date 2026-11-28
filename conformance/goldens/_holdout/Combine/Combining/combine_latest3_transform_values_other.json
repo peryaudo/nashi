@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/combine_latest3_transform_values_other",
+  "records": [
+    {
+      "key": "events before any publisher finished",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "subscription", "a request unlimited", "b request unlimited", "c request unlimited", "a got back max 0", "a got back max 0", "b got back max 0", "transform 102 p 121", "value 102-p-121", "c got back max 0", "transform 103 p 121", "value 103-p-121", "a got back max 0", "transform 103 q 121", "value 103-q-121", "b got back max 0"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "subscription", "a request unlimited", "b request unlimited", "c request unlimited", "a got back max 0", "a got back max 0", "b got back max 0", "transform 102 p 121", "value 102-p-121", "c got back max 0", "transform 103 p 121", "value 103-p-121", "a got back max 0", "transform 103 q 121", "value 103-q-121", "b got back max 0", "a sends finished", "b sends finished", "c sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b96b200b04589e156a3bd2248e1addad3da239711b33569e6c3fc0cef8f0bbc5"
+}

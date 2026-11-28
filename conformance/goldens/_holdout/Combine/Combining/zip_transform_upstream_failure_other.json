@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/zip_transform_upstream_failure_other",
+  "records": [
+    {
+      "key": "events after the failure",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "subscription", "a request unlimited", "b request unlimited", "a got back max 0", "transform 101 p", "value 101-p", "b got back max 0", "a sends failure bang", "a cancel", "b cancel", "failure bang"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "subscription", "a request unlimited", "b request unlimited", "a got back max 0", "transform 101 p", "value 101-p", "b got back max 0", "a sends failure bang", "a cancel", "b cancel", "failure bang", "b got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d88e8cb9e3339be240a0c0169dde9a322789d7268f06e3ea99f7f669a3689e72"
+}

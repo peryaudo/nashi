@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/Merge4_init_same_as_operator",
+  "records": [
+    {
+      "key": "made with the initializer",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "c subscribed", "c request unlimited", "d subscribed", "d request unlimited", "value 1", "a got back max 0", "value 11", "b got back max 0", "value 21", "c got back max 0", "value 31", "d got back max 0", "value 2", "a got back max 0", "a sends finished", "b sends finished", "c sends finished", "d sends finished", "finished"]
+    },
+    {
+      "key": "made with the operator",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "c subscribed", "c request unlimited", "d subscribed", "d request unlimited", "value 1", "a got back max 0", "value 11", "b got back max 0", "value 21", "c got back max 0", "value 31", "d got back max 0", "value 2", "a got back max 0", "a sends finished", "b sends finished", "c sends finished", "d sends finished", "finished"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea5656f1bf23fb2cc6091a260e468e04c3cb8af6629ecf898fc7567f93f103e8"
+}

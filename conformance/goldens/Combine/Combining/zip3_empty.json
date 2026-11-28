@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/zip3_empty",
+  "records": [
+    {
+      "key": "events after the first publisher finished",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "subscription", "a request unlimited", "b request unlimited", "c request unlimited", "a sends finished", "b cancel", "c cancel", "finished"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "subscription", "a request unlimited", "b request unlimited", "c request unlimited", "a sends finished", "b cancel", "c cancel", "finished", "b sends finished", "c sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b1024eb2fad79f7490112604d953f443091e166a2b04723062de172ca626fa9"
+}

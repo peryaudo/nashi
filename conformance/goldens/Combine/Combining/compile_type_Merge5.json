@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/compile_type_Merge5",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a57a5258f26e4e9c4a2cfbfbecdf8c8b814136266577243e60ef9ad47811c75b"
+}

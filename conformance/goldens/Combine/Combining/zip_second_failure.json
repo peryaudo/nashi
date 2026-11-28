@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/zip_second_failure",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "subscription", "a request unlimited", "b request unlimited", "a got back max 0", "value (1, \"a\")", "b got back max 0", "a sends failure boom", "a cancel", "b cancel", "failure boom", "b sends failure bang"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e43d257bfc80e2da3b58a732cef2a28961bbbed2e54f2da1295544163360198"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/Merge7_init_values_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "c subscribed", "c request unlimited", "d subscribed", "d request unlimited", "e subscribed", "e request unlimited", "f subscribed", "f request unlimited", "g subscribed", "g request unlimited", "value 101", "a got back max 0", "value 111", "b got back max 0", "value 121", "c got back max 0", "value 131", "d got back max 0", "value 141", "e got back max 0", "value 151", "f got back max 0", "value 161", "g got back max 0", "value 102", "a got back max 0", "value 162", "g got back max 0", "a sends finished", "b sends finished", "c sends finished", "d sends finished", "e sends finished", "f sends finished", "g sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14646ce36466619086fd1b31c665d34ab828c47937e4886e7d359aa0b9d46569"
+}

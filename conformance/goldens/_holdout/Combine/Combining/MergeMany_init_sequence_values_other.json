@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/MergeMany_init_sequence_values_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "c subscribed", "c request unlimited", "value 101", "a got back max 0", "value 111", "b got back max 0", "value 121", "c got back max 0", "value 122", "c got back max 0", "a sends finished", "b sends finished", "c sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4db43a2d30f3c79014a655e1c2ce6956ed347aa0b4ec1a4fc212bd283cef73a7"
+}

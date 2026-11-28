@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/zip4_last_finishes_without_element",
+  "records": [
+    {
+      "key": "events after the last publisher finished without an element",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "d subscribed", "subscription", "a request unlimited", "b request unlimited", "c request unlimited", "d request unlimited", "a got back max 0", "d sends finished", "a cancel", "b cancel", "c cancel", "finished"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "d subscribed", "subscription", "a request unlimited", "b request unlimited", "c request unlimited", "d request unlimited", "a got back max 0", "d sends finished", "a cancel", "b cancel", "c cancel", "finished", "a got back max 0", "a sends finished", "b sends finished", "c sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "782bce719ca0d53868e0234844b74a7e94a3b97087f16ca702fcf5b5e65be801"
+}

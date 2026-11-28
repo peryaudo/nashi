@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/merge8_upstream_failure",
+  "records": [
+    {
+      "key": "events after the failure",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "c subscribed", "c request unlimited", "d subscribed", "d request unlimited", "e subscribed", "e request unlimited", "f subscribed", "f request unlimited", "g subscribed", "g request unlimited", "h subscribed", "h request unlimited", "value 1", "a got back max 0", "value 11", "b got back max 0", "value 21", "c got back max 0", "value 31", "d got back max 0", "value 41", "e got back max 0", "value 51", "f got back max 0", "value 61", "g got back max 0", "value 71", "h got back max 0", "a sends failure boom", "a cancel", "b cancel", "c cancel", "d cancel", "e cancel", "f cancel", "g cancel", "h cancel", "failure boom"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "c subscribed", "c request unlimited", "d subscribed", "d request unlimited", "e subscribed", "e request unlimited", "f subscribed", "f request unlimited", "g subscribed", "g request unlimited", "h subscribed", "h request unlimited", "value 1", "a got back max 0", "value 11", "b got back max 0", "value 21", "c got back max 0", "value 31", "d got back max 0", "value 41", "e got back max 0", "value 51", "f got back max 0", "value 61", "g got back max 0", "value 71", "h got back max 0", "a sends failure boom", "a cancel", "b cancel", "c cancel", "d cancel", "e cancel", "f cancel", "g cancel", "h cancel", "failure boom", "value 12", "b got back max 0", "b sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9eabbf249c518d0025dc4b494e754fb5d4f79fd9a04b0564f7954bc8e2f7225"
+}

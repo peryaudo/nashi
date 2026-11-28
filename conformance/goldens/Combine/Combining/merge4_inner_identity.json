@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/merge4_inner_identity",
+  "records": [
+    {
+      "key": "something subscribed to the publisher",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it is the downstream subscriber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Merge"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f8255120e5ecd8303c2c906f663e585858b4ca253d3f508e80ba81a0819ad36"
+}

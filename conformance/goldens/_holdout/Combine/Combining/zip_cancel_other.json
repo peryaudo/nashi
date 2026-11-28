@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/zip_cancel_other",
+  "records": [
+    {
+      "key": "events after cancel()",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "subscription", "a request unlimited", "b request unlimited", "a got back max 0", "value (101, \"p\")", "b got back max 0", "a cancel", "b cancel"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "subscription", "a request unlimited", "b request unlimited", "a got back max 0", "value (101, \"p\")", "b got back max 0", "a cancel", "b cancel", "a got back max 0", "a sends finished", "b sends failure bang"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "438fac954e9aca7d399b62cd12a1efbade3c198c70fe38c820b5ab73fa9871a2"
+}

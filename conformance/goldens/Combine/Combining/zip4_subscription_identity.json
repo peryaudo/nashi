@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/zip4_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the first publisher",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Zip"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5591cef31396fa94424b08078858db26fe2530ee03f4bf0b66c4641c1261e263"
+}

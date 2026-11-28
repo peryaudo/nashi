@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/combine_latest_subscription_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "CombineLatest"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1058c646772238fc39b29a954ff6fb95c0f23e1990065f0185344a47a0b8ebf"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/MergeMany_init_sequence_boundary",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b61c5161218874231d923016fa0a88e679213d4181cd7846ccbc1aa7e1cae348"
+}

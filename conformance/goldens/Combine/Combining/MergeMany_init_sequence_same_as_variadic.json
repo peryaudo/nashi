@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/MergeMany_init_sequence_same_as_variadic",
+  "records": [
+    {
+      "key": "made from a sequence",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "c subscribed", "c request unlimited", "value 1", "a got back max 0", "value 11", "b got back max 0", "value 21", "c got back max 0", "a sends finished", "b sends finished", "c sends finished", "finished"]
+    },
+    {
+      "key": "made from publishers written out",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "c subscribed", "c request unlimited", "value 1", "a got back max 0", "value 11", "b got back max 0", "value 21", "c got back max 0", "a sends finished", "b sends finished", "c sends finished", "finished"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05174c7c0a66985dc4f5e5cc8956545c316119b33de9220ae29fb072fab3970c"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/zip_second_subscription",
+  "records": [
+    {
+      "key": "events after the second subscription",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "subscription", "a request unlimited", "b request unlimited", "second cancel"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "subscription", "a request unlimited", "b request unlimited", "second cancel", "a got back max 0", "value (1, \"a\")", "b got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1abb2e971064efeffaa509b855c5b662fae91c3bf3e710481f0e17c20fd84b40"
+}

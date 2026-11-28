@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/zip_failure_before_elements",
+  "records": [
+    {
+      "key": "events after the failure",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "subscription", "a request unlimited", "b request unlimited", "b sends failure boom", "a cancel", "b cancel", "failure boom"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "subscription", "a request unlimited", "b request unlimited", "b sends failure boom", "a cancel", "b cancel", "failure boom", "a got back max 0", "a sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5070816c228a30ff188563a55d8cdc34677c1a1540af3092504d0cacfc6ad85"
+}

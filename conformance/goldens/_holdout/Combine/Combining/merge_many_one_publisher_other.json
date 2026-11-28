@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/merge_many_one_publisher_other",
+  "records": [
+    {
+      "key": "events after subscribing without a request",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request max 1"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request max 1", "value 101", "a got back max 1", "a sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d94ba28fd317fe8a81c5fe0e907a4ce2e9a639428295d6ff3244925aa390cd0"
+}

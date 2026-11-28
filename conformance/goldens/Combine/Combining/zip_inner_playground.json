@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/zip_inner_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Zip"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44f71ac23dcc462bc2e32f8318eca5c6686eabc5208da9cb4dca49567ee946c7"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/zip_one_finishes_first_other",
+  "records": [
+    {
+      "key": "events after the first publisher finished",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "subscription", "a request unlimited", "b request unlimited", "a got back max 0", "a sends finished"]
+    },
+    {
+      "key": "events before the others finished",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "subscription", "a request unlimited", "b request unlimited", "a got back max 0", "a sends finished", "value (101, \"p\")", "b cancel", "finished", "b got back max 0", "b got back max 0"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "subscription", "a request unlimited", "b request unlimited", "a got back max 0", "a sends finished", "value (101, \"p\")", "b cancel", "finished", "b got back max 0", "b got back max 0", "b sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d0a87817a38acc4873ba28f4ba0cc5ad4e1b22c79e31c5a10802f947d567ddb"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/zip_cancel_twice",
+  "records": [
+    {
+      "key": "events after the first cancel()",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "subscription", "a request unlimited", "b request unlimited", "a cancel", "b cancel"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "subscription", "a request unlimited", "b request unlimited", "a cancel", "b cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efeda76771c9ab17379a5556b9eaff38e84e24e439fa5bdfcf001af7ca18bac7"
+}

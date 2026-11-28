@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/combine_latest3_last_finishes_without_element",
+  "records": [
+    {
+      "key": "events after the last publisher finished without an element",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "subscription", "a request unlimited", "b request unlimited", "c request unlimited", "a got back max 0", "c sends finished"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "subscription", "a request unlimited", "b request unlimited", "c request unlimited", "a got back max 0", "c sends finished", "a got back max 0", "a sends finished", "b sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69f7a1b7ffc7ba8317bd018fa34fd0fdde06d3450f69666d0fbc31c7e0f4ff55"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/merge6_upstream_failure_other",
+  "records": [
+    {
+      "key": "events after the failure",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "c subscribed", "c request unlimited", "d subscribed", "d request unlimited", "e subscribed", "e request unlimited", "f subscribed", "f request unlimited", "value 101", "a got back max 0", "value 111", "b got back max 0", "value 121", "c got back max 0", "value 131", "d got back max 0", "value 141", "e got back max 0", "value 151", "f got back max 0", "a sends failure bang", "a cancel", "b cancel", "c cancel", "d cancel", "e cancel", "f cancel", "failure bang"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "c subscribed", "c request unlimited", "d subscribed", "d request unlimited", "e subscribed", "e request unlimited", "f subscribed", "f request unlimited", "value 101", "a got back max 0", "value 111", "b got back max 0", "value 121", "c got back max 0", "value 131", "d got back max 0", "value 141", "e got back max 0", "value 151", "f got back max 0", "a sends failure bang", "a cancel", "b cancel", "c cancel", "d cancel", "e cancel", "f cancel", "failure bang", "value 112", "b got back max 0", "b sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cefa71160f1ec3f2d5d548d40122eadc07d0f8a915adaf6430aad05275279e68"
+}

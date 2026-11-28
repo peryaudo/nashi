@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Combining/merge4_demand_in_steps_other",
+  "records": [
+    {
+      "key": "events after subscribing without a request",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request max 1", "b subscribed", "b request max 1", "c subscribed", "c request max 1", "d subscribed", "d request max 1"]
+    },
+    {
+      "key": "events after a request of 3",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request max 1", "b subscribed", "b request max 1", "c subscribed", "c request max 1", "d subscribed", "d request max 1"]
+    },
+    {
+      "key": "events after a further request of 2",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request max 1", "b subscribed", "b request max 1", "c subscribed", "c request max 1", "d subscribed", "d request max 1"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request max 1", "b subscribed", "b request max 1", "c subscribed", "c request max 1", "d subscribed", "d request max 1", "a request unlimited", "b request unlimited", "c request unlimited", "d request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97e027f4c2816a187d8772272b0bd4202e9ab687eedaa89293b789125db7cd2a"
+}

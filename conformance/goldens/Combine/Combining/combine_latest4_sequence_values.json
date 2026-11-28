@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/combine_latest4_sequence_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value (3, \"b\", 22, \"k\")", "value (3, \"b\", 22, \"l\")", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10cf36f4fcaaee2e8c4334c9c6135557a3b5e7b2bc818ca7895e56f8ea26d83f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/prop_Zip_b_subscribed_directly",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["b subscribed", "subscription", "b request unlimited", "value a", "b got back max 0", "b sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "873675adb1284902e158cfa345628449f890a12ad4adecb7ded14c4126b12789"
+}

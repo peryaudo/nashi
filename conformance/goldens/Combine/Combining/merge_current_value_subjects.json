@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/merge_current_value_subjects",
+  "records": [
+    {
+      "key": "events after subscribing",
+      "kind": "value",
+      "value": ["value 1", "value 11"]
+    },
+    {
+      "key": "events after one more element of each",
+      "kind": "value",
+      "value": ["value 1", "value 11", "value 2", "value 12"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value 1", "value 11", "value 2", "value 12", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b5479de4e711092dfaa9e30fe07b9174ab9889379057698d02cab829331fa49"
+}

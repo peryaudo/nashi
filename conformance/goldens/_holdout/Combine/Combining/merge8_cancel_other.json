@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/merge8_cancel_other",
+  "records": [
+    {
+      "key": "events after cancel()",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "c subscribed", "c request unlimited", "d subscribed", "d request unlimited", "e subscribed", "e request unlimited", "f subscribed", "f request unlimited", "g subscribed", "g request unlimited", "h subscribed", "h request unlimited", "value 101", "a got back max 0", "value 111", "b got back max 0", "value 121", "c got back max 0", "value 131", "d got back max 0", "value 141", "e got back max 0", "value 151", "f got back max 0", "value 161", "g got back max 0", "value 171", "h got back max 0", "a cancel", "b cancel", "c cancel", "d cancel", "e cancel", "f cancel", "g cancel", "h cancel"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "c subscribed", "c request unlimited", "d subscribed", "d request unlimited", "e subscribed", "e request unlimited", "f subscribed", "f request unlimited", "g subscribed", "g request unlimited", "h subscribed", "h request unlimited", "value 101", "a got back max 0", "value 111", "b got back max 0", "value 121", "c got back max 0", "value 131", "d got back max 0", "value 141", "e got back max 0", "value 151", "f got back max 0", "value 161", "g got back max 0", "value 171", "h got back max 0", "a cancel", "b cancel", "c cancel", "d cancel", "e cancel", "f cancel", "g cancel", "h cancel", "value 102", "a got back max 0", "a sends finished", "b sends failure bang"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d9dc17a7dc34435e39e12e7dc0e6f53cc5862ddd0e2c19d51ff17603f07c348"
+}

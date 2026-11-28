@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/zip_equal_different_first",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unequal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ce314c6c641a3ee0adb8668361ae510ff46c90b0468c479b1132b20feb15438"
+}

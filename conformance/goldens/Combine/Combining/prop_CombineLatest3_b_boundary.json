@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/prop_CombineLatest3_b_boundary",
+  "records": [
+    {
+      "key": "elements of the publisher held",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca8e83f7064cad8f7aaba766dbdd87eefce3326a9861dda58aab42b7f018b3be"
+}

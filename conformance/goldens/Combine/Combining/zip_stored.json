@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/zip_stored",
+  "records": [
+    {
+      "key": "events before any call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "a is the publisher given",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b is the publisher given",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea55eff6975ad37e65e9cc3a1310889dc9a4b38594b3ca19f7b3db3760342efa"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/prop_Zip4_d_boundary",
+  "records": [
+    {
+      "key": "elements of the publisher held",
+      "kind": "value",
+      "value": ["k", "l"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1fb8a34d6c40aac28be202486845a904530a009a927880d9e5676fb4c5f2957"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/prop_CombineLatest_b_subscribed_directly",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["b subscribed", "subscription", "b request unlimited", "value a", "b got back max 0", "b sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9825041eb74c9b118d3c1609fb0a069e82380e38d78213573f850d466cd4d169"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/prop_Merge3_c",
+  "records": [
+    {
+      "key": "is the publisher given",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fb8bbbc6067e390deb492fbd8fdba4a26cac75fbc52863463b05d45f4ea70f4"
+}

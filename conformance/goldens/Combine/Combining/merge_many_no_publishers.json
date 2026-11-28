@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/merge_many_no_publishers",
+  "records": [
+    {
+      "key": "events after subscribing without a request",
+      "kind": "value",
+      "value": ["subscription"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a8ffcec661a29d4ed7e431f6c2cf95c17dbe0642ab3083a637c46dfb6b3b525"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/merge_many_values_other",
+  "records": [
+    {
+      "key": "events before the other publishers finished",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "value 101", "a got back max 0", "value 111", "b got back max 0", "value 102", "a got back max 0", "value 112", "b got back max 0", "a sends finished"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "value 101", "a got back max 0", "value 111", "b got back max 0", "value 102", "a got back max 0", "value 112", "b got back max 0", "a sends finished", "b sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f1b76acb75bac1a9935aa78f34925d3befd10919493fe4a14a6192d5765d3c2"
+}

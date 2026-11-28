@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/prop_Merge3_a_boundary",
+  "records": [
+    {
+      "key": "elements of the publisher held",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9557f20d4e07d2a3c70dfb84edbd1d552347332d0f350ffa70ccba62786e16c0"
+}

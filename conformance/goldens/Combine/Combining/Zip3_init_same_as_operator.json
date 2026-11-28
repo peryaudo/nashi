@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/Zip3_init_same_as_operator",
+  "records": [
+    {
+      "key": "made with the initializer",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "subscription", "a request unlimited", "b request unlimited", "c request unlimited", "a got back max 0", "b got back max 0", "value (1, \"a\", 21)", "c got back max 0", "a got back max 0", "a sends finished", "b sends finished", "c cancel", "finished", "c sends finished"]
+    },
+    {
+      "key": "made with the operator",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "subscription", "a request unlimited", "b request unlimited", "c request unlimited", "a got back max 0", "b got back max 0", "value (1, \"a\", 21)", "c got back max 0", "a got back max 0", "a sends finished", "b sends finished", "c cancel", "finished", "c sends finished"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87c98629181517998d7c3c6042f1474f6f87d0e3d669da5b65a1eaba65af47d6"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/merge_stored",
+  "records": [
+    {
+      "key": "events before any call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "a is the publisher given",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b is the publisher given",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c4b45ac0f35a3a530acfd7d10a2f60682d72c15adf8549dbfdb86e216004f6a"
+}

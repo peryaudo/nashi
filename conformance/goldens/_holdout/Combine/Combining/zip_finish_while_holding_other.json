@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/zip_finish_while_holding_other",
+  "records": [
+    {
+      "key": "events after every publisher finished without a request",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "subscription", "a got back max 0", "value (101, \"p\")", "b got back max 0", "a sends finished", "b cancel", "finished", "b sends finished"]
+    },
+    {
+      "key": "events after a request of one",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "subscription", "a got back max 0", "value (101, \"p\")", "b got back max 0", "a sends finished", "b cancel", "finished", "b sends finished"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "subscription", "a got back max 0", "value (101, \"p\")", "b got back max 0", "a sends finished", "b cancel", "finished", "b sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0db7907a60e1ffe09e0dcaad8d77d5172f91f9df9c31414db6ac915bf1bbb8e5"
+}

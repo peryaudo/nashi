@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/merge_releases_on_cancel",
+  "records": [
+    {
+      "key": "subscriber alive after subscribing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscriber alive after cancel()",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7c6f01979cebf62575772b1e25b19f142fb295370ed816dca09cc642930faf7"
+}

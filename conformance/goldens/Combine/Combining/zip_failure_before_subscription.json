@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/zip_failure_before_subscription",
+  "records": [
+    {
+      "key": "events after the failure",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "a sends failure boom"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "a sends failure boom", "subscription", "a cancel", "a cancel", "b cancel", "failure boom", "b got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf15c8ccd0c07334ca048825b007dcce86f66213b67da10ab418307810363952"
+}

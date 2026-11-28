@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/MergeMany_merge_with_boundary",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "holds the publisher given",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0449ade5ea8cf977f4c808e4cc45206989f4aa2e6abfdf6a41bd09b3783189f8"
+}

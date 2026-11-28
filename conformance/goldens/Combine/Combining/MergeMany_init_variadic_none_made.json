@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/MergeMany_init_variadic_none_made",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d550863698bf2a5f85a25d1a31c22190f8147c0e64d48338bd14701abc0ad18"
+}

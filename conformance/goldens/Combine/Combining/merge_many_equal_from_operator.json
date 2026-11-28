@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/merge_many_equal_from_operator",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outputs of the publishers held",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "645b3cd2c91365058952aff8a3c7ca283607dbcabe93b0002248e314b58afca5"
+}
