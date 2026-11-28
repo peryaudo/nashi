@@ -38,8 +38,9 @@ extension Publishers {
 
         public func receive<S>(subscriber: S) where S: Subscriber, Upstream.Failure == S.Failure, Upstream.Output == S.Input {
             let predicate = self.predicate
-            let fold = ReducingFold<Upstream.Output, Upstream.Output, S.Failure>.closure { current, input in
-                (predicate(input) ? input : current, false)
+            let latest = LatestMatch<Upstream.Output>()
+            let fold = ReducingFold<Upstream.Output, Upstream.Output, S.Failure>.closure { _, input in
+                (latest.update(input, matches: predicate(input)), false)
             }
             upstream.subscribe(ReducingSubscription(name: "LastWhere", downstream: subscriber, initial: nil, fold: fold, result: { $0 }, failure: { $0 }))
         }
@@ -62,10 +63,29 @@ extension Publishers {
 
         public func receive<S>(subscriber: S) where S: Subscriber, S.Failure == any Error, Upstream.Output == S.Input {
             let predicate = self.predicate
-            let fold = ReducingFold<Upstream.Output, Upstream.Output, any Error>.closure { (current: Upstream.Output?, input: Upstream.Output) throws(any Error) in
-                (try predicate(input) ? input : current, false)
+            let latest = LatestMatch<Upstream.Output>()
+            let fold = ReducingFold<Upstream.Output, Upstream.Output, any Error>.closure { (_: Upstream.Output?, input: Upstream.Output) throws(any Error) in
+                (latest.update(input, matches: try predicate(input)), false)
             }
             upstream.subscribe(ReducingSubscription<Upstream.Output, Upstream.Failure, Upstream.Output, S>(name: "TryLastWhere", downstream: subscriber, initial: nil, fold: fold, result: { $0 }, failure: { $0 }))
+        }
+    }
+}
+
+/// The last matching element of one subscription of `last(where:)` or `tryLast(where:)`, kept apart
+/// from the state snapshot a fold receives, so that a match made by an element the closure sent
+/// re-entrantly survives the outer element when that one does not match.
+private final class LatestMatch<Element> {
+    private let lock = CombineLock()
+    private var element: Element?
+
+    /// Records `input` if it matches and returns the last match so far.
+    func update(_ input: Element, matches: Bool) -> Element? {
+        lock.withLock {
+            if matches {
+                element = input
+            }
+            return element
         }
     }
 }
