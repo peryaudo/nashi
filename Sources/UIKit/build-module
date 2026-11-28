@@ -24,6 +24,8 @@ tool; there must be at least one.
                                     module added to swiftc_flags and link_flags: what a client
                                     passes to compile against all the modules, link, and run
 
+--timeout is the whole number of seconds the compiler may take, from 1 to 86400 (default 900).
+
 Exit status: 0; 1 when a compiler failed or an input is not what is expected (the diagnostic is
 on standard error); 2 for a wrong command line.
 """
@@ -42,6 +44,7 @@ MADE = ("include", "lib", "symbols", "flags.json")
 MARKER = ".nashi-uikit-module"
 FLAGS_VERSION = 1
 FLAGS_LIMIT = 1 << 20
+TIMEOUT_LIMIT = 86400
 TEXT_KEYS = ("triple", "swiftc", "clang")
 LIST_KEYS = ("swiftc_flags", "clang_flags", "link_flags")
 
@@ -57,6 +60,8 @@ def run(command, timeout):
         raise Failed("%s\ndid not end within %d seconds" % (" ".join(command), timeout))
     except OSError as error:
         raise Failed("%s\ncould not be run: %s" % (" ".join(command), error.strerror))
+    except (ValueError, OverflowError) as error:
+        raise Failed("%s\ncould not be run: %s" % (" ".join(command), error))
     said = done.stdout.decode("utf-8", "replace")
     if done.returncode != 0:
         raise Failed("%s\n%sexit status %d" % (" ".join(command), said, done.returncode))
@@ -70,6 +75,17 @@ def unique(pairs):
         if keys.count(key) > 1:
             raise ValueError("the key %s is given twice" % json.dumps(key))
     return dict(pairs)
+
+
+def argument(text):
+    """Whether `text` can be an argument of a command: not empty, without U+0000, and encodable."""
+    if not isinstance(text, str) or not text:
+        return False
+    try:
+        text.encode("utf-8")
+    except UnicodeEncodeError:
+        return False
+    return "\0" not in text
 
 
 def read_flags(frameworks):
@@ -99,9 +115,13 @@ def read_flags(frameworks):
     for key in TEXT_KEYS:
         if not isinstance(flags[key], str) or not flags[key]:
             raise Failed("%s: %s is not a text" % (path, key))
+        if not argument(flags[key]):
+            raise Failed("%s: %s holds a text that cannot be an argument of a command (U+0000 or a lone surrogate)" % (path, key))
     for key in LIST_KEYS:
         if not isinstance(flags[key], list) or not all(isinstance(flag, str) and flag for flag in flags[key]):
             raise Failed("%s: %s is not a list of texts" % (path, key))
+        if not all(argument(flag) for flag in flags[key]):
+            raise Failed("%s: %s holds a text that cannot be an argument of a command (U+0000 or a lone surrogate)" % (path, key))
     for key in ("swiftc", "clang"):
         tool = flags[key]
         if not (os.path.isabs(tool) and os.path.isfile(tool) and os.access(tool, os.X_OK)):
@@ -182,8 +202,8 @@ def main():
     parser.add_argument("--sources", default=HERE, help="the directory of the sources (default: the directory of this tool)")
     parser.add_argument("--timeout", type=int, default=900, help="seconds the compiler may take")
     args = parser.parse_args()
-    if args.timeout < 1:
-        parser.error("--timeout must be at least 1")
+    if not 1 <= args.timeout <= TIMEOUT_LIMIT:
+        parser.error("--timeout must be from 1 to %d" % TIMEOUT_LIMIT)
     try:
         build(os.path.abspath(args.frameworks), os.path.abspath(args.out), os.path.abspath(args.sources), args.timeout)
     except Failed as error:
