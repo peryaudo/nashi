@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/compile_Zip4_d",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "605ae45b47f8d9d145e6b0626a94b27b278066910af9b66a77b2222d0bf7de5f"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Combining/merge6_more_than_demand",
+  "records": [
+    {
+      "key": "events before the second request",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request max 1", "b subscribed", "b request max 1", "c subscribed", "c request max 1", "d subscribed", "d request max 1", "e subscribed", "e request max 1", "f subscribed", "f request max 1", "value 1", "a got back max 1", "a got back max 0", "b got back max 0", "a got back max 0"]
+    },
+    {
+      "key": "events after a second request of one",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request max 1", "b subscribed", "b request max 1", "c subscribed", "c request max 1", "d subscribed", "d request max 1", "e subscribed", "e request max 1", "f subscribed", "f request max 1", "value 1", "a got back max 1", "a got back max 0", "b got back max 0", "a got back max 0", "value 3", "a request max 1"]
+    },
+    {
+      "key": "events after one more element",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request max 1", "b subscribed", "b request max 1", "c subscribed", "c request max 1", "d subscribed", "d request max 1", "e subscribed", "e request max 1", "f subscribed", "f request max 1", "value 1", "a got back max 1", "a got back max 0", "b got back max 0", "a got back max 0", "value 3", "a request max 1", "a got back max 0"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request max 1", "b subscribed", "b request max 1", "c subscribed", "c request max 1", "d subscribed", "d request max 1", "e subscribed", "e request max 1", "f subscribed", "f request max 1", "value 1", "a got back max 1", "a got back max 0", "b got back max 0", "a got back max 0", "value 3", "a request max 1", "a got back max 0", "value 4", "value 11", "a request unlimited", "b request unlimited", "c request unlimited", "d request unlimited", "e request unlimited", "f request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dbc44e9f5a688829fd0208e3756f28b18d4fc0b09ff050e8135c5f6fca528f8b"
+}

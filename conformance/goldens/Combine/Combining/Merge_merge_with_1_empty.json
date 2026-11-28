@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/Merge_merge_with_1_empty",
+  "records": [
+    {
+      "key": "events at the call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "c subscribed", "c request unlimited", "a sends finished", "b sends finished", "c sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b74e6206372a397d6e6d0f1b067cf79d2357e6a398b1cf6cf86aeaf20354eda1"
+}

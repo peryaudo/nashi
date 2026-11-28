@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/merge_sequence_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value 1", "value 2", "value 3", "value 11", "value 12", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d81df6a337e177ce0c511d812f36a1ba5a304e4e84da9482b39985d60da931b"
+}

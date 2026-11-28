@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/merge8_values_other",
+  "records": [
+    {
+      "key": "events before the other publishers finished",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "c subscribed", "c request unlimited", "d subscribed", "d request unlimited", "e subscribed", "e request unlimited", "f subscribed", "f request unlimited", "g subscribed", "g request unlimited", "h subscribed", "h request unlimited", "value 101", "a got back max 0", "value 111", "b got back max 0", "value 121", "c got back max 0", "value 131", "d got back max 0", "value 141", "e got back max 0", "value 151", "f got back max 0", "value 161", "g got back max 0", "value 171", "h got back max 0", "value 102", "a got back max 0", "value 172", "h got back max 0", "a sends finished"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "c subscribed", "c request unlimited", "d subscribed", "d request unlimited", "e subscribed", "e request unlimited", "f subscribed", "f request unlimited", "g subscribed", "g request unlimited", "h subscribed", "h request unlimited", "value 101", "a got back max 0", "value 111", "b got back max 0", "value 121", "c got back max 0", "value 131", "d got back max 0", "value 141", "e got back max 0", "value 151", "f got back max 0", "value 161", "g got back max 0", "value 171", "h got back max 0", "value 102", "a got back max 0", "value 172", "h got back max 0", "a sends finished", "b sends finished", "c sends finished", "d sends finished", "e sends finished", "f sends finished", "g sends finished", "h sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47b017ef6ef23d0452b55cc5ac21d5ead4577e0234b63fd4618196b3677a6bb0"
+}

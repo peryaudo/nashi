@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/compile_Publisher_zip_transform",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb6bf5022f7642fc483d5141ab4f84a184bd33027ef8be269b0386c93aac841f"
+}

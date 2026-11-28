@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/combine_latest_current_value_subjects",
+  "records": [
+    {
+      "key": "events after subscribing",
+      "kind": "value",
+      "value": ["value (1, \"a\")"]
+    },
+    {
+      "key": "events after one more element of each",
+      "kind": "value",
+      "value": ["value (1, \"a\")", "value (2, \"a\")", "value (2, \"b\")"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value (1, \"a\")", "value (2, \"a\")", "value (2, \"b\")", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06bb947163e1bff06a1c34ef17004f803ef2b686f66359304b74bc181fec6963"
+}

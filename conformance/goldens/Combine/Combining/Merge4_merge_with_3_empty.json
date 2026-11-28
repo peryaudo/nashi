@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/Merge4_merge_with_3_empty",
+  "records": [
+    {
+      "key": "events at the call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "c subscribed", "c request unlimited", "d subscribed", "d request unlimited", "e subscribed", "e request unlimited", "f subscribed", "f request unlimited", "g subscribed", "g request unlimited", "a sends finished", "b sends finished", "c sends finished", "d sends finished", "e sends finished", "f sends finished", "g sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c29143b2b288a8654bc199205ec56941dfb6e725b7fca6fd416ff7b8f2d390df"
+}

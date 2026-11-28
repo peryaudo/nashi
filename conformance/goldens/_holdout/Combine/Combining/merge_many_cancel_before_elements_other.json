@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/merge_many_cancel_before_elements_other",
+  "records": [
+    {
+      "key": "events after cancel()",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "a cancel", "b cancel"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "a cancel", "b cancel", "value 101", "a got back max 0", "value 111", "b got back max 0", "a sends finished", "b sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a699ece4b126e9f2c46936d68948fcb8131ae35def69ada0796e0c628de5f2a3"
+}

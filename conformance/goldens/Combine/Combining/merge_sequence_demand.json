@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/merge_sequence_demand",
+  "records": [
+    {
+      "key": "events after subscribing without a request",
+      "kind": "value",
+      "value": ["subscription"]
+    },
+    {
+      "key": "events after a request of one",
+      "kind": "value",
+      "value": ["subscription", "value 1"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 1", "value 2", "value 11", "value 3", "value 12", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20e6f1c07b624470beae2dd9bbb7e204855e6447bebbe5b333f67f4bb2a24ec9"
+}

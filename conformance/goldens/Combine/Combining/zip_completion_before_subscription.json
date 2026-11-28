@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/zip_completion_before_subscription",
+  "records": [
+    {
+      "key": "events after the end",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "a sends finished", "b cancel", "finished"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "a sends finished", "b cancel", "finished", "b got back max 0", "b sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ad130ed6efcf4c83875d64b8b3743155c5330c3dc05433a961484f85039c268"
+}

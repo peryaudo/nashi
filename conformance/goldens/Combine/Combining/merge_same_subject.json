@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/merge_same_subject",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 1", "value 1", "value 2", "value 2", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6aba5ba5bbe3ccee17f8247db91613d105cdb034844108ea6d269861a4b1b80c"
+}

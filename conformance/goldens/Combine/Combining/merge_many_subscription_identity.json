@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/merge_many_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the first publisher",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Merge"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73ee1b6ef7e6c02b6981fedc8cad2cf32bf13072ab8cbb34e1fd66cf84f4db02"
+}

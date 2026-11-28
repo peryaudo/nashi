@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/merge_many_value_before_subscription",
+  "records": [
+    {
+      "key": "events before the first publisher handed over a subscription",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "b subscribed", "b request unlimited", "value 1", "a got back max 0", "value 11", "b got back max 0"]
+    },
+    {
+      "key": "events after it handed one over",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "b subscribed", "b request unlimited", "value 1", "a got back max 0", "value 11", "b got back max 0", "a request unlimited"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "b subscribed", "b request unlimited", "value 1", "a got back max 0", "value 11", "b got back max 0", "a request unlimited", "value 2", "a got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "530280cf95e2e12ebd7008b5a95df600751cfce359e6a52ebdf14313e3030a15"
+}

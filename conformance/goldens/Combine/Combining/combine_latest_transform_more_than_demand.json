@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/combine_latest_transform_more_than_demand",
+  "records": [
+    {
+      "key": "events before the second request",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "subscription", "a request max 1", "b request max 1", "a got back max 0", "transform 1 a", "value 1-a", "b got back max 0", "a got back max 0", "b got back max 0"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "subscription", "a request max 1", "b request max 1", "a got back max 0", "transform 1 a", "value 1-a", "b got back max 0", "a got back max 0", "b got back max 0", "a request max 1", "b request max 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ccc0f4a16aeede3714eca3c59dd4576e24558fe2c3325eef3b2e251112f4932"
+}

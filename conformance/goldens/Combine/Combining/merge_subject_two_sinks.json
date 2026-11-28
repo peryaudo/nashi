@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/merge_subject_two_sinks",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value 1", "value 11", "value 2", "value 12", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value 2", "value 12", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "888ea6276f45e786ba0988241aec669c2f331ce37919905fabf50996c15d1eda"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/Merge7_merge_with_1_same_as_init",
+  "records": [
+    {
+      "key": "equal to the publisher made of the same publishers in order",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outputs of the publishers held",
+      "kind": "value",
+      "value": [1, 11, 21, 31, 41, 51, 61, 71]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "941b054aaf1362e80f1df59311726de199b2bd38be42bc55baff7d83f13b59b3"
+}

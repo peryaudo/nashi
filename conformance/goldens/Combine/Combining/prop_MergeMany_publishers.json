@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Combining/prop_MergeMany_publishers",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "publishers[0] is a",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "publishers[1] is b",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "publishers[2] is c",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "960c49bb17c33df8fc97c0f33a2ba14cd3edf697fde49bc54eae80ea05fb86b8"
+}

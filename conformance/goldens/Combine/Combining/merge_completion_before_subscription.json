@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/merge_completion_before_subscription",
+  "records": [
+    {
+      "key": "events after the end",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "b subscribed", "b request unlimited", "a sends finished"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "b subscribed", "b request unlimited", "a sends finished", "a request unlimited", "value 11", "b got back max 0", "b sends finished", "a cancel", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be0e0b523856f6874942dff7b97c2ef000cd1f9a7616de31cf71b3535341e199"
+}

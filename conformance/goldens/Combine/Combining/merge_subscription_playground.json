@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/merge_subscription_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Merge"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f3cbdd924da02c350234357f8e8e071cb84afacd134800b4183f5d71c0f64db"
+}

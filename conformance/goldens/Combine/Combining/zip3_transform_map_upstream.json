@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/zip3_transform_map_upstream",
+  "records": [
+    {
+      "key": "upstream of the map is equal to the publisher made of the same parts",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "transform of the map applied to a tuple",
+      "kind": "value",
+      "value": "4-d-24"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54d57f7de8c8daaf655964b958b1939b098c477a1dee6ab97ee61e0a0abc0dc8"
+}

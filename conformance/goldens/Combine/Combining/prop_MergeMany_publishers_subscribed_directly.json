@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/prop_MergeMany_publishers_subscribed_directly",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["b subscribed", "subscription", "b request unlimited", "value 11", "b got back max 0", "b sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "548161d04f83d8d55dbbc9077347a997222d30ceff965b1b7cb04ca1d3744468"
+}

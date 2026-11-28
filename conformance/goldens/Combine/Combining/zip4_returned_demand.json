@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/zip4_returned_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "d subscribed", "subscription", "a request max 1", "b request max 1", "c request max 1", "d request max 1", "a got back max 0", "b got back max 0", "c got back max 0", "value (1, \"a\", 21, \"k\")", "a request max 1", "b request max 1", "c request max 1", "d got back max 1", "a got back max 0", "b got back max 0", "a got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e9614219b91636b11aaab9b979c7dfcdf0727eee154933a92b0072bf11574d5"
+}

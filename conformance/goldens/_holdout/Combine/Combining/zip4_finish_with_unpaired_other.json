@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Combining/zip4_finish_with_unpaired_other",
+  "records": [
+    {
+      "key": "events after the first publisher finished with two elements unused",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "d subscribed", "subscription", "a request unlimited", "b request unlimited", "c request unlimited", "d request unlimited", "a got back max 0", "a got back max 0", "a sends finished"]
+    },
+    {
+      "key": "events after the others sent one element each",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "d subscribed", "subscription", "a request unlimited", "b request unlimited", "c request unlimited", "d request unlimited", "a got back max 0", "a got back max 0", "a sends finished", "b got back max 0", "c got back max 0", "value (101, \"p\", 121, \"u\")", "d got back max 0"]
+    },
+    {
+      "key": "events after they sent a second",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "d subscribed", "subscription", "a request unlimited", "b request unlimited", "c request unlimited", "d request unlimited", "a got back max 0", "a got back max 0", "a sends finished", "b got back max 0", "c got back max 0", "value (101, \"p\", 121, \"u\")", "d got back max 0", "b got back max 0", "c got back max 0", "value (102, \"q\", 122, \"v\")", "b cancel", "c cancel", "d cancel", "finished", "d got back max 0"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "d subscribed", "subscription", "a request unlimited", "b request unlimited", "c request unlimited", "d request unlimited", "a got back max 0", "a got back max 0", "a sends finished", "b got back max 0", "c got back max 0", "value (101, \"p\", 121, \"u\")", "d got back max 0", "b got back max 0", "c got back max 0", "value (102, \"q\", 122, \"v\")", "b cancel", "c cancel", "d cancel", "finished", "d got back max 0", "b sends finished", "c sends finished", "d sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd6ca17339e7f69072dad53a94bb76e6c018e0afa0c13864510ba1ec6ae77f2b"
+}

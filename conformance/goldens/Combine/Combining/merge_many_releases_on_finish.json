@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/merge_many_releases_on_finish",
+  "records": [
+    {
+      "key": "subscriber alive after subscribing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscriber alive after the last end",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d1e4a284c828bd2a7ec55785376b124182ba6aba017f8ea4b266e61684889cb"
+}

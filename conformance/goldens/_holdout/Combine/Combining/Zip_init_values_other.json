@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/Zip_init_values_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "subscription", "a request unlimited", "b request unlimited", "a got back max 0", "a got back max 0", "value (101, \"p\")", "b got back max 0", "a got back max 0", "value (102, \"q\")", "b got back max 0", "a sends finished", "b sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23868aa1944859cc2fdb2a98b4f47211772c82d3025cd000afd3f8b063997566"
+}

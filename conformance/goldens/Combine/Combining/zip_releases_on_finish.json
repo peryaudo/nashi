@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/zip_releases_on_finish",
+  "records": [
+    {
+      "key": "subscriber alive after subscribing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscriber alive after the last end",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77e7e568d814a3113e6f5408a4112da9e1f8fdcfd269c0bbe16385cbb1ecc3fd"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/Zip3_init_boundary",
+  "records": [
+    {
+      "key": "events at the call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "subscription", "a request unlimited", "b request unlimited", "c request unlimited", "a sends finished", "b cancel", "c cancel", "finished", "b sends finished", "c sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63f3c6d479a20092cf6983678341809308d4612c4ca08486d6df45e04ff97fbb"
+}

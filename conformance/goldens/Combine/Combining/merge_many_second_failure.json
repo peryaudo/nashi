@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/merge_many_second_failure",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "value 1", "a got back max 0", "value 11", "b got back max 0", "a sends failure boom", "a cancel", "b cancel", "failure boom", "b sends failure bang"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09716b31a573c32d45ed984c14ebff7cd0b1e856395e13c74b51e7acd10effdd"
+}

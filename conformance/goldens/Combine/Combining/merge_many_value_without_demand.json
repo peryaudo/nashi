@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Combining/merge_many_value_without_demand",
+  "records": [
+    {
+      "key": "events before any request",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request max 1", "b subscribed", "b request max 1", "a got back max 0", "b got back max 0", "a got back max 0"]
+    },
+    {
+      "key": "events after a request of one",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request max 1", "b subscribed", "b request max 1", "a got back max 0", "b got back max 0", "a got back max 0", "value 2", "a request max 1"]
+    },
+    {
+      "key": "events after one more element",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request max 1", "b subscribed", "b request max 1", "a got back max 0", "b got back max 0", "a got back max 0", "value 2", "a request max 1", "b got back max 0"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request max 1", "b subscribed", "b request max 1", "a got back max 0", "b got back max 0", "a got back max 0", "value 2", "a request max 1", "b got back max 0", "value 12", "a request unlimited", "b request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f6c7a7910af32a0a43aa5620fa4723420090d5b20a10ca45f19a052b1918404"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Combining/combine_latest3_more_than_demand_other",
+  "records": [
+    {
+      "key": "events before the second request",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "subscription", "a request max 1", "b request max 1", "c request max 1", "a got back max 0", "b got back max 0", "value (101, \"p\", 121)", "c got back max 0", "a got back max 0", "b got back max 0"]
+    },
+    {
+      "key": "events after a second request of one",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "subscription", "a request max 1", "b request max 1", "c request max 1", "a got back max 0", "b got back max 0", "value (101, \"p\", 121)", "c got back max 0", "a got back max 0", "b got back max 0", "a request max 1", "b request max 1", "c request max 1"]
+    },
+    {
+      "key": "events after one more element",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "subscription", "a request max 1", "b request max 1", "c request max 1", "a got back max 0", "b got back max 0", "value (101, \"p\", 121)", "c got back max 0", "a got back max 0", "b got back max 0", "a request max 1", "b request max 1", "c request max 1", "value (104, \"q\", 121)", "a got back max 0"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "subscription", "a request max 1", "b request max 1", "c request max 1", "a got back max 0", "b got back max 0", "value (101, \"p\", 121)", "c got back max 0", "a got back max 0", "b got back max 0", "a request max 1", "b request max 1", "c request max 1", "value (104, \"q\", 121)", "a got back max 0", "a request unlimited", "b request unlimited", "c request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b7eba1e0dd48e9fe94abdf05bc85286a414393fa5bd1b19ded148f35ed7e1b3"
+}

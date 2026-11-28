@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/zip_same_subject",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value (1, 1)", "value (2, 2)", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a643e6727e5efb61d3c3ba5b2bfa10f4bb58465774634a8729fbebfb45a5c59d"
+}

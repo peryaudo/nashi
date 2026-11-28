@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/zip3_inner_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["parentSubscription"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19fbb21d0e337bbe53854c5416c20d4f007cd1ca3f3a79a89cba1e88755e20ce"
+}

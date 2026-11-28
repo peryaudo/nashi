@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/merge5_cancel",
+  "records": [
+    {
+      "key": "events after cancel()",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "c subscribed", "c request unlimited", "d subscribed", "d request unlimited", "e subscribed", "e request unlimited", "value 1", "a got back max 0", "value 11", "b got back max 0", "value 21", "c got back max 0", "value 31", "d got back max 0", "value 41", "e got back max 0", "a cancel", "b cancel", "c cancel", "d cancel", "e cancel"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "c subscribed", "c request unlimited", "d subscribed", "d request unlimited", "e subscribed", "e request unlimited", "value 1", "a got back max 0", "value 11", "b got back max 0", "value 21", "c got back max 0", "value 31", "d got back max 0", "value 41", "e got back max 0", "a cancel", "b cancel", "c cancel", "d cancel", "e cancel", "value 2", "a got back max 0", "a sends finished", "b sends failure boom"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ea34024a16586835479bfdd78a8ed2234d9f011e2f1f819808e3c3a62f64fca"
+}

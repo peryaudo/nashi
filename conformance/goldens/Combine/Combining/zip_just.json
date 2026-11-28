@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/zip_just",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value (1, \"a\")", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7695003b48f319abc147836cdf5fc799f77b59d0498065bd6032dee19275db55"
+}

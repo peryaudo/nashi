@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/merge6_equal_from_operator",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "baf3d9f1c0d49c5f7cd7ec8875f04489d324a34c26061f493ebdd7e2ecd0f147"
+}

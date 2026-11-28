@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/prop_Merge8_c_subscribed_directly",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["c subscribed", "subscription", "c request unlimited", "value 21", "c got back max 0", "c sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f54f59dcb86eb472fc74c3876eb356b91324ac4733dd940d0e6a9a20455dea3f"
+}

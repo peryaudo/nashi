@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/zip_releases_on_cancel",
+  "records": [
+    {
+      "key": "subscriber alive after subscribing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscriber alive after cancel()",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06929f6270f371916ff4ef7ffd263788a2b7a3129b2178597a46649fece9fbaa"
+}

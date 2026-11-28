@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/zip_subject_two_sinks",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value (1, \"a\")", "value (2, \"b\")", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value (2, \"b\")", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "013275e76a50c0ab64dd7645d48f0d991c147fb5978776e890f0b3ae4a92810e"
+}

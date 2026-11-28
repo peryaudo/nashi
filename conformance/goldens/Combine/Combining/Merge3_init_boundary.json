@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/Merge3_init_boundary",
+  "records": [
+    {
+      "key": "events at the call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "c subscribed", "c request unlimited", "a sends finished", "b sends finished", "c sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78d5187cb44ec7dc874bf5507d4b172d444503c4d22f64ecfa7a5aab05042600"
+}

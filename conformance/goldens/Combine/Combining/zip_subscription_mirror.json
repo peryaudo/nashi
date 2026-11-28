@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/zip_subscription_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "204c9d821e4824686516e0521a4928fff0cdc770e68cb78736b4f79386af0963"
+}

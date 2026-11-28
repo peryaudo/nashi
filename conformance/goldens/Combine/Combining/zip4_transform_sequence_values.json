@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/zip4_transform_sequence_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value 1-a-21-k", "value 2-b-22-l", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15887489cac6a22a87c07915654e23a453e4398e9f879fcc10a3655f918bc3e5"
+}

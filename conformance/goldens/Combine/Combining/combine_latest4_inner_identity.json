@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/combine_latest4_inner_identity",
+  "records": [
+    {
+      "key": "something subscribed to the publisher",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it is the downstream subscriber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "CombineLatest"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29b41480f9a521d978f1186b6d8030f9ecd1692fe782417b64b3f3cc74691916"
+}

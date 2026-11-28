@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/prop_Zip3_b",
+  "records": [
+    {
+      "key": "is the publisher given",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe00ea77bca14c0aa058f73b9da47d9faab9167030b97548790dbfdf1acd67d9"
+}

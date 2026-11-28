@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/Merge_init_values_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "value 101", "a got back max 0", "value 111", "b got back max 0", "value 102", "a got back max 0", "value 112", "b got back max 0", "a sends finished", "b sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19f4413e51a7ed2d0ceb42fa1c4bc639b982a27b382863c47586af9a39270ae4"
+}

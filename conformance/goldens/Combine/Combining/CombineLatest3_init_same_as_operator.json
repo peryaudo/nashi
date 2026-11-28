@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/CombineLatest3_init_same_as_operator",
+  "records": [
+    {
+      "key": "made with the initializer",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "subscription", "a request unlimited", "b request unlimited", "c request unlimited", "a got back max 0", "b got back max 0", "value (1, \"a\", 21)", "c got back max 0", "value (2, \"a\", 21)", "a got back max 0", "a sends finished", "b sends finished", "c sends finished", "finished"]
+    },
+    {
+      "key": "made with the operator",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "c subscribed", "subscription", "a request unlimited", "b request unlimited", "c request unlimited", "a got back max 0", "b got back max 0", "value (1, \"a\", 21)", "c got back max 0", "value (2, \"a\", 21)", "a got back max 0", "a sends finished", "b sends finished", "c sends finished", "finished"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7905543b221813c4bba417f9ae725f9b8f2a640765a572405c99ea3f7a7cf349"
+}

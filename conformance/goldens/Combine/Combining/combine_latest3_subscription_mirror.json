@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/combine_latest3_subscription_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["downstream", "upstreamSubscriptions", "demand", "buffers"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26d5337f53b7a21d87c2fed96485309b7ee67b268c8eacfebc33b474f45efc25"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/combine_latest_sequence_demand_other",
+  "records": [
+    {
+      "key": "events after subscribing without a request",
+      "kind": "value",
+      "value": ["subscription"]
+    },
+    {
+      "key": "events after a request of one",
+      "kind": "value",
+      "value": ["subscription", "value (101, \"p\")"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value (101, \"p\")", "value (102, \"p\")", "value (103, \"p\")", "value (103, \"q\")", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "143cd58b4ebfca161233367decc7fec35cbaddabce0fe91920878456f40aaa54"
+}

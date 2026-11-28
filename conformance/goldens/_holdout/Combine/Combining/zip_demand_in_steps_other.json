@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Combining/zip_demand_in_steps_other",
+  "records": [
+    {
+      "key": "events after subscribing without a request",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "subscription"]
+    },
+    {
+      "key": "events after a request of 3",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "subscription", "a request max 3", "b request max 3"]
+    },
+    {
+      "key": "events after a further request of 2",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "subscription", "a request max 3", "b request max 3", "a request max 2", "b request max 2"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a subscribed", "b subscribed", "subscription", "a request max 3", "b request max 3", "a request max 2", "b request max 2", "a request unlimited", "b request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "477df73629a02a4c213d36fa3fe1535e2576199ee6414f9296fa58d25db8b244"
+}

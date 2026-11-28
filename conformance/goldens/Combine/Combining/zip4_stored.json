@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Combining/zip4_stored",
+  "records": [
+    {
+      "key": "events before any call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "a is the publisher given",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b is the publisher given",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "c is the publisher given",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "d is the publisher given",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8a038481250a434a25655bd2f155f09f66f300a05e7adc951f22ff05093c83c"
+}

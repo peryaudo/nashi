@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/zip_current_value_subjects",
+  "records": [
+    {
+      "key": "events after subscribing",
+      "kind": "value",
+      "value": ["value (1, \"a\")"]
+    },
+    {
+      "key": "events after one more element of each",
+      "kind": "value",
+      "value": ["value (1, \"a\")", "value (2, \"b\")"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value (1, \"a\")", "value (2, \"b\")", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab7d46fb34138be9a8a20c0811df75cc61c330840c382bd6aa174bf1e051f93a"
+}

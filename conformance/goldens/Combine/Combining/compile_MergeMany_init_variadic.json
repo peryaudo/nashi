@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/compile_MergeMany_init_variadic",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b04689cc97d01385f56b335e279f6a501d3ba4b8e45e7edec12ae3e753f8cba"
+}

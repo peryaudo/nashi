@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/merge_inner_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Merge"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9d9281119039bac05b5b55ea5c02543ff0a39da7e340209e9ea57c97fbf83b4"
+}

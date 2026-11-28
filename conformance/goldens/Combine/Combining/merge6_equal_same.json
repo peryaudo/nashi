@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/merge6_equal_same",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unequal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ccf8a606aa5963960b5f06f553cf8be2eab6d7a4115fc31757451aa9e25a9da"
+}

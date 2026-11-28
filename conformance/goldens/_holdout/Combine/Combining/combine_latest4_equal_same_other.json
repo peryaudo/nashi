@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/combine_latest4_equal_same_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unequal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02b8a73ba962045f64e0a971b1eb95fae7fa36c7c7465e4111c938483562abfb"
+}

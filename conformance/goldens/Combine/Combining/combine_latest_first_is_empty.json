@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/combine_latest_first_is_empty",
+  "records": [
+    {
+      "key": "events after subscribing",
+      "kind": "value",
+      "value": ["b subscribed", "subscription", "b request unlimited"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["b subscribed", "subscription", "b request unlimited", "b got back max 0", "b sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed27fe30e3b9aae4baf44c45fad5ce25b4f93be5d68c2858d8c6812d4f1de1ef"
+}

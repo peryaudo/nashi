@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/merge_returned_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request max 1", "b subscribed", "b request max 1", "value 1", "a got back max 1", "value 11", "b got back max 1", "value 2", "a got back max 1", "value 12", "b got back max 1", "value 3", "a got back max 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d4a6bb3b7ac20b07f0409dc8f699fa681a6dca8b6d930d968eafa41221a8323"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/compile_MergeMany_publishers",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8833bb5b7b4161d7378d501cae468df537b02d19e28f3e653f9ed8105ff25b64"
+}

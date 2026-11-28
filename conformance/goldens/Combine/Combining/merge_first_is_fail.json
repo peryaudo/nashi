@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Combining/merge_first_is_fail",
+  "records": [
+    {
+      "key": "events after subscribing",
+      "kind": "value",
+      "value": ["subscription", "failure boom", "b subscribed", "b cancel"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "failure boom", "b subscribed", "b cancel", "value 11", "b got back max 0", "b sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75c33e23b04150d0bf697ce0fa854314bd5f77eb09bfce8343e7f0a1f5d587d5"
+}

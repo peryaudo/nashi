@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/compile_Merge4_c",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "092b7bb1b0b8d76b66a8a21f72b7505c8eaca5dd8e976d887f49c9907359dcb0"
+}

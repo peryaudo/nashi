@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/compile_CombineLatest_a",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21df6e98c1853269168b11eb1e598b6897fb6b256ed4241a20c19f2184a8b983"
+}

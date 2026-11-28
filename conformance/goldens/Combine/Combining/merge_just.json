@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/merge_just",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value 1", "value 11", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "559a590a72c5f339f084823fcdb4a21eb142882df3c3e4c44fecce984f43450f"
+}

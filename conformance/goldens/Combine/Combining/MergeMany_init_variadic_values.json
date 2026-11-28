@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Combining/MergeMany_init_variadic_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "a subscribed", "a request unlimited", "b subscribed", "b request unlimited", "c subscribed", "c request unlimited", "value 1", "a got back max 0", "value 11", "b got back max 0", "value 21", "c got back max 0", "value 2", "a got back max 0", "a sends finished", "b sends finished", "c sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fe3e9005ba2ff797f8a2205cb1ccbf440b72cd5a9caa443cd9bd5f35022e592"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/combine_latest3_sequence_demand",
+  "records": [
+    {
+      "key": "events after subscribing without a request",
+      "kind": "value",
+      "value": ["subscription"]
+    },
+    {
+      "key": "events after a request of one",
+      "kind": "value",
+      "value": ["subscription", "value (1, \"a\", 21)"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value (1, \"a\", 21)", "value (2, \"a\", 21)", "value (3, \"a\", 21)", "value (3, \"b\", 21)", "value (3, \"b\", 22)", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "604f3e19a03bb61a10a796848f5e7a395a8253d1243395fd96e339d4e1d91a07"
+}

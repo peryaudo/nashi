@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/merge_subscription_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25e7a5f57c6e89065e4bbf1c205ec9340f840d54a416a0c88330440cb530d1ae"
+}

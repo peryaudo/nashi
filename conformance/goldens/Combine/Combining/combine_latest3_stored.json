@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Combining/combine_latest3_stored",
+  "records": [
+    {
+      "key": "events before any call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "a is the publisher given",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b is the publisher given",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "c is the publisher given",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dea8019488e3c2284ddfd6bb9eced40aeef7575bdaac182c042f3a99cc96b124"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Combining/zip3_sequence_demand",
+  "records": [
+    {
+      "key": "events after subscribing without a request",
+      "kind": "value",
+      "value": ["subscription"]
+    },
+    {
+      "key": "events after a request of one",
+      "kind": "value",
+      "value": ["subscription", "value (1, \"a\", 21)"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value (1, \"a\", 21)", "value (2, \"b\", 22)", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6fb8511ea43bed7b714ca857722a4aeeca745a13c08b6959be2b06d6beae21ff"
+}
