@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-// Unspecified in the documentation: whether prefix(_:) returns a publisher for a negative count, and the range that publisher holds.
+// Unspecified in the documentation: whether Publishers.Output.init(upstream:range:) returns a publisher for a range whose lower bound is zero, and the range that publisher holds.
 import Combine
 import ProbeKit
 
-func probe_Combine_SequenceOperators_prefix_negative_made(_ r: Recorder) {
+func probe_Combine_SequenceOperators_Output_init_zero_lower_made(_ r: Recorder) {
     enum Oops: Error, Equatable {
         case boom
         case bang
@@ -133,7 +133,7 @@ func probe_Combine_SequenceOperators_prefix_negative_made(_ r: Recorder) {
     }
     let log = Log()
     let source = Source<Int, Oops>(log)
-    let publisher: Publishers.Output<Source<Int, Oops>> = source.prefix(-1)
+    let publisher = Publishers.Output<Source<Int, Oops>>(upstream: source, range: 0..<2)
     r.record("lower bound", publisher.range.lowerBound)
     r.record("upper bound", publisher.range.upperBound)
     r.record("events", log.events)

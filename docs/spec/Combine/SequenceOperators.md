@@ -15,11 +15,15 @@ public probe that asks the oracle. Probe names are relative to
 `conformance/probes/Combine/SequenceOperators/`; holdout probes are counted but never named here
 (RULEBOOK R56).
 
-The oracle has not run yet: no probe of the area has a golden, and nothing below is an oracle
-observation except the one statement taken from `DECISIONS.md` ADR-0030, that the simulator serves
-two sinks of one `PassthroughSubject` in an order that varies between runs. The declarations under
-`Sources/Combine/` have `nashiUnimplemented` bodies. After the oracle run the implementer states
-the answer to each Unspecified item here (RULEBOOK R63).
+The oracle has run: every public probe named below has a golden under
+`conformance/goldens/Combine/SequenceOperators/` except the three that
+`conformance/quarantine.txt` lists (`prefix_until_output_inner_identity`,
+`prefix_until_output_other_inner_identity`, `prefix_until_output_subscription_identity`, whose
+three runs did not agree). The oracle observations stated in this memo are those of "Ended the
+process" and the statement taken from `DECISIONS.md` ADR-0030, that the simulator serves two sinks
+of one `PassthroughSubject` in an order that varies between runs; the answers to the Unspecified
+items are in the goldens, and the implementer states here each one the implementation uses
+(RULEBOOK R63). The declarations under `Sources/Combine/` have `nashiUnimplemented` bodies.
 
 ## Sources
 
@@ -288,13 +292,12 @@ sorted under a fourth.
 
 The pages do not say that the process survives the following probes, and RULEBOOK R64 applies to
 any of them that ends the oracle host's process:
-- the eleven probes of a negative count, index, or lower bound, and of the greatest index:
-  `drop_first_count_negative_made`, `drop_first_count_negative_elements`, `Drop_init_count_negative_made`, `prefix_negative_made`, `prefix_negative_elements`, `output_at_negative_made`, `output_at_negative_elements`, `output_at_int_max_made`, `output_in_negative_lower_made`, `output_in_negative_lower_elements`, `Output_init_negative_lower_made`.
-  Each `_made` probe stops after the publisher was made and records what it holds; the `_elements`
-  probe beside it subscribes and sends elements. They are bounded from the other side by the
-  probes of zero and of the first valid values (`drop_first_count_zero`, `prefix_zero`,
-  `output_at_zero`, `output_in_from_zero`, `output_in_empty_range`, `Output_init_empty_range`,
-  `prop_Output_range_of_prefix_zero`, `prop_Output_range_of_output_at_zero`);
+- the probes of a negative count and of the greatest bounds that still have a golden:
+  `drop_first_count_negative_made`, `Drop_init_count_negative_made`,
+  `output_at_int_max_minus_two_made`, `Output_init_upper_int_max_made`,
+  `output_in_upper_int_max_made`. Each stops after the publisher was made and records what it
+  holds. The probes of this kind that ended the process were discarded and are recorded under
+  "Ended the process", with the probes that bound each case;
 - `<operator>_closure_sends_element` and `<operator>_closure_finishes_upstream` of the eight
   operators that take a closure, in which the closure calls the logging publisher, which calls the
   operator again on the same thread before the closure has returned;
@@ -937,8 +940,6 @@ subscribed first (`inner_*`, `subscription_identity`) look at the publisher give
   elements as the count: `drop_first_count_beyond`.
 - Whether dropFirst(_:) returns a publisher for a negative count, and the count that publisher
   holds: `drop_first_count_negative_made`.
-- What a subscriber of dropFirst(_:) with a negative count receives for two elements and an end, and
-  what the upstream is asked for: `drop_first_count_negative_elements`.
 
 `Publisher.drop(while:)`
 - What the upstream is handed back for each element, whether and when drop(while:) cancels the
@@ -1218,10 +1219,6 @@ subscribed first (`inner_*`, `subscription_identity`) look at the publisher give
   and whether the end follows before the upstream is handed anything back: `prefix_one`.
 - What a subscriber of prefix(_:) receives when the upstream finishes before it sent as many
   elements as the count: `prefix_beyond`.
-- Whether prefix(_:) returns a publisher for a negative count, and the range that publisher holds:
-  `prefix_negative_made`.
-- What a subscriber of prefix(_:) with a negative count receives for two elements and an end:
-  `prefix_negative_elements`.
 
 `Publisher.prefix(while:)`
 - What the upstream is handed back for each element, whether and when prefix(while:) cancels the
@@ -1262,19 +1259,12 @@ subscribed first (`inner_*`, `subscription_identity`) look at the publisher give
   reaches the subscriber: `prefix_while_after_completion` and a holdout probe.
 - Whether a subscriber of prefix(while:) receives a subscription before the upstream hands one over,
   and what the upstream is asked for once it does: `prefix_while_late_subscription`.
-- What prefix(while:) does with a normal end the upstream sends before it handed over a
-  subscription: whether the end reaches the subscriber then, is held, or is dropped, and whether
-  prefix(while:) then requests from the subscription handed over afterwards, cancels it, or ignores
-  it, and still takes an element and an end from the upstream:
-  `prefix_while_completion_before_subscription`.
-- What prefix(while:) does with a failure the upstream sends before it handed over a subscription:
-  whether the failure reaches the subscriber then, is held, or is dropped, and whether
-  prefix(while:) then requests from the subscription handed over afterwards, cancels it, or ignores
-  it, and still takes an element and an end from the upstream:
-  `prefix_while_failure_before_subscription`.
-- What prefix(while:) does with an element the upstream sends before it handed over a subscription:
-  whether anything runs for it, whether it reaches the subscriber or counts, and what the upstream
-  is handed back for it: `prefix_while_value_before_subscription`.
+- What prefix(while:) does with a normal end the upstream sends as its first event after it handed
+  over its subscription late: whether the end reaches the subscriber and whether the upstream is
+  cancelled: `prefix_while_end_after_late_subscription`.
+- What prefix(while:) does with a failure the upstream sends as its first event after it handed
+  over its subscription late: whether the failure reaches the subscriber and whether the upstream
+  is cancelled: `prefix_while_failure_after_late_subscription`.
 - What prefix(while:) does with a second subscription the upstream hands over: whether it requests
   from it, cancels it, or ignores it: `prefix_while_second_subscription`.
 - Whether the subscription a subscriber of prefix(while:) receives is the one the upstream handed
@@ -1354,19 +1344,12 @@ subscribed first (`inner_*`, `subscription_identity`) look at the publisher give
   reaches the subscriber: `try_prefix_while_after_completion` and a holdout probe.
 - Whether a subscriber of tryPrefix(while:) receives a subscription before the upstream hands one
   over, and what the upstream is asked for once it does: `try_prefix_while_late_subscription`.
-- What tryPrefix(while:) does with a normal end the upstream sends before it handed over a
-  subscription: whether the end reaches the subscriber then, is held, or is dropped, and whether
-  tryPrefix(while:) then requests from the subscription handed over afterwards, cancels it, or
-  ignores it, and still takes an element and an end from the upstream:
-  `try_prefix_while_completion_before_subscription`.
-- What tryPrefix(while:) does with a failure the upstream sends before it handed over a
-  subscription: whether the failure reaches the subscriber then, is held, or is dropped, and whether
-  tryPrefix(while:) then requests from the subscription handed over afterwards, cancels it, or
-  ignores it, and still takes an element and an end from the upstream:
-  `try_prefix_while_failure_before_subscription`.
-- What tryPrefix(while:) does with an element the upstream sends before it handed over a
-  subscription: whether anything runs for it, whether it reaches the subscriber or counts, and what
-  the upstream is handed back for it: `try_prefix_while_value_before_subscription`.
+- What tryPrefix(while:) does with a normal end the upstream sends as its first event after it
+  handed over its subscription late: whether the end reaches the subscriber and whether the
+  upstream is cancelled: `try_prefix_while_end_after_late_subscription`.
+- What tryPrefix(while:) does with a failure the upstream sends as its first event after it handed
+  over its subscription late: whether the failure reaches the subscriber, in which form, and
+  whether the upstream is cancelled: `try_prefix_while_failure_after_late_subscription`.
 - What tryPrefix(while:) does with a second subscription the upstream hands over: whether it
   requests from it, cancels it, or ignores it: `try_prefix_while_second_subscription`.
 - Whether the subscription a subscriber of tryPrefix(while:) receives is the one the upstream handed
@@ -1503,12 +1486,14 @@ subscribed first (`inner_*`, `subscription_identity`) look at the publisher give
   and cancels the upstream: `output_at_zero`.
 - What the upstream is handed back for each element before the index, and whether the end of the
   upstream is passed on: `output_at_beyond`.
-- Whether output(at:) returns a publisher for a negative index, and the range that publisher holds:
-  `output_at_negative_made`.
-- What a subscriber of output(at:) with a negative index receives for two elements and an end:
-  `output_at_negative_elements`.
-- Whether output(at:) returns a publisher for the greatest index an Int holds, and the range that
-  publisher holds: `output_at_int_max_made`.
+- Whether output(at:) returns a publisher for the index two below the greatest an Int holds, and
+  the range that publisher holds: `output_at_int_max_minus_two_made`.
+- Whether output(at:) returns a publisher for the index two to the power 62, and the range that
+  publisher holds: `output_at_two_to_62_made`.
+- Whether output(at:) returns a publisher for the index two to the power 32, and the range that
+  publisher holds: `output_at_two_to_32_made`.
+- Whether output(at:) returns a publisher for the index one million, and the range that publisher
+  holds: `output_at_million_made`.
 
 `Publisher.output(in:)`
 - What the upstream is handed back for each element, whether and when output(in:) cancels the
@@ -1603,10 +1588,8 @@ subscribed first (`inner_*`, `subscription_identity`) look at the publisher give
 - Which elements output(in:) publishes for a range up to an upper bound, and when it finishes:
   `output_in_partial_up_to`.
 - Whether the end of the upstream is passed on when the range was not exhausted: `output_in_beyond`.
-- Whether output(in:) returns a publisher for a range with a negative lower bound, and the range
-  that publisher holds: `output_in_negative_lower_made`.
-- What a subscriber of output(in:) with a range that has a negative lower bound receives for three
-  elements and an end: `output_in_negative_lower_elements`.
+- Whether output(in:) returns a publisher for a range from zero up to the greatest an Int holds,
+  and the range that publisher holds: `output_in_upper_int_max_made`.
 
 `Publisher.append(_:)` with elements
 - Whether the elements of the upstream reach the subscriber as they arrive or only once the upstream
@@ -2314,8 +2297,14 @@ Initializers
   `PrefixUntilOutput_init_same_as_operator`.
 - Whether Publishers.Drop.init(upstream:count:) returns a publisher for a negative count, and the
   count that publisher holds: `Drop_init_count_negative_made`.
-- Whether Publishers.Output.init(upstream:range:) returns a publisher for a range with a negative
-  lower bound, and the range that publisher holds: `Output_init_negative_lower_made`.
+- Whether Publishers.Output.init(upstream:range:) returns a publisher for a range whose lower
+  bound is zero, and the range that publisher holds: `Output_init_zero_lower_made`.
+- Whether Publishers.Output.init(upstream:range:) returns a publisher for a range of one index
+  whose upper bound is the greatest an Int holds, and the range that publisher holds:
+  `Output_init_upper_int_max_made`.
+- Whether Publishers.Output.init(upstream:range:) returns a publisher for a range of one index
+  whose upper bound is one below the greatest an Int holds, and the range that publisher holds:
+  `Output_init_upper_below_int_max_made`.
 - What a publisher made with Publishers.Output.init(upstream:range:) from an empty range does:
   whether it subscribes to the upstream, and when its subscriber receives the end:
   `Output_init_empty_range`.
@@ -2466,8 +2455,8 @@ build on Linux confirms the declaration:
 
 ## Probes and holdout
 
-968 public probes, 101 of them compile probes, and 251 holdout probes (20.6% of the
-1219). The section above has 790 Unspecified items, each with its public probe. Every
+965 public probes, 101 of them compile probes, and 251 holdout probes (20.6% of the
+1216). The section above has 787 Unspecified items, each with its public probe. Every
 operator has the battery listed above (a plain case, the boundaries of demand, completion, and
 cancellation, and uses with `Publishers.Sequence`, `PassthroughSubject`, and `sink`); every
 initializer has a plain case, a boundary, and a comparison with its operator (`<Type>_init_values`,
@@ -2486,8 +2475,89 @@ No behavior is observed by the holdout alone.
 
 ## Ended the process
 
-Nothing yet: the oracle has not run. A probe that ends the oracle host's process is recorded here
-as RULEBOOK R64 describes.
+Oracle observations of the public probes that ended the oracle host's process (RULEBOOK R64). The
+probes were discarded; the probes named beside each case have goldens and bound it. Where the log
+of the run carried no fatal-error line, none is described.
+
+1. Making a `Publishers.Output` from a negative position.
+   - Calls: `output(at:)`, `output(in:)` with a half-open range, `prefix(_:)`, and
+     `Publishers.Output.init(upstream:range:)`. The process ended inside the call, before a
+     publisher was returned; the log has no fatal-error line.
+   - Receiver and state: the logging publisher of the probes, to which nothing had subscribed (for
+     the initializer it is the `upstream` argument).
+   - Inputs recorded: the index -1; the range -1 up to 2, for the operator and for the
+     initializer; the count -1.
+   - Precondition: the index of `output(at:)` is not negative, the lower bound of the range of
+     `output(in:)` and of the initializer is not negative, and the count of `prefix(_:)` is not
+     negative. The pages cited under Sources state none of these; the recorded cases meet them and
+     no golden contradicts them.
+   - Bounded by: `output_at_zero`, `prop_Output_range_of_output_at_zero`, `output_in_from_zero`,
+     `Output_init_zero_lower_made`, `prefix_zero`, `prop_Output_range_of_prefix_zero`, and the
+     empty ranges of `output_in_empty_range` and `Output_init_empty_range`.
+   - Discarded: `output_at_negative_made`, `output_at_negative_elements`,
+     `output_in_negative_lower_made`, `output_in_negative_lower_elements`,
+     `Output_init_negative_lower_made`, `prefix_negative_made`, `prefix_negative_elements`. The
+     `_elements` probes made the same call and went no further than the `_made` ones.
+2. `output(at:)` with one of the two greatest indices.
+   - Call: `output(at:)`. The process ended inside the call; the log has no fatal-error line.
+   - Receiver and state: the logging publisher, to which nothing had subscribed.
+   - Inputs recorded: the greatest `Int`, and the `Int` one below it.
+   - Precondition: the index is at most the greatest `Int` less two. The pages state none; the
+     two recorded cases meet it and no golden contradicts it.
+   - Bounded by: `output_at_int_max_minus_two_made` (the nearest index, which returns a publisher
+     of that index alone), `output_at_two_to_62_made`, `output_at_two_to_32_made`,
+     `output_at_million_made`; and by `Output_init_upper_int_max_made`,
+     `Output_init_upper_below_int_max_made`, and `output_in_upper_int_max_made`, which show that
+     the initializer and `output(in:)` accept ranges that end at the greatest `Int` and one below
+     it, so the precondition is one of `output(at:)` and not of the range.
+   - Discarded: `output_at_int_max_made`, and three probes written after the first run to find the
+     boundary, of the index one below the greatest (made only, made with the bounds compared, and
+     subscribed with two elements and an end).
+3. Subscribing to a `Publishers.Drop` whose count is negative.
+   - Call: `subscribe(_:)` on the publisher (which reaches its `receive(subscriber:)`). The
+     process ended inside the call; the log has no fatal-error line.
+   - Receiver and state: the `Publishers.Drop` that `dropFirst(_:)` returned, and the one
+     `Publishers.Drop.init(upstream:count:)` returned, over the logging publisher, with no earlier
+     subscriber. Making either publisher does not end the process.
+   - Inputs recorded: the count -1, with a subscriber that requests nothing in
+     `receive(subscription:)` (both publishers) and with one that requests without limit there
+     (the one of `dropFirst(_:)`).
+   - Precondition: the count of the `Publishers.Drop` that is subscribed to is not negative. The
+     pages state none; the recorded cases meet it and no golden contradicts it. What the publisher
+     had reached when the process ended (whether it had subscribed to the upstream or handed its
+     subscriber a subscription) is not observed.
+   - Bounded by: `drop_first_count_negative_made` and `Drop_init_count_negative_made` (one step
+     short: the publisher exists and holds the count -1, and nothing has run), and
+     `drop_first_count_zero` (the nearest count).
+   - Discarded: `drop_first_count_negative_elements`, and five probes written after the first run
+     to find the step: subscribing without a request to either publisher, then a request of one,
+     an unlimited request at subscription, and a first element. All ended at the subscription.
+4. An element or a completion before a subscription, for `prefix(while:)` and `tryPrefix(while:)`.
+   - Calls: `receive(_:)` and `receive(completion:)`, with `.finished` and with a failure, on the
+     subscriber that the operator handed to its upstream. The log of each run has a fatal-error
+     line that reports an invalid state: for the element, a value received before a subscription;
+     for the two completions, a completion received before a subscription.
+   - Receiver and state: the subscriber `Publishers.PrefixWhile` or `Publishers.TryPrefixWhile`
+     gave to the logging publisher in `receive(subscriber:)`, to which the upstream had not yet
+     handed a subscription; the operator had one subscriber, which had received nothing.
+   - Inputs recorded: the element 1; `.finished`; `.failure` of the probe's error.
+   - Precondition: the upstream hands the operator a subscription before it sends it an element
+     or a completion. The pages cited under Sources do not state it for these operators; the
+     six recorded cases meet it (each sent an event with no subscription handed over) and no
+     golden contradicts it.
+   - Bounded by: `prefix_while_late_subscription` and `try_prefix_while_late_subscription` (one
+     step short: their first record is taken while the operator waits for the subscription, and
+     elements after the late subscription are handled as usual),
+     `prefix_while_end_after_late_subscription`, `prefix_while_failure_after_late_subscription`,
+     `try_prefix_while_end_after_late_subscription`, and
+     `try_prefix_while_failure_after_late_subscription` (the same completions as the first event
+     after the late subscription).
+   - Discarded: `prefix_while_value_before_subscription`,
+     `prefix_while_completion_before_subscription`, `prefix_while_failure_before_subscription`,
+     and the three `try_prefix_while_` probes of the same names.
+   - The `_value_before_subscription`, `_completion_before_subscription`, and
+     `_failure_before_subscription` probes of the other operators of this area have goldens, so
+     this precondition holds for these two operators only.
 
 ## Not probed
 
@@ -2531,6 +2601,16 @@ as RULEBOOK R64 describes.
   sum of a demand and a count would not fit an `Int`. Inputs that would settle it:
   `source.output(in: 0...Int.max)`, `source.dropFirst(Int.max)` with a subscriber that requests
   `.max(Int.max)`.
+- What a subscriber receives from the publishers of the greatest bounds that can be made
+  (`output(at: Int.max - 2)`, `output(in: 0..<Int.max)`, and the initializer with a range that ends
+  at the greatest `Int`): the probes stop after the publisher was made. Inputs that would settle
+  it: `output_at_int_max_minus_two_made` and `output_in_upper_int_max_made` with a subscriber and
+  two elements and an end.
+- A negative position reached another way than the cases of "Ended the process": `output(in:)`
+  with a closed or a partial range whose bounds are negative, and a range that is negative and
+  empty. These are reached only by analogy (R64). Inputs that would settle it:
+  `source.output(in: (-2)...(-1))`, `source.output(in: ...(-1))`, `source.output(in: (-1)..<(-1))`,
+  each stopping after the call.
 - Whether `last()`, `last(where:)`, and `tryLast(where:)` keep one element or all of them while the
   upstream runs (no public API shows it).
 - Delivery from more than one thread at a time. Inputs that would settle it: none that a probe of

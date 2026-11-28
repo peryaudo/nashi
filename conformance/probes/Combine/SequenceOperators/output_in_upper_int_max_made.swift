@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-// Unspecified in the documentation: what a subscriber of output(at:) with a negative index receives for two elements and an end.
+// Unspecified in the documentation: whether output(in:) returns a publisher for a range from zero up to the greatest an Int holds, and the range that publisher holds.
 import Combine
 import ProbeKit
 
-func probe_Combine_SequenceOperators_output_at_negative_elements(_ r: Recorder) {
+func probe_Combine_SequenceOperators_output_in_upper_int_max_made(_ r: Recorder) {
     enum Oops: Error, Equatable {
         case boom
         case bang
@@ -133,10 +133,8 @@ func probe_Combine_SequenceOperators_output_at_negative_elements(_ r: Recorder) 
     }
     let log = Log()
     let source = Source<Int, Oops>(log)
-    let publisher: Publishers.Output<Source<Int, Oops>> = source.output(at: -1)
-    attach(publisher, log)
-    source.send(1)
-    source.send(2)
-    source.send(completion: .finished)
+    let publisher: Publishers.Output<Source<Int, Oops>> = source.output(in: 0..<Int.max)
+    r.record("lower bound matches", publisher.range.lowerBound == 0)
+    r.record("upper bound matches", publisher.range.upperBound == Int.max)
     r.record("events", log.events)
 }

@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-// Unspecified in the documentation: whether output(at:) returns a publisher for the greatest index an Int holds, and the range that publisher holds.
+// Unspecified in the documentation: whether Publishers.Output.init(upstream:range:) returns a publisher for a range of one index whose upper bound is the greatest an Int holds, and the range that publisher holds.
 import Combine
 import ProbeKit
 
-func probe_Combine_SequenceOperators_output_at_int_max_made(_ r: Recorder) {
+func probe_Combine_SequenceOperators_Output_init_upper_int_max_made(_ r: Recorder) {
     enum Oops: Error, Equatable {
         case boom
         case bang
@@ -133,8 +133,8 @@ func probe_Combine_SequenceOperators_output_at_int_max_made(_ r: Recorder) {
     }
     let log = Log()
     let source = Source<Int, Oops>(log)
-    let publisher: Publishers.Output<Source<Int, Oops>> = source.output(at: Int.max)
-    r.record("lower bound is Int.max", publisher.range.lowerBound == Int.max)
-    r.record("is empty", publisher.range.isEmpty)
+    let publisher = Publishers.Output<Source<Int, Oops>>(upstream: source, range: (Int.max - 1)..<Int.max)
+    r.record("lower bound matches", publisher.range.lowerBound == Int.max - 1)
+    r.record("upper bound matches", publisher.range.upperBound == Int.max)
     r.record("events", log.events)
 }
