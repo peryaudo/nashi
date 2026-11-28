@@ -1148,7 +1148,8 @@ above are borne out.
   request survives in `switch_to_latest_value_after_request` and
   `switch_to_latest_demand_used_up`, so the element is taken as the call that ended it).
   Precondition: an element arrives from the inner publisher whose subscription is the current one
-  while the subscriber's outstanding demand is zero. Bounded by
+  (handed over, and not since replaced, cancelled, or ended by its own completion) while the
+  subscriber's outstanding demand is zero. Bounded by
   `switch_to_latest_value_after_request`, `switch_to_latest_demand_used_up`, and
   `switch_to_latest_demand_max2` (elements within the demand), by
   `switch_to_latest_inner_value_before_subscription_finite` (an element before the subscription,
@@ -1191,9 +1192,33 @@ What the items above leave out, with the inputs that would settle each (RULEBOOK
 - F31 and S27 beyond the inputs they name: a nested call two levels deep, and a closure of
   flatMap that cancels the subscription.
 - switchToLatest: an element of the latest inner publisher at zero demand while its subscription
-  is not current (not yet handed over, or cancelled by the upstream's failure or by `cancel()`).
-  The implementation drops it and hands back `.max(0)`, as for a replaced inner publisher. Inputs:
-  S25 (a) with no request; S19 with `request(.max(1))` and two elements after the failure.
+  is not current (not yet handed over, cancelled by the upstream's failure or by `cancel()`, or
+  after it sent `.finished` itself, whether or not that finished the subscriber). The
+  implementation drops it and hands back `.max(0)`, as for a replaced inner publisher. Inputs:
+  S25 (a) with no request; S19 with `request(.max(1))` and two elements after the failure;
+  `request(.max(1))`, `in1` sends 11 and `.finished`, then 12, with the upstream unfinished and
+  finished.
+- switchToLatest: the latest inner publisher hands over its subscription after the stream ended.
+  The implementation cancels it after `cancel()`, and after the upstream's failure stores it, asks
+  it for the outstanding demand, and delivers its elements. Inputs: S12 with an inner publisher
+  that has not handed over, then `cancel()` or an upstream failure, then the hand-over and 11.
+- switchToLatest: a failure of the latest inner publisher after the upstream finished; the
+  implementation cancels the finished upstream's subscription. Inputs: S18 with the upstream
+  finished first. flatMap: `cancel()` after the upstream finished with inner publishers live; the
+  implementation cancels the finished upstream's subscription too. Inputs: F21 with the upstream
+  finished first.
+- `request(.none)` after `cancel()`, after a completion, or after a failure, for both operators.
+  The implementation traps on the stated precondition in these states too, reached only by
+  analogy. Inputs: F21, F26, S17, and S22, then `request(.none)`.
+- flatMap: a finite demand made unlimited by `request(.unlimited)` while inner publishers are
+  active. The implementation does not ask the inner subscriptions already asked for `.max(1)`
+  again, hands back `.max(0)` for each later element, and asks for `.max(1)` for each held element
+  it drains. Inputs: `request(.max(1))`, one inner publisher asked for `.max(1)`, then
+  `request(.unlimited)` and three elements; and the same with no request and one element held.
+- flatMap: `request(_:)` re-entered from the subscriber's `receive(_:)` while held elements are
+  drained, with an inner publisher that sends from its request; the implementation lets the new
+  element overtake those still held. Inputs: no demand, `in1` sends 11 and 12, then
+  `request(.max(3))` with `in1` sending 13 from its request.
 - switchToLatest: the latest inner publisher completes before handing over its subscription
   after `cancel()` or after the upstream failed. The implementation traps on the stated
   precondition in these states too, reached only by analogy. Inputs: S22 and S19 with an inner
