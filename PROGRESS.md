@@ -3,13 +3,15 @@
 Current milestone: M2 (toolchain and ObjC runtime)
 Completed milestones: M0, M1
 Last preflight: 2026-11-28
-Last updated: 2026-11-28 (cycle 30)
+Last updated: 2026-11-28 (cycle 31)
 
 ## In progress
 
-- Nothing is in flight. Cycle 30 merged `M2/uikit-importable` and
-  `M2/combine-test-piece`; `Combine/ErrorHandling` was sent back and reverted in
-  `shard-0` (fails 1 of 3; its BACKLOG line names the missing `Just.retry(_:)`).
+- Cycle 31 launched two workflows in `shard-0` (run ids of the launching session, so a
+  later session cannot resume them: if the cycle died, both items are simply queued):
+  `area-loop` on `Combine/ErrorHandling` (second run after the sendback of cycle 30) and
+  `task-loop` on `M2/patch-rebase` (critical; acceptance test 6). The full `make check`
+  of the cycle runs on `2ce52248`.
 - `M2/bridge-private-selectors` is closed without running (PROMPT_AMENDMENTS item 28,
   ADR-0034): the four members known from swiftlang/swift stay. The shared toolchain tree
   is built from main's 23 patches (rebuilt in cycle 29).
