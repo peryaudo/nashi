@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Flattening/flat_map_properties_operator",
+  "records": [
+    {
+      "key": "upstream is the receiver",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "maxPublishers",
+      "kind": "value",
+      "value": "unlimited"
+    },
+    {
+      "key": "transform returned",
+      "kind": "value",
+      "value": "in1"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["-- made", "transform 7"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cd8bf35ce0c939706a913af24477f0a95f41afeb4232f00710be0f9d19204a3"
+}
