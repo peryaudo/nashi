@@ -574,6 +574,444 @@ says otherwise.
 - U22. The same two operators in the other order, `upstream.receive(on: b).subscribe(on: a)`,
   with the same steps.
 
+## Probes per item
+
+Written by the probe author from the items above (PROMPT_AMENDMENTS item 27); no statement of a
+behavior above was changed. Probe names are relative to `conformance/probes/Combine/Schedulers/`.
+Each Unspecified item names the public probes whose goldens are to settle it (RULEBOOK R59); "and a
+holdout probe" marks an item one of whose named public probes has a sibling in the holdout, as the
+holdout files name it. Holdout probes are counted but never named here (RULEBOOK R56). The items
+asked "last step, alone" are the last calls of their probes, after a record `before`, and each probe
+makes one such call.
+
+- K1: `compile_sendable_ImmediateScheduler`, `compile_sendable_SchedulerTimeType`,
+  `compile_sendable_Stride`. Each is a compile probe: Xcode building it says the type is `Sendable`,
+  a diagnostic says it is not (R28). Nashi declares none of the three `Sendable`, so all three are
+  left out of the Linux build until the oracle has answered.
+- K2: `sched_convenience_through_generic`.
+- P1: `sched_schedule_plain`, `sched_schedule_plain_twice`.
+- P2: `sched_schedule_after`, `sched_schedule_after_now`, and a holdout probe.
+- P3: `sched_schedule_after_tolerance`, `sched_schedule_after_tolerance_zero`.
+- P4: `sched_schedule_after_interval`, `sched_schedule_after_interval_zero`.
+- P5: `sched_schedule_after_interval_tolerance`, `sched_schedule_after_interval_tolerance_negative`,
+  and a holdout probe.
+- P6: `sched_schedule_after_interval_cancel`, `sched_schedule_after_interval_tolerance_cancel`, and
+  a holdout probe.
+- P7: `sched_schedule_plain`, `sched_schedule_plain_twice`, `sched_schedule_after`,
+  `sched_schedule_after_tolerance`, `sched_schedule_after_interval`,
+  `sched_schedule_after_interval_tolerance`, and a holdout probe.
+- P8: `sched_convenience_reads`, and a holdout probe.
+- I1: `immediate_minimum_tolerance`, `immediate_minimum_tolerance_twice`,
+  `immediate_minimum_tolerance_compare`, and a holdout probe.
+- I2: `immediate_schedule_options`.
+- I3: `immediate_schedule_after_now`, `immediate_schedule_after_future`, and a holdout probe.
+- I4: `immediate_schedule_repeating`, `immediate_repeating_discarded`, and a holdout probe.
+- I5: `immediate_repeating_result`.
+- I6: `immediate_convenience_schedule`, `immediate_convenience_after`,
+  `immediate_convenience_after_tolerance`, `immediate_convenience_after_interval`,
+  `immediate_convenience_after_interval_tolerance`, and a holdout probe.
+- I7: `immediate_nested`, `immediate_nested_after`, and a holdout probe.
+- I8: `immediate_copies`.
+- I9: `immediate_negative_tolerance`, `immediate_negative_interval`.
+- T1: `time_distance_same`, `time_distance_advanced`, `time_distance_negative`, and a holdout probe.
+- T2: `time_equal`.
+- T3: `time_compare`, and a holdout probe.
+- T4: `time_advance_back`, `time_now_twice`.
+- S1: `stride_init_int`, `stride_init_int_max`, `stride_init_int_min`, and a holdout probe.
+- S2: `stride_integer_literal`, and a holdout probe.
+- S3: `stride_float_literal`, and a holdout probe.
+- S4: `stride_float_literal_1e30`, `stride_float_literal_minus_1e30`,
+  `stride_float_literal_infinity`, `stride_float_literal_nan`.
+- S5: `stride_init_exactly`, `stride_init_exactly_int64_min`, `stride_init_exactly_too_large`,
+  `stride_init_exactly_generic`, and a holdout probe.
+- S6: `stride_seconds_int`, `stride_seconds_double`, and a holdout probe.
+- S7: `stride_milliseconds`, `stride_microseconds`, `stride_nanoseconds`, and a holdout probe.
+- S8: `stride_seconds_int_max`, `stride_seconds_int_min`, `stride_milliseconds_int_max`,
+  `stride_milliseconds_int_min`, `stride_microseconds_int_max`, `stride_microseconds_int_min`,
+  `stride_nanoseconds_int_max`, `stride_nanoseconds_int_min`.
+- S9: `stride_magnitude_assign`, and a holdout probe.
+- S10: `stride_equal`, and a holdout probe.
+- S11: `stride_compare`, and a holdout probe.
+- S12: `stride_add_subtract`, `stride_multiply`, `stride_compound`, `stride_zero_negate`, and a
+  holdout probe.
+- S13: `stride_overflow_add`, `stride_overflow_subtract`, `stride_overflow_multiply`,
+  `stride_overflow_negate`.
+- S14: `stride_encode`, `stride_decode_roundtrip`, `stride_decode_texts`, and a holdout probe.
+- R1: `receive_on_properties_operator`, `receive_on_properties_init`,
+  `receive_on_properties_no_options`, and a holdout probe.
+- R2: `receive_on_subscribe_sync`.
+- R3: `receive_on_subscription_not_scheduled`, and a holdout probe.
+- R4: `receive_on_value_scheduled`, `receive_on_value_scheduled_no_options`, and a holdout probe.
+- R5: `receive_on_returned_demand`, and a holdout probe.
+- R6: `receive_on_downstream_demand_returned`.
+- R7: `receive_on_three_values_in_order`, and a holdout probe.
+- R8: `receive_on_three_values_reverse`, and a holdout probe.
+- R9: `receive_on_finished`, `receive_on_failure`, and a holdout probe.
+- R10: `receive_on_value_then_finished_reversed`, and a holdout probe.
+- R11: `receive_on_value_then_failure_reversed`.
+- R12: `receive_on_request`, and a holdout probe.
+- R13: `receive_on_cancel`.
+- R14: `receive_on_cancel_pending_value`, and a holdout probe.
+- R15: `receive_on_cancel_pending_finished`.
+- R16: `receive_on_more_than_requested`, and a holdout probe.
+- R17: `receive_on_value_without_request`.
+- R18: `receive_on_after_completion`, and a holdout probe.
+- R19: `receive_on_after_cancel`.
+- R20: `receive_on_value_before_subscription`.
+- R21: `receive_on_action_twice`.
+- R22: `receive_on_actions_never_run`.
+- R23: `receive_on_reentrant_send`, and a holdout probe.
+- R24: `receive_on_cancel_inside_receive`, and a holdout probe.
+- R25: `receive_on_two_subscribers`, and a holdout probe.
+- R26: `receive_on_sync_scheduler_sequence`, `receive_on_immediate_sequence`,
+  `receive_on_sync_scheduler_subject`, `receive_on_immediate_subject`, and a holdout probe.
+- R27: `receive_on_fail`, `receive_on_empty`.
+- R28: `receive_on_now_reads`.
+- R29: `receive_on_descriptions`.
+- R30: `receive_on_request_none`.
+- U1: `subscribe_on_properties_operator`, `subscribe_on_properties_init`,
+  `subscribe_on_properties_no_options`, and a holdout probe.
+- U2: `subscribe_on_subscribe_scheduled`, `subscribe_on_subscribe_scheduled_no_options`, and a
+  holdout probe.
+- U3: `subscribe_on_subscription_handover`, and a holdout probe.
+- U4: `subscribe_on_request`, and a holdout probe.
+- U5: `subscribe_on_two_requests`, `subscribe_on_two_requests_reverse`, and a holdout probe.
+- U6: `subscribe_on_cancel`, and a holdout probe.
+- U7: `subscribe_on_values_not_scheduled`, `subscribe_on_failure_not_scheduled`, and a holdout
+  probe.
+- U8: `subscribe_on_returned_demand`, and a holdout probe.
+- U9: `subscribe_on_cancel_pending_values`, and a holdout probe.
+- U10: `subscribe_on_cancel_before_request`.
+- U11: `subscribe_on_request_after_finished`, and a holdout probe.
+- U12: `subscribe_on_early_subscription`. The probe makes the request and the cancel only on a
+  subscription the downstream holds, and records whether it holds one, so that it answers both
+  outcomes of U3.
+- U13: `subscribe_on_never_run`.
+- U14: `subscribe_on_subscribe_action_twice`.
+- U15: `subscribe_on_request_inside_receive`, and a holdout probe.
+- U16: `subscribe_on_two_subscribers`, and a holdout probe.
+- U17: `subscribe_on_sync_sequence`, `subscribe_on_immediate_sequence`,
+  `subscribe_on_sync_just_empty_fail`, `subscribe_on_immediate_just_empty_fail`, and a holdout
+  probe.
+- U18: `subscribe_on_now_reads`.
+- U19: `subscribe_on_descriptions`.
+- U20: `subscribe_on_request_none`.
+- U21: `subscribe_receive_chain_complete`, `subscribe_receive_chain_cancel`, and a holdout probe.
+- U22: `receive_subscribe_chain_complete`, `receive_subscribe_chain_cancel`, and a holdout probe.
+
+## Probes of the documented statements and of each symbol
+
+- [Immediate]: a date is disregarded and the action runs at once: `immediate_schedule_after_future`,
+  `immediate_generic`, `immediate_convenience_after`, `immediate_schedule_after_now`, and a holdout
+  probe.
+- [Immediate]: the scheduler is synchronous: `immediate_schedule_options`,
+  `immediate_any_scheduler`, `immediate_receive_on_order`, `receive_on_immediate_subject`.
+- [Time]: `distance(to:)` is zero: `time_distance_same`, `time_distance_advanced`,
+  `time_distance_negative`, and a holdout probe.
+- [Time]: `advanced(by:)` disregards its argument: `time_advance_back`,
+  `time_advanced_ignores_argument`, `time_equal`.
+- [Stride]: `init(exactly:)` is nil where an `Int` cannot hold the source:
+  `stride_init_exactly_too_large`, `stride_init_exactly`, `stride_init_exactly_generic`, and a
+  holdout probe.
+- [Stride]: `magnitude` is the interval in seconds; `init(_:)` and the literals: `stride_init_int`,
+  `stride_integer_literal`, `stride_float_literal`, and a holdout probe.
+- [receive]: elements and the completion are delivered by means of the scheduler:
+  `receive_on_value_scheduled`, `receive_on_finished`, `receive_on_failure`, and a holdout probe.
+- [receive]: `receive(subscription:)` is not moved onto the scheduler:
+  `receive_on_subscription_not_scheduled`, `receive_on_subscribe_sync`, and a holdout probe.
+- [subscribe]: subscribing, requesting, and cancelling are performed on the scheduler:
+  `subscribe_on_subscribe_scheduled`, `subscribe_on_request`, `subscribe_on_cancel`, and a holdout
+  probe.
+- [subscribe]: the operator changes the context of the messages that go upstream, not of those that
+  go downstream: `subscribe_on_values_not_scheduled`, `subscribe_on_failure_not_scheduled`,
+  `subscribe_on_returned_demand`, and a holdout probe.
+- [subscribe]: with a later `receive(on:)` the subscriber gets elements on that scheduler:
+  `subscribe_receive_chain_complete`, `subscribe_receive_chain_cancel`, and a holdout probe.
+- `Scheduler`: `sched_convenience_through_generic`, `immediate_generic`, `immediate_any_scheduler`,
+  `time_generic_scheduler`.
+- `Scheduler.SchedulerTimeType`: `sched_schedule_after`, `immediate_generic`,
+  `time_generic_scheduler`, `stride_conversions_through_scheduler`, and a holdout probe.
+- `Scheduler.SchedulerOptions`: `sched_schedule_plain`, `receive_on_value_scheduled`,
+  `subscribe_on_subscribe_scheduled`, and a holdout probe.
+- `Scheduler.now`: `sched_schedule_after_now`, `sched_convenience_reads`, `time_generic_scheduler`,
+  `receive_on_now_reads`, `subscribe_on_now_reads`, and a holdout probe.
+- `Scheduler.minimumTolerance`: `sched_schedule_after`, `sched_schedule_after_interval`,
+  `sched_convenience_reads`, `time_generic_scheduler`, `receive_on_now_reads`,
+  `subscribe_on_now_reads`, and a holdout probe.
+- `Scheduler.schedule(options:_:)`: `sched_schedule_plain`, `receive_on_value_scheduled`,
+  `subscribe_on_subscribe_scheduled`, `subscribe_on_request`, and a holdout probe.
+- `Scheduler.schedule(after:tolerance:options:_:)`: `sched_schedule_after`,
+  `sched_schedule_after_now`, `sched_schedule_after_tolerance`,
+  `sched_schedule_after_tolerance_zero`, and a holdout probe.
+- `Scheduler.schedule(after:interval:tolerance:options:_:)`: `sched_schedule_after_interval`,
+  `sched_schedule_after_interval_tolerance`, `sched_schedule_after_interval_cancel`, and a holdout
+  probe.
+- `Scheduler.schedule(_:)`: `sched_schedule_plain`, `sched_schedule_plain_twice`,
+  `sched_convenience_reads`, `sched_convenience_through_generic`, `immediate_convenience_schedule`,
+  `immediate_any_scheduler`, and a holdout probe.
+- `Scheduler.schedule(after:_:)`: `sched_schedule_after`, `sched_schedule_after_now`,
+  `sched_convenience_reads`, `sched_convenience_through_generic`, `immediate_convenience_after`, and
+  a holdout probe.
+- `Scheduler.schedule(after:tolerance:_:)`: `sched_schedule_after_tolerance`,
+  `sched_schedule_after_tolerance_zero`, `sched_convenience_reads`,
+  `immediate_convenience_after_tolerance`, `immediate_generic`, and a holdout probe.
+- `Scheduler.schedule(after:interval:_:)`: `sched_schedule_after_interval`,
+  `sched_schedule_after_interval_zero`, `sched_schedule_after_interval_cancel`,
+  `sched_convenience_reads`, `immediate_convenience_after_interval`, and a holdout probe.
+- `Scheduler.schedule(after:interval:tolerance:_:)`: `sched_schedule_after_interval_tolerance`,
+  `sched_schedule_after_interval_tolerance_negative`,
+  `sched_schedule_after_interval_tolerance_cancel`, `sched_convenience_reads`,
+  `immediate_convenience_after_interval_tolerance`, and a holdout probe.
+- `SchedulerTimeIntervalConvertible`: `stride_conversions_generic`,
+  `stride_conversions_generic_zero`, `stride_conversions_through_scheduler`, and a holdout probe.
+- `SchedulerTimeIntervalConvertible.seconds(_:)` (both forms): `immediate_generic`,
+  `stride_conversions_generic`, `stride_conversions_generic_zero`,
+  `stride_conversions_through_scheduler`, and a holdout probe.
+- `SchedulerTimeIntervalConvertible.milliseconds(_:)`: `immediate_generic`,
+  `stride_conversions_generic`, `stride_conversions_generic_zero`,
+  `stride_conversions_through_scheduler`, and a holdout probe.
+- `SchedulerTimeIntervalConvertible.microseconds(_:)`: `stride_conversions_generic`,
+  `stride_conversions_generic_zero`, `stride_conversions_through_scheduler`, and a holdout probe.
+- `SchedulerTimeIntervalConvertible.nanoseconds(_:)`: `stride_conversions_generic`,
+  `stride_conversions_generic_zero`, `stride_conversions_through_scheduler`, and a holdout probe.
+- `ImmediateScheduler`: `immediate_schedule_options`, `immediate_copies`, `immediate_generic`.
+- `ImmediateScheduler:Scheduler`: `immediate_generic`, `immediate_any_scheduler`,
+  `time_generic_scheduler`, `stride_conversions_through_scheduler`.
+- `TimeType`: `time_distance_same`, `time_equal`, `time_sorted`.
+- `TimeType:Strideable`: `time_compare`, `time_sorted`, `time_generic_strideable`, and a holdout
+  probe.
+- `TimeType:Comparable`: `time_compare`, `time_advanced_ignores_argument`, `time_sorted`, and a
+  holdout probe.
+- `TimeType:Equatable`: `time_equal`, `time_advance_back`, `time_now_twice`,
+  `time_advanced_ignores_argument`.
+- `TimeType.distance(to:)`: `time_distance_same`, `time_distance_advanced`,
+  `time_distance_negative`, `time_generic_strideable`, and a holdout probe.
+- `TimeType.advanced(by:)`: `immediate_schedule_after_future`, `time_distance_advanced`,
+  `time_distance_negative`, `time_equal`, `time_compare`, `time_advance_back`,
+  `time_advanced_ignores_argument`, and a holdout probe.
+- `Stride`: `stride_init_int`, `stride_equal`, `stride_sorted`, and a holdout probe.
+- `Stride:ExpressibleByFloatLiteral`: `stride_float_literal`, `stride_literal_types_use`,
+  `stride_in_scheduler_calls`, and a holdout probe.
+- `Stride:ExpressibleByIntegerLiteral`: `immediate_schedule_after_now`, `stride_integer_literal`,
+  `stride_literal_types_use`, `stride_in_scheduler_calls`, and a holdout probe.
+- `Stride:Comparable`: `immediate_minimum_tolerance_compare`, `stride_compare`, `stride_sorted`, and
+  a holdout probe.
+- `Stride:Equatable`: `stride_magnitude_assign`, `stride_equal`, `stride_zero_negate`, and a holdout
+  probe.
+- `Stride:AdditiveArithmetic`: `stride_add_subtract`, `stride_compound`, `stride_zero_negate`,
+  `stride_sum_generic`, `stride_compound_boundary`, `stride_difference_generic`, and a holdout
+  probe.
+- `Stride:Numeric`: `stride_init_exactly_generic`, `stride_multiply`, `stride_compound`,
+  `stride_numeric_generic`, `stride_difference_generic`.
+- `Stride:SignedNumeric`: `stride_zero_negate`, `stride_overflow_negate`, `stride_numeric_generic`,
+  and a holdout probe.
+- `Stride:Decodable`: `stride_decode_roundtrip`, `stride_decode_texts`,
+  `stride_codable_in_structure`, and a holdout probe.
+- `Stride:Encodable`: `stride_encode`, `stride_decode_roundtrip`, `stride_codable_in_structure`, and
+  a holdout probe.
+- `Stride:SchedulerTimeIntervalConvertible`: `stride_seconds_int`, `stride_conversions_generic`,
+  `stride_conversions_generic_zero`, `stride_conversions_through_scheduler`, and a holdout probe.
+- `Stride.FloatLiteralType`: `stride_typealiases`, `stride_literal_types_use`,
+  `stride_in_scheduler_calls`.
+- `Stride.IntegerLiteralType`: `stride_typealiases`, `stride_literal_types_use`,
+  `stride_in_scheduler_calls`.
+- `Stride.Magnitude`: `stride_magnitude_assign`, `stride_typealiases`, `stride_magnitude_type_use`,
+  and a holdout probe.
+- `Stride.magnitude`: `immediate_minimum_tolerance`, `stride_init_int`, `stride_init_int_max`,
+  `stride_init_int_min`, `stride_magnitude_assign`, `stride_magnitude_type_use`, and a holdout
+  probe.
+- `Stride.init(_:)`: `stride_init_int`, `stride_init_int_max`, `stride_init_int_min`, and a holdout
+  probe.
+- `Stride.init(integerLiteral:)`: `stride_integer_literal`, `stride_literal_types_use`,
+  `stride_in_scheduler_calls`, and a holdout probe.
+- `Stride.init(floatLiteral:)`: `stride_float_literal`, `stride_float_literal_1e30`,
+  `stride_float_literal_minus_1e30`, `stride_float_literal_infinity`, `stride_float_literal_nan`,
+  `stride_literal_types_use`, `stride_in_scheduler_calls`, and a holdout probe.
+- `Stride.init(exactly:)`: `stride_init_exactly`, `stride_init_exactly_int64_min`,
+  `stride_init_exactly_too_large`, `stride_init_exactly_generic`, and a holdout probe.
+- `Stride.seconds(_:)` (both forms): `stride_seconds_int`, `stride_seconds_double`,
+  `stride_seconds_int_max`, `stride_seconds_int_min`, and a holdout probe.
+- `Stride.milliseconds(_:)`: `stride_milliseconds`, `stride_milliseconds_int_max`,
+  `stride_milliseconds_int_min`, and a holdout probe.
+- `Stride.microseconds(_:)`: `stride_microseconds`, `stride_microseconds_int_max`,
+  `stride_microseconds_int_min`.
+- `Stride.nanoseconds(_:)`: `stride_nanoseconds`, `stride_nanoseconds_int_max`,
+  `stride_nanoseconds_int_min`, and a holdout probe.
+- `Stride.==(_:_:)`: `immediate_minimum_tolerance_compare`, `stride_magnitude_assign`,
+  `stride_equal`, and a holdout probe.
+- `Stride.<(_:_:)`: `immediate_minimum_tolerance_compare`, `stride_compare`, `stride_sorted`, and a
+  holdout probe.
+- `Stride.+(_:_:)`: `stride_add_subtract`, `stride_overflow_add`, `stride_sum_generic`, and a
+  holdout probe.
+- `Stride.-(_:_:)`: `stride_add_subtract`, `stride_overflow_subtract`, `stride_compound_boundary`,
+  `stride_difference_generic`, and a holdout probe.
+- `Stride.*(_:_:)`: `stride_multiply`, `stride_overflow_multiply`, `stride_numeric_generic`.
+- `Stride.*=(_:_:)`: `stride_compound`, `stride_compound_boundary`, `stride_difference_generic`, and
+  a holdout probe.
+- `Stride.init(from:)`: `stride_decode_roundtrip`, `stride_decode_texts`,
+  `stride_codable_in_structure`, and a holdout probe.
+- `Stride.encode(to:)`: `stride_encode`, `stride_decode_roundtrip`, `stride_codable_in_structure`,
+  and a holdout probe.
+- `ImmediateScheduler.SchedulerOptions`: `immediate_schedule_options`,
+  `immediate_schedule_after_now`, `immediate_schedule_repeating`, and a holdout probe.
+- `ImmediateScheduler.shared`: `immediate_schedule_options`, `immediate_copies`,
+  `immediate_generic`, `immediate_receive_on_order`, `receive_on_immediate_sequence`,
+  `receive_on_immediate_subject`, `subscribe_on_immediate_sequence`,
+  `subscribe_on_immediate_just_empty_fail`.
+- `ImmediateScheduler.now`: `immediate_schedule_after_now`, `time_distance_same`, `time_now_twice`,
+  `time_generic_scheduler`.
+- `ImmediateScheduler.minimumTolerance`: `immediate_minimum_tolerance`,
+  `immediate_minimum_tolerance_twice`, `immediate_minimum_tolerance_compare`, and a holdout probe.
+- `ImmediateScheduler.schedule(options:_:)`: `immediate_schedule_options`,
+  `immediate_convenience_schedule`, `immediate_nested`, `immediate_copies`.
+- `ImmediateScheduler.schedule(after:tolerance:options:_:)`: `immediate_schedule_after_now`,
+  `immediate_schedule_after_future`, `immediate_convenience_after`,
+  `immediate_convenience_after_tolerance`, `immediate_nested_after`, `immediate_negative_tolerance`,
+  `stride_in_scheduler_calls`, and a holdout probe.
+- `ImmediateScheduler.schedule(after:interval:tolerance:options:_:)`:
+  `immediate_schedule_repeating`, `immediate_repeating_result`, `immediate_repeating_discarded`,
+  `immediate_convenience_after_interval`, `immediate_convenience_after_interval_tolerance`,
+  `immediate_negative_interval`, and a holdout probe.
+- `Publisher.receive(on:options:)`: `immediate_receive_on_order`, `receive_on_properties_operator`,
+  `receive_on_properties_no_options`, `receive_on_value_scheduled`,
+  `receive_on_value_scheduled_no_options`, `receive_on_three_values_in_order`,
+  `receive_on_three_values_reverse`, `receive_on_finished`, `receive_on_failure`,
+  `receive_on_value_then_finished_reversed`, `receive_on_value_then_failure_reversed`,
+  `receive_on_cancel_pending_value`, `receive_on_cancel_pending_finished`,
+  `receive_on_more_than_requested`, `receive_on_value_without_request`,
+  `receive_on_after_completion`, `receive_on_after_cancel`, `receive_on_value_before_subscription`,
+  `receive_on_action_twice`, `receive_on_actions_never_run`, `receive_on_reentrant_send`,
+  `receive_on_cancel_inside_receive`, `receive_on_sync_scheduler_sequence`,
+  `receive_on_immediate_sequence`, `receive_on_sync_scheduler_subject`,
+  `receive_on_immediate_subject`, `receive_on_fail`, `receive_on_empty`, `receive_on_now_reads`,
+  `receive_on_nested_same_scheduler`, `receive_on_just`, `receive_on_generic`,
+  `subscribe_receive_chain_complete`, `subscribe_receive_chain_cancel`,
+  `receive_subscribe_chain_complete`, `receive_subscribe_chain_cancel`, and a holdout probe.
+- `Publishers.ReceiveOn`: `receive_on_subscribe_sync`, `receive_on_sync_scheduler_sequence`,
+  `receive_on_init_sink`, `receive_on_erased`, `receive_on_just`, `receive_on_generic`, and a
+  holdout probe.
+- `Publishers.ReceiveOn:Publisher`: `receive_on_erased`, `receive_on_receive_subscriber_sink`,
+  `receive_on_generic`.
+- `Publishers.ReceiveOn.Output`: `receive_on_typealiases`, `receive_on_typealias_completion`,
+  `receive_on_erased`.
+- `Publishers.ReceiveOn.Failure`: `receive_on_typealiases`, `receive_on_typealias_completion`,
+  `receive_on_erased`.
+- `Publishers.ReceiveOn.receive(subscriber:)`: `receive_on_subscribe_sync`,
+  `receive_on_subscription_not_scheduled`, `receive_on_returned_demand`,
+  `receive_on_downstream_demand_returned`, `receive_on_request`, `receive_on_cancel`,
+  `receive_on_two_subscribers`, `receive_on_descriptions`, `receive_on_request_none`,
+  `receive_on_receive_subscriber_direct`, `receive_on_receive_subscriber_sink`, and a holdout probe.
+- `Publishers.ReceiveOn.init(upstream:scheduler:options:)`: `receive_on_properties_init`,
+  `receive_on_init_sink`, `receive_on_init_same_as_operator`.
+- `Publishers.ReceiveOn.upstream`: `receive_on_properties_operator`, `receive_on_properties_init`,
+  `receive_on_upstream_subscribed_directly`, and a holdout probe.
+- `Publishers.ReceiveOn.scheduler`: `receive_on_properties_operator`, `receive_on_properties_init`,
+  `receive_on_nested_same_scheduler`, and a holdout probe.
+- `Publishers.ReceiveOn.options`: `receive_on_properties_operator`, `receive_on_properties_init`,
+  `receive_on_properties_no_options`, `receive_on_value_scheduled`,
+  `receive_on_value_scheduled_no_options`, `receive_on_options_each_call`, and a holdout probe.
+- `Publisher.subscribe(on:options:)`: `subscribe_on_properties_operator`,
+  `subscribe_on_properties_no_options`, `subscribe_on_subscribe_scheduled`,
+  `subscribe_on_subscribe_scheduled_no_options`, `subscribe_on_values_not_scheduled`,
+  `subscribe_on_failure_not_scheduled`, `subscribe_on_sync_sequence`,
+  `subscribe_on_immediate_sequence`, `subscribe_on_sync_just_empty_fail`,
+  `subscribe_on_immediate_just_empty_fail`, `subscribe_on_now_reads`,
+  `subscribe_receive_chain_complete`, `subscribe_receive_chain_cancel`,
+  `receive_subscribe_chain_complete`, `receive_subscribe_chain_cancel`,
+  `subscribe_on_nested_same_scheduler`, `subscribe_on_just`, `subscribe_on_generic`, and a holdout
+  probe.
+- `Publishers.SubscribeOn`: `subscribe_on_sync_sequence`, `subscribe_on_init_sink`,
+  `subscribe_on_erased`, `subscribe_on_just`, `subscribe_on_generic`, and a holdout probe.
+- `Publishers.SubscribeOn:Publisher`: `subscribe_on_erased`, `subscribe_on_receive_subscriber_sink`,
+  `subscribe_on_generic`.
+- `Publishers.SubscribeOn.Output`: `subscribe_on_typealiases`, `subscribe_on_typealias_completion`,
+  `subscribe_on_erased`.
+- `Publishers.SubscribeOn.Failure`: `subscribe_on_typealiases`, `subscribe_on_typealias_completion`,
+  `subscribe_on_erased`.
+- `Publishers.SubscribeOn.receive(subscriber:)`: `subscribe_on_subscribe_scheduled`,
+  `subscribe_on_subscription_handover`, `subscribe_on_request`, `subscribe_on_two_requests`,
+  `subscribe_on_two_requests_reverse`, `subscribe_on_cancel`, `subscribe_on_returned_demand`,
+  `subscribe_on_cancel_pending_values`, `subscribe_on_cancel_before_request`,
+  `subscribe_on_request_after_finished`, `subscribe_on_early_subscription`,
+  `subscribe_on_never_run`, `subscribe_on_subscribe_action_twice`,
+  `subscribe_on_request_inside_receive`, `subscribe_on_two_subscribers`,
+  `subscribe_on_descriptions`, `subscribe_on_request_none`,
+  `subscribe_on_receive_subscriber_direct`, `subscribe_on_receive_subscriber_sink`, and a holdout
+  probe.
+- `Publishers.SubscribeOn.init(upstream:scheduler:options:)`: `subscribe_on_properties_init`,
+  `subscribe_on_init_sink`, `subscribe_on_init_same_as_operator`.
+- `Publishers.SubscribeOn.upstream`: `subscribe_on_properties_operator`,
+  `subscribe_on_properties_init`, `subscribe_on_upstream_subscribed_directly`, and a holdout probe.
+- `Publishers.SubscribeOn.scheduler`: `subscribe_on_properties_operator`,
+  `subscribe_on_properties_init`, `subscribe_on_nested_same_scheduler`, and a holdout probe.
+- `Publishers.SubscribeOn.options`: `subscribe_on_properties_operator`,
+  `subscribe_on_properties_init`, `subscribe_on_properties_no_options`,
+  `subscribe_on_subscribe_scheduled_no_options`, `subscribe_on_options_each_call`, and a holdout
+  probe.
+
+`Stride` above is `ImmediateScheduler.SchedulerTimeType.Stride` and `TimeType` is
+`ImmediateScheduler.SchedulerTimeType`. A probe is listed under a requirement of `Scheduler` when it
+observes the calls an operator, a convenience, or `ImmediateScheduler` makes of it.
+
+## Compile probes
+
+One per entry of `api-docs` for the area, named there under `compileProbe`; the conformances of a
+type share `compile_conformances_<Type>`, and the conformance to `Publisher`, the two aliases, and
+`receive(subscriber:)` of each publisher share `compile_conformances_ReceiveOn` and
+`compile_conformances_SubscribeOn`. Each refers to the symbol with the documented types (a method
+assigned to a variable of its function type, a property to a key path, a type to a generic
+requirement) and records one value, so that a build on the Mac confirms the signature and a build on
+Linux the declaration. The three `compile_sendable_*` probes of K1 name no entry.
+
+`compile_protocol_Scheduler`, `compile_Scheduler_SchedulerTimeType`,
+`compile_Scheduler_SchedulerOptions`, `compile_Scheduler_now`, `compile_Scheduler_minimumTolerance`,
+`compile_Scheduler_schedule_options`, `compile_Scheduler_schedule_after_tolerance_options`,
+`compile_Scheduler_schedule_after_interval_tolerance_options`, `compile_Scheduler_schedule`,
+`compile_Scheduler_schedule_after`, `compile_Scheduler_schedule_after_tolerance`,
+`compile_Scheduler_schedule_after_interval`, `compile_Scheduler_schedule_after_interval_tolerance`,
+`compile_protocol_SchedulerTimeIntervalConvertible`,
+`compile_SchedulerTimeIntervalConvertible_seconds_int`,
+`compile_SchedulerTimeIntervalConvertible_seconds_double`,
+`compile_SchedulerTimeIntervalConvertible_milliseconds`,
+`compile_SchedulerTimeIntervalConvertible_microseconds`,
+`compile_SchedulerTimeIntervalConvertible_nanoseconds`, `compile_type_ImmediateScheduler`,
+`compile_conformances_ImmediateScheduler`, `compile_ImmediateScheduler_SchedulerOptions`,
+`compile_ImmediateScheduler_shared`, `compile_ImmediateScheduler_now`,
+`compile_ImmediateScheduler_minimumTolerance`, `compile_ImmediateScheduler_schedule_options`,
+`compile_ImmediateScheduler_schedule_after_tolerance_options`,
+`compile_ImmediateScheduler_schedule_after_interval_tolerance_options`,
+`compile_type_SchedulerTimeType`, `compile_conformances_SchedulerTimeType`,
+`compile_SchedulerTimeType_distance`, `compile_SchedulerTimeType_advanced`, `compile_type_Stride`,
+`compile_conformances_Stride`, `compile_Stride_FloatLiteralType`,
+`compile_Stride_IntegerLiteralType`, `compile_Stride_Magnitude_typealias`,
+`compile_Stride_magnitude`, `compile_Stride_init`, `compile_Stride_init_integer_literal`,
+`compile_Stride_init_float_literal`, `compile_Stride_init_exactly`, `compile_Stride_seconds_int`,
+`compile_Stride_seconds_double`, `compile_Stride_milliseconds`, `compile_Stride_microseconds`,
+`compile_Stride_nanoseconds`, `compile_Stride_equal`, `compile_Stride_less`, `compile_Stride_plus`,
+`compile_Stride_minus`, `compile_Stride_times`, `compile_Stride_times_assign`,
+`compile_Stride_init_from`, `compile_Stride_encode`, `compile_Publisher_receive_on`,
+`compile_type_ReceiveOn`, `compile_conformances_ReceiveOn`, `compile_ReceiveOn_init`,
+`compile_ReceiveOn_upstream`, `compile_ReceiveOn_scheduler`, `compile_ReceiveOn_options`,
+`compile_Publisher_subscribe_on`, `compile_type_SubscribeOn`, `compile_conformances_SubscribeOn`,
+`compile_SubscribeOn_init`, `compile_SubscribeOn_upstream`, `compile_SubscribeOn_scheduler`,
+`compile_SubscribeOn_options`, `compile_sendable_ImmediateScheduler`,
+`compile_sendable_SchedulerTimeType`, `compile_sendable_Stride`.
+
+## Probes and holdout
+
+266 public probes, 72 of them compile probes, and 68 holdout probes (20.4% of the 334). Every
+Unspecified item has at least one public probe ("Probes per item"); every entry of `api-docs` has at
+least three public probes besides its compile probe. The probes use the scheduler, options, time,
+stride, upstream, and downstream of "Means of observation", written into each probe; where two
+subscribers are attached each has a log of its own, recorded under its own key, and only the number
+of scheduler calls in all is recorded (RULEBOOK R65).
+
+Every holdout probe is the sibling of one public probe and names it in its header: the same calls in
+the same order with other inputs (elements raised by 100, options 9 in place of 7, the other error
+case, and other dates, intervals, tolerances, counts, and literal values). The 68 siblings are of 68
+different public probes, each named above under its item, its documented statement, or its symbol,
+so no behavior is observed by the holdout alone (RULEBOOK R60).
+
 ## Not probed
 
 Recorded so that the choice is on record as unobserved (R62). For each, the implementation takes
