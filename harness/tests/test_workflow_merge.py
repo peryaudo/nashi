@@ -195,7 +195,7 @@ MERGE_COMMANDS = {
 REVERT_COMMAND = 'harness/item revert M1/unit; echo "exit=$?"'
 MERGE_LOG_HINT = "the last line of harness/state/merge-log.jsonl for this item"
 # Every status a workflow can return besides those of the merge stage.
-OTHER_STATUSES = {"task-loop": set(), "burndown": set(), "compile-fix": set(), "area-loop": {"waiting-for-oracle"}, "rule-amend": {"no-change"}}
+OTHER_STATUSES = {"task-loop": set(), "burndown": set(), "compile-fix": set(), "area-loop": {"waiting-for-oracle", "oracle-refused"}, "rule-amend": {"no-change"}}
 MERGE_STATUSES = {"merged", "sendback", "lost", "refused"}
 # Commit names as `harness/item commits <unit>` prints them.
 EARLIER = "a" * 40
@@ -2626,7 +2626,7 @@ class WorkflowOracleStageTest(NodeTest):
                     self.assert_stopped(result, calls, prefix)
 
     def test_a_request_that_was_not_answered_loses_the_unit_with_its_status(self):
-        for status in (2, 3, 4, 5, 7, -1, 124, "0", None, 0.5):
+        for status in (5, 7, -1, 124, "0", "2", "3", None, 0.5, 2.5):
             for reachable in (True, False):
                 with self.subTest(status=status, reachable=reachable):
                     answer = dict(ORACLE_DONE, exitStatus=status, oracleReachable=reachable, detail="THE-OUTPUT")
@@ -2634,6 +2634,86 @@ class WorkflowOracleStageTest(NodeTest):
                     self.assertEqual((result["status"], result["stage"], result["detail"]), ("lost", "oracle", "THE-OUTPUT"), result)
                     self.assertIn("(relayed exit status %s;" % json.dumps(status), result["reason"])
                     self.assert_stopped(result, calls, "oracle ")
+
+    # Statuses 2, 3, and 4 are answers of the run job that asking again does not change, and `lost`
+    # is retried without a limit (RULEBOOK R53, PROMPT_AMENDMENTS item 17).
+
+    def assert_refused(self, result, calls, prefix, status, said):
+        self.assertEqual((result["status"], result["stage"], result["exitStatus"], result["detail"]), ("oracle-refused", prefix.strip(), status, "THE-OUTPUT"), result)
+        self.assertIn("harness/oracle-request exited with status %d for the probes of the area: %s" % (status, said), result["reason"])
+        self.assert_stopped(result, calls, prefix)
+
+    def test_a_run_job_that_stopped_for_the_environment_or_failed_stops_the_unit_under_a_status_of_its_own(self):
+        said = {3: "oracle/ORACLE_ENV.json of the shard and the Mac disagree, so the run stopped (PROMPT.md §7.2 item 6). Decide by the rules of PROMPT.md §3",
+                4: "the run itself failed, a probe is `error`, or a screenshot could not be uploaded"}
+        cleared = {3: "the item must not run again before that", 4: "must not run again while it stands"}
+        for prefix, before in ORACLE_AGENTS:
+            for status in (3, 4):
+                for reachable in (True, False):
+                    with self.subTest(agent=prefix, status=status, reachable=reachable):
+                        answer = dict(ORACLE_DONE, exitStatus=status, goldens=0, oracleReachable=reachable, detail="THE-OUTPUT")
+                        result, calls, _ = self.asked(prefix, before, answer)
+                        self.assert_refused(result, calls, prefix, status, said[status])
+                        self.assertIn(cleared[status], result["reason"])
+                        self.assertNotIn("reverted", result)
+
+    def test_a_request_that_cannot_be_used_goes_to_the_probe_author_before_it_stops_the_unit(self):
+        unusable = dict(ORACLE_DONE, exitStatus=2, goldens=0, detail="THE-OUTPUT")
+        said = "the request or the worktree cannot be used, and nothing was run"
+        for first, fix, before in (("oracle ", "probe-fix ", []), ("oracle-again ", "probe-refix ", REVIEWED)):
+            for reachable in (True, False):
+                with self.subTest(agent=first, reachable=reachable, what="the probe author repaired the entry"):
+                    result, calls = self.baseline(before + [[first, dict(unusable, oracleReachable=reachable)], [fix, ORACLE_DONE]])
+                    self.assertEqual(result["status"], "merged", result)
+                    call = self.one(calls, fix)
+                    self.assertEqual(call["agentType"], "nashi-probe-author")
+                    prompt = call["prompt"]
+                    for phrase in ("refused the request for the probes of the area %s with exit status 2" % AREA,
+                                   'as the helper relayed it: "THE-OUTPUT".',
+                                   "lies in conformance/probes/%s or conformance/holdout/%s" % (AREA, AREA),
+                                   "when it lies anywhere else, change nothing",
+                                   "after status 2 run it again once you have repaired an entry of the area that it named, and otherwise do not run it again."):
+                        self.assertIn(phrase, prompt)
+                    self.assertNotIn("The oracle rejected these probes", prompt)
+                    self.assertEqual(LONG_COMMAND.findall(prompt), [ORACLE_COMMAND])
+                    self.assertIsNotNone(steps_of(prompt))
+            with self.subTest(agent=first, what="the entry is not the probe author's, or was not repaired"):
+                result, calls = self.baseline(before + [[first, unusable], [fix, unusable]])
+                self.assert_refused(result, calls, fix, 2, said)
+                self.assertIn("anything else the detail names must be put right in the shard before the item runs again", result["reason"])
+            for answer, status in ((ORACLE_UNREACHABLE, "waiting-for-oracle"), (ANSWERED_TOO_EARLY, "lost"), (None, "lost"),
+                                   (dict(unusable, exitStatus=4), "oracle-refused")):
+                with self.subTest(agent=first, answer=answer):
+                    result, calls = self.baseline(before + [[first, unusable], [fix, answer]])
+                    self.assertEqual(result["status"], status, result)
+                    self.assert_stopped(result, calls, fix)
+        # The probe author that repairs rejected probes and is then refused has had its one round.
+        for prefix, before in (ORACLE_AGENTS[1], ORACLE_AGENTS[3]):
+            with self.subTest(agent=prefix):
+                result, calls, call = self.asked(prefix, before, unusable)
+                self.assert_refused(result, calls, prefix, 2, said)
+                self.assertIn("The oracle rejected these probes", call["prompt"])
+                self.assertIn("report 0 goldens; do not run it again.", call["prompt"])
+        # An ordinary area takes the same way.
+        result, calls = self.plain([["oracle ", unusable], ["probe-fix ", unusable]])
+        self.assert_refused(result, calls, "probe-fix ", 2, said)
+        result, calls = self.plain([["oracle ", dict(unusable, exitStatus=3)]])
+        self.assert_refused(result, calls, "oracle ", 3, "oracle/ORACLE_ENV.json of the shard and the Mac disagree")
+
+    def test_the_helper_is_told_not_to_ask_again_after_a_refusal(self):
+        for prefix in ("oracle ", "oracle-again "):
+            _, _, call = self.asked(prefix, dict(ORACLE_AGENTS)[prefix], ORACLE_DONE)
+            self.assertIn("put what the command printed, standard error included, in detail and report 0 goldens; do not run it again.", call["prompt"])
+
+    def test_the_usage_text_says_what_a_refusal_of_the_oracle_is_and_that_the_item_waits_for_its_cause(self):
+        with open(os.path.join(WORKFLOWS, "area-loop.js")) as f:
+            usage = [line for line in f.read().splitlines() if line.startswith("  whenToUse: ")]
+        self.assertEqual(len(usage), 1)
+        entries = [entry for entry in re.search(r"Result statuses: (.*)\.',$", usage[0]).group(1).split("; ") if entry.startswith("oracle-refused ")]
+        self.assertEqual(len(entries), 1)
+        for phrase in ("harness/oracle-request exited with status 2, 3, or 4", "not a failure", "nothing is recorded", "the commits of the unit stay in the shard",
+                       "a reason that says what clears it", "the item must not run again until that has been done"):
+            self.assertIn(phrase, entries[0])
 
     def test_an_oracle_that_answered_goes_on_whether_or_not_every_probe_has_a_golden(self):
         for answer in (ORACLE_DONE, dict(ORACLE_DONE, exitStatus=1, quarantined=["Foundation/IndexSet/q"])):
@@ -2902,6 +2982,15 @@ class OracleStageForRealTest(test_daemon.DaemonCase, NodeTest):
         self.assertTrue(self.result["error"])
         self.assertEqual(self.files(os.path.join(self.root, "conformance", "goldens"), ".json"), [])
         self.assertEqual((self.queued(), self.sent()), ([], 0))
+        # What the helper relays of it brings the probe author in, and the unit is not lost when the entry stays.
+        relayed = dict(ORACLE_DONE, exitStatus=2, goldens=0, detail=self.result["error"])
+        result, calls = self.baseline([["oracle ", relayed], ["probe-fix ", relayed]])
+        self.assertEqual((result["status"], result["stage"], result["exitStatus"], result["detail"]), ("oracle-refused", "probe-fix", 2, self.result["error"]))
+        self.assertIn(json.dumps(self.result["error"]), self.one(calls, "probe-fix ")["prompt"])
+        # With the entry gone the same request is answered, so the next run of the item goes on.
+        os.rmdir(os.path.join(self.root, "conformance", "probes", AREA, "directory.swift"))
+        self.assertEqual(self.ask("--area", AREA), 0, self.stderr + self.daemon_log())
+        self.assert_goldens_of_the_area()
 
 
 if __name__ == "__main__":
