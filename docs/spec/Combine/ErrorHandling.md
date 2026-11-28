@@ -792,8 +792,8 @@ behavior"). "Also through the initializer" means
 
 ## Ended the process
 
-Nothing is recorded: the tree holds no probe and no golden of this area (the run of cycle 30
-was reverted).
+Nothing is recorded: the probes of this area have not yet been run by the oracle, and the tree
+holds no golden of it (the run of cycle 30 was reverted).
 
 The one end of the process the pages state is the fatal error of `assertNoFailure` when the
 upstream of a live subscription fails ("Documented behavior"). It is a documented precondition
