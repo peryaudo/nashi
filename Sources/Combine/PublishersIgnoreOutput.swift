@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
+import NashiRuntime
+
 extension Publishers {
     /// A publisher that drops every element of its upstream and passes on its completion.
     public struct IgnoreOutput<Upstream>: Publisher where Upstream: Publisher {
@@ -10,63 +12,24 @@ extension Publishers {
         public let upstream: Upstream
 
         public init(upstream: Upstream) {
-            self.upstream = upstream
+            nashiUnimplemented("Publishers.IgnoreOutput.init(upstream:)")
         }
 
         public func receive<S>(subscriber: S) where S: Subscriber, Upstream.Failure == S.Failure, S.Input == Never {
-            upstream.subscribe(IgnoreOutputSubscriber<Upstream.Output, S>(downstream: subscriber))
+            nashiUnimplemented("Publishers.IgnoreOutput.receive(subscriber:)")
         }
     }
 }
 
 extension Publishers.IgnoreOutput: Equatable where Upstream: Equatable {
     public static func == (lhs: Publishers.IgnoreOutput<Upstream>, rhs: Publishers.IgnoreOutput<Upstream>) -> Bool {
-        lhs.upstream == rhs.upstream
+        nashiUnimplemented("Publishers.IgnoreOutput.==(_:_:)")
     }
 }
 
 extension Publisher {
     /// Drops every element and passes on the completion.
     public func ignoreOutput() -> Publishers.IgnoreOutput<Self> {
-        Publishers.IgnoreOutput(upstream: self)
-    }
-}
-
-/// What `ignoreOutput()` subscribes to its upstream: it hands the upstream's subscription to the
-/// downstream unchanged, asks the upstream for an unlimited demand of its own, drops every element,
-/// and passes every completion on.
-final class IgnoreOutputSubscriber<Input, Downstream>: Subscriber, CustomStringConvertible, CustomReflectable, CustomPlaygroundDisplayConvertible
-where Downstream: Subscriber, Downstream.Input == Never {
-    typealias Failure = Downstream.Failure
-
-    private let downstream: Downstream
-
-    init(downstream: Downstream) {
-        self.downstream = downstream
-    }
-
-    func receive(subscription: any Subscription) {
-        downstream.receive(subscription: subscription)
-        subscription.request(.unlimited)
-    }
-
-    func receive(_ input: Input) -> Subscribers.Demand {
-        .none
-    }
-
-    func receive(completion: Subscribers.Completion<Failure>) {
-        downstream.receive(completion: completion)
-    }
-
-    var description: String {
-        "IgnoreOutput"
-    }
-
-    var customMirror: Mirror {
-        Mirror(self, children: [:])
-    }
-
-    var playgroundDescription: Any {
-        description
+        nashiUnimplemented("Publisher.ignoreOutput()")
     }
 }
