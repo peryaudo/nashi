@@ -3,15 +3,15 @@
 Current milestone: M2 (toolchain and ObjC runtime)
 Completed milestones: M0, M1
 Last preflight: 2026-11-28
-Last updated: 2026-11-28 (cycle 28)
+Last updated: 2026-11-28 (cycle 29)
 
 ## In progress
 
-- Nothing is in flight. `Combine/Flattening` was sent back in cycle 28 (one failure of
-  three; reverted in `shard-0`, nothing of it is left there): the gate closed on one
-  failing holdout probe, with public 220 of 224 passing. Six of its probes were
-  quarantined (cancel and upstream failure of `flatMap`, three runs disagreed; R65). Its
-  next run starts from the memo again and tells the implementer only the area name.
+- Cycle 29 launched two runs in `shard-0`: `area-loop` on `Combine/Flattening` (run
+  `wf_91aa1c2a-11a`; second run after one sendback, from the memo again) and `task-loop`
+  on `M2/bridge-private-selectors` (run `wf_14006afa-1b9`, critical). If this cycle ended
+  without recording them, read `harness/state/merge-log.jsonl` and `git log main` for the
+  two ids before launching either again.
 - `M2/oracle-daemon-start` merged: the oracle stage of `area-loop` keeps a daemon alive
   itself, so the supervisor no longer pings. A new result status `oracle-refused` is in
   `harness/CYCLE.md` step 7.
