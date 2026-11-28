@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/ErrorHandling/Catch_init_values",
+  "records": [
+    {
+      "key": "subscriptions after making",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "calls after making",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "upstream equals receiver",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upstream equals another",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "handler output",
+      "kind": "value",
+      "value": -2
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["handler a"]
+    },
+    {
+      "key": "subscriptions",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b910cf798a58e04833c1598847606d46ca9b6a06c4fa8db373d6c5b435d63fb"
+}

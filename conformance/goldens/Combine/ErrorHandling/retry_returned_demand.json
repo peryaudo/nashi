@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/retry_returned_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests max 1", "up#1 request max 1", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1 sends 1", "subscriber value 1", "subscriber returns max 2", "up#1 request max 2", "up#1 got back max 0", "up#1 sends 2", "subscriber value 2", "up#1 got back max 0", "up#1 sends 3", "subscriber value 3", "up#1 got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16f3951e77571563d5a72eb5066ad4c455cc0c53dfefc215b1388e21273e0dee"
+}

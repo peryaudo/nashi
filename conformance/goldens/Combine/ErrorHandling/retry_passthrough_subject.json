@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/retry_passthrough_subject",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value 1", "sink failure a", "-- after the failure"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8aa5bd6eef8cad9d6bd3cd06dd000394a67c9b134b69cbaf730e031568cca4d"
+}

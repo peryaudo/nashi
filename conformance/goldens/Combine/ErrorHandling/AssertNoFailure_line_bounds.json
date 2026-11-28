@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/ErrorHandling/AssertNoFailure_line_bounds",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "max",
+      "kind": "value",
+      "value": "18446744073709551615"
+    },
+    {
+      "key": "max is UInt.max",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3478abb7f1da14ce2e9780a85a4ee68b17aa3c07c7b4a4970495f6b2e9d67cbf"
+}

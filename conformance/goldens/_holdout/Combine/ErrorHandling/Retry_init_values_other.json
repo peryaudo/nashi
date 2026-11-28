@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/ErrorHandling/Retry_init_values_other",
+  "records": [
+    {
+      "key": "subscriptions after making",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "upstream equals receiver",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upstream equals another",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "retries",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "subscriptions",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7f1249e2fc3852b66e92b6b70452829fa4b7056f4389229105d79758e938662"
+}

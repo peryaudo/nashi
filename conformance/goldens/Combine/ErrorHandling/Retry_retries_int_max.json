@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/Retry_retries_int_max",
+  "records": [
+    {
+      "key": "is Int.max",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "retries",
+      "kind": "value",
+      "value": "9223372036854775807"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbefa903e7b345e3f94d1a498799f31c612c542db13d826f8b8a0a2886d8012d"
+}

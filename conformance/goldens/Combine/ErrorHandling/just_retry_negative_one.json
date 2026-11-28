@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/ErrorHandling/just_retry_negative_one",
+  "records": [
+    {
+      "key": "zero output",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value 7", "sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5812de1a644052ede7709154ea00861bf1adc7ec7c5032d810df63f567f4b63b"
+}

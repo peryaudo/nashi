@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/ErrorHandling/AssertNoFailure_properties",
+  "records": [
+    {
+      "key": "subscriptions after making",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "upstream equals receiver",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "prefix",
+      "kind": "value",
+      "value": "P"
+    },
+    {
+      "key": "file",
+      "kind": "value",
+      "value": "F.swift"
+    },
+    {
+      "key": "line",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0b201144efbc9e437704f7e08ce5e62353de96d0cbb8fec51ccf9d76b35cf47"
+}

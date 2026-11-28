@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/catch_chain_two_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests max 4", "up#1 request max 4", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1 sends 1", "subscriber value 1", "up#1 got back max 0", "up#1 sends failure c", "handler c", "new1#1 subscribed", "new1#1 handed over", "new1#1 request max 3", "new1#1 handover returned", "new1#1 subscribe returned", "up#1 end returned", "new1#1 sends failure a", "handler a", "new2#1 subscribed", "new2#1 handed over", "new2#1 request max 3", "new2#1 handover returned", "new2#1 subscribe returned", "new1#1 end returned", "new2#1 sends 23", "subscriber value 23", "new2#1 got back max 0", "new2#1 sends failure b", "subscriber failure b", "new2#1 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d15d41e7b5c43291bd200aaa952236ff74ca602d6f6df47d8923ce1077cd6762"
+}

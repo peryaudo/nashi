@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/retry_last_failure_order_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests max 1", "up#1 request max 1", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1 sends failure c", "subscriber failure c", "up#1 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70846951360f2cd3ad10a6a3ef1f5dac88e29dc75204951d83440ced8c1501af"
+}

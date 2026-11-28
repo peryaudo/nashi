@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/catch_returns_upstream_itself_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests max 3", "up#1 request max 3", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1 sends failure c", "handler c", "up#2 subscribed", "up#2 handed over", "up#2 request max 3", "up#2 handover returned", "up#2 subscribe returned", "up#1 end returned", "up#2 sends 101", "subscriber value 101", "up#2 got back max 0", "up#2 sends finished", "subscriber finished", "up#2 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f360451d38a5add96bf5c2752907f12d930bfbca5b1e0ac3f4093d09df8c08d"
+}

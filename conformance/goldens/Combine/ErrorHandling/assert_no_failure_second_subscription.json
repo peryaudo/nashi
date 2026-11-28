@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/assert_no_failure_second_subscription",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1.2 handed over", "subscriber gets subscription", "up#1.2 handover returned", "-- after the second handover", "subscriber requests max 1", "up#1 request max 1", "subscriber request returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9bc611341a302e3365ff890463c62b1e814cab6a7a99acb4381c1a7787f677f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/assert_no_failure_default_file",
+  "records": [
+    {
+      "key": "file is #file",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01912aa3bee42cedc88daf1974c6f7ade9c8d9df9829c5a75d669cab8ba59028"
+}

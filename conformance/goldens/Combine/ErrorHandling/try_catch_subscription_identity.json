@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/ErrorHandling/try_catch_subscription_identity",
+  "records": [
+    {
+      "key": "is the upstream's subscription",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subscriptions received",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "first kept",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "last is the replacement's",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests unlimited", "up#1 request unlimited", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1 sends failure a", "handler a", "new#1 subscribed", "new#1 handed over", "new#1 request unlimited", "new#1 handover returned", "new#1 subscribe returned", "up#1 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a96a917974ad8bf16c4bb7131105a4b1221db8e15dce3be5c1bc403dcfd89186"
+}

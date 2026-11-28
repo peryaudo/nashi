@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/Retry_equal_just_annotated_other",
+  "records": [
+    {
+      "key": "first and third",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first and second",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "faa64cf33cdaeb958771381931728a5e09f8e815f2a5d7100894153a0d6175ef"
+}

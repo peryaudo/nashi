@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/ErrorHandling/retry_two_subscribers",
+  "records": [
+    {
+      "key": "subscriptions",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "upstream",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "up#1 request unlimited", "up#1 handover returned", "up#1 subscribe returned", "up#2 subscribed", "up#2 handed over", "up#2 request unlimited", "up#2 handover returned", "up#2 subscribe returned", "up#1 sends failure a", "up#3 subscribed", "up#3 handed over", "up#3 request unlimited", "up#3 handover returned", "up#3 subscribe returned", "up#1 end returned", "-- first failed once", "up#3 sends failure b", "up#3 end returned", "-- first failed twice", "up#2 sends failure c", "up#4 subscribed", "up#4 handed over", "up#4 request unlimited", "up#4 handover returned", "up#4 subscribe returned", "up#2 end returned"]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["first gets subscription", "first requests unlimited", "first request returned", "first attached", "first failure b"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["second gets subscription", "second requests unlimited", "second request returned", "second attached"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "950ae34d5358d4d3a6b4dfe6088d05388cad72a6ba767781bf072b34e43e6129"
+}

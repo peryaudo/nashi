@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/catch_then_retry",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests unlimited", "up#1 request unlimited", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1 sends failure a", "handler a", "new1#1 subscribed", "new1#1 handed over", "new1#1 request unlimited", "new1#1 handover returned", "new1#1 subscribe returned", "up#1 end returned", "new1#1 sends failure b", "up#2 subscribed", "up#2 handed over", "up#2 request unlimited", "up#2 handover returned", "up#2 subscribe returned", "new1#1 end returned", "up#2 sends failure c", "handler c", "new2#1 subscribed", "new2#1 handed over", "new2#1 request unlimited", "new2#1 handover returned", "new2#1 subscribe returned", "up#2 end returned", "new2#1 sends failure a", "subscriber failure a", "new2#1 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d23f92cf6d22cd5669424954401bc547b46ac17693a9b94a926cfc6acd9934d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/catch_replacement_demand_used_up_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests max 2", "up#1 request max 2", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1 sends 1", "subscriber value 1", "up#1 got back max 0", "up#1 sends 2", "subscriber value 2", "up#1 got back max 0", "up#1 sends failure c", "handler c", "new#1 subscribed", "new#1 handed over", "new#1 handover returned", "new#1 subscribe returned", "up#1 end returned", "-- after the switch", "subscriber requests max 3", "new#1 request max 3", "subscriber request returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44b3c0fc9716ec29db9efc3e01cd4494988121fb40786e5bf40578693988daf9"
+}

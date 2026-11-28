@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/catch_delivery_inside_receive_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests max 3", "up#1 request max 3", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1 sends 4", "subscriber value 4", "up#1 got back max 0", "up#1 sends 5", "subscriber value 5", "up#1 got back max 0", "up#1 sends 6", "subscriber value 6", "up#1 got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25cd4b2d9749793f7f1bd0922328f505ee3542688f379e71d6beb8de2529330d"
+}

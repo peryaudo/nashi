@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/try_catch_returns_publisher_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests unlimited", "up#1 request unlimited", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1 sends 1", "subscriber value 1", "up#1 got back max 0", "up#1 sends 2", "subscriber value 2", "up#1 got back max 0", "up#1 sends failure c", "handler c", "new#1 subscribed", "new#1 handed over", "new#1 request unlimited", "new#1 handover returned", "new#1 subscribe returned", "up#1 end returned", "new#1 sends 23", "subscriber value 23", "new#1 got back max 0", "new#1 sends finished", "subscriber finished", "new#1 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "466de812e41e6c652124003ca61ab768907b4bb1bca967bc64ab6ce305a8e4e5"
+}

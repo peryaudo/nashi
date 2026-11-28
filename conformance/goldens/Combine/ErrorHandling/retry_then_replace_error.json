@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/retry_then_replace_error",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value 0", "sink finished"]
+    },
+    {
+      "key": "subscriptions",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "341248187c26b7e8a073adbe35b506eaa329c806443126950ae001011afbbcc7"
+}

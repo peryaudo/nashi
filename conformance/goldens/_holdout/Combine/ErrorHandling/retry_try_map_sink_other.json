@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/retry_try_map_sink_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value 1", "sink value 2", "sink value 1", "sink value 2", "sink failure a"]
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33f5ae227f3c026df3697517af82c70c906616a7457e8fd4c1b1bcf0d0305bac"
+}

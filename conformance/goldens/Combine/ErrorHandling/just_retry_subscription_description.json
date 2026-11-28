@@ -1,0 +1,108 @@
+{
+  "probe": "Combine/ErrorHandling/just_retry_subscription_description",
+  "records": [
+    {
+      "key": "retried exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "retried is Subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "retried is Cancellable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "retried is CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "retried text",
+      "kind": "value",
+      "value": "Just"
+    },
+    {
+      "key": "retried has custom mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "retried mirror labels",
+      "kind": "value",
+      "value": ["<nil>"]
+    },
+    {
+      "key": "retried mirror displayStyle",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "retried has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "retried playground text",
+      "kind": "value",
+      "value": "Just"
+    },
+    {
+      "key": "plain exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain is Subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain is Cancellable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain is CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain text",
+      "kind": "value",
+      "value": "Just"
+    },
+    {
+      "key": "plain has custom mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain mirror labels",
+      "kind": "value",
+      "value": ["<nil>"]
+    },
+    {
+      "key": "plain mirror displayStyle",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "plain has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain playground text",
+      "kind": "value",
+      "value": "Just"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eeabbdb65f3e6d766934ee08ae683fd2dd1536cab8da54aa8c58a401846e8260"
+}

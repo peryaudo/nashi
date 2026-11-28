@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/retry_never_fails",
+  "records": [
+    {
+      "key": "subscriptions",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests unlimited", "up#1 request unlimited", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1 sends 1", "subscriber value 1", "up#1 got back max 0", "up#1 sends 2", "subscriber value 2", "up#1 got back max 0", "up#1 sends finished", "subscriber finished", "up#1 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d10c3476217401e204c7745a4a1b843d570b260886dc430a73b82b9863fc0d3"
+}

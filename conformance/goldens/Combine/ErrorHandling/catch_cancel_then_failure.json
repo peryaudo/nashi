@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/catch_cancel_then_failure",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests unlimited", "up#1 request unlimited", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "subscriber cancels", "up#1 cancel", "subscriber cancel returned", "up#1 sends failure a", "up#1 end returned", "replacement 1 not made"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75d85b2ea3f8eb2e33966b0cd09f529f8bea8409d7057fd9f9ef91beb072f4e2"
+}

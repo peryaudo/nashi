@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/catch_try_map_map_error_sequence",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value 1", "sink value 2", "handler b", "sink value 21", "sink value 22", "sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "971dc35a685bc784e426991d64ad7d9adae69396dda8a46275bf9860605969f7"
+}

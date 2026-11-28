@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/retry_then_catch_other",
+  "records": [
+    {
+      "key": "subscriptions",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests max 1", "up#1 request max 1", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1 sends failure b", "handler b", "subscriber value 1", "subscriber finished", "up#1 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9df7df2604ad16895bf1c305613726e186b4db1827875ad2dcea4f0ee4423cf"
+}

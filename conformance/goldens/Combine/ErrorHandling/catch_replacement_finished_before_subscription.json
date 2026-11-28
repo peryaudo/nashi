@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/catch_replacement_finished_before_subscription",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests unlimited", "up#1 request unlimited", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1 sends failure a", "handler a", "new#1 subscribed", "new#1 subscribe returned", "up#1 end returned"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests unlimited", "up#1 request unlimited", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1 sends failure a", "handler a", "new#1 subscribed", "new#1 subscribe returned", "up#1 end returned", "new#1 sends finished", "new#1 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dba2691193c2ffbe28b530d0b4e08233e52caa14474b6a290ce08e5a00acb904"
+}

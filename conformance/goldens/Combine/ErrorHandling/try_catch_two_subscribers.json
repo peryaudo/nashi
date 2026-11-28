@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/ErrorHandling/try_catch_two_subscribers",
+  "records": [
+    {
+      "key": "upstream",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "up#1 request unlimited", "up#1 handover returned", "up#1 subscribe returned", "up#2 subscribed", "up#2 handed over", "up#2 request unlimited", "up#2 handover returned", "up#2 subscribe returned", "up#1 sends 1", "up#1 got back max 0", "up#1 sends failure a", "handler a", "handler throws c", "up#1 end returned", "up#2 sends 2", "up#2 got back max 0", "up#2 sends failure b", "handler b", "new#1 subscribed", "new#1 handed over", "new#1 request unlimited", "new#1 handover returned", "new#1 subscribe returned", "up#2 end returned", "new#1 sends 21", "new#1 got back max 0", "new#1 sends finished", "new#1 end returned"]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["first gets subscription", "first requests unlimited", "first request returned", "first attached", "first value 1", "first failure c"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["second gets subscription", "second requests unlimited", "second request returned", "second attached", "second value 2", "second value 21", "second finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0372612ad085fcd56a11c4d50efda2f962043eaac14d9bf98d2118408908058"
+}

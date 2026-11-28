@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/retry_cancel_second_attempt_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests max 2", "up#1 request max 2", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1 sends failure a", "up#2 subscribed", "up#2 handed over", "up#2 request max 2", "up#2 handover returned", "up#2 subscribe returned", "up#1 end returned", "up#2 sends failure b", "up#3 subscribed", "up#3 handed over", "up#3 request max 2", "up#3 handover returned", "up#3 subscribe returned", "up#2 end returned", "subscriber cancels", "up#3 cancel", "subscriber cancel returned", "subscriber cancels", "subscriber cancel returned", "subscriber requests max 2", "subscriber request returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb7120e4d24ca87d52c93b7d1ca8a030caa1aeb976831138d25e8eb1bc29381b"
+}

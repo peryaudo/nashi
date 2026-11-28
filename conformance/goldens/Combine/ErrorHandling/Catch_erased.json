@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/Catch_erased",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value 1", "sink value 9", "sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8f4663d8caff9adac9eaeefc9c644c203b2227aa1278072392ba6e4fa17dd8d"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/ErrorHandling/retry_subscription_identity",
+  "records": [
+    {
+      "key": "is the upstream's subscription",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subscriptions received",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "is the second attempt's subscription",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "same object",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests unlimited", "up#1 request unlimited", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1 sends failure a", "up#2 subscribed", "up#2 handed over", "up#2 request unlimited", "up#2 handover returned", "up#2 subscribe returned", "up#1 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3bbe46f4968e38a5e0737c110f8d362c146cd33095cf90214c5f283f3de73cb"
+}

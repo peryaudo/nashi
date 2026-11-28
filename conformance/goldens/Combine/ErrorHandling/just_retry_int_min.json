@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/ErrorHandling/just_retry_int_min",
+  "records": [
+    {
+      "key": "zero output",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value 7", "sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a47bb178da99d964973cf49a91522cb45f41d81a61d03eab75b4cfb020c8c0b4"
+}

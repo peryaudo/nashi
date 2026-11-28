@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/ErrorHandling/Retry_equal_documented_other",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1 and 2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "other upstream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nil and 0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "not 1 and 2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty 1 and 2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc9a87d1b94dbe81d16ce9ea52f157f350fd652913772a75c51b2e4a1ea3bfa6"
+}

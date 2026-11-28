@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/Retry_equal_int_max_nil",
+  "records": [
+    {
+      "key": "Int.max and nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nil and Int.max",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27cce6cf58a8e225f7680458cafcd07da94cb7fbd89b8b96101306108f539e48"
+}

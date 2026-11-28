@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/catch_cancel_before_failure_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests unlimited", "up#1 request unlimited", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "subscriber cancels", "up#1 cancel", "subscriber cancel returned", "subscriber cancels", "subscriber cancel returned", "subscriber requests max 3", "subscriber request returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aced73ffdd26afe18342cb31b87ba98c0bef60ff0d3463907ed9b04bb48b7748"
+}

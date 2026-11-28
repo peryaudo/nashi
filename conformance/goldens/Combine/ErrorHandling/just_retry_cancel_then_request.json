@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/just_retry_cancel_then_request",
+  "records": [
+    {
+      "key": "retried",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber attached", "-- attached", "subscriber cancels", "subscriber cancel returned", "-- cancelled", "subscriber requests max 1", "subscriber request returned"]
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber attached", "-- attached", "subscriber cancels", "subscriber cancel returned", "-- cancelled", "subscriber requests max 1", "subscriber request returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cac2a9c326330a344cd8fbe777845bca6bcbd16388a7feba23d09f0d5fbf85e5"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Combine/ErrorHandling/try_catch_properties",
+  "records": [
+    {
+      "key": "subscriptions after making",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "calls after making",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "upstream equals receiver",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upstream equals another",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "handler output",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "handler thrown",
+      "kind": "value",
+      "value": "Other.x"
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["handler b", "handler a"]
+    },
+    {
+      "key": "subscriptions",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b866436eeb58b7e39b8c1de551defeecd063d667f8ed5cc562a05e9066447ba8"
+}

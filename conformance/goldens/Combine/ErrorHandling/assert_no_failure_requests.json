@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/assert_no_failure_requests",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "-- nothing requested", "subscriber requests max 2", "up#1 request max 2", "subscriber request returned", "subscriber requests max 1", "up#1 request max 1", "subscriber request returned", "subscriber requests unlimited", "up#1 request unlimited", "subscriber request returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b24d471c19bae52dd5ef667b4e32ed059cc7c7886ac3a08a14ec3105bfe20f2"
+}

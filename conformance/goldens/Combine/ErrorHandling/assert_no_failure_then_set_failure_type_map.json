@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/assert_no_failure_then_set_failure_type_map",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value 10", "sink value 20", "sink value 30", "sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfff21f4ada835acc315df0c401cf3d9f67f00fa8c30518741d582d1ffcbc773"
+}

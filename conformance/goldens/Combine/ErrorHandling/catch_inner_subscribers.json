@@ -1,0 +1,123 @@
+{
+  "probe": "Combine/ErrorHandling/catch_inner_subscribers",
+  "records": [
+    {
+      "key": "to upstream exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "to upstream is Subscription",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "to upstream is Cancellable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "to upstream is CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "to upstream text",
+      "kind": "value",
+      "value": "Catch"
+    },
+    {
+      "key": "to upstream has custom mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "to upstream mirror labels",
+      "kind": "value",
+      "value": ["downstream", "demand"]
+    },
+    {
+      "key": "to upstream mirror displayStyle",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "to upstream has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "to upstream playground text",
+      "kind": "value",
+      "value": "Catch"
+    },
+    {
+      "key": "to replacement exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "to replacement is Subscription",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "to replacement is Cancellable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "to replacement is CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "to replacement text",
+      "kind": "value",
+      "value": "Catch"
+    },
+    {
+      "key": "to replacement has custom mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "to replacement mirror labels",
+      "kind": "value",
+      "value": ["downstream", "demand"]
+    },
+    {
+      "key": "to replacement mirror displayStyle",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "to replacement has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "to replacement playground text",
+      "kind": "value",
+      "value": "Catch"
+    },
+    {
+      "key": "same identifier",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upstream one is the subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replacement one is the subscription",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6ab10153681893f5e4880f95f94a94a3d7df79f6e81cb1a102928d0c4491d80"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/ErrorHandling/Retry_properties",
+  "records": [
+    {
+      "key": "subscriptions after making",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "upstream equals receiver",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upstream equals another",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "retries",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "subscriptions",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba2e16170fc95df8b195e8b2c32f6c8a26a7976cea0fde716bab4313041a12a3"
+}

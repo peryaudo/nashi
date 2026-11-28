@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/just_retry_output_equal_other",
+  "records": [
+    {
+      "key": "output",
+      "kind": "value",
+      "value": -4
+    },
+    {
+      "key": "equals Just(-4)",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e44a0a3bf2fef7a391ae445fe1f92d76fe8b35e8cb327529c5c7f73f1c04f85"
+}

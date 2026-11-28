@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/TryCatch_handler_throws_given",
+  "records": [
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": "c"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["handler c", "handler throws c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "296fe93ad4248eb5df87ce426a2e79758d3c6143eb16c74fe6417f9700febbfd"
+}

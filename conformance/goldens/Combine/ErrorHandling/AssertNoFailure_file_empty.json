@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/AssertNoFailure_file_empty",
+  "records": [
+    {
+      "key": "file",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "utf8CodeUnitCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfac0832f67efababe70fd2c536b53cd24657a39194d18e8c60076bee633a405"
+}

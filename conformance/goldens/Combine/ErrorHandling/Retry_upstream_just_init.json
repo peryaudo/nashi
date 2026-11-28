@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/ErrorHandling/Retry_upstream_just_init",
+  "records": [
+    {
+      "key": "upstream equals Just(1)",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "retries",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value 1", "sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a47461fb46fe7120f66d8dc21e0a2435d45ba1d4ee106d122eb8d5232cda7400"
+}

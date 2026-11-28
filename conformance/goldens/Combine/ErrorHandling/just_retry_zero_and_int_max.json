@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/ErrorHandling/just_retry_zero_and_int_max",
+  "records": [
+    {
+      "key": "zero output",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "Int.max output",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value 7", "sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84021f8f78f4dcc4c44160dee95911b9f66ed95349b07dad170921e6e274133c"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/retry_failure_after_finished",
+  "records": [
+    {
+      "key": "subscriptions",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests unlimited", "up#1 request unlimited", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1 sends finished", "subscriber finished", "up#1 end returned", "up#1 sends failure a", "up#1 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48ba6443e142b3f9c514229ccc904512bcc1e41c1c531ac425b723b90a51a299"
+}

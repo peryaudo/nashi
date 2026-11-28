@@ -1,0 +1,63 @@
+{
+  "probe": "Combine/ErrorHandling/assert_no_failure_inner_subscriber",
+  "records": [
+    {
+      "key": "to upstream exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "to upstream is Subscription",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "to upstream is Cancellable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "to upstream is CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "to upstream text",
+      "kind": "value",
+      "value": "AssertNoFailure"
+    },
+    {
+      "key": "to upstream has custom mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "to upstream mirror labels",
+      "kind": "value",
+      "value": ["file", "line", "prefix"]
+    },
+    {
+      "key": "to upstream mirror displayStyle",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "to upstream has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "to upstream playground text",
+      "kind": "value",
+      "value": "AssertNoFailure"
+    },
+    {
+      "key": "is the subscription",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8b8298fdf27c55932eda84912cd5c9cbce29c7130280e13852b59d48133687c"
+}

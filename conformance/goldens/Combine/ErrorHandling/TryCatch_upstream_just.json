@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/TryCatch_upstream_just",
+  "records": [
+    {
+      "key": "upstream equals Just(3)",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value 3", "sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eacc2c548cb97bb4f8d8116c6f7674f3c2fd11a2a0f90e621fd31195a66eb67c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/assert_no_failure_line_multiline",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d32ae90ac5c6fa82685208e920f2905ec7b8524ea8c8ef662e8990f67818fb8"
+}

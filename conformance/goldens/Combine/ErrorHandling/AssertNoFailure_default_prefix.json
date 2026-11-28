@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/ErrorHandling/AssertNoFailure_default_prefix",
+  "records": [
+    {
+      "key": "prefix",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "prefix is empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscriptions",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4d57bc1a89170282170dc1c34df90ca5c0b64c11d3f3be59b93ff0bbe7f3661"
+}

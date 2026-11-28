@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/assert_no_failure_value_before_subscription",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 subscribe returned", "subscriber attached"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 subscribe returned", "subscriber attached", "up#1 sends 1", "subscriber value 1", "up#1 got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43c8237c9a51fc894989ea9dc5af0e8423fae38889df400d860bb306f3d1df0e"
+}

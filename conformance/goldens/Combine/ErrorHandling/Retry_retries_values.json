@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/ErrorHandling/Retry_retries_values",
+  "records": [
+    {
+      "key": "three",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil is nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a472074e71a250b317410182ee93a60c91af6a3389bc618e831efe29c7477814"
+}

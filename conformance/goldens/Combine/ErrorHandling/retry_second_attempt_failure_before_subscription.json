@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/retry_second_attempt_failure_before_subscription",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 subscribe returned", "subscriber attached", "up#1 handed over", "subscriber gets subscription", "up#1 handover returned", "subscriber requests unlimited", "up#1 request unlimited", "subscriber request returned", "up#1 sends failure a", "up#2 subscribed", "up#2 subscribe returned", "up#1 end returned"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 subscribe returned", "subscriber attached", "up#1 handed over", "subscriber gets subscription", "up#1 handover returned", "subscriber requests unlimited", "up#1 request unlimited", "subscriber request returned", "up#1 sends failure a", "up#2 subscribed", "up#2 subscribe returned", "up#1 end returned", "up#2 sends failure b", "up#3 subscribed", "up#3 subscribe returned", "up#2 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3363b716cce7cee6cc42311d69c4d444aeb92ba05b584ccd0080147437a2d910"
+}

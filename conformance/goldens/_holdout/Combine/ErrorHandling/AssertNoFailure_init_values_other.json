@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/ErrorHandling/AssertNoFailure_init_values_other",
+  "records": [
+    {
+      "key": "subscriptions after making",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "upstream equals receiver",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "prefix",
+      "kind": "value",
+      "value": "Q"
+    },
+    {
+      "key": "file",
+      "kind": "value",
+      "value": "G.swift"
+    },
+    {
+      "key": "line",
+      "kind": "value",
+      "value": 99
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21b38dd09c3e5594541e6c854fd8fb27c3e4207469a0251b153419dd97e0afad"
+}

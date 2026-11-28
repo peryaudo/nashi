@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/ErrorHandling/Retry_equal_just_annotated",
+  "records": [
+    {
+      "key": "first and third",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first and second",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "first retries",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "second retries",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd19db7326cb9298415c731633f10d01ca797afb01b8836247cecb29b5fbbc69"
+}

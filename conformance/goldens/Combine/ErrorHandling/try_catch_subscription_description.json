@@ -1,0 +1,108 @@
+{
+  "probe": "Combine/ErrorHandling/try_catch_subscription_description",
+  "records": [
+    {
+      "key": "before exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before is Subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before is Cancellable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before is CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before text",
+      "kind": "value",
+      "value": "TryCatch"
+    },
+    {
+      "key": "before has custom mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before mirror labels",
+      "kind": "value",
+      "value": ["downstream", "demand"]
+    },
+    {
+      "key": "before mirror displayStyle",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "before has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before playground text",
+      "kind": "value",
+      "value": "TryCatch"
+    },
+    {
+      "key": "after exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after is Subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after is Cancellable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after is CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after text",
+      "kind": "value",
+      "value": "TryCatch"
+    },
+    {
+      "key": "after has custom mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after mirror labels",
+      "kind": "value",
+      "value": ["downstream", "demand"]
+    },
+    {
+      "key": "after mirror displayStyle",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "after has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after playground text",
+      "kind": "value",
+      "value": "TryCatch"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ff519b46ed49bd416409e1943edc1a776bf76db8d2a5282c6af9163b4615e48"
+}

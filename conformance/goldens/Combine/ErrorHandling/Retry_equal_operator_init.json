@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/Retry_equal_operator_init",
+  "records": [
+    {
+      "key": "operator and initializer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "operator and initializer, other count",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f91a0be73998386d93e52eb377899bf53fb8a4b547ac039f05e249d2b414d77c"
+}
