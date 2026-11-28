@@ -7,11 +7,10 @@ Last updated: 2026-11-28 (cycle 31)
 
 ## In progress
 
-- Cycle 31 launched two workflows in `shard-0` (run ids of the launching session, so a
-  later session cannot resume them: if the cycle died, both items are simply queued):
-  `area-loop` on `Combine/ErrorHandling` (second run after the sendback of cycle 30) and
-  `task-loop` on `M2/patch-rebase` (critical; acceptance test 6). The full `make check`
-  of the cycle runs on `2ce52248`.
+- Cycle 31 merged `Combine/ErrorHandling` (second run) and `M2/patch-rebase`, and has
+  `area-loop` on `Combine/Schedulers` in flight in `shard-0` (a run id of the launching
+  session: if the cycle died, the item is simply queued; look in the shard for commits
+  with its trailer before launching it again).
 - `M2/bridge-private-selectors` is closed without running (PROMPT_AMENDMENTS item 28,
   ADR-0034): the four members known from swiftlang/swift stay. The shared toolchain tree
   is built from main's 23 patches (rebuilt in cycle 29).
@@ -19,12 +18,15 @@ Last updated: 2026-11-28 (cycle 31)
   itself, so the supervisor no longer pings. A new result status `oracle-refused` is in
   `harness/CYCLE.md` step 7.
 - The 20 target-app clones (1.9 GB, gitignored) exist only under `shard-0/apps/`.
-- M2 acceptance tests: 1 and 2 rest on `M2/root-class`, 3 on `M2/bridge-minimal`, 4 on
-  `M2/uikit-importable`, 5 on `M2/combine-test-piece`, each judged by the tests of its
-  unit. No single run of `toolchain/acceptance/run` over all five with Nashi's modules is
-  on record yet: make one before the completion record of M2. Test 6 needs
-  `M2/patch-rebase`. What the review of `M2/objc-headers-paraphrase` left open is in
-  ADR-0032 and `NOTES_FOR_HUMAN.md`.
+- M2 acceptance tests: all six are met. Tests 1 to 5 passed in one run of
+  `toolchain/acceptance/run` with Nashi's toolchain and modules on `c66ee185` (cycle 31:
+  `Sources/ObjCRuntime/build-frameworks`, `Sources/UIKit/build-module`, then the runner
+  with the flags of the latter's `flags.json`; exit 0, five lines `pass`). Test 6:
+  `toolchain/rebase` moves the 23 patches from 6.4.2 to the pinned 6.4.3 (exit 0); what
+  that run does not show, and the tracking procedure, are in `docs/known-gaps.md`
+  ("Toolchain"). Still owed before the completion record of M2: ADR-0002 (the adopted
+  means of realization; `DECISIONS.md` has none yet), `M2/build-with-nashi-toolchain`
+  (the plan of cycle 30 puts it first), a full `make check`, and step 9 of the cycle.
 - M2 toolchain: twenty-three patches in `toolchain/patches/swift/` (the triple
   `<arch>-nashi-linux-gnu`; `toolchain/README.md`). A program that hands a closure to ObjC
   as a block needs `-lBlocksRuntime` by hand (`docs/known-gaps.md`). Do not start two jobs
