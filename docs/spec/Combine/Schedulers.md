@@ -10,7 +10,9 @@ Every statement is an own-words summary of the cited page; nothing is quoted. "U
 what the pages do not say; each such item states the inputs that make the open answers differ and
 the value that tells them apart.
 
-No oracle run of the area has taken place. Nothing below is an observation.
+The oracle has run the probes of the area once. What it refused to build and the calls that ended
+the process are recorded under K1 in "Probes per item" and in "Ended the process"; nothing else
+below is an observation.
 
 ## Sources
 
@@ -584,10 +586,14 @@ holdout files name it. Holdout probes are counted but never named here (RULEBOOK
 asked "last step, alone" are the last calls of their probes, after a record `before`, and each probe
 makes one such call.
 
-- K1: `compile_sendable_ImmediateScheduler`, `compile_sendable_SchedulerTimeType`,
-  `compile_sendable_Stride`. Each is a compile probe: Xcode building it says the type is `Sendable`,
-  a diagnostic says it is not (R28). Nashi declares none of the three `Sendable`, so all three are
-  left out of the Linux build until the oracle has answered.
+- K1: answered by the build of the oracle, not by a golden. Three compile probes passed
+  `ImmediateScheduler.shared`, `ImmediateScheduler.shared.now`, and
+  `ImmediateScheduler.SchedulerTimeType.Stride(1)` to a generic function of the probe that requires
+  `Sendable`; Xcode rejected each of the three with a diagnostic that the structure does not
+  conform to `Sendable` (oracle run of 2026-11-28). None of the three types is `Sendable` on the
+  Mac, which agrees with `api-docs` and with Nashi's declarations (R28). A probe that does not
+  build records nothing and stops the build of every other probe, so the three were removed; a
+  conditional cast to `Sendable` cannot be written, so no probe that builds can record the answer.
 - K2: `sched_convenience_through_generic`.
 - P1: `sched_schedule_plain`, `sched_schedule_plain_twice`.
 - P2: `sched_schedule_after`, `sched_schedule_after_now`, and a holdout probe.
@@ -620,8 +626,9 @@ makes one such call.
 - S1: `stride_init_int`, `stride_init_int_max`, `stride_init_int_min`, and a holdout probe.
 - S2: `stride_integer_literal`, and a holdout probe.
 - S3: `stride_float_literal`, and a holdout probe.
-- S4: `stride_float_literal_1e30`, `stride_float_literal_minus_1e30`,
-  `stride_float_literal_infinity`, `stride_float_literal_nan`.
+- S4: `stride_float_literal_largest_below_2_63`, `stride_float_literal_minus_2_63`,
+  `stride_float_literal_fraction_near_limits`. The four values the item names ended the process
+  ("Ended the process"); these probes give the nearest values an `Int` holds.
 - S5: `stride_init_exactly`, `stride_init_exactly_int64_min`, `stride_init_exactly_too_large`,
   `stride_init_exactly_generic`, and a holdout probe.
 - S6: `stride_seconds_int`, `stride_seconds_double`, and a holdout probe.
@@ -634,8 +641,10 @@ makes one such call.
 - S11: `stride_compare`, and a holdout probe.
 - S12: `stride_add_subtract`, `stride_multiply`, `stride_compound`, `stride_zero_negate`, and a
   holdout probe.
-- S13: `stride_overflow_add`, `stride_overflow_subtract`, `stride_overflow_multiply`,
-  `stride_overflow_negate`.
+- S13: `stride_overflow_add_bound`, `stride_overflow_subtract_bound`,
+  `stride_overflow_multiply_bound`, `stride_overflow_negate_bound`. The four expressions the item
+  names ended the process ("Ended the process"); these probes give operands whose exact result an
+  `Int` holds, at and next to its two ends.
 - S14: `stride_encode`, `stride_decode_roundtrip`, `stride_decode_texts`, and a holdout probe.
 - R1: `receive_on_properties_operator`, `receive_on_properties_init`,
   `receive_on_properties_no_options`, and a holdout probe.
@@ -803,7 +812,7 @@ makes one such call.
   probe.
 - `Stride:Numeric`: `stride_init_exactly_generic`, `stride_multiply`, `stride_compound`,
   `stride_numeric_generic`, `stride_difference_generic`.
-- `Stride:SignedNumeric`: `stride_zero_negate`, `stride_overflow_negate`, `stride_numeric_generic`,
+- `Stride:SignedNumeric`: `stride_zero_negate`, `stride_overflow_negate_bound`, `stride_numeric_generic`,
   and a holdout probe.
 - `Stride:Decodable`: `stride_decode_roundtrip`, `stride_decode_texts`,
   `stride_codable_in_structure`, and a holdout probe.
@@ -824,8 +833,8 @@ makes one such call.
   probe.
 - `Stride.init(integerLiteral:)`: `stride_integer_literal`, `stride_literal_types_use`,
   `stride_in_scheduler_calls`, and a holdout probe.
-- `Stride.init(floatLiteral:)`: `stride_float_literal`, `stride_float_literal_1e30`,
-  `stride_float_literal_minus_1e30`, `stride_float_literal_infinity`, `stride_float_literal_nan`,
+- `Stride.init(floatLiteral:)`: `stride_float_literal`, `stride_float_literal_largest_below_2_63`,
+  `stride_float_literal_minus_2_63`, `stride_float_literal_fraction_near_limits`,
   `stride_literal_types_use`, `stride_in_scheduler_calls`, and a holdout probe.
 - `Stride.init(exactly:)`: `stride_init_exactly`, `stride_init_exactly_int64_min`,
   `stride_init_exactly_too_large`, `stride_init_exactly_generic`, and a holdout probe.
@@ -841,11 +850,11 @@ makes one such call.
   `stride_equal`, and a holdout probe.
 - `Stride.<(_:_:)`: `immediate_minimum_tolerance_compare`, `stride_compare`, `stride_sorted`, and a
   holdout probe.
-- `Stride.+(_:_:)`: `stride_add_subtract`, `stride_overflow_add`, `stride_sum_generic`, and a
+- `Stride.+(_:_:)`: `stride_add_subtract`, `stride_overflow_add_bound`, `stride_sum_generic`, and a
   holdout probe.
-- `Stride.-(_:_:)`: `stride_add_subtract`, `stride_overflow_subtract`, `stride_compound_boundary`,
-  `stride_difference_generic`, and a holdout probe.
-- `Stride.*(_:_:)`: `stride_multiply`, `stride_overflow_multiply`, `stride_numeric_generic`.
+- `Stride.-(_:_:)`: `stride_add_subtract`, `stride_overflow_subtract_bound`,
+  `stride_compound_boundary`, `stride_difference_generic`, and a holdout probe.
+- `Stride.*(_:_:)`: `stride_multiply`, `stride_overflow_multiply_bound`, `stride_numeric_generic`.
 - `Stride.*=(_:_:)`: `stride_compound`, `stride_compound_boundary`, `stride_difference_generic`, and
   a holdout probe.
 - `Stride.init(from:)`: `stride_decode_roundtrip`, `stride_decode_texts`,
@@ -961,7 +970,7 @@ type share `compile_conformances_<Type>`, and the conformance to `Publisher`, th
 `compile_conformances_SubscribeOn`. Each refers to the symbol with the documented types (a method
 assigned to a variable of its function type, a property to a key path, a type to a generic
 requirement) and records one value, so that a build on the Mac confirms the signature and a build on
-Linux the declaration. The three `compile_sendable_*` probes of K1 name no entry.
+Linux the declaration.
 
 `compile_protocol_Scheduler`, `compile_Scheduler_SchedulerTimeType`,
 `compile_Scheduler_SchedulerOptions`, `compile_Scheduler_now`, `compile_Scheduler_minimumTolerance`,
@@ -994,12 +1003,11 @@ Linux the declaration. The three `compile_sendable_*` probes of K1 name no entry
 `compile_ReceiveOn_upstream`, `compile_ReceiveOn_scheduler`, `compile_ReceiveOn_options`,
 `compile_Publisher_subscribe_on`, `compile_type_SubscribeOn`, `compile_conformances_SubscribeOn`,
 `compile_SubscribeOn_init`, `compile_SubscribeOn_upstream`, `compile_SubscribeOn_scheduler`,
-`compile_SubscribeOn_options`, `compile_sendable_ImmediateScheduler`,
-`compile_sendable_SchedulerTimeType`, `compile_sendable_Stride`.
+`compile_SubscribeOn_options`.
 
 ## Probes and holdout
 
-266 public probes, 72 of them compile probes, and 68 holdout probes (20.4% of the 334). Every
+262 public probes, 69 of them compile probes, and 68 holdout probes (20.6% of the 330). Every
 Unspecified item has at least one public probe ("Probes per item"); every entry of `api-docs` has at
 least three public probes besides its compile probe. The probes use the scheduler, options, time,
 stride, upstream, and downstream of "Means of observation", written into each probe; where two
@@ -1011,6 +1019,26 @@ the same order with other inputs (elements raised by 100, options 9 in place of 
 case, and other dates, intervals, tolerances, counts, and literal values). The 68 siblings are of 68
 different public probes, each named above under its item, its documented statement, or its symbol,
 so no behavior is observed by the holdout alone (RULEBOOK R60).
+
+## Ended the process
+
+Each call below was the last step of a public probe of the oracle run of 2026-11-28: the probe
+recorded `before` and the host's process ended inside the call, in all runs, so no golden exists.
+The fault is not in the probes' own code. The probes were removed and the probes named under S4 and
+S13 in "Probes per item" take their place. The receiver is a value of
+`ImmediateScheduler.SchedulerTimeType.Stride` (written `Stride`), whose `magnitude` is an `Int`;
+`stride_float_literal` shows that `init(floatLiteral:)` truncates toward zero.
+
+- `Stride(floatLiteral:)` with `1e30`, `-1e30`, `Double.infinity`, and `Double.nan` (S4).
+  Precondition: the argument is finite and, truncated toward zero, lies within the range of `Int`.
+  The four cases fail it; the bounding probes give the largest `Double` below 2^63, -2^63 itself,
+  and large values with and without a fraction, which meet it.
+- `Stride(Int.max) + Stride(1)`, `Stride(Int.min) - Stride(1)`, `Stride(Int.max) * Stride(2)`, and
+  prefix `-` of `Stride(Int.min)` (S13). Precondition: the exact sum, difference, product, or
+  negation of the operands' magnitudes lies within the range of `Int`. The four cases fail it; the
+  bounding probes give for each operator operands whose exact result is `Int.max`, `Int.min`, or a
+  neighbor of one, which meet it. The compound forms `+=`, `-=`, `*=` and `negate()` at the same
+  ends were not run and come under the same precondition only by analogy ("Not probed").
 
 ## Not probed
 
@@ -1040,5 +1068,8 @@ what the documentation permits and assumes the least.
   `Hashable` or a description for either.
 - A scheduler whose `schedule` methods call back into the publisher from inside `schedule`
   before returning in some calls and store the action in others, within one subscription.
+- `+=`, `-=`, `*=`, and `negate()` of the stride with operands whose exact result leaves the range
+  of `Int`, and the same operators at the ends of that range: inputs that would settle it are the
+  operands of S13 and of its bounding probes applied to a `var`.
 - A demand below zero and arithmetic on `Subscribers.Demand` that leaves its range, through
   either operator: these ended the process in `Combine/Protocols` and nothing here needs them.
