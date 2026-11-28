@@ -8,10 +8,11 @@ and the two publishers they return (`Publishers.FlatMap`, `Publishers.SwitchToLa
 quoted. "Unspecified" marks what the pages do not say; each such item states the inputs that make
 the open answers differ and the value that tells them apart.
 
-No golden of this area exists. The memo states no answer to an Unspecified item. The area ran
-once before (cycle 28) and was sent back and reverted; the two things that run left on record
-about the simulator, which decide how the items must be observed and not what their answers are,
-are under "Reported by the run of cycle 28" and are to be observed again.
+The oracle ran the public probes of this area on 2026-11-28 (cycle 29), and every public probe
+has a golden. The answers the implementation uses are under "Answers of the oracle run", each
+with the public probe whose golden shows it (RULEBOOK R63); the items below keep the questions as
+they were asked. The area ran once before (cycle 28) and was sent back and reverted; what that
+run reported is under "Reported by the run of cycle 28", and the run of cycle 29 bore it out.
 
 ## Sources
 
@@ -672,6 +673,184 @@ What the subscriptions are
   and whether a replaced inner publisher (a class instance held weakly) is released after the
   switch.
 
+## Answers of the oracle run
+
+What the goldens of the public probes of 2026-11-28 show, per item, as the implementation uses
+it. "Handed back" is what `receive(_:)` returns to the sender.
+
+The documented statement that `maxPublishers` is the greatest number of inner subscriptions at
+one time holds only for an upstream that sends no more than it was asked for: an element beyond
+the request is still turned into an inner publisher and subscribed to at once
+(`flat_map_upstream_beyond_max`).
+
+flatMap
+- F1: `upstream` is the receiver, `maxPublishers` the argument, `transform` the closure; making
+  the publisher calls nothing (`flat_map_properties_operator`, `flat_map_properties_init`,
+  `flat_map_made_not_subscribed`).
+- F2: the subscriber receives its subscription first, before the upstream is subscribed to, and
+  receives it even when the upstream has not handed one over (`flat_map_first_calls`,
+  `flat_map_late_upstream_subscription`).
+- F3, F4: the upstream is asked for `maxPublishers` once, when it hands over its subscription;
+  requests of the subscriber never reach it (`flat_map_upstream_demand_default`,
+  `flat_map_upstream_demand_max1`, `flat_map_upstream_demand_max3`).
+- F5: the upstream is handed back `.max(0)` whatever the demand (`flat_map_upstream_got_back`,
+  `flat_map_upstream_got_back_max2`).
+- F6: under a finite limit each inner completion asks the upstream for `.max(1)`, inside the
+  inner publisher's completion and before the subscriber's completion would be sent; nothing is
+  asked once the upstream has finished (`flat_map_inner_finish_max1`, `flat_map_inner_finish_max2`,
+  `flat_map_inner_finish_after_upstream_end_max2`).
+- F7: an element beyond the request is turned into an inner publisher at once and handed back
+  `.max(0)`; the later inner completion asks for `.max(1)` (`flat_map_upstream_beyond_max`).
+- F8: with `.none` the upstream is asked for `.max(0)`, and an element it sends anyway is
+  turned into an inner publisher as with any other limit (`flat_map_max_none`).
+- F9: the closure runs once per element inside the upstream's `receive(_:)`, and the inner
+  publisher is subscribed to before it returns (`flat_map_transform_inside_receive`).
+- F10: an inner publisher is asked, from inside its handing over, for `.unlimited` when the
+  subscriber's demand is unlimited and for `.max(1)` otherwise, even with no demand
+  (`flat_map_inner_demand_unlimited`, `flat_map_inner_demand_max3`, `flat_map_inner_demand_none`).
+- F11: under unlimited demand an inner publisher is handed back `.max(0)`; under finite demand
+  `.max(1)` for an element delivered and `.max(0)` for one held; a request of the subscriber that
+  delivers a held element asks its inner publisher for `.max(1)` (`flat_map_inner_got_back`).
+- F12: each element is delivered inside the inner publisher's `receive(_:)`, in the order of
+  arrival (`flat_map_interleaved`).
+- F13: an element without demand is held, not dropped; further ones queue behind it and arrive
+  one per unit of demand (`flat_map_value_without_demand`, `flat_map_two_held_values`).
+- F14: held elements are delivered in the order of arrival, not of subscribing
+  (`flat_map_held_order`).
+- F15: elements beyond finite demand are held and delivered by the next request
+  (`flat_map_finite_demand`).
+- F16: the demand the subscriber returns is added to its outstanding demand
+  (`flat_map_returned_demand_max1`, `flat_map_returned_demand_unlimited`).
+- F17, F40: the subscriber is finished when the upstream has finished and every inner publisher
+  that was subscribed to has ended, one that has not handed over its subscription included
+  (`flat_map_upstream_finishes_first`, `flat_map_upstream_end_pending_inner`).
+- F18: when no inner publisher is left, the subscriber is finished inside the upstream's
+  completion (`flat_map_upstream_finishes_last`, `flat_map_upstream_finishes_without_elements`,
+  `flat_map_empty_upstream_sink`).
+- F19: the completion waits until held elements are delivered (`flat_map_finish_while_holding`).
+- F20: the completion reaches a subscriber that requested nothing
+  (`flat_map_finish_without_demand`).
+- F21: after the completion an element of the upstream calls no closure and is handed back
+  `.max(0)`; an element of an inner publisher is still delivered; further ends, requests, and
+  `cancel()` reach nothing (`flat_map_after_completion`, `flat_map_after_failure`).
+- F22: an inner failure cancels the other inner publishers that handed over a subscription, then
+  reaches the subscriber; neither the upstream nor the failing inner publisher is cancelled;
+  later elements of the upstream call no closure, elements of the surviving inner publisher are
+  still delivered (`flat_map_inner_failure_cancels`, `flat_map_inner_failure_two_others`,
+  `flat_map_inner_failure_only`).
+- F23: an upstream failure cancels the inner publishers, then reaches the subscriber at once;
+  an element of a cancelled inner publisher is still delivered (`flat_map_upstream_failure`,
+  `flat_map_upstream_failure_two_active`, `flat_map_upstream_failure_no_inner`).
+- F24: a failure is passed on at once and held elements are dropped
+  (`flat_map_inner_failure_while_holding`, `flat_map_upstream_failure_while_holding`).
+- F25: only the first failure reaches the subscriber (`flat_map_second_failure`).
+- F26: `cancel()` cancels the inner publishers that handed over a subscription and then the
+  upstream, once; later requests and ends reach nothing, a held element is not delivered, but an
+  element of an inner publisher is still delivered; an upstream subscription handed over after
+  `cancel()` is cancelled (`flat_map_cancel`, `flat_map_cancel_two_active`,
+  `flat_map_cancel_while_holding`, `flat_map_cancel_before_elements`,
+  `flat_map_cancel_before_upstream_subscription`).
+- F41: an inner publisher that hands over its subscription after `cancel()` is asked for
+  elements as if nothing had been cancelled, and its element is delivered
+  (`flat_map_cancel_pending_inner`).
+- F27: `request(.none)` ends the process (see "Ended the process").
+- F28: elements and ends of the upstream before its subscription are handled as after it, and a
+  subscription handed over after the upstream's end is cancelled; a second upstream subscription
+  is cancelled and the first kept (`flat_map_upstream_*` probes named under F28).
+- F29: an element of an inner publisher before its subscription is delivered; an end before it
+  counts as that inner publisher's end (and asks the upstream for one more under a finite limit),
+  and a subscription it hands over afterwards makes it count again until it ends; a second inner
+  subscription is asked for elements as the first was (`flat_map_inner_value_before_subscription`,
+  `flat_map_inner_finish_before_subscription`, `flat_map_inner_never_subscribes_max1`,
+  `flat_map_inner_second_subscription`); elements beyond what an inner publisher was asked for are
+  held like any element without demand (`flat_map_inner_beyond_demand`).
+- F31: a nested event is handled inside the outer call (`flat_map_reentrant_*`).
+- F30: the other overloads give the events of [fm] through `SetFailureType`
+  (`flat_map_events_reference` and the probes named under F30).
+- F32 to F35: as the answers above, with standard publishers and a second subscriber that
+  subscribes to the upstream again (the probes named under those items).
+- F36 to F38: the subscription the subscriber receives is the subscriber of the upstream (the
+  same `combineIdentifier`; it is a `Subscription` and a `Cancellable`); its description and
+  playground description are `FlatMap` and its mirror has no children and no display style. An
+  inner publisher receives another object, neither `Subscription` nor `Cancellable`, one per inner
+  publisher, with the same texts and one mirror child `parentSubscription`
+  (`flat_map_subscription_describable`, `flat_map_subscription_identity`,
+  `flat_map_upstream_subscriber`, `flat_map_inner_subscriber`).
+- F39: the subscriber and what the closure captures stay alive after a completion, a failure, and
+  a `cancel()` while the publishers hold their subscribers (`flat_map_release_*`).
+
+switchToLatest
+- S1: `upstream` is the receiver; making the publisher subscribes to nothing
+  (`switch_to_latest_upstream_property`, `switch_to_latest_upstream_init`,
+  `switch_to_latest_made_not_subscribed`).
+- S2: as F2 (`switch_to_latest_first_calls`, `switch_to_latest_late_upstream_subscription`).
+- S3, S4: the upstream is asked for `.unlimited` when it hands over its subscription and is
+  handed back `.max(0)`; requests of the subscriber never reach it
+  (`switch_to_latest_upstream_demand`, `switch_to_latest_upstream_got_back`).
+- S5: an inner publisher is subscribed to inside the upstream's `receive(_:)`, with or without
+  demand (`switch_to_latest_subscribe_inside_receive`).
+- S6, S7: the latest inner publisher is asked, when it hands over its subscription, for the
+  subscriber's outstanding demand (nothing when that is zero), and later requests reach it
+  unchanged (`switch_to_latest_inner_demand_*`, `switch_to_latest_request_before_inner`).
+- S8: the previous inner publisher is cancelled before the next is subscribed to; an element it
+  sends afterwards is not delivered and is handed back `.max(0)` (`switch_to_latest_switch`).
+- S9: the next inner publisher is asked for what is left of the demand
+  (`switch_to_latest_demand_after_switch`).
+- S10: an element of the current inner subscription beyond the demand ends the process (see
+  "Ended the process").
+- S11: the demand the subscriber returns is handed back to the inner publisher and added to the
+  outstanding demand, which the next inner publisher is asked for
+  (`switch_to_latest_returned_demand`).
+- S12: a replaced inner publisher that hands over its subscription late is cancelled, and its
+  element is not delivered (`switch_to_latest_late_inner_subscription`).
+- S13, S35: the subscriber is finished when both the upstream and the latest inner publisher have
+  finished, one that had not yet handed over included; elements in between are delivered
+  (`switch_to_latest_upstream_finishes_first`, `switch_to_latest_pending_inner_upstream_end`).
+- S14: an inner completion leaves the subscriber unfinished, the demand is kept for the next
+  inner publisher, and an upstream completion with no inner publisher active finishes the
+  subscriber inside it (`switch_to_latest_inner_finishes_first`).
+- S15: an upstream that finishes without inner publishers finishes the subscriber, demand or not
+  (`switch_to_latest_empty_upstream`, `switch_to_latest_finish_without_demand`,
+  `switch_to_latest_Empty_sink`).
+- S16, S20: an end of a replaced inner publisher is ignored, and so is a second failure
+  (`switch_to_latest_replaced_finishes`, `switch_to_latest_replaced_failure`,
+  `switch_to_latest_second_failure`).
+- S17: after the completion a further inner publisher is not subscribed to; an element of the
+  last inner publisher after its own `.finished` is still delivered, after its own failure it is
+  not; requests and `cancel()` reach nothing (`switch_to_latest_after_completion`,
+  `switch_to_latest_after_failure`).
+- S18: an inner failure cancels the upstream, then reaches the subscriber; the inner
+  subscription is not cancelled (`switch_to_latest_inner_failure`).
+- S19: an upstream failure cancels the inner publisher, then reaches the subscriber at once; an
+  element the inner publisher sends afterwards is still delivered
+  (`switch_to_latest_upstream_failure`, `switch_to_latest_upstream_failure_no_inner`).
+- S21: a failure reaches a subscriber that requested nothing
+  (`switch_to_latest_failure_without_demand`).
+- S22: `cancel()` cancels the inner publisher and then the upstream, once; later requests and
+  inner publishers reach nothing, an element of the old one is not delivered; an upstream
+  subscription handed over after `cancel()` is cancelled (`switch_to_latest_cancel`,
+  `switch_to_latest_cancel_before_inner`, `switch_to_latest_cancel_before_upstream_subscription`).
+- S23: `request(.none)` ends the process (see "Ended the process").
+- S24: an inner publisher the upstream sends before its subscription is handled as after it; a
+  second upstream subscription is cancelled (`switch_to_latest_upstream_*` probes named under S24).
+- S25: an element of the latest inner publisher before its subscription is delivered within the
+  subscriber's demand, which the later subscription is then asked for less that element; a second
+  inner subscription is cancelled; an end before the subscription ends the process (see "Ended
+  the process") (`switch_to_latest_inner_value_before_subscription`,
+  `switch_to_latest_inner_value_before_subscription_finite`,
+  `switch_to_latest_inner_second_subscription`).
+- S27: a nested event is handled inside the outer call; after a switch from inside `receive(_:)`
+  further elements of the old inner publisher are not delivered (`switch_to_latest_reentrant_*`).
+- S26, S28 to S30: the other overloads give the events of [stl] through `SetFailureType` and
+  `Map`; standard publishers and a second subscriber behave as the answers above; one inner
+  publisher sent twice is cancelled and subscribed to again (the probes named under those items).
+- S31 to S33: as F36 to F38, with the text `SwitchToLatest`, and each inner publisher after a
+  switch receives a new object (`switch_to_latest_subscription_describable`,
+  `switch_to_latest_subscription_identity`, `switch_to_latest_upstream_subscriber`,
+  `switch_to_latest_inner_subscriber`).
+- S34: as F39; the operator does not keep an inner publisher alive, before or after the switch
+  (`switch_to_latest_release_*`).
+
 ## Probes per item
 
 Written by the probe author from the items above (PROMPT_AMENDMENTS item 27); no statement of a
@@ -1011,3 +1190,14 @@ What the items above leave out, with the inputs that would settle each (RULEBOOK
   builds with `T` inferred.
 - F31 and S27 beyond the inputs they name: a nested call two levels deep, and a closure of
   flatMap that cancels the subscription.
+- switchToLatest: an element of the latest inner publisher at zero demand while its subscription
+  is not current (not yet handed over, or cancelled by the upstream's failure or by `cancel()`).
+  The implementation drops it and hands back `.max(0)`, as for a replaced inner publisher. Inputs:
+  S25 (a) with no request; S19 with `request(.max(1))` and two elements after the failure.
+- switchToLatest: the latest inner publisher completes before handing over its subscription
+  after `cancel()` or after the upstream failed. The implementation traps on the stated
+  precondition in these states too, reached only by analogy. Inputs: S22 and S19 with an inner
+  publisher that has not handed over, then sends `.finished`.
+- flatMap: an inner publisher that hands over its subscription after a failure. The
+  implementation asks it for elements as after `cancel()` (F41). Inputs: F22 with a third inner
+  publisher that has not handed over, which then hands over and sends.
