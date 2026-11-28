@@ -7,15 +7,13 @@ Last updated: 2026-11-28 (cycle 28)
 
 ## In progress
 
-- Cycle 28 launched (2026-11-28): `area-loop` on `Combine/Combining` (run
-  `wf_c6d7ff40-879`; it continues from the memo and 1,055 probes of `47a0f4b4` in
-  `shard-0`, whose goldens the oracle daemon has written, uncommitted, in the shard) and
-  `task-loop` on `M2/oracle-daemon-start` and `M2/objc-headers-provenance` (run
-  `wf_5ab2ae64-0da`). The full `make check` runs on `aa8eacfd`. If this cycle died: the
-  runs are lost with their session; look at `git -C .worktrees/shard-0 log main..HEAD`
-  and `harness/state/merge-log.jsonl` for what was committed or merged, and launch the
-  open items again. `M2/bridge-minimal` waits for `M2/objc-headers-provenance` (it builds
-  on those headers, in the same worktree).
+- Cycle 28 (2026-11-28) has in flight: `task-loop` on `M2/oracle-daemon-start` and
+  `M2/objc-headers-provenance` (run `wf_5ab2ae64-0da`) and `area-loop` on
+  `Combine/Flattening` (run `wf_bf8590e3-844`, the first with the two authors of
+  PROMPT_AMENDMENTS item 27). `Combine/Combining` merged (`38c45930`). If this cycle
+  died, the runs are lost with their session: see `git -C .worktrees/shard-0 log
+  main..HEAD` and `harness/state/merge-log.jsonl`, and launch the open items again.
+  `M2/bridge-minimal` waits for `M2/objc-headers-provenance` (same headers, same worktree).
 - Until `M2/oracle-daemon-start` merges: run `harness/oracle-request --kind ping` right
   before each `area-loop` launch and again when its probes stage returns (the daemon exits
   after 30 idle minutes; three area runs were lost to this). The ping may not return
