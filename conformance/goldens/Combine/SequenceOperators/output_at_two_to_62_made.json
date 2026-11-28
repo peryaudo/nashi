@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/output_at_two_to_62_made",
+  "records": [
+    {
+      "key": "lower bound is the index",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upper bound is one above the index",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58f7aeb84f2c1a61d0bec467271be9dfaf75c023e239c27f9600cfab792c7fd0"
+}

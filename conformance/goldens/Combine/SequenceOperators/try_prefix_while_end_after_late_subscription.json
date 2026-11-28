@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/try_prefix_while_end_after_late_subscription",
+  "records": [
+    {
+      "key": "events after the subscription was handed over",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09628bc2b289397a3a40eaa187bd70b543a8fa7a7ae3343c84789c468acbbd47"
+}

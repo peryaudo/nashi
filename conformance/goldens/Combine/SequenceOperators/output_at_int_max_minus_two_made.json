@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/output_at_int_max_minus_two_made",
+  "records": [
+    {
+      "key": "lower bound is the index",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upper bound is one above the index",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1465858d20bdabaffaca1a74cd250fd6d75f47ce71c4eaadb0d3e130ba4bed17"
+}
