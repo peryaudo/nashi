@@ -79,11 +79,8 @@ M0 was recorded complete on 2026-11-23 (cycle 1): `make build` and `make check` 
 
 ## ADR-0017 — One reviewer at most
 
-- Date: 2026-11-24 (instruction from the human in the supervising session)
-- Situation: §4.4.2 gives two reviewers to critical paths, trials, and sent-back units. In M1 nearly every unit is on a critical path (`tools/**`, `harness/**`, the oracle), so every unit had two Fable reviewers; they produced 307 findings in eight cycles and fed the loop described in ADR-0016.
-- Decision: PROMPT_AMENDMENTS item 23: one reviewer everywhere. `tools/next-work` returns 1; the merge queue's refusal of single-reviewed critical units is removed; adjudication and review-yield sampling fall away. `PROMPT.md` is not edited.
-- Rationale: the human's instruction. The judges (`make check`, the conformance gate with holdout, the ratchet) remain the deciding check for every merge; review was the secondary one.
-- Follow-up after cycle 9 (its units edit these files): remove the hard-coded second reviewer in `.claude/workflows/rule-amend.js` and `fuzz-loop.js`, and the two-reviewer wording in `harness/CYCLE.md`.
+- 2026-11-24. By the human's instruction no unit has more than one reviewer, on critical paths and in trial runs as well; no adjudicator is launched and review yield is no longer recorded (PROMPT_AMENDMENTS item 23). The models per role are unchanged.
+
 
 ## ADR-0018 — Before Nashi has its own Foundation, a value-type area is judged against a baseline
 
@@ -180,3 +177,13 @@ Decision (2026-11-25, cycle 15): completion condition (a) of M1 is read literall
 - Judge: `Sources/ObjCRuntime/Tests/HeaderProvenanceTests.swift` fails when a header of the module shares with a source file of `ThirdParty/objc4/` (a name ending in `.h`, `.c`, `.m`, `.mm`, `.cpp`, `.s`, `.S` or `.modulemap`) three consecutive code lines of any kind, a whole comment, or six consecutive words of a comment. Three lines are excused only inside one of the four runs above; the judge checks that each run is in its header, is shared in full, holds no preprocessor directive, and excuses no line beside it. It also proves on objc4's own headers that it finds such passages, with and without a directive among the lines, and a run of twenty lines without one. `ObjCFrameworkTests.swift` and the program `Runtime` hold the rewritten constructs to their behavior from C, Objective-C (manual and automatic reference counting) and Swift.
 - Rejected alternatives: staging objc4's own `objc.h`, `objc-api.h` and `message.h` for the module (they would have to be installed by `Sources/ObjCRuntime/build-frameworks`, outside this unit's files, and they declare functions the documentation does not list); comparing single lines (every documented declaration would fail); counting three shared lines only when one is a preprocessor directive (the first form of the judge: the review found that it passed any run of objc4's code without a directive, however long).
 - Not observed: that Swift sees `OBJC_OLD_DISPATCH_PROTOTYPES == 1` and the values of the two enumerations come from objc4, not from an oracle run; the module has no probes yet.
+
+
+## ADR-0033 — Four members without a documentation page in the bridge are not settled; a task decides each from swiftlang/swift
+
+- Date: 2026-11-28 (cycle 28)
+- Situation: `M2/bridge-minimal` merged (`acdebea3`) and acceptance test 3 passes. Its reviewer found, not as must-fix, that `Sources/Foundation/Bridge/StandardLibrary.m` implements `-[NSObject isNSString__]`, `+[NSString newTaggedNSStringWithASCIIBytes_:length_:]`, `-[NSString _fastCStringContents:]` and `-[NSString _fastCharacterContents]`. None has a documentation page; they come from swiftlang/swift, whose standard library sends them. §2.1 item 1 forbids implementing non-public APIs, and §2 is not open to a decision.
+- Decision: the merge is not presented as compliant on this point. `M2/bridge-private-selectors` (critical) is queued ahead of the other M2 tasks: a member the standard library does not send is removed; for one it sends, the standard library of the Nashi target is patched not to send it where that is possible; what then remains is kept undeclared in every header, with the place in swiftlang/swift that sends it on record here and in `docs/known-gaps.md`. M2 is not complete while the task is open (`NOTES_FOR_HUMAN.md`).
+- Rationale: the only source used is Apple's official open source (§2.1 item 4), no Apple binary or header was examined, and none of the four is declared as API of Nashi; but whether answering a selector that the open-source standard library sends counts as implementing a non-public API is a question of §2 that the conservative row of §3 does not let the supervisor answer in its own favour.
+- Rejected: reverting the merge at once (the facts come from a permitted source and the task settles each member; acceptance tests 4 to 6 do not build on them); recording the four as an exception like ADR-0026 (that ADR is about members the compiler requires of a documented declaration, not about §2.1 item 1).
+

@@ -7,6 +7,10 @@
   "fails": 0,
   "moved": 0
  },
+ "Combine/Flattening": {
+  "fails": 1,
+  "moved": 0
+ },
  "Combine/Mapping": {
   "fails": 0,
   "moved": 0
@@ -208,6 +212,10 @@
   "moved": 0
  },
  "M2/blocks-runtime": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M2/bridge-minimal": {
   "fails": 0,
   "moved": 0
  },
