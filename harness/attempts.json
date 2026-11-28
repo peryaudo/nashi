@@ -23,6 +23,10 @@
   "fails": 0,
   "moved": 0
  },
+ "Combine/SequenceOperators": {
+  "fails": 0,
+  "moved": 0
+ },
  "Combine/Sink": {
   "fails": 0,
   "moved": 0
@@ -224,6 +228,10 @@
   "moved": 0
  },
  "M2/judges-by-change": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M2/libdispatch-notice": {
   "fails": 0,
   "moved": 0
  },
