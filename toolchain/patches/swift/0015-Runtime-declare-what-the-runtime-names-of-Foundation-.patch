@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Nashi <nashi@example.invalid>
 Date: Fri, 27 Nov 2026 12:00:00 -0800
-Subject: [PATCH 15/16] Runtime: declare what the runtime names of Foundation
+Subject: [PATCH 15/22] Runtime: declare what the runtime names of Foundation
  for the Nashi target
 
 The runtime's Objective-C sources include Foundation and CoreFoundation

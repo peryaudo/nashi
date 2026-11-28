@@ -1,0 +1,28 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nashi <nashi@example.invalid>
+Date: Fri, 27 Nov 2026 18:00:00 -0800
+Subject: [PATCH 17/22] DriverTool: always use the driver built in
+
+swiftc hands its command line to a swift-driver beside it and, when
+there is none, warns at every call that the driver built into the
+compiler is deprecated. The Nashi fork has that driver alone: what a
+link for the Nashi target needs is written into it, and swift-driver
+knows none of it. Never forward to another driver, and do not warn
+that the only driver there is has been used.
+
+diff --git a/lib/DriverTool/driver.cpp b/lib/DriverTool/driver.cpp
+index df125f5c73800a44983a52413541e729cadaf2b1..9550814a67e14021b52b84f47c475757355c3dcb 100644
+--- a/lib/DriverTool/driver.cpp
++++ b/lib/DriverTool/driver.cpp
+@@ -190,6 +190,11 @@ static bool shouldDisallowNewDriver(DiagnosticEngine &diags,
+     return true;
+   }
+ 
++  // The driver of the Nashi fork is this one: it holds what a link for the
++  // Nashi target needs, which swift-driver does not know. Never forward to
++  // one, and do not call the only driver there is deprecated.
++  return true;
++
+   // If user specified using the old driver, don't forward.
+   if (llvm::find_if(argv, [&](const char* arg) {
+     return StringRef(arg) == disableArg;

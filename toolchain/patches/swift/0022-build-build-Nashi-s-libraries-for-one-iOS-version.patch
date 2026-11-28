@@ -1,0 +1,76 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nashi <nashi@example.invalid>
+Date: Fri, 27 Nov 2026 18:00:00 -0800
+Subject: [PATCH 22/22] build: build Nashi's libraries for one iOS version
+
+The sources of the standard library use what a newer release of it
+brings under `#available(StdlibDeploymentTarget x.y, *)`, which the
+build holds to the OS version the library is built for, so that the
+check passes where the library runs. For a platform that is not Apple's
+the build knows no such version and leaves the macro at the OS that
+first shipped the release. A Nashi process presents one iOS version, and
+its availability platform is iOS: Concurrency of this release asks for
+iOS 26.4 at every turn, was answered no by a process that presents
+26.2, and stopped. SWIFT_SDK_LINUX_NASHI_DEPLOYMENT_VERSION names the
+iOS version the libraries of the target are built for, and
+StdlibDeploymentTarget is held to it. The version is no part of the
+triple: the Nashi triple without a version deploys to it.
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index c48f563bba7645a72141e74c7d1100dba9cbff49..3aabb20b576b10e56defaadbe0eb6292a296b218 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -556,6 +556,9 @@ option(SWIFT_SDK_LINUX_IS_NASHI
+     "Build the libraries of the Linux SDK for the Nashi target: the triple <arch>-nashi-linux-gnu and the platform directory 'nashi'"
+     FALSE)
+ 
++set(SWIFT_SDK_LINUX_NASHI_DEPLOYMENT_VERSION "" CACHE STRING
++    "The iOS version the libraries of the Nashi target are built for, <major>.<minor>: the one a Nashi process presents")
++
+ set(SWIFT_SDK_LINUX_ARCHITECTURES "" CACHE STRING
+   "The architectures to configure when using the Linux SDK.")
+ 
+diff --git a/cmake/modules/SwiftConfigureSDK.cmake b/cmake/modules/SwiftConfigureSDK.cmake
+index 30d2f087ee0b43858165586fe834af6b28f16b5c..4f353f8dd7d04bef24cddf162885a5aaa68f70ba 100644
+--- a/cmake/modules/SwiftConfigureSDK.cmake
++++ b/cmake/modules/SwiftConfigureSDK.cmake
+@@ -301,6 +301,12 @@ macro(configure_sdk_unix name architectures)
+   set(SWIFT_SDK_${prefix}_LIB_SUBDIR "${platform}")
+   if("${prefix}" STREQUAL "LINUX" AND SWIFT_SDK_LINUX_IS_NASHI)
+     set(SWIFT_SDK_${prefix}_LIB_SUBDIR "nashi")
++    # Availability is checked as on iOS, and StdlibDeploymentTarget is held to
++    # the version the libraries are built for (AddSwiftStdlib.cmake).
++    set(SWIFT_SDK_${prefix}_AVAILABILITY_NAME "iOS")
++    if(NOT "${SWIFT_SDK_LINUX_NASHI_DEPLOYMENT_VERSION}" MATCHES "^[1-9][0-9]*\\.[0-9]+$")
++      message(FATAL_ERROR "SWIFT_SDK_LINUX_IS_NASHI needs SWIFT_SDK_LINUX_NASHI_DEPLOYMENT_VERSION as <major>.<minor>, not '${SWIFT_SDK_LINUX_NASHI_DEPLOYMENT_VERSION}'")
++    endif()
+   endif()
+   set(SWIFT_SDK_${prefix}_ARCHITECTURES "${architectures}")
+   if("${prefix}" STREQUAL "CYGWIN")
+diff --git a/stdlib/cmake/modules/AddSwiftStdlib.cmake b/stdlib/cmake/modules/AddSwiftStdlib.cmake
+index 6649ac764cbaa34c6ac2889171a58affa0605830..5fb1616627ee6f226679523ce7a0bc7d1afb32fe 100644
+--- a/stdlib/cmake/modules/AddSwiftStdlib.cmake
++++ b/stdlib/cmake/modules/AddSwiftStdlib.cmake
+@@ -1043,6 +1043,11 @@ function(add_swift_target_library_single target name)
+     DEPLOYMENT_VERSION_TVOS "${SWIFTLIB_SINGLE_DEPLOYMENT_VERSION_TVOS}"
+     DEPLOYMENT_VERSION_WATCHOS "${SWIFTLIB_SINGLE_DEPLOYMENT_VERSION_WATCHOS}"
+     DEPLOYMENT_VERSION_XROS "${SWIFTLIB_SINGLE_DEPLOYMENT_VERSION_XROS}")
++  set(availability_deployment_version "${DEPLOYMENT_VERSION}")
++  if("${SWIFTLIB_SINGLE_SDK}" STREQUAL "LINUX" AND SWIFT_SDK_LINUX_IS_NASHI)
++    # No part of the triple: the Nashi triple without a version deploys to it.
++    set(availability_deployment_version "${SWIFT_SDK_LINUX_NASHI_DEPLOYMENT_VERSION}")
++  endif()
+ 
+   set(availability_macros)
+   foreach(def ${SWIFT_STDLIB_AVAILABILITY_DEFINITIONS})
+@@ -1088,8 +1093,8 @@ function(add_swift_target_library_single target name)
+             string(REGEX MATCH "anyAppleOS ([0-9]+(\.[0-9]+)+)" platform_version "${def}")
+             string(REGEX MATCH "[0-9]+(\.[0-9]+)+" version "${platform_version}")
+           endif()
+-          if(NOT version STREQUAL "9999" AND version VERSION_GREATER "${DEPLOYMENT_VERSION}")
+-            string(REGEX REPLACE ":.*" ":${SWIFT_SDK_${SWIFTLIB_SINGLE_SDK}_AVAILABILITY_NAME} ${DEPLOYMENT_VERSION}" current "${current}")
++          if(NOT version STREQUAL "9999" AND version VERSION_GREATER "${availability_deployment_version}")
++            string(REGEX REPLACE ":.*" ":${SWIFT_SDK_${SWIFTLIB_SINGLE_SDK}_AVAILABILITY_NAME} ${availability_deployment_version}" current "${current}")
+           endif()
+         endif()
+       endif()
