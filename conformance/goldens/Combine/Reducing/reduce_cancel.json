@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/reduce_cancel",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "nextPartialResult 100 1", "upstream got back max 0", "upstream cancel", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9a04b24e4f81a4e8b8374e9c6c26803851f6a2a77ac005159161d3df605a985"
+}

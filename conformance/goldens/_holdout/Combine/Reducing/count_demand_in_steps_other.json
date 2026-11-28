@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/count_demand_in_steps_other",
+  "records": [
+    {
+      "key": "events after subscribing without a request",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited"]
+    },
+    {
+      "key": "events after the first request",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e47b7580d59f12ffffbee88a2935fbff76f748f9ba21e429209b90392b7951c"
+}

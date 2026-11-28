@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/try_max_tie",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream got back max 0", "areInIncreasingOrder 2a 1a", "upstream got back max 0", "areInIncreasingOrder 2a 1b", "upstream got back max 0", "areInIncreasingOrder 2a 2b", "upstream got back max 0", "upstream sends finished", "value 2a", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b71cf79d11aecce18601a20b3f323e7c1ae985f1acd4231ccf2fd9a7a6d7158"
+}

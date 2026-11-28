@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/ignore_output_inner_identity",
+  "records": [
+    {
+      "key": "something subscribed to the upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it is the downstream subscriber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "IgnoreOutput"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87939f80b36f54a7be39ad4ea1048c6290d8f099bc8280c862c0b8d8f69b1afd"
+}

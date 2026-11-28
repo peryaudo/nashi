@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/compile_Publisher_max",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02f1241760dfc6ee67698e11c08747d40004623a3e7cfb20097cba433c51d06d"
+}

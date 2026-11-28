@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/ignore_output_failure_before_subscription",
+  "records": [
+    {
+      "key": "events after the completion without a subscription",
+      "kind": "value",
+      "value": ["upstream subscribed", "upstream sends failure boom", "failure boom"]
+    },
+    {
+      "key": "events after the subscription was handed over",
+      "kind": "value",
+      "value": ["upstream subscribed", "upstream sends failure boom", "failure boom", "subscription", "upstream request unlimited", "upstream request unlimited"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "upstream sends failure boom", "failure boom", "subscription", "upstream request unlimited", "upstream request unlimited", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e85dbc989324adb5b6439c7aa4f911fc769033bfc332f6902450efe0b87fb02"
+}

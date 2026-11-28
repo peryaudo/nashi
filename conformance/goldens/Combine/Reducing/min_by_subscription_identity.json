@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/min_by_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the upstream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Comparison"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fcdb4b7ba487a5d877227d5fd5c759029451193f427e497c3dbae32acb3b539"
+}

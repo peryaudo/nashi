@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Reducing/max_by_subject_two_sinks",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value 3", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value 2", "finished"]
+    },
+    {
+      "key": "closure calls with one sink",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "closure calls with two sinks, sorted",
+      "kind": "value",
+      "value": ["areInIncreasingOrder 1 2", "areInIncreasingOrder 3 1", "areInIncreasingOrder 3 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6493caaa0515695bfe43ba739959e950e656a5d43fcc2b50a97c87afbf619682"
+}

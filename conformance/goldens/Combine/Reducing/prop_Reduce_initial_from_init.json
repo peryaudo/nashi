@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/prop_Reduce_initial_from_init",
+  "records": [
+    {
+      "key": "initial after a result",
+      "kind": "value",
+      "value": 100
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "nextPartialResult 100 1", "upstream got back max 0", "upstream sends finished", "value 201", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc79e44c57c4e447f06ea99032b9b6d5be59614662b5ee1d29b2cfca5af390c8"
+}

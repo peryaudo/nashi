@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Reducing/reduce_stored",
+  "records": [
+    {
+      "key": "events before any call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": 100
+    },
+    {
+      "key": "nextPartialResult of 10 and 1",
+      "kind": "value",
+      "value": "21"
+    },
+    {
+      "key": "events after the calls",
+      "kind": "value",
+      "value": ["nextPartialResult 10 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bed8257a3ff5d27c44ee80a5c776a3c3765cecd7f4aca3be0019673f901fb032"
+}

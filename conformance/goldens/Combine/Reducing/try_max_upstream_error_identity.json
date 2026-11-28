@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/try_max_upstream_error_identity",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["is Oops true", "equals what was sent true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08d6160d4309a08d7f9471227926e55b17a8586f54e3df4098217815f275a4ce"
+}

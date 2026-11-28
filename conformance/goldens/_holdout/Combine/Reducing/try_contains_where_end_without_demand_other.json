@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/try_contains_where_end_without_demand_other",
+  "records": [
+    {
+      "key": "events before any request",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 5", "upstream got back max 0", "predicate 7", "upstream got back max 0", "predicate 9", "upstream got back max 0", "upstream sends finished"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 5", "upstream got back max 0", "predicate 7", "upstream got back max 0", "predicate 9", "upstream got back max 0", "upstream sends finished", "value false", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d538ff4d4245e11bfeedba527b94d7a0fbca8a4d231d809c8c221a9e53c91058"
+}

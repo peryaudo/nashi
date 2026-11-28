@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/prop_TryComparison_areInIncreasingOrder_other",
+  "records": [
+    {
+      "key": "result in increasing order",
+      "kind": "value",
+      "value": "Optional(true)"
+    },
+    {
+      "key": "result in decreasing order",
+      "kind": "value",
+      "value": "Optional(false)"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["areInIncreasingOrder 7 9", "areInIncreasingOrder 9 7"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe265509b4c59ea6f999f96cace9a60b1b243c7af0817f984bd1b9743ef0a2be"
+}

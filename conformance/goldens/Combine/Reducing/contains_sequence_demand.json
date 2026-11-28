@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/contains_sequence_demand",
+  "records": [
+    {
+      "key": "events after subscribing without a request",
+      "kind": "value",
+      "value": ["subscription", "== 1 2", "== 2 2"]
+    },
+    {
+      "key": "events after a demand of one",
+      "kind": "value",
+      "value": ["subscription", "== 1 2", "== 2 2", "value true", "finished"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "== 1 2", "== 2 2", "value true", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ba2aed7ebf2271db4919daf521562ea35f3c38f399b95158bbdbf48d5d85e9a"
+}

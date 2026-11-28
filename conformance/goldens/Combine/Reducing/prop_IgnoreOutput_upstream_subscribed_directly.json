@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/prop_IgnoreOutput_upstream_subscribed_directly",
+  "records": [
+    {
+      "key": "elements from the upstream",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "completions from the upstream",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13a850331ae54b293d816ee14a1e193e3b711e1fef75136c725fe87265a2a1c9"
+}

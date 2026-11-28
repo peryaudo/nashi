@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/ignore_output_second_subscription",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream request unlimited", "subscription", "second request unlimited", "second request unlimited", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f66cf43274cbf3d534e91de2930f7323b9bec99fa2b5de8e6d786db2c8c830a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/prop_CollectByCount_count_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb448695086204319ad1761cdd661b7765c8604cb19f21d955eebae7c0b3c94c"
+}

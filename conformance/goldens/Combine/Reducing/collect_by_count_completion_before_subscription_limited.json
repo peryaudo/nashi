@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/collect_by_count_completion_before_subscription_limited",
+  "records": [
+    {
+      "key": "events after the completion without a subscription",
+      "kind": "value",
+      "value": ["upstream subscribed", "upstream sends finished", "finished"]
+    },
+    {
+      "key": "events after the subscription was handed over",
+      "kind": "value",
+      "value": ["upstream subscribed", "upstream sends finished", "finished", "upstream cancel"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "upstream sends finished", "finished", "upstream cancel", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "760fe9400a5a38db884ec7276871ec4b39bb8974be2c8fbb62e6470fb8f592d5"
+}

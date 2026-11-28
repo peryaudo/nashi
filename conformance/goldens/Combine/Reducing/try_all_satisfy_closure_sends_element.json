@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/try_all_satisfy_closure_sends_element",
+  "records": [
+    {
+      "key": "events after the element whose closure sent another",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 1", "closure sends 2", "predicate 2", "upstream cancel", "value false", "finished", "upstream got back max 0", "closure goes on", "upstream cancel", "value false", "finished", "upstream got back max 0"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 1", "closure sends 2", "predicate 2", "upstream cancel", "value false", "finished", "upstream got back max 0", "closure goes on", "upstream cancel", "value false", "finished", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4710e6e73badce6627809c4e0381694f9988bc27f5acccba2df3654650fefe14"
+}
