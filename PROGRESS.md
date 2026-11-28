@@ -3,12 +3,14 @@
 Current milestone: M2 (toolchain and ObjC runtime)
 Completed milestones: M0, M1
 Last preflight: 2026-11-28
-Last updated: 2026-11-28 (cycle 31)
+Last updated: 2026-11-28 (cycle 32)
 
 ## In progress
 
-- Nothing is in flight. Cycle 31 merged `Combine/ErrorHandling`, `M2/patch-rebase` and
-  `Combine/Schedulers`; `shard-0` is level with main.
+- Cycle 32 launched `task-loop` on `M2/build-with-nashi-toolchain` in `shard-0`, alone
+  (run `wf_7411f02e-838`), and the full `make check` on `fbb9ab6e`. If no result of
+  either is recorded below, they were cut off: check `harness/state/merge-log.jsonl` and
+  the shard for commits with `Item: M2/build-with-nashi-toolchain` before launching again.
 - `M2/bridge-private-selectors` is closed without running (PROMPT_AMENDMENTS item 28,
   ADR-0034): the four members known from swiftlang/swift stay. The shared toolchain tree
   is built from main's 23 patches (rebuilt in cycle 29).
