@@ -7,8 +7,8 @@ Last updated: 2026-11-27 (cycle 27, launched)
 
 ## In progress
 
-- Cycle 27 launched in `shard-0`: `area-loop` on `Combine/SequenceOperators` and `task-loop`
-  on `M2/libdispatch-notice`, with the full `make check` running on `c26d7313`. If this
+- Cycle 27 has in flight in `shard-0`: `area-loop` on `Combine/Combining` and `task-loop`
+  on `M2/root-class` (`SequenceOperators` and `libdispatch-notice` are merged). If this
   cycle ended without a marker, read `harness/state/merge-log.jsonl` for what merged and
   record it by `harness/CYCLE.md` step 7. `harness/oracle-daemon` does not start by itself for a workflow's
   run job: when `area-loop` returns `waiting-for-oracle` at once, run
