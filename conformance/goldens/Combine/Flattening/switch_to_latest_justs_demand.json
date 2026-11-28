@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_justs_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests max 2", "subscriber value 1", "subscriber value 2", "-- after max 2", "subscriber requests max 1", "subscriber value 3", "subscriber finished", "-- after max 1", "subscriber requests max 1", "-- after another max 1", "subscriber requests max 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "643031e4e9bc85b19fef07997f8d4d29a4712d6a172af2b86ef6241ca7bf6e3a"
+}

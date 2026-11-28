@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_upstream_failure_before_subscription",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up sends failure boom", "subscriber failure boom", "up end returned", "-- failed before handing over", "up handed over", "up request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21276276ca81eb8bd44a7d4cef4abe4b9b60176596adb30c5e6574c2e85d768c"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Flattening/prop_FlatMap_upstream",
+  "records": [
+    {
+      "key": "equal to the receiver",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal to another sequence",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecb94001c931631aa4c9dc4769cd6f01bfe205753b820f30c146577eda38d106"
+}

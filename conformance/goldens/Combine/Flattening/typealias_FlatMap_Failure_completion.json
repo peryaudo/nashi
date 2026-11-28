@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/typealias_FlatMap_Failure_completion",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["failure bang"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "317217cce50976f424e2e2ce8125084f3afe60771d9388dbad15ba14ad2a9476"
+}

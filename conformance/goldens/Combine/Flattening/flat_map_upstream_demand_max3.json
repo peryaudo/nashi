@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/flat_map_upstream_demand_max3",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "up subscribed", "up handed over", "up request max 3", "-- no request", "subscriber requests max 5", "-- after request max 5", "subscriber requests unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bfbf68b2efc8c5a7074fa10e1d3be789ac829127935df41b3b0a874606474f4"
+}

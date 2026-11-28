@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/flat_map_finish_while_holding",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "up subscribed", "up handed over", "up request unlimited", "up sends 1", "transform 1", "in1 subscribed", "in1 handed over", "in1 request max 1", "up got back max 0", "up sends finished", "up end returned", "in1 sends 11", "in1 got back max 0", "in1 sends finished", "in1 end returned", "-- all finished", "subscriber requests max 1", "subscriber value 11", "subscriber finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e348a3f7dd77841a28ecf2833c0eb0e04c8dc9f80404c18aa8ec7636d87fbe38"
+}

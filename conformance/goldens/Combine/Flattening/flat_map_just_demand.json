@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/flat_map_just_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests max 2", "subscriber value 10", "subscriber value 20", "-- after max 2", "subscriber requests max 1", "subscriber value 30", "subscriber finished", "-- after max 1", "subscriber requests max 1", "-- after another max 1", "subscriber requests max 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f8b72a1a544c5ebe8616dade597b903a586543a2d82c5a0d95d315fad0b7afe"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/flat_map_upstream_failure_before_subscription",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up sends failure boom", "subscriber failure boom", "up end returned", "-- failed before handing over", "up handed over", "up cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "123b1a70cec7428ec531bee483aec04a3724131d4237c16f5e6d8ee5378d6b9a"
+}

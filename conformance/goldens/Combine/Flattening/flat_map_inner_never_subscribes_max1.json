@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/flat_map_inner_never_subscribes_max1",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request max 1", "up sends 1", "transform 1", "in1 subscribed", "up got back max 0", "in1 sends finished", "up request max 1", "in1 end returned", "-- in1 finished", "up sends 2", "transform 2", "in2 subscribed", "up got back max 0", "in2 sends 21", "subscriber value 21", "in2 got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f31f261b914e8b1c118817f266ba2f1029f6dab39a88ae560a83410aea41435c"
+}

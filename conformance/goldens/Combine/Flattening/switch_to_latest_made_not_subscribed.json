@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_made_not_subscribed",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["-- made by the operator", "-- made by the initializer"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c477b4be1ed63b4c9a3bb44b442cee016ecd3d3b43f864b87b3168653086c23"
+}

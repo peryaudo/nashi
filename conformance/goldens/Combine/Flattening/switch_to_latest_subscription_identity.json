@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_subscription_identity",
+  "records": [
+    {
+      "key": "both received one",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identifiers differ",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "443cbc1333539dd50607ab83aa87c5ce45e03cbac201a67276786b94fb18d255"
+}

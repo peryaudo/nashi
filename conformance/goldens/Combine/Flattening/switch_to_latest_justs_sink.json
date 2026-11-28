@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_justs_sink",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value 1", "sink value 2", "sink value 3", "sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6144e19d82c66ce49c43dd56337a9ac3607e5ecfa9c74d2af71c49f5d9a739d8"
+}

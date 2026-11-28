@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/flat_map_fail_inner",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["transform 1", "sink value 10", "transform 2", "sink failure boom"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e821a9543c4cc8fe4ff1f7f92bf618d673e18432824caa0fe5c3fe03925ef92b"
+}

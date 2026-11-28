@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/flat_map_second_failure",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request unlimited", "up sends 1", "transform 1", "in1 subscribed", "in1 handed over", "in1 request unlimited", "up got back max 0", "up sends 2", "transform 2", "in2 subscribed", "in2 handed over", "in2 request unlimited", "up got back max 0", "in1 sends failure boom", "in2 cancel", "subscriber failure boom", "in1 end returned", "in2 sends failure bang", "in2 end returned", "up sends failure bang", "up end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7de79e4312c354d5b02db95146569be273ce4a0986d3d59d87e632ab644d4e82"
+}

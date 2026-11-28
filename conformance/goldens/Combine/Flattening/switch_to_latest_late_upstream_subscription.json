@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_late_upstream_subscription",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "-- before up hands over", "up handed over", "up request unlimited", "-- after up handed over", "up sends in1", "in1 subscribed", "in1 handed over", "in1 request unlimited", "up got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "997ad5dd14244d469da26a8feabad3ecf127c8bc213d8367f5378931c839a1e5"
+}

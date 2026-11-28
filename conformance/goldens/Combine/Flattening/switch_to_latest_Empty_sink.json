@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_Empty_sink",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b6ff288d84db802bd35bb7442395d68c856bd969439358baa2736d1fcbbf037"
+}

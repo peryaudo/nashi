@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/flat_map_transform_inside_receive_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request unlimited", "up sends 101", "transform 101", "in1 subscribed", "in1 handed over", "in1 request unlimited", "up got back max 0", "up sends 102", "transform 102", "in2 subscribed", "in2 handed over", "in2 request unlimited", "up got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0a8d7d6a955cfd4e4c0a37c477073df9ce22e1dbf4a2ec0d0d904d5d7bccade"
+}

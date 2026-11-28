@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_release_after_finish",
+  "records": [
+    {
+      "key": "alive while active",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alive after the completion",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f96a2fb28fb85305accfe93ab4a04fbd2847288ac4deee0dc2ea266cb52eaee"
+}

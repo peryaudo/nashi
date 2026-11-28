@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Flattening/flat_map_release_after_failure",
+  "records": [
+    {
+      "key": "alive while active",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alive after the failure",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a1190cc7fe2b936c8d3f45beccc075d28d6499c9c3b172cf4a3c618e5526592"
+}

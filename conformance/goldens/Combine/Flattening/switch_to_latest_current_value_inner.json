@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_current_value_inner",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value 11", "-- sent a", "sink value 12", "sink value 21", "-- sent b", "sink value 22"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6ca29d0cadb0bd1e1b2e64199eaea2cd789bb0a828afa9388ef0790aac7d7c5"
+}

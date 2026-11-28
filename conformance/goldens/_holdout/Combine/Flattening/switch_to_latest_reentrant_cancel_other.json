@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_reentrant_cancel_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request unlimited", "up sends in1", "in1 subscribed", "in1 handed over", "in1 request unlimited", "up got back max 0", "in1 sends 111", "subscriber value 111", "subscriber cancels", "in1 cancel", "up cancel", "in1 got back max 0", "in1 sends 112", "in1 got back max 0", "up sends in2", "up got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5d8e80800b42d9dea0915f1dc15f0062ae47cde8aac01e185846e73ec50579a"
+}

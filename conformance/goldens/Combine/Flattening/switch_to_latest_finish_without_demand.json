@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_finish_without_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "up subscribed", "up handed over", "up request unlimited", "up sends in1", "in1 subscribed", "in1 handed over", "up got back max 0", "in1 sends finished", "in1 end returned", "up sends finished", "subscriber finished", "up end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f9d60af1e27224e0b313b81d7b4746d96b00626180315b58c8054ea1528bd76"
+}

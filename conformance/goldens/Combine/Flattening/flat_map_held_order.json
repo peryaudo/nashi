@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/flat_map_held_order",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "up subscribed", "up handed over", "up request unlimited", "up sends 1", "transform 1", "in1 subscribed", "in1 handed over", "in1 request max 1", "up got back max 0", "up sends 2", "transform 2", "in2 subscribed", "in2 handed over", "in2 request max 1", "up got back max 0", "in2 sends 21", "in2 got back max 0", "in1 sends 11", "in1 got back max 0", "-- both held", "subscriber requests max 1", "subscriber value 21", "in2 request max 1", "-- after one request", "subscriber requests max 1", "subscriber value 11", "in1 request max 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ef6a91bcd9c77c43e0fb7f99feb60c3fac709030d733a2ed829ed70a4760a74"
+}

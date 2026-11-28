@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_first_calls",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "up subscribed", "up handed over", "up request unlimited", "-- attached", "subscriber requests max 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9311fae24c5f23ed694501e916d180ce269198e89c2cd715b24c093045412e0a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Flattening/FlatMap_init_same_as_operator",
+  "records": [
+    {
+      "key": "operator",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests max 2", "up subscribed", "up handed over", "up request max 2", "up sends 1", "transform 1", "in1 subscribed", "in1 handed over", "in1 request max 1", "up got back max 0", "up sends 2", "transform 2", "in2 subscribed", "in2 handed over", "in2 request max 1", "up got back max 0", "in1 sends 11", "subscriber value 11", "in1 got back max 1", "in2 sends 21", "subscriber value 21", "in2 got back max 1", "in1 sends 12", "in1 got back max 0", "in1 sends finished", "up request max 1", "in1 end returned"]
+    },
+    {
+      "key": "same through the initializer",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "274f632ead433cf6b2b15e50b340dc2e71d023c52d536f5e5313ec1dec046b8f"
+}

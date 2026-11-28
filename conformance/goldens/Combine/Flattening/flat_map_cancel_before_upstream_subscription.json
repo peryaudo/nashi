@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/flat_map_cancel_before_upstream_subscription",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "subscriber cancels", "-- cancelled", "up handed over", "up cancel", "up sends 1", "up got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb1b2b0679df0dc8b14d384ede99738f064ffc1cee75bd826909576341d940ee"
+}

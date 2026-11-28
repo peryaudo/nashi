@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_sequences_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests max 2", "subscriber value 11", "subscriber value 12", "-- after max 2", "subscriber requests max 1", "subscriber value 31", "-- after max 1", "subscriber requests max 1", "subscriber value 32", "subscriber finished", "-- after another max 1", "subscriber requests max 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfa3cd8caa5e495afb860a7ad3df528f743559ac5a96ebc81f838a199041a0fb"
+}

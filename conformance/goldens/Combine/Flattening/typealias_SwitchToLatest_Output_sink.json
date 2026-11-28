@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/typealias_SwitchToLatest_Output_sink",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["x", "y"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fc580c153ef36e8f8d8ae7d249f212da68917ff744331db02fd0fb9a15fa4c4"
+}

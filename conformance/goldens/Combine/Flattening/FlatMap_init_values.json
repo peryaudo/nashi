@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/FlatMap_init_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request unlimited", "up sends 1", "transform 1", "in1 subscribed", "in1 handed over", "in1 request unlimited", "up got back max 0", "in1 sends 11", "subscriber value 11", "in1 got back max 0", "up sends 2", "transform 2", "in2 subscribed", "in2 handed over", "in2 request unlimited", "up got back max 0", "in2 sends 21", "subscriber value 21", "in2 got back max 0", "in1 sends finished", "in1 end returned", "in2 sends finished", "in2 end returned", "up sends finished", "subscriber finished", "up end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7096dadc1d8c479630d9abb94d3bbbb6f3b5a698c70cc85092a664afb8e71f82"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_second_failure_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request unlimited", "up sends in1", "in1 subscribed", "in1 handed over", "in1 request unlimited", "up got back max 0", "in1 sends failure bang", "up cancel", "subscriber failure bang", "in1 end returned", "up sends failure boom", "up end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb41bc72e6f92b0b2011f41bd9108ff57ee5f05d7f4181c87bd325a16fd84f05"
+}
