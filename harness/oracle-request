@@ -5,13 +5,32 @@
 Usage:
   harness/oracle-request --kind ping|env [--timeout <seconds>]
   harness/oracle-request <probe-id>... [--timeout <seconds>]
+  harness/oracle-request --area <Module>/<Area> [--timeout <seconds>] [--unreachable <seconds>]
 Prints the result JSON. The probes are those of the worktree this script is in, and their goldens
-are written into it. There is one queue and one daemon for all worktrees, those of the root
-worktree. Exit codes (oracle/README.md, "Exit statuses"): 0 ok; for probes 1 a probe has no
+are written into it. --area asks for every probe of the area, of both sets: each <name>.swift
+directly below the area's directory of either probe tree whose name is not hidden (tools/gen-registry
+says what a probe file is, and the run refuses a tree that breaks its rules). A probe whose source
+has run in this environment is answered from the cache, so asking for a whole area runs only what
+is new or changed and writes every golden of the area again. There is one queue and one daemon for
+all worktrees, those of the root worktree. While this script waits it starts the daemon whenever
+none runs, so a request that is left to wait has a daemon for as long as it takes; one that is
+killed leaves its job queued, and nobody starts a daemon for it once the one that runs has left. A
+run of many probes takes
+longer than the 600 seconds an agent's foreground command gets: start it detached, as
+.claude/workflows/area-loop.js tells its oracle stage to.
+
+The request ends with status 6 before --timeout when the Mac stays unreachable: the daemon keeps
+harness/state/oracle-unreachable-since from its first failed connection until the Mac answers
+again, and a request that has seen that file for --unreachable seconds without a break (300 unless
+given) stops waiting. A Mac that answers and is busy with an earlier run is waited for.
+
+Exit codes (oracle/README.md, "Exit statuses"): 0 ok; for probes 1 a probe has no
 golden, 2 the request cannot be used, 3 ORACLE_ENV.json and the Mac disagree, 4 the run itself
-failed; 1 a ping or env job failed; 5 this script could not do its work, or the daemon it started
-ended with a failure while no daemon runs (the job is then taken off the queue); 6 still queued
-(the Mac is unreachable; the job stays in oracle/queue/ and runs when it returns). The result of
+failed (and 2 as well when the command line cannot be used or --area names no probe; nothing is
+queued then); 1 a ping or env job failed; 5 this script could not do its work, or the daemon it
+started ended with a failure while no daemon runs (the job is then taken off the queue); 6 no
+result in time (the Mac is unreachable or busy; a probe job stays in oracle/queue/ and runs when
+the Mac returns and a daemon runs). The result of
 a job that names a holdout probe only says in `holdout_result` where the full result is.
 """
 import argparse
@@ -19,13 +38,26 @@ import fcntl
 import json
 import math
 import os
+import re
 import subprocess
 import sys
 import time
 import uuid
 
+EXIT_UNUSABLE = 2
 EXIT_REQUEST_FAILED = 5
 EXIT_QUEUED = 6
+UNREACHABLE_SECONDS = 300
+AREA = re.compile(r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*\Z")
+NAME = re.compile(r"[A-Za-z0-9_]+\Z")
+SUFFIX = ".swift"
+# The two probe trees below conformance/, and whether a diagnostic may name a file of the tree
+# (RULEBOOK R56: nothing outside the protected paths names a holdout probe).
+TREES = (("probes", True), ("hold" + "out", False))
+
+
+class Unusable(Exception):
+    """The request cannot be made: nothing was queued."""
 
 
 def git(here, *arguments):
@@ -44,6 +76,32 @@ def seconds(text):
     if not (math.isfinite(value) and value > 0):
         raise argparse.ArgumentTypeError("%r is not a number of seconds above 0" % text)
     return value
+
+
+def area_probes(worktree, area):
+    """The ids of the probes of one area in the worktree, of both sets."""
+    ids = []
+    for tree, nameable in TREES:
+        directory = os.path.join(worktree, "conformance", tree, *area.split("/"))
+        try:
+            names = sorted(os.listdir(directory))
+        except FileNotFoundError:
+            continue
+        for name in names:
+            if name.startswith(".") or not name.endswith(SUFFIX):
+                continue
+            if not NAME.match(name[:-len(SUFFIX)]):
+                raise Unusable("%s of conformance/%s/%s is not <name>.swift with a name of letters, digits, and underscores"
+                               % (repr(name) if nameable else "a file", tree, area))
+            ids.append("%s/%s" % (area, name[:-len(SUFFIX)]))
+    if not ids:
+        raise Unusable("the worktree %s has no probe of the area %s" % (worktree, area))
+    return ids
+
+
+def unreachable_since(state):
+    """Whether the daemon's record of an outage that has not ended is there."""
+    return os.path.lexists(os.path.join(state, "oracle-unreachable-since"))
 
 
 def daemon_runs(state):
@@ -68,12 +126,21 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--kind", choices=["ping", "env", "run"], default="run")
     parser.add_argument("--timeout", type=seconds, default=1800)
+    parser.add_argument("--unreachable", type=seconds, default=UNREACHABLE_SECONDS)
+    parser.add_argument("--area")
     parser.add_argument("probes", nargs="*")
     args = parser.parse_args()
-    if args.kind == "run" and not args.probes:
-        parser.error("give probe ids, or --kind ping|env")
+    if args.area is not None:
+        if args.kind != "run" or args.probes:
+            parser.error("--area stands in place of probe ids and of --kind ping|env")
+        if not AREA.match(args.area):
+            parser.error("%r is not an area <Module>/<Area>" % args.area)
+    elif args.kind == "run" and not args.probes:
+        parser.error("give probe ids or --area <Module>/<Area>, or --kind ping|env")
     here = os.path.dirname(os.path.abspath(__file__))
     worktree = git(here, "--show-toplevel")
+    if args.area is not None:
+        args.probes = area_probes(worktree, args.area)
     root = os.path.dirname(git(here, "--git-common-dir"))
     daemon = os.path.join(root, "harness", "oracle-daemon")
     if not os.path.isfile(daemon):
@@ -105,6 +172,7 @@ def main():
     last_spawn = time.monotonic()
     result_path = os.path.join(results, job_id + ".json")
     deadline = time.monotonic() + args.timeout
+    away_since = None
     while not os.path.exists(result_path):
         failed = [process.returncode for process in started if process.poll() not in (None, 0)]
         started[:] = [process for process in started if process.returncode is None]
@@ -116,14 +184,23 @@ def main():
                 pass
             raise RuntimeError("the oracle daemon ended with status %d and none is running; the job was taken off the queue. "
                                "The end of %s:\n%s" % (failed[0], log_path, log_end(log_path)))
-        if time.monotonic() > deadline:
+        if not unreachable_since(state):
+            away_since = None
+        elif away_since is None:
+            away_since = time.monotonic()
+        away = away_since is not None and time.monotonic() - away_since >= args.unreachable
+        if time.monotonic() > deadline or away:
+            if os.path.exists(result_path):
+                break
             keep = args.kind == "run"  # probe runs stay queued for when the Mac returns (PROMPT.md §3)
             if not keep:
                 try:
                     os.remove(os.path.join(queue, job_id + ".json"))
                 except OSError:
                     pass
-            print(json.dumps({"id": job_id, "ok": False, "queued": keep, "error": "no result within %ds" % args.timeout}))
+            why = "the Mac has been unreachable for %ds (harness/state/oracle-unreachable-since)" % args.unreachable if away \
+                else "no result within %ds" % args.timeout
+            print(json.dumps({"id": job_id, "ok": False, "queued": keep, "error": why}))
             return EXIT_QUEUED
         if time.monotonic() - last_spawn > 5:  # the daemon may have exited idle just as the request arrived
             spawn()
@@ -144,6 +221,9 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
+    except Unusable as error:
+        sys.stderr.write("oracle-request: %s\n" % error)
+        sys.exit(EXIT_UNUSABLE)
     except Exception as error:
         sys.stderr.write("oracle-request: %s: %s\n" % (type(error).__name__, error))
         sys.exit(EXIT_REQUEST_FAILED)

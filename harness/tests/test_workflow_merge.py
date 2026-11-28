@@ -40,6 +40,17 @@ workflows ask a second helper once when the first gave no answer (RULEBOOK R53).
 WorkflowGoldenCheckTest covers the check that no golden of the area is uncommitted before the review,
 with its `git status` command run in a real repository. SpecAuthorRulesTest covers RULEBOOK R59 to
 R61 in the probe author's prompts.
+
+WorkflowOracleStageTest and OracleStageForRealTest cover the oracle stage of area-loop. In cycles 25
+to 27 its helper ran harness/oracle-request as a background task of its own session and answered,
+before the request had ended, that the oracle could not be reached; the task ended with that answer,
+and the item was left waiting for an oracle that was working. The agents of the stage are given the
+three commands for the request of the whole area, and only the exit status of the request decides:
+6 leaves the item waiting, 0 and 1 go on, and anything else loses the unit. The commands are taken
+from the prompt and run against the real harness/oracle-request and harness/oracle-daemon of a
+repository of its own with the stand-in Mac of oracle/OracleHost/pytests/test_daemon.py: no daemon
+runs before, the shell that started the request is killed, and the daemon is killed while the
+request waits.
 """
 import importlib.machinery
 import importlib.util
@@ -49,10 +60,15 @@ import sys
 import os
 import shutil
 import subprocess
+import signal
 import tempfile
+import time
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# The stand-in Mac and the repository of its own that the tests of the oracle daemon use.
+sys.path.insert(0, os.path.join(ROOT, "oracle", "OracleHost", "pytests"))
+import test_daemon  # noqa: E402
 WORKFLOWS = os.path.join(ROOT, ".claude", "workflows")
 SHARD = "/shards/shard-9"
 
@@ -1286,7 +1302,11 @@ AREA = "Foundation/IndexSet"
 BASELINE_ITEM = {"id": AREA, "module": "Foundation", "critical": False, "reviewers": 1, "sampled": False, "baseline": True}
 SPEC_DONE = {"specMemo": "docs/spec/Foundation/IndexSet.md", "committed": True}
 PROBES_DONE = {"publicProbeCount": 4, "holdoutProbeCount": 1, "committed": True}
-ORACLE_DONE = {"goldens": 5, "quarantined": [], "rejected": [], "oracleReachable": True}
+# What the agent of the oracle stage relays: the exit status of harness/oracle-request beside its counts.
+ORACLE_DONE = {"exitStatus": 0, "goldens": 5, "quarantined": [], "rejected": [], "oracleReachable": True}
+# Status 6 of harness/oracle-request: the Mac cannot be reached and the job stays queued.
+ORACLE_UNREACHABLE = dict(ORACLE_DONE, exitStatus=6, goldens=0, oracleReachable=False)
+ORACLE_COMMAND = 'harness/oracle-request --timeout 86400 --area Foundation/IndexSet; echo "exit=$?"'
 BASELINE_MERGE = 'harness/merge-request --item Foundation/IndexSet --reviewers 1 --area Foundation/IndexSet --baseline --json; echo "exit=$?"'
 PLAIN_MERGE = 'harness/merge-request --item Foundation/IndexSet --reviewers 1 --area Foundation/IndexSet --json; echo "exit=$?"'
 STATE_COMMAND = 'tools/conform --holdout --no-write --json --filter Foundation/IndexSet; echo "exit=$?"'
@@ -1470,7 +1490,7 @@ class WorkflowBaselineTest(unittest.TestCase):
         self.assertEqual(self.labels(calls), ["commits held " + AREA, "spec " + AREA])
 
     def test_an_oracle_that_cannot_be_reached_leaves_the_item_waiting(self):
-        result, calls = self.launch([["oracle ", dict(ORACLE_DONE, oracleReachable=False)]])
+        result, calls = self.launch([["oracle ", ORACLE_UNREACHABLE]])
         self.assert_not_merged(result, calls, "waiting-for-oracle")
         self.assertEqual(self.labels(calls)[-1], "oracle " + AREA)
         self.assertIs(result["baseline"], True)
@@ -1620,7 +1640,7 @@ class WorkflowBaselineTest(unittest.TestCase):
 
     def test_an_oracle_that_does_not_write_the_golden_again_stops_the_unit(self):
         review = [["review1 ", {"findings": [GOLDEN]}], ["probe-review ", self.NOTHING_DONE]]
-        result, calls = self.launch(review + [["oracle-again ", dict(ORACLE_DONE, oracleReachable=False)]])
+        result, calls = self.launch(review + [["oracle-again ", ORACLE_UNREACHABLE]])
         self.assert_not_merged(result, calls, "waiting-for-oracle")
         result, calls = self.launch(review + [["oracle-again ", None]])
         self.assert_not_merged(result, calls, "lost")
@@ -1676,7 +1696,7 @@ class WorkflowBaselineTest(unittest.TestCase):
 
     def test_the_second_oracle_pass_can_stop_the_unit_like_the_first(self):
         review = [["review1 ", {"findings": [PUBLIC_PROBE]}], ["probe-review ", PROBE_FIXED]]
-        result, calls = self.launch(review + [["oracle-again ", dict(ORACLE_DONE, oracleReachable=False)]])
+        result, calls = self.launch(review + [["oracle-again ", ORACLE_UNREACHABLE]])
         self.assert_not_merged(result, calls, "waiting-for-oracle")
         result, calls = self.launch(review + [["oracle-again ", None]])
         self.assert_not_merged(result, calls, "lost")
@@ -1685,7 +1705,7 @@ class WorkflowBaselineTest(unittest.TestCase):
         result, calls = self.launch(review + [["oracle-again ", rejected], ["probe-refix ", ORACLE_DONE]])
         self.assertEqual(result["status"], "merged")
         self.assertEqual(self.one(calls, "probe-refix ")["agentType"], "nashi-probe-author")
-        result, calls = self.launch(review + [["oracle-again ", rejected], ["probe-refix ", dict(ORACLE_DONE, oracleReachable=False)]])
+        result, calls = self.launch(review + [["oracle-again ", rejected], ["probe-refix ", ORACLE_UNREACHABLE]])
         self.assert_not_merged(result, calls, "waiting-for-oracle")
 
     def test_a_spec_author_whose_answer_cannot_be_used_loses_the_unit(self):
@@ -1848,7 +1868,7 @@ class WorkflowBaselineTest(unittest.TestCase):
 # ---- Judges that outlast a foreground command, goldens left uncommitted, the spec author's rules ----
 STEP_HEADS = ("Step 1, start it in the background:", "Step 2, wait for its exit:",
               'Step 3, once step 2 has printed "state=exited", read what the command printed:')
-LONG_COMMAND = re.compile(r"and run: ((?:harness/merge-request|tools/conform|make) [^\n]*?; echo \"exit=\$\?\")\. Set exitStatus")
+LONG_COMMAND = re.compile(r"and run: ((?:harness/merge-request|harness/oracle-request|tools/conform|make) [^\n]*?; echo \"exit=\$\?\")\. Set exitStatus")
 HOOK = os.path.join(ROOT, ".claude", "hooks", "pretool.py")
 
 
@@ -1962,7 +1982,7 @@ class WorkflowLongCommandTest(NodeTest):
             self.assertIn("If step 1 prints none of these lines, answer as for a command that printed nothing.", call["prompt"], call["label"])
             self.assertIn(call["agentType"], ("nashi-helper", "nashi-helper-critical"), call["label"])
             judges.setdefault(call["label"].split(" ")[0], set()).add(name)
-        self.assertEqual(judges, {"merge": set(CASES), "state": {"area-loop"}, "failing": {"area-loop"}})
+        self.assertEqual(judges, {"merge": set(CASES), "state": {"area-loop"}, "failing": {"area-loop"}, "oracle": {"area-loop"}})
 
     def test_the_runs_of_one_shard_do_not_share_their_files(self):
         # The state, the failing probes, and the merge of one area each have a directory of their own under .harness/long/.
@@ -1993,7 +2013,8 @@ class WorkflowLongCommandTest(NodeTest):
                 allowed, why = hook_allows(command, call["agentType"], shard)
                 self.assertTrue(allowed, "%s: %s: %s" % (call["label"], command, why))
                 checked += 1
-        self.assertEqual(checked, 3 * (len(CASES) + 3))
+        # Besides the merges: the oracle of the ordinary area, and the state, the failing probes, and the merge of the retry.
+        self.assertEqual(checked, 3 * (len(CASES) + 4))
         allowed, why = hook_allows("git push", "nashi-helper", shard)
         self.assertFalse(allowed, "the hook was not asked: it lets everything through")
 
@@ -2505,6 +2526,382 @@ class SpecAuthorRulesTest(NodeTest):
         for calls in (self.baseline(review)[1], self.plain([])[1]):
             prompt = self.one(calls, "probes ")["prompt"]
             self.assertLess(prompt.index(" R60: "), prompt.rindex("Commit."))
+
+
+# ---- The oracle stage: a request that outlasts the call that started it ----
+# What the helpers of cycles 25 to 27 answered seconds after they had started the request.
+ANSWERED_TOO_EARLY = {"exitStatus": -1, "goldens": 0, "quarantined": [], "rejected": [], "oracleReachable": False}
+REJECTED = dict(ORACLE_DONE, exitStatus=1, rejected=[{"probe": "Foundation/IndexSet/x", "reason": "build error"}])
+REVIEWED = [["review1 ", {"findings": [PUBLIC_PROBE]}], ["probe-review ", PROBE_FIXED]]
+# The four agents that ask the oracle, each with the answers that bring area-loop to it.
+ORACLE_AGENTS = (("oracle ", []), ("probe-fix ", [["oracle ", REJECTED]]), ("oracle-again ", REVIEWED),
+                 ("probe-refix ", REVIEWED + [["oracle-again ", REJECTED]]))
+ORACLE_DIRECTORY = ".harness/long/oracle-Foundation_IndexSet"
+
+
+class WorkflowOracleStageTest(NodeTest):
+    def asked(self, prefix, before, answer):
+        """The baseline area with this answer of the agent of that label; returns (result, calls, its call)."""
+        result, calls = self.baseline(before + [[prefix, answer]])
+        return result, calls, self.one(calls, prefix)
+
+    def assert_stopped(self, result, calls, prefix):
+        self.assertEqual(calls[-1]["label"], prefix + AREA, "an agent was launched after the oracle stage had stopped")
+        self.assertEqual([c for c in calls if "harness/merge-request" in c["prompt"]], [])
+
+    def test_every_agent_that_asks_the_oracle_is_given_the_steps_for_the_request_of_the_whole_area(self):
+        for prefix, before in ORACLE_AGENTS:
+            with self.subTest(agent=prefix):
+                _, _, call = self.asked(prefix, before, ORACLE_DONE)
+                prompt = call["prompt"]
+                self.assertEqual(LONG_COMMAND.findall(prompt), [ORACLE_COMMAND])
+                steps = steps_of(prompt)
+                self.assertIsNotNone(steps, "%sruns harness/oracle-request without the steps" % prefix)
+                start, wait, show = steps
+                self.assertTrue(start.startswith("cd %s && " % SHARD), start)
+                self.assertIn("setsid bash -c 'echo $$ > %s/%s/pid; %s' > %s/%s/out 2> " % (SHARD, ORACLE_DIRECTORY, ORACLE_COMMAND, SHARD, ORACLE_DIRECTORY), start)
+                self.assertIn("< /dev/null &", start)
+                self.assertRegex(wait, r"^timeout 100 tail --pid=")
+                self.assertEqual(show, "cat %s/%s/out; cat %s/%s/err >&2" % (SHARD, ORACLE_DIRECTORY, SHARD, ORACLE_DIRECTORY))
+                self.assertLess(prompt.index(STEP_HEADS[0]), prompt.index("and run: " + ORACLE_COMMAND))
+                for phrase in ("Never run it in the foreground", 'for as long as it prints "state=running"', "do not answer, start the command again, or stop it",
+                               "While the command waits it keeps the oracle daemon running, so start no daemon, send no ping",
+                               'Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line',
+                               "Exit status 6 means the Mac cannot be reached and the job stays queued: set oracleReachable to false then, and only then",
+                               'a member "holdout_result"'):
+                    self.assertIn(phrase, prompt)
+                self.assertNotIn("If the oracle cannot be reached, say so", prompt, "the agent is left to judge by itself whether the oracle is reached")
+                self.assertEqual(call["phase"], "Oracle")
+                self.assertIn("exitStatus", call["schema"]["required"])
+                self.assertEqual(call["schema"]["properties"]["exitStatus"]["type"], "integer")
+
+    def test_the_request_of_an_area_has_a_directory_of_its_own(self):
+        _, calls = self.baseline([["state ", state(public_without=1)], ["oracle ", ORACLE_DONE]], base=WorkflowBaselineTest.RETRY)
+        directories = set()
+        for prefix in ("state ", "oracle ", "failing ", "merge "):
+            found = set(re.findall(r"%s/\.harness/long/([^/\s\"')]+)/pid" % re.escape(SHARD), steps_of(self.one(calls, prefix)["prompt"])[0]))
+            self.assertEqual(len(found), 1, prefix)
+            directories |= found
+        self.assertEqual(len(directories), 4, directories)
+        self.assertIn("oracle-Foundation_IndexSet", directories)
+
+    def test_the_hooks_let_the_helper_and_the_probe_author_run_the_steps(self):
+        shard = os.path.join(ROOT, ".worktrees", "shard-9")
+        for prefix, before in ORACLE_AGENTS:
+            result, calls = self.baseline(before + [[prefix, ORACLE_DONE]], shard=shard)
+            call = self.one(calls, prefix)
+            self.assertEqual(call["agentType"], "nashi-probe-author" if "fix" in prefix else "nashi-helper")
+            for command in steps_of(call["prompt"]):
+                allowed, why = hook_allows(command, call["agentType"], shard)
+                self.assertTrue(allowed, "%s: %s: %s" % (prefix, command, why))
+        _, calls = self.baseline([["oracle ", ORACLE_DONE]], shard=shard, item={"critical": True})
+        call = self.one(calls, "oracle ")
+        self.assertEqual(call["agentType"], "nashi-helper-critical")
+        for command in steps_of(call["prompt"]):
+            self.assertTrue(hook_allows(command, call["agentType"], shard)[0], command)
+        self.assertFalse(hook_allows("ssh mac true", "nashi-helper", shard)[0], "the hook was not asked: it lets everything through")
+
+    def test_an_answer_given_before_the_request_ended_loses_the_unit_and_does_not_leave_it_waiting(self):
+        for prefix, before in ORACLE_AGENTS:
+            with self.subTest(agent=prefix):
+                result, calls, _ = self.asked(prefix, before, ANSWERED_TOO_EARLY)
+                self.assertEqual((result["status"], result["stage"]), ("lost", prefix.strip()), result)
+                self.assertIn("harness/oracle-request did not answer for the probes of the area (relayed exit status -1;", result["reason"])
+                self.assertIn("a request that is still going under .harness/long/ in the shard is waited for by the next run of the item", result["reason"])
+                self.assert_stopped(result, calls, prefix)
+
+    def test_only_status_6_leaves_the_item_waiting(self):
+        for prefix, before in ORACLE_AGENTS:
+            for answer in (ORACLE_UNREACHABLE, dict(ORACLE_UNREACHABLE, oracleReachable=True)):
+                with self.subTest(agent=prefix, answer=answer):
+                    result, calls, _ = self.asked(prefix, before, answer)
+                    self.assertEqual(result["status"], "waiting-for-oracle", result)
+                    self.assertNotIn("stage", result)
+                    self.assert_stopped(result, calls, prefix)
+            for status in (0, 1):
+                with self.subTest(agent=prefix, status=status, what="an oracle that answered was not out of reach"):
+                    result, calls, _ = self.asked(prefix, before, dict(ORACLE_DONE, exitStatus=status, oracleReachable=False, detail="THE-OUTPUT"))
+                    self.assertEqual((result["status"], result["stage"], result["detail"]), ("lost", prefix.strip(), "THE-OUTPUT"), result)
+                    self.assertIn("reported that the oracle cannot be reached although harness/oracle-request exited with status %d" % status, result["reason"])
+                    self.assert_stopped(result, calls, prefix)
+
+    def test_a_request_that_was_not_answered_loses_the_unit_with_its_status(self):
+        for status in (2, 3, 4, 5, 7, -1, 124, "0", None, 0.5):
+            for reachable in (True, False):
+                with self.subTest(status=status, reachable=reachable):
+                    answer = dict(ORACLE_DONE, exitStatus=status, oracleReachable=reachable, detail="THE-OUTPUT")
+                    result, calls, _ = self.asked("oracle ", [], answer)
+                    self.assertEqual((result["status"], result["stage"], result["detail"]), ("lost", "oracle", "THE-OUTPUT"), result)
+                    self.assertIn("(relayed exit status %s;" % json.dumps(status), result["reason"])
+                    self.assert_stopped(result, calls, "oracle ")
+
+    def test_an_oracle_that_answered_goes_on_whether_or_not_every_probe_has_a_golden(self):
+        for answer in (ORACLE_DONE, dict(ORACLE_DONE, exitStatus=1, quarantined=["Foundation/IndexSet/q"])):
+            with self.subTest(answer=answer):
+                result, calls, _ = self.asked("oracle ", [], answer)
+                self.assertEqual(result["status"], "merged", result)
+                self.assertEqual([c for c in calls if c["label"].startswith("probe-fix ")], [])
+        result, calls, _ = self.asked("probe-fix ", [["oracle ", REJECTED]], ORACLE_DONE)
+        self.assertEqual(result["status"], "merged", result)
+        self.assertIn(json.dumps(REJECTED["rejected"], separators=(",", ":")), self.one(calls, "probe-fix ")["prompt"])
+
+    def test_an_ordinary_area_asks_the_oracle_the_same_way(self):
+        result, calls = self.plain([["oracle ", ANSWERED_TOO_EARLY]])
+        self.assertEqual((result["status"], result["stage"]), ("lost", "oracle"))
+        self.assertEqual(calls[-1]["label"], "oracle " + AREA)
+        self.assertEqual(LONG_COMMAND.findall(calls[-1]["prompt"]), [ORACLE_COMMAND])
+        self.assertIsNotNone(steps_of(calls[-1]["prompt"]))
+        result, calls = self.plain([["oracle ", ORACLE_UNREACHABLE]])
+        self.assertEqual(result["status"], "waiting-for-oracle")
+        self.assertEqual(calls[-1]["label"], "oracle " + AREA)
+
+
+class OracleStageForRealTest(test_daemon.DaemonCase, NodeTest):
+    """The commands of the oracle helper's prompt, run in a repository with the real request and
+    daemon, a queue of its own, and a directory for a Mac."""
+
+    def setUp(self):
+        super().setUp()
+        self.visible = self.probe(AREA + "/shift_basic")
+        self.held = self.probe(AREA + "/kept_back", held=True)
+        self.other = self.probe("Foundation/Data/not_asked")
+        with open(os.path.join(self.state, "machine.json"), "w") as f:
+            json.dump(self.machine, f)
+        self.marker = os.path.join(self.main, "harness", "state", "oracle-unreachable-since")
+        self.addCleanup(self.stop_request)
+
+    def steps(self):
+        _, calls = self.baseline([], shard=self.root)
+        prompt = self.one(calls, "oracle ")["prompt"]
+        self.assertEqual(LONG_COMMAND.findall(prompt), [ORACLE_COMMAND])
+        return steps_of(prompt)
+
+    def shell(self, command, timeout=150):
+        """One call of an agent: when it returns, everything left in its process group is killed."""
+        process = subprocess.Popen(["bash", "-c", command], cwd=self.tmp, env=self.environment, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                   stderr=subprocess.PIPE, text=True, start_new_session=True)
+        try:
+            out, err = process.communicate(timeout=timeout)
+        finally:
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+        return out, err
+
+    def stop_request(self):
+        try:
+            with open(os.path.join(self.root, ORACLE_DIRECTORY, "pid")) as f:
+                os.killpg(int(f.read()), signal.SIGKILL)
+        except (OSError, ValueError):
+            pass
+
+    def daemon_pid(self):
+        """The process id of the daemon that holds the lock, or None when no daemon runs."""
+        import fcntl
+        try:
+            with open(os.path.join(self.main, "harness", "state", "oracle.lock")) as lock:
+                try:
+                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    return int(lock.read())
+        except (FileNotFoundError, ValueError):
+            pass
+        return None
+
+    def busy_mac(self):
+        """A Mac on which an earlier run is going until the returned process is killed."""
+        os.makedirs(self.mac, exist_ok=True)
+        earlier = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(300)", "tree/oracle/OracleHost/run.py"])
+        self.addCleanup(self.end, earlier)
+        with open(os.path.join(self.mac, "run.pid"), "w") as f:
+            f.write("%d\n" % earlier.pid)
+        return earlier
+
+    def relayed(self, shown):
+        """(the exit status, the result the request printed) as an agent reads them from step 3."""
+        lines = shown.splitlines()
+        status = re.fullmatch(r"exit=(-?[0-9]+)", lines[-1] if lines else "")
+        self.assertIsNotNone(status, "no exit line: %r\n%s" % (shown, self.daemon_log()))
+        return int(status.group(1)), json.loads("\n".join(lines[:-1]))
+
+    def assert_goldens_of_the_area(self):
+        for identifier, held in ((self.visible, False), (self.held, True)):
+            self.assertEqual(self.read(self.golden_file(identifier, held)), test_daemon.document(identifier, self.sources[identifier], 1))
+        self.assertFalse(os.path.lexists(self.golden_file(self.other)))
+
+    def test_the_request_gets_a_daemon_and_keeps_one_after_its_starter_is_gone_until_the_goldens_are_there(self):
+        start, wait, show = self.steps()
+        earlier = self.busy_mac()
+        # The daemon leaves after one second without a finished job, in place of 30 minutes.
+        self.environment["NASHI_ORACLE_IDLE_SECONDS"] = "1"
+        self.assertIsNone(self.daemon_pid(), "a daemon runs before anything asked for one")
+        # Step 1 starts a daemon without a ping by anyone, and the call that ran it ends with its process group.
+        self.assertEqual(self.shell(start)[0], "start=ok\n")
+        daemons = set()
+
+        def another_daemon():
+            daemons.add(self.daemon_pid())
+            return len(daemons - {None}) >= 3
+
+        # Each daemon leaves while the job waits for the Mac, and the request, whose starter is gone, starts the next.
+        self.wait_for(another_daemon, "a third daemon started by the request that still waits", seconds=60)
+        self.assertEqual(self.shell(wait.replace("timeout 100 ", "timeout 1 "))[0], "state=running\n")
+        self.assertEqual(len(self.queued()), 1)
+        self.assertNotIn("exit=", self.shell(show)[0])
+        # A helper that comes later finds the request going and starts no second one.
+        self.assertEqual(self.shell(start)[0], "start=busy\n")
+        self.assertEqual(len(self.queued()), 1)
+        self.end(earlier)
+        self.assertEqual(self.shell(wait)[0], "state=exited\n", self.daemon_log())
+        out, err = self.shell(show)
+        status, result = self.relayed(out)
+        self.assertEqual((status, result["ok"], result["exit"], result["probes"], err), (0, True, 0, [], ""), self.daemon_log())
+        with open(os.path.join(self.main, result["holdout_result"])) as f:
+            self.assertEqual([probe["id"] for probe in json.load(f)["probes"]], sorted([self.visible, self.held]))
+        self.assertNotIn("kept_back", out + err, "what the request printed names a holdout probe")
+        self.assert_goldens_of_the_area()
+        self.assertEqual(self.queued(), [])
+        # What the helper relays of it takes the unit past the oracle stage.
+        result, calls = self.baseline([["oracle ", dict(ORACLE_DONE, exitStatus=status, goldens=2)]])
+        self.assertEqual(result["status"], "merged")
+
+    def test_a_daemon_that_is_killed_fails_the_request_with_its_own_status_and_the_unit_is_lost(self):
+        start, wait, show = self.steps()
+        self.busy_mac()
+        self.assertEqual(self.shell(start)[0], "start=ok\n")
+        self.wait_for(lambda: self.daemon_pid() is not None, "a daemon started by the request")
+        os.killpg(self.daemon_pid(), signal.SIGKILL)
+        self.assertEqual(self.shell(wait)[0], "state=exited\n")
+        out, err = self.shell(show)
+        self.assertEqual(out, "exit=5\n")
+        self.assertIn("the oracle daemon ended with status -9 and none is running; the job was taken off the queue", err)
+        self.assertEqual(self.queued(), [])
+        result, calls = self.baseline([["oracle ", dict(ANSWERED_TOO_EARLY, exitStatus=5, oracleReachable=True, detail=err)]])
+        self.assertEqual((result["status"], result["stage"], result["detail"]), ("lost", "oracle", err))
+
+    def test_the_idle_time_of_the_daemon_must_be_a_time(self):
+        for value in ("nan", "inf", "0", "-3", "1e9", "soon"):
+            with self.subTest(value=value):
+                done = self.request("--kind", "ping", NASHI_ORACLE_IDLE_SECONDS=value)
+                self.assertEqual((done.returncode, done.stdout), (5, b""), done.stderr.decode())
+                self.assertIn("NASHI_ORACLE_IDLE_SECONDS must be a number of seconds above 0 and at most 86400", done.stderr.decode())
+        with open(os.path.join(ROOT, "harness", "oracle-daemon")) as f:
+            self.assertRegex(f.read(), r"(?m)^IDLE_LIMIT = 30 \* 60$")
+
+    def test_a_mac_that_stays_out_of_reach_ends_the_request_with_status_6_and_the_job_runs_when_it_returns(self):
+        with open(os.path.join(self.state, "ssh.json"), "w") as f:
+            json.dump({"unreachable": True}, f)
+        self.assertEqual(ORACLE_COMMAND.count("--timeout 86400 "), 1)
+        with open(os.path.join(ROOT, "harness", "oracle-request")) as f:
+            self.assertRegex(f.read(), r"(?m)^UNREACHABLE_SECONDS = 300$")
+        # The command of the prompt with two seconds of outage in place of five minutes; its time limit of a day stays.
+        command = "cd %s && %s" % (self.root, ORACLE_COMMAND.replace("--timeout 86400 ", "--timeout 86400 --unreachable 2 "))
+        began = time.monotonic()
+        out, err = self.shell(command, timeout=60)
+        self.assertLess(time.monotonic() - began, 30)
+        status, result = self.relayed(out)
+        self.assertEqual((status, result["ok"], result["queued"]), (6, False, True), err + self.daemon_log())
+        self.assertEqual(result["error"], "the Mac has been unreachable for 2s (harness/state/oracle-unreachable-since)")
+        self.assertEqual(self.queued(), [result["id"] + ".json"])
+        self.assertIn("Connection refused", self.read(self.marker).decode())
+        result_of_unit, calls = self.baseline([["oracle ", dict(ORACLE_UNREACHABLE, exitStatus=status)]])
+        self.assertEqual(result_of_unit["status"], "waiting-for-oracle")
+        # The daemon outlives the request that started it, so the queued job runs once the Mac is back.
+        os.remove(os.path.join(self.state, "ssh.json"))
+        self.wait_for(lambda: not self.queued(), "the queued job")
+        self.assert_goldens_of_the_area()
+        self.assertFalse(os.path.exists(self.marker))
+
+    def test_the_record_of_an_outage_that_is_over_does_not_end_a_request_the_mac_answers(self):
+        os.makedirs(os.path.dirname(self.marker), exist_ok=True)
+        with open(self.marker, "w") as f:
+            f.write("1 an outage of last week\n")
+        earlier = self.busy_mac()
+        request = subprocess.Popen([os.path.join(self.root, "harness", "oracle-request"), "--timeout", "120", "--unreachable", "1", "--area", AREA],
+                                   cwd=self.root, env=self.environment, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        self.addCleanup(self.end, request)
+        # The Mac answers that it is busy: the record goes at once, hours before the job could end.
+        self.wait_for(lambda: not os.path.exists(self.marker), "the end of the outage on record", seconds=20)
+        time.sleep(3)
+        self.assertIsNone(request.poll(), "the request gave up on a Mac that answers")
+        self.assertEqual(len(self.queued()), 1)
+        self.assertFalse(os.path.exists(self.marker))
+        self.end(earlier)
+        out, err = request.communicate(timeout=90)
+        self.assertEqual(request.returncode, 0, err.decode() + self.daemon_log())
+        self.assert_goldens_of_the_area()
+
+    def test_an_outage_time_that_is_no_time_is_a_usage_error(self):
+        for value in ("nan", "inf", "0", "-1", "soon"):
+            with self.subTest(value=value):
+                done = self.request("--unreachable", value, "--area", AREA)
+                self.assertEqual((done.returncode, done.stdout), (2, b""), done.stderr.decode())
+                self.assertIn("is not a number of seconds above 0", done.stderr.decode())
+                self.assertEqual(self.queued() if os.path.isdir(os.path.join(self.main, "oracle", "queue")) else [], [])
+
+    # --area
+
+    def test_the_area_is_every_probe_of_both_sets_and_what_has_run_is_not_run_again(self):
+        self.write("conformance/probes/%s/notes.txt" % AREA, b"not a probe\n")
+        self.write("conformance/probes/%s/.hidden.swift" % AREA, b"not a probe\n")
+        self.assertEqual(self.ask("--area", AREA), 0, self.stderr + self.daemon_log())
+        self.assertEqual(self.public["probes"], [], "the result every role reads names the probes of a job with a holdout probe")
+        self.assertEqual([(probe["id"], probe["cached"]) for probe in self.result["probes"]], [(self.held, False), (self.visible, False)])
+        self.assert_goldens_of_the_area()
+        sent = self.sent()
+        self.assertEqual(sent, 1)
+        # Asked again: nothing runs, and every golden of the area is written again.
+        with open(self.golden_file(self.visible), "w") as f:
+            f.write("{}\n")
+        os.remove(self.golden_file(self.held, True))
+        self.assertEqual(self.ask("--area", AREA), 0, self.stderr + self.daemon_log())
+        self.assertEqual([(probe["id"], probe["cached"]) for probe in self.result["probes"]], [(self.held, True), (self.visible, True)])
+        self.assertEqual(self.sent(), sent)
+        self.assert_goldens_of_the_area()
+        # A probe that was changed and one that is new run; the one that is as it was does not.
+        source = b"import ProbeKit\nfunc probe_Foundation_IndexSet_shift_basic(_ r: Recorder) { r.record(\"v\", 1) }\n// changed\n"
+        self.write("conformance/probes/%s.swift" % self.visible, source)
+        added = self.probe(AREA + "/added")
+        self.assertEqual(self.ask("--area", AREA), 0, self.stderr + self.daemon_log())
+        self.assertEqual([(probe["id"], probe["cached"]) for probe in self.result["probes"]], [(added, False), (self.held, True), (self.visible, False)])
+        self.assertEqual(self.sent(), sent + 1)
+        with open(os.path.join(self.mac, "tree", "oracle", "job-ids.txt")) as f:
+            self.assertEqual(f.read().split(), [added, self.visible])
+
+    def test_an_area_that_cannot_be_asked_for_queues_nothing(self):
+        def refused(arguments, said, unsaid=()):
+            done = self.request(*arguments)
+            self.assertEqual((done.returncode, done.stdout), (2, b""), "%r: %s" % (arguments, done.stderr.decode()))
+            self.assertIn(said, done.stderr.decode())
+            for word in unsaid:
+                self.assertNotIn(word, done.stderr.decode())
+            queue = os.path.join(self.main, "oracle", "queue")
+            self.assertEqual(os.listdir(queue) if os.path.isdir(queue) else [], [])
+            self.assertIsNone(self.daemon_pid(), "a daemon was started for a request that asks for nothing")
+
+        for area in ("Foundation", AREA + "/shift_basic", "../IndexSet", "Foundation/Index Set", "Foundation/", "/IndexSet", "", "Foundation/IndexSet\n"):
+            with self.subTest(area=area):
+                refused(["--area", area], "is not an area <Module>/<Area>")
+        refused(["--area", AREA, self.other], "--area stands in place of probe ids")
+        refused(["--area", AREA, "--kind", "ping"], "--area stands in place of probe ids")
+        refused(["--area", "Foundation/Nothing"], "has no probe of the area Foundation/Nothing")
+        os.makedirs(os.path.join(self.root, "conformance", "probes", "Foundation", "Empty"))
+        self.write("conformance/probes/Foundation/Empty/notes.txt", b"")
+        refused(["--area", "Foundation/Empty"], "has no probe of the area Foundation/Empty")
+        self.write("conformance/probes/%s/shift-basic.swift" % AREA, b"")
+        refused(["--area", AREA], "'shift-basic.swift' of conformance/probes/Foundation/IndexSet is not <name>.swift")
+        os.remove(os.path.join(self.root, "conformance", "probes", AREA, "shift-basic.swift"))
+        self.write("conformance/%s/%s/kept-back.swift" % (test_daemon.HELD, AREA), b"")
+        refused(["--area", AREA], "a file of conformance/%s/Foundation/IndexSet is not <name>.swift" % test_daemon.HELD, unsaid=("kept-back", "kept_back"))
+
+    def test_an_entry_of_the_area_that_is_no_file_is_refused_by_the_job_and_makes_no_golden(self):
+        os.makedirs(os.path.join(self.root, "conformance", "probes", AREA, "directory.swift"))
+        self.assertEqual(self.ask("--area", AREA), 2, self.stderr + self.daemon_log())
+        self.assertEqual((self.result["ok"], self.result["probes"]), (False, []))
+        self.assertTrue(self.result["error"])
+        self.assertEqual(self.files(os.path.join(self.root, "conformance", "goldens"), ".json"), [])
+        self.assertEqual((self.queued(), self.sent()), ([], 0))
 
 
 if __name__ == "__main__":

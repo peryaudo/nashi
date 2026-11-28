@@ -4,8 +4,11 @@
 
 Processes the job files in <root>/oracle/queue/*.json in name order and writes
 <root>/oracle/results/<id>.json. Started on demand by harness/oracle-request;
-exits after 30 idle minutes. While the Mac is unreachable, jobs stay queued and
-harness/state/oracle-unreachable-since records when the outage began. The result of a run job that
+exits after 30 idle minutes (NASHI_ORACLE_IDLE_SECONDS, for tests), also with jobs queued when the
+Mac was out of reach or busy for that long: a request that still waits starts it again. While the Mac is unreachable, jobs stay queued and
+harness/state/oracle-unreachable-since records when the outage began; the file goes as soon as the
+Mac answers the first command of a run job, before the run that can take hours, so that
+harness/oracle-request can take the file for an outage that still lasts. The result of a run job that
 names a holdout probe is written below oracle/results/conformance/holdout/, and the result that
 every role may read only says where it is (PROMPT.md §7.4).
 
@@ -111,6 +114,14 @@ def remote_raw(script, timeout=600, stdin=None, stdout=None, timeout_fails=False
     if proc.returncode == 255:
         raise Unreachable(err.strip()[-500:])
     return proc.returncode, proc.stdout or b"", err
+
+
+def reached():
+    """The Mac answered: an outage on record is over."""
+    try:
+        os.remove(UNREACHABLE)
+    except FileNotFoundError:
+        pass
 
 
 def remote(script, timeout=600):
@@ -393,6 +404,7 @@ def on_mac(run, probes, archive_path, scratch):
     """Sends the tree, runs oracle/run.sh for the probes, and brings back what it wrote; the Mac
     keeps neither goldens nor screenshots. Returns the report and the archive brought back."""
     status, _, err = remote_raw(REMOTE_BUSY, timeout=60)
+    reached()  # before the run, which can take hours, and before a wait for an earlier one
     if status == BUSY_STATUS:
         raise Busy("an earlier run is still going on the Mac")
     if status != 0:
@@ -580,17 +592,25 @@ def write_result(job, result):
     os.rename(tmp, os.path.join(RESULTS, job["id"] + ".json"))
 
 
-def retry_seconds():
-    text = os.environ.get("NASHI_ORACLE_RETRY_SECONDS")
+def seconds_of(name, unset, most):
+    text = os.environ.get(name)
     if text is None:
-        return RETRY_SECONDS
+        return unset
     try:
         seconds = float(text)
     except ValueError:
         seconds = math.nan
-    if not (math.isfinite(seconds) and 0 < seconds <= 3600):
-        raise SystemExit("oracle-daemon: NASHI_ORACLE_RETRY_SECONDS must be a number of seconds above 0 and at most 3600, not %r" % text)
+    if not (math.isfinite(seconds) and 0 < seconds <= most):
+        raise SystemExit("oracle-daemon: %s must be a number of seconds above 0 and at most %d, not %r" % (name, most, text))
     return seconds
+
+
+def retry_seconds():
+    return seconds_of("NASHI_ORACLE_RETRY_SECONDS", RETRY_SECONDS, 3600)
+
+
+def idle_seconds():
+    return seconds_of("NASHI_ORACLE_IDLE_SECONDS", IDLE_LIMIT, 86400)
 
 
 def main():
@@ -608,6 +628,7 @@ def main():
             return 1
         return 0
     retry = retry_seconds()
+    idle_limit = idle_seconds()
     for d in (QUEUE, RESULTS, STATE):
         os.makedirs(d, exist_ok=True)
     lock = open(os.path.join(STATE, "oracle.lock"), "a+")
@@ -622,7 +643,7 @@ def main():
     while True:
         jobs = sorted(glob.glob(os.path.join(QUEUE, "*.json")))
         if not jobs:
-            if time.monotonic() - idle_since > IDLE_LIMIT:
+            if time.monotonic() - idle_since > idle_limit:
                 return 0
             time.sleep(0.5)
             continue
@@ -644,14 +665,13 @@ def main():
             if not isinstance(error, Busy) and not os.path.exists(UNREACHABLE):
                 with open(UNREACHABLE, "w") as f:
                     f.write("%d %s\n" % (time.time(), error))
-            if time.monotonic() - idle_since > IDLE_LIMIT:
+            if time.monotonic() - idle_since > idle_limit:
                 return 0
             time.sleep(retry)
             continue
         except Exception as error:  # a broken job must not block the queue
             result = {"ok": False, "error": "%s: %s" % (type(error).__name__, error)}
-        if os.path.exists(UNREACHABLE):
-            os.remove(UNREACHABLE)
+        reached()
         write_result(job, result)
         os.remove(path)
         idle_since = time.monotonic()
