@@ -5,7 +5,7 @@ It reimplements Apple's frameworks from official documentation and oracle observ
 
 ## Constraints (absolute; the section number in PROMPT.md is authoritative)
 
-- [§2.1.1] Never disassemble or decompile Apple binaries, look at private symbols or headers, or implement or call non-public APIs.
+- [§2.1.1] Never disassemble or decompile Apple binaries or look at private symbols or headers; implement a non-public API only when all that is known of it comes from the §2.1.4 sources (Apple's official OSS among them), and never call one from a probe (PROMPT_AMENDMENTS item 28).
 - [§2.1.2] Never extract API information from the SDK: even on the Mac, never open, search, or copy its headers, `.swiftinterface`, or `.tbd` files, and never run `swift symbolgraph-extract`, `swift-api-digester`, `nm`, `otool`, `strings`, or the like on the SDK or simulator runtime.
 - [§2.1.3] The only thing done to Apple software: build your own test app with Xcode's tools, run it in the simulator, record public-API values, screenshots, and compiler diagnostics.
 - [§2.1.4] Take specification facts only from developer.apple.com / WWDC materials, Apple's official OSS repositories, and oracle observation.
