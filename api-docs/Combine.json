@@ -15279,6 +15279,3867 @@
       "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
       "area": "Combine/SequenceOperators",
       "compileProbe": "Combine/SequenceOperators/compile_conformances_PrefixUntilOutput"
+    },
+    {
+      "name": "Publisher.combineLatest(_:_:)",
+      "kind": "method",
+      "declaration": "func combineLatest<P, T>(_ other: P, _ transform: @escaping (Self.Output, P.Output) -> T) -> Publishers.Map<Publishers.CombineLatest<Self, P>, T>",
+      "where": "P : Publisher, Self.Failure == P.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/combinelatest(_:_:)-1n30g",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Publisher_combine_latest_transform"
+    },
+    {
+      "name": "Publisher.combineLatest(_:)",
+      "kind": "method",
+      "declaration": "func combineLatest<P>(_ other: P) -> Publishers.CombineLatest<Self, P>",
+      "where": "P : Publisher, Self.Failure == P.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/combinelatest(_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Publisher_combine_latest"
+    },
+    {
+      "name": "Publisher.combineLatest(_:_:_:)",
+      "kind": "method",
+      "declaration": "func combineLatest<P, Q, T>(_ publisher1: P, _ publisher2: Q, _ transform: @escaping (Self.Output, P.Output, Q.Output) -> T) -> Publishers.Map<Publishers.CombineLatest3<Self, P, Q>, T>",
+      "where": "P : Publisher, Q : Publisher, Self.Failure == P.Failure, P.Failure == Q.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/combinelatest(_:_:_:)-6ekpz",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Publisher_combine_latest3_transform"
+    },
+    {
+      "name": "Publisher.combineLatest(_:_:)",
+      "kind": "method",
+      "declaration": "func combineLatest<P, Q>(_ publisher1: P, _ publisher2: Q) -> Publishers.CombineLatest3<Self, P, Q>",
+      "where": "P : Publisher, Q : Publisher, Self.Failure == P.Failure, P.Failure == Q.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/combinelatest(_:_:)-5crqg",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Publisher_combine_latest3"
+    },
+    {
+      "name": "Publisher.combineLatest(_:_:_:_:)",
+      "kind": "method",
+      "declaration": "func combineLatest<P, Q, R, T>(_ publisher1: P, _ publisher2: Q, _ publisher3: R, _ transform: @escaping (Self.Output, P.Output, Q.Output, R.Output) -> T) -> Publishers.Map<Publishers.CombineLatest4<Self, P, Q, R>, T>",
+      "where": "P : Publisher, Q : Publisher, R : Publisher, Self.Failure == P.Failure, P.Failure == Q.Failure, Q.Failure == R.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/combinelatest(_:_:_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Publisher_combine_latest4_transform"
+    },
+    {
+      "name": "Publisher.combineLatest(_:_:_:)",
+      "kind": "method",
+      "declaration": "func combineLatest<P, Q, R>(_ publisher1: P, _ publisher2: Q, _ publisher3: R) -> Publishers.CombineLatest4<Self, P, Q, R>",
+      "where": "P : Publisher, Q : Publisher, R : Publisher, Self.Failure == P.Failure, P.Failure == Q.Failure, Q.Failure == R.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/combinelatest(_:_:_:)-48buc",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Publisher_combine_latest4"
+    },
+    {
+      "name": "Publisher.merge(with:)",
+      "kind": "method",
+      "declaration": "func merge(with other: Self) -> Publishers.MergeMany<Self>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/merge(with:)-7fk3a",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Publisher_merge_same_type"
+    },
+    {
+      "name": "Publisher.merge(with:)",
+      "kind": "method",
+      "declaration": "func merge<P>(with other: P) -> Publishers.Merge<Self, P>",
+      "where": "P : Publisher, Self.Failure == P.Failure, Self.Output == P.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/merge(with:)-7qt71",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Publisher_merge"
+    },
+    {
+      "name": "Publisher.merge(with:_:)",
+      "kind": "method",
+      "declaration": "func merge<B, C>(with b: B, _ c: C) -> Publishers.Merge3<Self, B, C>",
+      "where": "B : Publisher, C : Publisher, Self.Failure == B.Failure, Self.Output == B.Output, B.Failure == C.Failure, B.Output == C.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/merge(with:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Publisher_merge3"
+    },
+    {
+      "name": "Publisher.merge(with:_:_:)",
+      "kind": "method",
+      "declaration": "func merge<B, C, D>(with b: B, _ c: C, _ d: D) -> Publishers.Merge4<Self, B, C, D>",
+      "where": "B : Publisher, C : Publisher, D : Publisher, Self.Failure == B.Failure, Self.Output == B.Output, B.Failure == C.Failure, B.Output == C.Output, C.Failure == D.Failure, C.Output == D.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/merge(with:_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Publisher_merge4"
+    },
+    {
+      "name": "Publisher.merge(with:_:_:_:)",
+      "kind": "method",
+      "declaration": "func merge<B, C, D, E>(with b: B, _ c: C, _ d: D, _ e: E) -> Publishers.Merge5<Self, B, C, D, E>",
+      "where": "B : Publisher, C : Publisher, D : Publisher, E : Publisher, Self.Failure == B.Failure, Self.Output == B.Output, B.Failure == C.Failure, B.Output == C.Output, C.Failure == D.Failure, C.Output == D.Output, D.Failure == E.Failure, D.Output == E.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/merge(with:_:_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Publisher_merge5"
+    },
+    {
+      "name": "Publisher.merge(with:_:_:_:_:)",
+      "kind": "method",
+      "declaration": "func merge<B, C, D, E, F>(with b: B, _ c: C, _ d: D, _ e: E, _ f: F) -> Publishers.Merge6<Self, B, C, D, E, F>",
+      "where": "B : Publisher, C : Publisher, D : Publisher, E : Publisher, F : Publisher, Self.Failure == B.Failure, Self.Output == B.Output, B.Failure == C.Failure, B.Output == C.Output, C.Failure == D.Failure, C.Output == D.Output, D.Failure == E.Failure, D.Output == E.Output, E.Failure == F.Failure, E.Output == F.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/merge(with:_:_:_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Publisher_merge6"
+    },
+    {
+      "name": "Publisher.merge(with:_:_:_:_:_:)",
+      "kind": "method",
+      "declaration": "func merge<B, C, D, E, F, G>(with b: B, _ c: C, _ d: D, _ e: E, _ f: F, _ g: G) -> Publishers.Merge7<Self, B, C, D, E, F, G>",
+      "where": "B : Publisher, C : Publisher, D : Publisher, E : Publisher, F : Publisher, G : Publisher, Self.Failure == B.Failure, Self.Output == B.Output, B.Failure == C.Failure, B.Output == C.Output, C.Failure == D.Failure, C.Output == D.Output, D.Failure == E.Failure, D.Output == E.Output, E.Failure == F.Failure, E.Output == F.Output, F.Failure == G.Failure, F.Output == G.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/merge(with:_:_:_:_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Publisher_merge7"
+    },
+    {
+      "name": "Publisher.merge(with:_:_:_:_:_:_:)",
+      "kind": "method",
+      "declaration": "func merge<B, C, D, E, F, G, H>(with b: B, _ c: C, _ d: D, _ e: E, _ f: F, _ g: G, _ h: H) -> Publishers.Merge8<Self, B, C, D, E, F, G, H>",
+      "where": "B : Publisher, C : Publisher, D : Publisher, E : Publisher, F : Publisher, G : Publisher, H : Publisher, Self.Failure == B.Failure, Self.Output == B.Output, B.Failure == C.Failure, B.Output == C.Output, C.Failure == D.Failure, C.Output == D.Output, D.Failure == E.Failure, D.Output == E.Output, E.Failure == F.Failure, E.Output == F.Output, F.Failure == G.Failure, F.Output == G.Output, G.Failure == H.Failure, G.Output == H.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/merge(with:_:_:_:_:_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Publisher_merge8"
+    },
+    {
+      "name": "Publisher.zip(_:)",
+      "kind": "method",
+      "declaration": "func zip<P>(_ other: P) -> Publishers.Zip<Self, P>",
+      "where": "P : Publisher, Self.Failure == P.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/zip(_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Publisher_zip"
+    },
+    {
+      "name": "Publisher.zip(_:_:)",
+      "kind": "method",
+      "declaration": "func zip<P, T>(_ other: P, _ transform: @escaping (Self.Output, P.Output) -> T) -> Publishers.Map<Publishers.Zip<Self, P>, T>",
+      "where": "P : Publisher, Self.Failure == P.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/zip(_:_:)-4xn21",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Publisher_zip_transform"
+    },
+    {
+      "name": "Publisher.zip(_:_:)",
+      "kind": "method",
+      "declaration": "func zip<P, Q>(_ publisher1: P, _ publisher2: Q) -> Publishers.Zip3<Self, P, Q>",
+      "where": "P : Publisher, Q : Publisher, Self.Failure == P.Failure, P.Failure == Q.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/zip(_:_:)-8d7k7",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Publisher_zip3"
+    },
+    {
+      "name": "Publisher.zip(_:_:_:)",
+      "kind": "method",
+      "declaration": "func zip<P, Q, T>(_ publisher1: P, _ publisher2: Q, _ transform: @escaping (Self.Output, P.Output, Q.Output) -> T) -> Publishers.Map<Publishers.Zip3<Self, P, Q>, T>",
+      "where": "P : Publisher, Q : Publisher, Self.Failure == P.Failure, P.Failure == Q.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/zip(_:_:_:)-9yqi1",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Publisher_zip3_transform"
+    },
+    {
+      "name": "Publisher.zip(_:_:_:)",
+      "kind": "method",
+      "declaration": "func zip<P, Q, R>(_ publisher1: P, _ publisher2: Q, _ publisher3: R) -> Publishers.Zip4<Self, P, Q, R>",
+      "where": "P : Publisher, Q : Publisher, R : Publisher, Self.Failure == P.Failure, P.Failure == Q.Failure, Q.Failure == R.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/zip(_:_:_:)-16rcy",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Publisher_zip4"
+    },
+    {
+      "name": "Publisher.zip(_:_:_:_:)",
+      "kind": "method",
+      "declaration": "func zip<P, Q, R, T>(_ publisher1: P, _ publisher2: Q, _ publisher3: R, _ transform: @escaping (Self.Output, P.Output, Q.Output, R.Output) -> T) -> Publishers.Map<Publishers.Zip4<Self, P, Q, R>, T>",
+      "where": "P : Publisher, Q : Publisher, R : Publisher, Self.Failure == P.Failure, P.Failure == Q.Failure, Q.Failure == R.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/zip(_:_:_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Publisher_zip4_transform"
+    },
+    {
+      "name": "Publishers.CombineLatest",
+      "kind": "struct",
+      "declaration": "struct CombineLatest<A, B> where A : Publisher, B : Publisher, A.Failure == B.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/combinelatest",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_type_CombineLatest"
+    },
+    {
+      "name": "Publishers.CombineLatest:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.CombineLatest : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/combinelatest",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_CombineLatest"
+    },
+    {
+      "name": "Publishers.CombineLatest:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Publishers.CombineLatest : Equatable",
+      "where": "A : Equatable, B : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/combinelatest",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_CombineLatest"
+    },
+    {
+      "name": "Publishers.CombineLatest.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = (A.Output, B.Output)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/combinelatest/output",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_CombineLatest"
+    },
+    {
+      "name": "Publishers.CombineLatest.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = A.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/combinelatest/failure",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_CombineLatest"
+    },
+    {
+      "name": "Publishers.CombineLatest.init(_:_:)",
+      "kind": "init",
+      "declaration": "init(_ a: A, _ b: B)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/combinelatest/init(_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_CombineLatest_init"
+    },
+    {
+      "name": "Publishers.CombineLatest.a",
+      "kind": "property",
+      "declaration": "let a: A",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/combinelatest/a",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_CombineLatest_a"
+    },
+    {
+      "name": "Publishers.CombineLatest.b",
+      "kind": "property",
+      "declaration": "let b: B",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/combinelatest/b",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_CombineLatest_b"
+    },
+    {
+      "name": "Publishers.CombineLatest.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Publishers.CombineLatest<A, B>, rhs: Publishers.CombineLatest<A, B>) -> Bool",
+      "where": "A : Equatable, B : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/combinelatest/==(_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_CombineLatest_equal"
+    },
+    {
+      "name": "Publishers.CombineLatest.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, B.Failure == S.Failure, S.Input == (A.Output, B.Output)",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_CombineLatest"
+    },
+    {
+      "name": "Publishers.CombineLatest3",
+      "kind": "struct",
+      "declaration": "struct CombineLatest3<A, B, C> where A : Publisher, B : Publisher, C : Publisher, A.Failure == B.Failure, B.Failure == C.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/combinelatest3",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_type_CombineLatest3"
+    },
+    {
+      "name": "Publishers.CombineLatest3:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.CombineLatest3 : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/combinelatest3",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_CombineLatest3"
+    },
+    {
+      "name": "Publishers.CombineLatest3:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Publishers.CombineLatest3 : Equatable",
+      "where": "A : Equatable, B : Equatable, C : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/combinelatest3",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_CombineLatest3"
+    },
+    {
+      "name": "Publishers.CombineLatest3.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = (A.Output, B.Output, C.Output)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/combinelatest3/output",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_CombineLatest3"
+    },
+    {
+      "name": "Publishers.CombineLatest3.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = A.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/combinelatest3/failure",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_CombineLatest3"
+    },
+    {
+      "name": "Publishers.CombineLatest3.init(_:_:_:)",
+      "kind": "init",
+      "declaration": "init(_ a: A, _ b: B, _ c: C)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/combinelatest3/init(_:_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_CombineLatest3_init"
+    },
+    {
+      "name": "Publishers.CombineLatest3.a",
+      "kind": "property",
+      "declaration": "let a: A",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/combinelatest3/a",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_CombineLatest3_a"
+    },
+    {
+      "name": "Publishers.CombineLatest3.b",
+      "kind": "property",
+      "declaration": "let b: B",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/combinelatest3/b",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_CombineLatest3_b"
+    },
+    {
+      "name": "Publishers.CombineLatest3.c",
+      "kind": "property",
+      "declaration": "let c: C",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/combinelatest3/c",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_CombineLatest3_c"
+    },
+    {
+      "name": "Publishers.CombineLatest3.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Publishers.CombineLatest3<A, B, C>, rhs: Publishers.CombineLatest3<A, B, C>) -> Bool",
+      "where": "A : Equatable, B : Equatable, C : Equatable",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_CombineLatest3_equal"
+    },
+    {
+      "name": "Publishers.CombineLatest3.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, C.Failure == S.Failure, S.Input == (A.Output, B.Output, C.Output)",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_CombineLatest3"
+    },
+    {
+      "name": "Publishers.CombineLatest4",
+      "kind": "struct",
+      "declaration": "struct CombineLatest4<A, B, C, D> where A : Publisher, B : Publisher, C : Publisher, D : Publisher, A.Failure == B.Failure, B.Failure == C.Failure, C.Failure == D.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/combinelatest4",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_type_CombineLatest4"
+    },
+    {
+      "name": "Publishers.CombineLatest4:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.CombineLatest4 : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/combinelatest4",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_CombineLatest4"
+    },
+    {
+      "name": "Publishers.CombineLatest4:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Publishers.CombineLatest4 : Equatable",
+      "where": "A : Equatable, B : Equatable, C : Equatable, D : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/combinelatest4",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_CombineLatest4"
+    },
+    {
+      "name": "Publishers.CombineLatest4.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = (A.Output, B.Output, C.Output, D.Output)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/combinelatest4/output",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_CombineLatest4"
+    },
+    {
+      "name": "Publishers.CombineLatest4.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = A.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/combinelatest4/failure",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_CombineLatest4"
+    },
+    {
+      "name": "Publishers.CombineLatest4.init(_:_:_:_:)",
+      "kind": "init",
+      "declaration": "init(_ a: A, _ b: B, _ c: C, _ d: D)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/combinelatest4/init(_:_:_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_CombineLatest4_init"
+    },
+    {
+      "name": "Publishers.CombineLatest4.a",
+      "kind": "property",
+      "declaration": "let a: A",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/combinelatest4/a",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_CombineLatest4_a"
+    },
+    {
+      "name": "Publishers.CombineLatest4.b",
+      "kind": "property",
+      "declaration": "let b: B",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/combinelatest4/b",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_CombineLatest4_b"
+    },
+    {
+      "name": "Publishers.CombineLatest4.c",
+      "kind": "property",
+      "declaration": "let c: C",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/combinelatest4/c",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_CombineLatest4_c"
+    },
+    {
+      "name": "Publishers.CombineLatest4.d",
+      "kind": "property",
+      "declaration": "let d: D",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/combinelatest4/d",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_CombineLatest4_d"
+    },
+    {
+      "name": "Publishers.CombineLatest4.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Publishers.CombineLatest4<A, B, C, D>, rhs: Publishers.CombineLatest4<A, B, C, D>) -> Bool",
+      "where": "A : Equatable, B : Equatable, C : Equatable, D : Equatable",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_CombineLatest4_equal"
+    },
+    {
+      "name": "Publishers.CombineLatest4.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, D.Failure == S.Failure, S.Input == (A.Output, B.Output, C.Output, D.Output)",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_CombineLatest4"
+    },
+    {
+      "name": "Publishers.Merge",
+      "kind": "struct",
+      "declaration": "struct Merge<A, B> where A : Publisher, B : Publisher, A.Failure == B.Failure, A.Output == B.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_type_Merge"
+    },
+    {
+      "name": "Publishers.Merge:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Merge : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge"
+    },
+    {
+      "name": "Publishers.Merge:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Merge : Equatable",
+      "where": "A : Equatable, B : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge"
+    },
+    {
+      "name": "Publishers.Merge.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = A.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge/output",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge"
+    },
+    {
+      "name": "Publishers.Merge.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = A.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge/failure",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge"
+    },
+    {
+      "name": "Publishers.Merge.init(_:_:)",
+      "kind": "init",
+      "declaration": "init(_ a: A, _ b: B)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge/init(_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge_init"
+    },
+    {
+      "name": "Publishers.Merge.a",
+      "kind": "property",
+      "declaration": "let a: A",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge/a",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge_a"
+    },
+    {
+      "name": "Publishers.Merge.b",
+      "kind": "property",
+      "declaration": "let b: B",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge/b",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge_b"
+    },
+    {
+      "name": "Publishers.Merge.merge(with:)",
+      "kind": "method",
+      "declaration": "func merge<P>(with other: P) -> Publishers.Merge3<A, B, P>",
+      "where": "P : Publisher, B.Failure == P.Failure, B.Output == P.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge/merge(with:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge_merge_with_1"
+    },
+    {
+      "name": "Publishers.Merge.merge(with:_:)",
+      "kind": "method",
+      "declaration": "func merge<Z, Y>(with z: Z, _ y: Y) -> Publishers.Merge4<A, B, Z, Y>",
+      "where": "Z : Publisher, Y : Publisher, B.Failure == Z.Failure, B.Output == Z.Output, Z.Failure == Y.Failure, Z.Output == Y.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge/merge(with:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge_merge_with_2"
+    },
+    {
+      "name": "Publishers.Merge.merge(with:_:_:)",
+      "kind": "method",
+      "declaration": "func merge<Z, Y, X>(with z: Z, _ y: Y, _ x: X) -> Publishers.Merge5<A, B, Z, Y, X>",
+      "where": "Z : Publisher, Y : Publisher, X : Publisher, B.Failure == Z.Failure, B.Output == Z.Output, Z.Failure == Y.Failure, Z.Output == Y.Output, Y.Failure == X.Failure, Y.Output == X.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge/merge(with:_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge_merge_with_3"
+    },
+    {
+      "name": "Publishers.Merge.merge(with:_:_:_:)",
+      "kind": "method",
+      "declaration": "func merge<Z, Y, X, W>(with z: Z, _ y: Y, _ x: X, _ w: W) -> Publishers.Merge6<A, B, Z, Y, X, W>",
+      "where": "Z : Publisher, Y : Publisher, X : Publisher, W : Publisher, B.Failure == Z.Failure, B.Output == Z.Output, Z.Failure == Y.Failure, Z.Output == Y.Output, Y.Failure == X.Failure, Y.Output == X.Output, X.Failure == W.Failure, X.Output == W.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge/merge(with:_:_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge_merge_with_4"
+    },
+    {
+      "name": "Publishers.Merge.merge(with:_:_:_:_:)",
+      "kind": "method",
+      "declaration": "func merge<Z, Y, X, W, V>(with z: Z, _ y: Y, _ x: X, _ w: W, _ v: V) -> Publishers.Merge7<A, B, Z, Y, X, W, V>",
+      "where": "Z : Publisher, Y : Publisher, X : Publisher, W : Publisher, V : Publisher, B.Failure == Z.Failure, B.Output == Z.Output, Z.Failure == Y.Failure, Z.Output == Y.Output, Y.Failure == X.Failure, Y.Output == X.Output, X.Failure == W.Failure, X.Output == W.Output, W.Failure == V.Failure, W.Output == V.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge/merge(with:_:_:_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge_merge_with_5"
+    },
+    {
+      "name": "Publishers.Merge.merge(with:_:_:_:_:_:)",
+      "kind": "method",
+      "declaration": "func merge<Z, Y, X, W, V, U>(with z: Z, _ y: Y, _ x: X, _ w: W, _ v: V, _ u: U) -> Publishers.Merge8<A, B, Z, Y, X, W, V, U>",
+      "where": "Z : Publisher, Y : Publisher, X : Publisher, W : Publisher, V : Publisher, U : Publisher, B.Failure == Z.Failure, B.Output == Z.Output, Z.Failure == Y.Failure, Z.Output == Y.Output, Y.Failure == X.Failure, Y.Output == X.Output, X.Failure == W.Failure, X.Output == W.Output, W.Failure == V.Failure, W.Output == V.Output, V.Failure == U.Failure, V.Output == U.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge/merge(with:_:_:_:_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge_merge_with_6"
+    },
+    {
+      "name": "Publishers.Merge.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Publishers.Merge<A, B>, rhs: Publishers.Merge<A, B>) -> Bool",
+      "where": "A : Equatable, B : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge/==(_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge_equal"
+    },
+    {
+      "name": "Publishers.Merge.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, B.Failure == S.Failure, B.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge"
+    },
+    {
+      "name": "Publishers.Merge3",
+      "kind": "struct",
+      "declaration": "struct Merge3<A, B, C> where A : Publisher, B : Publisher, C : Publisher, A.Failure == B.Failure, A.Output == B.Output, B.Failure == C.Failure, B.Output == C.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge3",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_type_Merge3"
+    },
+    {
+      "name": "Publishers.Merge3:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Merge3 : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge3",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge3"
+    },
+    {
+      "name": "Publishers.Merge3:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Merge3 : Equatable",
+      "where": "A : Equatable, B : Equatable, C : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge3",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge3"
+    },
+    {
+      "name": "Publishers.Merge3.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = A.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge3/output",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge3"
+    },
+    {
+      "name": "Publishers.Merge3.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = A.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge3/failure",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge3"
+    },
+    {
+      "name": "Publishers.Merge3.init(_:_:_:)",
+      "kind": "init",
+      "declaration": "init(_ a: A, _ b: B, _ c: C)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge3/init(_:_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge3_init"
+    },
+    {
+      "name": "Publishers.Merge3.a",
+      "kind": "property",
+      "declaration": "let a: A",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge3/a",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge3_a"
+    },
+    {
+      "name": "Publishers.Merge3.b",
+      "kind": "property",
+      "declaration": "let b: B",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge3/b",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge3_b"
+    },
+    {
+      "name": "Publishers.Merge3.c",
+      "kind": "property",
+      "declaration": "let c: C",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge3/c",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge3_c"
+    },
+    {
+      "name": "Publishers.Merge3.merge(with:)",
+      "kind": "method",
+      "declaration": "func merge<P>(with other: P) -> Publishers.Merge4<A, B, C, P>",
+      "where": "P : Publisher, C.Failure == P.Failure, C.Output == P.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge3/merge(with:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge3_merge_with_1"
+    },
+    {
+      "name": "Publishers.Merge3.merge(with:_:)",
+      "kind": "method",
+      "declaration": "func merge<Z, Y>(with z: Z, _ y: Y) -> Publishers.Merge5<A, B, C, Z, Y>",
+      "where": "Z : Publisher, Y : Publisher, C.Failure == Z.Failure, C.Output == Z.Output, Z.Failure == Y.Failure, Z.Output == Y.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge3/merge(with:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge3_merge_with_2"
+    },
+    {
+      "name": "Publishers.Merge3.merge(with:_:_:)",
+      "kind": "method",
+      "declaration": "func merge<Z, Y, X>(with z: Z, _ y: Y, _ x: X) -> Publishers.Merge6<A, B, C, Z, Y, X>",
+      "where": "Z : Publisher, Y : Publisher, X : Publisher, C.Failure == Z.Failure, C.Output == Z.Output, Z.Failure == Y.Failure, Z.Output == Y.Output, Y.Failure == X.Failure, Y.Output == X.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge3/merge(with:_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge3_merge_with_3"
+    },
+    {
+      "name": "Publishers.Merge3.merge(with:_:_:_:)",
+      "kind": "method",
+      "declaration": "func merge<Z, Y, X, W>(with z: Z, _ y: Y, _ x: X, _ w: W) -> Publishers.Merge7<A, B, C, Z, Y, X, W>",
+      "where": "Z : Publisher, Y : Publisher, X : Publisher, W : Publisher, C.Failure == Z.Failure, C.Output == Z.Output, Z.Failure == Y.Failure, Z.Output == Y.Output, Y.Failure == X.Failure, Y.Output == X.Output, X.Failure == W.Failure, X.Output == W.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge3/merge(with:_:_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge3_merge_with_4"
+    },
+    {
+      "name": "Publishers.Merge3.merge(with:_:_:_:_:)",
+      "kind": "method",
+      "declaration": "func merge<Z, Y, X, W, V>(with z: Z, _ y: Y, _ x: X, _ w: W, _ v: V) -> Publishers.Merge8<A, B, C, Z, Y, X, W, V>",
+      "where": "Z : Publisher, Y : Publisher, X : Publisher, W : Publisher, V : Publisher, C.Failure == Z.Failure, C.Output == Z.Output, Z.Failure == Y.Failure, Z.Output == Y.Output, Y.Failure == X.Failure, Y.Output == X.Output, X.Failure == W.Failure, X.Output == W.Output, W.Failure == V.Failure, W.Output == V.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge3/merge(with:_:_:_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge3_merge_with_5"
+    },
+    {
+      "name": "Publishers.Merge3.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Publishers.Merge3<A, B, C>, rhs: Publishers.Merge3<A, B, C>) -> Bool",
+      "where": "A : Equatable, B : Equatable, C : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge3/==(_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge3_equal"
+    },
+    {
+      "name": "Publishers.Merge3.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, C.Failure == S.Failure, C.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge3"
+    },
+    {
+      "name": "Publishers.Merge4",
+      "kind": "struct",
+      "declaration": "struct Merge4<A, B, C, D> where A : Publisher, B : Publisher, C : Publisher, D : Publisher, A.Failure == B.Failure, A.Output == B.Output, B.Failure == C.Failure, B.Output == C.Output, C.Failure == D.Failure, C.Output == D.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge4",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_type_Merge4"
+    },
+    {
+      "name": "Publishers.Merge4:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Merge4 : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge4",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge4"
+    },
+    {
+      "name": "Publishers.Merge4:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Merge4 : Equatable",
+      "where": "A : Equatable, B : Equatable, C : Equatable, D : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge4",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge4"
+    },
+    {
+      "name": "Publishers.Merge4.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = A.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge4/output",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge4"
+    },
+    {
+      "name": "Publishers.Merge4.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = A.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge4/failure",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge4"
+    },
+    {
+      "name": "Publishers.Merge4.init(_:_:_:_:)",
+      "kind": "init",
+      "declaration": "init(_ a: A, _ b: B, _ c: C, _ d: D)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge4/init(_:_:_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge4_init"
+    },
+    {
+      "name": "Publishers.Merge4.a",
+      "kind": "property",
+      "declaration": "let a: A",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge4/a",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge4_a"
+    },
+    {
+      "name": "Publishers.Merge4.b",
+      "kind": "property",
+      "declaration": "let b: B",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge4/b",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge4_b"
+    },
+    {
+      "name": "Publishers.Merge4.c",
+      "kind": "property",
+      "declaration": "let c: C",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge4/c",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge4_c"
+    },
+    {
+      "name": "Publishers.Merge4.d",
+      "kind": "property",
+      "declaration": "let d: D",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge4/d",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge4_d"
+    },
+    {
+      "name": "Publishers.Merge4.merge(with:)",
+      "kind": "method",
+      "declaration": "func merge<P>(with other: P) -> Publishers.Merge5<A, B, C, D, P>",
+      "where": "P : Publisher, D.Failure == P.Failure, D.Output == P.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge4/merge(with:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge4_merge_with_1"
+    },
+    {
+      "name": "Publishers.Merge4.merge(with:_:)",
+      "kind": "method",
+      "declaration": "func merge<Z, Y>(with z: Z, _ y: Y) -> Publishers.Merge6<A, B, C, D, Z, Y>",
+      "where": "Z : Publisher, Y : Publisher, D.Failure == Z.Failure, D.Output == Z.Output, Z.Failure == Y.Failure, Z.Output == Y.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge4/merge(with:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge4_merge_with_2"
+    },
+    {
+      "name": "Publishers.Merge4.merge(with:_:_:)",
+      "kind": "method",
+      "declaration": "func merge<Z, Y, X>(with z: Z, _ y: Y, _ x: X) -> Publishers.Merge7<A, B, C, D, Z, Y, X>",
+      "where": "Z : Publisher, Y : Publisher, X : Publisher, D.Failure == Z.Failure, D.Output == Z.Output, Z.Failure == Y.Failure, Z.Output == Y.Output, Y.Failure == X.Failure, Y.Output == X.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge4/merge(with:_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge4_merge_with_3"
+    },
+    {
+      "name": "Publishers.Merge4.merge(with:_:_:_:)",
+      "kind": "method",
+      "declaration": "func merge<Z, Y, X, W>(with z: Z, _ y: Y, _ x: X, _ w: W) -> Publishers.Merge8<A, B, C, D, Z, Y, X, W>",
+      "where": "Z : Publisher, Y : Publisher, X : Publisher, W : Publisher, D.Failure == Z.Failure, D.Output == Z.Output, Z.Failure == Y.Failure, Z.Output == Y.Output, Y.Failure == X.Failure, Y.Output == X.Output, X.Failure == W.Failure, X.Output == W.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge4/merge(with:_:_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge4_merge_with_4"
+    },
+    {
+      "name": "Publishers.Merge4.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Publishers.Merge4<A, B, C, D>, rhs: Publishers.Merge4<A, B, C, D>) -> Bool",
+      "where": "A : Equatable, B : Equatable, C : Equatable, D : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge4/==(_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge4_equal"
+    },
+    {
+      "name": "Publishers.Merge4.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, D.Failure == S.Failure, D.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge4"
+    },
+    {
+      "name": "Publishers.Merge5",
+      "kind": "struct",
+      "declaration": "struct Merge5<A, B, C, D, E> where A : Publisher, B : Publisher, C : Publisher, D : Publisher, E : Publisher, A.Failure == B.Failure, A.Output == B.Output, B.Failure == C.Failure, B.Output == C.Output, C.Failure == D.Failure, C.Output == D.Output, D.Failure == E.Failure, D.Output == E.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge5",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_type_Merge5"
+    },
+    {
+      "name": "Publishers.Merge5:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Merge5 : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge5",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge5"
+    },
+    {
+      "name": "Publishers.Merge5:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Merge5 : Equatable",
+      "where": "A : Equatable, B : Equatable, C : Equatable, D : Equatable, E : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge5",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge5"
+    },
+    {
+      "name": "Publishers.Merge5.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = A.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge5/output",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge5"
+    },
+    {
+      "name": "Publishers.Merge5.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = A.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge5/failure",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge5"
+    },
+    {
+      "name": "Publishers.Merge5.init(_:_:_:_:_:)",
+      "kind": "init",
+      "declaration": "init(_ a: A, _ b: B, _ c: C, _ d: D, _ e: E)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge5/init(_:_:_:_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge5_init"
+    },
+    {
+      "name": "Publishers.Merge5.a",
+      "kind": "property",
+      "declaration": "let a: A",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge5/a",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge5_a"
+    },
+    {
+      "name": "Publishers.Merge5.b",
+      "kind": "property",
+      "declaration": "let b: B",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge5/b",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge5_b"
+    },
+    {
+      "name": "Publishers.Merge5.c",
+      "kind": "property",
+      "declaration": "let c: C",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge5/c",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge5_c"
+    },
+    {
+      "name": "Publishers.Merge5.d",
+      "kind": "property",
+      "declaration": "let d: D",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge5/d",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge5_d"
+    },
+    {
+      "name": "Publishers.Merge5.e",
+      "kind": "property",
+      "declaration": "let e: E",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge5/e",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge5_e"
+    },
+    {
+      "name": "Publishers.Merge5.merge(with:)",
+      "kind": "method",
+      "declaration": "func merge<P>(with other: P) -> Publishers.Merge6<A, B, C, D, E, P>",
+      "where": "P : Publisher, E.Failure == P.Failure, E.Output == P.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge5/merge(with:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge5_merge_with_1"
+    },
+    {
+      "name": "Publishers.Merge5.merge(with:_:)",
+      "kind": "method",
+      "declaration": "func merge<Z, Y>(with z: Z, _ y: Y) -> Publishers.Merge7<A, B, C, D, E, Z, Y>",
+      "where": "Z : Publisher, Y : Publisher, E.Failure == Z.Failure, E.Output == Z.Output, Z.Failure == Y.Failure, Z.Output == Y.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge5/merge(with:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge5_merge_with_2"
+    },
+    {
+      "name": "Publishers.Merge5.merge(with:_:_:)",
+      "kind": "method",
+      "declaration": "func merge<Z, Y, X>(with z: Z, _ y: Y, _ x: X) -> Publishers.Merge8<A, B, C, D, E, Z, Y, X>",
+      "where": "Z : Publisher, Y : Publisher, X : Publisher, E.Failure == Z.Failure, E.Output == Z.Output, Z.Failure == Y.Failure, Z.Output == Y.Output, Y.Failure == X.Failure, Y.Output == X.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge5/merge(with:_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge5_merge_with_3"
+    },
+    {
+      "name": "Publishers.Merge5.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Publishers.Merge5<A, B, C, D, E>, rhs: Publishers.Merge5<A, B, C, D, E>) -> Bool",
+      "where": "A : Equatable, B : Equatable, C : Equatable, D : Equatable, E : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge5/==(_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge5_equal"
+    },
+    {
+      "name": "Publishers.Merge5.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, E.Failure == S.Failure, E.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge5"
+    },
+    {
+      "name": "Publishers.Merge6",
+      "kind": "struct",
+      "declaration": "struct Merge6<A, B, C, D, E, F> where A : Publisher, B : Publisher, C : Publisher, D : Publisher, E : Publisher, F : Publisher, A.Failure == B.Failure, A.Output == B.Output, B.Failure == C.Failure, B.Output == C.Output, C.Failure == D.Failure, C.Output == D.Output, D.Failure == E.Failure, D.Output == E.Output, E.Failure == F.Failure, E.Output == F.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge6",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_type_Merge6"
+    },
+    {
+      "name": "Publishers.Merge6:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Merge6 : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge6",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge6"
+    },
+    {
+      "name": "Publishers.Merge6:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Merge6 : Equatable",
+      "where": "A : Equatable, B : Equatable, C : Equatable, D : Equatable, E : Equatable, F : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge6",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge6"
+    },
+    {
+      "name": "Publishers.Merge6.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = A.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge6/output",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge6"
+    },
+    {
+      "name": "Publishers.Merge6.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = A.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge6/failure",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge6"
+    },
+    {
+      "name": "Publishers.Merge6.init(_:_:_:_:_:_:)",
+      "kind": "init",
+      "declaration": "init(_ a: A, _ b: B, _ c: C, _ d: D, _ e: E, _ f: F)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge6/init(_:_:_:_:_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge6_init"
+    },
+    {
+      "name": "Publishers.Merge6.a",
+      "kind": "property",
+      "declaration": "let a: A",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge6/a",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge6_a"
+    },
+    {
+      "name": "Publishers.Merge6.b",
+      "kind": "property",
+      "declaration": "let b: B",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge6/b",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge6_b"
+    },
+    {
+      "name": "Publishers.Merge6.c",
+      "kind": "property",
+      "declaration": "let c: C",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge6/c",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge6_c"
+    },
+    {
+      "name": "Publishers.Merge6.d",
+      "kind": "property",
+      "declaration": "let d: D",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge6/d",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge6_d"
+    },
+    {
+      "name": "Publishers.Merge6.e",
+      "kind": "property",
+      "declaration": "let e: E",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge6/e",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge6_e"
+    },
+    {
+      "name": "Publishers.Merge6.f",
+      "kind": "property",
+      "declaration": "let f: F",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge6/f",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge6_f"
+    },
+    {
+      "name": "Publishers.Merge6.merge(with:)",
+      "kind": "method",
+      "declaration": "func merge<P>(with other: P) -> Publishers.Merge7<A, B, C, D, E, F, P>",
+      "where": "P : Publisher, F.Failure == P.Failure, F.Output == P.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge6/merge(with:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge6_merge_with_1"
+    },
+    {
+      "name": "Publishers.Merge6.merge(with:_:)",
+      "kind": "method",
+      "declaration": "func merge<Z, Y>(with z: Z, _ y: Y) -> Publishers.Merge8<A, B, C, D, E, F, Z, Y>",
+      "where": "Z : Publisher, Y : Publisher, F.Failure == Z.Failure, F.Output == Z.Output, Z.Failure == Y.Failure, Z.Output == Y.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge6/merge(with:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge6_merge_with_2"
+    },
+    {
+      "name": "Publishers.Merge6.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Publishers.Merge6<A, B, C, D, E, F>, rhs: Publishers.Merge6<A, B, C, D, E, F>) -> Bool",
+      "where": "A : Equatable, B : Equatable, C : Equatable, D : Equatable, E : Equatable, F : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge6/==(_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge6_equal"
+    },
+    {
+      "name": "Publishers.Merge6.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, F.Failure == S.Failure, F.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge6"
+    },
+    {
+      "name": "Publishers.Merge7",
+      "kind": "struct",
+      "declaration": "struct Merge7<A, B, C, D, E, F, G> where A : Publisher, B : Publisher, C : Publisher, D : Publisher, E : Publisher, F : Publisher, G : Publisher, A.Failure == B.Failure, A.Output == B.Output, B.Failure == C.Failure, B.Output == C.Output, C.Failure == D.Failure, C.Output == D.Output, D.Failure == E.Failure, D.Output == E.Output, E.Failure == F.Failure, E.Output == F.Output, F.Failure == G.Failure, F.Output == G.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge7",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_type_Merge7"
+    },
+    {
+      "name": "Publishers.Merge7:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Merge7 : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge7",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge7"
+    },
+    {
+      "name": "Publishers.Merge7:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Merge7 : Equatable",
+      "where": "A : Equatable, B : Equatable, C : Equatable, D : Equatable, E : Equatable, F : Equatable, G : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge7",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge7"
+    },
+    {
+      "name": "Publishers.Merge7.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = A.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge7/output",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge7"
+    },
+    {
+      "name": "Publishers.Merge7.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = A.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge7/failure",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge7"
+    },
+    {
+      "name": "Publishers.Merge7.init(_:_:_:_:_:_:_:)",
+      "kind": "init",
+      "declaration": "init(_ a: A, _ b: B, _ c: C, _ d: D, _ e: E, _ f: F, _ g: G)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge7/init(_:_:_:_:_:_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge7_init"
+    },
+    {
+      "name": "Publishers.Merge7.a",
+      "kind": "property",
+      "declaration": "let a: A",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge7/a",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge7_a"
+    },
+    {
+      "name": "Publishers.Merge7.b",
+      "kind": "property",
+      "declaration": "let b: B",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge7/b",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge7_b"
+    },
+    {
+      "name": "Publishers.Merge7.c",
+      "kind": "property",
+      "declaration": "let c: C",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge7/c",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge7_c"
+    },
+    {
+      "name": "Publishers.Merge7.d",
+      "kind": "property",
+      "declaration": "let d: D",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge7/d",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge7_d"
+    },
+    {
+      "name": "Publishers.Merge7.e",
+      "kind": "property",
+      "declaration": "let e: E",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge7/e",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge7_e"
+    },
+    {
+      "name": "Publishers.Merge7.f",
+      "kind": "property",
+      "declaration": "let f: F",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge7/f",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge7_f"
+    },
+    {
+      "name": "Publishers.Merge7.g",
+      "kind": "property",
+      "declaration": "let g: G",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge7/g",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge7_g"
+    },
+    {
+      "name": "Publishers.Merge7.merge(with:)",
+      "kind": "method",
+      "declaration": "func merge<P>(with other: P) -> Publishers.Merge8<A, B, C, D, E, F, G, P>",
+      "where": "P : Publisher, G.Failure == P.Failure, G.Output == P.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge7/merge(with:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge7_merge_with_1"
+    },
+    {
+      "name": "Publishers.Merge7.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Publishers.Merge7<A, B, C, D, E, F, G>, rhs: Publishers.Merge7<A, B, C, D, E, F, G>) -> Bool",
+      "where": "A : Equatable, B : Equatable, C : Equatable, D : Equatable, E : Equatable, F : Equatable, G : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge7/==(_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge7_equal"
+    },
+    {
+      "name": "Publishers.Merge7.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, G.Failure == S.Failure, G.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge7"
+    },
+    {
+      "name": "Publishers.Merge8",
+      "kind": "struct",
+      "declaration": "struct Merge8<A, B, C, D, E, F, G, H> where A : Publisher, B : Publisher, C : Publisher, D : Publisher, E : Publisher, F : Publisher, G : Publisher, H : Publisher, A.Failure == B.Failure, A.Output == B.Output, B.Failure == C.Failure, B.Output == C.Output, C.Failure == D.Failure, C.Output == D.Output, D.Failure == E.Failure, D.Output == E.Output, E.Failure == F.Failure, E.Output == F.Output, F.Failure == G.Failure, F.Output == G.Output, G.Failure == H.Failure, G.Output == H.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge8",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_type_Merge8"
+    },
+    {
+      "name": "Publishers.Merge8:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Merge8 : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge8",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge8"
+    },
+    {
+      "name": "Publishers.Merge8:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Merge8 : Equatable",
+      "where": "A : Equatable, B : Equatable, C : Equatable, D : Equatable, E : Equatable, F : Equatable, G : Equatable, H : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge8",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge8"
+    },
+    {
+      "name": "Publishers.Merge8.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = A.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge8/output",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge8"
+    },
+    {
+      "name": "Publishers.Merge8.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = A.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge8/failure",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge8"
+    },
+    {
+      "name": "Publishers.Merge8.init(_:_:_:_:_:_:_:_:)",
+      "kind": "init",
+      "declaration": "init(_ a: A, _ b: B, _ c: C, _ d: D, _ e: E, _ f: F, _ g: G, _ h: H)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge8/init(_:_:_:_:_:_:_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge8_init"
+    },
+    {
+      "name": "Publishers.Merge8.a",
+      "kind": "property",
+      "declaration": "let a: A",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge8/a",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge8_a"
+    },
+    {
+      "name": "Publishers.Merge8.b",
+      "kind": "property",
+      "declaration": "let b: B",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge8/b",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge8_b"
+    },
+    {
+      "name": "Publishers.Merge8.c",
+      "kind": "property",
+      "declaration": "let c: C",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge8/c",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge8_c"
+    },
+    {
+      "name": "Publishers.Merge8.d",
+      "kind": "property",
+      "declaration": "let d: D",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge8/d",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge8_d"
+    },
+    {
+      "name": "Publishers.Merge8.e",
+      "kind": "property",
+      "declaration": "let e: E",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge8/e",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge8_e"
+    },
+    {
+      "name": "Publishers.Merge8.f",
+      "kind": "property",
+      "declaration": "let f: F",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge8/f",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge8_f"
+    },
+    {
+      "name": "Publishers.Merge8.g",
+      "kind": "property",
+      "declaration": "let g: G",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge8/g",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge8_g"
+    },
+    {
+      "name": "Publishers.Merge8.h",
+      "kind": "property",
+      "declaration": "let h: H",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge8/h",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge8_h"
+    },
+    {
+      "name": "Publishers.Merge8.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Publishers.Merge8<A, B, C, D, E, F, G, H>, rhs: Publishers.Merge8<A, B, C, D, E, F, G, H>) -> Bool",
+      "where": "A : Equatable, B : Equatable, C : Equatable, D : Equatable, E : Equatable, F : Equatable, G : Equatable, H : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/merge8/==(_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Merge8_equal"
+    },
+    {
+      "name": "Publishers.Merge8.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, H.Failure == S.Failure, H.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Merge8"
+    },
+    {
+      "name": "Publishers.MergeMany",
+      "kind": "struct",
+      "declaration": "struct MergeMany<Upstream> where Upstream : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mergemany",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_type_MergeMany"
+    },
+    {
+      "name": "Publishers.MergeMany:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.MergeMany : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mergemany",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_MergeMany"
+    },
+    {
+      "name": "Publishers.MergeMany:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Publishers.MergeMany : Equatable",
+      "where": "Upstream : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mergemany",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_MergeMany"
+    },
+    {
+      "name": "Publishers.MergeMany.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Upstream.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mergemany/output",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_MergeMany"
+    },
+    {
+      "name": "Publishers.MergeMany.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mergemany/failure",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_MergeMany"
+    },
+    {
+      "name": "Publishers.MergeMany.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ upstream: Upstream...)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mergemany/init(_:)-1hsqd",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_MergeMany_init_variadic"
+    },
+    {
+      "name": "Publishers.MergeMany.init(_:)",
+      "kind": "init",
+      "declaration": "init<S>(_ upstream: S)",
+      "where": "Upstream == S.Element, S : Sequence",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mergemany/init(_:)-3hrmo",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_MergeMany_init_sequence"
+    },
+    {
+      "name": "Publishers.MergeMany.publishers",
+      "kind": "property",
+      "declaration": "let publishers: [Upstream]",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mergemany/publishers",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_MergeMany_publishers"
+    },
+    {
+      "name": "Publishers.MergeMany.merge(with:)",
+      "kind": "method",
+      "declaration": "func merge(with other: Upstream) -> Publishers.MergeMany<Upstream>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mergemany/merge(with:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_MergeMany_merge_with"
+    },
+    {
+      "name": "Publishers.MergeMany.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Publishers.MergeMany<Upstream>, rhs: Publishers.MergeMany<Upstream>) -> Bool",
+      "where": "Upstream : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/mergemany/==(_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_MergeMany_equal"
+    },
+    {
+      "name": "Publishers.MergeMany.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Upstream.Failure == S.Failure, Upstream.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_MergeMany"
+    },
+    {
+      "name": "Publishers.Zip",
+      "kind": "struct",
+      "declaration": "struct Zip<A, B> where A : Publisher, B : Publisher, A.Failure == B.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_type_Zip"
+    },
+    {
+      "name": "Publishers.Zip:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Zip : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Zip"
+    },
+    {
+      "name": "Publishers.Zip:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Zip : Equatable",
+      "where": "A : Equatable, B : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Zip"
+    },
+    {
+      "name": "Publishers.Zip.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = (A.Output, B.Output)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip/output",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Zip"
+    },
+    {
+      "name": "Publishers.Zip.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = A.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip/failure",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Zip"
+    },
+    {
+      "name": "Publishers.Zip.init(_:_:)",
+      "kind": "init",
+      "declaration": "init(_ a: A, _ b: B)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip/init(_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Zip_init"
+    },
+    {
+      "name": "Publishers.Zip.a",
+      "kind": "property",
+      "declaration": "let a: A",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip/a",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Zip_a"
+    },
+    {
+      "name": "Publishers.Zip.b",
+      "kind": "property",
+      "declaration": "let b: B",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip/b",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Zip_b"
+    },
+    {
+      "name": "Publishers.Zip.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Publishers.Zip<A, B>, rhs: Publishers.Zip<A, B>) -> Bool",
+      "where": "A : Equatable, B : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip/==(_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Zip_equal"
+    },
+    {
+      "name": "Publishers.Zip.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, B.Failure == S.Failure, S.Input == (A.Output, B.Output)",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Zip"
+    },
+    {
+      "name": "Publishers.Zip3",
+      "kind": "struct",
+      "declaration": "struct Zip3<A, B, C> where A : Publisher, B : Publisher, C : Publisher, A.Failure == B.Failure, B.Failure == C.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip3",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_type_Zip3"
+    },
+    {
+      "name": "Publishers.Zip3:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Zip3 : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip3",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Zip3"
+    },
+    {
+      "name": "Publishers.Zip3:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Zip3 : Equatable",
+      "where": "A : Equatable, B : Equatable, C : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip3",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Zip3"
+    },
+    {
+      "name": "Publishers.Zip3.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = (A.Output, B.Output, C.Output)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip3/output",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Zip3"
+    },
+    {
+      "name": "Publishers.Zip3.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = A.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip3/failure",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Zip3"
+    },
+    {
+      "name": "Publishers.Zip3.init(_:_:_:)",
+      "kind": "init",
+      "declaration": "init(_ a: A, _ b: B, _ c: C)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip3/init(_:_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Zip3_init"
+    },
+    {
+      "name": "Publishers.Zip3.a",
+      "kind": "property",
+      "declaration": "let a: A",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip3/a",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Zip3_a"
+    },
+    {
+      "name": "Publishers.Zip3.b",
+      "kind": "property",
+      "declaration": "let b: B",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip3/b",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Zip3_b"
+    },
+    {
+      "name": "Publishers.Zip3.c",
+      "kind": "property",
+      "declaration": "let c: C",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip3/c",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Zip3_c"
+    },
+    {
+      "name": "Publishers.Zip3.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Publishers.Zip3<A, B, C>, rhs: Publishers.Zip3<A, B, C>) -> Bool",
+      "where": "A : Equatable, B : Equatable, C : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip3/==(_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Zip3_equal"
+    },
+    {
+      "name": "Publishers.Zip3.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, C.Failure == S.Failure, S.Input == (A.Output, B.Output, C.Output)",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Zip3"
+    },
+    {
+      "name": "Publishers.Zip4",
+      "kind": "struct",
+      "declaration": "struct Zip4<A, B, C, D> where A : Publisher, B : Publisher, C : Publisher, D : Publisher, A.Failure == B.Failure, B.Failure == C.Failure, C.Failure == D.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip4",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_type_Zip4"
+    },
+    {
+      "name": "Publishers.Zip4:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Zip4 : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip4",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Zip4"
+    },
+    {
+      "name": "Publishers.Zip4:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Zip4 : Equatable",
+      "where": "A : Equatable, B : Equatable, C : Equatable, D : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip4",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Zip4"
+    },
+    {
+      "name": "Publishers.Zip4.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = (A.Output, B.Output, C.Output, D.Output)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip4/output",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Zip4"
+    },
+    {
+      "name": "Publishers.Zip4.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = A.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip4/failure",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Zip4"
+    },
+    {
+      "name": "Publishers.Zip4.init(_:_:_:_:)",
+      "kind": "init",
+      "declaration": "init(_ a: A, _ b: B, _ c: C, _ d: D)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip4/init(_:_:_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Zip4_init"
+    },
+    {
+      "name": "Publishers.Zip4.a",
+      "kind": "property",
+      "declaration": "let a: A",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip4/a",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Zip4_a"
+    },
+    {
+      "name": "Publishers.Zip4.b",
+      "kind": "property",
+      "declaration": "let b: B",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip4/b",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Zip4_b"
+    },
+    {
+      "name": "Publishers.Zip4.c",
+      "kind": "property",
+      "declaration": "let c: C",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip4/c",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Zip4_c"
+    },
+    {
+      "name": "Publishers.Zip4.d",
+      "kind": "property",
+      "declaration": "let d: D",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip4/d",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Zip4_d"
+    },
+    {
+      "name": "Publishers.Zip4.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Publishers.Zip4<A, B, C, D>, rhs: Publishers.Zip4<A, B, C, D>) -> Bool",
+      "where": "A : Equatable, B : Equatable, C : Equatable, D : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/zip4/==(_:_:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_Zip4_equal"
+    },
+    {
+      "name": "Publishers.Zip4.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, D.Failure == S.Failure, S.Input == (A.Output, B.Output, C.Output, D.Output)",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Combining",
+      "compileProbe": "Combine/Combining/compile_conformances_Zip4"
     }
   ]
 }
