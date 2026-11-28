@@ -13,11 +13,13 @@ say; each such item names the public probe that asks the oracle. Probe names are
 `conformance/probes/Combine/Reducing/`; holdout probes are counted but never named here (RULEBOOK
 R56).
 
-Every declaration under `Sources/Combine/` for this area has the body `nashiUnimplemented`. Two
-statements below are oracle observations: the one taken from `DECISIONS.md` ADR-0030, that the
-simulator serves two sinks of one `PassthroughSubject` in an order that varies between runs, and
-the section "Ended the process", which records a probe that ended the oracle host's process and
-what the goldens of the probes around it show. Everything else is from the cited pages.
+The oracle has run: every public probe of the area has a golden, except the one under "Ended the
+process". The answer to each Unspecified item is stated under "Answers from the oracle run", with
+the public probe whose golden shows it; the implementation under `Sources/Combine/` follows those
+answers. Besides that section, two statements below are oracle observations: the one taken from
+`DECISIONS.md` ADR-0030, that the simulator serves two sinks of one `PassthroughSubject` in an
+order that varies between runs, and the section "Ended the process". Everything else is from the
+cited pages.
 
 ## Sources
 
@@ -1899,6 +1901,148 @@ The properties
 `==` of the five `Equatable` types is documented, and its probes record documented statements only
 (`collect_equal_same` and the others listed above).
 
+## Answers from the oracle run
+
+Each answer names the public probes whose goldens show it. `<op>` stands for the probe prefix of an
+operator. "The fifteen" are every operator but `ignoreOutput()` and `collect(_:)`: `collect`,
+`reduce`, `try_reduce`, `count`, `min`, `max`, `min_by`, `max_by`, `try_min`, `try_max`, `contains`,
+`contains_where`, `try_contains_where`, `all_satisfy`, `try_all_satisfy`. Where a battery is shorter
+for `min`, `max`, `max_by`, and `try_max` (see the scope of the battery above), the answer rests on
+the probes of `min_by` and `try_min`, whose type they return.
+
+The fifteen
+- Subscribe an object of their own to the upstream that is also the subscription their subscriber
+  receives (`<op>_inner_identity`, `<op>_subscription_identity`, `<op>_inner_describable`,
+  `<op>_subscription_describable`). Its text and playground description are the name of the type:
+  `Collect`, `Reduce`, `TryReduce`, `Count`, `Comparison` (min, max, and their `by:` forms),
+  `TryComparison`, `Contains`, `ContainsWhere`, `TryContainsWhere`, `AllSatisfy`, `TryAllSatisfy`
+  (`<op>_inner_playground`, `<op>_subscription_playground`). Its mirror has no display style and
+  the children `downstream`, `result`, `initial`, `status`, except that of `collect()`, whose only
+  child is `count` (`<op>_inner_mirror`, `<op>_subscription_mirror`).
+- Give the subscriber the subscription only once the upstream handed one over, and then, after the
+  subscriber's `receive(subscription:)` returned, ask the upstream for an unlimited number
+  (`<op>_values`, `<op>_late_subscription`). Pass no request of the subscriber upstream, at the
+  first or later (`<op>_demand_in_steps`). Cancel a second subscription the upstream hands over
+  (`<op>_second_subscription`).
+- Hand the upstream back a demand of zero for every element (`<op>_values`), and drop the demand the
+  subscriber returns for the value (`<op>_returned_demand`).
+- Fold the elements as they arrive, whatever was requested (`<op>_end_without_demand`,
+  `<op>_sequence_demand`). `reduce` and `tryReduce` call the closure with the accumulated value and
+  the element, the first time with the initial value (`reduce_values`, `try_reduce_values`).
+  `count()` counts (`count_values`). The comparisons keep the first element without a call and then
+  call the stored ordering closure with the new element first and the element kept second, keeping
+  the new one when it answers true (`min_by_values`, `min_values`, `min_tie`, `min_by_tie`,
+  `Comparison_init_values`, `TryComparison_init_values`). `min()` stores `<` of the element type;
+  `max()` stores one that answers `b < a` for `(a, b)`; `max(by:)` and `tryMax(by:)` store one
+  that calls the closure given with the operands exchanged, while `min(by:)`, `tryMin(by:)`, and
+  the initializers store the closure as given (`max_values`, `max_tie`, `max_by_values`,
+  `max_by_tie`, `max_by_inverted_closure`, `try_max_inverted_closure`,
+  `prop_Comparison_areInIncreasingOrder`, `prop_Comparison_areInIncreasingOrder_boundary`,
+  `prop_Comparison_areInIncreasingOrder_min_comparable`,
+  `prop_Comparison_areInIncreasingOrder_max_comparable`, `Comparison_init_same_as_max_operator`).
+  So on a tie the earlier element stays, and with a closure that answers true for decreasing pairs
+  `max(by:)` gives the least. `contains(_:)` calls `==` with the element as the left operand and
+  the element given as the right (`contains_values`).
+- When the upstream finishes: publish the result and the end at once if the subscriber has
+  requested more than none, otherwise both at its first request (`<op>_values`,
+  `<op>_end_without_demand`, `<op>_sequence_demand`). The result of an upstream without elements
+  is an empty array for `collect()`, the initial value for `reduce`, zero for `count()`, false for
+  the `contains` forms, true for the `allSatisfy` forms, and nothing (the end alone) for the
+  comparisons (`<op>_empty`, `Comparison_init_boundary`, `TryComparison_init_boundary`).
+- The `contains` forms at the first match and the `allSatisfy` forms at the first element the
+  closure rejects: cancel the upstream, then publish the result and the end at once if the
+  subscriber has requested anything, otherwise at its first request (`contains_values`,
+  `contains_where_values`, `try_contains_where_match`, `all_satisfy_values`,
+  `<op>_match_without_demand`).
+- A failure of the upstream is passed on at once, as the same error for the `try` forms, without a
+  value (`<op>_upstream_failure`, `<op>_failure_without_demand`, `<op>_upstream_error_identity`).
+  When a closure throws: cancel the upstream, then fail the subscriber with the error at once,
+  whatever was requested (`try_reduce_values`, `try_min_values`, `try_max_values`,
+  `try_contains_where_values`, `try_all_satisfy_values`, `<op>_throws_without_demand`).
+- Before the upstream handed over a subscription, drop elements and completions: nothing runs, the
+  upstream is handed back zero, and the subscription handed over afterwards is used as usual
+  (`<op>_value_before_subscription`, `<op>_completion_before_subscription`,
+  `<op>_completion_before_subscription_limited`, `<op>_failure_before_subscription`).
+- After the end, a throw, or a cancel: an element runs nothing and gets zero back, a completion
+  passes nothing on (`<op>_after_completion`, `<op>_upstream_failure`, `<op>_cancel`, the `try`
+  `<op>_values`); a request and a cancel reach nothing (`<op>_request_after_result`,
+  `<op>_throws_then_request`); cancel passes one cancel upstream, and a second cancel and a request
+  after it reach nothing (`<op>_cancel`, `<op>_cancel_twice`).
+- A closure that makes the upstream send an element while it runs: the inner element is folded at
+  once from the value accumulated before the outer one, and the outer result then replaces it
+  (`reduce_closure_sends_element`, `min_by_closure_sends_element`, and the other
+  `<op>_closure_sends_element`). Where both elements decide the result, the upstream is cancelled
+  and the result and the end are published for each, twice in all
+  (`contains_where_closure_sends_element`, `all_satisfy_closure_sends_element`,
+  `try_contains_where_closure_sends_element`, `try_all_satisfy_closure_sends_element`).
+- A closure that makes the upstream finish while it runs: the result as it stood before that element
+  and the end are published then; when the closure returns, a result it decided is published again
+  after a cancel of the upstream, and one it did not decide is dropped
+  (`reduce_closure_finishes_upstream`, `min_by_closure_finishes_upstream`,
+  `contains_where_closure_finishes_upstream`, and the other `<op>_closure_finishes_upstream`).
+- Keep the subscriber after the end and after a cancel (`<op>_releases_on_finish`,
+  `<op>_releases_on_cancel`). Each subscriber of a subject has its own result from the elements
+  sent since it subscribed (`<op>_subject_two_sinks`).
+
+`collect(_:)`
+- Is the subscription its subscriber receives, given only once the upstream handed one over; text
+  and playground description `CollectByCount`; a mirror without display style and with the
+  children `downstream`, `upstreamSubscription`, `buffer`, `count` (`collect_by_count_inner_*`,
+  `collect_by_count_subscription_*`, `collect_by_count_late_subscription`).
+- Asks the upstream for nothing of its own; passes each request on multiplied by the count, an
+  unlimited one as unlimited and any request as zero for a count of zero
+  (`collect_by_count_demand_in_steps`, `collect_by_count_count_one`, `collect_by_count_count_zero`,
+  `collect_by_count_count_negative`, `collect_by_count_count_negative_no_request`).
+- Publishes an array as soon as it holds the count of elements, whatever was requested, and hands
+  the upstream back the count times the demand the subscriber returned; for other elements zero
+  (`collect_by_count_values`, `collect_by_count_end_without_demand`,
+  `collect_by_count_more_than_demand`, `collect_by_count_returned_demand`,
+  `collect_by_count_sequence_demand`). A count of zero or below never fills an array, so all the
+  elements come in one array at the end (`collect_by_count_count_zero_elements`,
+  `collect_by_count_count_negative_elements`).
+- At a normal end publishes the elements left over, if any, and then the end, whatever was
+  requested (`collect_by_count_values`, `collect_by_count_empty`, `collect_by_count_exact_multiple`,
+  `collect_by_count_partial_without_demand`); at a failure drops them and passes the failure on
+  (`collect_by_count_upstream_failure`, `collect_by_count_failure_without_demand`).
+- Passes on every completion, also one before the subscription, after the end, and after a cancel,
+  and then cancels a subscription handed over later (`collect_by_count_completion_before_subscription`,
+  `collect_by_count_completion_before_subscription_limited`,
+  `collect_by_count_failure_before_subscription`, `collect_by_count_after_completion`,
+  `collect_by_count_cancel`). Drops an element before the subscription, after the end, and after a
+  cancel (`collect_by_count_value_before_subscription`, `collect_by_count_after_completion`,
+  `collect_by_count_cancel`). Cancels once; a second cancel and a request after the end or a cancel
+  reach nothing (`collect_by_count_cancel_twice`, `collect_by_count_request_after_result`,
+  `collect_by_count_count_negative_request_after_end`,
+  `collect_by_count_count_negative_request_after_cancel`). Cancels a second subscription
+  (`collect_by_count_second_subscription`). Keeps the subscriber after the end and a cancel, and
+  gives each subscriber of a subject its own arrays (`collect_by_count_releases_on_*`,
+  `collect_by_count_subject_two_sinks`).
+
+`ignoreOutput()`
+- Subscribes an object of its own to the upstream that is not a subscription, with the text and
+  playground description `IgnoreOutput` and a mirror without children or display style
+  (`ignore_output_inner_*`), and hands the upstream's subscription to the subscriber unchanged
+  (`ignore_output_subscription_*`).
+- After the subscriber's `receive(subscription:)` returned, asks that subscription for an unlimited
+  number itself; so every request, cancel, and request after a cancel or the end of the subscriber
+  reaches the upstream (`ignore_output_values`, `ignore_output_demand_in_steps`,
+  `ignore_output_cancel_twice`, `ignore_output_request_after_result`). A second subscription is
+  handed to the subscriber and asked for an unlimited number as well
+  (`ignore_output_second_subscription`, `ignore_output_late_subscription`).
+- Hands the upstream back zero for every element and passes on every completion: before a
+  subscription, after the end, and after a cancel (`ignore_output_values`,
+  `ignore_output_value_before_subscription`, `ignore_output_completion_before_subscription`,
+  `ignore_output_failure_before_subscription`, `ignore_output_after_completion`,
+  `ignore_output_cancel`, `ignore_output_failure_without_demand`,
+  `ignore_output_sequence_demand`). Keeps the subscriber (`ignore_output_releases_on_*`).
+
+All seventeen
+- Run nothing and subscribe to nothing before a subscriber arrives, and hold the upstream and the
+  values and closures given, whether made by the operator or the initializer, which behave alike
+  (`<op>_stored`, `*_init_boundary`, `*_init_same_as_operator`, `prop_*`). A property that holds a
+  closure gives the closure's own answer when called (`prop_*_predicate_boundary`,
+  `prop_Reduce_nextPartialResult_boundary`, `prop_TryComparison_areInIncreasingOrder_throws`).
+
 ## Compile probes
 
 One per entry of `api-docs`, named there under `compileProbe`; the conformances, the aliases, and
@@ -1993,8 +2137,25 @@ step 5, RULEBOOK R64) and the three probes named below take its place.
 
 ## Not probed
 
-- A request of `.none` to the subscription a subscriber of any of the operators receives. Inputs
-  that would settle it: the logging publisher, a subscriber that requests nothing, then
+- The values of the children of the mirrors (the goldens record only the labels). The
+  implementation gives `count` of `collect()` the number of elements gathered, `result` the state
+  folded so far, `initial` the state before any element, `status` the state of the subscription,
+  and for `collect(_:)` the subscription of the upstream while it is live, the elements held, and
+  the count. Inputs that would settle it: `<op>_subscription_mirror` recording the values after
+  two elements.
+- A subscriber that cancels inside its `receive(subscription:)`: whether the operator still asks
+  the upstream for an unlimited number. The implementation does not. Inputs that would settle it:
+  the logging publisher and a subscriber that calls `cancel()` in `receive(subscription:)`.
+- A subscriber that cancels while a closure that decides the result runs (from another element's
+  delivery or the closure itself): whether the result is still published when the closure returns.
+  The implementation publishes it, as it does after an end that came while the closure ran
+  (`contains_where_closure_finishes_upstream`). Inputs that would settle it:
+  `contains_where_closure_sends_element` with a closure that cancels the subscriber's subscription
+  in place of sending an element.
+- A request of `.none` to the subscription a subscriber of any of the operators receives. The
+  fifteen ignore it, since the pages say the result comes after a request of more than zero;
+  `collect(_:)` passes it upstream as zero, and `ignoreOutput()` hands it to the upstream's own
+  subscription. Inputs that would settle it: the logging publisher, a subscriber that requests nothing, then
   `request(.none)`, before and after the upstream finished.
 - A subscriber that requests or cancels from inside its own `receive(_:)` or `receive(completion:)`
   while the operator is delivering to it. Inputs that would settle it: the subscriber of the battery
