@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
-// Unspecified in the documentation: what switchToLatest does with a completion an inner publisher sends before handing over its subscription (memo item S25).
+// Unspecified in the documentation: what switchToLatest does with an element of the inner publisher sent after a subscriber that had requested nothing requests .max(1), and what the inner publisher is handed back; the nearest input to an element sent without demand, which ends the process (memo item S10).
+// The public set observes the same behavior with other inputs in switch_to_latest_value_after_request.
 import Combine
 import ProbeKit
 
-func probe_Combine_Flattening_switch_to_latest_inner_finish_before_subscription(_ r: Recorder) {
+func probe_Combine_Flattening_switch_to_latest_value_after_request_other(_ r: Recorder) {
     enum Oops: Error, Equatable {
         case boom
         case bang
@@ -236,16 +237,13 @@ func probe_Combine_Flattening_switch_to_latest_inner_finish_before_subscription(
     }
     let log = Log()
     let up = Source<Source<Int, Oops>, Oops>(log, "up")
-    let in1 = Source<Int, Oops>(log, "in1", handsOver: false)
-    let in2 = Source<Int, Oops>(log, "in2")
+    let in1 = Source<Int, Oops>(log, "in1")
     let publisher: Publishers.SwitchToLatest<Source<Int, Oops>, Source<Source<Int, Oops>, Oops>> = up.switchToLatest()
-    let sub = attach(publisher, log)
-    _ = (in1, in2)
+    let sub = attach(publisher, log, initial: nil)
     up.send(in1)
-    in1.send(completion: .finished)
-    log.mark("finished before handing over")
-    in1.handOver()
-    up.send(completion: .finished)
+    log.mark("no demand")
+    sub.request(.max(1))
+    in1.send(111)
     r.record("events", log.events)
     withExtendedLifetime(sub) {}
 }

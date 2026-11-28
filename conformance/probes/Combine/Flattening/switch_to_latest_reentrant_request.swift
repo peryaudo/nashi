@@ -245,7 +245,6 @@ func probe_Combine_Flattening_switch_to_latest_reentrant_request(_ r: Recorder) 
     up.send(in1)
     in1.send(11)
     in1.send(12)
-    in1.send(13)
     r.record("events", log.events)
     withExtendedLifetime(sub) {}
 }

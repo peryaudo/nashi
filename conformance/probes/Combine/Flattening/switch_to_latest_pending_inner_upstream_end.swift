@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-// Unspecified in the documentation: what request(.none) through the subscription of flatMap does (memo item F27; bounded by flat_map_value_without_demand).
+// Unspecified in the documentation: whether switchToLatest waits for an inner publisher that has not handed over its subscription when the upstream finishes, and delivers its element and completion once it has; the nearest input to an inner completion sent before handing over, which ends the process (memo item S25).
 import Combine
 import ProbeKit
 
-func probe_Combine_Flattening_flat_map_request_none(_ r: Recorder) {
+func probe_Combine_Flattening_switch_to_latest_pending_inner_upstream_end(_ r: Recorder) {
     enum Oops: Error, Equatable {
         case boom
         case bang
@@ -235,14 +235,17 @@ func probe_Combine_Flattening_flat_map_request_none(_ r: Recorder) {
         r.record("\(prefix) playground text", (shown as? String) ?? "<none>")
     }
     let log = Log()
-    let up = Source<Int, Oops>(log, "up")
-    let pool = Pool<Oops>(log)
-    let publisher: Publishers.FlatMap<Source<Int, Oops>, Source<Int, Oops>> = up.flatMap(transformer(log, pool))
-    let sub = attach(publisher, log, initial: nil)
-    sub.request(.none)
-    log.mark("requested none")
-    up.send(1)
-    pool.send(1, 11)
+    let up = Source<Source<Int, Oops>, Oops>(log, "up")
+    let in1 = Source<Int, Oops>(log, "in1", handsOver: false)
+    let publisher: Publishers.SwitchToLatest<Source<Int, Oops>, Source<Source<Int, Oops>, Oops>> = up.switchToLatest()
+    let sub = attach(publisher, log)
+    up.send(in1)
+    log.mark("in1 has not handed over")
+    up.send(completion: .finished)
+    log.mark("upstream finished")
+    in1.handOver()
+    in1.send(11)
+    in1.send(completion: .finished)
     r.record("events", log.events)
     withExtendedLifetime(sub) {}
 }

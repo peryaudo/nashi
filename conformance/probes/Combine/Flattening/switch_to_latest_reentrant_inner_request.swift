@@ -245,7 +245,7 @@ func probe_Combine_Flattening_switch_to_latest_reentrant_inner_request(_ r: Reco
         in1.send(12)
     }
     let publisher: Publishers.SwitchToLatest<Source<Int, Oops>, Source<Source<Int, Oops>, Oops>> = up.switchToLatest()
-    let sub = attach(publisher, log, initial: .max(1))
+    let sub = attach(publisher, log, initial: .max(2))
     up.send(in1)
     log.mark("in1 sent")
     sub.request(.max(1))

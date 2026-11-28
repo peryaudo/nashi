@@ -234,7 +234,7 @@ func probe_Combine_Flattening_switch_to_latest_inner_never_upstream(_ r: Recorde
         r.record("\(prefix) has playground description", shown != nil)
         r.record("\(prefix) playground text", (shown as? String) ?? "<none>")
     }
-    let receiver = Just(Just(1)).setFailureType(to: Oops.self)
+    let receiver: Publishers.SetFailureType<Just<Just<Int>>, Oops> = Just(Just(1)).setFailureType(to: Oops.self)
     let publisher: Publishers.SwitchToLatest<Publishers.SetFailureType<Just<Int>, Oops>, Publishers.Map<Publishers.SetFailureType<Just<Just<Int>>, Oops>, Publishers.SetFailureType<Just<Int>, Oops>>> = receiver.switchToLatest()
     r.record("upstream of upstream is the receiver", publisher.upstream.upstream == receiver)
     r.record("transform wraps the inner publisher", publisher.upstream.transform(Just(5)).upstream == Just(5))

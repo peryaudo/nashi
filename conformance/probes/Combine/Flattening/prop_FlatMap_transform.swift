@@ -234,7 +234,7 @@ func probe_Combine_Flattening_prop_FlatMap_transform(_ r: Recorder) {
         r.record("\(prefix) has playground description", shown != nil)
         r.record("\(prefix) playground text", (shown as? String) ?? "<none>")
     }
-    let receiver = Just(1).setFailureType(to: Oops.self)
+    let receiver: Publishers.SetFailureType<Just<Int>, Oops> = Just(1).setFailureType(to: Oops.self)
     let publisher: Publishers.FlatMap<Publishers.SetFailureType<Just<Int>, Oops>, Publishers.SetFailureType<Just<Int>, Oops>> = receiver.flatMap { Just($0 * 10).setFailureType(to: Oops.self) }
     r.record("transform 4", publisher.transform(4) == Just(40).setFailureType(to: Oops.self))
     r.record("transform 5", publisher.transform(5) == Just(50).setFailureType(to: Oops.self))

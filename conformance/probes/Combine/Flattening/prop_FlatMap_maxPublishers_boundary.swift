@@ -234,7 +234,7 @@ func probe_Combine_Flattening_prop_FlatMap_maxPublishers_boundary(_ r: Recorder)
         r.record("\(prefix) has playground description", shown != nil)
         r.record("\(prefix) playground text", (shown as? String) ?? "<none>")
     }
-    let receiver = Just(1).setFailureType(to: Oops.self)
+    let receiver: Publishers.SetFailureType<Just<Int>, Oops> = Just(1).setFailureType(to: Oops.self)
     let made: Publishers.FlatMap<Publishers.SetFailureType<Just<Int>, Oops>, Publishers.SetFailureType<Just<Int>, Oops>> = receiver.flatMap(maxPublishers: .none) { Just($0).setFailureType(to: Oops.self) }
     let built = Publishers.FlatMap(upstream: receiver, maxPublishers: .none) { Just($0).setFailureType(to: Oops.self) }
     r.record("operator", Text.demand(made.maxPublishers))

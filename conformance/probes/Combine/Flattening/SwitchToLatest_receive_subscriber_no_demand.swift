@@ -241,7 +241,6 @@ func probe_Combine_Flattening_SwitchToLatest_receive_subscriber_no_demand(_ r: R
     let sub = Sub<Int, Oops>(log, "subscriber", initial: nil, returns: [], otherwise: .none)
     publisher.receive(subscriber: sub)
     up.send(in1)
-    in1.send(11)
     r.record("events", log.events)
     withExtendedLifetime(sub) {}
 }

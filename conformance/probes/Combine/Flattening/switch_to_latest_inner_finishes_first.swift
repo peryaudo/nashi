@@ -250,7 +250,6 @@ func probe_Combine_Flattening_switch_to_latest_inner_finishes_first(_ r: Recorde
     log.mark("in2 sent")
     in2.send(21)
     in2.send(22)
-    in2.send(23)
     in2.send(completion: .finished)
     log.mark("in2 finished")
     up.send(completion: .finished)
