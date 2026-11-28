@@ -15,6 +15,9 @@ if CommandLine.arguments.count > 1 {
     if CommandLine.arguments[1] == "swift-hash" {
         _ = ("a string that is not small: " + CommandLine.arguments[1] as NSString).hash
     }
+    if CommandLine.arguments[1] == "swift-array-hash" {
+        _ = ([CommandLine.arguments[1]] as NSArray).hash
+    }
     FBReach(CommandLine.arguments[1])
 }
 
@@ -232,4 +235,34 @@ do {
 
 FBObjectiveCChecks()
 FBManualChecks()
+// Equality where Foundation answers: a foreign string or an array is the receiver.
+do {
+    let units: [unichar] = [0x61, 0x68A8, 0xD83C, 0xDF50, 0x7A]
+    let swift = opaque("a梨🍐z") as NSString
+    check(FBEqual(FBTextObject(units, 5), swift) && FBEqual(FBCopy(FBTextObject(units, 5)), swift) && FBEqual(FBTextObject(units, 5), FBTextObject(units, 5)),
+          "a foreign string equals a String as an NSString of the same code units")
+    check(!FBEqual(FBTextObject(units, 5), opaque("a梨🍐y") as NSString) && !FBEqual(FBTextObject(units, 4), swift) && !FBEqual(FBTextObject(units, 5), [swift] as NSArray),
+          "and no String of other code units")
+    let long = opaque("plain ascii text, longer than fifteen")
+    check(FBEqual(FBTextObject(Array(long.utf16), 37), long as NSString) && !FBEqual(FBTextObject(Array(long.utf16), 36), long as NSString), "the same for a text of ASCII alone")
+    check(NSString() == NSString() && NSString() == ("" as NSString) && NSString() != ("a" as NSString) && NSString().isEqual(opaque("")), "NSString() equals the empty string")
+    let letters = Letters()
+    letters.units = Array("Swift の文字列".utf16)
+    check(letters == ("Swift の文字列" as NSString) && letters.isEqual(opaque("Swift の文字列")) && letters != ("Swift の文字" as NSString) && !letters.isEqual(nil),
+          "a subclass of NSString written in Swift equals by its code units")
+
+    check((["a"] as NSArray).isEqual(["a"] as NSArray) && (opaque(["a", "梨"]) as NSArray) == (["a", "梨"] as NSArray), "Arrays as NSArrays are equal by their elements")
+    check(!(["a"] as NSArray).isEqual(["b"] as NSArray) && !(["a"] as NSArray).isEqual(["a", "a"] as NSArray) && !(["a"] as NSArray).isEqual("a" as NSString)
+          && !(["a"] as NSArray).isEqual(nil) && ([1, 2] as NSArray) != ([1, 3] as NSArray), "and not equal when an element, the count or the kind of object differs")
+    check(NSArray() == NSArray() && NSArray() == ([String]() as NSArray) && NSArray() != (["a"] as NSArray), "NSArray() equals the empty array")
+    check(FBEqual(FBWordsObject(3), ["w0", "w1", "w2"] as NSArray) && FBEqual(["w0", "w1", "w2"] as NSArray, FBWordsObject(3)) && FBEqual(FBCopy(FBWordsObject(3)), FBWordsObject(3))
+          && !FBEqual(FBWordsObject(3), ["w0", "w1", "w3"] as NSArray) && !FBEqual(["w0", "w1"] as NSArray, FBWordsObject(3)), "a foreign array and an Array as an NSArray compare by their elements")
+    let shelf = Shelf()
+    shelf.items = ["on" as NSString, Token(1)]
+    let other = Shelf()
+    other.items = [opaque("on") as NSString, shelf.items[1]]
+    check(shelf == other && shelf.isEqual(shelf.copy()) && !shelf.isEqual([opaque("on") as NSString, Token(1)] as NSArray), "a subclass of NSArray written in Swift equals by its elements")
+    check(([["a"], ["b", "c"]] as NSArray) == ([["a"], ["b", "c"]] as NSArray) && ([["a"], ["b", "c"]] as NSArray) != ([["a"], ["b", "d"]] as NSArray), "Arrays of Arrays compare their inner arrays")
+}
+
 print("checks:", FBChecks())

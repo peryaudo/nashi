@@ -153,6 +153,38 @@ static NSUInteger encodeUTF8(uint32_t scalar, uint8_t bytes[4]) {
     return copy;
 }
 
+// https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:), which a
+// string answers as https://developer.apple.com/documentation/foundation/nsstring/isequal(to:)
+// does once the other object is a string: by a literal comparison of the UTF-16 code units. An
+// object that is no string is not equal; so does the standard library answer for a bridged
+// String (stdlib/public/core/StringStorageBridge.swift of swiftlang/swift).
+- (BOOL)isEqual:(id)object {
+    if (object == self) {
+        return YES;
+    }
+    if (object == nil || ![object isKindOfClass:[NSString class]]) {
+        return NO;
+    }
+    NSString *other = object;
+    NSUInteger length = [self length];
+    if ([other length] != length) {
+        return NO;
+    }
+    for (NSUInteger index = 0; index < length; index++) {
+        if ([self characterAtIndex:index] != [other characterAtIndex:index]) {
+            return NO;
+        }
+    }
+    return YES;
+}
+
+// https://developer.apple.com/documentation/objectivec/nsobjectprotocol/hash
+// Equal strings have equal hashes, and a bridged String answers with CoreFoundation's hash of
+// its text, which is not implemented yet (CFStringGetTypeID in StandardLibrary.m).
+- (NSUInteger)hash {
+    NASHI_UNIMPLEMENTED("NSString.hash");
+}
+
 #pragma mark - Members the Swift standard library sends that the header does not declare yet
 
 // https://developer.apple.com/documentation/foundation/nsstring/getbytes(_:maxlength:usedlength:encoding:options:range:remaining:)
