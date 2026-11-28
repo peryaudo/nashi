@@ -22,8 +22,9 @@ The oracle has run: every public probe named below has a golden under
 three runs did not agree). The oracle observations stated in this memo are those of "Ended the
 process" and the statement taken from `DECISIONS.md` ADR-0030, that the simulator serves two sinks
 of one `PassthroughSubject` in an order that varies between runs; the answers to the Unspecified
-items are in the goldens, and the implementer states here each one the implementation uses
-(RULEBOOK R63). The declarations under `Sources/Combine/` have `nashiUnimplemented` bodies.
+items are in the goldens, and "Answers of the oracle run" below states, per operator, the ones the
+implementation under `Sources/Combine/` uses, each with a public probe whose golden shows it
+(RULEBOOK R63).
 
 ## Sources
 
@@ -2409,6 +2410,134 @@ Equality
 - Whether the publisher output(at:) returns for the index two is equal to the one output(in:)
   returns for the range of that one index: `output_at_equal_output_in`.
 
+## Answers of the oracle run
+
+What the goldens of the public probes show and the implementation follows. "The battery" means
+the probes named above for the operator; a probe is named when one golden settles the point.
+
+Documented statements the simulator contradicts (RULEBOOK R2):
+- [first] says the upstream is asked for an unlimited number once the subscriber requested at
+  least one; the simulator asks for it when the subscriber receives its subscription, before any
+  request (`first_demand_in_steps`; the same for `last()` and the four closure forms,
+  `last_demand_in_steps`).
+- [dropUntil] says the subscription to the second publisher is cancelled after its element; the
+  simulator cancels nothing then (`drop_until_output_values`, `drop_until_output_other_sends_twice`).
+
+`first()`, `first(where:)`, `tryFirst(where:)`, `last()`, `last(where:)`, `tryLast(where:)`
+- The operator subscribes one object to the upstream that is also the subscription of its
+  subscriber; once the subscriber has it, the upstream is asked for an unlimited number and no
+  request of the subscriber is passed on (`first_demand_in_steps`). Every element is handed back
+  no demand (`first_values`, `last_values`).
+- The first forms decide at the element that matches: they cancel the upstream, then publish it and
+  finish if the subscriber requested anything, otherwise at its first request
+  (`first_values`, `first_end_without_demand`, `first_where_values`). The last forms publish the
+  last matching element with the end of the upstream, or at the first request after it
+  (`last_values`, `last_end_without_demand`). A failure of the upstream or of the closure is passed
+  on at once, the latter after the upstream is cancelled (`last_failure_without_demand`,
+  `try_first_where_throws`, `try_last_where_throws_without_demand`); once decided, a later failure
+  is ignored (`first_failure_without_demand`).
+- An element or a completion before the subscription is ignored and the subscription handed over
+  later is used (`first_value_before_subscription`, `first_completion_before_subscription`); a
+  second subscription is cancelled (`first_second_subscription`); nothing passes after the end or
+  `cancel()` (`first_after_completion`, `first_cancel`, `first_request_after_result`).
+- A closure runs outside any lock with the state as it stood when its element arrived: an element
+  sent from inside the closure is handled first, and the outer result then replaces it for
+  `last(where:)` (`last_where_closure_sends_element`); a result decided while the upstream finished
+  inside the closure is still delivered (`first_where_closure_finishes_upstream`).
+- Text and playground description `First`, `TryFirst` (for `first(where:)`), `TryFirstWhere`,
+  `Last`, `LastWhere`, `TryLastWhere`; mirror children `downstream`, `result`, `initial`,
+  `status` (`first_where_subscription_identity`, `first_inner_mirror`).
+
+`dropFirst(_:)`
+- The subscriber receives the subscription before the upstream is subscribed to; its requests wait
+  for the upstream's subscription, which is then asked for them plus the count (`drop_first_values`,
+  `drop_first_demand_in_steps`, `drop_first_more_than_demand`); later requests pass unchanged.
+- The first `count` elements are handed back no demand, also one before the subscription or after
+  `cancel()` (`drop_first_value_before_subscription`, `drop_first_cancel_before_elements`); every
+  other element and every completion is passed on, also after a completion or `cancel()`
+  (`drop_first_after_completion`, `drop_first_cancel`). A completion or `cancel()` lets go of the
+  upstream's subscription (`drop_first_request_after_result`, `drop_first_cancel_twice`); one handed
+  over after a completion is used (`drop_first_completion_before_subscription`).
+- Subscribing with a negative count traps (see "Ended the process"). Text `Drop`, no mirror children.
+
+`drop(while:)`, `tryDrop(while:)`, `prefix(while:)`, `tryPrefix(while:)`
+- The subscriber receives the subscription once the upstream handed one over; requests pass
+  unchanged and elements are delivered whatever was requested (`drop_while_demand_in_steps`,
+  `drop_while_end_without_demand`).
+- Dropping hands back a demand of one per element and stops at the first false, after which the
+  closure is not called again (`drop_while_values`, `try_drop_while_throws_after_decided`); the
+  prefix forms cancel the upstream and finish at the first false (`prefix_while_values`). A throw
+  cancels the upstream and fails (`try_drop_while_throws`, `try_prefix_while_throws`).
+- An element whose closure was running when the operator ended is still handled by the answer
+  (`drop_while_closure_finishes_upstream`, `prefix_while_closure_sends_element`).
+- For the drop forms an element or a completion before the subscription is ignored
+  (`drop_while_value_before_subscription`, `drop_while_completion_before_subscription`); for the
+  prefix forms it traps (see "Ended the process"). Nothing passes after the end or `cancel()`.
+- Text `DropWhile`, `TryDropWhile` with no mirror children; `PrefixWhile`, `TryPrefixWhile` with the
+  child `downstream`.
+
+`prefix(_:)`, `output(at:)`, `output(in:)`
+- Requests pass unchanged once the upstream handed over a subscription (`output_at_demand_in_steps`).
+  Every element counts, also one before the subscription, after a completion, or after `cancel()`:
+  one before the range is handed back a demand of one, one in the range is delivered, and the last
+  one of the range, or the first one after an empty range, cancels the upstream and finishes while
+  its subscription is held (`output_at_values`, `prefix_value_before_subscription`,
+  `output_at_cancel`, `output_at_after_completion`, `prefix_zero`, `output_in_empty_range`).
+- A completion is passed on only while the upstream's subscription is held, and lets go of it; one
+  before the subscription is ignored and the later subscription is used
+  (`output_at_completion_before_subscription`, `output_at_upstream_failure`).
+- `output(in:)` takes the range relative to `0..<Int.max` (`prop_Output_range_of_partial_from`,
+  `prop_Output_range_of_closed`). Text `Output`, no mirror children.
+
+`append(_:)`, `prepend(_:)` (`Publishers.Concatenate`)
+- The prefix is subscribed to first; its first subscription gives the subscriber its subscription.
+  Requests go to the side that runs; the elements of the prefix are delivered only against the
+  demand not yet used and the others are handed back no demand (`append_publisher_more_than_demand`,
+  `append_publisher_returned_demand`). The upstream's elements are delivered as they arrive
+  (`append_publisher_values`, the reading left open under "Decisions taken from the pages").
+- When the prefix finishes the suffix is subscribed to with the same subscriber object and asked
+  for the demand left (`append_publisher_demand_carried`, `append_publisher_suffix_late_subscription`,
+  `append_publisher_suffix_inner_identity`); its elements are delivered whatever was requested
+  (`prepend_publisher_more_than_demand`). A failure of the prefix, or a completion of the suffix, is
+  passed on and ends it (`append_publisher_prefix_fails`, `append_publisher_suffix_fails`).
+- Events of a side that is not the one running, or that has not handed over a subscription, are
+  ignored (`append_publisher_prefix_element_after_finish`, `prepend_publisher_late_subscription`,
+  `append_publisher_completion_before_subscription`); `cancel()` cancels the running side and ends
+  it (`append_publisher_cancel_during_suffix`, `append_publisher_cancel_then_prefix_finishes`).
+- Text `Concatenate` and no mirror children for both objects; what is subscribed to the sides is not
+  a subscription (`append_publisher_inner_describable`).
+
+`drop(untilOutputFrom:)`
+- The subscriber receives the subscription first, then the second publisher and then the upstream
+  are subscribed to; requests wait for the upstream's subscription and then pass
+  (`drop_until_output_values`, `drop_until_output_demand_in_steps`). The second publisher is asked
+  for one element; its first element, even one before its subscription, lets the upstream's elements
+  through, which are delivered whatever was requested (`drop_until_output_other_value_before_subscription`,
+  `drop_until_output_end_without_demand`). Before it, elements are handed back no demand.
+- A completion of the second publisher before its element cancels the upstream and is passed on,
+  and a later completion of the upstream is passed on again (`drop_until_output_other_finishes`,
+  `drop_until_output_other_fails`); one after its element is ignored
+  (`drop_until_output_other_fails_after_element`).
+- A completion of the upstream is passed on, also before its subscription, after which a
+  subscription it hands over is cancelled (`drop_until_output_completion_before_subscription`);
+  requests and `cancel()` still reach it afterwards (`drop_until_output_request_after_result`).
+  `cancel()` cancels the upstream and a second publisher that has not sent
+  (`drop_until_output_cancel_before_elements`). Text `DropUntilOutput`, no mirror children, for both
+  objects, which share an identifier (`drop_until_output_other_inner_identity`).
+
+`prefix(untilOutputFrom:)`
+- The second publisher is subscribed to first and asked for one element, then the upstream; the
+  subscriber receives its subscription when the upstream hands one over, and requests pass
+  (`prefix_until_output_values`). The first element of the second publisher after its subscription
+  cancels the upstream and finishes, also for a subscriber that has no subscription yet
+  (`prefix_until_output_sequence_demand`); an element before that subscription and its completions
+  are ignored (`prefix_until_output_other_value_before_subscription`, `prefix_until_output_other_finishes`).
+- A completion of the upstream cancels the second publisher and is passed on; before the upstream's
+  subscription it is not passed on and a later subscription is cancelled
+  (`prefix_until_output_completion_before_subscription`). Nothing passes after the end or `cancel()`.
+- Neither object has a text, a mirror, or a playground description of its own
+  (`prefix_until_output_inner_describable`, `prefix_until_output_subscription_describable`).
+
 ## Compile probes
 
 One per entry of `api-docs`, named there under `compileProbe`; the conformances, the aliases, and
@@ -2618,3 +2747,19 @@ of the run carried no fatal-error line, none is described.
 - `!=` of the six `Equatable` types beyond the `_equal_same` and `_equal_different_*` probes, and
   `==` over upstreams whose own `==` has side effects. Inputs that would settle it: an upstream of
   the probe whose `==` logs its operands.
+- Choices the implementation makes where no golden decides (RULEBOOK R62), each the reading that
+  assumes the least:
+  - `dropFirst(0)` with a subscriber that has requested nothing asks the upstream for nothing when
+    it hands over its subscription. Inputs that would settle it: `source.dropFirst(0)` with
+    `initial: nil`, recording the events after subscribing.
+  - `dropFirst(_:)` and `drop(untilOutputFrom:)` cancel a subscription the upstream hands over after
+    the subscriber called `cancel()`; `dropFirst(_:)`, `prefix(_:)`, `output(at:)`, and
+    `output(in:)` use one handed over after the upstream completed, without handing the subscriber
+    a second subscription. Inputs that would settle it: `cancel()` and then
+    `source.subscription?(source.link)` over `handsOver: false`, and a completion followed by
+    `source.subscription?(second)`.
+  - `drop(untilOutputFrom:)` ignores a completion of the second publisher after the upstream
+    completed or after `cancel()`, and cancels a subscription the second publisher hands over after
+    `cancel()`. Inputs that would settle it: `source.send(completion: .finished)` and then
+    `other.send(completion: .finished)`; `cancel()` and then `other.subscription?(other.link)` over
+    `handsOver: false`.
