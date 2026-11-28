@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_values_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request unlimited", "up sends in1", "in1 subscribed", "in1 handed over", "in1 request unlimited", "up got back max 0", "in1 sends 111", "subscriber value 111", "in1 got back max 0", "in1 sends 112", "subscriber value 112", "in1 got back max 0", "up sends in2", "in1 cancel", "in2 subscribed", "in2 handed over", "in2 request unlimited", "up got back max 0", "in2 sends 121", "subscriber value 121", "in2 got back max 0", "in2 sends 122", "subscriber value 122", "in2 got back max 0", "in2 sends finished", "in2 end returned", "up sends finished", "subscriber finished", "up end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37467fb4ec15249032e49694c7123a12a7f2f90869fd07c3c4df6d831a9a67fa"
+}

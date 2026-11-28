@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/prop_SwitchToLatest_upstream_boundary",
+  "records": [
+    {
+      "key": "upstream is the receiver",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd2faf45267290545a4b23d06cc48c8f540cc5667125a3b8fbb5b35e301b1b0f"
+}

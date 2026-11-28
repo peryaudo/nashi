@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/flat_map_first_calls",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "up subscribed", "up handed over", "up request unlimited", "-- attached", "subscriber requests max 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2677de6ea454456c7796d19829a4514b8838f6d2a96d41feaa42148cbc0b697d"
+}

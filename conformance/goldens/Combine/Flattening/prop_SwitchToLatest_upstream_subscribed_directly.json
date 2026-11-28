@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/prop_SwitchToLatest_upstream_subscribed_directly",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value in1", "sink value in2", "sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0b24eac502795d64509cfcd46dcf130fabefb94f10d94350930574748a3d245"
+}

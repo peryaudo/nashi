@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/typealias_FlatMap_Output_sink",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["v1", "v2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c52ce32eaad2464248320c9ae16fe8605fb659ec4a9186f6006a0e2b8f00682"
+}

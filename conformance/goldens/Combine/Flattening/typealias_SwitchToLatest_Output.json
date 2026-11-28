@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Flattening/typealias_SwitchToLatest_Output",
+  "records": [
+    {
+      "key": "Output is String",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Output is not Just",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c59a604353547575cdc438b6dd6f105c3445a5fb1f886ce761ea9b50a0081008"
+}

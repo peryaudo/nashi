@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/compile_Publisher_switch_to_latest_upstream_never",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "335f74c0e22ad330d1c78aa7dd884f7abc39f685c01d8c5c4bf95c857146f6e2"
+}

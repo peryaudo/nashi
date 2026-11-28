@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_upstream_init",
+  "records": [
+    {
+      "key": "upstream is the upstream given",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29ad6131afac9faa8b55bfbdbfef22736d426d53e0c4addd0b1079a045b38bf7"
+}

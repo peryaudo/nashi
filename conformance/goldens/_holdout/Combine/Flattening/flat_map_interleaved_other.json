@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/flat_map_interleaved_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request unlimited", "up sends 101", "transform 101", "in1 subscribed", "in1 handed over", "in1 request unlimited", "up got back max 0", "up sends 102", "transform 102", "in2 subscribed", "in2 handed over", "in2 request unlimited", "up got back max 0", "in1 sends 111", "subscriber value 111", "in1 got back max 0", "in2 sends 121", "subscriber value 121", "in2 got back max 0", "in1 sends 112", "subscriber value 112", "in1 got back max 0", "in2 sends 122", "subscriber value 122", "in2 got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d831acb954752d9273e668af455305e45ebc3be02a9fbabc209530768095def6"
+}

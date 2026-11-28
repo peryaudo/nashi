@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/compile_SwitchToLatest_upstream",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af301cf0934e87537353b679bbd07016fc4f415afd97a2612399747047b37d43"
+}

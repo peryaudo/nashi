@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/flat_map_empty_upstream_sink",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2eeb2d0e677fad4138c29c269f843849686ac205152940868e6ea24b9a0021a8"
+}

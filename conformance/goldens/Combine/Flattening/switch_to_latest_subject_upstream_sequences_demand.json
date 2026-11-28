@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_subject_upstream_sequences_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests max 2", "subscriber value 11", "subscriber value 12", "-- sent the first", "-- sent the second", "subscriber requests max 1", "subscriber value 21", "subscriber requests max 1", "subscriber value 22"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8ec9fb17f80875f1844942e639f380432945e8ce22f5a0693535ecc5370c9f4"
+}

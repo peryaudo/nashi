@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_inner_demand_none",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "up subscribed", "up handed over", "up request unlimited", "up sends in1", "in1 subscribed", "in1 handed over", "up got back max 0", "-- in1 handed over", "subscriber requests max 2", "in1 request max 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fc72fddf401d808a421d5c872395e354d8e22333391a49477471789e9375cb7"
+}

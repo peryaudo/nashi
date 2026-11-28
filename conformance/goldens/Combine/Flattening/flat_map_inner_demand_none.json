@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/flat_map_inner_demand_none",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "up subscribed", "up handed over", "up request unlimited", "up sends 1", "transform 1", "in1 subscribed", "in1 handed over", "in1 request max 1", "up got back max 0", "-- in1 handed over"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73d4a62c3be778c3d647096da2f3e6d79d16c994bdf1a1f24525029156e2a06b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/compile_type_FlatMap",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f6a6d2421819034148c9d1ac273cdfa48367afa701160983f5df92315258aed"
+}

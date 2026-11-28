@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/flat_map_up_never_inner_failure_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "up subscribed", "up handed over", "up request unlimited", "-- attached", "subscriber requests unlimited", "up sends 101", "transform 101", "in1 subscribed", "in1 handed over", "in1 request unlimited", "up got back max 0", "up sends 102", "transform 102", "in2 subscribed", "in2 handed over", "in2 request unlimited", "up got back max 0", "in2 sends failure bang", "in1 cancel", "subscriber failure bang", "in2 end returned", "-- in2 failed", "in1 sends 112", "subscriber value 112", "in1 got back max 0", "up sends 103", "up got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3c9ce969f3b39d15e21cd104d02a5fd5699281d3fcf9f54ed74816e5a203f8e"
+}

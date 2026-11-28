@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_after_completion",
+  "records": [
+    {
+      "key": "a further inner publisher",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request unlimited", "up sends in1", "in1 subscribed", "in1 handed over", "in1 request unlimited", "up got back max 0", "in1 sends finished", "in1 end returned", "up sends finished", "subscriber finished", "up end returned", "-- finished", "up sends in2", "up got back max 0", "in2 sends 21", "in2 has no subscriber"]
+    },
+    {
+      "key": "a further element of in1",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request unlimited", "up sends in1", "in1 subscribed", "in1 handed over", "in1 request unlimited", "up got back max 0", "in1 sends finished", "in1 end returned", "up sends finished", "subscriber finished", "up end returned", "-- finished", "in1 sends 12", "subscriber value 12", "in1 got back max 0"]
+    },
+    {
+      "key": "a request",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request unlimited", "up sends in1", "in1 subscribed", "in1 handed over", "in1 request unlimited", "up got back max 0", "in1 sends finished", "in1 end returned", "up sends finished", "subscriber finished", "up end returned", "-- finished", "subscriber requests max 1"]
+    },
+    {
+      "key": "cancel",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request unlimited", "up sends in1", "in1 subscribed", "in1 handed over", "in1 request unlimited", "up got back max 0", "in1 sends finished", "in1 end returned", "up sends finished", "subscriber finished", "up end returned", "-- finished", "subscriber cancels"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "238b0fdd045eaaeeb1db8586064793be2a3a8a77e5cee9c2a2fcea65bde28874"
+}

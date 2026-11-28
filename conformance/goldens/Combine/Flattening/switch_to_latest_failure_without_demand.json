@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_failure_without_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "up subscribed", "up handed over", "up request unlimited", "up sends in1", "in1 subscribed", "in1 handed over", "up got back max 0", "in1 sends failure boom", "up cancel", "subscriber failure boom", "in1 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3ac51f2efb6a02e3f72cbed1a4f41ea3a07e556213bb62b2fdc2f58c920106a"
+}

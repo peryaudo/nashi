@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/typealias_SwitchToLatest_Output_inner_never",
+  "records": [
+    {
+      "key": "Output is String",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "629b817bc30b394937cc6e19922abc80476821f1fc96be512baf3dbaa0bc3199"
+}

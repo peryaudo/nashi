@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_upstream_failure_no_inner",
+  "records": [
+    {
+      "key": "after an inner publisher finished",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request unlimited", "up sends in1", "in1 subscribed", "in1 handed over", "in1 request unlimited", "up got back max 0", "in1 sends 11", "subscriber value 11", "in1 got back max 0", "in1 sends finished", "in1 end returned", "-- no inner publisher active", "up sends failure boom", "subscriber failure boom", "up end returned"]
+    },
+    {
+      "key": "before any inner publisher",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request unlimited", "up sends failure boom", "subscriber failure boom", "up end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "211c16731d5cea77917527504e83041e8b209eb5b2981a3e037bc6d23b916542"
+}

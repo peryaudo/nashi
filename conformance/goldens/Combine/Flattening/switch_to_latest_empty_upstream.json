@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_empty_upstream",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request unlimited", "up sends finished", "subscriber finished", "up end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d7eebae275fd8d7349ae2db3ea0cdcb345e57e56f64af55f6ef347844ceb218"
+}

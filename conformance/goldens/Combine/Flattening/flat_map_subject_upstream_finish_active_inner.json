@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/flat_map_subject_upstream_finish_active_inner",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["transform 1", "-- upstream finished", "sink value 11", "-- inner sent 11", "sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2652bf66b2f66524db6b7587a938b9deb27067ad61fba14116cc4b3c035334be"
+}

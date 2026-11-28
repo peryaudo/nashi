@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/FlatMap_generic",
+  "records": [
+    {
+      "key": "collected",
+      "kind": "value",
+      "value": ["[4, 5]"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf6c0bae777fe01c33f3f1a2bd09287ff7ecd38599c187dcfd0750ae3b6eb534"
+}

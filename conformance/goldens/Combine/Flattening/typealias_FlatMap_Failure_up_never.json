@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/typealias_FlatMap_Failure_up_never",
+  "records": [
+    {
+      "key": "Failure is Oops",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a6016d9cd8e34ef6e16a2ac6a0d600aba8ed682bc4a8d0fe23403bca1062fee"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Flattening/flat_map_reentrant_cancel_two_active",
+  "records": [
+    {
+      "key": "subscriber",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "subscriber value 11", "subscriber cancels", "-- cancelled inside receive", "subscriber value 21", "subscriber value 12"]
+    },
+    {
+      "key": "up",
+      "kind": "value",
+      "value": ["up subscribed @2", "up handed over @2", "up request unlimited @2", "up sends 1 @2", "transform 1 @2", "up got back max 0 @2", "up sends 2 @2", "transform 2 @2", "up got back max 0 @2", "up cancel @4"]
+    },
+    {
+      "key": "in1",
+      "kind": "value",
+      "value": ["in1 subscribed @2", "in1 handed over @2", "in1 request unlimited @2", "in1 sends 11 @2", "in1 cancel @4", "in1 got back max 0 @4", "in1 sends 12 @6", "in1 got back max 0 @7"]
+    },
+    {
+      "key": "in2",
+      "kind": "value",
+      "value": ["in2 subscribed @2", "in2 handed over @2", "in2 request unlimited @2", "in2 cancel @4", "in2 sends 21 @5", "in2 got back max 0 @6"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f4134b4ca53799afb84751d976bcc2174719e6948927b9d17363fe786616369"
+}

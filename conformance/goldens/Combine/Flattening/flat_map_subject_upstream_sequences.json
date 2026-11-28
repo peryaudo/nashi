@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/flat_map_subject_upstream_sequences",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value 11", "sink value 12", "-- sent 1", "sink value 21", "sink value 22", "sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2895041818031c5cd5d49550fc31202d277c13f74833c857ae212d58a0dc84d6"
+}

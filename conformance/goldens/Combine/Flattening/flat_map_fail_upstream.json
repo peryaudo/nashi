@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/flat_map_fail_upstream",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink failure boom"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a61f1bd8dced0bbcffeaff20a31831ed46cd62f94a2c03ded54e727fb6856e79"
+}

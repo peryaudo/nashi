@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/flat_map_current_value_inner",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["transform 1", "sink value 10", "-- sent 1", "transform 2", "sink value 20", "-- sent 2", "sink value 11", "sink value 21"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af4b21c2f07ef21913b44f619444e3a2c373058f7c373601871c5cdecb1ab570"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Flattening/flat_map_held_order",
+  "records": [
+    {
+      "key": "subscriber",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "-- both held", "subscriber requests max 1", "subscriber value 21", "-- after one request", "subscriber requests max 1", "subscriber value 11", "-- after two requests"]
+    },
+    {
+      "key": "up",
+      "kind": "value",
+      "value": ["up subscribed @1", "up handed over @1", "up request unlimited @1", "up sends 1 @1", "transform 1 @1", "up got back max 0 @1", "up sends 2 @1", "transform 2 @1", "up got back max 0 @1"]
+    },
+    {
+      "key": "in1",
+      "kind": "value",
+      "value": ["in1 subscribed @1", "in1 handed over @1", "in1 request max 1 @1", "in1 sends 11 @1", "in1 got back max 0 @1", "in1 request max 1 @7"]
+    },
+    {
+      "key": "in2",
+      "kind": "value",
+      "value": ["in2 subscribed @1", "in2 handed over @1", "in2 request max 1 @1", "in2 sends 21 @1", "in2 got back max 0 @1", "in2 request max 1 @4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74a8015d1ea53500b1a61409cab68eb50467215e289603efc4f6ca0fa22a81de"
+}

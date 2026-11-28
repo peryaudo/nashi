@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Flattening/SwitchToLatest_receive_subscriber_same_as_subscribe",
+  "records": [
+    {
+      "key": "subscribe",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests max 1", "up subscribed", "up handed over", "up request unlimited", "up sends in1", "in1 subscribed", "in1 handed over", "in1 request max 1", "up got back max 0", "in1 sends 11", "subscriber value 11", "in1 got back max 0"]
+    },
+    {
+      "key": "receive(subscriber:) the same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bec8fe0b47bc26f01420ee13553174b3c514df1b045d5f91589b1541bcc9bdf"
+}

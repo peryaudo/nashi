@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/switch_to_latest_reentrant_inner_request",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests max 1", "up subscribed", "up handed over", "up request unlimited", "up sends in1", "in1 subscribed", "in1 handed over", "in1 request max 1", "in1 sends 11", "subscriber value 11", "in1 got back max 0", "up got back max 0", "-- in1 sent", "subscriber requests max 1", "in1 request max 1", "in1 sends 12", "subscriber value 12", "in1 got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f45860887af234700e0b8229ca93c710dccc42e578d7e846f196d51df7592111"
+}

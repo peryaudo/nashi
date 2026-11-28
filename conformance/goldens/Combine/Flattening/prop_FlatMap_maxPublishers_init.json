@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Flattening/prop_FlatMap_maxPublishers_init",
+  "records": [
+    {
+      "key": "max 1",
+      "kind": "value",
+      "value": "max 1"
+    },
+    {
+      "key": "unlimited",
+      "kind": "value",
+      "value": "unlimited"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05e9cc9d32785f96caa22552d4b101a6d51ec3966bf7706bd798f531dfee4d14"
+}

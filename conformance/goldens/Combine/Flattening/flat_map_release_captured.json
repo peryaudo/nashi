@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Flattening/flat_map_release_captured",
+  "records": [
+    {
+      "key": "captured alive while subscribed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "captured alive after the completion",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscriber alive after the completion",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ef487212a23e2ec3d4bf9d6f069ccbcdf3f378032af79a3ed67b1d63a715d7f"
+}

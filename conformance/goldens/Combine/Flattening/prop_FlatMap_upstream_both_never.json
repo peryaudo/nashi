@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Flattening/prop_FlatMap_upstream_both_never",
+  "records": [
+    {
+      "key": "upstream is the receiver",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "transform 3",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b21bd50a7e530fd76eff27112e495bad6007b7ccb4d7f742e907edccc6644a7e"
+}

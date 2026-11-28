@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Flattening/flat_map_inner_got_back",
+  "records": [
+    {
+      "key": "unlimited",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request unlimited", "up sends 1", "transform 1", "in1 subscribed", "in1 handed over", "in1 request unlimited", "up got back max 0", "in1 sends 11", "subscriber value 11", "in1 got back max 0", "subscriber requests max 1", "in1 sends 12", "subscriber value 12", "in1 got back max 0"]
+    },
+    {
+      "key": "max 3",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests max 3", "up subscribed", "up handed over", "up request unlimited", "up sends 1", "transform 1", "in1 subscribed", "in1 handed over", "in1 request max 1", "up got back max 0", "in1 sends 11", "subscriber value 11", "in1 got back max 1", "subscriber requests max 1", "in1 sends 12", "subscriber value 12", "in1 got back max 1"]
+    },
+    {
+      "key": "no request",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "up subscribed", "up handed over", "up request unlimited", "up sends 1", "transform 1", "in1 subscribed", "in1 handed over", "in1 request max 1", "up got back max 0", "in1 sends 11", "in1 got back max 0", "subscriber requests max 1", "subscriber value 11", "in1 request max 1", "in1 sends 12", "in1 got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "587ee70f6e8d88dee08ce02fae51120d4e10013dce5a360385ed3e97dde4767a"
+}

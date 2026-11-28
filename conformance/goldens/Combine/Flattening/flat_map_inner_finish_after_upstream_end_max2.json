@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/flat_map_inner_finish_after_upstream_end_max2",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests unlimited", "up subscribed", "up handed over", "up request max 2", "up sends 1", "transform 1", "in1 subscribed", "in1 handed over", "in1 request unlimited", "up got back max 0", "up sends 2", "transform 2", "in2 subscribed", "in2 handed over", "in2 request unlimited", "up got back max 0", "up sends finished", "up end returned", "-- up finished", "in1 sends finished", "in1 end returned", "-- in1 finished", "in2 sends finished", "subscriber finished", "in2 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9dd6c286b8849c1e68be0b6ac3faf3d93cc24837a48f96c1de7ec8817882d777"
+}

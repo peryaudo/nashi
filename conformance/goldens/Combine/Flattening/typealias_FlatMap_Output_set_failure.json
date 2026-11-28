@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Flattening/typealias_FlatMap_Output_set_failure",
+  "records": [
+    {
+      "key": "Output is String",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfaaa27c5e917c5835873b0e940ab54c09fd7bbe84b82ba918384621e9dfe335"
+}
