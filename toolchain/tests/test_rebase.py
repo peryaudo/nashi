@@ -274,18 +274,94 @@ class Applying(Case):
 
 
 class Tags(Case):
-    def test_tags_that_are_there_are_not_fetched_again(self):
-        first = self.passes(OLD, NEAR)
+    def logged_git(self):
+        """A `git` first on PATH that writes each command line to a file and runs the real one: (environment, log)."""
+        directory, log = os.path.join(self.dir, "logged"), os.path.join(self.dir, "git.log")
+        os.mkdir(directory)
+        write(os.path.join(directory, "git"), '#!/bin/sh\necho "$*" >> "%s"\nexec "%s" "$@"\n' % (log, REAL_GIT))
+        os.chmod(os.path.join(directory, "git"), 0o755)
+        return {"PATH": os.pathsep.join((directory, self.bin, os.environ["PATH"]))}, log
+
+    def transfers(self, log):
+        """The transfers in the log, in order, and the log emptied: [`ls-remote` or `fetch`]."""
+        found = [word for line in read(log).splitlines() for word in line.split() if word in ("ls-remote", "fetch")]
+        write(log, "")
+        return found
+
+    def other_mirror(self, tag, commit):
+        """A mirror like the fixture's whose `tag` stands for `commit`."""
+        mirror = os.path.join(self.dir, "other-mirror")
+        os.makedirs(os.path.join(mirror, "swiftlang"))
+        repository = os.path.join(mirror, "swiftlang", "swift.git")
+        real_git("clone", "-q", "--bare", os.path.join(self.mirror, "swiftlang", "swift.git"), repository)
+        real_git("tag", "--force", tag, commit, cwd=repository)
+        return mirror
+
+    def test_a_tag_the_remote_still_answers_as_the_commit_held_is_asked_for_and_not_fetched_again(self):
+        env, log = self.logged_git()
+        first = self.passes(OLD, NEAR, env=env)
+        self.assertEqual(self.transfers(log), ["ls-remote", "fetch", "ls-remote", "fetch"])
+        self.assertEqual(self.passes(OLD, NEAR, env=env), first)
+        self.assertEqual(self.transfers(log), ["ls-remote", "ls-remote"])
+        # One tag held, one not: only the one that is not there is fetched.
+        self.assertEqual(self.tool(OLD, SAME, env=env)[0], 1)
+        self.assertEqual(self.transfers(log), ["ls-remote", "ls-remote", "fetch"])
+
+    def test_tags_that_are_there_are_not_judged_when_the_remote_cannot_be_asked(self):
+        self.passes(OLD, NEAR)
         aside = self.mirror + ".aside"
         os.rename(self.mirror, aside)
         os.mkdir(self.mirror)
         try:
-            self.assertEqual(self.passes(OLD, NEAR), first)
-            self.fails(3, "cannot fetch the tag %s of file://%s" % (SAME, os.path.join(self.mirror, "swiftlang", "swift.git")),
-                       OLD, SAME)
+            out, err = self.fails(3, "toolchain/rebase: cannot ask file://%s for the tag %s: git exited with status 128"
+                                  % (os.path.join(self.mirror, "swiftlang", "swift.git"), OLD), OLD, NEAR)
+            self.assertEqual(out, "")
         finally:
             os.rmdir(self.mirror)
             os.rename(aside, self.mirror)
+        self.assertEqual(len(self.passes(OLD, NEAR)), 5)
+
+    def test_a_tag_fetched_from_one_remote_is_not_taken_for_the_tag_of_another(self):
+        # The store is one for every remote. In the other mirror SAME is the commit that holds the last patch.
+        other = self.other_mirror(SAME, self.commits[HELD])
+        conflicting = [self.first_line(OLD, SAME), NAMES[0] + ": conflict (lib/a)", NAMES[1] + ": conflict (lib/a)",
+                       NAMES[2] + ": applied",
+                       "toolchain/rebase: 1 of 3 patches applied to %s, 0 dropped, 2 conflicting" % SAME]
+        status, out, err = self.tool(OLD, SAME)
+        self.assertEqual((status, err, out.splitlines()), (1, "", conflicting))
+        status, out, err = self.tool(OLD, SAME, "--patches", self.patches, "--pins", self.pins, "--mirror", other, defaults=False)
+        self.assertEqual((status, err), (0, ""), out)
+        self.assertEqual(out.splitlines(), [
+            "toolchain/rebase: %s is %s, %s is %s" % (OLD, self.commits[OLD], SAME, self.commits[HELD]),
+            NAMES[0] + ": applied", NAMES[1] + ": applied", NAMES[2] + ": dropped (%s holds the change already)" % SAME,
+            "toolchain/rebase: 2 of 3 patches applied to %s, 1 dropped, 0 conflicting" % SAME])
+        # And back: the first remote's tag is judged again, not what the other left in the store.
+        status, out, err = self.tool(OLD, SAME)
+        self.assertEqual((status, err, out.splitlines()), (1, "", conflicting))
+
+    def test_a_tag_the_remote_moved_since_it_was_fetched_is_fetched_again(self):
+        other = self.other_mirror(SAME, self.commits[SAME])
+        arguments = (OLD, SAME, "--patches", self.patches, "--pins", self.pins, "--mirror", other)
+        self.assertEqual(self.tool(*arguments, defaults=False)[0], 1)
+        real_git("tag", "--force", SAME, self.commits[HELD], cwd=os.path.join(other, "swiftlang", "swift.git"))
+        status, out, err = self.tool(*arguments, defaults=False)
+        self.assertEqual((status, err), (0, ""), out)
+        self.assertEqual(out.splitlines()[0], "toolchain/rebase: %s is %s, %s is %s" % (OLD, self.commits[OLD], SAME, self.commits[HELD]))
+        self.assertEqual(self.subjects(), ["upstream adds the file NEW", "fixture: change line ten", "fixture: change line ten again"])
+
+    def test_an_annotated_tag_is_asked_for_by_the_commit_it_stands_for(self):
+        other = self.other_mirror(SAME, self.commits[SAME])
+        repository = os.path.join(other, "swiftlang", "swift.git")
+        real_git("tag", "--force", "--annotate", "-m", "the release", SAME, self.commits[HELD], cwd=repository)
+        self.assertNotEqual(real_git("rev-parse", "refs/tags/" + SAME, cwd=repository), self.commits[HELD])
+        env, log = self.logged_git()
+        arguments = (OLD, SAME, "--patches", self.patches, "--pins", self.pins, "--mirror", other)
+        for transfers in (["ls-remote", "fetch", "ls-remote", "fetch"], ["ls-remote", "ls-remote"]):
+            status, out, err = self.tool(*arguments, defaults=False, env=env)
+            self.assertEqual((status, err), (0, ""), out)
+            self.assertEqual(out.splitlines()[0],
+                             "toolchain/rebase: %s is %s, %s is %s" % (OLD, self.commits[OLD], SAME, self.commits[HELD]))
+            self.assertEqual(self.transfers(log), transfers)
 
     def test_a_tag_the_repository_does_not_have_is_refused(self):
         out, err = self.fails(4, "refused: file://%s has no tag swift-1.0-RELEASE" % os.path.join(self.mirror, "swiftlang", "swift.git"),

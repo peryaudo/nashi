@@ -14,10 +14,13 @@ no conflict is resolved, nothing is built.
 
 What a run does
 ---------------
-1. Fetches each tag with depth 1 into $NASHI_TOOLCHAIN_DIR/swift-rebase/repository.git, a
-   repository of this tool alone; a tag that is there is not fetched again. The tag that
-   PINS.json pins must stand for the pinned commit. The checkout of toolchain/fetch and the
-   copy of toolchain/build are neither read nor written.
+1. Asks the repository (github.com, or the one --mirror names) which commit each tag stands
+   for, at every run, and fetches the tag with depth 1 into
+   $NASHI_TOOLCHAIN_DIR/swift-rebase/repository.git, a repository of this tool alone, unless
+   that repository holds the tag as that very commit. What an earlier run fetched, from this
+   remote or another, is never taken for the tag: a run that cannot reach the remote judges
+   nothing. The tag that PINS.json pins must stand for the pinned commit. The checkout of
+   toolchain/fetch and the copy of toolchain/build are neither read nor written.
 2. Checks <from-tag> out into $NASHI_TOOLCHAIN_DIR/swift-rebase/work, which it removes and makes
    anew at every run, and applies the series there exactly (`git am --no-3way`), as
    toolchain/build does. A series that does not apply there was not made on <from-tag>: the run
@@ -185,22 +188,47 @@ def take_lock(home):
     return lock
 
 
-def obtain(store, tag, entry, mirror):
-    """The commit `tag` stands for in the store, fetched from the repository of `entry` when it is not there."""
+def asked(store, remote, tag):
+    """The commit `tag` stands for at `remote` now, as the remote itself answers; None when it has no such tag."""
     ref = "refs/tags/" + tag
+    run = git(store, "ls-remote", remote, ref, ref + "^{}", check=False, transfer=True)
+    if run.returncode != 0:
+        raise Cannot("ask %s for the tag %s: git exited with status %d%s"
+                     % (remote, tag, run.returncode, BUILD.last_line(run.stderr)))
+    answers = {}
+    for line in run.stdout.decode("utf-8", "replace").splitlines():
+        name, tab, listed = line.partition("\t")
+        if tab and listed in (ref, ref + "^{}"):
+            if listed in answers:
+                raise Cannot("ask %s for the tag %s: it answered %s twice" % (remote, tag, listed))
+            answers[listed] = name
+    return answers.get(ref + "^{}", answers.get(ref))
+
+
+def obtain(store, tag, entry, mirror):
+    """The commit `tag` stands for at the repository of `entry` now, with that commit in the store.
+
+    The store is one for every run, whatever remote the run names, so what it holds under the name
+    of a tag decides nothing: the remote is asked at every run, and the tag is fetched unless the
+    store holds it as the commit the remote answered.
+    """
+    ref = "refs/tags/" + tag
+    remote = FETCH.remote_of(entry, mirror)
+    there = asked(store, remote, tag)
+    if there is None:
+        raise Refused("%s has no tag %s" % (remote, tag))
     found = git(store, "rev-parse", "--verify", "--quiet", ref + "^{commit}", check=False)
-    if found.returncode != 0:
-        remote = FETCH.remote_of(entry, mirror)
+    if found.returncode != 0 or text(found) != there:
         run = git(store, "fetch", "--quiet", "--depth", "1", "--no-tags", "--force", remote, "+%s:%s" % (ref, ref),
                   check=False, transfer=True)
         if run.returncode != 0:
-            said = run.stderr.decode("utf-8", "replace")
-            if "couldn't find remote ref" in said:
-                raise Refused("%s has no tag %s" % (remote, tag))
             raise Cannot("fetch the tag %s of %s: git exited with status %d%s"
                          % (tag, remote, run.returncode, BUILD.last_line(run.stderr)))
         found = git(store, "rev-parse", "--verify", ref + "^{commit}")
     commit = text(found)
+    if commit != there:
+        git(store, "update-ref", "-d", ref)
+        raise Cannot("fetch the tag %s of %s: it answered the commit %s and sent %s" % (tag, remote, there, commit))
     if tag == entry["tag"] and commit != entry["commit"]:
         git(store, "update-ref", "-d", ref)
         raise Refused("the tag %s is the commit %s, but the pin is %s" % (tag, commit, entry["commit"]))
