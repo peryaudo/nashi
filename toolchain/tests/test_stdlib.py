@@ -47,11 +47,11 @@ linked by swiftc's driver, and run.
   The driver links such a client in one step: it hands clang the triple without the version,
   for which clang finds the C library (`program_deployed_to` below).
 
-What the linker says is not the target's to decide: the driver leaves the linker to clang
-(test_objc_metadata.py), and the GNU linker of a machine may warn of a writable segment that
-can be executed in a program that holds a key path or a type that conforms to AsyncSequence,
-for the host as for the target. The programs that are held to silence hold neither, and a test
-holds the two triples to the same words for programs that do.
+The driver links for the target with lld (patch 0023), as the libraries are linked. Left to
+clang, the link is the GNU linker's, which warns of a writable segment that can be executed in
+every program that holds a key path or a type that conforms to AsyncSequence. Programs of both
+are held to silence here, and to an image without such a segment; a linker that `-use-ld`
+names is still the one taken, and no other triple is given one.
 
 The Objective-C runtime has a messenger for aarch64 alone, so no job of toolchain/build ends
 with status 0 on another machine, and every test here fails there and says so.
@@ -370,13 +370,15 @@ class Programs(Case):
         for name, triple, flags in (("modules", self.triple, ()), ("modules-optimized", self.triple, ("-O",)),
                                     ("modules-host", "%s-unknown-linux-gnu" % self.arch, ())):
             with self.subTest(triple=triple, flags=flags):
-                self.assertEqual(self.output(self.program(name, [source], *flags, triple=triple)), expected)
+                # The program holds key paths: for the target the linker says nothing of them (below).
+                build = self.silent_program if triple == self.triple else self.program
+                self.assertEqual(self.output(build(name, [source], *flags, triple=triple)), expected)
 
-    def test_what_the_linker_says_of_a_writable_constant_it_says_for_the_host_as_well(self):
-        # Why the programs held to silence hold no key path and no sequence of their own: the
-        # compiler puts a key path, and the conformance of a type to AsyncSequence, into a writable
-        # section named .rodata, and the GNU linker of some versions warns of the segment it makes
-        # of that. The warning is the linker's, for every triple; the target adds no word to it.
+    def test_a_program_of_a_key_path_or_a_sequence_of_its_own_links_for_the_target_without_a_word(self):
+        # The compiler puts a key path, and the conformance of a type to AsyncSequence, into a
+        # writable section named .rodata. The GNU linker makes a segment of it that can be written
+        # and executed, and of some versions warns of it at every link; lld, which the driver takes
+        # for the target, makes none.
         sources = {"key-path": ("print([3, 1, 2].map(\\.description).sorted())\n", '["1", "2", "3"]\n'),
                    "sequence": ("struct Twice: AsyncSequence, AsyncIteratorProtocol {\n  var left = 2\n"
                                 "  mutating func next() async -> Int? { left -= 1; return left >= 0 ? left : nil }\n"
@@ -386,14 +388,32 @@ class Programs(Case):
             with self.subTest(kind=kind):
                 directory = self.directory(kind)
                 source = self.source(directory, "main.swift", text)
-                said = {}
-                for name, triple in (("target", self.triple), ("host", "%s-unknown-linux-gnu" % self.arch)):
-                    program = os.path.join(directory, name)
-                    run = self.run_command([self.swiftc, "-target", triple, source, "-o", program], cwd=directory)
-                    self.assertEqual((run.returncode, run.stdout), (0, ""), run.stderr)
-                    self.assertEqual(self.output(program), printed)
-                    said[name] = run.stderr.replace(program, "<program>")
-                self.assertEqual(said["target"], said["host"])
+                self.assertIn("\\." if kind == "key-path" else ": AsyncSequence", text)
+                for name, triple in (("target", self.triple), ("earlier", test_target.nashi_triple(self.arch, "17.0")),
+                                     ("host", "%s-unknown-linux-gnu" % self.arch)):
+                    with self.subTest(triple=triple):
+                        program = os.path.join(directory, name)
+                        run = self.run_command([self.swiftc, "-target", triple, source, "-o", program], cwd=directory)
+                        self.assertEqual((run.returncode, run.stdout), (0, ""), run.stderr)
+                        self.assertEqual(self.output(program), printed)
+                        if triple.startswith(self.arch + "-nashi-"):
+                            self.assertEqual(run.stderr, "")
+                            self.assertEqual(self.segments_written_and_executed(program), [])
+                # The linker clang takes by itself is still there for whoever names it, and the program is the same.
+                program = os.path.join(directory, "named")
+                run = self.run_command([self.swiftc, "-target", self.triple, "-use-ld=bfd", source, "-o", program], cwd=directory)
+                self.assertEqual((run.returncode, run.stdout), (0, ""), run.stderr)
+                self.assertEqual(self.output(program), printed)
+
+    def segments_written_and_executed(self, image):
+        """The LOAD segments of an image that are writable and executable at once, as readelf prints them."""
+        lines = [line for line in self.llvm("llvm-readelf", "-l", "-W", image).splitlines() if line.split()[:1] == ["LOAD"]]
+        self.assertGreaterEqual(len(lines), 2, lines)
+        # Type Offset VirtAddr PhysAddr FileSiz MemSiz Flg Align: the flags are what lies between the sizes and the alignment.
+        flags = ["".join(line.split()[6:-1]) for line in lines]
+        for flag in flags:
+            self.assertRegex(flag, r"\A[RWE]+\Z")
+        return [flag for flag in flags if "W" in flag and "E" in flag]
 
     def tasks(self, name, main, *flags):
         directory = self.directory(name)
@@ -547,6 +567,26 @@ class Versions(Case):
                     self.assertEqual([arg for arg in link_job if arg.startswith("--target")], ["--target=%s-nashi-linux-gnu" % written])
             compile_job, link_job = self.jobs(test_target.nashi_triple(written))
             self.assertEqual([arg for arg in link_job if arg.startswith("--target")], ["--target=%s-nashi-linux-gnu" % written])
+
+    def test_the_driver_takes_lld_for_the_target_at_every_version_and_names_no_linker_for_another_triple(self):
+        def linkers(triple, *flags):
+            directory = self.directory("linkers")
+            source = self.source(directory, "main.swift", "print(1)\n")
+            out, err = self.checked([self.swiftc, "-driver-print-jobs", "-target", triple, *flags, source, "-o", os.path.join(directory, "main")])
+            (job,) = [job for job in (shlex.split(line) for line in out.splitlines() if line.strip())
+                      if os.path.basename(job[0]).startswith("clang")]
+            return [arg for arg in job if arg.startswith("-fuse-ld")]
+
+        for written in ("aarch64", "arm64", "x86_64"):
+            for version in ("", "17.0"):
+                with self.subTest(arch=written, version=version):
+                    triple = test_target.nashi_triple(written, version)
+                    self.assertEqual(linkers(triple), ["-fuse-ld=lld"])
+                    self.assertEqual(linkers(triple, "-use-ld=bfd"), ["-fuse-ld=bfd"])
+        for triple in ("%s-unknown-linux-gnu" % self.arch, "%s-nashi-linux-musl" % self.arch):
+            with self.subTest(triple=triple):
+                self.assertEqual(linkers(triple), [])
+                self.assertEqual(linkers(triple, "-use-ld=lld"), ["-fuse-ld=lld"])
 
     def test_the_driver_hands_every_other_triple_to_clang_as_it_is_written(self):
         for triple in ("%s-unknown-linux17.0-gnu" % self.arch, "%s-unknown-linux-gnu" % self.arch, "%s-nashi-linux17.0-musl" % self.arch):

@@ -1,0 +1,29 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nashi <nashi@example.invalid>
+Date: Fri, 27 Nov 2026 20:00:00 -0800
+Subject: [PATCH 23/23] Driver: link a Nashi image with lld
+
+The driver left the choice of the linker to clang, which takes the GNU
+linker of the machine. The compiler emits a key path, and the
+conformance of a type to AsyncSequence, into a writable section named
+.rodata, and GNU ld warns of the segment it makes of it at every link
+of a program that holds one. The libraries of the target are linked by
+lld, which makes no such segment and lies beside the clang of the
+toolchain. Take lld for the target where no -use-ld names another.
+
+diff --git a/lib/Driver/UnixToolChains.cpp b/lib/Driver/UnixToolChains.cpp
+index ba4858ec9ac1020fdf12b50bb5155eff5b7581fc..8036fb90c0d54610f15af93655770a772f256a06 100644
+--- a/lib/Driver/UnixToolChains.cpp
++++ b/lib/Driver/UnixToolChains.cpp
+@@ -89,6 +89,11 @@ ToolChain::InvocationInfo toolchains::GenericUnix::constructInvocation(
+ }
+ 
+ std::string toolchains::GenericUnix::getDefaultLinker() const {
++  if (tripleIsNashi(getTriple())) {
++    // The linker the libraries of the target are linked with, and the one
++    // that lies beside the clang of the toolchain.
++    return "lld";
++  }
+   return "";
+ }
+ 

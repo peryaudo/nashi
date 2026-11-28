@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Nashi <nashi@example.invalid>
 Date: Thu, 26 Nov 2026 23:07:01 -0800
-Subject: [PATCH 07/22] ClangImporter: compile for the Objective-C runtime Nashi
+Subject: [PATCH 07/23] ClangImporter: compile for the Objective-C runtime Nashi
  ships
 
 Outside Darwin the importer compiled Objective-C for the runtime of

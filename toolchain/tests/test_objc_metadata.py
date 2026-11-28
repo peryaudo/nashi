@@ -28,7 +28,7 @@ against both builds of the runtime and counts its checks; the number is written 
 compiled by clang alone (objc_metadata/objc_only.m) is linked by the driver as well: none of its
 objects asks for the runtime's library, so the driver's link line has to. The same program is
 compiled and linked by the clang of the target alone, and the driver links it with that clang,
-found beside it, and the linker clang takes by default. A configuration file has no conditions,
+found beside it, and with lld (patch 0023), or the linker `-use-ld` names. A configuration file has no conditions,
 so a relocatable link would take the registration object into its output: it names the runtime's
 library by its file, which both linkers refuse in such a link, and the relocatable link that
 works is the one made without the file. Both are tried here.
@@ -653,7 +653,7 @@ class Program(Case):
                 self.run_checked(plain + [main, "-L", directory, "-lnmclasses", "-Wl,-rpath," + directory, "-o", program])
                 self.passes(program)
 
-    def test_the_driver_links_with_the_clang_beside_it_and_the_linker_of_its_choice_and_the_image_registers_once(self):
+    def test_the_driver_links_with_the_clang_beside_it_and_lld_unless_another_is_named_and_the_image_registers_once(self):
         self.assertEqual(os.path.join(os.path.dirname(self.swiftc), "clang"), self.target_clang)
         for variant in test_objc4.VARIANTS:
             with self.subTest(variant=variant):
@@ -675,9 +675,20 @@ class Program(Case):
                 (job,) = [shlex.split(line) for line in (out + err).splitlines() if " --target=%s " % self.triple in line + " "]
                 self.assertEqual(job[0], self.target_clang)
                 self.assertEqual(job.count("--no-default-config"), 1)
-                self.assertEqual([arg for arg in job if arg.startswith("-fuse-ld")], [])
+                # The linker of the target is lld, as for its libraries: clang's own choice, the
+                # GNU linker, warns of a segment at every link of a program that holds a key path.
+                self.assertEqual([arg for arg in job if arg.startswith("-fuse-ld")], ["-fuse-ld=lld"])
                 self.assertEqual(self.linked_sections(program)["objc_classlist"], 8)
                 status, out, err = test_objc4.execute([program])
+                self.assertEqual((status, out, err), (0, "done alone: 3 checks\n", ""))
+                # A linker that is named is the one taken, and the image registers the same.
+                named = os.path.join(directory, "alone-named")
+                out, err = self.run_checked([self.swiftc, "-v", "-target", self.triple, "-resource-dir", resources, "-use-ld=bfd",
+                                             "-L", lib, "-Xlinker", "-rpath", "-Xlinker", lib, alone, "-o", named])
+                (job,) = [shlex.split(line) for line in (out + err).splitlines() if " --target=%s " % self.triple in line + " "]
+                self.assertEqual([arg for arg in job if arg.startswith("-fuse-ld")], ["-fuse-ld=bfd"])
+                self.assertEqual(self.linked_sections(named)["objc_classlist"], 8)
+                status, out, err = test_objc4.execute([named])
                 self.assertEqual((status, out, err), (0, "done alone: 3 checks\n", ""))
 
     def test_the_driver_finds_the_registration_object_the_build_installed_and_clang_links_the_same_file(self):

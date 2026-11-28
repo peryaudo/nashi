@@ -104,12 +104,13 @@ component (`linux17`). Write the version with its minor component (`linux17.0`).
 | 0014 | The runtime states the iOS version a process presents, the pinned one, and answers the availability check from it. |
 | 0015 | Declarations of the few types of Foundation and CoreFoundation that the runtime names (`stdlib/include/nashi`). |
 | 0016 | CMake options that make the Linux SDK of the standard library's build the target: the triple and the platform directory. |
-| 0017 | swiftc is its own driver: it hands its command line to no `swift-driver` beside it, which would know none of 0008 to 0011 and 0018, and does not warn at every call that there is none. |
+| 0017 | swiftc is its own driver: it hands its command line to no `swift-driver` beside it, which would know none of 0008 to 0011, 0018 and 0023, and does not warn at every call that there is none. |
 | 0018 | The driver hands the clang that links the triple without its OS version, with the architecture as it was written: the version is the iOS version the sources deploy to, and clang finds no C library for a Linux triple that carries one. |
 | 0019 | `for await` takes `next()` where `next(isolation:)` is not available as a declaration: on the target the runtime that supports it is there at every deployment version (below) and the declaration from iOS 18. |
 | 0020 | The overlay of the C library takes the branches of Linux on the target: its sources ask `os(Linux)`, which is false there, for what glibc on Linux declares in its own way. |
 | 0021 | Concurrency runs on the libdispatch of Linux on the target: the executors of Linux, no vouchers, and the headers of libdispatch read without `TARGET_OS_MAC`, which the Objective-C runtime of the target sets. |
 | 0022 | A CMake option names the iOS version the libraries of the target are built for, and `StdlibDeploymentTarget` is held to it. |
+| 0023 | The driver links with lld, the linker of the target's libraries, which lies beside the clang of the toolchain; `-use-ld=` still names another. |
 
 Every other triple keeps what it had, among them `<arch>-unknown-linux-gnu`,
 `<arch>-unknown-linux17.0-gnu`, `<arch>-nashi-linux-musl` and `<arch>-nashi-linux-android`,
@@ -238,7 +239,8 @@ runtime from `objcrt.o`, an object of the runtime that is linked into the image 
   (`good_clang` in `build` reads and checks it). `clang -target <arch>-nashi-linux-gnu` of the
   copy compiles Objective-C for the runtime and links an image that registers itself, with the
   linker clang takes by default or with lld; the directory of `libobjc.so` is still named with
-  `-L`. swiftc finds that clang beside itself and links with it.
+  `-L`. swiftc finds that clang beside itself and links with it, and with the lld beside both
+  (patch 0023).
 
 What the configuration file cannot do. It is found by name: for a triple whose OS version has
 a single component (`aarch64-nashi-linux17-gnu`) clang looks for that name alone, finds no
@@ -278,7 +280,7 @@ the link line of each driver; a program of classes of both compilers that are fo
 `objc_getClass` before `main`; a program compiled and linked by clang for the target alone, with
 the default linker and with lld collecting sections, and the same link without the
 configuration file, which registers nothing; and swiftc's driver linking with the clang beside
-it and no `-use-ld`. It gives a list of triples of the target and of others to both compilers
+it, with lld when no `-use-ld` is given and with the linker one names. It gives a list of triples of the target and of others to both compilers
 and holds them to the same answer, states the one kind on which they differ, has a relocatable
 link by clang for the target refused by both linkers, and links a program from a relocatable
 object made with `--no-default-config`. The test fails, and says to run `toolchain/build`, on a record that names
@@ -332,6 +334,15 @@ deployment version ("What does not follow the iOS version" above), while the dec
 the library are introduced with the iOS versions of iOS. Where the compiler chooses between two
 declarations by the runtime alone, the two must be asked for both: `for await` (patch 0019).
 
+**The linker.** The driver links a program of the target with lld, with which the libraries
+are linked (patch 0023). clang's own choice is the GNU linker of the machine. The compiler
+emits a key path, and the conformance of a type to `AsyncSequence`, into a writable section
+named `.rodata`; the GNU ld of the measured machine (2.42) makes one segment of it that can be
+written and executed and warns of it (`has a LOAD segment with RWX permissions`), so that a
+program of any size linked with that one warning. lld makes no such segment. `-use-ld=`
+names another linker as for every triple, and the host triple keeps clang's choice and, on
+such a machine, the warning.
+
 **Left open.**
 
 - The driver puts `-lobjc` on the link line and not the Blocks runtime. A Swift source that
@@ -340,14 +351,6 @@ declarations by the runtime alone, the two must be asked for both: `for await` (
   (the tasks program of `tests/test_stdlib.py` does). The driver should name it; the resource
   directories that `tests/test_objc_metadata.py` makes hold no such library, so those tests
   change with it.
-- The driver leaves the linker to clang, which takes the GNU linker of the machine
-  (`tests/test_objc_metadata.py` holds it to that). The compiler emits a key path, and the
-  conformance of a type to `AsyncSequence`, into a writable section named `.rodata`, and the
-  GNU ld of the measured machine (2.42) warns of the segment it makes of it (`has a LOAD
-  segment with RWX permissions`), for the host triple as for the target: a program of any
-  size links with that one warning. lld, with which the libraries are linked, makes no such
-  segment (`-use-ld=lld`); the driver should take it for the target, and the test that holds
-  it to clang's choice changes with that.
 - `timespec.init(_: Duration)` and its three companions of the overlay are declared, for the
   target as for Linux, on the type as the module `SwiftOverlayShims` imports it, and a client
   does not find them on `timespec`; this is the compiler's for both triples.
@@ -366,7 +369,11 @@ The libraries: every module with its library and no other, what each loads and f
 libdispatch and Blocks runtime of the host and no second ones, the names Concurrency asks
 libdispatch for, the interface of `Glibc` equal to the host's, the executors equal to the
 host's. The driver: interop on, its own driver and silent, the triple it links for with and
-without a version and for every other triple, and `#available` at run time.
+without a version and for every other triple, the linker it takes for the target and names
+for no other triple, and `#available` at run time. A program of a key path and one of an
+`AsyncSequence` of its own are compiled and linked with the triple alone, at the pinned
+version and at 17.0, without a word and into an image with no segment that is both written
+and executed.
 
 ## The patch series
 
@@ -529,6 +536,11 @@ the compiler), then the runtime and the library of the target (271 steps for its
 modules). In a kept copy the library of the target takes 83,790,495 bytes
 (66,948,853 with the core alone) and the copy 893,498,602; the build tree of the library takes
 107,085,192. With that copy and one of the tool before, the tree takes 9,899,925,504 bytes.
+
+The build with 23 patches (0023 changes the driver, and the series is applied from the pinned
+commit): one job of 2272 s (38 min), 1189 steps for the compiler and the host's library
+again, then the runtime and the library of the target. With two kept copies the tree takes
+9,910,546,432 bytes.
 
 The build tree of the unpatched build takes 7,917,219,840 bytes (7.4 GiB by `du`): 4.8 GiB for LLVM, 2.6 GiB for
 Swift, the rest for cmark. A kept copy of the compiler of the patched build takes 503,472,128
