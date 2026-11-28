@@ -319,6 +319,39 @@ final class ObjectiveCModuleTests: FrameworkTestCase {
         try expectChecks(114, of: try frameworks().program("Runtime", in: runtimePrograms))
     }
 
+    /// A client of ObjectiveC alone has the forward handler and the unimplemented members of the
+    /// root class, in Objective-C and through the two printing conformances of Swift: they are
+    /// the module's own, not Foundation's.
+    func testWithoutFoundationTheRootClassForwardsAndItsUnimplementedMembersTrap() throws {
+        let program = try frameworks().program("Alone", in: runtimePrograms)
+        let image = try Data(contentsOf: program)
+        XCTAssertNotNil(image.range(of: Data("libswiftObjectiveC.so".utf8)))
+        XCTAssertNil(image.range(of: Data("libFoundation.so".utf8)), "the program must not load Foundation")
+        try expectChecks(3, of: program)
+        for (argument, api) in [("description", "NSObject.description"), ("class-description", "NSObject.description()"),
+                                ("debugDescription", "NSObject.debugDescription"), ("class-debugDescription", "NSObject.debugDescription()"),
+                                ("methodSignature", "NSObject.methodSignatureForSelector:"), ("instanceMethodSignature", "NSObject.instanceMethodSignatureForSelector:"),
+                                ("swift-print", "NSObject.description"), ("swift-interpolation", "NSObject.description"),
+                                ("swift-describing", "NSObject.description"), ("swift-reflecting", "NSObject.debugDescription"),
+                                ("swift-description", "NSObject.description"), ("swift-debugDescription", "NSObject.debugDescription"),
+                                ("swift-existential", "NSObject.description")] {
+            try expectUnimplemented(api, of: program, reaching: argument)
+        }
+        let ended = try execute([program.path, "nothing"], seconds: 120)
+        XCTAssertEqual(ended.output, "returned from nothing\n")
+        XCTAssertEqual(ended.status, 0)
+    }
+
+    /// The root class has the two printing conformances the documentation lists for it.
+    func testTheRootClassIsCustomStringConvertibleAndCustomDebugStringConvertible() throws {
+        let frameworks = try frameworks()
+        let conforms = try frameworks.typeCheck("import ObjectiveC\nfinal class Sub: NSObject {}\nlet a: any CustomStringConvertible = NSObject()\n"
+            + "let b: any CustomDebugStringConvertible = Sub()\nfunc both<T: CustomStringConvertible & CustomDebugStringConvertible>(_: T.Type) {}\n"
+            + "both(NSObject.self)\nboth(Sub.self)\n_ = (a, b)\n", name: "printing-conformances")
+        XCTAssertEqual(conforms.status, 0, conforms.everything)
+        XCTAssertEqual(conforms.everything, "")
+    }
+
     /// What the documentation gives no Swift declaration is not callable from Swift.
     func testWhatHasNoSwiftDeclarationIsUnavailableInSwift() throws {
         let frameworks = try frameworks()
@@ -396,7 +429,7 @@ final class FoundationRootTests: FrameworkTestCase {
 
 final class FoundationMemoryTests: FrameworkTestCase {
     func testAutoreleasePoolObjects() throws {
-        try expectChecks(17, of: try frameworks().program("Pools", in: memoryPrograms))
+        try expectChecks(21, of: try frameworks().program("Pools", in: memoryPrograms))
     }
 
     func testWhatAPoolCannotDoIsUnimplemented() throws {

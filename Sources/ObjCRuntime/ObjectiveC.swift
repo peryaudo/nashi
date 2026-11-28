@@ -9,6 +9,7 @@
 // https://developer.apple.com/documentation/objectivec/nsobject-swift.class.
 
 @_exported import ObjectiveC
+internal import NashiRuntime
 
 // MARK: - ObjCBool
 
@@ -139,5 +140,19 @@ extension NSObject: Equatable, Hashable {
 extension NSObject: CVarArg {
     public var _cVarArgEncoding: [Int] {
         _encodeBitsAsWords(self)
+    }
+}
+
+// Printing an NSObject goes through these two, as the class page lists the conformances.
+// Both need the bridge from NSString to String, which is not implemented.
+extension NSObject: CustomStringConvertible, CustomDebugStringConvertible {
+    @nonobjc
+    public var description: String {
+        nashiUnimplemented("NSObject.description")
+    }
+
+    @nonobjc
+    public var debugDescription: String {
+        nashiUnimplemented("NSObject.debugDescription")
     }
 }

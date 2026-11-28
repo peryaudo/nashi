@@ -102,6 +102,24 @@ long FMPoolChecks(void) {
         CHECK(live == before, "a pool object inside an @autoreleasepool block");
     }
 
+    // The receiver of -addObject: keeps the object, whatever pool of the runtime is on top.
+    pool = [[NSAutoreleasePool alloc] init];
+    FMTracked *kept = [[FMTracked alloc] init];
+    @autoreleasepool {
+        [pool addObject:kept];
+        [[[FMTracked alloc] init] autorelease];
+        CHECK(live == before + 2, "-addObject: on a pool object from inside an @autoreleasepool block");
+    }
+    CHECK(live == before + 1 && [kept retainCount] == 1, "adds to the receiver and not to the block");
+    for (int i = 0; i < 100; i++) {
+        @autoreleasepool {
+            [pool addObject:[[FMTracked alloc] init]];
+        }
+    }
+    CHECK(live == before + 101, "as many objects as are added");
+    [pool drain];
+    CHECK(live == before, "and the receiver releases them when it is drained");
+
     pool = [[NSAutoreleasePool alloc] init];
     [[[FMTracked alloc] init] autorelease];
     long seen[2] = { -1, -1 };

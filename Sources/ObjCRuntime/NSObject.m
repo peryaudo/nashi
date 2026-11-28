@@ -2,15 +2,17 @@
 // The members of the root class that the Objective-C runtime library cannot provide by
 // itself, because each needs a class of Foundation that is not implemented yet (NSString,
 // NSMethodSignature). The library's own stand-ins answer nil or end the process with a
-// message of the library; here each is an unimplemented member instead. Every other member
-// of <objc/NSObject.h> is the runtime library's.
+// message of the library; here each is an unimplemented member instead. They are part of the
+// module's own library, since <objc/NSObject.h> declares them: a client of ObjectiveC that
+// does not load Foundation reaches them as well. Every other member of <objc/NSObject.h> is
+// the runtime library's.
 
-#import <Foundation/NSObject.h>
+#import <objc/NSObject.h>
 #import "NashiUnimplemented.h"
 
 #pragma clang diagnostic ignored "-Wobjc-protocol-method-implementation"
 
-@implementation NSObject (NashiFoundationRoot)
+@implementation NSObject (NashiRoot)
 
 + (NSString *)description {
     NASHI_UNIMPLEMENTED("NSObject.description()");
