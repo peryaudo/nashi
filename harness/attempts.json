@@ -247,6 +247,10 @@
   "fails": 0,
   "moved": 0
  },
+ "M2/stdlib-overlays": {
+  "fails": 0,
+  "moved": 0
+ },
  "M2/target-availability": {
   "fails": 0,
   "moved": 0

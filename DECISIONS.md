@@ -157,27 +157,15 @@ Decision (2026-11-25, cycle 15): completion condition (a) of M1 is read literall
 
 ## ADR-0027 — A sendback whose only cause is the judge's own time bound is not counted against the unit
 
-- Date: 2026-11-27 (cycle 24)
-- Situation: `harness/merge-request` sent `Combine/Reducing` back with "make check failed on main plus this unit". The log shows no failing lint, test, or probe: the probe runner had to find again, by failed builds of the whole tree, the 223 probes of Foundation that never compile on Linux (the unit changed `Sources/Combine`, which makes every kept entry pending), while a toolchain build used the same six cores, and stopped at its bound (`MAX_BUILD_SECONDS`, 16 builds in 4077 s). The reviewer's three must-fix findings had been fixed. The workflow reverted the unit in `shard-0` (`reverted: true`).
-- Decision: the result is read as `lost` (PROMPT_AMENDMENTS item 17): nothing is recorded with `tools/next-work`, the BACKLOG line gets no `sendback` flag, and the area stays queued. Nothing is merged by this decision; the unit still has to pass the whole gate. The defect of the judge is queued first as `M2/conform-pending-cost` (critical), and no area is launched before it has merged, because every area merge would end the same way.
-- Rationale: item 17 counts only a judged failure of the unit toward the three-failure rule of §3; here the judge ended without a verdict on the unit's probes. Counting it would change the approach of an area whose implementation was not shown wrong.
-- Rejected alternatives: recording the failure as CYCLE.md step 7 words it (the three-failure rule would then act on a fault of the harness); raising the bound by hand (a change of a judge outside a reviewed unit); reapplying the reverted commits in the shard by hand (no harness command does it, and commits without the unit's trailer make `harness/merge-request` refuse).
+- 2026-11-27 (cycle 24): such a result is read as `lost` (PROMPT_AMENDMENTS item 17); nothing is recorded and the line gets no `sendback` flag. The fault was fixed by `M2/conform-pending-cost`.
 
 ## ADR-0028 — The merge queue's full run on the commit main is at counts as the cycle's full run
 
-- Date: 2026-11-27 (cycle 25)
-- Situation: cycle 24 ended at the 12-hour bound of `harness/supervisor` without its marker, while `harness/merge-request` for `M2/conform-pending-cost` was running detached. Cycle 25 found that run in flight: `make check FULL=1` on main plus the unit (scope `full`, the unit changes the probe runner). It merged, and main is at the commit it judged (`f0156ab1`). `harness/CYCLE.md` step 4 asks for one full `make check` on main per cycle, started in the background.
-- Decision: no second full run is started on the same commit. The line of cycle 25 in `harness/full-check.jsonl` is that run (pass, three narrowed merges since the full pass at the start of cycle 24: `Combine/Filtering`, `M2/objc-metadata-elf`, `M2/clang-objc-default`; nothing missed), and `harness/state/full-check-pass` holds the commit. The findings of the unit, which cycle 24 could not record, were taken from the journal of its workflow run and appended to `harness/review-findings.jsonl`.
-- Rationale: step 7 already reads a merge-queue run on the commit main is at as the check of that commit; a second run of 30 minutes on the same tree judges nothing new, and two full runs side by side on six cores were what made the judge of ADR-0027 pass its time bound.
-- Rejected alternatives: a second full run beside the workflows (no new verdict); logging nothing for the cycle (item 26 would lose a run).
+- 2026-11-27 (cycle 25): no second full run is started on a commit the merge queue has judged in full; that run is the cycle's line in `harness/full-check.jsonl`.
 
 ## ADR-0029 — A sendback caused by a build the memory limit killed is not counted against the unit
 
-- Date: 2026-11-27 (cycle 25)
-- Situation: with `M2/conform-pending-cost` merged, `Combine/Reducing` ran again and was sent back again with "make check failed on main plus this unit" (10 builds in 3698 s). The first build named one holdout probe that does not compile; the second build of all ended at step 110 of 495 with no diagnostic. The kernel log shows why: the memory scope of the build (`harness/limited`, 8 GiB) was full and a `swift-frontend` of 3.5 GiB was killed. The runner took the dead build for an error placed in no probe and searched by halving; every build of a prefix succeeded, and the seconds ran out. The workflow reverted the unit (`reverted: true`).
-- Decision: as in ADR-0027, the result is read as `lost`: nothing is recorded with `tools/next-work` and the line gets no `sendback` flag. `M2/conform-build-memory` (critical) is queued first and launched in this cycle beside the toolchain task; no area is launched before it has merged. The reviewer's findings of the unit are in the log.
-- Rationale: the judge gave no verdict on the unit; the stage build grows with every area and will meet the limit again whatever the unit is. One probe of the unit that does not compile on Linux would have been judged by the gate, which was never reached.
-- Rejected alternatives: raising `NASHI_MEM_MAX` by hand (the limit protects the session, ADR-0013, and the stage keeps growing); running the area again at once (the same end).
+- 2026-11-27 (cycle 25): as in ADR-0027 the result is read as `lost`. The fault was fixed by `M2/conform-build-memory` (a build the limit ended is asked again and ends with status 6).
 
 ## ADR-0030 — A golden of three runs that agreed by chance: the failure is counted, and a rule keeps the order of two subscribers out of probes
 
