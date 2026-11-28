@@ -28,6 +28,17 @@ from Nashi's Apache-2.0 code:
     with the LLVM exceptions (Apache-2.0 WITH LLVM-exception),
     https://llvm.org/LICENSE.txt.
 
+Third-party libraries that the toolchain build (toolchain/build) builds
+from pinned source and places beside the libraries of the Nashi target,
+where a Nashi process loads them; neither source nor library is kept in
+this repository:
+  libdispatch (swift-corelibs-libdispatch, the tag and commit pinned in
+  toolchain/PINS.json), Copyright Apple Inc. and the Swift project
+  authors. Apache License, Version 2.0, with the Runtime Library
+  Exception (Apache-2.0 WITH Swift-exception); the text is the LICENSE
+  file of https://github.com/swiftlang/swift-corelibs-libdispatch at
+  that commit. Built unmodified.
+
 Test fonts (conformance/fonts/, not part of the product):
   BIZ UDGothic, Copyright 2022 The BIZ UDGothic Project Authors,
   SIL Open Font License 1.1 (conformance/fonts/OFL.txt).
