@@ -7,7 +7,7 @@ Only the section of the current milestone is read. Order is priority.
 
 Acceptance tests 1-6 are PROMPT.md §9.1 M2. Sources and build trees of the Swift fork lie outside the worktrees (one checkout and one build shared by main and every shard), never in git; `toolchain/` holds pins, patches and scripts only.
 
-- [ ] area Combine/Reducing sendback -- M3: `collect()`, `collect(_:)`, `ignoreOutput`, `reduce`, `tryReduce`, `count`, `min`, `max`, `tryMin`, `tryMax`, `contains`, `contains(where:)`, `tryContains(where:)`, `allSatisfy`, `tryAllSatisfy`
+- [x] area Combine/Reducing sendback -- M3: `collect()`, `collect(_:)`, `ignoreOutput`, `reduce`, `tryReduce`, `count`, `min`, `max`, `tryMin`, `tryMax`, `contains`, `contains(where:)`, `tryContains(where:)`, `allSatisfy`, `tryAllSatisfy`
 - [ ] area Combine/SequenceOperators -- M3: `first`, `first(where:)`, `tryFirst(where:)`, `last`, `last(where:)`, `tryLast(where:)`, `dropFirst`, `drop(while:)`, `tryDrop(while:)`, `prefix`, `prefix(while:)`, `tryPrefix(while:)`, `output(at:)`, `output(in:)`, `append`, `prepend`, `drop(untilOutputFrom:)`, `prefix(untilOutputFrom:)`
 - [ ] area Combine/Combining -- M3: `combineLatest` (2 to 4 and with transform), `merge` (all arities and `MergeMany`), `zip` (2 to 4 and with transform); demand per upstream, completion of one side, failure
 - [ ] area Combine/Flattening -- M3: `flatMap` (with `maxPublishers` and the failure-type overloads), `switchToLatest`; demand across inner publishers, completion order
