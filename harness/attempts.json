@@ -15,6 +15,10 @@
   "fails": 0,
   "moved": 0
  },
+ "Combine/Reducing": {
+  "fails": 1,
+  "moved": 0
+ },
  "Combine/Sequence": {
   "fails": 0,
   "moved": 0
