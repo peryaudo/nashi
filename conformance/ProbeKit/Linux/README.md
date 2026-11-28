@@ -64,7 +64,7 @@ reaches ("Modules"), and in a session a run that was already made is not made ag
    gives them where the terminal type allows, which the daemon's list does not see through.
    A build that a signal or the memory limit of its scope ended is none of these: it is asked
    for again, and nothing it said is taken for a diagnostic ("Builds that are ended"). A run of
-   more probes than one build may hold does steps 4 to 7 once for each of its parts ("Parts").
+   more probes than one build holds does steps 4 to 7 once for each of its parts ("Parts").
 6. Runs the self-check (below).
 7. Launches the host for the probes to run, in id order, at most 500 to a launch. A probe that
    ends the host takes no other probe with it: the host is launched again for the probes the
@@ -211,11 +211,19 @@ seconds, the number of probes left out so far, and both limits. The next run goe
 probes the stopped one kept, as said above. The budget bounds what a cause
 shared by many probes costs (a ProbeKit name every probe calls, say, would otherwise take one
 build for every few probes, with `runner.lock` and the merge queue held); it is not a limit on
-how many probes may fail to compile. A run in parts ("Parts") needs one build for each part to
-succeed at all, so it may ask for one build more for each part after the first, and its seconds
-are those of its builds: they stand still from the build that settles a part until the next part's
-first build is asked for, while the probes of the part run. A build that was ended and is asked
-for again counts as any build.
+how many probes may fail to compile.
+
+A run in parts ("Parts") has the same budget, for all of its parts together. Its 200 builds
+count every build of every part, and a run of more parts than that is refused before it builds
+anything. Its seconds are those of finding probes that do not compile: while no build of the run
+has failed they start again with the first build of each part, and from the first failed build
+on they run from the first build of the part that build was of to the end of the run, through
+the probes that are run meanwhile. The first build of a part is not stopped for the seconds,
+as the first build of a run never was: no build of the part has failed, and when it succeeds
+nothing is asked for after it. So a run whose builds all succeed is stopped by neither limit,
+and a run of one build is stopped exactly when it was before there were parts. When the builds
+are used up as a part is yet to be built, the message says that in place of "the build still
+fails". A build that was ended and is asked for again counts as any build.
 
 ## Builds that are ended
 
@@ -225,7 +233,7 @@ SIGTERM. A build that loses a compiler or the build system
 this way fails, and what it then prints is of no source: its log ends without a diagnostic, or
 with errors that follow from the missing process. Read as a failed build, it would start the
 search by halving for a probe that is not there. The runner therefore tells a build that was
-ended from one the compiler failed, by any of:
+ended from one the compiler failed, by the first of these that holds:
 
 - A line of `harness/limited` at the end of the build log (its last 65536 bytes are read; a log
   that is not a regular file or cannot be read shows nothing):
@@ -234,45 +242,76 @@ ended from one the compiler failed, by any of:
   ran (`memory.peak cannot be read` in place of the peak when that file cannot be read). It
   decides whatever else the build printed, diagnostics in probes included. The command is the
   process `harness/limited` was started as, so a process beside it writes the line, a moment
-  after the command has ended and before the build daemon has read the log and answered.
+  after the command has ended; a line that comes too late for the build daemon's answer is not
+  seen, and the next two signs are what is left then.
+- A line at the end of the build log, read without the colors, in which the compiler's driver
+  or clang says that a command of the build was killed from outside:
+  `error: <name> command failed due to signal 9` or `signal 15` with whatever follows, or
+  `error: unable to execute command: Killed` or `Terminated`, either with or without the name of
+  a program and `: ` before it. It decides like the line above. This is how a kill shows where
+  `harness/limited` could make no scope or could not watch it, and when the machine itself was
+  out of memory. A command that ended by another signal has crashed on what it was given: that
+  is an error of the compiler placed in no probe.
 - A failed build for which the build daemon lists no error and whose log, read in full without
-  the colors, holds no `error:` at all. A failure of the linker, or an error of the compiler
+  the colors, holds no `error:` at all, unless the log shows that `harness/limited` did not run
+  the build (below). A failure of the linker, or an error of the compiler
   placed in no probe, says `error:` and is searched for as step 5 of "What a run does" says.
 
-Such a build is asked for again, at most twice, each time with half the CPUs of the build before
+Every line `harness/limited` writes of its own starts with `harness/limited: `. Beside the line
+above there is one with which it still runs the command,
+`harness/limited: cgroup scope unavailable; falling back to ulimit`; every other says why the
+command was not run (a limit or a request it cannot use, a command that is not there). A failed
+build without `error:` whose log holds such a line was not ended, because it never ran: the run
+ends with status 3 and the line.
+
+A build that was ended is asked for again, at most twice, each time with half the CPUs of the build before
 (at least one), and so with half the compile jobs at once. The runner
 asks `harness/limited --limits` for the CPUs a build gets (`{"cpus", "memory_max"}`, the second
-in bytes) and writes the number for the next builds into `.harness/limited/cpus` of the worktree,
+in bytes) and writes the number for the next build into `.harness/limited/cpus` of the worktree,
 one positive integer and a newline, which `harness/limited` reads for every command started
 there: the build daemon passes nothing of a request on. `harness/limited` lets the command run on
 that many CPUs and gives `swift build` and `swift test` `--jobs <n>` as well, because the build
 system runs as many compilers at once as the machine has CPUs, whatever CPUs it may run on (six
-were seen at once on two CPUs, and two with `--jobs 2`). The number holds for the rest of the run;
-the file is removed when the run ends and when the next one starts. Standard error says of each
+were seen at once on two CPUs, and two with `--jobs 2`). The number holds for the builds of the
+rest of the run. The file is there only while a build is waited for, so the host and the probes
+run on the CPUs they always have; a file that a killed run left is removed when the next one
+starts. Standard error says of each
 such build that it was ended and with how many CPUs it is asked for again.
 
 When the build is ended again after the second time, or had one CPU already, or the budget of
-builds or seconds is used up, the run ends with status 6 and a message that names the memory
-limit, what showed that the build was ended, how often it was asked for, the CPUs of the last
-one, and its log. That is a verdict on no probe: nothing is written to the list of probes that
+builds or seconds is used up, the run ends with status 6 and a message that gives what showed
+that the build was ended, how often it was asked for, the CPUs of the last one, its log, and
+the memory limit (`NASHI_MEM_MAX`): as the cause when the line of `harness/limited` showed it,
+and otherwise as what ends a build this way, with the statement that nothing in the log says
+what did. That is a verdict on no probe: nothing is written to the list of probes that
 do not compile on account of such a build, no result is written, and nothing is judged.
 `tools/conform` exits with the status, and so `make check` fails with it.
 
 ## Parts
 
 One Swift module of every probe takes memory with every source in it, in the build system and in
-every compiler that reads the module, whatever the number of compile jobs. Measured on the tree
-of cycle 25 as `memory.peak` of the build's scope: 5.9 and 6.7 GiB for builds of 10913 sources
-in which a single compiler ran, and with six compilers at once 4.0 GiB for a build of 3094
-sources (1.3 MiB a source), 2.5 GiB for 2471, 1.1 GiB for 1696, 0.8 GiB for 1363; built in
-the 21 parts described here, the 11361 probes of that tree took 1.3 GiB at most. So
-that the peak of a build does not grow with the tree, one build holds at most as many probes of
-the tree as fit in half the memory `harness/limited` gives it at 2 MiB each
-(`memory_max` of `--limits` / 2 / 2097152; the runner's own probes are beside the count). A run
-that is to build more builds them in parts, each as the run under that filter builds it
-("Filters"): module by module, and a module of more probes than that area by area. An area is the
-smallest part; one that alone holds more is still one build. A run under a filter that names an
-area or a probe is one build. Standard error says into how many parts a run is divided.
+every compiler that reads the module, whatever the number of compile jobs. On the tree of
+cycle 25 (ADR-0029) the build of all as one module reached the 8 GiB of its scope, where the
+kernel killed a compiler of 3.5 GiB; with a single compiler, builds of 10913 sources came to
+a `memory.peak` of 5.9 and 6.7 GiB. So that the peak of a build does not grow with the tree, one
+build holds at most 2048 probes of the tree (the runner's own probes are beside the count),
+unless one area alone holds more. A run that is to build more builds them in parts: module by
+module, and a module of more than 2048 probes area by area. An area is the smallest part; one
+that alone holds more is still one build. A run under a filter that names an area or a probe is
+one build. Standard error says into how many parts a run is divided. Built in its 21 parts, the
+11361 probes of that tree took 1.3 GiB at most.
+
+The parts are a matter of the tree alone. Nothing of the machine, of its memory, or of the
+limits of `harness/limited` enters into them, so the same tree is built in the same parts and
+judged the same wherever it is built. A machine whose limit is too small for a part does not
+build other parts: its build is ended, and the run ends with status 6 as said above.
+
+Each part is built as the run under its filter builds it ("Filters"), and what that section says
+of a build under a filter holds for a part: a probe that compiles only with a declaration in a
+file of another part is `build_error`, and two probes of different parts that declare one name
+both compile. On a tree of more than 2048 probes that is the verdict of every run of every probe,
+`make check` and the gate included; no run builds such a tree as one module. A probe ought to
+need no other ("Filters").
 
 For each part in turn the run stages its probes, builds, runs the self-check on that host, and
 runs the probes of the part it is to run; the result documents are written when every part is
@@ -280,9 +319,7 @@ settled, so a run that stops in any part writes none. Every probe a run of one b
 and run is built and run, once. The list of probes that do not compile is read and written by
 each part as by a run under its filter: an entry found in a part is found `under` its filter,
 what a build of every probe found earlier holds for every part, and the entries of the other
-parts are kept as "Filters" says. What "Filters" says of a build under a filter holds for a part
-too: a probe that compiles only with a declaration in a file of another part is `build_error`,
-and two probes of different parts that declare one name both compile.
+parts are kept as "Filters" says.
 
 The tests of the judges never build or run the repository's probes: `tools/conform` runs them
 with `NASHI_CONFORM_SELFTEST` set, and a runner that was given no stand-in for
@@ -310,20 +347,22 @@ every listed probe: it builds and runs every probe, whoever asks for it, from th
 of `make check` made in the same session or from a run of its own ("Sessions"); with `--modules`
 it is as "Modules" says.
 
-What a run under a filter does not show, the runs of every probe do: `tools/conform --ratchet`
-(`make check`), `--verify-judges`, a run without a filter, and the gate and the record of the
-merge queue stage every probe as before, so a probe outside the filter that stopped compiling, or that
-compiles and records something else, is reported there. On a tree of more probes than one build
-may hold they stage every probe part by part ("Parts").
+What a run under a filter does not show of the probes outside it, the runs of every probe do:
+`tools/conform --ratchet` (`make check`), `--verify-judges`, a run without a filter, and the gate
+and the record of the merge queue build every probe, so a probe outside the filter that stopped
+compiling, or that compiles and records something else, is reported there. On a tree of at most
+2048 probes they stage every probe in one build, as before; on a larger one they build every
+probe part by part, and what one module of all would show between probes of different parts no
+run shows ("Parts").
 
 The probes are still compiled as one Swift module, and the build under a filter is a smaller one:
 
 - A probe that compiles only with a declaration in the file of a probe outside the filter is
-  `build_error` under the filter and compiles in the build of every probe. The runs of every
+  `build_error` under the filter and compiles in a build that holds both. The runs of every
   probe decide; a probe ought to need no other.
 - A probe that compiles alone and not beside a probe outside the filter (two declarations of one
-  name) compiles under the filter and is `build_error` in the build of every probe, which is the
-  one the ratchet and the merge queue judge.
+  name) compiles under the filter and is `build_error` in a build that holds both; the runs of
+  every probe are the ones the ratchet and the merge queue judge.
 
 The list of probes that do not compile serves both kinds of build, and a finding never decides
 for a build wider than the one it was made in:
@@ -431,7 +470,7 @@ nowhere else. Standard error names a holdout probe only as "a holdout probe of `
 | `.build/conform/conformance/holdout/excluded.json`, `table.json`, `gen-registry.txt` | the probes that do not build, of both sets; the table of the whole tree; what `tools/gen-registry` said when it refused |
 | `.build/conform/conformance/holdout/session.json` | the record of the session's run ("Sessions"); it names the probes left out, of both sets |
 | `.build/conform/self-check/<n>/` | the launches of the self-check, which hold nothing of a probe of the tree |
-| `.harness/limited/cpus` | during a run, after a build that was ended: the CPUs `harness/limited` is asked to give the builds of the worktree ("Builds that are ended") |
+| `.harness/limited/cpus` | while a build is waited for, after a build of the run was ended: the CPUs `harness/limited` is asked to give that build ("Builds that are ended") |
 | `Stage/probes/<function>.swift` | during a run: a staged public probe; the compiler takes no two files of one name, so the file is named after the function |
 | `Stage/again/<function>.swift` | during a run: a public probe that an earlier run left out, staged first or built apart ("What a run does") |
 | `Stage/conformance/holdout/` | during a run: the staged holdout probes, under names that say nothing (`held_<hash>.swift`, staged first `again_<hash>.swift`), the table, and `Staged.swift` |
@@ -446,8 +485,8 @@ case end the run with status 3, named. A stage directory that is not a real dire
 | Status | Meaning |
 |---|---|
 | 2 | the tree cannot be used: `oracle/ORACLE_ENV.json` or `api-docs/` is unusable, `tools/gen-registry` refuses the probe tree, a probe of the tree uses the module name `ProbeKitSelfTest`, `--timeout` is not a number in 0.001...600, a module of `--modules` is no name, `NASHI_CONFORM_SESSION` names no session |
-| 3 | the run failed, which is a verdict on no probe: the build daemon did not answer or answered something else than it documents, the build fails without any probe of the tree, the host is not there or is of another stage, the self-check failed, the host cannot run in the pinned time zone, its journal does not fit the plan, a document is not the probe's, something is in the way of a file, `harness/limited --limits` gave no limits, the run was ended by SIGTERM |
-| 6 | a build was ended by a signal or by the memory limit of its scope, and ended again when it was asked for with fewer CPUs ("Builds that are ended"), which is a verdict on no probe |
+| 3 | the run failed, which is a verdict on no probe: the build daemon did not answer or answered something else than it documents, the build fails without any probe of the tree, the host is not there or is of another stage, the self-check failed, the host cannot run in the pinned time zone, its journal does not fit the plan, a document is not the probe's, something is in the way of a file, `harness/limited --limits` gave no limits, `harness/limited` did not run the build, a run is of more parts than it may ask for builds, the run was ended by SIGTERM |
+| 6 | a build was ended by a signal or by the memory limit of its scope, or failed without naming any error, and did so again each time it was asked for with fewer CPUs ("Builds that are ended"), which is a verdict on no probe |
 
 Nothing is judged after any of them, and when `tools/gen-registry` refuses the tree the comparator is
 asked only what is wrong with the tree and writes nothing. A probe never causes them: what a

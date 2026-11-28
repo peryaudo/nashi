@@ -41,6 +41,9 @@ MEMORY_LINE = limited.MEMORY_LINE % (8366456832, 1, "8366456832 bytes")
 REACHED = ("the kernel killed 1 of its processes at the memory limit of its scope, 8366456832 bytes "
            "(harness/limited; the scope's memory.peak was 8366456832 bytes)")
 SILENT = "it failed and its log names no error, as that of a build does which a signal or the memory limit of its scope ended"
+SIGNAL_LINE = "error: compile command failed due to signal 9 (use -v to see invocation)"
+SIGNALLED = "signal 9 ended the compile command of it, and no line of harness/limited says that the memory limit of its scope was reached"
+ENDED = "the build was ended, not failed by the compiler: %s. It was asked for %s, and each one ended that way; the last had %s for its compile jobs, and its log is %s. This is a verdict on no probe: %s"
 PROGRESS = "$ swift build\nBuilding for debugging...\n[109 / 495] ProbeStage\n[110 / 495] ProbeStage\n"
 
 # Stands before the stand-in for harness/build-request. It notes the CPUs the runner has asked
@@ -49,7 +52,11 @@ PROGRESS = "$ swift build\nBuilding for debugging...\n[109 / 495] ProbeStage\n[1
 # which the build is no longer ended (a build with every CPU always is), `when` a word in the name
 # of a staged file without which the build is not ended. With `quote` it leaves the build to the
 # stand-in and gives its failed answer a log in which the compiler quotes a source that holds the
-# lines of harness/limited.
+# lines of harness/limited and of a compiler whose command was killed. The kinds: `memory` the
+# line of harness/limited, `signal` the compiler's line of a command that was killed, each also
+# `-with-errors` that are of no source; `silent` nothing; `fallback` nothing but the line with
+# which harness/limited still runs the command; `refused` a line with which it does not;
+# `crash` the compiler's line of a command that ended itself, which is no ended build.
 BEFORE = r'''#!/usr/bin/env python3
 import json, os, subprocess, sys
 root = os.getcwd()
@@ -66,7 +73,7 @@ if mode.get("quote"):
     answer = json.loads(done.stdout)
     if not answer["build_ok"]:
         with open(log, "w") as f:
-            f.write("$ swift build\n 3 | @MEMORY@\nerror: fatalError\n")
+            f.write("$ swift build\n 3 | @MEMORY@\n 4 | @SIGNAL@\nerror: fatalError\n")
         answer["log"] = log
     print(json.dumps(answer))
     sys.exit(done.returncode)
@@ -80,7 +87,15 @@ with open(log, "w") as f:
     f.write(@PROGRESS@)
     if mode["kind"] in ("memory", "memory-with-errors"):
         f.write("@MEMORY@\n")
-    if mode["kind"] == "memory-with-errors":
+    if mode["kind"] in ("signal", "signal-with-errors"):
+        f.write("@SIGNAL@\n")
+    if mode["kind"] == "crash":
+        f.write("error: compile command failed due to signal 11 (use -v to see invocation)\n")
+    if mode["kind"] == "fallback":
+        f.write("harness/limited: cgroup scope unavailable; falling back to ulimit\n")
+    if mode["kind"] == "refused":
+        f.write("harness/limited: cgroup scope unavailable; falling back to ulimit\nharness/limited: swift: command not found\n")
+    if mode["kind"] in ("memory-with-errors", "signal-with-errors"):
         # What a build that lost a compiler may go on to print: errors that are of no source.
         named = [name for name in files if "Mod_" in name][0]
         diagnostics = [{"file": os.path.relpath(os.path.join(stage, named), root), "line": 3, "column": 8, "severity": "error", "message": "no such module 'Combine'"},
@@ -88,17 +103,21 @@ with open(log, "w") as f:
         f.write("error: Build failed\n")
 print(json.dumps({"id": "x", "build_ok": False, "tests_ok": None, "ok": False, "diagnostics": diagnostics, "log": log, "tail": ""}))
 sys.exit(3)
-'''.replace("@MEMORY@", MEMORY_LINE).replace("@PROGRESS@", repr(PROGRESS))
+'''.replace("@MEMORY@", MEMORY_LINE).replace("@SIGNAL@", SIGNAL_LINE).replace("@PROGRESS@", repr(PROGRESS))
 
-# Stands in for harness/limited: it says the limits `limits.json` holds and runs a command as it is.
+# Stands in for harness/limited: it says the limits `limits.json` holds and runs a command as it
+# is, noting whether a request for CPUs lay in the tree as it did.
 LIMITER = r'''#!/usr/bin/env python3
-import os, sys
+import json, os, sys
 if sys.argv[1:] == ["--limits"]:
     with open(os.path.join(os.getcwd(), "limiter.asked"), "a") as f:
         f.write("asked\n")
     path = os.path.join(os.getcwd(), "limits.json")
     sys.stdout.write(open(path).read() if os.path.exists(path) else "")
     sys.exit(0 if os.path.exists(path) else 2)
+root = os.path.dirname(os.path.abspath(sys.argv[0]))
+with open(os.path.join(root, "limiter.ran"), "a") as f:
+    f.write(json.dumps(os.path.lexists(os.path.join(root, ".harness", "limited", "cpus"))) + "\n")
 os.execvp(sys.argv[1], sys.argv[1:])
 '''
 
@@ -177,7 +196,7 @@ class Ended(LimitsCase):
             self.tree.probe(identifier)
 
     def test_each_kind_of_ended_build_is_asked_for_again_with_half_the_cpus_and_starts_no_search(self):
-        for kind, shown in (("memory", REACHED), ("silent", SILENT)):
+        for kind, shown in (("memory", REACHED), ("signal", SIGNALLED), ("silent", SILENT), ("fallback", SILENT)):
             self.ended(kind=kind, above=3)
             stop, printed, calls, cpus = self.run_once()
             self.assertIsNone(stop, kind)
@@ -189,6 +208,16 @@ class Ended(LimitsCase):
             self.assertEqual(self.statuses(self.ids), {identifier: "ok" for identifier in self.ids}, kind)
             self.assertEqual(self.excluded()["probes"], {}, kind)
             self.assertFalse(os.path.lexists(self.tree.path(*runner.CPUS_REQUEST)), kind)
+
+    def test_the_request_for_fewer_cpus_is_there_for_the_builds_and_not_for_the_host(self):
+        self.ended(kind="memory", above=3)
+        stop, _, calls, cpus = self.run_once()
+        self.assertEqual((stop, cpus), (None, [None, "3\n"]))
+        with open(self.tree.path("limiter.ran")) as f:
+            ran = [json.loads(line) for line in f]
+        # Every launch of the host, of the self-check and of the probes, after the build that had the request.
+        self.assertGreater(len(ran), 4)
+        self.assertEqual(set(ran), {False})
 
     def test_a_build_that_is_ended_again_is_asked_for_a_second_time_with_one_cpu(self):
         self.ended(kind="memory", above=1)
@@ -203,10 +232,8 @@ class Ended(LimitsCase):
         self.ended(kind="memory")
         stop, printed, calls, cpus = self.run_once()
         self.assertEqual((stop.status, runner.LIMITED), (6, 6))
-        self.assertEqual(stop.message, (
-            "the build was ended, not failed by the compiler: %s. It was asked for 3 times, and each one ended that way; the last "
-            "had 1 CPU for its compile jobs, and its log is %s. This is a verdict on no probe: the build needs more memory "
-            "than the memory limit harness/limited gives it (NASHI_MEM_MAX), or fewer sources in one build") % (REACHED, self.tree.path("ended.log")))
+        self.assertEqual(stop.message, ENDED % (REACHED, "3 times", "1 CPU", self.tree.path("ended.log"), (
+            "the build needs more memory than the memory limit harness/limited gives it (NASHI_MEM_MAX), or fewer sources in one build")))
         # Asked for at most twice more, the same build each time: no build of the runner's own
         # probes alone and none of a part of the probes, which are those of the search.
         self.assertEqual((calls, cpus), ([staged(*self.NAMES)] * 3, [None, "3\n", "1\n"]))
@@ -231,13 +258,97 @@ class Ended(LimitsCase):
         stop, printed, calls, cpus = self.run_once()
         self.assertEqual(cpus, [None, "2\n", "1\n"])
 
-    def test_a_build_whose_log_names_no_error_ends_the_run_the_same_way(self):
-        self.ended(kind="silent")
-        stop, _, calls, cpus = self.run_once()
-        self.assertEqual(stop.status, runner.LIMITED)
-        self.assertIn("the build was ended, not failed by the compiler: %s. It was asked for 3 times" % SILENT, stop.message)
-        self.assertIn("the memory limit harness/limited gives it (NASHI_MEM_MAX)", stop.message)
-        self.assertEqual((calls, cpus), ([staged(*self.NAMES)] * 3, [None, "3\n", "1\n"]))
+    def test_a_build_whose_log_names_no_error_ends_the_run_the_same_way_and_no_cause_is_made_up(self):
+        for kind in ("silent", "fallback"):
+            self.ended(kind=kind)
+            stop, _, calls, cpus = self.run_once()
+            self.assertEqual(stop.status, runner.LIMITED, kind)
+            self.assertEqual(stop.message, ENDED % (SILENT, "3 times", "1 CPU", self.tree.path("ended.log"), (
+                "nothing in the log says what ended it; the memory limit harness/limited gives the build (NASHI_MEM_MAX) ends one this way "
+                "when harness/limited cannot watch its scope, and so does a signal")), kind)
+            self.assertEqual((calls, cpus), ([staged(*self.NAMES)] * 3, [None, "3\n", "1\n"]), kind)
+            self.assertNothingLeft(self.ids)
+
+    def test_a_build_in_which_a_command_was_killed_is_ended_whatever_errors_it_names(self):
+        """The compiler's line of a command that signal 9 ended, where harness/limited wrote
+        no line: with `error:` in the log, and with errors in a probe and in the host. No
+        search by halving starts, and the cause is given as what the log shows of it."""
+        for kind in ("signal", "signal-with-errors"):
+            self.ended(kind=kind, above=1)
+            stop, printed, calls, cpus = self.run_once()
+            self.assertIsNone(stop, kind)
+            self.assertEqual((calls, cpus), ([staged(*self.NAMES)] * 3, [None, "3\n", "1\n"]), kind)
+            self.assertEqual(self.statuses(self.ids), {identifier: "ok" for identifier in self.ids}, kind)
+            self.assertEqual(self.excluded()["probes"], {}, kind)
+            self.ended(kind=kind)
+            stop, printed, calls, cpus = self.run_once()
+            self.assertEqual(stop.status, runner.LIMITED, kind)
+            self.assertEqual(stop.message, ENDED % (SIGNALLED, "3 times", "1 CPU", self.tree.path("ended.log"), (
+                "nothing in the log says who sent the signal; the kernel sends it at the memory limit harness/limited gives the build "
+                "(NASHI_MEM_MAX) when harness/limited cannot watch its scope, and when the machine itself is out of memory")), kind)
+            # The same build each time: none of the runner's own probes alone, none of some of the probes.
+            self.assertEqual((calls, cpus), ([staged(*self.NAMES)] * 3, [None, "3\n", "1\n"]), kind)
+            self.assertNotIn("no such module", stop.message)
+            self.assertNothingLeft(self.ids)
+            # No probe is said not to compile on account of it.
+            self.assertEqual(self.excluded()["probes"], {}, kind)
+            self.ended()
+            self.run_once()
+
+    def test_the_lines_of_a_killed_command_are_read_and_those_of_a_crashed_compiler_are_not(self):
+        made = self.tree.runner
+        path = self.tree.path("some.log")
+        shown = "signal %d ended %s of it, and no line of harness/limited says that the memory limit of its scope was reached"
+        for line, expected in ((SIGNAL_LINE, shown % (9, "the compile command")),
+                               ("error: emit-module command failed due to signal 15 (use -v to see invocation)", shown % (15, "the emit-module command")),
+                               ("error: link command failed due to signal 9", shown % (9, "the link command")),
+                               ("clang: error: unable to execute command: Killed", shown % (9, "a command")),
+                               ("swift-driver: error: unable to execute command: Terminated", shown % (15, "a command")),
+                               ("\x1b[1;31merror: \x1b[0mcompile command failed due to signal 9 (use -v to see invocation)", shown % (9, "the compile command")),
+                               # A compiler that ended itself crashed on what it was given.
+                               ("error: compile command failed due to signal 11 (use -v to see invocation)", None),
+                               ("error: compile command failed due to signal 6 (use -v to see invocation)", None),
+                               ("error: compile command failed due to signal 90 (use -v to see invocation)", None),
+                               ("error: compile command failed with exit code 1 (use -v to see invocation)", None),
+                               ("error: link command failed with exit code 1", None),
+                               ("clang: error: linker command failed due to signal (use -v to see invocation)", None),
+                               ("error: unable to execute command: Segmentation fault", None),
+                               # Only a line of the compiler's own, never one it quotes or one that goes on from another.
+                               (" 3 | " + SIGNAL_LINE, None), ("/x/a.swift:3:1: " + SIGNAL_LINE, None), ("Killed", None), ("", None)):
+            self.tree.write("some.log", PROGRESS + line + "\nerror: fatalError\n")
+            self.assertEqual(made.signal_ended(path), expected, line)
+        for log in (None, 3, "relative.log", self.tree.path("missing.log"), self.tree.root):
+            self.assertIsNone(made.signal_ended(log), log)
+        self.tree.write("some.log", SIGNAL_LINE + "\n" + "x" * runner.LOG_END + "\n")
+        self.assertIsNone(made.signal_ended(path))
+
+    def test_a_compiler_that_crashed_on_a_probe_is_searched_for_as_an_error_placed_in_no_probe(self):
+        self.ended(kind="crash", when="_p3")
+        stop, printed, calls, cpus = self.run_once()
+        self.assertIsNone(stop)
+        self.assertEqual(self.statuses(self.ids), dict({identifier: "ok" for identifier in self.ids}, **{"Mod/Area/p3": "build_error"}))
+        self.assertEqual(calls.count([]), 1)
+        self.assertEqual(calls[-1], staged("p0", "p1", "p2", "p4", "p5", "p6"))
+        self.assertEqual(set(cpus), {None})
+        self.assertNotIn("was ended", printed)
+
+    def test_a_build_that_harness_limited_did_not_run_is_no_ended_build_and_stops_the_run_with_what_it_said(self):
+        self.ended(kind="refused")
+        stop, printed, calls, cpus = self.run_once()
+        self.assertEqual((stop.status, stop.message), (runner.FAILED, "harness/limited did not run the build: harness/limited: swift: command not found; the log is %s"
+                                                       % self.tree.path("ended.log")))
+        self.assertEqual((calls, cpus, printed), ([staged(*self.NAMES)], [None], ""))
+        self.assertNothingLeft(self.ids)
+        # Each line with which the real one refuses or cannot run a command is such a line.
+        for arguments, environment in ((["nashi-no-such-command"], {}), (["true"], {"NASHI_MEM_MAX": "lots"}), (["true"], {"NASHI_TASKS_MAX": "0"}), ([], {})):
+            env = {name: value for name, value in os.environ.items() if not name.startswith("NASHI_")}
+            done = subprocess.run([LIMITED] + arguments, cwd=self.tree.root, env=dict(env, **environment), stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=120)
+            self.assertNotEqual(done.returncode, 0)
+            lines = [line for line in done.stderr.splitlines() if line != runner.LIMITER_FALLBACK]
+            self.assertEqual(len(lines), 1, done.stderr)
+            self.assertTrue(lines[0].startswith(runner.LIMITER_SAYS), done.stderr)
+            self.assertIsNone(runner.LIMIT_REACHED.match(lines[0]))
+            self.assertIsNone(runner.SAYS_ERROR.search(done.stderr))
 
     def test_a_build_with_one_cpu_cannot_be_asked_for_with_fewer(self):
         self.limits(cpus=1, memory=8366456832)
@@ -377,13 +488,15 @@ class Parts(LimitsCase):
             self.tree.probe(identifier)
         self.tree.probe("Alpha/Two/h", held=True)
 
+    most = runner.PART_PROBES
+
     def may_hold(self, probes):
-        self.limits(cpus=6, memory=probes * 2 * runner.SOURCE_MEMORY)
+        self.most = probes
 
     def run_once(self, attributes=(), **options):
-        stop, printed, _, cpus = LimitsCase.run_once(self, attributes, **options)
+        stop, printed, _, cpus = LimitsCase.run_once(self, dict({"part_probes": self.most}, **dict(attributes)), **options)
         calls = [sorted(name[len("probes/probe_"):-len(".swift")] if name.startswith("probes/") else "held" for name in call
-                        if "Alpha_" in name or "Beta_" in name or "held_" in name or "again" in name) for call in self.tree.gateway_calls()[-len(cpus):] if cpus]
+                        if "Alpha_" in name or "Beta_" in name or "held_" in name or "again" in name) for call in self.tree.gateway_calls()[-len(cpus):]] if cpus else []
         return stop, printed, calls
 
     def ran(self):
@@ -392,7 +505,7 @@ class Parts(LimitsCase):
                 if line.startswith("probe ") and not line.startswith("probe ProbeKitSelfTest/")]
 
     def said(self, probes, most, parts):
-        return "conform: %d probes are more than one build may hold in the memory harness/limited gives it (%d); they are built in %d parts\n" % (probes, most, parts)
+        return "conform: %d probes are more than one build holds (%d); they are built in %d parts\n" % (probes, most, parts)
 
     def test_a_run_of_no_more_probes_than_one_build_may_hold_is_one_build(self):
         self.may_hold(7)
@@ -522,40 +635,85 @@ class Parts(LimitsCase):
         self.assertEqual(self.cpus()[-3:], [None, "3\n", "3\n"])
         self.assertEqual(self.statuses(self.IDS), {identifier: "ok" for identifier in self.IDS})
 
-    def test_the_budget_of_builds_allows_one_more_for_each_part_after_the_first(self):
+    STILL = ("%s after %d builds in %d seconds, with %d of the 7 probes left out so far because they do not "
+             "compile; one run asks for at most %d builds and for none after %d seconds. The probes found are kept, so the "
+             "next run goes on from them; when that many probes do not compile, look for a cause they share")
+
+    def test_the_builds_of_every_part_count_toward_the_one_budget_of_the_run(self):
+        """The bound is the one of a run of one build: no part adds a build to it."""
         self.may_hold(2)
-        stop, printed, calls = self.run_once({"max_builds": 1})
+        stop, printed, calls = self.run_once({"max_builds": 3})
         self.assertEqual((stop, len(calls)), (None, 3))
         self.tree.probe("Beta/One/e", extra="DOES_NOT_COMPILE")
         self.tree.probe("Beta/One/f", extra="DOES_NOT_COMPILE")
         self.tree.mode("gateway", "first-error")
-        stop, printed, calls = self.run_once({"max_builds": 1, "clock": lambda: 7.0})
-        self.assertEqual((stop.status, stop.message), (runner.FAILED, (
-            "the build still fails after 3 builds in 0 seconds, with 1 of the 7 probes left out so far because they do not "
-            "compile; one run asks for at most 3 builds and for none after 3600 seconds. The probes found are kept, so the "
-            "next run goes on from them; when that many probes do not compile, look for a cause they share")))
+        stop, printed, calls = self.run_once({"max_builds": 3, "clock": lambda: 7.0})
+        self.assertEqual((stop.status, stop.message), (runner.FAILED, self.STILL % ("the build still fails", 3, 0, 1, 3, 3600)))
         self.assertEqual(len(calls), 3)
         self.assertNothingLeft(self.IDS)
-        stop, printed, calls = self.run_once({"max_builds": 2})
+        # The next run goes on from the probe found, and one build more is one probe more.
+        stop, printed, calls = self.run_once({"max_builds": 4})
         self.assertEqual((stop, len(calls)), (None, 4))
 
-    def test_the_seconds_of_the_budget_stand_still_while_the_probes_of_a_part_run(self):
+    def test_builds_used_up_before_a_part_is_built_stop_the_run_and_say_so(self):
+        self.may_hold(2)
+        self.tree.probe("Alpha/Two/c", extra="DOES_NOT_COMPILE")
+        stop, printed, calls = self.run_once({"max_builds": 3, "clock": lambda: 7.0})
+        # The two builds of the second part succeed in the end: no build "still fails".
+        self.assertEqual((stop.status, stop.message), (runner.FAILED, self.STILL % ("a part of the run is yet to be built", 3, 0, 1, 3, 3600)))
+        self.assertEqual(calls, [["Alpha_One_a", "Alpha_One_b"], ["Alpha_Two_c", "Alpha_Two_d"], ["Alpha_Two_d"]])
+        self.assertNothingLeft(self.IDS)
+
+    def test_a_run_of_more_parts_than_builds_is_refused_before_it_builds(self):
+        self.may_hold(2)
+        stop, printed, calls = self.run_once({"max_builds": 2})
+        self.assertEqual((stop.status, stop.message, calls, printed), (
+            runner.FAILED, "the 7 probes to build are 3 parts, each a build, and one run asks for at most 2 builds", [], ""))
+
+    def test_a_run_whose_builds_all_succeed_is_not_stopped_however_long_its_parts_take(self):
+        """Three parts, each built at the first asking, 5000 seconds apart: no build failed,
+        so there is nothing the seconds bound."""
+        self.may_hold(2)
+        times = iter((0.0, 5000.0, 10000.0))
+        stop, printed, calls = self.run_once({"max_build_seconds": 250, "clock": lambda: next(times)})
+        self.assertEqual((stop, len(calls), list(times)), (None, 3, []))
+        self.assertEqual(self.statuses(self.IDS), {identifier: "ok" for identifier in self.IDS})
+
+    def test_the_seconds_run_from_the_first_build_of_the_part_whose_build_first_failed(self):
         self.may_hold(4)
         self.tree.probe("Beta/One/e", extra="DOES_NOT_COMPILE")
         self.tree.probe("Beta/One/f", extra="DOES_NOT_COMPILE")
         self.tree.mode("gateway", "first-error")
-        # Read when a build is asked for, and once when a part is built and another follows:
-        # the first part is built at 10 and its probes run until 100000. The second part's
-        # builds are asked for 0, 100, and 200 seconds after that.
-        times = iter((0.0, 10.0, 100000.0, 100100.0, 100200.0))
+        # The clock is read as each build is asked for. The first part is built at the first
+        # asking; the builds of the second are asked for 100000 seconds later and 100 and 200
+        # after that, and the second part has its 250 seconds whole.
+        times = iter((0.0, 100000.0, 100100.0, 100200.0))
         stop, printed, calls = self.run_once({"max_build_seconds": 250, "clock": lambda: next(times)})
         self.assertEqual((stop, len(calls), list(times)), (None, 4, []))
-        # The same builds, one of them past the seconds: 10 of the first part and 241 of the second.
+        # The same builds, the last one asked for past the seconds.
         os.unlink(self.tree.path(".build", "conform", "conformance", "holdout", "excluded.json"))
-        times = iter((0.0, 10.0, 100000.0, 100100.0, 100241.0))
+        times = iter((0.0, 100000.0, 100100.0, 100251.0))
         stop, printed, calls = self.run_once({"max_build_seconds": 250, "clock": lambda: next(times)})
-        self.assertEqual(stop.status, runner.FAILED)
-        self.assertIn("the build still fails after 3 builds in 251 seconds, with 2 of the 7 probes left out so far", stop.message)
+        self.assertEqual((stop.status, stop.message, len(calls)), (runner.FAILED, self.STILL % ("the build still fails", 3, 251, 2, 200, 250), 3))
+
+    def test_once_a_build_has_failed_the_seconds_run_on_through_the_parts_after_it(self):
+        """They do not stand still while probes run or start again with a part: a probe of
+        the first part does not compile, and what the last part may spend on finding its own
+        is what is left of the same seconds, which is nothing."""
+        self.may_hold(2)
+        self.tree.probe("Alpha/One/a", extra="DOES_NOT_COMPILE")
+        self.tree.probe("Beta/One/e", extra="DOES_NOT_COMPILE")
+        self.tree.mode("gateway", "first-error")
+        times = iter((0.0, 10.0, 20.0, 100000.0, 100010.0))
+        stop, printed, calls = self.run_once({"max_build_seconds": 250, "clock": lambda: next(times)})
+        self.assertEqual((stop.status, stop.message), (runner.FAILED, self.STILL % ("the build still fails", 4, 100010, 2, 200, 250)))
+        self.assertEqual((len(calls), list(times)), (4, []))
+        # The first build of a part is asked for whatever the seconds, and when it succeeds the run goes on.
+        os.unlink(self.tree.path(".build", "conform", "conformance", "holdout", "excluded.json"))
+        self.tree.probe("Beta/One/e")
+        times = iter((0.0, 10.0, 20.0, 100000.0))
+        stop, printed, calls = self.run_once({"max_build_seconds": 250, "clock": lambda: next(times)})
+        self.assertEqual((stop, len(calls), list(times)), (None, 4, []))
 
     def test_a_run_of_some_modules_builds_every_part_and_runs_the_probes_of_those_modules(self):
         self.tree.probe("Beta/One/f", extra="DOES_NOT_COMPILE")
@@ -576,17 +734,28 @@ class Parts(LimitsCase):
         self.assertEqual([names for names in own if names], [["ok"], ["crash", "environment", "modules", "ok", "run_loop"], ["environment", "modules", "ok", "run_loop"],
                                                               ["trap"], ["timeout"]] * 2)
 
-    def test_what_one_build_may_hold_is_half_the_memory_at_the_stated_size_of_a_source(self):
-        made = runner.Runner(self.tree.root, gateway=[self.tree.path("before")], limiter=[self.tree.path("limiter")])
-        for memory, most in ((8366456832, 1994), (4 * MIB, 1), (1, 1), (4 * MIB * 500 + 4 * MIB - 1, 500), (4 * MIB * 500 - 1, 499)):
+    def test_the_parts_are_a_matter_of_the_tree_and_not_of_the_machine(self):
+        """What harness/limited gives enters into no division: the same tree is built in
+        the same parts with little memory and with much, and the limiter is not asked."""
+        self.may_hold(4)
+        for memory in (1, 64 * MIB, 8366456832, 1024 ** 4):
             self.limits(cpus=6, memory=memory)
-            self.assertEqual(made.part_sources(), most, memory)
-        self.assertEqual(runner.SOURCE_MEMORY, 2 * MIB)
-        # Without a limiter nothing gives a build its memory, and nothing divides the run.
-        self.assertIsNone(self.tree.runner.part_sources())
+            stop, printed, calls = self.run_once()
+            self.assertEqual((stop, printed), (None, self.said(7, 4, 2)), memory)
+            self.assertEqual(calls, [["Alpha_One_a", "Alpha_One_b", "Alpha_Two_c", "Alpha_Two_d"], ["Beta_One_e", "Beta_One_f", "Beta_One_g"]], memory)
+        self.assertFalse(os.path.exists(self.tree.path("limiter.asked")))
+        # Nor does the lack of a limiter: the runner of the other tests has none.
+        made = self.tree.runner
+        made.part_probes = 4
+        printed = io.StringIO()
+        with contextlib.redirect_stderr(printed):
+            made.run().close()
+        self.assertEqual(printed.getvalue(), self.said(7, 4, 2))
+        self.assertEqual((runner.PART_PROBES, runner.Runner.part_probes), (2048, 2048))
         with open(os.path.join(HERE, "README.md")) as f:
             readme = f.read()
-        self.assertIn("as fit in half the memory `harness/limited` gives it at 2 MiB each\n(`memory_max` of `--limits` / 2 / 2097152; the runner's own probes are beside the count)", readme)
+        self.assertIn("build holds at most 2048 probes of the tree (the runner's own probes are beside the count)", readme)
+        self.assertIn("Nothing of the machine, of its memory, or of the\nlimits of `harness/limited` enters into them", readme)
 
 
 class Text(unittest.TestCase):
@@ -605,12 +774,20 @@ class Text(unittest.TestCase):
         self.assertEqual(runner.LOG_END, 65536)
         self.assertIn("(its last 65536 bytes are read;", self.readme)
 
+    def test_the_lines_of_a_killed_command_and_of_a_command_not_run_are_those_of_the_readme(self):
+        self.assertIn("`error: <name> command failed due to signal 9` or `signal 15` with whatever follows, or\n"
+                      "  `error: unable to execute command: Killed` or `Terminated`, either with or without the name of\n  a program and `: ` before it.", self.readme)
+        self.assertEqual((runner.LIMITER_FALLBACK, runner.LIMITER_SAYS), (limited.FALLBACK_LINE, "harness/limited: "))
+        self.assertTrue(limited.MEMORY_LINE.startswith(runner.LIMITER_SAYS))
+        self.assertIn("Every line `harness/limited` writes of its own starts with `harness/limited: `.", self.readme)
+        self.assertIn("`%s`; every other says why the\ncommand was not run" % limited.FALLBACK_LINE, self.readme)
+
     def test_the_request_and_the_status_are_those_of_the_readme(self):
         self.assertEqual("/".join(runner.CPUS_REQUEST), "/".join(limited.REQUEST))
         self.assertIn("into `%s` of the worktree,\none positive integer and a newline" % "/".join(runner.CPUS_REQUEST), self.readme)
         self.assertEqual((runner.LIMITED, runner.ENDED_RETRIES), (6, 2))
         self.assertIn("\n| 6 | a build was ended by a signal or by the memory limit of its scope", self.readme)
-        self.assertIn("Such a build is asked for again, at most twice, each time with half the CPUs of the build before", self.readme)
+        self.assertIn("A build that was ended is asked for again, at most twice, each time with half the CPUs of the build before", self.readme)
         with open(os.path.join(REPO, "tools", "conform")) as f:
             self.assertIn("6 a build of the probes was ended\nby a signal or by the memory limit of its scope (harness/limited)", f.read())
 

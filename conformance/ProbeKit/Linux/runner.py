@@ -66,7 +66,8 @@ SESSION_NAME = re.compile(r"[0-9a-f]{16,64}\Z")
 SESSION_FORMAT = 1
 MAX_BUILD_LOG = 64 * 1024 * 1024
 # What one run may spend on finding the probes that do not compile: builds asked for, and seconds
-# from the first of them until another may be asked for.
+# from the first of them until another may be asked for (README.md, "What a run does": the
+# seconds of the parts that were built at the first asking are not counted).
 MAX_BUILDS = 200
 MAX_BUILD_SECONDS = 3600.0
 APART_FROM = 25
@@ -75,13 +76,33 @@ ENDED_RETRIES = 2
 # Where harness/limited takes the number of CPUs a command started in the worktree may see.
 CPUS_REQUEST = (".harness", "limited", "cpus")
 LIMITS_TIMEOUT = 60
-# The memory a build is allowed for each source of the stage (README.md, "Parts").
-SOURCE_MEMORY = 2 * 1024 * 1024
+# The probes of the tree one build holds at most, an area apart (README.md, "Parts").
+PART_PROBES = 2048
 # The line harness/limited ends a build's log with (README.md, "Builds that are ended").
 LIMIT_REACHED = re.compile(r"harness/limited: the memory limit of (?P<limit>\d{1,18}) bytes was reached and the kernel killed (?P<killed>\d{1,9}) "
                            r"of the command's processes \(memory\.peak (?P<peak>\d{1,18} bytes|cannot be read)\)\Z")
+# The lines by which the compiler's driver and clang say that a command of theirs was killed
+# from outside, by SIGKILL or SIGTERM. A compiler that ends itself by another signal has crashed
+# on what it was given, which is an error placed in no probe.
+KILLED = re.compile(r"(?:[A-Za-z0-9_+.-]+: )?error: (?:(?P<command>[A-Za-z0-9_+.-]+) command failed due to signal (?P<number>9|15)\b"
+                    r"|unable to execute command: (?P<word>Killed|Terminated)\b)")
+# What harness/limited starts every line of its own with, and the one such line beside
+# LIMIT_REACHED with which it still runs the command.
+LIMITER_SAYS = "harness/limited: "
+LIMITER_FALLBACK = "harness/limited: cgroup scope unavailable; falling back to ulimit"
 SAYS_ERROR = re.compile(r"\berror:")
 LOG_END = 64 * 1024
+# What shows that a build was ended, when no line of the log does.
+SILENT = "it failed and its log names no error, as that of a build does which a signal or the memory limit of its scope ended"
+# What the message of the status LIMITED says of the cause, by what showed the end of the build:
+# only the line of harness/limited establishes that it was the memory limit of the scope.
+ADVICE = {
+    "memory": "the build needs more memory than the memory limit harness/limited gives it (NASHI_MEM_MAX), or fewer sources in one build",
+    "killed": "nothing in the log says who sent the signal; the kernel sends it at the memory limit harness/limited gives the build "
+              "(NASHI_MEM_MAX) when harness/limited cannot watch its scope, and when the machine itself is out of memory",
+    "silent": "nothing in the log says what ended it; the memory limit harness/limited gives the build (NASHI_MEM_MAX) ends one this way "
+              "when harness/limited cannot watch its scope, and so does a signal",
+}
 PACKAGE_FILE = "Package.swift"
 PACKAGE_TIMEOUT = 300
 COLOR = re.compile(r"\x1b\[[0-9;]*m")
@@ -377,6 +398,7 @@ class Runner:
     self_check_timeout = DEFAULT_TIMEOUT
     max_builds = MAX_BUILDS
     max_build_seconds = MAX_BUILD_SECONDS
+    part_probes = PART_PROBES
     # More probes than this that an earlier run left out on something that has changed are built
     # apart from the others first: about what one job of the compiler takes, and so what one
     # failed build of all names when they are staged first.
@@ -402,12 +424,15 @@ class Runner:
         self.public_results = os.path.join(self.root, *self.work_parts, "results")
         self.launches = 0
         self.builds = 0
+        # The clock when the first build of the part being built was asked for, the builds asked
+        # for of that part, and, from the first failed build of the run on, what the seconds
+        # of the budget are counted from: the first build of the part that build was of.
+        self.part_started = None
+        self.part_builds = 0
         self.build_started = None
-        self.build_paused = None
         self.left_out = (0, 0)
-        # Of the parts a run builds one after another: how many there are, the probes they
-        # hold together, and the probes the parts already built left out.
-        self.parts_built = 1
+        # Of the parts a run builds one after another: the probes they hold together, and the
+        # probes the parts already built left out.
         self.parts_probes = None
         self.parts_left_out = 0
         # The CPUs asked of harness/limited for the builds of this run; None: as many as it gives.
@@ -883,68 +908,80 @@ class Runner:
             else:
                 shutil.rmtree(path)
 
-    def spent(self, now):
-        """Whether the run may ask for no further build: its builds or its seconds are used
-        up. One build for each part after the first is beside the budget: a run of several
-        parts needs that many more to succeed at all."""
-        return self.builds >= self.max_builds + self.parts_built - 1 or now - self.build_started > self.max_build_seconds
+    def begin_part(self):
+        """Called before the builds of each part of a run (a run of one build has one part)."""
+        self.part_builds = 0
 
-    def pause_builds(self):
-        """Called when a part is built and another follows: the seconds of the budget stand
-        still until the next build is asked for."""
-        if self.build_started is not None and self.build_paused is None:
-            self.build_paused = self.clock()
+    def seconds(self, now):
+        """The seconds of the budget that have passed: from the first build of the part in
+        which a build of this run first failed; while none has failed, from the first build
+        of the part being built."""
+        return now - (self.part_started if self.build_started is None else self.build_started)
+
+    def spent(self, now):
+        """Whether the builds or the seconds of the budget are used up."""
+        return self.builds >= self.max_builds or self.seconds(now) > self.max_build_seconds
 
     def request_build(self):
         """Asks the build daemon for a build. Returns None when it succeeded, otherwise the
         diagnostics of the failed build. A run asks for no more builds than its budget allows:
         a failed build names few of the probes that do not compile, so a cause shared by many
         probes would otherwise be found one build at a time, with the lock held. The seconds
-        run from the first build asked for, whether the builds since failed or succeeded: the
-        builds of a search by halving that succeed end no run, and only the build that does is
-        asked for last and so never stopped for the time it takes.
+        run on whether the builds since failed or succeeded: the builds of a search by halving
+        that succeed end no run. The first build of a part is not stopped for the seconds: no
+        build of the part has failed, and when it succeeds nothing is asked for after it.
 
         A build that a signal or the memory limit of its scope ended is no failed build: what
         it says is of no probe. It is asked for again with fewer CPUs for its compile jobs, at
         most ENDED_RETRIES times, and a build that is ended every time ends the run with the
         status LIMITED (README.md, "Builds that are ended")."""
         now = self.clock()
-        if self.build_started is None:
-            self.build_started = now
-        if self.build_paused is not None:
-            self.build_started += now - self.build_paused
-            self.build_paused = None
-        if self.spent(now):
-            raise Stop(FAILED, "the build still fails after %d builds in %d seconds, with %d of the %d probes left out so far because they do not "
+        first = self.part_builds == 0
+        if first and self.build_started is None:
+            self.part_started = now
+        if self.builds >= self.max_builds or (not first and self.seconds(now) > self.max_build_seconds):
+            raise Stop(FAILED, "%s after %d builds in %d seconds, with %d of the %d probes left out so far because they do not "
                                "compile; one run asks for at most %d builds and for none after %d seconds. The probes found are kept, so the "
                                "next run goes on from them; when that many probes do not compile, look for a cause they share"
-                       % (self.builds, now - self.build_started, self.left_out[0], self.left_out[1], self.max_builds + self.parts_built - 1,
-                          self.max_build_seconds))
+                       % ("a part of the run is yet to be built" if first and self.builds else "the build still fails",
+                          self.builds, self.seconds(now), self.left_out[0], self.left_out[1], self.max_builds, self.max_build_seconds))
+        self.part_builds += 1
         answer, ended = self.one_build()
         again = 0
         while ended is not None:
+            shown, kind = ended
             fewer = None if again == ENDED_RETRIES or self.spent(self.clock()) else self.fewer_cpus()
             if fewer is None:
                 raise Stop(LIMITED, "the build was ended, not failed by the compiler: %s. It was asked for %s, and each one ended that way; the last "
-                                    "had %s for its compile jobs, and its log is %s. This is a verdict on no probe: the build needs more memory "
-                                    "than the memory limit harness/limited gives it (NASHI_MEM_MAX), or fewer sources in one build"
-                           % (ended, "once" if again == 0 else "%d times" % (again + 1),
+                                    "had %s for its compile jobs, and its log is %s. This is a verdict on no probe: %s"
+                           % (shown, "once" if again == 0 else "%d times" % (again + 1),
                               "every CPU harness/limited gives" if self.cpus is None else "%d CPU%s" % (self.cpus, "" if self.cpus == 1 else "s"),
-                              one_line(str(answer.get("log")))))
+                              one_line(str(answer.get("log"))), ADVICE[kind]))
             again += 1
-            self.ask_cpus(fewer)
+            self.cpus = fewer
             # Counts only: a line of standard error names no probe (R56).
             sys.stderr.write("conform: build %d was ended, not failed by the compiler (%s); it is asked for again with %d CPU%s for its compile jobs\n"
-                             % (self.builds, ended, fewer, "" if fewer == 1 else "s"))
+                             % (self.builds, shown, fewer, "" if fewer == 1 else "s"))
             sys.stderr.flush()
             answer, ended = self.one_build()
+        if answer is not None and self.build_started is None:
+            self.build_started = self.part_started
         return answer
 
     def one_build(self):
         """One build by the build daemon. Returns its answer (None for a build that
-        succeeded) and, for a build that was ended, what shows that (otherwise None)."""
+        succeeded) and, for a build that was ended, what shows that and of which kind of
+        ADVICE it is (otherwise None)."""
         self.builds += 1
-        status, out, err = self.tool(self.gateway + ["--json"], 4000, cwd=self.root)
+        # The request to harness/limited is there for the build alone: the host and whatever
+        # else is started in the worktree keep their CPUs.
+        if self.cpus is not None:
+            self.ask_cpus(self.cpus)
+        try:
+            status, out, err = self.tool(self.gateway + ["--json"], 4000, cwd=self.root)
+        finally:
+            if self.cpus is not None:
+                self.withdraw_cpus()
         if status == 4:
             raise Stop(FAILED, "the build daemon did not answer")
         try:
@@ -961,21 +998,30 @@ class Runner:
             raise Stop(FAILED, "harness/build-request ended with status %d, which does not fit its answer" % status)
         if answer["build_ok"]:
             return None, None
-        # What harness/limited says of the scope stands whatever else the build printed: a
-        # compiler that lost a process may name errors that are none of any source.
-        ended = self.limit_ended(answer.get("log"))
-        if ended is None and not any(item["severity"] == "error" for item in answer["diagnostics"]):
-            text = self.log_text(answer.get("log"))
+        # What harness/limited says of the scope, and what the compiler says of a command
+        # that was killed, stand whatever else the build printed: a build that lost a process
+        # may name errors that are none of any source.
+        log = answer.get("log")
+        reached = self.limit_ended(log)
+        if reached is not None:
+            return answer, (reached, "memory")
+        killed = self.signal_ended(log)
+        if killed is not None:
+            return answer, (killed, "killed")
+        if not any(item["severity"] == "error" for item in answer["diagnostics"]):
+            text = self.log_text(log)
             answer["diagnostics"] = self.log_diagnostics(text)
             if text is not None and not SAYS_ERROR.search(COLOR.sub("", text)):
-                ended = "it failed and its log names no error, as that of a build does which a signal or the memory limit of its scope ended"
-        return answer, ended
+                refused = [line for line in text.splitlines() if line.startswith(LIMITER_SAYS) and line != LIMITER_FALLBACK and not LIMIT_REACHED.match(line)]
+                if refused:
+                    # The command was not run: nothing was built, and nothing ended a build.
+                    raise Stop(FAILED, "harness/limited did not run the build: %s; the log is %s" % (one_line(refused[-1][:300]), one_line(log)))
+                return answer, (SILENT, "silent")
+        return answer, None
 
-    def limit_ended(self, log):
-        """What harness/limited wrote at the end of a build's log about the end of the build:
-        that the kernel killed a process of it at the memory limit. None when it wrote no
-        such line, or when there is no log to read it from: a log that cannot be read is the
-        failure of whoever goes on to need it."""
+    def log_end(self, log):
+        """The last LOG_END bytes of a build's log, or None when there is no log to read
+        them from: a log that cannot be read is the failure of whoever goes on to need it."""
         if not isinstance(log, str) or not os.path.isabs(log):
             return None
         try:
@@ -985,10 +1031,27 @@ class Runner:
             with os.fdopen(handle, "rb") as f:
                 size = os.fstat(f.fileno()).st_size
                 f.seek(max(0, size - LOG_END))
-                end = f.read(LOG_END).decode("utf-8", "replace")
+                return f.read(LOG_END).decode("utf-8", "replace")
         except OSError:
             return None
-        for line in end.splitlines():
+
+    def signal_ended(self, log):
+        """What the compiler wrote at the end of a build's log about a command of the build
+        that SIGKILL or SIGTERM ended (KILLED), or None when it wrote no such line."""
+        for line in (self.log_end(log) or "").splitlines():
+            killed = KILLED.match(COLOR.sub("", line))
+            if killed:
+                number = int(killed.group("number")) if killed.group("number") else {"Killed": 9, "Terminated": 15}[killed.group("word")]
+                return "signal %d ended %s of it, and no line of harness/limited says that the memory limit of its scope was reached" % (
+                    number, "the %s command" % killed.group("command") if killed.group("command") else "a command")
+        return None
+
+    def limit_ended(self, log):
+        """What harness/limited wrote at the end of a build's log about the end of the build:
+        that the kernel killed a process of it at the memory limit. None when it wrote no
+        such line, or when there is no log to read it from: a log that cannot be read is the
+        failure of whoever goes on to need it."""
+        for line in (self.log_end(log) or "").splitlines():
             reached = LIMIT_REACHED.match(line)
             if reached and int(reached.group("killed")) > 0:
                 peak = reached.group("peak")
@@ -1018,18 +1081,23 @@ class Runner:
 
     def ask_cpus(self, count):
         """Asks harness/limited for at most `count` CPUs for every command started in the
-        worktree from here on: the build daemon passes nothing of a request on, so the file
-        harness/limited reads there is the way. The run takes the file away when it ends."""
+        worktree while the file is there: the build daemon passes nothing of a request on, so
+        the file harness/limited reads there is the way. It is there while a build is waited
+        for and at no other time."""
         directory = self.own(CPUS_REQUEST[:-1])
         self.replace(os.path.join(directory, CPUS_REQUEST[-1]), b"%d\n" % count)
-        self.cpus = count
 
     def forget_cpus(self):
-        """Takes away what a run asked of harness/limited, this one or one that was killed.
-        A directory there is in the way of every build of the worktree, which harness/limited
-        refuses to start beside it, and ends the run."""
-        path = os.path.join(self.root, *CPUS_REQUEST)
+        """Takes away what a run asked of harness/limited, this one or one that was killed,
+        and with it the number this run goes by."""
         self.cpus = None
+        self.withdraw_cpus()
+
+    def withdraw_cpus(self):
+        """Takes the request to harness/limited away. A directory there is in the way of
+        every build of the worktree, which harness/limited refuses to start beside it, and
+        ends the run."""
+        path = os.path.join(self.root, *CPUS_REQUEST)
         try:
             mode = os.lstat(path).st_mode
         except (FileNotFoundError, NotADirectoryError):
@@ -1531,22 +1599,17 @@ class Runner:
                 raise Stop(FAILED, "%s is a directory, where the runner keeps a file; remove it" % os.path.relpath(path, self.root))
             os.unlink(path)
 
-    def part_sources(self):
-        """How many probes one build may hold: what fits in half the memory harness/limited
-        gives a build, at SOURCE_MEMORY for each. None without a limiter: nothing bounds it."""
-        if not self.limiter:
-            return None
-        return max(1, self.limits()["memory_max"] // 2 // SOURCE_MEMORY)
-
     def parts(self, built, scope):
         """The builds of a run: the probes to build in parts, each with the filter its build
         is the one of. The module of the stage takes memory with every source in it, in the
         build system and in every compiler that reads the module, so a run of more probes than
-        one build may hold builds them module by module, and a module of more than that area
-        by area (README.md, "Parts"). A run under a filter that names an area or a probe is
-        one build whatever it holds: no filter is narrower than those."""
-        most = self.part_sources()
-        if most is None or len(built) <= most or (scope is not None and "/" in scope):
+        `part_probes` builds them module by module, and a module of more than that area by
+        area (README.md, "Parts"). The division goes by the probes alone, never by the machine:
+        the same tree is built in the same parts wherever it is built. A run under a filter
+        that names an area or a probe is one build whatever it holds: no filter is narrower
+        than those."""
+        most = self.part_probes
+        if len(built) <= most or (scope is not None and "/" in scope):
             return [(scope, built)]
 
         def by(depth, probes):
@@ -1558,9 +1621,11 @@ class Runner:
         parts = []
         for module, probes in by(1, built):
             parts += [(module, probes)] if len(probes) <= most and scope is None else by(2, probes)
+        if len(parts) > self.max_builds:
+            raise Stop(FAILED, "the %d probes to build are %d parts, each a build, and one run asks for at most %d builds"
+                       % (len(built), len(parts), self.max_builds))
         # Counts only: a line of standard error names no probe (R56).
-        sys.stderr.write("conform: %d probes are more than one build may hold in the memory harness/limited gives it (%d); they are built in %d parts\n"
-                         % (len(built), most, len(parts)))
+        sys.stderr.write("conform: %d probes are more than one build holds (%d); they are built in %d parts\n" % (len(built), most, len(parts)))
         sys.stderr.flush()
         return parts
 
@@ -1607,14 +1672,12 @@ class Runner:
         built = [probe for probe in probes if (not probe.holdout or HOLDOUT in kinds) and matches(probe.id, scope)]
         chosen = {probe.id for probe in selected}
         parts = self.parts(built, scope)
-        self.parts_built, self.parts_probes, self.parts_left_out = len(parts), len(built), 0
+        self.parts_probes, self.parts_left_out = len(built), 0
         excluded = {}
-        for index, (area, part) in enumerate(parts):
+        for area, part in parts:
             taken = {probe.id for probe in part}
+            self.begin_part()
             token, left = self.build(part, own, [probe for probe in probes if probe.id not in taken], area)
-            if index + 1 < len(parts):
-                # The seconds of the budget are those of builds: they do not run while probes do.
-                self.pause_builds()
             self.parts_left_out += len(left)
             excluded.update(left)
             self.self_check(own, token, timezone)
