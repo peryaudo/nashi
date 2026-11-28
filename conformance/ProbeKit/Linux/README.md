@@ -28,6 +28,7 @@ the one in the docstring of `tools/gen-registry`, format 2; the build is asked o
 | `test_modules.py`, `test_session.py`, `test_filter.py` | the same for a run of some modules ("Modules"), for the runs of one session ("Sessions"), and for a run under a filter ("Filters") |
 | `test_pending.py` | the same for what a change of the package does to the list of probes that do not compile ("What a run does"), against manifests that the real SwiftPM reads |
 | `test_limits.py` | the same for a build that a signal or the memory limit ended ("Builds that are ended") and for a run built in parts ("Parts"), and tests of the real `harness/limited` against what those two sections say of it |
+| `test_build_daemon.py` | runs the tests of the build daemon itself (`harness/build-daemon --self-test`): the two steps of a build, with Nashi's compilers for the second ("Builds that are ended") |
 
 ## When it runs
 
@@ -256,6 +257,16 @@ ended from one the compiler failed, by the first of these that holds:
   the colors, holds no `error:` at all, unless the log shows that `harness/limited` did not run
   the build (below). A failure of the linker, or an error of the compiler
   placed in no probe, says `error:` and is searched for as step 5 of "What a run does" says.
+
+A build of the build daemon is two steps: the package, with the probes in its stage, and then
+every module of `Sources/` for the Nashi target with Nashi's compilers (`harness/build-daemon`,
+PROMPT.md §6.3). The probes, ProbeKit and the host are of the first step alone and are still
+built with the official toolchain ("Not here yet"). When the second step fails, the build has
+failed, and the daemon writes one line of its own into the log,
+`harness/build-daemon: error: the modules were not built for the Nashi target: <what failed>`,
+after whatever the compiler said. The line says `error:`: such a build was not ended, its errors
+are of no probe, and the build without a probe of the tree fails the same way, which ends the
+run with status 3.
 
 Every line `harness/limited` writes of its own starts with `harness/limited: `. Beside the line
 above there is one with which it still runs the command,
@@ -582,6 +593,18 @@ the probe at position `<n>` of the plan, counted from 0, when it is journaled as
 
 ## Not here yet
 
+- The probes are not built with Nashi's toolchain (PROMPT.md §6.3). ProbeKit and the host say
+  `import Foundation` for `RunLoop`, `Timer`, `Date`, `Data`, `NSNumber`, `FileHandle`,
+  `Thread`, `Locale` and `TimeZone`, and so do the probes of the Foundation areas
+  and some of Combine. For the Nashi target `Foundation` is Nashi's module, which holds the
+  root class, `NSString`, `NSArray` and the autorelease pool until M4; the module of the
+  official toolchain is one of the host, built without Objective-C interop. So the
+  stage, ProbeKit and the host are built by the first step of the build daemon alone, for the
+  host, and every result on the ratchet list is one of the official toolchain's Foundation and
+  of Nashi's `Combine` as that step compiles it. The second step compiles the same sources of
+  `Combine` for the target and runs no probe with them. Building the stage for the target
+  waits for a `Foundation` of Nashi that ProbeKit, the host and the listed probes compile
+  against; `.build/nashi-target/flags.json` of the second step is what such a build passes.
 - Screenshots (`r.screenshot`, PROMPT.md §7.8) exist only where UIKit does; the host writes none.
 - The self-check is the only test of `Host/main.swift`; its refusals of a malformed plan other
   than a plan of another stage have no test, because `runner.py` writes no such plan.

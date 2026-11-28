@@ -37,6 +37,23 @@ def limited_module():
 
 
 limited = limited_module()
+
+
+def daemon_module():
+    """harness/build-daemon, for the line it writes of a build whose second step failed."""
+    path = os.path.join(REPO, "harness", "build-daemon")
+    loader = importlib.machinery.SourceFileLoader("build_daemon_for_runner", path)
+    module = importlib.util.module_from_spec(importlib.util.spec_from_loader("build_daemon_for_runner", loader))
+    here = os.getcwd()
+    os.chdir(REPO)  # the daemon asks git for the worktree it is started in
+    try:
+        loader.exec_module(module)
+    finally:
+        os.chdir(here)
+    return module
+
+
+TARGET_LINE = daemon_module().TARGET_LINE % "Sources/ObjCRuntime/build-frameworks ended with status 3"
 MEMORY_LINE = limited.MEMORY_LINE % (8366456832, 1, "8366456832 bytes")
 REACHED = ("the kernel killed 1 of its processes at the memory limit of its scope, 8366456832 bytes "
            "(harness/limited; the scope's memory.peak was 8366456832 bytes)")
@@ -56,7 +73,9 @@ PROGRESS = "$ swift build\nBuilding for debugging...\n[109 / 495] ProbeStage\n[1
 # line of harness/limited, `signal` the compiler's line of a command that was killed, each also
 # `-with-errors` that are of no source; `silent` nothing; `fallback` nothing but the line with
 # which harness/limited still runs the command; `refused` a line with which it does not;
-# `crash` the compiler's line of a command that ended itself, which is no ended build.
+# `crash` the compiler's line of a command that ended itself, which is no ended build;
+# `target` the line of the build daemon for modules that were not built for the Nashi target,
+# with nothing of a compiler: no ended build either, and a failure with whatever is staged.
 BEFORE = r'''#!/usr/bin/env python3
 import json, os, subprocess, sys
 root = os.getcwd()
@@ -77,6 +96,13 @@ if mode.get("quote"):
         answer["log"] = log
     print(json.dumps(answer))
     sys.exit(done.returncode)
+if mode.get("kind") == "target":
+    with open(os.path.join(root, "gateway.calls"), "a") as f:
+        f.write(json.dumps(files) + "\n")
+    with open(log, "w") as f:
+        f.write(@PROGRESS@ + "@TARGET@\n")
+    print(json.dumps({"id": "x", "build_ok": False, "tests_ok": None, "target_ok": False, "ok": False, "diagnostics": [], "log": log, "tail": ""}))
+    sys.exit(3)
 ended = "kind" in mode and (cpus is None or int(cpus) > mode.get("above", 0)) and any(mode.get("when", "") in name for name in files)
 if not ended:
     os.execv(os.path.join(root, "gateway"), [os.path.join(root, "gateway")] + sys.argv[1:])
@@ -103,7 +129,7 @@ with open(log, "w") as f:
         f.write("error: Build failed\n")
 print(json.dumps({"id": "x", "build_ok": False, "tests_ok": None, "ok": False, "diagnostics": diagnostics, "log": log, "tail": ""}))
 sys.exit(3)
-'''.replace("@MEMORY@", MEMORY_LINE).replace("@SIGNAL@", SIGNAL_LINE).replace("@PROGRESS@", repr(PROGRESS))
+'''.replace("@MEMORY@", MEMORY_LINE).replace("@SIGNAL@", SIGNAL_LINE).replace("@TARGET@", TARGET_LINE).replace("@PROGRESS@", repr(PROGRESS))
 
 # Stands in for harness/limited: it says the limits `limits.json` holds and runs a command as it
 # is, noting whether a request for CPUs lay in the tree as it did.
@@ -349,6 +375,16 @@ class Ended(LimitsCase):
             self.assertTrue(lines[0].startswith(runner.LIMITER_SAYS), done.stderr)
             self.assertIsNone(runner.LIMIT_REACHED.match(lines[0]))
             self.assertIsNone(runner.SAYS_ERROR.search(done.stderr))
+
+    def test_modules_that_were_not_built_for_the_target_are_no_ended_build_and_stop_the_run_as_a_failure_outside_the_probes(self):
+        self.ended(kind="target")
+        stop, printed, calls, cpus = self.run_once()
+        self.assertEqual((stop.status, stop.message), (runner.FAILED, "the build failed without an error the build daemon could place; its log is %s"
+                                                       % self.tree.path("ended.log")))
+        # The build of every probe, then the one without a probe of the tree, which fails as well: no search, and no fewer CPUs.
+        self.assertEqual((calls, cpus), ([staged(*self.NAMES), []], [None, None]))
+        self.assertNotIn("was ended", printed)
+        self.assertNothingLeft(self.ids)
 
     def test_a_build_with_one_cpu_cannot_be_asked_for_with_fewer(self):
         self.limits(cpus=1, memory=8366456832)
@@ -781,6 +817,13 @@ class Text(unittest.TestCase):
         self.assertTrue(limited.MEMORY_LINE.startswith(runner.LIMITER_SAYS))
         self.assertIn("Every line `harness/limited` writes of its own starts with `harness/limited: `.", self.readme)
         self.assertIn("`%s`; every other says why the\ncommand was not run" % limited.FALLBACK_LINE, self.readme)
+
+    def test_the_line_of_the_build_daemon_for_the_target_is_that_of_the_readme_and_says_error(self):
+        self.assertIn("`%s`" % TARGET_LINE.replace("Sources/ObjCRuntime/build-frameworks ended with status 3", "<what failed>"), self.readme)
+        self.assertIsNotNone(runner.SAYS_ERROR.search(TARGET_LINE))
+        self.assertFalse(TARGET_LINE.startswith(runner.LIMITER_SAYS))
+        self.assertIsNone(runner.KILLED.match(TARGET_LINE))
+        self.assertIsNone(runner.DIAGNOSTIC.match(TARGET_LINE))
 
     def test_the_request_and_the_status_are_those_of_the_readme(self):
         self.assertEqual("/".join(runner.CPUS_REQUEST), "/".join(limited.REQUEST))

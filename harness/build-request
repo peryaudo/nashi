@@ -4,6 +4,10 @@
 
 Usage: harness/build-request [--test] [--filter <pattern>] [--json] [--timeout <seconds>]
 Exit codes: 0 success, 1 tests failed, 3 build failed, 4 the daemon did not answer.
+
+A build is the package, with the official toolchain, and then every module of Sources/ for the
+Nashi target, with Nashi's compilers (harness/build-daemon states the two steps). It has failed
+when either has; `target_ok` of the --json answer is the second step's, null when it was not run.
 """
 import argparse
 import json
@@ -64,7 +68,8 @@ def main():
             print("%s:%d:%d: %s: %s" % (d["file"], d["line"], d["column"], d["severity"], d["message"]))
         if result["tail"]:
             print(result["tail"], end="")
-        status = "ok" if result["ok"] else ("build failed" if not result["build_ok"] else "tests failed")
+        status = "ok" if result["ok"] else "tests failed" if result["build_ok"] else \
+            "build failed for the Nashi target" if result.get("target_ok") is False else "build failed"
         print("build-request: %s (%d errors, %d warnings; log %s)" % (status, len(errors), len(warnings), result["log"]))
     if not result["build_ok"]:
         return 3

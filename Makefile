@@ -42,6 +42,8 @@ override apart = $(if $(filter full $(1),$(SCOPE)),@echo "make check: run with t
 override CONFORM_MODULES := $(patsubst conform=%,%,$(filter conform=%,$(SCOPE)))
 override RATCHET := $(if $(filter full conform=*,$(SCOPE)),tools/conform --ratchet,$(if $(CONFORM_MODULES),tools/conform --ratchet --modules $(CONFORM_MODULES)))
 
+# A build is the package with the official toolchain and then every module of Sources/ for the
+# Nashi target with Nashi's compilers (harness/build-daemon, PROMPT.md §6.3).
 build:
 	harness/build-request
 
