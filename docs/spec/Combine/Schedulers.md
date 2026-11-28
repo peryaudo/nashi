@@ -178,8 +178,9 @@ To be lifted into `DECISIONS.md` by the supervisor; a unit does not edit that fi
 - The eight members of the stride that the listed conformances require and that have no page
   (`==`, `<`, `+`, `-`, `*`, `*=`, `init(from:)`, `encode(to:)`) are declared, and recorded in
   `api-docs` with `requirementOf` and the page of the requirement in the Swift documentation, as
-  earlier areas did for `Subscribers.Demand`. They are written out, with a trapping body, and not
-  left to the compiler to synthesize, so that no behavior exists that no golden has shown.
+  earlier areas did for `Subscribers.Demand`. They are written out and not left to the compiler
+  to synthesize; their bodies are the `Int` operations on `magnitude` and the keyed form with the
+  one key `magnitude` that S1 to S14 under "Answers of the oracle run" show.
 - Nothing else is declared for the conformances: `zero`, `+=`, `-=`, the negation of the stride,
   and `==` and `<` of the time type come from the default implementations of the standard
   library's protocols, add no public symbol, and get their behavior from the members above.
@@ -1050,7 +1051,8 @@ Documented statements the simulator contradicts or narrows (RULEBOOK R2):
 - [Stride] and [Interval] describe the five conversions as turning a count of seconds,
   milliseconds, microseconds, or nanoseconds into a stride. For
   `ImmediateScheduler.SchedulerTimeType.Stride` every one of them gives a stride whose `magnitude`
-  is 0, whatever the argument, `Int.max` and `Int.min` included (`stride_seconds_int`,
+  is 0 for every argument the probes gave, `Int.max` and `Int.min` included, and finite `Double`
+  values between -2.75 and 3.5 (`stride_seconds_int`,
   `stride_seconds_double`, `stride_milliseconds`, `stride_microseconds`, `stride_nanoseconds`,
   `stride_seconds_int_max`, `stride_nanoseconds_int_min`, `stride_conversions_through_scheduler`).
 - [SubscribeOn] describes elements as received from the upstream on the scheduler. They are not:
@@ -1119,6 +1121,14 @@ comes before the subscription, after the downstream cancelled, or after the comp
 Neither `now` nor `minimumTolerance` is read (`receive_on_now_reads`). The subscription and the
 subscriber describe themselves as `ReceiveOn`.
 
+R25. Two subscribers of one `ReceiveOn` each get their own subscriber of the operator: one
+element is two calls of the scheduler, none while subscribing, and each subscriber receives the
+element once (`receive_on_two_subscribers`).
+
+R27. `Fail` and `Empty` through `receive(on:)`: the downstream gets its subscription at once, the
+completion is one call of `schedule(options:_:)` with the options given, and it reaches the
+downstream only when that action runs (`receive_on_fail`, `receive_on_empty`).
+
 U1 to U22. Subscribing to the upstream is one call of `schedule(options:_:)`, and the downstream
 gets no subscription before the upstream hands one over, which then passes on without the
 scheduler (`subscribe_on_subscribe_scheduled`, `subscribe_on_subscription_handover`,
@@ -1133,6 +1143,26 @@ After a cancel, elements are handed back `.max(0)` and nothing reaches the downs
 (`subscribe_on_now_reads`). The subscription and the subscriber describe themselves as
 `SubscribeOn`.
 
+U8. What the downstream returns from `receive(_:)` is handed back to the upstream unchanged,
+`.max(2)` for `.max(2)`, without a call of the scheduler (`subscribe_on_returned_demand`).
+
+U15. A request the downstream makes inside its `receive(_:)` is scheduled like any other: it is
+one call of `schedule(options:_:)` and reaches the upstream subscription only when that action
+runs (`subscribe_on_request_inside_receive`).
+
+U16. Two subscribers of one `SubscribeOn` each get their own subscriber of the operator and
+their own scheduler calls: two calls while subscribing, two upstream subscribers, two more for
+one request each, none for the elements (`subscribe_on_two_subscribers`).
+
+U20. `request(.none)` is scheduled as any request and reaches the upstream subscription as
+`.max(0)` when its action runs (`subscribe_on_request_none`).
+
+U21 and U22. Chained in either order, `subscribe(on: a)` schedules on `a` the subscribing, each
+request, and the cancel, and `receive(on: b)` schedules on `b` each element and the completion;
+neither scheduler is called for what the other operator handles (`subscribe_receive_chain_complete`,
+`subscribe_receive_chain_cancel`, `receive_subscribe_chain_complete`,
+`receive_subscribe_chain_cancel`).
+
 ## Not probed
 
 Recorded so that the choice is on record as unobserved (R62). For each, the implementation takes
@@ -1145,6 +1175,22 @@ what the documentation permits and assumes the least.
   a request or a cancel after the downstream cancelled or received the completion; Nashi
   schedules nothing. Either operator: a second subscription handed over by the upstream; Nashi
   cancels it.
+- `subscribe(on:)`: an element or a completion the upstream sends after the subscribing action
+  ran and before it hands over its subscription; Nashi drops both, as `receive(on:)` drops an
+  early element (`receive_on_value_before_subscription`), hands back `.max(0)`, and still accepts
+  the subscription handed over afterwards. Inputs that would settle it: in the upstream of the
+  probe, `receive(1)`, then `receive(completion: .finished)`, then `receive(subscription:)`.
+- `receive(on:)`: a completion the upstream sends before it hands over its subscription; Nashi
+  drops it, schedules nothing, and still accepts the subscription handed over later. Inputs that
+  would settle it: `.finished` sent, then the subscription handed over, then the scheduler's log.
+- `receive(on:)`: `request(_:)` of the downstream after the upstream completed and before the
+  completion's action ran; Nashi passes nothing upstream, as it does for a cancel in that state
+  (`receive_on_cancel_pending_finished`). Inputs that would settle it: `.finished` sent, its
+  action still stored, `request(.max(1))`, then the upstream subscription's log.
+- The five conversions of the stride with a `Double` that is NaN, infinite, or outside the range
+  of `Int`, such as `.seconds(Double.nan)`, `.seconds(Double.infinity)`, `.seconds(1e30)`: Nashi
+  gives a `magnitude` of 0 as for every finite argument, while `init(floatLiteral:)` ends the
+  process for such values. Inputs that would settle it: those three calls and their `magnitude`.
 
 - Whether `ImmediateScheduler()` or an initializer of its time type builds with Xcode. A probe
   must build on both sides, so a call that the pages say does not exist cannot be asked. Nashi
