@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-// Unspecified in the documentation: what request(.none) through the subscription the subscriber of flatMap received does, made as the subscriber's first request after the upstream handed over its subscription and as the last call of the probe (memo item F27; the pages state no precondition).
+// Unspecified in the documentation: what switchToLatest does with an element of a replaced inner publisher sent when the subscriber's demand of .max(1) is used up, and whether a later request reaches the latest inner publisher; the nearest state to the latest inner publisher sending beyond the demand, which bounds it (memo item S10).
 import Combine
 import ProbeKit
 
-func probe_Combine_Flattening_flat_map_request_none(_ r: Recorder) {
+func probe_Combine_Flattening_switch_to_latest_replaced_value_without_demand(_ r: Recorder) {
     enum Oops: Error, Equatable {
         case boom
         case bang
@@ -251,13 +251,20 @@ func probe_Combine_Flattening_flat_map_request_none(_ r: Recorder) {
         r.record("\(prefix) playground text", (shown as? String) ?? "<none>")
     }
     let log = Log()
-    let up = Source<Int, Oops>(log, "up")
-    let pool = Pool<Oops>(log)
-    let publisher: Publishers.FlatMap<Source<Int, Oops>, Source<Int, Oops>> = up.flatMap(transformer(log, pool))
-    let sub = attach(publisher, log, initial: nil)
-    log.mark("attached")
-    r.record("events before the request", log.events)
-    sub.request(.none)
+    let up = Source<Source<Int, Oops>, Oops>(log, "up")
+    let in1 = Source<Int, Oops>(log, "in1")
+    let in2 = Source<Int, Oops>(log, "in2")
+    let publisher: Publishers.SwitchToLatest<Source<Int, Oops>, Source<Source<Int, Oops>, Oops>> = up.switchToLatest()
+    let sub = attach(publisher, log, initial: .max(1))
+    up.send(in1)
+    in1.send(11)
+    log.mark("demand used")
+    up.send(in2)
+    log.mark("switched")
+    in1.send(12)
+    log.mark("in1 sent after the switch")
+    sub.request(.max(1))
+    in2.send(21)
     r.record("events", log.events)
     withExtendedLifetime(sub) {}
 }
