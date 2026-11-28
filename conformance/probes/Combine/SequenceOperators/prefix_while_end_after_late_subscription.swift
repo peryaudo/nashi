@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-// Unspecified in the documentation: what tryPrefix(while:) does with an element the upstream sends before it handed over a subscription: whether anything runs for it, whether it reaches the subscriber or counts, and what the upstream is handed back for it.
+// Unspecified in the documentation: what prefix(while:) does with a normal end the upstream sends as its first event after it handed over its subscription late: whether the end reaches the subscriber and whether the upstream is cancelled.
 import Combine
 import ProbeKit
 
-func probe_Combine_SequenceOperators_try_prefix_while_value_before_subscription(_ r: Recorder) {
+func probe_Combine_SequenceOperators_prefix_while_end_after_late_subscription(_ r: Recorder) {
     enum Oops: Error, Equatable {
         case boom
         case bang
@@ -133,15 +133,10 @@ func probe_Combine_SequenceOperators_try_prefix_while_value_before_subscription(
     }
     let log = Log()
     let source = Source<Int, Oops>(log, handsOver: false)
-    let publisher: Publishers.TryPrefixWhile<Source<Int, Oops>> = source.tryPrefix { x in log.events.append("predicate \(x)"); return x < 3 }
+    let publisher: Publishers.PrefixWhile<Source<Int, Oops>> = source.prefix { x in log.events.append("predicate \(x)"); return x < 3 }
     attach(publisher, log)
-    source.send(1)
-    r.record("events after a value without a subscription", log.events)
     source.subscription?(source.link)
-    source.send(2)
-    source.send(3)
-    source.send(4)
-    source.send(5)
+    r.record("events after the subscription was handed over", log.events)
     source.send(completion: .finished)
     r.record("events", log.events)
 }

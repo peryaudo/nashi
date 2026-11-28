@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-// Unspecified in the documentation: whether Publishers.Output.init(upstream:range:) returns a publisher for a range with a negative lower bound, and the range that publisher holds.
+// Unspecified in the documentation: whether output(at:) returns a publisher for the index two to the power 62, and the range that publisher holds.
 import Combine
 import ProbeKit
 
-func probe_Combine_SequenceOperators_Output_init_negative_lower_made(_ r: Recorder) {
+func probe_Combine_SequenceOperators_output_at_two_to_62_made(_ r: Recorder) {
     enum Oops: Error, Equatable {
         case boom
         case bang
@@ -133,8 +133,9 @@ func probe_Combine_SequenceOperators_Output_init_negative_lower_made(_ r: Record
     }
     let log = Log()
     let source = Source<Int, Oops>(log)
-    let publisher = Publishers.Output<Source<Int, Oops>>(upstream: source, range: -1..<2)
-    r.record("lower bound", publisher.range.lowerBound)
-    r.record("upper bound", publisher.range.upperBound)
+    let index = 1 << 62
+    let publisher: Publishers.Output<Source<Int, Oops>> = source.output(at: index)
+    r.record("lower bound is the index", publisher.range.lowerBound == index)
+    r.record("upper bound is one above the index", publisher.range.upperBound - 1 == index)
     r.record("events", log.events)
 }

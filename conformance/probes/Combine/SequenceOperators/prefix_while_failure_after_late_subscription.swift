@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-// Unspecified in the documentation: what prefix(while:) does with a normal end the upstream sends before it handed over a subscription: whether the end reaches the subscriber then, is held, or is dropped, and whether prefix(while:) then requests from the subscription handed over afterwards, cancels it, or ignores it, and still takes an element and an end from the upstream.
+// Unspecified in the documentation: what prefix(while:) does with a failure the upstream sends as its first event after it handed over its subscription late: whether the failure reaches the subscriber and whether the upstream is cancelled.
 import Combine
 import ProbeKit
 
-func probe_Combine_SequenceOperators_prefix_while_completion_before_subscription(_ r: Recorder) {
+func probe_Combine_SequenceOperators_prefix_while_failure_after_late_subscription(_ r: Recorder) {
     enum Oops: Error, Equatable {
         case boom
         case bang
@@ -135,11 +135,8 @@ func probe_Combine_SequenceOperators_prefix_while_completion_before_subscription
     let source = Source<Int, Oops>(log, handsOver: false)
     let publisher: Publishers.PrefixWhile<Source<Int, Oops>> = source.prefix { x in log.events.append("predicate \(x)"); return x < 3 }
     attach(publisher, log)
-    source.send(completion: .finished)
-    r.record("events after the completion without a subscription", log.events)
     source.subscription?(source.link)
     r.record("events after the subscription was handed over", log.events)
-    source.send(1)
-    source.send(completion: .finished)
+    source.send(completion: .failure(.boom))
     r.record("events", log.events)
 }

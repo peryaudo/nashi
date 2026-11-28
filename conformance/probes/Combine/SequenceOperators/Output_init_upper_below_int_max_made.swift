@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-// Unspecified in the documentation: what tryPrefix(while:) does with a normal end the upstream sends before it handed over a subscription: whether the end reaches the subscriber then, is held, or is dropped, and whether tryPrefix(while:) then requests from the subscription handed over afterwards, cancels it, or ignores it, and still takes an element and an end from the upstream.
+// Unspecified in the documentation: whether Publishers.Output.init(upstream:range:) returns a publisher for a range of one index whose upper bound is one below the greatest an Int holds, and the range that publisher holds.
 import Combine
 import ProbeKit
 
-func probe_Combine_SequenceOperators_try_prefix_while_completion_before_subscription(_ r: Recorder) {
+func probe_Combine_SequenceOperators_Output_init_upper_below_int_max_made(_ r: Recorder) {
     enum Oops: Error, Equatable {
         case boom
         case bang
@@ -132,14 +132,9 @@ func probe_Combine_SequenceOperators_try_prefix_while_completion_before_subscrip
         return { [weak subscriber] in subscriber != nil }
     }
     let log = Log()
-    let source = Source<Int, Oops>(log, handsOver: false)
-    let publisher: Publishers.TryPrefixWhile<Source<Int, Oops>> = source.tryPrefix { x in log.events.append("predicate \(x)"); return x < 3 }
-    attach(publisher, log)
-    source.send(completion: .finished)
-    r.record("events after the completion without a subscription", log.events)
-    source.subscription?(source.link)
-    r.record("events after the subscription was handed over", log.events)
-    source.send(1)
-    source.send(completion: .finished)
+    let source = Source<Int, Oops>(log)
+    let publisher = Publishers.Output<Source<Int, Oops>>(upstream: source, range: (Int.max - 2)..<(Int.max - 1))
+    r.record("lower bound matches", publisher.range.lowerBound == Int.max - 2)
+    r.record("upper bound matches", publisher.range.upperBound == Int.max - 1)
     r.record("events", log.events)
 }

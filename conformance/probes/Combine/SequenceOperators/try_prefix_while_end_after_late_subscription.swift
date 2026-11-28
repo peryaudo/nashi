@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-// Unspecified in the documentation: whether output(in:) returns a publisher for a range with a negative lower bound, and the range that publisher holds.
+// Unspecified in the documentation: what tryPrefix(while:) does with a normal end the upstream sends as its first event after it handed over its subscription late: whether the end reaches the subscriber and whether the upstream is cancelled.
 import Combine
 import ProbeKit
 
-func probe_Combine_SequenceOperators_output_in_negative_lower_made(_ r: Recorder) {
+func probe_Combine_SequenceOperators_try_prefix_while_end_after_late_subscription(_ r: Recorder) {
     enum Oops: Error, Equatable {
         case boom
         case bang
@@ -132,9 +132,11 @@ func probe_Combine_SequenceOperators_output_in_negative_lower_made(_ r: Recorder
         return { [weak subscriber] in subscriber != nil }
     }
     let log = Log()
-    let source = Source<Int, Oops>(log)
-    let publisher: Publishers.Output<Source<Int, Oops>> = source.output(in: -1..<2)
-    r.record("lower bound", publisher.range.lowerBound)
-    r.record("upper bound", publisher.range.upperBound)
+    let source = Source<Int, Oops>(log, handsOver: false)
+    let publisher: Publishers.TryPrefixWhile<Source<Int, Oops>> = source.tryPrefix { x in log.events.append("predicate \(x)"); return x < 3 }
+    attach(publisher, log)
+    source.subscription?(source.link)
+    r.record("events after the subscription was handed over", log.events)
+    source.send(completion: .finished)
     r.record("events", log.events)
 }
