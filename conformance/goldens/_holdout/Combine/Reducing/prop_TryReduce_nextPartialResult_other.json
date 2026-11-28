@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/prop_TryReduce_nextPartialResult_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "Optional(17)"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["nextPartialResult 7 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86563fb61133e6c068280b820724bdfb9463a66ebaf5c71ffdf2b889c41f79bb"
+}

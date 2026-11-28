@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Reducing/collect_by_count_stored",
+  "records": [
+    {
+      "key": "events before any call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "events after the calls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf76563b6631708bd42bf2f66760f0e5b17ab445936eb31048ec1c9b45a0b714"
+}

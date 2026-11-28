@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/try_min_subject_two_sinks",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value 1", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value 2", "finished"]
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["areInIncreasingOrder 3 1", "areInIncreasingOrder 2 3", "areInIncreasingOrder 2 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95f946e8cdf8c6b7a5282b31b5e1fe803bef8aa778a94cf4ffb02c868e43bf5e"
+}

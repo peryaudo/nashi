@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/compile_type_TryAllSatisfy",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc14992f2b40ccf62f008b9a336d80549e588a2765d902120b6b6a250387780f"
+}

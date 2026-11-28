@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/prop_TryReduce_nextPartialResult_boundary",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "threw bang, is Oops.bang true"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["nextPartialResult 10 4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2cfc93b80c9a484b9fb6ff5dd25c89d2eb34c60d2146b97a544cf531ad5c5a0d"
+}

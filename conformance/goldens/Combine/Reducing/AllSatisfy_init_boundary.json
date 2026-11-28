@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/AllSatisfy_init_boundary",
+  "records": [
+    {
+      "key": "events at the call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "value true", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "258ba6a62454991a3d521e1e721b69f6a4eb07148881de0d4e2bb877b3663644"
+}

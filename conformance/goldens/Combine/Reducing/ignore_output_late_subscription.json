@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/ignore_output_late_subscription",
+  "records": [
+    {
+      "key": "events before the upstream hands over a subscription",
+      "kind": "value",
+      "value": ["upstream subscribed"]
+    },
+    {
+      "key": "events after it handed one over",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream request unlimited"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream request unlimited", "upstream got back max 0", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33572083c71f57e5c79bf0961acdda71303d9f58580042f5b5c1bd5207891ef7"
+}

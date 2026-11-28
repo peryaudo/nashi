@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/count_returned_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream got back max 0", "upstream got back max 0", "upstream sends finished", "value 2", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1088b694662c6958f9ca25865a1b8b8bbe6d8e79ef28523f427fb33763ee173"
+}

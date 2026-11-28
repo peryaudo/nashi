@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/try_all_satisfy_inner_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "TryAllSatisfy"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d99d552b796af7c1ff50bb7a826e6ae81f0d30ee4c27f3366dc0018a8634853e"
+}

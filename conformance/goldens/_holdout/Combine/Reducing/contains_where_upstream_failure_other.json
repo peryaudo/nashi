@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/contains_where_upstream_failure_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 5", "upstream got back max 0", "upstream sends failure bang", "failure bang", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ad649f29a81afd7f6482c7f0bda15ef1b4e18b170ee1c2a6d804dd917abee8b"
+}

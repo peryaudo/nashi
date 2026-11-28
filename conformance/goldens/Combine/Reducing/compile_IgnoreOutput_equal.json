@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/compile_IgnoreOutput_equal",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72e823fd93aa125e2ce487414783f6799399bcdbd3eb33e726cfdc132349ceb7"
+}

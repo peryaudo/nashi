@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/all_satisfy_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the upstream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "AllSatisfy"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a5e65369d7e1b36f0211cfec07bcf13e9557a94522a3be0ddb63c2886126932"
+}

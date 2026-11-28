@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/collect_subject_two_sinks_other",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value [7, 8, 9, 10]", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value [8, 9, 10]", "finished"]
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fedd2c8a6cb2f0e148764f2d30aed7f60e1d6c6ddf4ff1ad9f03e334ce93be5"
+}

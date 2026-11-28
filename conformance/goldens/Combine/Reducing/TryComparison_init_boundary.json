@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/TryComparison_init_boundary",
+  "records": [
+    {
+      "key": "events at the call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d6d2386611a59747951c5593fa18dae3af60000bc6b4a341fd1ae6cc863a5dc"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/collect_by_count_returned_demand_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 2", "upstream got back max 0", "value [7, 8]", "upstream got back max 10", "upstream got back max 0", "value [9, 10]", "upstream got back max 10"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e469b6186d8c453683708ea1656ab9b4af7b144ffda7396d7e96025e81f59909"
+}

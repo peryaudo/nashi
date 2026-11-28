@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/contains_subject_two_sinks_other",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value true", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value false", "finished"]
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["== 2 2", "== 5 2", "== 7 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f4358d209f536c6fd2d10da4c5d3250a0f0412677b75fc172ebd1f55a44cc0f"
+}

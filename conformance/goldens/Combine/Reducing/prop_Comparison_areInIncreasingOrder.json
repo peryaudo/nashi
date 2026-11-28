@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/prop_Comparison_areInIncreasingOrder",
+  "records": [
+    {
+      "key": "result in increasing order",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "result in decreasing order",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["areInIncreasingOrder 1 2", "areInIncreasingOrder 2 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68cdcdbb08beb369f54ba488006e09e1b0779503f39ace7b803e89ebf61d2af3"
+}

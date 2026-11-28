@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/contains_where_inner_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "ContainsWhere"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7cc98fc0d9d769e5f8a20fc801f6d88dcd8596380acae842a42310b92ade6d8"
+}

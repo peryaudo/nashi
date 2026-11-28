@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/ignore_output_subscription_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<none>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "891fce4a3d33fcb94afe8c367b64436ddbdc343d45ee16fd3591493603e40d07"
+}

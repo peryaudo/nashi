@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/count_equal_from_operator",
+  "records": [
+    {
+      "key": "equal to the same upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal to another upstream",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0587888e9abd55903c045fd936e57dfcc73fc343c80ad188532cabbd26b7b6c3"
+}

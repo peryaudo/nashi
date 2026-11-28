@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Reducing/contains_equal_different_output",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unequal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4c740f618710c0cd732ef1318412292fd5340d2793437b9877c4461122655e3"
+}

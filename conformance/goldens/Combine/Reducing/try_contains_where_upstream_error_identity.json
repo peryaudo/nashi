@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Reducing/try_contains_where_upstream_error_identity",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["is Oops true", "equals what was sent true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d03b0344decc8cbb395a63add2fb902258336e2eda6b7afdf249641bcfafa503"
+}
