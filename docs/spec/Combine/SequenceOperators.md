@@ -2441,8 +2441,8 @@ Documented statements the simulator contradicts (RULEBOOK R2):
   second subscription is cancelled (`first_second_subscription`); nothing passes after the end or
   `cancel()` (`first_after_completion`, `first_cancel`, `first_request_after_result`).
 - A closure runs outside any lock with the state as it stood when its element arrived: an element
-  sent from inside the closure is handled first, and the outer result then replaces it for
-  `last(where:)` (`last_where_closure_sends_element`); a result decided while the upstream finished
+  sent from inside the closure is handled first, and when both match the outer element then
+  replaces it for `last(where:)` (`last_where_closure_sends_element`); a result decided while the upstream finished
   inside the closure is still delivered (`first_where_closure_finishes_upstream`).
 - Text and playground description `First`, `TryFirst` (for `first(where:)`), `TryFirstWhere`,
   `Last`, `LastWhere`, `TryLastWhere`; mirror children `downstream`, `result`, `initial`,
@@ -2758,6 +2758,11 @@ of the run carried no fatal-error line, none is described.
     a second subscription. Inputs that would settle it: `cancel()` and then
     `source.subscription?(source.link)` over `handsOver: false`, and a completion followed by
     `source.subscription?(second)`.
+  - `last(where:)` and `tryLast(where:)` keep an element sent from inside the closure that matches
+    when the outer element does not, since the documentation says the last element for which the
+    closure returned true is published. Inputs that would settle it: `source.last { x in if x == 1
+    { source.send(3) }; return x >= 3 }`, `source.send(1)`, `source.send(completion: .finished)`
+    with unlimited demand, recording the values and the completion.
   - `drop(untilOutputFrom:)` ignores a completion of the second publisher after the upstream
     completed or after `cancel()`, and cancels a subscription the second publisher hands over after
     `cancel()`. Inputs that would settle it: `source.send(completion: .finished)` and then
