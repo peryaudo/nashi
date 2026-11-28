@@ -18,8 +18,9 @@ enum ReduceStep<Failure: Error> {
 /// passes a request of the downstream on. `step` folds each element into `result`; the value, if
 /// there is one, is published with the end when the upstream finishes or a step finishes early, at
 /// once if the downstream has requested anything and otherwise at its first request. A failure of
-/// the upstream or of a step is passed on at once. `lock` guards `status`, `result`, `requested`,
-/// and `pending`; `step` runs outside it, as the upstream sends one element at a time.
+/// the upstream or of a step is passed on at once. An element or a completion the upstream sends
+/// while `step` runs is held and taken in order once the step returns. `lock` guards every stored
+/// state; `step` runs outside it.
 final class ReduceProducer<Input, UpstreamFailure, Downstream>: Subscriber, Subscription, CustomStringConvertible, CustomReflectable, CustomPlaygroundDisplayConvertible
 where UpstreamFailure: Error, Downstream: Subscriber {
     typealias Output = Downstream.Input
@@ -48,6 +49,16 @@ where UpstreamFailure: Error, Downstream: Subscriber {
     private var result: Output?
     private var requested = false
     private var pending = false
+    private var stepping = false
+    private var queued: [Input] = []
+    private var endedDuringStep: Subscribers.Completion<UpstreamFailure>?
+
+    private enum StepAction {
+        case stepAgain
+        case idle
+        case end(Subscribers.Completion<UpstreamFailure>)
+        case stop((any Subscription)?)
+    }
 
     init(name: String,
          downstream: Downstream,
@@ -81,52 +92,77 @@ where UpstreamFailure: Error, Downstream: Subscriber {
     }
 
     func receive(_ input: Input) -> Subscribers.Demand {
-        guard var accumulated = lock.withLock({ () -> Output?? in
+        guard let taken = lock.withLock({ () -> Output?? in
             guard case .subscribed = status else { return nil }
+            guard !stepping else {
+                queued.append(input)
+                return nil
+            }
+            stepping = true
             let taken = result
             result = nil
             return .some(taken)
         }) else { return .none }
-        let outcome = step(&accumulated, input)
-        let upstream = lock.withLock { () -> (any Subscription)? in
-            result = accumulated
-            switch outcome {
-            case .continue:
-                return nil
-            case .finish, .fail:
-                guard case .subscribed(let upstream) = status else { return nil }
-                status = .terminal
-                return upstream
+        var accumulated = taken
+        var next = input
+        while true {
+            let outcome = step(&accumulated, next)
+            let action = lock.withLock { () -> StepAction in
+                if case .continue = outcome, !queued.isEmpty {
+                    next = queued.removeFirst()
+                    return .stepAgain
+                }
+                result = accumulated
+                stepping = false
+                queued.removeAll()
+                let ended = endedDuringStep
+                endedDuringStep = nil
+                switch outcome {
+                case .continue:
+                    return ended.map(StepAction.end) ?? .idle
+                case .finish, .fail:
+                    if case .subscribed(let upstream) = status {
+                        status = .terminal
+                        return .stop(upstream)
+                    }
+                    return ended == nil ? .idle : .stop(nil)
+                }
+            }
+            switch action {
+            case .stepAgain:
+                continue
+            case .idle:
+                return .none
+            case .end(let completion):
+                deliver(completion)
+                return .none
+            case .stop(let upstream):
+                upstream?.cancel()
+                switch outcome {
+                case .continue:
+                    break
+                case .finish:
+                    finish()
+                case .fail(let error):
+                    downstream.receive(completion: .failure(error))
+                }
+                return .none
             }
         }
-        switch outcome {
-        case .continue:
-            break
-        case .finish:
-            guard let upstream else { break }
-            upstream.cancel()
-            finish()
-        case .fail(let error):
-            guard let upstream else { break }
-            upstream.cancel()
-            downstream.receive(completion: .failure(error))
-        }
-        return .none
     }
 
     func receive(completion: Subscribers.Completion<UpstreamFailure>) {
         let ends = lock.withLock { () -> Bool in
             guard case .subscribed = status else { return false }
             status = .terminal
+            guard !stepping else {
+                endedDuringStep = completion
+                return false
+            }
             return true
         }
         guard ends else { return }
-        switch completion {
-        case .finished:
-            finish()
-        case .failure(let error):
-            downstream.receive(completion: .failure(convertFailure(error)))
-        }
+        deliver(completion)
     }
 
     func request(_ demand: Subscribers.Demand) {
@@ -145,6 +181,8 @@ where UpstreamFailure: Error, Downstream: Subscriber {
     func cancel() {
         let upstream = lock.withLock { () -> (any Subscription)? in
             pending = false
+            queued.removeAll()
+            endedDuringStep = nil
             guard case .subscribed(let upstream) = status else { return nil }
             status = .terminal
             return upstream
@@ -164,6 +202,15 @@ where UpstreamFailure: Error, Downstream: Subscriber {
         }
         if now {
             deliverResult()
+        }
+    }
+
+    private func deliver(_ completion: Subscribers.Completion<UpstreamFailure>) {
+        switch completion {
+        case .finished:
+            finish()
+        case .failure(let error):
+            downstream.receive(completion: .failure(convertFailure(error)))
         }
     }
 
