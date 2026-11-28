@@ -234,7 +234,7 @@ func probe_Combine_Flattening_flat_map_inner_never_transform(_ r: Recorder) {
         r.record("\(prefix) has playground description", shown != nil)
         r.record("\(prefix) playground text", (shown as? String) ?? "<none>")
     }
-    let receiver: Publishers.SetFailureType<Just<Int>, Oops> = Just(1).setFailureType(to: Oops.self)
+    let receiver = Just(1).setFailureType(to: Oops.self)
     let publisher: Publishers.FlatMap<Publishers.SetFailureType<Just<Int>, Oops>, Publishers.SetFailureType<Just<Int>, Oops>> = receiver.flatMap { Just($0 * 10) }
     let made = publisher.transform(4)
     r.record("transform wraps the closure's publisher", made.upstream == Just(40))

@@ -454,15 +454,12 @@ What an inner publisher is asked for
 - S9. What the new inner publisher is asked for after a switch with finite demand: what is left
   of the subscriber's demand after the elements already delivered, the demand as first
   requested, or `.unlimited`. Inputs: `request(.max(3))`; `in1` sends 11; the upstream sends
-  `in2`; record of what `in2`'s subscription is asked for; `in2` sends 21, 22; record of what
-  arrives. A third element of `in2`, beyond the demand, ends the process (S10, "Ended the
-  process").
+  `in2`; record of what `in2`'s subscription is asked for; `in2` sends 21, 22, 23; record of what
+  arrives.
 - S10. An inner publisher that sends more than it was asked for, and one that sends when the
   subscriber has no demand: delivered, dropped, or held; what it is handed back. Inputs: no
   demand; the upstream sends `in1`; `in1` sends 11; record; `request(.max(1))`; record. And
-  `request(.max(1))`; `in1` sends 11, 12; record; `request(.max(1))`; record. Both inputs end the
-  process ("Ended the process"); in their place the same scripts send the element only after the
-  request that makes room for it.
+  `request(.max(1))`; `in1` sends 11, 12; record; `request(.max(1))`; record.
 - S11. The demand the subscriber returns from `receive(_:)`: whether it is handed back to the
   inner publisher, added to the outstanding demand, and carried over a switch. Inputs:
   `request(.max(1))`, a subscriber that returns `.max(1)` for its first element; `in1` sends 11
@@ -519,9 +516,7 @@ Calls the pages set no rule for
   over a subscription; one that hands over a second subscription; one that sends after it
   finished (S17).
 - S25. An inner publisher that sends an element or an end before it handed over a subscription,
-  and one that hands over a second subscription. The end (`.finished`) sent before the handing
-  over ends the process ("Ended the process"); in its place an inner publisher that hands over
-  its subscription only after the upstream finished, and then sends an element and its end.
+  and one that hands over a second subscription.
 - S27. A call back into the operator. Inputs: a subscriber whose `receive(_:)` makes the upstream
   send the next inner publisher, calls `request(.max(1))`, or calls `cancel()` before it returns;
   an inner publisher that sends an element from inside the `request(_:)` it receives. The record
@@ -608,8 +603,7 @@ named here (RULEBOOK R56).
 - F25: `flat_map_second_failure`, and a holdout probe.
 - F26: `flat_map_cancel`, `flat_map_cancel_before_elements`,
   `flat_map_cancel_before_upstream_subscription`, and a holdout probe.
-- F27: none; the call ends the process ("Ended the process"), bounded by
-  `flat_map_value_without_demand`.
+- F27: `flat_map_request_none`.
 - F28: `flat_map_upstream_value_before_subscription`,
   `flat_map_upstream_finish_before_subscription`, `flat_map_upstream_failure_before_subscription`,
   `flat_map_upstream_second_subscription`, `flat_map_upstream_send_after_finish`.
@@ -645,8 +639,8 @@ named here (RULEBOOK R56).
 - S7: `switch_to_latest_request_before_inner`.
 - S8: `switch_to_latest_switch`, and a holdout probe.
 - S9: `switch_to_latest_demand_after_switch`, and a holdout probe.
-- S10: `switch_to_latest_value_after_request`, `switch_to_latest_demand_used_up`, and a holdout
-  probe; the inputs the item names end the process ("Ended the process").
+- S10: `switch_to_latest_value_without_demand`, `switch_to_latest_beyond_demand`, and a holdout
+  probe.
 - S11: `switch_to_latest_returned_demand`, and a holdout probe.
 - S12: `switch_to_latest_late_inner_subscription`, and a holdout probe.
 - S13: `switch_to_latest_upstream_finishes_first`, and a holdout probe.
@@ -661,16 +655,15 @@ named here (RULEBOOK R56).
 - S21: `switch_to_latest_failure_without_demand`.
 - S22: `switch_to_latest_cancel`, `switch_to_latest_cancel_before_inner`,
   `switch_to_latest_cancel_before_upstream_subscription`, and a holdout probe.
-- S23: none; the call ends the process ("Ended the process"), bounded by
-  `switch_to_latest_request_before_inner`.
+- S23: `switch_to_latest_request_none`.
 - S24: `switch_to_latest_upstream_value_before_subscription`,
   `switch_to_latest_upstream_finish_before_subscription`,
   `switch_to_latest_upstream_failure_before_subscription`,
   `switch_to_latest_upstream_second_subscription`, `switch_to_latest_upstream_send_after_finish`,
   and a holdout probe.
 - S25: `switch_to_latest_inner_value_before_subscription`,
-  `switch_to_latest_pending_inner_upstream_end`, `switch_to_latest_inner_second_subscription`;
-  an end sent before the handing over ends the process ("Ended the process").
+  `switch_to_latest_inner_finish_before_subscription`,
+  `switch_to_latest_inner_second_subscription`.
 - S27: `switch_to_latest_reentrant_upstream_send`, `switch_to_latest_reentrant_request`,
   `switch_to_latest_reentrant_cancel`, `switch_to_latest_reentrant_inner_request`, and a holdout
   probe.
@@ -695,12 +688,8 @@ named here (RULEBOOK R56).
 The items of RULEBOOK R64 are bounded by public probes that give the nearest inputs the pages
 cover: F8 by `prop_FlatMap_maxPublishers_boundary` (the limit `.none` read without subscribing),
 `flat_map_upstream_demand_max1`, and `flat_map_upstream_beyond_max`; F27 by
-`flat_map_value_without_demand`; S23 by `switch_to_latest_request_before_inner`; S10 by
-`switch_to_latest_value_after_request`, `switch_to_latest_demand_used_up`,
-`switch_to_latest_inner_demand_none`, and `switch_to_latest_returned_demand`; the end of S25 sent
-before the handing over by `switch_to_latest_pending_inner_upstream_end`,
-`switch_to_latest_late_inner_subscription`, and `switch_to_latest_inner_value_before_subscription`;
-F28, F29, S24, and S25 by the probes of the same calls made in the order the protocol asks (F2, F10, F21, S2, S6,
+`flat_map_value_without_demand`; S23 by `switch_to_latest_request_before_inner`; F28, F29, S24, and
+S25 by the probes of the same calls made in the order the protocol asks (F2, F10, F21, S2, S6,
 S17); F31 and S27 by the same scripts without the nested call (F12, F13, S8, S10).
 
 ## Probes of the documented statements and of each symbol
@@ -791,9 +780,8 @@ with [fm] and [stl] ("The overloads"): `compile_Publisher_flat_map`,
 
 ## Probes and holdout
 
-224 public probes, 18 of them compile probes, and 56 holdout probes (20.0% of the 280). Every
-Unspecified item has at least one public probe ("Probes per item") or a record under "Ended the
-process" with the public probes that bound it; every overload, the
+226 public probes, 18 of them compile probes, and 56 holdout probes (19.9% of the 282). Every
+Unspecified item has at least one public probe ("Probes per item"); every overload, the
 initializers, the properties, the aliases, the conformances, and `receive(subscriber:)` have at
 least three public probes besides their compile probe. The probes use the logging publisher and
 subscriber of the vocabulary above, written into each probe; where one publisher is needed in two
@@ -811,47 +799,7 @@ observed by the holdout alone (RULEBOOK R60).
 
 ## Ended the process
 
-Public probes that ended the oracle host's process (oracle runs of 2026-11-28; the crash log names
-no cause), each with the precondition stated for it (RULEBOOK R64) and the public probes that took
-its place. Each receiver is a `Publishers.FlatMap` or `Publishers.SwitchToLatest` over the logging
-publishers of the vocabulary above (failure type the probe's error enumeration), subscribed to by a
-logging subscriber; neither crash is in the probe's own code.
-
-- F27, `flatMap`: `request(.none)` through the subscription the subscriber received, as its first
-  request, with `maxPublishers` left out, the upstream subscribed to and its subscription handed
-  over, and nothing sent yet (`flat_map_request_none`, deleted). Precondition: a request for no
-  elements through that subscription; the recorded case meets it and no golden contradicts it.
-  Bounded by `flat_map_value_without_demand` (the same state with no request, then
-  `request(.max(1))`).
-- S23, `switchToLatest`: `request(.none)` through the subscription the subscriber received, first
-  before any inner publisher arrived and then with `in1` active (`switch_to_latest_request_none`,
-  deleted; which of the two calls ended the process is not known). Precondition: a request for no
-  elements through that subscription; the recorded case meets it and no golden contradicts it.
-  Bounded by `switch_to_latest_request_before_inner`.
-- S10, `switchToLatest`: the inner publisher the operator is subscribed to at the time (the one the
-  upstream sent last) sends an element while the subscriber's outstanding demand is zero, that is
-  when the elements already delivered use up every demand the subscriber requested or returned
-  from `receive(_:)`. Recorded with: no demand and one element (`switch_to_latest_value_without_demand`,
-  deleted); `.max(1)` and two elements (`switch_to_latest_beyond_demand`, deleted); and, before
-  their repair, a third element of `in2` after a switch under `.max(3)` (S9), a third element of
-  `in2` after `.max(1)` used by `in1` and a request of `.max(2)` (S14), a third element under
-  `.max(1)` with one further `.max(1)` requested inside `receive(_:)` (S27), a second element sent
-  from inside `in1`'s `request(.max(1))` (S27), and the same through `receive(subscriber:)` and the
-  initializer. Precondition: as stated; the recorded cases meet it, and no golden contradicts it:
-  under `.unlimited` an element sent before the inner publisher handed over its subscription is
-  delivered (`switch_to_latest_inner_value_before_subscription`), so the bound is the subscriber's
-  demand, not what the inner publisher was asked for. Bounded by
-  `switch_to_latest_value_after_request`, `switch_to_latest_demand_used_up`, and the repaired
-  probes, which send each element only within the demand.
-- S25, `switchToLatest`: the inner publisher the upstream sent last sends `.finished` before it
-  handed over a subscription, with `.unlimited` demand and the upstream not finished
-  (`switch_to_latest_inner_finish_before_subscription` and two variants that continued with the
-  handing over or with the upstream's end, all deleted; each ended the process, so the end itself
-  did). Precondition: that inner publisher sends `.finished` before it handed over a subscription;
-  the recorded case meets it and no golden contradicts it (flatMap survives the same call,
-  `flat_map_inner_finish_before_subscription`, but that is another type). Bounded by
-  `switch_to_latest_pending_inner_upstream_end`, `switch_to_latest_inner_value_before_subscription`,
-  and `switch_to_latest_late_inner_subscription`.
+Nothing recorded: the oracle has not run.
 
 ## Not probed
 
@@ -874,10 +822,5 @@ What the items above leave out, with the inputs that would settle each (RULEBOOK
   types agree, see "The overloads").
 - The unused generic parameter `T` of [fm]: nothing can be said of it but that the declaration
   builds with `T` inferred.
-- An element at zero demand from an inner publisher of switchToLatest that was replaced, and a
-  failure (not `.finished`) sent by an inner publisher before it handed over a subscription; both
-  are reached from the records of S10 and S25 only by analogy. Inputs: S8 under `.max(1)` with
-  `in1` sending 12 after the switch and 11 already delivered; S25 with `in1` failing before the
-  handing over.
 - F31 and S27 beyond the inputs they name: a nested call two levels deep, and a closure of
   flatMap that cancels the subscription.

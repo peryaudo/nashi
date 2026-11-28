@@ -236,7 +236,7 @@ func probe_Combine_Flattening_flat_map_properties_operator(_ r: Recorder) {
     }
     let log = Log()
     let pool = Pool<Oops>(log)
-    let receiver: Publishers.SetFailureType<Just<Int>, Oops> = Just(1).setFailureType(to: Oops.self)
+    let receiver = Just(1).setFailureType(to: Oops.self)
     let publisher: Publishers.FlatMap<Source<Int, Oops>, Publishers.SetFailureType<Just<Int>, Oops>> = receiver.flatMap(transformer(log, pool))
     log.mark("made")
     r.record("upstream is the receiver", publisher.upstream == receiver)

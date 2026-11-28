@@ -243,6 +243,7 @@ func probe_Combine_Flattening_SwitchToLatest_receive_subscriber_same_as_subscrib
         if direct { publisher.receive(subscriber: sub) } else { publisher.subscribe(sub) }
         up.send(in1)
         in1.send(11)
+        in1.send(12)
         return log.events
     }
     let subscribed = run(false)

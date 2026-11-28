@@ -247,6 +247,7 @@ func probe_Combine_Flattening_switch_to_latest_demand_after_switch(_ r: Recorder
     log.mark("switched")
     in2.send(21)
     in2.send(22)
+    in2.send(23)
     r.record("events", log.events)
     withExtendedLifetime(sub) {}
 }

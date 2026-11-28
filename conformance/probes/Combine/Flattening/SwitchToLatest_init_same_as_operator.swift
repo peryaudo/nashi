@@ -245,6 +245,7 @@ func probe_Combine_Flattening_SwitchToLatest_init_same_as_operator(_ r: Recorder
         in1.send(11)
         up.send(in2)
         in2.send(21)
+        in2.send(22)
         withExtendedLifetime(sub) {}
         return log.events
     }

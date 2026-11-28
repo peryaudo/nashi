@@ -1,10 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-// Unspecified in the documentation: what the inner publisher of switchToLatest is asked for when the subscriber requests .max(1) again after its demand of .max(1) was used up, and whether the next element then arrives; the nearest input to an element beyond the demand, which ends the process (memo item S10).
-// The public set observes the same behavior with other inputs in switch_to_latest_demand_used_up.
+// Unspecified in the documentation: what switchToLatest does with an element of the inner publisher when the subscriber has no demand: delivered, dropped, or held until a request (memo item S10).
 import Combine
 import ProbeKit
 
-func probe_Combine_Flattening_switch_to_latest_demand_used_up_other(_ r: Recorder) {
+func probe_Combine_Flattening_switch_to_latest_value_without_demand(_ r: Recorder) {
     enum Oops: Error, Equatable {
         case boom
         case bang
@@ -238,13 +237,14 @@ func probe_Combine_Flattening_switch_to_latest_demand_used_up_other(_ r: Recorde
     let log = Log()
     let up = Source<Source<Int, Oops>, Oops>(log, "up")
     let in1 = Source<Int, Oops>(log, "in1")
+    let in2 = Source<Int, Oops>(log, "in2")
     let publisher: Publishers.SwitchToLatest<Source<Int, Oops>, Source<Source<Int, Oops>, Oops>> = up.switchToLatest()
-    let sub = attach(publisher, log, initial: .max(1))
+    let sub = attach(publisher, log, initial: nil)
+    _ = (in1, in2)
     up.send(in1)
-    in1.send(111)
-    log.mark("demand used")
+    in1.send(11)
+    log.mark("no demand")
     sub.request(.max(1))
-    in1.send(112)
     r.record("events", log.events)
     withExtendedLifetime(sub) {}
 }

@@ -249,6 +249,7 @@ func probe_Combine_Flattening_switch_to_latest_demand_after_switch_other(_ r: Re
     in2.send(121)
     in2.send(122)
     in2.send(123)
+    in2.send(124)
     r.record("events", log.events)
     withExtendedLifetime(sub) {}
 }
