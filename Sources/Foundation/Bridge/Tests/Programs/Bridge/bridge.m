@@ -346,6 +346,16 @@ static void stringChecks(void) {
     CHECK([text compare:[[FBText alloc] initWithUnits:shorter count:4] options:Literal range:R(0, 4) locale:nil] == 0
           && [text compare:[[FBText alloc] initWithUnits:pear + 1 count:3] options:Literal range:R(1, 3) locale:nil] == 0
           && [text compare:empty options:Literal range:R(5, 0) locale:nil] == 0, "the comparison takes the range of the receiver and the whole of the other string");
+
+    // Equality by the code units, whichever side is the string of which class.
+    CHECK([text isEqual:same] && [same isEqual:text] && [copy isEqual:text] && [text isEqual:copy] && [[text copy] isEqual:text], "strings of the same code units are equal, in both directions");
+    CHECK([text isEqual:text] && [empty isEqual:[[NSString alloc] init]] && [empty isEqual:[[FBText alloc] initWithUnits:pear count:0]]
+          && [[[FBText alloc] initWithUnits:pear count:0] isEqual:empty], "a string equals itself, and empty strings are equal");
+    FBText *other = [[FBText alloc] initWithUnits:greater count:5], *prefix = [[FBText alloc] initWithUnits:shorter count:4];
+    CHECK(![text isEqual:other] && ![other isEqual:text] && ![copy isEqual:other] && ![other isEqual:copy], "strings that differ in one code unit are not equal");
+    CHECK(![text isEqual:prefix] && ![prefix isEqual:text] && ![copy isEqual:prefix] && ![empty isEqual:text] && ![text isEqual:empty], "strings of different lengths are not equal");
+    id array = [[NSArray alloc] init];
+    CHECK(![text isEqual:nil] && ![text isEqual:[[NSObject alloc] init]] && ![empty isEqual:array] && ![copy isEqual:[NSString class]], "a string equals no object that is not a string");
 }
 
 static void arrayChecks(void) {
@@ -396,6 +406,24 @@ static void arrayChecks(void) {
         [array getObjects:got range:R(40, 0)];
         CHECK(got[0] == nil, "an empty range at the end writes nothing");
     }
+
+    // Equality by the elements: other objects with the same code units at each index.
+    FBList *three = words(3), *again = words(3);
+    NSArray *threeCopy = [three copy];
+    CHECK([three objectAtIndex:1] != [again objectAtIndex:1] && [three isEqual:again] && [again isEqual:three] && [threeCopy isEqual:again] && [again isEqual:threeCopy]
+          && [[three copy] isEqual:three], "arrays of equal elements are equal, in both directions");
+    CHECK([three isEqual:three] && [empty isEqual:[[NSArray alloc] init]] && [empty isEqual:words(0)] && [words(0) isEqual:empty], "an array equals itself, and empty arrays are equal");
+    [again setItem:word(7) atIndex:2];
+    CHECK(![three isEqual:again] && ![again isEqual:three] && ![threeCopy isEqual:again] && ![again isEqual:threeCopy], "arrays that differ in one element are not equal");
+    CHECK(![three isEqual:words(2)] && ![words(2) isEqual:three] && ![threeCopy isEqual:words(4)] && ![empty isEqual:three] && ![three isEqual:empty], "arrays of different counts are not equal");
+    id only[1] = { word(0) };
+    id oneWord = [[FBList alloc] initWithItems:only count:1];
+    CHECK(![three isEqual:nil] && ![three isEqual:[[NSObject alloc] init]] && ![empty isEqual:[[NSString alloc] init]] && ![oneWord isEqual:word(0)] && ![word(0) isEqual:oneWord],
+          "an array equals no object that is not an array");
+    id identities[2] = { [[NSObject alloc] init], [[NSObject alloc] init] };
+    id sameObjects = [[FBList alloc] initWithItems:identities count:2], sameAgain = [[FBList alloc] initWithItems:identities count:2];
+    identities[1] = [[NSObject alloc] init];
+    CHECK([sameObjects isEqual:sameAgain] && ![sameObjects isEqual:[[FBList alloc] initWithItems:identities count:2]], "the elements are compared by their own isEqual:");
 
     CHECK(class_getSuperclass(objc_lookUpClass("NSMutableArray")) == [NSArray class], "the class NSMutableArray exists below NSArray");
     CHECK(class_getSuperclass(objc_lookUpClass("NSDictionary")) == [NSObject class] && class_getSuperclass(objc_lookUpClass("NSSet")) == [NSObject class]
@@ -460,6 +488,14 @@ void FBReach(const char *what) {
         [list getObjects:objects range:R(2, 2)];
     } else if (strcmp(what, "array-range-wrapping") == 0) {
         [list getObjects:objects range:R(1, ~(NSUInteger)0)];
+    } else if (strcmp(what, "string-hash") == 0) {
+        (void)[text hash];
+    } else if (strcmp(what, "string-copy-hash") == 0) {
+        (void)[copy hash];
+    } else if (strcmp(what, "array-hash") == 0) {
+        (void)[list hash];
+    } else if (strcmp(what, "array-copy-hash") == 0) {
+        (void)[listCopy hash];
     }
     printf("returned from %s\n", what);
     fflush(stdout);

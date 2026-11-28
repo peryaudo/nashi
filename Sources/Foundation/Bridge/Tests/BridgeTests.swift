@@ -20,7 +20,7 @@ final class BridgeTests: XCTestCase {
     /// String and Array as NSString and NSArray and back, from Swift and from Objective-C with
     /// and without automatic reference counting.
     func testStringsAndArraysCrossInBothDirections() throws {
-        try expectChecks(106, of: try FrameworkBuild.made().program("Bridge", in: bridgePrograms))
+        try expectChecks(128, of: try FrameworkBuild.made().program("Bridge", in: bridgePrograms))
     }
 
     /// Where the documentation states an exception, and where the implementation covers only
@@ -40,6 +40,8 @@ final class BridgeTests: XCTestCase {
                                 ("array-bare-count", "NSArray.count"), ("array-bare-object", "NSArray.object(at:)"),
                                 ("array-range", "NSArray.getObjects:range:"), ("array-range-abstract", "NSArray.getObjects:range:"),
                                 ("array-range-wrapping", "NSArray.getObjects:range:"),
+                                ("string-hash", "NSString.hash"), ("string-copy-hash", "NSString.hash"),
+                                ("array-hash", "NSArray.hash"), ("array-copy-hash", "NSArray.hash"), ("swift-array-hash", "NSArray.hash"),
                                 ("swift-hash", "CFStringGetTypeID()")] {
             try expectUnimplemented(api, of: program, reaching: argument)
         }

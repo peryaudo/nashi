@@ -118,6 +118,36 @@ static BOOL holds(NSUInteger count, NSRange range) {
     return written;
 }
 
+// https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:), which an
+// array answers as https://developer.apple.com/documentation/foundation/nsarray/isequal(to:)
+// does once the other object is an array: the counts are the same and the objects at each
+// index satisfy isEqual:. An object that is no array is not equal.
+- (BOOL)isEqual:(id)object {
+    if (object == self) {
+        return YES;
+    }
+    if (object == nil || ![object isKindOfClass:[NSArray class]]) {
+        return NO;
+    }
+    NSArray *other = object;
+    NSUInteger count = [self count];
+    if ([other count] != count) {
+        return NO;
+    }
+    for (NSUInteger index = 0; index < count; index++) {
+        if (![[self objectAtIndex:index] isEqual:[other objectAtIndex:index]]) {
+            return NO;
+        }
+    }
+    return YES;
+}
+
+// https://developer.apple.com/documentation/objectivec/nsobjectprotocol/hash
+// Equal arrays have equal hashes; which number the simulator gives an array is not observed.
+- (NSUInteger)hash {
+    NASHI_UNIMPLEMENTED("NSArray.hash");
+}
+
 #pragma mark - A member the Swift standard library sends that the header does not declare yet
 
 // https://developer.apple.com/documentation/foundation/nsarray/getobjects:range:
