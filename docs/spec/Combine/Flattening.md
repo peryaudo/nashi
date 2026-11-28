@@ -672,6 +672,271 @@ What the subscriptions are
   and whether a replaced inner publisher (a class instance held weakly) is released after the
   switch.
 
+## Probes per item
+
+Written by the probe author from the items above (PROMPT_AMENDMENTS item 27); no statement of a
+behavior above was changed. Probe names are relative to `conformance/probes/Combine/Flattening/`.
+Each Unspecified item names the public probes whose goldens are to settle it (RULEBOOK R59); "and a
+holdout probe" marks an item one of whose named public probes has a sibling in the holdout, as the
+holdout files name it. Holdout probes are counted but never named here (RULEBOOK R56).
+
+- F1: `flat_map_properties_operator`, `flat_map_properties_init`, `flat_map_made_not_subscribed`.
+- F2: `flat_map_first_calls`, `flat_map_late_upstream_subscription`.
+- F3: `flat_map_upstream_demand_default`.
+- F4: `FlatMap_init_boundary`, `flat_map_upstream_demand_max1`, `flat_map_upstream_demand_max3`, and
+  a holdout probe.
+- F5: `flat_map_upstream_got_back`, `flat_map_upstream_got_back_max2`.
+- F6: `FlatMap_init_boundary`, `flat_map_inner_finish_max1`, `flat_map_inner_finish_max2`,
+  `flat_map_inner_finish_after_upstream_end`, `flat_map_inner_finish_after_upstream_end_max2`, and a
+  holdout probe.
+- F7: `flat_map_upstream_beyond_max`, and a holdout probe.
+- F8: `flat_map_max_none`.
+- F9: `flat_map_transform_inside_receive`, and a holdout probe.
+- F10: `flat_map_inner_demand_unlimited`, `flat_map_inner_demand_max3`,
+  `flat_map_inner_demand_none`, and a holdout probe.
+- F11: `flat_map_inner_got_back`.
+- F12: `flat_map_interleaved`, and a holdout probe.
+- F13: `flat_map_value_without_demand`, `flat_map_two_held_values`, and a holdout probe.
+- F14: `flat_map_held_order`, and a holdout probe.
+- F15: `flat_map_finite_demand`, and a holdout probe.
+- F16: `flat_map_returned_demand_max1`, `flat_map_returned_demand_unlimited`, and a holdout probe.
+- F17: `flat_map_upstream_finishes_first`, and a holdout probe.
+- F40: `flat_map_upstream_end_pending_inner`, and a holdout probe.
+- F18: `flat_map_upstream_finishes_last`, `flat_map_upstream_finishes_without_elements`,
+  `flat_map_empty_upstream_sink`, and a holdout probe.
+- F19: `flat_map_finish_while_holding`, and a holdout probe.
+- F20: `flat_map_finish_without_demand`.
+- F21: `flat_map_after_completion`, `flat_map_after_failure`, and a holdout probe.
+- F22: `flat_map_inner_failure_cancels`, `flat_map_inner_failure_two_others`,
+  `flat_map_inner_failure_only`, and a holdout probe.
+- F23: `flat_map_upstream_failure`, `flat_map_upstream_failure_two_active`,
+  `flat_map_upstream_failure_no_inner`, and a holdout probe.
+- F24: `flat_map_inner_failure_while_holding`, `flat_map_upstream_failure_while_holding`, and a
+  holdout probe.
+- F25: `flat_map_second_failure`, and a holdout probe.
+- F26: `flat_map_cancel`, `flat_map_cancel_two_active`, `flat_map_cancel_while_holding`,
+  `flat_map_cancel_before_elements`, `flat_map_cancel_before_upstream_subscription`, and a holdout
+  probe.
+- F41: `flat_map_cancel_pending_inner`.
+- F27: `flat_map_request_none`.
+- F28: `flat_map_upstream_value_before_subscription`,
+  `flat_map_upstream_finish_before_subscription`, `flat_map_upstream_failure_before_subscription`,
+  `flat_map_upstream_second_subscription`, `flat_map_upstream_send_after_finish`.
+- F29: `flat_map_inner_value_before_subscription`, `flat_map_inner_finish_before_subscription`,
+  `flat_map_inner_second_subscription`, `flat_map_inner_beyond_demand`,
+  `flat_map_inner_never_subscribes_max1`, and a holdout probe.
+- F31: `flat_map_reentrant_upstream_send`, `flat_map_reentrant_inner_send`,
+  `flat_map_reentrant_request`, `flat_map_reentrant_cancel`, `flat_map_reentrant_cancel_two_active`,
+  `flat_map_reentrant_transform`, and a holdout probe.
+- F30: `flat_map_events_reference`, `flat_map_inner_never_events`, `flat_map_up_never_events`,
+  `flat_map_both_never_events`, `flat_map_inner_never_upstream_failure`,
+  `flat_map_up_never_inner_failure`, `flat_map_inner_never_transform`, `flat_map_up_never_upstream`,
+  and a holdout probe.
+- F32: `flat_map_just_sink`, `flat_map_just_demand`, `flat_map_sequences_sink`,
+  `flat_map_sequences_demand`, `flat_map_sequences_max1_sink`, `flat_map_sequences_max1_demand`,
+  `flat_map_subject_upstream_sequences`, `flat_map_subject_upstream_sequences_demand`.
+- F33: `flat_map_empty_inner_max1`, `flat_map_fail_inner`, `flat_map_fail_upstream`.
+- F34: `flat_map_current_value_inner`, `flat_map_subject_upstream_finish_active_inner`.
+- F35: `flat_map_second_subscriber`.
+- F36: `flat_map_subscription_describable`, `flat_map_subscription_identity`.
+- F37: `flat_map_upstream_subscriber`.
+- F38: `flat_map_inner_subscriber`.
+- F39: `flat_map_release_after_finish`, `flat_map_release_after_failure`,
+  `flat_map_release_after_cancel`, `flat_map_release_captured`.
+- S1: `switch_to_latest_upstream_property`, `switch_to_latest_upstream_init`,
+  `switch_to_latest_made_not_subscribed`, `prop_SwitchToLatest_upstream_boundary`.
+- S2: `switch_to_latest_first_calls`, `switch_to_latest_late_upstream_subscription`.
+- S3: `SwitchToLatest_init_boundary`, `switch_to_latest_upstream_demand`.
+- S4: `switch_to_latest_upstream_got_back`.
+- S5: `switch_to_latest_subscribe_inside_receive`.
+- S6: `switch_to_latest_inner_demand_unlimited`, `switch_to_latest_inner_demand_max3`,
+  `switch_to_latest_inner_demand_none`, and a holdout probe.
+- S7: `switch_to_latest_request_before_inner`.
+- S8: `switch_to_latest_switch`, and a holdout probe.
+- S9: `switch_to_latest_demand_after_switch`, and a holdout probe.
+- S10: `switch_to_latest_value_without_demand`, `switch_to_latest_beyond_demand`.
+- S11: `switch_to_latest_returned_demand`, and a holdout probe.
+- S12: `switch_to_latest_late_inner_subscription`, and a holdout probe.
+- S13: `switch_to_latest_upstream_finishes_first`, and a holdout probe.
+- S14: `switch_to_latest_inner_finishes_first`, and a holdout probe.
+- S15: `switch_to_latest_empty_upstream`, `switch_to_latest_finish_without_demand`,
+  `switch_to_latest_Empty_sink`.
+- S16: `switch_to_latest_replaced_finishes`.
+- S17: `switch_to_latest_after_completion`, `switch_to_latest_after_failure`, and a holdout probe.
+- S35: `switch_to_latest_pending_inner_upstream_end`.
+- S18: `switch_to_latest_inner_failure`, and a holdout probe.
+- S19: `switch_to_latest_upstream_failure`, `switch_to_latest_upstream_failure_no_inner`, and a
+  holdout probe.
+- S20: `switch_to_latest_replaced_failure`, `switch_to_latest_second_failure`, and a holdout probe.
+- S21: `switch_to_latest_failure_without_demand`.
+- S22: `switch_to_latest_cancel`, `switch_to_latest_cancel_before_inner`,
+  `switch_to_latest_cancel_before_upstream_subscription`, and a holdout probe.
+- S23: `switch_to_latest_request_none_before_inner`, `switch_to_latest_request_none_active`.
+- S24: `switch_to_latest_upstream_value_before_subscription`,
+  `switch_to_latest_upstream_finish_before_subscription`,
+  `switch_to_latest_upstream_failure_before_subscription`,
+  `switch_to_latest_upstream_second_subscription`, `switch_to_latest_upstream_send_after_finish`,
+  and a holdout probe.
+- S25: `switch_to_latest_inner_value_before_subscription`,
+  `switch_to_latest_inner_value_before_subscription_finite`,
+  `switch_to_latest_inner_finish_before_subscription`,
+  `switch_to_latest_inner_failure_before_subscription`,
+  `switch_to_latest_inner_second_subscription`.
+- S27: `switch_to_latest_reentrant_upstream_send`, `switch_to_latest_reentrant_request`,
+  `switch_to_latest_reentrant_cancel`, `switch_to_latest_reentrant_inner_request`, and a holdout
+  probe.
+- S26: `switch_to_latest_events_reference`, `switch_to_latest_up_never_events`,
+  `switch_to_latest_inner_never_events`, `switch_to_latest_both_never_events`,
+  `switch_to_latest_up_never_inner_failure`, `switch_to_latest_inner_never_upstream_failure`,
+  `switch_to_latest_up_never_upstream`, `switch_to_latest_inner_never_upstream`, and a holdout
+  probe.
+- S28: `switch_to_latest_sequences_sink`, `switch_to_latest_sequences_demand`,
+  `switch_to_latest_justs_sink`, `switch_to_latest_justs_demand`, `switch_to_latest_just_just`,
+  `switch_to_latest_just_just_demand`, `switch_to_latest_subject_upstream_sequences`,
+  `switch_to_latest_subject_upstream_sequences_demand`.
+- S29: `switch_to_latest_current_value_inner`,
+  `switch_to_latest_subject_upstream_finish_active_inner`, `switch_to_latest_same_inner_twice`.
+- S30: `switch_to_latest_second_subscriber`.
+- S31: `switch_to_latest_subscription_describable`, `switch_to_latest_subscription_identity`.
+- S32: `switch_to_latest_upstream_subscriber`.
+- S33: `switch_to_latest_inner_subscriber`.
+- S34: `switch_to_latest_release_after_finish`, `switch_to_latest_release_after_failure`,
+  `switch_to_latest_release_after_cancel`, `switch_to_latest_release_replaced_inner`.
+
+The calls the memo names under RULEBOOK R64 are each the last call of their probe, or, where the
+probe goes on, followed only by a record and the request the item names: F27 in
+`flat_map_request_none`; S23 (a) and (b) in `switch_to_latest_request_none_before_inner` and
+`switch_to_latest_request_none_active`; S10 (a) and (b) in `switch_to_latest_value_without_demand`
+and `switch_to_latest_beyond_demand`; S25 (b) and (c) in
+`switch_to_latest_inner_finish_before_subscription` and
+`switch_to_latest_inner_failure_before_subscription`. Each of these probes records the log before
+that call under a key of its own. The public probes that bound them with the nearest inputs the
+pages cover, named for the record that RULEBOOK R64 asks for if one of them ends the process: F8 by
+`prop_FlatMap_maxPublishers_boundary`, `flat_map_upstream_demand_max1`, and
+`flat_map_upstream_beyond_max`; F13 by `flat_map_returned_demand_max1` (`.max(1)` requested, then
+one element); F27 by `flat_map_value_without_demand` and `flat_map_first_calls` (no request, then
+`request(.max(1))`); S23 by `switch_to_latest_first_calls` and
+`switch_to_latest_request_before_inner` (`request(_:)` of one or two before any inner publisher and
+while one is active); S10 by `switch_to_latest_value_after_request` (`request(.max(1))`, then one
+element) and `switch_to_latest_demand_max2` (`request(.max(2))`, then two elements), with
+`switch_to_latest_demand_used_up`; S25 (b) and (c) by `switch_to_latest_pending_inner_upstream_end`
+(S35), `switch_to_latest_late_inner_subscription` (S12), `switch_to_latest_inner_finishes_first`
+(S14), and `switch_to_latest_inner_failure` (S18); F28, F29, S24, and S25 by the probes of the same
+calls made in the order the protocol asks (F2, F10, F21, S2, S6, S17); F31 and S27 by the same
+scripts without the nested call (F12, F13, S8, S10).
+
+As the reports of cycle 28 require, every probe of flatMap in which one event can reach two or more
+inner publishers (F14, F15, F21 after the end, F22 with three, F23 with two, F26 with two, F31 with
+two) gives each publisher a log of its own, recorded under its own key (`up`, `in1`, `in2`, ...),
+and the subscriber's log under `subscriber`; each line of a publisher's log ends with `@n`, the
+number of lines the subscriber's log had at that moment, so that whether a cancellation or a request
+came before or after the subscriber's completion shows without an order between the publishers:
+`flat_map_held_order`, `flat_map_finite_demand`, `flat_map_after_completion`,
+`flat_map_inner_failure_two_others`, `flat_map_upstream_failure_two_active`,
+`flat_map_cancel_two_active`, `flat_map_reentrant_cancel_two_active`. The same events with exactly
+one inner publisher active are asked in one log: `flat_map_cancel`, `flat_map_upstream_failure`,
+`flat_map_reentrant_cancel`, `flat_map_inner_never_upstream_failure`, `flat_map_inner_failure_only`;
+and with two inner publishers of which one fails, as F22 allows, `flat_map_inner_failure_cancels`,
+`flat_map_after_failure`, `flat_map_second_failure`.
+
+## Probes of the documented statements and of each symbol
+
+- The statements under "What the pages state and a probe can record directly": `flat_map_values`,
+  `flat_map_inner_failure`, `flat_map_inner_finish_not_end`, `prop_FlatMap_maxPublishers`,
+  `prop_FlatMap_transform`, `switch_to_latest_values`, `switch_to_latest_switch_cancels`,
+  `switch_to_latest_finished_before_next` with the probes of the properties below.
+- `Publisher.flatMap(maxPublishers:_:)` [fm]: `flat_map_values`, `flat_map_empty_upstream_sink`,
+  `flat_map_subject_upstream_sequences`.
+- `Publisher.flatMap(maxPublishers:_:)` [fmInnerNever]: `flat_map_inner_never_events`,
+  `flat_map_inner_never_upstream_failure`, `flat_map_inner_never_transform`,
+  `typealias_FlatMap_Output_set_failure`.
+- `Publisher.flatMap(maxPublishers:_:)` [fmUpNever]: `flat_map_up_never_events`,
+  `flat_map_up_never_inner_failure`, `flat_map_up_never_upstream`,
+  `typealias_FlatMap_Failure_up_never`.
+- `Publisher.flatMap(maxPublishers:_:)` [fmBothNever]: `flat_map_both_never_events`,
+  `flat_map_just_sink`, `flat_map_sequences_sink`, `prop_FlatMap_upstream_both_never`.
+- `Publisher.switchToLatest()` [stl]: `switch_to_latest_values`, `switch_to_latest_empty_upstream`,
+  `switch_to_latest_subject_upstream_sequences`.
+- `Publisher.switchToLatest()` [stlUpNever]: `switch_to_latest_up_never_events`,
+  `switch_to_latest_up_never_inner_failure`, `switch_to_latest_up_never_upstream`,
+  `typealias_SwitchToLatest_Failure_up_never`.
+- `Publisher.switchToLatest()` [stlInnerNever]: `switch_to_latest_inner_never_events`,
+  `switch_to_latest_inner_never_upstream_failure`, `switch_to_latest_inner_never_upstream`,
+  `typealias_SwitchToLatest_Output_inner_never`.
+- `Publisher.switchToLatest()` [stlBothNever]: `switch_to_latest_both_never_events`,
+  `switch_to_latest_sequences_sink`, `switch_to_latest_justs_sink`, `switch_to_latest_just_just`.
+- `Publishers.FlatMap.init(upstream:maxPublishers:transform:)`: `flat_map_properties_init`,
+  `prop_FlatMap_maxPublishers_init`, `prop_FlatMap_upstream_init`, `prop_FlatMap_transform_init`,
+  `FlatMap_init_values`, `FlatMap_init_boundary`, `FlatMap_init_same_as_operator`.
+- `Publishers.FlatMap.upstream`: `flat_map_properties_operator`, `prop_FlatMap_upstream`,
+  `prop_FlatMap_upstream_init`, `prop_FlatMap_upstream_subscribed_directly`,
+  `prop_FlatMap_upstream_both_never`.
+- `Publishers.FlatMap.maxPublishers`: `prop_FlatMap_maxPublishers`,
+  `prop_FlatMap_maxPublishers_init`, `prop_FlatMap_maxPublishers_boundary`.
+- `Publishers.FlatMap.transform`: `prop_FlatMap_transform`, `prop_FlatMap_transform_init`,
+  `prop_FlatMap_transform_subscribed`.
+- `Publishers.FlatMap.Output`: `typealias_FlatMap_Output`, `typealias_FlatMap_Output_set_failure`,
+  `typealias_FlatMap_Output_sink`.
+- `Publishers.FlatMap.Failure`: `typealias_FlatMap_Failure`, `typealias_FlatMap_Failure_up_never`,
+  `typealias_FlatMap_Failure_completion`.
+- the structure `Publishers.FlatMap` and its conformance to `Publisher`:
+  `flat_map_second_subscriber`, `FlatMap_erased`, `FlatMap_generic`, `FlatMap_receive_subscriber`,
+  `FlatMap_init_values`, `FlatMap_init_boundary`, `FlatMap_init_same_as_operator`.
+- `Publishers.FlatMap.receive(subscriber:)`: `FlatMap_receive_subscriber`,
+  `FlatMap_receive_subscriber_no_demand`, `FlatMap_receive_subscriber_same_as_subscribe`.
+- `Publishers.SwitchToLatest.init(upstream:)`: `switch_to_latest_upstream_init`,
+  `SwitchToLatest_init_values`, `SwitchToLatest_init_boundary`,
+  `SwitchToLatest_init_same_as_operator`.
+- `Publishers.SwitchToLatest.upstream`: `switch_to_latest_upstream_property`,
+  `switch_to_latest_upstream_init`, `prop_SwitchToLatest_upstream_boundary`,
+  `prop_SwitchToLatest_upstream_subscribed_directly`.
+- `Publishers.SwitchToLatest.Output`: `typealias_SwitchToLatest_Output`,
+  `typealias_SwitchToLatest_Output_inner_never`, `typealias_SwitchToLatest_Output_sink`.
+- `Publishers.SwitchToLatest.Failure`: `typealias_SwitchToLatest_Failure`,
+  `typealias_SwitchToLatest_Failure_up_never`, `typealias_SwitchToLatest_Failure_completion`.
+- the structure `Publishers.SwitchToLatest` and its conformance to `Publisher`:
+  `switch_to_latest_second_subscriber`, `SwitchToLatest_erased`, `SwitchToLatest_generic`,
+  `SwitchToLatest_receive_subscriber`, `SwitchToLatest_init_values`, `SwitchToLatest_init_boundary`,
+  `SwitchToLatest_init_same_as_operator`.
+- `Publishers.SwitchToLatest.receive(subscriber:)`: `SwitchToLatest_receive_subscriber`,
+  `SwitchToLatest_receive_subscriber_no_demand`,
+  `SwitchToLatest_receive_subscriber_same_as_subscribe`.
+
+## Compile probes
+
+One per entry of `api-docs` for the area, named there under `compileProbe`; the conformance, the two
+aliases, and `receive(subscriber:)` of a type share `compile_conformances_<Type>`. Each refers to
+the symbol with the documented types and records one value, so that a build on the Mac confirms the
+signature and a build on Linux the declaration. The probe of each mixed-failure overload uses
+failures that leave only that overload and states the result type, also in a function generic over
+the publishers; the probes of [fmBothNever] and [stlBothNever] state the result type they share with
+[fm] and [stl] ("The overloads"): `compile_Publisher_flat_map`,
+`compile_Publisher_flat_map_inner_never`, `compile_Publisher_flat_map_upstream_never`,
+`compile_Publisher_flat_map_both_never`, `compile_Publisher_switch_to_latest`,
+`compile_Publisher_switch_to_latest_upstream_never`,
+`compile_Publisher_switch_to_latest_inner_never`, `compile_Publisher_switch_to_latest_both_never`,
+`compile_type_FlatMap`, `compile_conformances_FlatMap`, `compile_FlatMap_init`,
+`compile_FlatMap_upstream`, `compile_FlatMap_maxPublishers`, `compile_FlatMap_transform`,
+`compile_type_SwitchToLatest`, `compile_conformances_SwitchToLatest`, `compile_SwitchToLatest_init`,
+`compile_SwitchToLatest_upstream`.
+
+## Probes and holdout
+
+246 public probes, 18 of them compile probes, and 61 holdout probes (19.9% of the 307). Every
+Unspecified item has at least one public probe ("Probes per item"); every overload, the
+initializers, the properties, the aliases, the conformances, and `receive(subscriber:)` have at
+least three public probes besides their compile probe. The probes use the logging publisher and
+subscriber of the vocabulary above, written into each probe; where one publisher is needed in two
+places they use a logging publisher that serves one subscriber at a time, never a subject, and a
+second subscriber logs to a log of its own (RULEBOOK R65).
+
+Every holdout probe is the sibling of one public probe and names it in its header: the same calls in
+the same order with other inputs (each element raised by 100, each element a closure of the probe
+compares with raised by 100, and the other error case); some also take another limit or demand, and
+two of those send one further element that the larger demand covers. The 61 siblings are of 61
+different public probes, each named above under its item, its documented statement, or its symbol,
+so no behavior is observed by the holdout alone (RULEBOOK R60).
+
 ## Ended the process
 
 Nothing is recorded: no probe of this run has been to the oracle. What the run of cycle 28
