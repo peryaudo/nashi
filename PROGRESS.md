@@ -7,14 +7,11 @@ Last updated: 2026-11-28 (cycle 29)
 
 ## In progress
 
-- Cycle 29: `task-loop` on `M2/objc-headers-paraphrase` is in flight in `shard-0` (run
-  `wf_b59401ef-e9d`, critical). If this cycle ended without recording it, read
-  `harness/state/merge-log.jsonl` and `git log main` before launching it again.
-  `Combine/Flattening` merged (`c84e3658`, narrowed scope); the shard could not take main
-  back while the task's `DECISIONS.md` was uncommitted: `harness/shards sync` does it.
+- Nothing is in flight. Cycle 29 merged `Combine/Flattening` and
+  `M2/objc-headers-paraphrase`; `shard-0` is level with main.
 - `M2/bridge-private-selectors` is closed without running (PROMPT_AMENDMENTS item 28,
-  ADR-0034): the four members known from swiftlang/swift stay. Its run was stopped and its
-  uncommitted files discarded; `toolchain/build` was started again on main's 23 patches.
+  ADR-0034): the four members known from swiftlang/swift stay. The shared toolchain tree
+  is built from main's 23 patches (rebuilt in cycle 29).
 - `M2/oracle-daemon-start` merged: the oracle stage of `area-loop` keeps a daemon alive
   itself, so the supervisor no longer pings. A new result status `oracle-refused` is in
   `harness/CYCLE.md` step 7.
@@ -22,8 +19,8 @@ Last updated: 2026-11-28 (cycle 29)
 - M2 acceptance tests: 1 and 2 rest on `M2/root-class`, 3 passes since `M2/bridge-minimal`
   (cycle 28: `NSString`, `NSArray`, the bridging of `String` and `Array`, under
   `Sources/Foundation/Bridge/`); 4 needs `M2/uikit-importable`, 5 `M2/combine-test-piece`,
-  6 `M2/patch-rebase`. M2 is not complete while `M2/objc-headers-paraphrase` (section 2.2
-  item 4) is open.
+  6 `M2/patch-rebase`. No task of section 2 holds M2 any longer; what the review of
+  `M2/objc-headers-paraphrase` left open is in ADR-0032 and `NOTES_FOR_HUMAN.md`.
 - M2 toolchain: twenty-three patches in `toolchain/patches/swift/` (the triple
   `<arch>-nashi-linux-gnu`; `toolchain/README.md`). A program that hands a closure to ObjC
   as a block needs `-lBlocksRuntime` by hand (`docs/known-gaps.md`). Do not start two jobs
@@ -31,21 +28,20 @@ Last updated: 2026-11-28 (cycle 29)
 - M2 runtime: objc4-951.7 is ported to ELF and glibc as `libobjc.so.A`
   (`ThirdParty/objc4/elf/`), aarch64 only. The module `ObjectiveC` is
   `Sources/ObjCRuntime/` (`build-frameworks`); its headers were rewritten (ADR-0032).
-- The judges run by change (`tools/check-scope`). `harness/full-check.jsonl` holds seven
-  lines of the eight that PROMPT_AMENDMENTS item 26 asks for (11 narrowed merges of 20);
-  the last is the merge queue's full run on `acdebea3` (ADR-0028). Main has since taken
-  only state files: cycle 29 skips the full run unless a unit merges first.
-- M3 beside M2: nine areas are merged (the eight before and `Combine/Combining`; 4,980
-  public Combine probes on the ratchet list). Nine `Combine/*` areas are queued.
+- The judges run by change (`tools/check-scope`). `harness/full-check.jsonl` holds eight
+  lines, all passes with nothing missed, covering 12 narrowed merges of the 20 that
+  PROMPT_AMENDMENTS item 26 asks for: the full run stays every cycle. The last is the
+  merge queue's full run on `1daec88a` (ADR-0028). Main has since taken only state files:
+  cycle 30 skips the full run unless a unit merges first.
+- M3 beside M2: ten areas are merged (`Combine/Flattening` in cycle 29; 5,222 public
+  Combine probes on the ratchet list). Seven `Combine/*` areas are queued.
 
 ## Next three things
 
-1. `tools/next-work` gives `Combine/Flattening` (sendback) and the other Combine areas
-   first; take one area per cycle beside the M2 tasks, and take the M2 tasks by hand in
-   this order:
-   `M2/objc-headers-paraphrase` (critical; same headers as nothing else, but not beside a
-   task that builds the frameworks), `M2/uikit-importable`, `M2/combine-test-piece`,
-   `M2/patch-rebase`. Two areas never run together (both edit `api-docs/Combine.json`),
+1. `tools/next-work` gives the Combine areas first (`Combine/ErrorHandling` next); take
+   one area per cycle beside the M2 tasks, and take the M2 tasks by hand in this order:
+   `M2/uikit-importable`, `M2/combine-test-piece`, `M2/patch-rebase`, then
+   `M2/build-with-nashi-toolchain`. Two areas never run together (both edit `api-docs/Combine.json`),
    nor two toolchain tasks, nor two tasks that build on each other's files in the one
    worktree. A cycle commits its state files as soon as its workflows are launched.
 2. Quarantined probes of an old shape: two of `Combine/Mapping`, three of
@@ -54,7 +50,7 @@ Last updated: 2026-11-28 (cycle 29)
    step 5) or have a probe author rewrite them. `M2/quarantine-holdout-path` is queued.
 3. Rework takes at most one slot in three: the four narrow regenerations under R64, then
    `M1/implementer-commit-mark`, `M1/r2-exists-status`, `M1/judge-hardening`. `rule-amend`
-   may run from cycle 29 on (catch-all kinds do not trigger it). A run cut off by a usage
+   was not due in cycle 29 (every kind at five or more had a rule; those lines are pruned). A run cut off by a usage
    limit is `lost`: resume it with `resumeFromRunId`. The task output file of a workflow
    is JSON with the items under `result`. When `tools/state-budget` names a file, cut long
    entries to their main points (ADR-0025). Not queued yet: the Combine fuzzer, the
@@ -68,6 +64,15 @@ To stop, set `STOP_AFTER_MILESTONE` or `STOP_AFTER_DAYS` in `~/.nashi.env`; to s
 kill the `nashi-supervisor` window.
 
 ## Recently completed
+- 2026-11-28 (cycle 29, no stop at a usage limit): three workflow runs, two units merged
+  with one reviewer each (17 findings, 2 must-fix, both fixed before the merge), one run
+  stopped. `Combine/Flattening` (`area-loop`, second run; 7, 1): 242 public probes pass,
+  none quarantined. `M2/objc-headers-paraphrase` (`task-loop`, critical; 10, 1): the four
+  header constructs are written from their pages, `OBJC_ENUM` gives C++ and Objective-C++
+  one type; the merge queue's run was full and passed on `1daec88a`. The human answered
+  ADR-0033 during the cycle (PROMPT_AMENDMENTS item 28): `M2/bridge-private-selectors`
+  was stopped and closed without running (ADR-0034), and the toolchain rebuilt.
+
 - 2026-11-28 (cycle 28, no stop at a usage limit): four workflow runs, four units merged
   with one reviewer each (37 findings, 6 must-fix, all fixed before the merge), one
   sendback. The full `make check` passed on `aa8eacfd`. `Combine/Combining` (`area-loop`;
@@ -107,5 +112,4 @@ kill the `nashi-supervisor` window.
   stage is built in parts, a build the memory limit ended is retried and reported as such.
   `Combine/Reducing` ran twice and is not merged: `waiting-for-oracle` (no daemon ran; a
   ping through the gateway started one), then a sendback by a build the 8 GiB limit killed
-  (ADR-0029, not counted). Supervisor: cycle 24's state recovered and committed, ADR-0028
-  and ADR-0029, open findings in `docs/known-gaps.md`.
+  (ADR-0029, not counted).
