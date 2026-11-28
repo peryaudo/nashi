@@ -7,66 +7,55 @@ Last updated: 2026-11-28 (cycle 28)
 
 ## In progress
 
-- Cycle 28 (2026-11-28) has in flight: `task-loop` on `M2/oracle-daemon-start` and
-  `M2/objc-headers-provenance` (run `wf_5ab2ae64-0da`) and `area-loop` on
-  `Combine/Flattening` (run `wf_bf8590e3-844`, the first with the two authors of
-  PROMPT_AMENDMENTS item 27). `Combine/Combining` merged (`38c45930`). If this cycle
-  died, the runs are lost with their session: see `git -C .worktrees/shard-0 log
-  main..HEAD` and `harness/state/merge-log.jsonl`, and launch the open items again.
-  `M2/bridge-minimal` waits for `M2/objc-headers-provenance` (same headers, same worktree).
-- Until `M2/oracle-daemon-start` merges: run `harness/oracle-request --kind ping` right
-  before each `area-loop` launch and again when its probes stage returns (the daemon exits
-  after 30 idle minutes; three area runs were lost to this). The ping may not return
-  while a run job is ahead of it in the queue: bound it with `timeout`.
+- Nothing is in flight. `Combine/Flattening` was sent back in cycle 28 (one failure of
+  three; reverted in `shard-0`, nothing of it is left there): the gate closed on one
+  failing holdout probe, with public 220 of 224 passing. Six of its probes were
+  quarantined (cancel and upstream failure of `flatMap`, three runs disagreed; R65). Its
+  next run starts from the memo again and tells the implementer only the area name.
+- `M2/oracle-daemon-start` merged: the oracle stage of `area-loop` keeps a daemon alive
+  itself, so the supervisor no longer pings. A new result status `oracle-refused` is in
+  `harness/CYCLE.md` step 7.
 - The 20 target-app clones (1.9 GB, gitignored) exist only under `shard-0/apps/`.
+- M2 acceptance tests: 1 and 2 rest on `M2/root-class`, 3 passes since `M2/bridge-minimal`
+  (cycle 28: `NSString`, `NSArray`, the bridging of `String` and `Array`, under
+  `Sources/Foundation/Bridge/`); 4 needs `M2/uikit-importable`, 5 `M2/combine-test-piece`,
+  6 `M2/patch-rebase`. M2 is not complete while `M2/bridge-private-selectors` (ADR-0033,
+  section 2.1 item 1) and `M2/objc-headers-paraphrase` (section 2.2 item 4) are open.
 - M2 toolchain: twenty-three patches in `toolchain/patches/swift/` (the triple
-  `<arch>-nashi-linux-gnu`; `toolchain/README.md`). `toolchain/build` builds for the target
-  the core standard library with ObjC interop and, since `M2/stdlib-overlays` (cycle 26),
-  Concurrency, StringProcessing, RegexBuilder, the Glibc overlay, Synchronization and
-  Observation; a program links with lld by the triple alone. A program that hands a
-  closure to ObjC as a block still needs `-lBlocksRuntime` by hand (`docs/known-gaps.md`):
-  tell `M2/root-class` and `M2/bridge-minimal`. Do not start two jobs of `toolchain/build`
-  during one `make check`.
-- M2 frameworks: `M2/root-class` (cycle 27) added the module `ObjectiveC`
-  (`Sources/ObjCRuntime/`, its own library `libswiftObjectiveC.so`, built by
-  `Sources/ObjCRuntime/build-frameworks`) and the root class, protocol and autorelease
-  pool of Foundation; `description` and `debugDescription` trap until the bridge exists.
+  `<arch>-nashi-linux-gnu`; `toolchain/README.md`). A program that hands a closure to ObjC
+  as a block needs `-lBlocksRuntime` by hand (`docs/known-gaps.md`). Do not start two jobs
+  of `toolchain/build` during one `make check`.
 - M2 runtime: objc4-951.7 is ported to ELF and glibc as `libobjc.so.A`
-  (`ThirdParty/objc4/elf/`), aarch64 only; blocks are objects over the toolchain's
-  `libBlocksRuntime.so`. `ThirdParty/objc4/elf/README.md` holds what ADR-0002 will take.
-- The judges run by change (`tools/check-scope`). The full `make check` takes 25 minutes on
-  main; `harness/full-check.jsonl` holds four lines of the eight that PROMPT_AMENDMENTS
-  item 26 asks for (8 narrowed merges of 20). The last line is of `c26d7313`; main has
-  since taken `Combine/SequenceOperators` and `M2/libdispatch-notice` (narrowed) and
-  `M2/root-class` (judged by the merge queue under scope `full` on `90445dbc`, which the
-  supervisor did not write down as a full run of its own): cycle 28 runs the full check. A change of `RULEBOOK.md` gets the full scope.
-- M3 beside M2: eight areas are merged (`Combine/Protocols`, `Sink`, `Subjects`, `Published`,
-  `Sequence`, `Mapping`, `Filtering`, `Reducing`; 3,175 public Combine probes on the
-  ratchet list). Ten `Combine/*` areas are queued under `## M2` in `BACKLOG.md`.
+  (`ThirdParty/objc4/elf/`), aarch64 only. The module `ObjectiveC` is
+  `Sources/ObjCRuntime/` (`build-frameworks`); its headers were rewritten (ADR-0032).
+- The judges run by change (`tools/check-scope`). `harness/full-check.jsonl` holds seven
+  lines of the eight that PROMPT_AMENDMENTS item 26 asks for (11 narrowed merges of 20);
+  the last is the merge queue's full run on `acdebea3` (ADR-0028). Main has since taken
+  only state files: cycle 29 skips the full run unless a unit merges first.
+- M3 beside M2: nine areas are merged (the eight before and `Combine/Combining`; 4,980
+  public Combine probes on the ratchet list). Nine `Combine/*` areas are queued.
 
 ## Next three things
 
-1. `tools/next-work` gives `M2/oracle-daemon-start` (critical, asked for by the overseeing
-   session) first: run it beside `Combine/Combining` (ping first). Then
-   `M2/objc-headers-provenance` (critical: headers of the ObjectiveC module under
-   Apache-2.0 that read like objc4's text; section 2.2 item 4) and `M2/bridge-minimal`
-   (acceptance test 3; tell it that a closure handed to ObjC as a block needs
-   `-lBlocksRuntime` by hand). Two areas never run together (both edit
-   `api-docs/Combine.json`), nor two toolchain tasks. A cycle commits its state files as
-   soon as its workflows are launched.
-2. Quarantined probes of an old shape: two of `Combine/Mapping` and three of
-   `Combine/SequenceOperators` (`prefix_until_output_*_identity`, a text that differs per
-   run beside the booleans). Discard them (`tools/conform --discard`, section 7.6 step 5)
-   or have a probe author rewrite them. `M2/quarantine-holdout-path` (critical) is queued.
-3. Rework takes at most one slot in three: the four narrow regenerations under R64
-   (`Combine/Sequence`, `Sink`, `Filtering`, `Protocols`), then
+1. `tools/next-work` gives `Combine/Flattening` (sendback) and the other Combine areas
+   first; take one area per cycle beside the M2 tasks, and take the M2 tasks by hand in
+   this order: `M2/bridge-private-selectors` (critical, section 2), then
+   `M2/objc-headers-paraphrase` (critical; same headers as nothing else, but not beside a
+   task that builds the frameworks), `M2/uikit-importable`, `M2/combine-test-piece`,
+   `M2/patch-rebase`. Two areas never run together (both edit `api-docs/Combine.json`),
+   nor two toolchain tasks, nor two tasks that build on each other's files in the one
+   worktree. A cycle commits its state files as soon as its workflows are launched.
+2. Quarantined probes of an old shape: two of `Combine/Mapping`, three of
+   `Combine/SequenceOperators`, one of `Combine/Combining`
+   (`combine_latest_same_subject`). Discard them (`tools/conform --discard`, section 7.6
+   step 5) or have a probe author rewrite them. `M2/quarantine-holdout-path` is queued.
+3. Rework takes at most one slot in three: the four narrow regenerations under R64, then
    `M1/implementer-commit-mark`, `M1/r2-exists-status`, `M1/judge-hardening`. `rule-amend`
-   ran in cycle 26 and may run from cycle 29 on. A run cut off by a usage limit is `lost`:
-   resume it with `resumeFromRunId` after the reset. The task output file of a workflow is
-   JSON with the items under `result`. When `tools/state-budget` names a file, cut long
-   entries to their main points (ADR-0025). Not queued yet: the Combine fuzzer (section
-   7.7), the Foundation integration of Combine (after M4), the x86_64 messenger of the
-   objc4 port and of the forwarding trampoline (needs an x86_64 machine).
+   may run from cycle 29 on (catch-all kinds do not trigger it). A run cut off by a usage
+   limit is `lost`: resume it with `resumeFromRunId`. The task output file of a workflow
+   is JSON with the items under `result`. When `tools/state-budget` names a file, cut long
+   entries to their main points (ADR-0025). Not queued yet: the Combine fuzzer, the
+   Foundation integration of Combine (after M4), the x86_64 messenger of the objc4 port.
 
 ## How to resume
 
@@ -76,6 +65,15 @@ To stop, set `STOP_AFTER_MILESTONE` or `STOP_AFTER_DAYS` in `~/.nashi.env`; to s
 kill the `nashi-supervisor` window.
 
 ## Recently completed
+- 2026-11-28 (cycle 28, no stop at a usage limit): four workflow runs, four units merged
+  with one reviewer each (37 findings, 6 must-fix, all fixed before the merge), one
+  sendback. The full `make check` passed on `aa8eacfd`. `Combine/Combining` (`area-loop`;
+  6, 1): 843 public probes pass, one quarantined. `M2/oracle-daemon-start` (`task-loop`,
+  critical; 12, 1). `M2/objc-headers-provenance` (critical; 10, 2; ADR-0032).
+  `M2/bridge-minimal` (critical; 9, 2): acceptance test 3. `Combine/Flattening`: sendback
+  (counted). Queued: `M2/bridge-private-selectors` (ADR-0033),
+  `M2/objc-headers-paraphrase`.
+
 - 2026-11-28 (cycle 27, no stop at a usage limit): four workflow runs, three units merged
   with one reviewer each (23 findings, 4 must-fix, all fixed before the merge). The full
   `make check` passed on `c26d7313`. `Combine/SequenceOperators` (`area-loop`; 5, 1): 962
