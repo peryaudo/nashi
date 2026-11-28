@@ -3,3 +3,4 @@
 {"cycle": 26, "commit": "4b5fbc9ab8ce9149e69e0d7e6918b3106d2309ab", "result": "pass", "narrowed_merges": 1, "missed": false}
 {"cycle": 26, "commit": "13caabd3b89acd73b71a9ab50b3f1352ad095f0f", "result": "pass", "narrowed_merges": 1, "missed": false}
 {"cycle": 27, "commit": "c26d7313f204ce0c89da677860be75afc07ea6ed", "result": "pass", "narrowed_merges": 2, "missed": false}
+{"cycle": 28, "commit": "aa8eacfda674def161c4d5fe087ed04977fbcda1", "result": "pass", "narrowed_merges": 2, "missed": false}
