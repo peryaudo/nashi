@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Reducing/collect_by_count_count_negative_request_after_end",
+  "records": [
+    {
+      "key": "events before the request",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "finished"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "finished"]
+    },
+    {
+      "key": "events added by the request",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f47d11843317f347370000652daa15bf7260678b06b4c19b7082e013a77b9ae2"
+}

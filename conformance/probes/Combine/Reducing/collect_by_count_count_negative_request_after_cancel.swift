@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-// Unspecified in the documentation: what collect(_:) with a negative count asks the upstream for when its subscriber requests three arrays (the product of the request and the count is negative), and what the subscriber receives when the upstream then finishes without an element.
+// Unspecified in the documentation: whether collect(_:) with a negative count, whose subscriber requested an unlimited number, passes a request of three arrays upstream after cancel(), ignores it, or ends the process as it does for that request before cancel().
 import Combine
 import ProbeKit
 
-func probe_Combine_Reducing_collect_by_count_count_negative_demand(_ r: Recorder) {
+func probe_Combine_Reducing_collect_by_count_count_negative_request_after_cancel(_ r: Recorder) {
     enum Oops: Error, Equatable {
         case boom
         case bang
@@ -164,9 +164,11 @@ func probe_Combine_Reducing_collect_by_count_count_negative_demand(_ r: Recorder
     let log = Log()
     let source = Source<Int, Oops>(log)
     let publisher: Publishers.CollectByCount<Source<Int, Oops>> = source.collect(-3)
-    r.record("count", publisher.count)
-    attach(publisher, log, initial: .max(3))
-    r.record("events after subscribing", log.events)
-    source.send(completion: .finished)
+    let subscriber = attach(publisher, log)
+    subscriber.subscription?.cancel()
+    r.record("events before the request", log.events)
+    let before = log.events.count
+    subscriber.subscription?.request(.max(3))
     r.record("events", log.events)
+    r.record("events added by the request", log.events.count - before)
 }
