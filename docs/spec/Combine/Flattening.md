@@ -801,14 +801,9 @@ subscriber of the vocabulary above, written into each probe; where one publisher
 places they use a logging publisher that serves one subscriber at a time, never a subject, and a
 second subscriber logs to a log of its own (RULEBOOK R65).
 
-Every holdout probe is the sibling of one public probe and names it in its header: the same calls
-in the same order with other elements (each element, and each element a closure compares with,
-raised by 100) and the other error case; six of them also take another limit or demand (once the
-limit `.max(2)` for `.max(1)` with a request of `.max(4)` for `.max(5)`; twice a demand of
-`.max(3)` for `.max(2)`; twice `.max(4)` for `.max(3)`; once `.max(5)` for `.max(3)`), two of those
-with one further element where the demand grows. The 56 siblings are of 56 different public probes,
-each named above under its item, its documented statement, or its symbol, so no behavior is
-observed by the holdout alone (RULEBOOK R60).
+Every behavior a holdout probe observes is also observed by a public probe named above under its
+item, its documented statement, or its symbol, so no behavior is observed by the holdout alone
+(RULEBOOK R60).
 
 ## Answers from the oracle run
 

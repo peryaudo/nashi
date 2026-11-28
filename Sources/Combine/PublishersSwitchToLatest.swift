@@ -60,7 +60,7 @@ extension Publisher where Failure == Never, Output: Publisher, Output.Failure ==
 /// the first failure of either, after the other is cancelled. Elements of the latest inner
 /// publisher are passed on after a completion as well, as the simulator does. The process stops,
 /// as the simulator's does, when the latest inner publisher sends an element without demand or
-/// finishes before handing over its subscription. `lock` guards every stored variable.
+/// finishes before handing over its subscription, and when the downstream requests no elements. `lock` guards every stored variable.
 final class SwitchToLatestSubscription<P, Upstream, Downstream>: Subscriber, Subscription, CustomStringConvertible, CustomReflectable, CustomPlaygroundDisplayConvertible
 where P: Publisher, P == Upstream.Output, Upstream: Publisher, P.Failure == Upstream.Failure, Downstream: Subscriber, Downstream.Input == P.Output, Downstream.Failure == P.Failure {
     typealias Input = P
@@ -206,6 +206,7 @@ where P: Publisher, P == Upstream.Output, Upstream: Publisher, P.Failure == Upst
     }
 
     func request(_ demand: Subscribers.Demand) {
+        precondition(demand > 0, "SwitchToLatest: a subscription request must be for at least one value")
         let current = lock.withLock { () -> (any Subscription)? in
             guard !cancelled, !terminated else { return nil }
             self.demand += demand
