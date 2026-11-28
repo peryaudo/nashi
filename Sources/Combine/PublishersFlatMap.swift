@@ -63,9 +63,8 @@ extension Publisher where Failure == Never {
 /// a request passes it on and asks its publisher for one more. The downstream is finished once the
 /// upstream has finished, no inner publisher holds a subscription, and nothing is kept; it fails at
 /// the first failure, after the other inner publishers are cancelled. Elements of inner publishers
-/// are passed on after a completion as well, as the simulator does. A request for no elements
-/// stops the process, as the simulator's does. `lock` guards every stored variable but the
-/// constants.
+/// are passed on after a completion as well, as the simulator does. `lock` guards every stored
+/// variable but the constants.
 final class FlatMapSubscription<NewPublisher, Upstream, Downstream>: Subscriber, Subscription, CustomStringConvertible, CustomReflectable, CustomPlaygroundDisplayConvertible
 where NewPublisher: Publisher, Upstream: Publisher, NewPublisher.Failure == Upstream.Failure, Downstream: Subscriber, Downstream.Input == NewPublisher.Output, Downstream.Failure == Upstream.Failure {
     typealias Input = Upstream.Output
@@ -219,7 +218,6 @@ where NewPublisher: Publisher, Upstream: Publisher, NewPublisher.Failure == Upst
     }
 
     func request(_ demand: Subscribers.Demand) {
-        precondition(demand > 0, "FlatMap: a subscription request must be for at least one value")
         let open = lock.withLock { () -> Bool in
             guard !cancelled, !terminated else { return false }
             self.demand += demand
