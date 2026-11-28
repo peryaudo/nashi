@@ -187,6 +187,17 @@ class Case(unittest.TestCase):
         self.assertEqual((done.returncode, done.stdout, done.stderr), (0, "", ""))
         return program
 
+    def imported(self, directory):
+        """The modules the sources of test 5 in `directory` import when compiled for the target, as the compiler lists them."""
+        work = tempfile.mkdtemp(prefix="imports-", dir=self.tmp)
+        listed = os.path.join(work, "modules")
+        sources = [os.path.join(directory, name) for name in self.test["swift"]]
+        done = subprocess.run([self.swiftc, "-frontend", "-emit-imported-modules", "-target", self.triple, "-module-name",
+                               self.test["module"], *sources, "-o", listed],
+                              stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=SECONDS, cwd=work)
+        self.assertEqual((done.returncode, done.stdout, done.stderr), (0, "", ""))
+        return read(listed).splitlines()
+
     def ran(self, program):
         empty = tempfile.mkdtemp(prefix="empty-", dir=self.tmp)
         return subprocess.run([program], stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60, cwd=empty)
@@ -232,11 +243,24 @@ class ThePiece(Case):
     def test_test_5_is_the_combine_piece_and_imports_nothing(self):
         self.assertEqual((self.test["name"], self.test["dir"]), ("combine-piece", PIECE))
         self.assertEqual(sorted(self.test), ["dir", "expected", "id", "module", "name", "swift"])  # pure Swift: no Objective-C, no header
-        # No module is on a search path in these tests, so a source that imported one of Nashi's would not compile
-        # (test_a_piece_that_imports_foundation_does_not_build); the standard library's own are told apart here.
+        self.assertEqual(self.imported(os.path.join(SUITE, PIECE)), [])
+
+    def test_an_import_in_any_form_is_listed(self):
+        # What the check above would miss if the compiler's list were short: modules of the toolchain, which need no search path.
+        forms = {"import Glibc\n": ["Glibc"],
+                 "public import Glibc\n": ["Glibc"],
+                 "let one = 1; import Glibc\n": ["Glibc"],
+                 "@_exported import _Concurrency\n": ["_Concurrency"],
+                 "import struct Synchronization.Mutex\n": ["Synchronization"],
+                 "#if os(iOS)\nimport Glibc\n#endif\n": ["Glibc"],
+                 "import Foundation\n": ["Foundation"]}
         for name in self.test["swift"]:
-            for line in read(os.path.join(SUITE, PIECE, name)).splitlines():
-                self.assertNotRegex(line, r"^\s*(@\w+(\([^)]*\))?\s+)*import\b", "%s: %s" % (name, line))
+            for text, modules in forms.items():
+                with self.subTest(source=name, text=text):
+                    _, directory = self.copy_of_the_suite()
+                    with open(os.path.join(directory, name), "a", encoding="utf-8") as f:
+                        f.write(text)
+                    self.assertEqual(self.imported(directory), modules)
 
     def test_the_expected_file_states_every_check_as_passed(self):
         lines = self.expected.splitlines(keepends=True)
