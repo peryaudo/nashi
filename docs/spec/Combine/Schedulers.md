@@ -10,9 +10,10 @@ Every statement is an own-words summary of the cited page; nothing is quoted. "U
 what the pages do not say; each such item states the inputs that make the open answers differ and
 the value that tells them apart.
 
-The oracle has run the probes of the area once. What it refused to build and the calls that ended
-the process are recorded under K1 in "Probes per item" and in "Ended the process"; nothing else
-below is an observation.
+The oracle has run the probes of the area once (2026-11-28). What it refused to build and the calls
+that ended the process are recorded under K1 in "Probes per item" and in "Ended the process"; what
+the goldens of the public probes answer is in "Answers of the oracle run", and the items above it
+state the questions as they were asked.
 
 ## Sources
 
@@ -1040,10 +1041,110 @@ S13 in "Probes per item" take their place. The receiver is a value of
   neighbor of one, which meet it. The compound forms `+=`, `-=`, `*=` and `negate()` at the same
   ends were not run and come under the same precondition only by analogy ("Not probed").
 
+## Answers of the oracle run
+
+What the goldens of the public probes of 2026-11-28 show, per item, as the implementation uses it.
+"Handed back" is what `receive(_:)` returns to the upstream.
+
+Documented statements the simulator contradicts or narrows (RULEBOOK R2):
+- [Stride] and [Interval] describe the five conversions as turning a count of seconds,
+  milliseconds, microseconds, or nanoseconds into a stride. For
+  `ImmediateScheduler.SchedulerTimeType.Stride` every one of them gives a stride whose `magnitude`
+  is 0, whatever the argument, `Int.max` and `Int.min` included (`stride_seconds_int`,
+  `stride_seconds_double`, `stride_milliseconds`, `stride_microseconds`, `stride_nanoseconds`,
+  `stride_seconds_int_max`, `stride_nanoseconds_int_min`, `stride_conversions_through_scheduler`).
+- [SubscribeOn] describes elements as received from the upstream on the scheduler. They are not:
+  elements, the completion, and the demand handed back pass through without a call of the
+  scheduler (`subscribe_on_values_not_scheduled`, `subscribe_on_failure_not_scheduled`,
+  `subscribe_on_returned_demand`), as [subscribe] says.
+
+K2. The five conveniences are not requirements: called through a generic function they reach the
+required methods, never a method of the same name the scheduler declares
+(`sched_convenience_through_generic`).
+
+P1 to P8. `schedule(_:)` calls `schedule(options: nil, _:)` once. `schedule(after:_:)` calls
+`schedule(after:tolerance:options:_:)` with the date given, `minimumTolerance`, and `nil`;
+`schedule(after:tolerance:_:)` the same with the tolerance given. `schedule(after:interval:_:)`
+calls the repeating requirement with the date and interval given, `minimumTolerance`, and `nil`;
+`schedule(after:interval:tolerance:_:)` with the tolerance given. The `Cancellable` returned is the
+requirement's own object, and each `cancel()` reaches it (`sched_schedule_after_interval_cancel`,
+`sched_schedule_after_interval_tolerance_cancel`). No convenience runs the action itself; running
+the stored action once runs the closure once (`sched_schedule_plain`, `sched_schedule_after`,
+`sched_schedule_after_interval_tolerance`). Each reads `minimumTolerance` once where it supplies
+it and `now` never (`sched_convenience_reads`).
+
+I1 to I9. `minimumTolerance.magnitude` is 0 (`immediate_minimum_tolerance`). Every `schedule`
+method of `ImmediateScheduler`, the conveniences included, runs the action once inside the call,
+whatever the date, interval, or tolerance, negative ones included (`immediate_schedule_options`,
+`immediate_schedule_after_future`, `immediate_schedule_repeating`, `immediate_convenience_*`,
+`immediate_negative_tolerance`, `immediate_negative_interval`). The repeating form's result is not
+an `AnyCancellable`, and cancelling it once or twice runs nothing (`immediate_repeating_result`).
+An action scheduled from inside an action runs inside it (`immediate_nested`,
+`immediate_nested_after`). Copies of `shared` behave alike (`immediate_copies`).
+
+T1 to T4. `distance(to:)` is 0 for every pair, and `advanced(by:)` gives a value equal to `now`,
+so any two values are equal and none is less than another (`time_distance_same`,
+`time_distance_advanced`, `time_equal`, `time_compare`, `time_advance_back`, `time_now_twice`).
+
+S1 to S14. `magnitude` is the value as given, sign included, for `init(_:)` and the integer
+literal (`stride_init_int`, `stride_init_int_min`, `stride_integer_literal`).
+`init(floatLiteral:)` and a floating-point literal truncate toward zero (`stride_float_literal`);
+values an `Int` cannot hold end the process ("Ended the process"). `init(exactly:)` is `nil` when
+`Int(exactly:)` is (`stride_init_exactly`, `stride_init_exactly_too_large`). `magnitude` can be
+assigned, and equality and order are those of `magnitude` (`stride_magnitude_assign`,
+`stride_equal`, `stride_compare`). `+`, `-`, `*`, the compound forms, `zero`, and negation are the
+`Int` operations on `magnitude` (`stride_add_subtract`, `stride_compound`, `stride_zero_negate`,
+`stride_overflow_add_bound`). The encoded form is an object with the one key `magnitude`
+(`stride_encode`); a bare number or a string does not decode (`stride_decode_texts`).
+
+R1 to R30. The properties hold what was given (`receive_on_properties_operator`). The upstream is
+subscribed to at once with a subscriber of the operator, and the downstream receives a subscription
+of the operator, not the upstream's, as soon as the upstream hands its own over, without the
+scheduler (`receive_on_subscribe_sync`, `receive_on_subscription_not_scheduled`,
+`receive_on_descriptions`). Each element and the completion is one call of
+`schedule(options:_:)` with the options given, and each action carries its own message
+(`receive_on_value_scheduled`, `receive_on_three_values_reverse`). An element is handed back
+`.max(0)`; what the downstream returns, if more than none, is requested from the upstream inside
+the action (`receive_on_returned_demand`, `receive_on_downstream_demand_returned`). Requests and
+cancels go upstream at once and unchanged, `request(.max(0))` included, and a second cancel goes
+nowhere (`receive_on_request`, `receive_on_cancel`, `receive_on_request_none`). An element's action
+delivers while the downstream has neither cancelled nor received the completion, so running it
+twice delivers twice and an element beyond the demand is delivered (`receive_on_action_twice`,
+`receive_on_more_than_requested`, `receive_on_value_without_request`,
+`receive_on_cancel_pending_value`, `receive_on_value_then_finished_reversed`). Once the upstream
+has completed, a cancel does not reach the upstream and the stored completion is still delivered
+(`receive_on_cancel_pending_finished`). Nothing is scheduled for an element or a completion that
+comes before the subscription, after the downstream cancelled, or after the completion
+(`receive_on_value_before_subscription`, `receive_on_after_cancel`, `receive_on_after_completion`).
+Neither `now` nor `minimumTolerance` is read (`receive_on_now_reads`). The subscription and the
+subscriber describe themselves as `ReceiveOn`.
+
+U1 to U22. Subscribing to the upstream is one call of `schedule(options:_:)`, and the downstream
+gets no subscription before the upstream hands one over, which then passes on without the
+scheduler (`subscribe_on_subscribe_scheduled`, `subscribe_on_subscription_handover`,
+`subscribe_on_early_subscription`). Running that action twice subscribes twice
+(`subscribe_on_subscribe_action_twice`). Each request and the first cancel is a call of
+`schedule(options:_:)`; its action reaches the upstream subscription with the amount unchanged
+when it runs, also after a cancel's action or a completion came first
+(`subscribe_on_two_requests_reverse`, `subscribe_on_cancel_before_request`,
+`subscribe_on_request_after_finished`). A second cancel schedules nothing (`subscribe_on_cancel`).
+After a cancel, elements are handed back `.max(0)` and nothing reaches the downstream
+(`subscribe_on_cancel_pending_values`). Neither `now` nor `minimumTolerance` is read
+(`subscribe_on_now_reads`). The subscription and the subscriber describe themselves as
+`SubscribeOn`.
+
 ## Not probed
 
 Recorded so that the choice is on record as unobserved (R62). For each, the implementation takes
 what the documentation permits and assumes the least.
+
+- `receive(on:)`: an element still stored when the upstream completes and the downstream then
+  cancels; Nashi delivers it when its action runs, as it delivers the completion. Inputs that
+  would settle it: an element and `.finished` sent, `cancel()`, then both actions run in order.
+- `receive(on:)`: the completion's action run twice; Nashi delivers it once. `subscribe(on:)`:
+  a request or a cancel after the downstream cancelled or received the completion; Nashi
+  schedules nothing. Either operator: a second subscription handed over by the upstream; Nashi
+  cancels it.
 
 - Whether `ImmediateScheduler()` or an initializer of its time type builds with Xcode. A probe
   must build on both sides, so a call that the pages say does not exist cannot be asked. Nashi
