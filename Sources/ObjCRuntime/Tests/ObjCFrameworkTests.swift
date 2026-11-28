@@ -180,11 +180,12 @@ final class Frameworks: @unchecked Sendable {
     }
 
     /// Checks the syntax of an Objective-C source text against the headers; how the compiler ended.
-    func checkObjectiveC(_ text: String, name: String, counted: Bool) throws -> Ended {
+    /// With a `standard` of C++ the text is Objective-C++ of that standard.
+    func checkObjectiveC(_ text: String, name: String, counted: Bool, standard: String? = nil) throws -> Ended {
         let work = try fresh(name)
-        let source = work.appendingPathComponent("source.m")
+        let source = work.appendingPathComponent(standard == nil ? "source.m" : "source.mm")
         try text.write(to: source, atomically: true, encoding: .utf8)
-        return try execute([flags.clang, "-target", flags.triple] + flags.clang_flags
+        return try execute([flags.clang, "-target", flags.triple] + flags.clang_flags + (standard.map { ["-std=" + $0] } ?? [])
                        + ["-Wall", "-Werror", counted ? "-fobjc-arc" : "-fno-objc-arc", "-fsyntax-only", source.path], in: work)
     }
 }
@@ -351,6 +352,53 @@ final class ObjectiveCModuleTests: FrameworkTestCase {
         let wrong = try frameworks.checkObjectiveC(source("", 1, "(void)i; (void)s; return o;"), name: "dispatch-value", counted: false)
         XCTAssertEqual(wrong.status, 1, wrong.everything)
         XCTAssertTrue(wrong.errors.contains("static assertion failed"), wrong.errors)
+    }
+
+    /// nil and Nil are defined unless the client has defined them: an earlier definition stands,
+    /// without a word from the compiler, and one made after the header is a redefinition.
+    func testNilAndNilLeaveAnEarlierDefinitionOfTheClientAlone() throws {
+        let frameworks = try frameworks()
+        let include = "#include <objc/objc.h>\n"
+        for counted in [false, true] {
+            let mode = counted ? "counted" : "manual"
+            for (name, other) in [("nil", "Nil"), ("Nil", "nil")] {
+                let kept = try frameworks.checkObjectiveC("#define \(name) 7\n" + include + "_Static_assert(\(name) == 7, \"the client's\");\n"
+                    + "id f(void) { return \(other); }\nClass g(void) { return \(other); }\n", name: "client-\(name)-\(mode)", counted: counted)
+                XCTAssertEqual(kept.status, 0, "\(name): \(kept.everything)")
+                XCTAssertEqual(kept.everything, "", name)
+                let after = try frameworks.checkObjectiveC(include + "#define \(name) 7\n", name: "redefined-\(name)-\(mode)", counted: counted)
+                XCTAssertEqual(after.status, 1, "\(name): \(after.everything)")
+                XCTAssertTrue(after.errors.contains("error: '\(name)' macro redefined"), "\(name): \(after.errors)")
+            }
+            let own = try frameworks.checkObjectiveC(include + "id f(void) { return nil; }\nClass g(void) { return Nil; }\n",
+                                                     name: "own-nil-\(mode)", counted: counted)
+            XCTAssertEqual(own.status, 0, own.everything)
+            XCTAssertEqual(own.everything, "")
+        }
+    }
+
+    /// Objective-C++ has nil and Nil as its null pointer constant in a standard with nullptr
+    /// and in one without, and the client's earlier definition stands there too.
+    func testNilAndNilInObjectiveCPlusPlus() throws {
+        let frameworks = try frameworks()
+        let include = "#include <objc/objc.h>\n"
+        let uses = "id f() { return nil; }\nClass g() { return Nil; }\nbool h(id o, Class c) { return o == nil || c == Nil || !YES || NO; }\n"
+        for standard in ["gnu++98", "gnu++11", "gnu++17"] {
+            for counted in [false, true] {
+                let mode = standard + (counted ? "-counted" : "-manual")
+                let own = try frameworks.checkObjectiveC(include + uses, name: "cxx-nil-\(mode)", counted: counted, standard: standard)
+                XCTAssertEqual(own.status, 0, "\(mode): \(own.everything)")
+                XCTAssertEqual(own.everything, "", mode)
+                let kept = try frameworks.checkObjectiveC("#define nil 7\n#define Nil 8\n" + include + "int a[nil == 7 && Nil == 8 ? 1 : -1];\n",
+                                                          name: "cxx-client-\(mode)", counted: counted, standard: standard)
+                XCTAssertEqual(kept.status, 0, "\(mode): \(kept.everything)")
+                XCTAssertEqual(kept.everything, "", mode)
+            }
+        }
+        let literal = try frameworks.checkObjectiveC(include + "static_assert(__is_same(__typeof__(nil), decltype(nullptr)) && __is_same(__typeof__(Nil), decltype(nullptr)), \"nullptr\");\n",
+                                                     name: "cxx-nullptr", counted: false, standard: "gnu++11")
+        XCTAssertEqual(literal.status, 0, literal.everything)
+        XCTAssertEqual(literal.everything, "")
     }
 
     /// A client of ObjectiveC alone has the forward handler and the unimplemented members of the

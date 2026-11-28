@@ -10,9 +10,9 @@
 // - Code. Each file is read without its comments, each line without its white space, and the
 //   lines that say nothing by themselves (empty, `#else`, `#endif`, a lone brace) are left out.
 //   Three lines that follow each other in a header of the module and also follow each other in
-//   one file of objc4 are a passage when at least one of them is a preprocessor directive.
-//   Declarations alone are not: the documentation states each type, function, field and
-//   enumerator and their order, and there is one way to write them.
+//   one file of objc4 are a passage, whatever they are. The documentation states some runs of
+//   declarations in a form that leaves one way to write them; those runs are listed below by
+//   their text (`knownShared`), and three lines are excused only inside one of them.
 // - Comments. Every comment is read as its words, in lower case. A comment of two words or
 //   more that is, as a whole, a comment of objc4 is a passage, and so are six words in a row
 //   that a comment of objc4 also has in a row. Line comments on lines that follow each other
@@ -29,6 +29,50 @@ private let vendored = repository.appendingPathComponent("ThirdParty/objc4")
 private let passageLines = 3
 private let phraseWords = 6
 private let sourceSuffixes = [".h", ".c", ".m", ".mm", ".cpp", ".s", ".S", ".modulemap"]
+
+/// The runs of declarations that a header of the module shares with objc4 knowingly, by header
+/// (ADR-0032 names the documentation page of each). No other three lines may be shared.
+private let knownShared: [String: [String]] = [
+    "objc/objc.h": ["""
+        typedef struct objc_class *Class;
+        struct objc_object {
+            Class _Nonnull isa OBJC_ISA_AVAILABILITY;
+        };
+        typedef struct objc_object *id;
+        """],
+    "objc/runtime.h": ["""
+        typedef struct objc_method *Method;
+        typedef struct objc_ivar *Ivar;
+        typedef struct objc_category *Category;
+        typedef struct objc_property *objc_property_t;
+        struct objc_method_description {
+            SEL _Nullable name;
+            char * _Nullable types;
+        };
+        typedef struct {
+            const char * _Nonnull name;
+            const char * _Nonnull value;
+        } objc_property_attribute_t;
+        """],
+    "objc/objc-sync.h": ["""
+        enum {
+            OBJC_SYNC_SUCCESS = 0,
+            OBJC_SYNC_NOT_OWNING_THREAD_ERROR = -1
+        };
+        """],
+    "ObjectiveC.modulemap": ["""
+        umbrella "objc"
+        export *
+        module * {
+          export *
+        }
+        """],
+]
+
+/// The lines of code of the known runs of one header, as the comparison reads them.
+private func knownRuns(of header: String) -> [[String]] {
+    (knownShared[header] ?? []).map { ReadSource(Array($0.utf8)).code.map(\.text) }
+}
 
 /// One file as the comparison reads it.
 struct ReadSource {
@@ -141,7 +185,7 @@ struct Passages {
     mutating func add(_ source: ReadSource, named name: String) {
         let lines = source.code.map(\.text)
         if lines.count >= passageLines {
-            for start in 0 ... lines.count - passageLines where lines[start ..< start + passageLines].contains(where: { $0.hasPrefix("#") }) {
+            for start in 0 ... lines.count - passageLines {
                 code[lines[start ..< start + passageLines].joined(separator: "\n"), default: name] = name
             }
         }
@@ -155,13 +199,26 @@ struct Passages {
         }
     }
 
+    /// Where each of `runs` stands in `lines`, every time it does.
+    static func places(of runs: [[String]], in lines: [String]) -> [Range<Int>] {
+        var places: [Range<Int>] = []
+        for run in runs where !run.isEmpty && run.count <= lines.count {
+            for start in 0 ... lines.count - run.count where Array(lines[start ..< start + run.count]) == run {
+                places.append(start ..< start + run.count)
+            }
+        }
+        return places
+    }
+
     /// What `source` repeats: one line for each passage, naming where it is and the file it is also in.
-    func repeated(by source: ReadSource, named name: String) -> [String] {
+    /// Three lines of code that lie wholly inside one of the runs `known` are not reported.
+    func repeated(by source: ReadSource, named name: String, known: [[String]] = []) -> [String] {
         var found: [String] = []
         if source.code.count >= passageLines {
+            let excused = Passages.places(of: known, in: source.code.map(\.text))
             for start in 0 ... source.code.count - passageLines {
                 let window = source.code[start ..< start + passageLines]
-                guard window.contains(where: { $0.text.hasPrefix("#") }) else { continue }
+                if excused.contains(where: { $0.lowerBound <= start && start + passageLines <= $0.upperBound }) { continue }
                 if let other = code[window.map(\.text).joined(separator: "\n")] {
                     found.append("\(name):\(window[start].line): three lines of code that are also in \(other)")
                 }
@@ -257,8 +314,56 @@ final class HeaderProvenanceTests: XCTestCase {
             let read = ReadSource(header.bytes)
             XCTAssertFalse(read.code.isEmpty, header.name)
             XCTAssertFalse(read.comments.isEmpty, header.name)
-            XCTAssertEqual(objc4.passages.repeated(by: read, named: header.name), [], header.name)
+            XCTAssertEqual(objc4.passages.repeated(by: read, named: header.name, known: knownRuns(of: header.name)), [], header.name)
         }
+    }
+
+    /// Every known run is in its header once, holds no preprocessor directive, is three lines or
+    /// more, and is shared with objc4 from its first line to its last: the list excuses nothing
+    /// that is not there, and without the list each run is found.
+    func testEveryKnownSharedRunIsInItsHeaderAndInObjc4() throws {
+        let objc4 = try objc4()
+        let headers = try sources(below: moduleHeaders)
+        XCTAssertEqual(knownShared.keys.sorted(), ["ObjectiveC.modulemap", "objc/objc-sync.h", "objc/objc.h", "objc/runtime.h"])
+        for (name, texts) in knownShared {
+            let header = try XCTUnwrap(headers.first { $0.name == name }, name)
+            let read = ReadSource(header.bytes)
+            let runs = knownRuns(of: name)
+            XCTAssertEqual(runs.count, texts.count, name)
+            XCTAssertEqual(Passages.places(of: runs, in: read.code.map(\.text)).count, runs.count, name)
+            var windows = 0
+            for run in runs {
+                XCTAssertGreaterThanOrEqual(run.count, passageLines, name)
+                XCTAssertFalse(run.contains { $0.hasPrefix("#") }, "\(name): \(run)")
+                for start in 0 ... run.count - passageLines {
+                    XCTAssertNotNil(objc4.passages.code[run[start ..< start + passageLines].joined(separator: "\n")], "\(name): \(run[start...].prefix(passageLines))")
+                }
+                windows += run.count - passageLines + 1
+            }
+            let unexcused = objc4.passages.repeated(by: read, named: name)
+            XCTAssertEqual(unexcused.count, windows, "\(name): \(unexcused)")
+            XCTAssertTrue(unexcused.allSatisfy { $0.contains("three lines of code") }, "\(name): \(unexcused)")
+        }
+    }
+
+    /// A known run excuses the lines inside it and no line beside it: the run of objc.h followed
+    /// by the line that follows it in objc4 is a passage of three lines, on the run's last lines.
+    func testAKnownSharedRunExcusesNothingBesideIt() throws {
+        let objc4 = try objc4()
+        let run = try XCTUnwrap(knownRuns(of: "objc/objc.h").first)
+        let file = try XCTUnwrap(objc4.files.first { $0.name == "runtime/objc.h" })
+        let lines = ReadSource(file.bytes).code.map(\.text)
+        let place = try XCTUnwrap(Passages.places(of: [run], in: lines).first)
+        XCTAssertLessThan(place.upperBound, lines.count)
+        let longer = (run + [lines[place.upperBound]]).joined(separator: "\n") + "\n"
+        XCTAssertEqual(objc4.passages.repeated(by: ReadSource(Array(longer.utf8)), named: "objc.h", known: [run]),
+                       ["objc.h:\(run.count - 1): three lines of code that are also in ThirdParty/objc4/runtime/objc.h"])
+        let before = ([lines[place.lowerBound - 1]] + run).joined(separator: "\n") + "\n"
+        XCTAssertEqual(objc4.passages.repeated(by: ReadSource(Array(before.utf8)), named: "objc.h", known: [run]),
+                       ["objc.h:1: three lines of code that are also in ThirdParty/objc4/runtime/objc.h"])
+        let alone = run.joined(separator: "\n") + "\n"
+        XCTAssertEqual(objc4.passages.repeated(by: ReadSource(Array(alone.utf8)), named: "objc.h", known: [run]), [])
+        XCTAssertEqual(objc4.passages.repeated(by: ReadSource(Array(alone.utf8)), named: "objc.h").count, run.count - passageLines + 1)
     }
 
     /// Every header of the module is Nashi's own file under Apache-2.0 and names no other license.
@@ -286,46 +391,78 @@ final class HeaderProvenanceTests: XCTestCase {
     }
 
     /// One passage of objc4 put into a header of the module is found there, on its line, and
-    /// the header without it is not: three lines with a directive, a whole comment, and six
-    /// words of a comment inside another sentence.
+    /// the header without it is not: three lines with a directive, three lines without one, a
+    /// run of twenty lines without one, a whole comment, and six words of a comment inside
+    /// another sentence. The known runs of the header excuse none of them.
     func testOnePassagePutIntoAHeaderOfTheModuleIsFound() throws {
         let objc4 = try objc4()
         let header = try XCTUnwrap(try sources(below: moduleHeaders).first { $0.name == "objc/objc.h" })
         let own = String(decoding: header.bytes, as: UTF8.self)
         let ownLines = own.split(separator: "\n", omittingEmptySubsequences: false).count
-        XCTAssertEqual(objc4.passages.repeated(by: ReadSource(header.bytes), named: "objc.h"), [])
+        let known = knownRuns(of: "objc/objc.h")
+        XCTAssertEqual(objc4.passages.repeated(by: ReadSource(header.bytes), named: "objc.h", known: known), [])
 
         for name in ["runtime/objc.h", "runtime/message.h", "runtime/objc-api.h"] {
             let file = try XCTUnwrap(objc4.files.first { $0.name == name }, name)
             let read = ReadSource(file.bytes)
 
-            // Code: the first three lines in a row of which one is a directive, written out with
-            // other white space and with comments of the module's own between them.
-            let start = try XCTUnwrap((0 ... read.code.count - passageLines).first { first in
-                read.code[first ..< first + passageLines].contains { $0.text.hasPrefix("#") }
-            }, name)
-            let taken = read.code[start ..< start + passageLines].map(\.text)
-            let pasted = own + "\n" + taken.map { "  " + $0.replacingOccurrences(of: "#", with: "#  ") + "  // a remark of one's own\n\n" }.joined()
-            expectOne(objc4.passages.repeated(by: ReadSource(Array(pasted.utf8)), named: "objc.h"),
-                      "objc.h:\(ownLines + 1): three lines of code that are also in ThirdParty/objc4/", "\(name): \(taken)")
-            // Two of the three are not a passage.
-            let two = own + "\n" + taken.dropLast().map { $0 + "\n" }.joined() + "int nashi_own_declaration;\n"
-            XCTAssertEqual(objc4.passages.repeated(by: ReadSource(Array(two.utf8)), named: "objc.h"), [], "\(name): \(taken)")
+            // Code: the first three lines in a row of which one is a directive and the first
+            // three of which none is, written out with other white space and with comments of
+            // the module's own between them.
+            for directive in [true, false] {
+                let start = try XCTUnwrap((0 ... read.code.count - passageLines).first { first in
+                    read.code[first ..< first + passageLines].contains { $0.text.hasPrefix("#") } == directive
+                }, "\(name): \(directive)")
+                let taken = read.code[start ..< start + passageLines].map(\.text)
+                let pasted = own + "\n" + taken.map { "  " + $0.replacingOccurrences(of: "#", with: "#  ") + "  // a remark of one's own\n\n" }.joined()
+                expectOne(objc4.passages.repeated(by: ReadSource(Array(pasted.utf8)), named: "objc.h", known: known),
+                          "objc.h:\(ownLines + 1): three lines of code that are also in ThirdParty/objc4/", "\(name): \(taken)")
+                // Two of the three are not a passage.
+                let two = own + "\n" + taken.dropLast().map { $0 + "\n" }.joined() + "int nashi_own_declaration;\n"
+                XCTAssertEqual(objc4.passages.repeated(by: ReadSource(Array(two.utf8)), named: "objc.h", known: known), [], "\(name): \(taken)")
+            }
 
             // Comments: one with six words or more, none of which reads as code.
             let comment = try XCTUnwrap(read.comments.first { $0.words.count >= phraseWords + 2 && $0.words.allSatisfy { $0.utf8.allSatisfy { $0 < 0x80 } } }, name)
             let whole = own + "\n/* " + comment.words.joined(separator: ",  ").uppercased() + " */\n"
-            expectOne(objc4.passages.repeated(by: ReadSource(Array(whole.utf8)), named: "objc.h"),
+            expectOne(objc4.passages.repeated(by: ReadSource(Array(whole.utf8)), named: "objc.h", known: known),
                       "objc.h:\(ownLines + 1): a comment that is also a comment of ThirdParty/objc4/", "\(name): \(comment.words)")
             // Six of its words, inside a sentence of the module's own that runs over two lines.
             let inside = own + "\n// nashi begins a sentence and " + comment.words[1 ... 3].joined(separator: " ") + "\n// "
                 + comment.words[4 ... phraseWords].joined(separator: " ") + " is how nashi ends it\n"
-            expectOne(objc4.passages.repeated(by: ReadSource(Array(inside.utf8)), named: "objc.h"),
+            expectOne(objc4.passages.repeated(by: ReadSource(Array(inside.utf8)), named: "objc.h", known: known),
                       "objc.h:\(ownLines + 1): six words of a comment that are also in a comment of ThirdParty/objc4/", "\(name): \(comment.words)")
             let five = own + "\n// nashi begins a sentence and " + comment.words[1 ... 3].joined(separator: " ") + "\n// "
                 + comment.words[4 ..< phraseWords].joined(separator: " ") + " nashi is how nashi ends it\n"
-            XCTAssertEqual(objc4.passages.repeated(by: ReadSource(Array(five.utf8)), named: "objc.h"), [], "\(name): \(comment.words)")
+            XCTAssertEqual(objc4.passages.repeated(by: ReadSource(Array(five.utf8)), named: "objc.h", known: known), [], "\(name): \(comment.words)")
         }
+    }
+
+    /// Twenty lines in a row without a preprocessor directive, taken from each namesake that
+    /// has such a run and put behind a header of the module, are found from the first of them
+    /// to the last.
+    func testALongRunWithoutADirectiveIsFound() throws {
+        let objc4 = try objc4()
+        let header = try XCTUnwrap(try sources(below: moduleHeaders).first { $0.name == "objc/objc.h" })
+        let own = String(decoding: header.bytes, as: UTF8.self)
+        let ownLines = own.split(separator: "\n", omittingEmptySubsequences: false).count
+        let length = 20
+        var tried = 0
+        for name in Self.namesakes {
+            let file = try XCTUnwrap(objc4.files.first { $0.name == name }, name)
+            let lines = ReadSource(file.bytes).code.map(\.text)
+            guard lines.count >= length, let start = (0 ... lines.count - length).first(where: { first in
+                !lines[first ..< first + length].contains { $0.hasPrefix("#") }
+            }) else { continue }
+            tried += 1
+            let pasted = own + "\n" + lines[start ..< start + length].map { $0 + "\n" }.joined()
+            let found = objc4.passages.repeated(by: ReadSource(Array(pasted.utf8)), named: "objc.h", known: knownRuns(of: "objc/objc.h"))
+            XCTAssertEqual(found.count, length - passageLines + 1, "\(name): \(found)")
+            for (index, line) in found.enumerated() {
+                XCTAssertTrue(line.hasPrefix("objc.h:\(ownLines + 1 + index): three lines of code that are also in ThirdParty/objc4/"), "\(name): \(line)")
+            }
+        }
+        XCTAssertGreaterThanOrEqual(tried, 3)
     }
 
     private func expectOne(_ found: [String], _ prefix: String, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
