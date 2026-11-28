@@ -33,7 +33,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 
 ## ObjC runtime (`ThirdParty/objc4`, the ELF port)
 
-- 2026-11-28 `M2/bridge-minimal` (cycle 28, seven open; `harness/review-findings.jsonl`): four members without a documentation page (ADR-0033, `M2/bridge-private-selectors` queued); `NSMutableArray`, `NSDictionary`, `NSSet`, `NSEnumerator` are empty classes.
+- 2026-11-28 `M2/bridge-minimal` (cycle 28, seven open; `harness/review-findings.jsonl`): four members without a documentation page, which stay (PROMPT_AMENDMENTS item 28, ADR-0034); `NSMutableArray`, `NSDictionary`, `NSSet`, `NSEnumerator` are empty classes.
 - 2026-11-28 `M2/objc-headers-provenance` (cycle 28, eight open, none must-fix; `harness/review-findings.jsonl`): four header constructs are token-level paraphrases (`M2/objc-headers-paraphrase` is queued); `nil` is `nullptr` in every C++ mode; the provenance test reads eight suffixes and joins only `//` comments.
 - 2026-11-26 `M2/objc4-elf` (cycle 23), not ported (`ThirdParty/objc4/elf/README.md`): **x86_64** (no ELF messenger: `elf/build` exits 2 and `toolchain/tests/test_objc4.py` fails there, so `make check` is red on an x86_64 host; this aarch64 machine cannot run one); blocks as method implementations (`imp_implementationWithBlock` aborts); upstream's tests are not run.
 - 2026-11-26 `M2/objc4-elf` (cycle 23, ten findings open, none must-fix; in full in `harness/review-findings.jsonl`): old method caches are never freed in a multithreaded process; the thread count needs a readable `/proc/self/stat`; `malloc_size` and the dlopen-handle lookup trust pointers Darwin would reject; an image initialized before libobjc starts the runtime too early; fixed 16K page size; `__arm64__` defined by the port.
