@@ -74,11 +74,8 @@ M0 was recorded complete on 2026-11-23 (cycle 1): `make build` and `make check` 
 
 ## ADR-0016 — Stop the regenerate-and-amend loop; the completion path fills the slots first
 
-- Date: 2026-11-24 (decided in the supervising session after the human asked why the commits were mostly documents and process)
-- Situation: Between the M0 record and cycle 8 the repository gained about 18,500 lines: ProbeKit 4,000, the oracle 4,200, tools 6,000, harness 3,500, workflows 700, and none under `Sources/`. That M1 is infrastructure is by design, but the time went elsewhere: the review log holds 307 findings, of which 61 are must-fix; `rule-amend` ran four times and each run re-queued every merged unit for blanket regeneration (ProbeKit, gen-registry, and the comparator were each merged three times); a one-line correction of a step number in RULEBOOK ran as a two-reviewer unit and drew 10 findings. After eight cycles the Linux probe runner had not been started and no probe had run on either side.
-- Decision: PROMPT_AMENDMENTS item 22. Regeneration needs a concrete defect named by a finding; no second regeneration in a milestone unless a judge is wrong; `rule-amend` at most once in three cycles and not for catch-all kinds; non-must-fix out-of-scope findings go to `docs/known-gaps.md`; document corrections are made by the supervisor directly; completion-path items fill the slots first and rework takes at most one slot in three.
-- Rationale: §4.4 wants the process fixed when a failure recurs, not unbounded rework of code that passes its judges; the judges themselves are verified once, by the M1 item `judge-verification`, against the oracle, which is a better check than further review rounds. §9's plateau and completion rules presuppose that milestones advance.
-- Rejected alternatives: dropping the second reviewer on critical paths (§4.4.2 requires it); disabling `rule-amend` (the rule comes from §4.3).
+- 2026-11-24. After eight cycles of rules, regeneration and rework with no probe run, PROMPT_AMENDMENTS item 22 was written: a regeneration needs a concrete defect named by a finding and happens once per milestone unless a judge is wrong; `rule-amend` at most once in three cycles and not for catch-all kinds; open non-must-fix findings go to `docs/known-gaps.md`; document corrections are the supervisor's; completion-path items fill the slots first and rework takes at most one in three.
+
 
 ## ADR-0017 — One reviewer at most
 
@@ -114,30 +111,15 @@ Decision (2026-11-25, cycle 15): completion condition (a) of M1 is read literall
 
 ## ADR-0023 — M1 completion record; M2 is decomposed with shared sources outside the worktrees
 
-- Date: 2026-11-25 (supervisor cycle 16)
-- Completion conditions (§9.1 M1), all judged on main by `make check` after `622888c`:
-  - Work items: `ProbeKit`, `tools/gen-registry`, `oracle/OracleHost`, `oracle/run.sh`, the oracle daemon and cache, the comparator (`tools/conform`), the ratchet (`conformance/PASSING.txt`, 7,771 probes listed): on main.
-  - 300 value-type Foundation probes: 6,639 public and 1,638 holdout probes in fourteen areas, every one with the golden of three agreeing runs.
-  - Clones of `TARGET_APPS` (`apps/PINS.json`), `tools/api-usage`, `docs/api-usage.md` with the per-app counts of `@objc`, `#selector`, `#if os(iOS)` and ObjC sources: on main.
-  - Verification (a) all probes match across 3 Mac runs: holds, since `M1/quarantine-discard` merged (`2d1b2c9`, `5f9e7ac`) and `tools/conform --discard` removed the one quarantined probe, `Foundation/JSONEncoder/encode_struct_key_order_unsorted` (§7.6 step 5, ADR-0022).
-  - Verification (b) 10 kinds of broken implementation are each FAIL (an eleventh, the unimplemented trap, is TRAP): holds.
-  - Verification (c) a broken probe is a ratchet violation (rewritten, removed, made to fail, made to trap; public and holdout): holds.
-  - `area-loop` trialled on 3 areas: cycle 11 (`Foundation/IndexSet`, `URLComponents`, `Measurement`).
-- `STATUS.json` excerpt: Foundation, 6,639 public probes, 6,236 PASS (93.9%), 403 FAIL or TRAP, 0 quarantined; holdout 1,638, 1,535 PASS.
-- Unmet or open: nothing among the completion conditions. The 403 failing public probes are differences between the official toolchain's Foundation on Linux and iOS (baseline areas, ADR-0018); they are listed in `docs/known-gaps.md` and queued under `## M4`. Three harness rework lines (`M1/implementer-commit-mark`, `M1/r2-exists-status`, `M1/judge-hardening`) are carried into `## M2`.
-- §3 rows checked on completion: preflight of 2026-11-25 finds Xcode 26.3, iOS 26.2 and Swift 6.4.3 as pinned, no newer official runtime on the Mac; the models are unchanged (Fable 5.2, Opus 5.5).
-- Decision for M2: the backlog starts with three small trial items (`M2/toolchain-pins`, `M2/objc4-vendor`, `M2/acceptance-tests`), none of which starts a compiler build. The sources and the build tree of the Swift fork lie in `$NASHI_TOOLCHAIN_DIR` outside every worktree; `toolchain/` in git holds pins, patches and scripts. objc4 is placed unmodified in `ThirdParty/objc4/` first and ported there, so the port is a readable diff inside the one APSL directory (§2.2.4).
-- Rationale: a checkout and build of swiftc is tens of gigabytes and hours on 6 cores; one per shard would not fit, and a merge queue that replays commits cannot carry it. ADR-0002 (the means of realization) is written when the acceptance tests pass, as §9.1 says.
-- Rejected alternatives: a checkout inside each worktree (disk, and every shard would build its own compiler); beginning M2 with the compiler build (a trial must be small, §4.6); starting M3 Combine areas in the same cycle (allowed in parallel by §9.1, left to the cycle after the M2 trial has been read).
+- 2026-11-25 (cycle 16). M1 complete on main after `622888c`: every work item of §9.1 M1 merged; 6,639 public and 1,638 holdout value-type Foundation probes in fourteen areas, each with a golden of three agreeing runs; verifications (a), (b) and (c) hold; `area-loop` was trialled on three areas in cycle 11. `STATUS.json`: Foundation public 6,236 of 6,639 PASS (93.9%), 403 FAIL or TRAP (baseline areas, ADR-0018; queued under `## M4`), none quarantined. No newer runtime, toolchain or model at completion.
+- Decision for M2: the sources and the build tree of the Swift fork lie in `$NASHI_TOOLCHAIN_DIR` outside every worktree (`toolchain/` in git holds pins, patches and scripts), and objc4 is vendored unmodified in `ThirdParty/objc4/` and ported there. ADR-0002 is written when the acceptance tests pass.
+
 
 ## ADR-0024 — objc4's LLVM-derived headers stay inside the vendored directory; M2 trial record
 
-- Date: 2026-11-25 (supervisor cycle 17)
-- Situation: `M2/objc4-vendor` placed objc4-951.7 unmodified in `ThirdParty/objc4/`. Its review found that six `runtime/llvm-*.h` files are not APSL: five carry the University of Illinois/NCSA license, which the allowlist of §2.2 item 3 does not name, and one is Apache-2.0 WITH LLVM-exception. The runtime's side tables are built on them.
-- Decision: the files stay, as part of objc4, which §2.2 item 8 names as usable; they are not adopted as a dependency of their own. They remain inside `ThirdParty/objc4/` and its separate library with their original headers, are never copied into Apache-2.0 files, and `NOTICE` and `THIRD_PARTY_NOTICES.md` name them. `M2/objc4-license-files` makes `tools/license-check` hold the per-file licenses instead of one license for the directory. The point is listed for legal review in `NOTES_FOR_HUMAN.md`.
-- Rationale: an unmodified release of Apple's official runtime cannot be vendored without them, and the same data structures ship in the Swift toolchain §2.2 item 8 also permits. Treating NCSA as allowlisted in general would widen §2.2 item 3, which this does not do.
-- Rejected alternatives: adding NCSA to the allowlist (§2 cannot be changed by a decision); deleting the headers at vendoring time (the directory would no longer be the original the port is diffed against); rewriting the side tables without them now (possible later inside the port if legal review asks for it).
-- Trial record (§4.6): one `task-loop` run on `M2/toolchain-pins`, `M2/objc4-vendor`, `M2/acceptance-tests`, one reviewer each: 25 findings, 7 must-fix, all fixed, all three merged. What the trial showed: a unit that adds a test file needs `Makefile` in its `paths=` or the tests run under no judge (queued `M2/acceptance-in-check`; `M2/toolchain-build-stock` now carries the path); expected outputs written before a compiler exists are predictions and are confirmed by the first real build. No new rule was needed.
+- 2026-11-25 (cycle 17). Six `runtime/llvm-*.h` files of objc4-951.7 are not APSL (five NCSA, one Apache-2.0 WITH LLVM-exception). They stay as part of objc4 (§2.2 item 8), inside `ThirdParty/objc4/` and its library with their original headers, never copied into Apache-2.0 files, named in `NOTICE` and `THIRD_PARTY_NOTICES.md`, and checked per file by `tools/license-check`; NCSA is not added to the allowlist. Listed for legal review in `NOTES_FOR_HUMAN.md`.
+- M2 trial (§4.6): `M2/toolchain-pins`, `M2/objc4-vendor`, `M2/acceptance-tests` merged, 25 findings, 7 must-fix, all fixed; a unit that adds a test file needs `Makefile` in its `paths=`.
+
 
 ## ADR-0025 — Pruning past the criteria of CYCLE.md step 10 when a state file stays over its budget
 
@@ -149,11 +131,8 @@ Decision (2026-11-25, cycle 15): completion condition (a) of M1 is read literall
 
 ## ADR-0026 — `Published` declares the two members the compiler requires of a property wrapper, though no documentation page lists them
 
-- Date: 2026-11-26 (cycle 22)
-- Situation: `Combine/Published` merged with two public members of `Published` that have no developer.apple.com page: an unavailable `wrappedValue` and `static subscript(_enclosingInstance:wrapped:storage:)`. PROMPT.md §3 says an API the documentation does not describe is not implemented, and RULEBOOK R6 says the same of declarations; the reviewer asked for the decision to be on record (`docs/spec/Combine/Published.md`, "The members of `Published` without a page").
-- Decision: the two members stay, as requirements of the language feature and not as API of the framework. They are in `api-docs/Combine.json` with `requirementOf: "@propertyWrapper"` and the URL of the source that describes them; no probe calls either by name, and the exception covers only a member that the official compiler requires for a documented declaration to build and behave as its page says, described in Apple's official open-source repositories (§2.1.4). Any other member without a page is still not declared.
-- Rationale: the page documents `@Published` on properties of classes and excludes structures. The compiler does not build a `@propertyWrapper` type without `wrappedValue`, and the only way the official compiler offers to reach the enclosing object (needed to send `objectWillChange`) and to refuse use outside a class is this pair. `compile_Published_wrapped_property` builds on the Mac, which shows the documented use that the pair provides.
-- Rejected alternatives: an available `wrappedValue` alone (the attribute would build in a structure and the object's publisher could not be reached, against the page and the goldens); leaving `@Published` undeclared as a known gap (most SwiftUI-centric target apps use it; M3 could not complete).
+- 2026-11-26 (cycle 22). `Published` keeps two public members that have no documentation page, an unavailable `wrappedValue` and `static subscript(_enclosingInstance:wrapped:storage:)`, as requirements of the language feature and not as API of the framework: `api-docs/Combine.json` marks them `requirementOf: "@propertyWrapper"` with the URL of the official open source that describes them, and no probe calls either by name. The exception covers only a member the official compiler requires for a documented declaration to build and behave as its page says; any other member without a page is still not declared (§3, R6).
+
 
 ## ADR-0027 — A sendback whose only cause is the judge's own time bound is not counted against the unit
 
@@ -177,12 +156,9 @@ Decision (2026-11-25, cycle 15): completion condition (a) of M1 is read literall
 
 ## ADR-0031 — A Nashi process runs on the libdispatch the toolchain build makes for the host
 
-- Date: 2026-11-27 (cycle 27)
-- Situation: since `M2/stdlib-overlays`, `toolchain/build` copies the host's `libdispatch.so` beside the target's libraries, where the target's `libswift_Concurrency.so` loads it at run time: a required dependency that nothing recorded (§2.2 items 6 and 7, R15).
-- Decision: the dependency is swift-corelibs-libdispatch at the commit `toolchain/PINS.json` pins (`swift-6.4.3-RELEASE`, `2017c8a7`), which §2.2 item 8 names as usable. It is built unmodified from the pinned checkout (no patch of the series changes it) and none is built for the target. It is recorded with kind `toolchain`, as BlocksRuntime is, and named in `NOTICE`. Its license was read from the checkout's `LICENSE` file: Apache 2.0 with the Runtime Library Exception (`Apache-2.0 WITH Swift-exception`, on the allowlist) and no file of the checkout carries a BSD, MIT, GNU, Mozilla or NCSA notice.
-- Rationale: by §2.2 item 6 it is allowlisted, is what Swift programs on Linux run on, is released with each Swift release for x86_64 and arm64, and needs no network. It is a C library whose objects are no Objective-C objects, so the host's build serves the target, and it loads the same `libBlocksRuntime.so` as `libobjc.so`.
-- Rejected alternatives: a second libdispatch built for the target triple; vendoring it (`toolchain/fetch` already checks it out by commit); a system libdispatch found with `pkg-config` (another version than the pinned Concurrency is built against); an executor of Nashi's own (a generic component Apple's official OSS provides, §2.2 item 2).
-- Not judged: `tools/license-check` does not know what `toolchain/build` copies, so removing the row would not fail `make check`; that check is outside this unit's files and left to an item of its own.
+- 2026-11-27 (cycle 27). The target's `libswift_Concurrency.so` loads the host's `libdispatch.so`, which `toolchain/build` copies beside the target's libraries: swift-corelibs-libdispatch at the commit `toolchain/PINS.json` pins, built unmodified, none built for the target (§2.2 item 8; Apache-2.0 WITH Swift-exception, read from the checkout's `LICENSE`). It is recorded with kind `toolchain` and named in `NOTICE`. Rejected: a second build for the target, vendoring, a system libdispatch, an executor of Nashi's own.
+- Not judged: `tools/license-check` does not know what `toolchain/build` copies.
+
 
 ## ADR-0032 — The headers of the ObjectiveC module are written from the documentation; no header of objc4 is taken
 
