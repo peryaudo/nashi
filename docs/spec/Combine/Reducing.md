@@ -476,6 +476,11 @@ that leaves out is under "Not probed".
   whether collect(_:) then requests from the subscription handed over afterwards, cancels it, or
   ignores it, and still takes an element and an end from the upstream:
   `collect_by_count_completion_before_subscription` and a holdout probe.
+- What collect(_:) does with a limited request its subscriber makes (two, where the probe above
+  requests an unlimited number) when the upstream sent a normal end before it handed over a
+  subscription: whether the request reaches the subscription handed over afterwards as it was made,
+  as another number, as an unlimited one, or not at all, and whether a value and the end reach the
+  subscriber within it: `collect_by_count_completion_before_subscription_limited`.
 - What collect(_:) does with a failure the upstream sends before it handed over a subscription:
   whether the failure reaches the subscriber then, is held, or is dropped, and whether collect(_:)
   then requests from the subscription handed over afterwards, cancels it, or ignores it, and still
@@ -631,6 +636,11 @@ that leaves out is under "Not probed".
   whether reduce then requests from the subscription handed over afterwards, cancels it, or ignores
   it, and still takes an element and an end from the upstream:
   `reduce_completion_before_subscription` and a holdout probe.
+- What reduce does with a limited request its subscriber makes (two, where the probe above requests
+  an unlimited number) when the upstream sent a normal end before it handed over a subscription:
+  whether the request reaches the subscription handed over afterwards as it was made, as another
+  number, as an unlimited one, or not at all, and whether a value and the end reach the subscriber
+  within it: `reduce_completion_before_subscription_limited`.
 - What reduce does with a failure the upstream sends before it handed over a subscription: whether
   the failure reaches the subscriber then, is held, or is dropped, and whether reduce then requests
   from the subscription handed over afterwards, cancels it, or ignores it, and still takes an
@@ -1106,6 +1116,11 @@ that leaves out is under "Not probed".
   whether tryMin(by:) then requests from the subscription handed over afterwards, cancels it, or
   ignores it, and still takes an element and an end from the upstream:
   `try_min_completion_before_subscription` and a holdout probe.
+- What tryMin(by:) does with a limited request its subscriber makes (two, where the probe above
+  requests an unlimited number) when the upstream sent a normal end before it handed over a
+  subscription: whether the request reaches the subscription handed over afterwards as it was made,
+  as another number, as an unlimited one, or not at all, and whether a value and the end reach the
+  subscriber within it: `try_min_completion_before_subscription_limited`.
 - What tryMin(by:) does with a failure the upstream sends before it handed over a subscription:
   whether the failure reaches the subscriber then, is held, or is dropped, and whether tryMin(by:)
   then requests from the subscription handed over afterwards, cancels it, or ignores it, and still
@@ -1342,6 +1357,11 @@ that leaves out is under "Not probed".
   dropped, and whether contains(where:) then requests from the subscription handed over afterwards,
   cancels it, or ignores it, and still takes an element and an end from the upstream:
   `contains_where_completion_before_subscription` and a holdout probe.
+- What contains(where:) does with a limited request its subscriber makes (two, where the probe above
+  requests an unlimited number) when the upstream sent a normal end before it handed over a
+  subscription: whether the request reaches the subscription handed over afterwards as it was made,
+  as another number, as an unlimited one, or not at all, and whether a value and the end reach the
+  subscriber within it: `contains_where_completion_before_subscription_limited`.
 - What contains(where:) does with a failure the upstream sends before it handed over a subscription:
   whether the failure reaches the subscriber then, is held, or is dropped, and whether
   contains(where:) then requests from the subscription handed over afterwards, cancels it, or
@@ -1908,8 +1928,8 @@ build on Linux confirms the declaration:
 
 ## Probes and holdout
 
-710 public probes, 86 of them compile probes, and 180 holdout probes (20.2% of the 890). The
-section above has 559 Unspecified items, each with its public probe. Every initializer and
+714 public probes, 86 of them compile probes, and 180 holdout probes (20.1% of the 894). The
+section above has 563 Unspecified items, each with its public probe. Every initializer and
 property has a plain case, a boundary, and a use with another API (`<Type>_init_values`,
 `_init_boundary`, `_init_same_as_operator`; `prop_<Type>_<property>`, `_boundary`, and `_from_init`
 or `_subscribed_directly`), every `==` a case of equal publishers, one or two of unequal ones, and
@@ -1960,6 +1980,11 @@ No behavior is observed by the holdout alone.
   completion before the subscription. Inputs that would settle it:
   `<operator>_completion_before_subscription` with `initial: nil`, and with
   `send(completion: .finished)` twice before the subscription is handed over.
+- A limited request after an end that came before the subscription, for the thirteen operators
+  other than `collect(_:)`, `reduce`, `tryMin(by:)`, and `contains(where:)`, and after a failure
+  that came before it for all seventeen. Inputs that would settle it:
+  `<operator>_completion_before_subscription` and `<operator>_failure_before_subscription` with
+  `initial: .max(2)`.
 - For `min()`, `max()`, `max(by:)`, and `tryMax(by:)`: a second `cancel()`, a request after the end,
   an element after the completion, a failure or a thrown error without demand, the demand returned
   for the value, the identity and the descriptions of the subscription and of what is subscribed to
