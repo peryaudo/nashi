@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Nashi <nashi@example.invalid>
 Date: Thu, 26 Nov 2026 12:00:00 -0800
-Subject: [PATCH 05/22] Basic: make targetEnvironment(simulator) true on the
+Subject: [PATCH 05/23] Basic: make targetEnvironment(simulator) true on the
  Nashi target
 
 What Nashi is compared with is the iOS simulator, and source that asks

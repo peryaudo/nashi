@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Nashi <nashi@example.invalid>
 Date: Fri, 27 Nov 2026 18:00:00 -0800
-Subject: [PATCH 21/22] Concurrency: run on Linux's libdispatch for Nashi
+Subject: [PATCH 21/23] Concurrency: run on Linux's libdispatch for Nashi
 
 The Nashi target has Objective-C interop and os(iOS), and its
 libdispatch is the one of Linux. Concurrency takes the first two to

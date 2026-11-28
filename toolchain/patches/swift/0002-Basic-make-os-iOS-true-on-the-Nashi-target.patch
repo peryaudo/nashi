@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Nashi <nashi@example.invalid>
 Date: Wed, 25 Nov 2026 13:43:55 -0800
-Subject: [PATCH 02/22] Basic: make os(iOS) true on the Nashi target
+Subject: [PATCH 02/23] Basic: make os(iOS) true on the Nashi target
 
 Source written for iOS chooses its code with `#if os(iOS)`. On the
 Nashi target that branch must be the one compiled, so the target gets

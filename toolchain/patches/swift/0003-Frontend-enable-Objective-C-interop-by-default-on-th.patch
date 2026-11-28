@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Nashi <nashi@example.invalid>
 Date: Wed, 25 Nov 2026 13:43:55 -0800
-Subject: [PATCH 03/22] Frontend: enable Objective-C interop by default on the
+Subject: [PATCH 03/23] Frontend: enable Objective-C interop by default on the
  Nashi target
 
 Nashi runs an Objective-C runtime on Linux, and iOS source expects

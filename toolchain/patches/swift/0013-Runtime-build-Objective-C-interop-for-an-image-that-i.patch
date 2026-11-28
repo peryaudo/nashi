@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Nashi <nashi@example.invalid>
 Date: Fri, 27 Nov 2026 12:00:00 -0800
-Subject: [PATCH 13/22] Runtime: build Objective-C interop for an image that
+Subject: [PATCH 13/23] Runtime: build Objective-C interop for an image that
  is not Mach-O
 
 The runtime's Objective-C interop is written for Apple's platforms. For
