@@ -198,6 +198,16 @@ final class Frameworks: @unchecked Sendable {
         return try execute([flags.clang, "-target", flags.triple] + flags.clang_flags + (standard.map { ["-std=" + $0] } ?? [])
                        + ["-Wall", "-Werror", "-fsyntax-only", source.path], in: work)
     }
+
+    /// Compiles a C++ source text against the headers, or an Objective-C++ text when
+    /// `objective`, to assembly on the standard output; how the compiler ended.
+    func assembly(_ text: String, name: String, objective: Bool, standard: String) throws -> Ended {
+        let work = try fresh(name)
+        let source = work.appendingPathComponent(objective ? "source.mm" : "source.cpp")
+        try text.write(to: source, atomically: true, encoding: .utf8)
+        return try execute([flags.clang, "-target", flags.triple] + flags.clang_flags + ["-std=" + standard]
+                       + (objective ? ["-fno-objc-arc"] : []) + ["-S", "-o", "-", source.path], in: work)
+    }
 }
 
 nonisolated(unsafe) private var workDirectory: String?
@@ -478,18 +488,42 @@ final class ObjectiveCModuleTests: FrameworkTestCase {
         let integer = try frameworks.checkObjectiveC(strict + declared + "static_assert(__is_same(Sides, unsigned char) && __is_enum(Shade) && __is_same(__underlying_type(Shade), short), \"the types\");\n",
                                                      name: "enum-macros-integer", counted: false, standard: "gnu++17")
         XCTAssertEqual(integer.status, 0, integer.everything)
-        // Outside Objective-C the name is the integer type and the constants are of it: the same
-        // declarations and uses are taken without a word, in C and in C++.
+        // In C the name is the integer type and the constants are of it. In C++ from C++11 on an
+        // enumeration is the enumeration of that name, as in Objective-C++, and an option type is
+        // the integer type: the same declarations and uses are taken without a word.
         for standard in [nil, "gnu++11", "gnu++17"] {
             let mode = standard ?? "c"
             let types = standard == nil
                 ? "_Static_assert(__builtin_types_compatible_p(Shade, short) && __builtin_types_compatible_p(Sides, unsigned char) && __builtin_types_compatible_p(__typeof__(ShadeDark), short), \"the types\");\n"
-                : "static_assert(__is_same(Shade, short) && __is_same(Sides, unsigned char) && __is_same(__underlying_type(__typeof__(ShadeDark)), short), \"the types\");\n"
-            let plain = try frameworks.checkPlain(strict + declared + sized + used + types, name: "enum-macros-plain-\(mode)", standard: standard)
+                : "static_assert(__is_enum(Shade) && __is_same(__underlying_type(Shade), short) && __is_same(__typeof__(ShadeDark), Shade) && __is_same(Shade, enum Shade) && __is_same(Sides, unsigned char), \"the types\");\n"
+            let uses = standard == nil ? used : "Sides joined(void) { Sides both = SidesLeft | SidesRight; return both; }\nSides sides(void) { Sides both = 3; return both; }\nShade shade(void) { return ShadeLight; }\n"
+            let plain = try frameworks.checkPlain(strict + declared + sized + uses + types, name: "enum-macros-plain-\(mode)", standard: standard)
             XCTAssertEqual(plain.status, 0, "\(mode): \(plain.everything)")
             XCTAssertEqual(plain.everything, "", mode)
             let objective = try frameworks.checkPlain("#include <objc/objc-api.h>\n#ifdef __OBJC__\n#error Objective-C\n#endif\n", name: "enum-macros-language-\(mode)", standard: standard)
             XCTAssertEqual(objective.status, 0, "\(mode): \(objective.everything)")
+            if standard != nil {
+                // The name is taken in C++ as well, and an integer is not an enumeration of it.
+                for (kind, line, said) in [("again", "typedef struct { int x; } Shade;\n", "error: typedef redefinition with different types"),
+                                           ("integer", "Shade shade(void) { Shade other = 9; return other; }\n", "error: cannot initialize a variable of type 'Shade' with an rvalue of type 'int'")] {
+                    let refused = try frameworks.checkPlain(strict + declared + line, name: "enum-macros-plain-\(kind)-\(mode)", standard: standard)
+                    XCTAssertEqual(refused.status, 1, "\(mode) \(kind): \(refused.everything)")
+                    XCTAssertTrue(refused.errors.contains(said), "\(mode) \(kind): \(refused.errors)")
+                }
+            }
+        }
+        // One header declares one C++ type: a function that takes an enumeration or an option
+        // type has the same name for the linker in C++ and in Objective-C++, in every standard.
+        let taking = "#include <objc/objc-api.h>\n" + declared + "void paint(Shade shade, Sides sides);\nvoid caller(void) { paint(ShadeDark, SidesLeft); }\n"
+        for (standard, symbol) in [("gnu++98", "_Z5paintsh"), ("gnu++11", "_Z5paint5Shadeh"), ("gnu++17", "_Z5paint5Shadeh")] {
+            for objective in [false, true] {
+                let mode = standard + (objective ? "-objc" : "-plain")
+                let emitted = try frameworks.assembly(taking, name: "enum-macros-symbol-\(mode)", objective: objective, standard: standard)
+                XCTAssertEqual(emitted.status, 0, "\(mode): \(emitted.everything)")
+                XCTAssertEqual(emitted.errors, "", mode)
+                let called = Set(emitted.output.split(whereSeparator: { !($0.isLetter || $0.isNumber || $0 == "_") }).filter { $0.hasPrefix("_Z5paint") }.map(String.init))
+                XCTAssertEqual(called, [symbol], mode)
+            }
         }
         // What the macros stand for in Objective-C is what the compiler refuses outside it.
         for standard in [nil, "gnu++17"] {

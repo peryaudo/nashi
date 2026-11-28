@@ -378,7 +378,7 @@ final class HeaderProvenanceTests: XCTestCase {
         XCTAssertGreaterThan(lines.count, 10000)
         let headers = try sources(below: moduleHeaders)
         let constructs: [(header: String, count: Int, belongs: (String) -> Bool, shared: [String])] = [
-            ("objc/objc-api.h", 6, { $0.hasPrefix("#defineOBJC_EXTERN") || $0.hasPrefix("#defineOBJC_ENUM(") || $0.hasPrefix("#defineOBJC_OPTIONS(") },
+            ("objc/objc-api.h", 8, { $0.hasPrefix("#defineOBJC_EXTERN") || $0.hasPrefix("#defineOBJC_ENUM(") || $0.hasPrefix("#defineOBJC_OPTIONS(") },
              ["#defineOBJC_EXTERNextern\"C\"", "#defineOBJC_EXTERNextern"]),
             ("objc/runtime.h", 7, { !$0.hasPrefix("OBJC_EXPORT") && ($0.contains("objc_AssociationPolicy") || $0.hasPrefix("OBJC_ASSOCIATION_")) },
              ["OBJC_ASSOCIATION_ASSIGN=0,", "OBJC_ASSOCIATION_COPY_NONATOMIC=3,"]),
