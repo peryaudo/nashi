@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/compile_LastWhere_upstream",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "697332ed5f0fa1ab46e5a9ca329e9cb838d2d7d7ece972b861287b1aeb34f113"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/prop_Concatenate_prefix",
+  "records": [
+    {
+      "key": "is the publisher given",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f8b6fe537d2ef03159f10a863239ba8f23d2f3e5c79217e15993f587bd2f4ca"
+}

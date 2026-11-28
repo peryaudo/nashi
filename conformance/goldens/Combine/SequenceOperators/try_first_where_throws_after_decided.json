@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/try_first_where_throws_after_decided",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 1", "upstream got back max 0", "predicate 2", "upstream got back max 0", "predicate 3", "upstream cancel", "value 3", "finished", "upstream got back max 0", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14d89b7eea9cf2c9e6982344e569c9323b0b2ee7c59620f62ce702186776f005"
+}

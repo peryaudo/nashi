@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/drop_first_subscription_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Drop"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b4d4873bbcf76a7fd16b7020770328d4c4e05fc126c6b5d7de17becf2adbc39"
+}

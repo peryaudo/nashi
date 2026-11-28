@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/drop_while_inner_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "DropWhile"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cacd2370726274b9637db95bf470b2eda0ce97bd306406125cf40434cd12a8c"
+}

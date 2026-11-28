@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/prefix_until_output_stored",
+  "records": [
+    {
+      "key": "events before any call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "other is the publisher given",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c0fdca60eb3c29c7c1f619f843d6b26a6345ea49a4f4ba5fb093fe75e6f9b25"
+}

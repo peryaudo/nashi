@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/SequenceOperators/prefix_while_inner_describable",
+  "records": [
+    {
+      "key": "something subscribed to the upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CustomReflectable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CustomPlaygroundDisplayConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Subscription",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf76c4cf1a5d09423088ec15a3339ae9b15bc73f982107731281e465c0891568"
+}

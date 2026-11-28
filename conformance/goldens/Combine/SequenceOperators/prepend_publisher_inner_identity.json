@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/prepend_publisher_inner_identity",
+  "records": [
+    {
+      "key": "something subscribed to the prefix side",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it is the downstream subscriber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Concatenate"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a66bb83cd41892306676827bd9ed77917935a046456f934d9d8daa8f59330ea4"
+}

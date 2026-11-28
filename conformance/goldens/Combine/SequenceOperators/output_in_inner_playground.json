@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/output_in_inner_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Output"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9e542aa294ce8db7d5aaaac21978184de13933f834a09e2d1b7684be7954ac2"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/SequenceOperators/try_last_where_inner_describable",
+  "records": [
+    {
+      "key": "something subscribed to the upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CustomReflectable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CustomPlaygroundDisplayConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Subscription",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8129e16fa22165e6e405b88372d512d0c712aa3f8897a73499fb780d9d7c0e78"
+}

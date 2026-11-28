@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/prop_DropUntilOutput_upstream_boundary",
+  "records": [
+    {
+      "key": "elements of the upstream",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "465965df3f27b7af74f4ebdb443ae81c114d8f8e0ac360bf47e4d51cd0d148e4"
+}

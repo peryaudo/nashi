@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/drop_first_inner_identity",
+  "records": [
+    {
+      "key": "something subscribed to the upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it is the downstream subscriber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Drop"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4d2945f1b7fe51bbd44ab8817600796e747ac2bb577df2ccbc36a1902264a57"
+}

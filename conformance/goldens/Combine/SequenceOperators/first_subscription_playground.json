@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/first_subscription_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "First"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6dcc90d9ebdfe2ef501fc0c83ebb7cc4dadefdb19356506a2b4e941a353cb90b"
+}

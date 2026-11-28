@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/output_at_upstream_failure_other",
+  "records": [
+    {
+      "key": "events up to the failure",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream got back max 1", "upstream got back max 1", "upstream sends failure bang", "failure bang"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream got back max 1", "upstream got back max 1", "upstream sends failure bang", "failure bang", "upstream got back max 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "358f36f3000367ebe5ddd9b58f9a22283836a983086b25e40d2a3542d8f0002f"
+}

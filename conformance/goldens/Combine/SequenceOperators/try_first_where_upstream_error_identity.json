@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/try_first_where_upstream_error_identity",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["is Oops true", "equals what was sent true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ccef8b8478930ba59a930a8d9137816e81a800bd07c964be20334e97483f657"
+}

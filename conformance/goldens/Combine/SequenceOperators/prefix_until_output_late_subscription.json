@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/prefix_until_output_late_subscription",
+  "records": [
+    {
+      "key": "events before the upstream hands over a subscription",
+      "kind": "value",
+      "value": ["other subscribed", "other request max 1", "upstream subscribed"]
+    },
+    {
+      "key": "events after it handed one over",
+      "kind": "value",
+      "value": ["other subscribed", "other request max 1", "upstream subscribed", "subscription", "upstream request unlimited"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["other subscribed", "other request max 1", "upstream subscribed", "subscription", "upstream request unlimited", "value 1", "upstream got back max 0", "value 2", "upstream got back max 0", "value 3", "upstream got back max 0", "value 4", "upstream got back max 0", "value 5", "upstream got back max 0", "upstream sends finished", "other cancel", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a80fb99c044f2864dde66a395988eb14c952c2c339c4d4017b27b845ee3209bf"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/compile_TryPrefixWhile_predicate",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b19cdb61627e58b51edfe312d3458746bb3eb0b8b62053bb04f340922c99ea5"
+}

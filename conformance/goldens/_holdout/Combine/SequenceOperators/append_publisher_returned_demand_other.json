@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/append_publisher_returned_demand_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 1", "value 11", "upstream got back max 1", "value 12", "upstream got back max 1", "value 13", "upstream got back max 1", "value 14", "upstream got back max 1", "value 15", "upstream got back max 1", "upstream sends finished", "suffix subscribed", "suffix request max 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb609f9ec5175ae0bd6b773884ba1da3c3a9c7f68e16fb321554253f5ad80e46"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/TryPrefixWhile_init_values",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 1", "value 1", "upstream got back max 0", "predicate 2", "value 2", "upstream got back max 0", "predicate 3", "upstream cancel", "finished", "upstream got back max 0", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34b11a64e01e056070882a02f9b5623f1da20541e399948a92226f83142df5e1"
+}

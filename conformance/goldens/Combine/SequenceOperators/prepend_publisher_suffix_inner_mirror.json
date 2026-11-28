@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/prepend_publisher_suffix_inner_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c7f2ac5913e22afe138e27e124f42be4f6b006b252d8c07c9ec0d8f86067e9d"
+}

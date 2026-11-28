@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/prefix_releases_on_finish",
+  "records": [
+    {
+      "key": "subscriber alive after subscribing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscriber alive after the completion",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0f772ec1b7e0a5a55ecfc444a48aa4c4e710e0fe69aa927dd730fe648179e6e"
+}

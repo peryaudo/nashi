@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/SequenceOperators/prop_Output_range_of_partial_up_to",
+  "records": [
+    {
+      "key": "lower bound",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "upper bound",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "is empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "425f76ee3af7ae792d58540bee97b043126c6034982d23f6e5025569499f1e5d"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/drop_first_completion_before_subscription",
+  "records": [
+    {
+      "key": "events after the completion without a subscription",
+      "kind": "value",
+      "value": ["subscription", "upstream subscribed", "upstream sends finished", "finished"]
+    },
+    {
+      "key": "events after the subscription was handed over",
+      "kind": "value",
+      "value": ["subscription", "upstream subscribed", "upstream sends finished", "finished", "upstream request unlimited"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "upstream subscribed", "upstream sends finished", "finished", "upstream request unlimited", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba1d3926c97c3fd0952744d00fe00e6d13e6827d333d469fce9dc3f4972c8b97"
+}

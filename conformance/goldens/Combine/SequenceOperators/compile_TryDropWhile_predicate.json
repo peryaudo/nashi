@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/compile_TryDropWhile_predicate",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d520283375f1345368798f5f4cf6f0b19fc92ae0273e94af7cb4073dbc669b20"
+}

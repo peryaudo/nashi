@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/Concatenate_init_boundary",
+  "records": [
+    {
+      "key": "events at the call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "suffix subscribed", "suffix request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bce1d56f2b663c293eab1ff17e31b3cf45fe847cce5d9054acb8a98d22c3d9c"
+}

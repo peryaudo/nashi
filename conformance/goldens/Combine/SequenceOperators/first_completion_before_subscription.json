@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/first_completion_before_subscription",
+  "records": [
+    {
+      "key": "events after the completion without a subscription",
+      "kind": "value",
+      "value": ["upstream subscribed", "upstream sends finished"]
+    },
+    {
+      "key": "events after the subscription was handed over",
+      "kind": "value",
+      "value": ["upstream subscribed", "upstream sends finished", "subscription", "upstream request unlimited"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "upstream sends finished", "subscription", "upstream request unlimited", "upstream cancel", "value 1", "finished", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11bef4c0618d63caf503fd7a65cd8a7a5c1a44cd0ddeb3a9ca3affed37af18d0"
+}

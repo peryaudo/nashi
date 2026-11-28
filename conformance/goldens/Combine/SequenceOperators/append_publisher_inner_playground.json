@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/append_publisher_inner_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Concatenate"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ce578ffb933e9c9b598b9a4c7f131dbdd0eaaf285afb4a3b8472294cde7a284"
+}

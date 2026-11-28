@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/first_where_inner_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["downstream", "result", "initial", "status"]
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6d591944bafc6daf0f2ce129166b9641247d29db1f4c8bb3622707eed44fb50"
+}

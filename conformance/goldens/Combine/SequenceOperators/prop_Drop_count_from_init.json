@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/prop_Drop_count_from_init",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a6230ade91a11586ab239c7555ff0325ae870a31c919d7ba2a775297db16950"
+}

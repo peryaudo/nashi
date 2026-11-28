@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/try_first_where_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the upstream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "TryFirstWhere"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30524528b89f5a81c47294d951685609ee62d606201b7dccde3970622b84ec2c"
+}

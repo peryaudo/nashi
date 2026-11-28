@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/Output_init_boundary",
+  "records": [
+    {
+      "key": "events at the call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c7234747d8df94e8db67575f542bec2e7c9524143dc84d1098c5685895f737a"
+}

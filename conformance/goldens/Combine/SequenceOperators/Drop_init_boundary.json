@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/Drop_init_boundary",
+  "records": [
+    {
+      "key": "events at the call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "upstream subscribed", "upstream request unlimited", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a5359f7f06881d944d16054e93543c20b8b75d2234eec31a7baf46f4fc25281"
+}

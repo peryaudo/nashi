@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/drop_first_inner_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24f2955b3b20255c19065c8461c19b872f39b7a7eceb9c58632da7d11d410013"
+}

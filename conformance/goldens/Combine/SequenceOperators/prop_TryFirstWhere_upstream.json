@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/prop_TryFirstWhere_upstream",
+  "records": [
+    {
+      "key": "is the publisher given",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "125ee251104319f8bc222c82a8dedf680e5df9288f73614d08e3ced727fd7cdc"
+}

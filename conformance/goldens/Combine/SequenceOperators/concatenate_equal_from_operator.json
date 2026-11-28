@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/concatenate_equal_from_operator",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b756efb201e7a2666be9caa66e929e6ce352545b895b7227afc803cbde3697d"
+}

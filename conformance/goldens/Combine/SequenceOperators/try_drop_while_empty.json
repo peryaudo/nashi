@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/try_drop_while_empty",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0eed8b20c7f02e29a7752c63ebcc39bf8120d6b444b974ea1931b7f0e887d1fd"
+}

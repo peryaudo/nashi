@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/SequenceOperators/prefix_until_output_subscription_describable",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CustomStringConvertible",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "CustomReflectable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "CustomPlaygroundDisplayConvertible",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c8909cc1a86358875eafd1bfedbefd75d8fa0bfbfc97951081c96321248269d"
+}

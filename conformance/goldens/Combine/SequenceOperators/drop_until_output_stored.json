@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/drop_until_output_stored",
+  "records": [
+    {
+      "key": "events before any call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "other is the publisher given",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eae305d315602891fac2232a9d6cbe96fbfd0131252dc510739811b872c85ac0"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/compile_Publisher_prepend_elements",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ae5a7f41b5723f5f6385fd7e7e9a7bf508fca97cc047f0f8196fe3048cf013d"
+}

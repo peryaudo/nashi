@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/try_drop_while_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the upstream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "TryDropWhile"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80995719d328e63e6f25dd86c2eefb4bbc0659d2138867e30c66059a8ab54f82"
+}

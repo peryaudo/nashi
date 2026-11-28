@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/drop_while_inner_identity",
+  "records": [
+    {
+      "key": "something subscribed to the upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it is the downstream subscriber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "DropWhile"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a0d38896db1e3ab6b1833c22792b3681c7e95e72f1c4a66460a6bd8c2d96990"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/try_prefix_while_subscription_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "TryPrefixWhile"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8502e2f6034d90df252c871b38fc0e780dc961f1c1a4be9a372bce38f248e476"
+}

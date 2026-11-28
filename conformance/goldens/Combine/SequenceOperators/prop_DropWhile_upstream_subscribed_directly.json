@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/prop_DropWhile_upstream_subscribed_directly",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "value 1", "upstream got back max 0", "value 2", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb8e3f0cf78d6fba4a398c839bb9cfb9d484c03e124b4ca96457d3577e3e00d9"
+}

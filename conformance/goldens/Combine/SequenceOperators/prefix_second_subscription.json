@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/prefix_second_subscription",
+  "records": [
+    {
+      "key": "events after the second subscription",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "second cancel"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "second cancel", "value 1", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1babf1e4bc5f2705a4831ce6454e402bcbdde3af59cdb2bf9b1a1711231bc668"
+}

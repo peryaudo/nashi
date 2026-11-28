@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/drop_until_output_inner_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "DropUntilOutput"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7026719d2bd96133379da8daddcb632488561b09453ad50607cbb04fa011b69"
+}

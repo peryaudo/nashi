@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/append_publisher_failure_without_demand_other",
+  "records": [
+    {
+      "key": "events before any request",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream got back max 0", "upstream got back max 0", "upstream sends failure bang", "failure bang"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream got back max 0", "upstream got back max 0", "upstream sends failure bang", "failure bang"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf2ef8e86d903c556851dc88f7d180b92e0e6f0c9cf09e76934914bd3a3cc211"
+}

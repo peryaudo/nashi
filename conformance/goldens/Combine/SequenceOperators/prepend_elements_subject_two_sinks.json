@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/prepend_elements_subject_two_sinks",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value 8", "value 9", "value 1", "value 2", "value 3", "value 4", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value 8", "value 9", "value 3", "value 4", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca71118ee8ca6c2c9d3cc2a9396ebf8b940dd874659265196d4c03ae4b1ee9f4"
+}

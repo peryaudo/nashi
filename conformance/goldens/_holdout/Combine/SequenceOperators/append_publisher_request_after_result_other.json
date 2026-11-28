@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/append_publisher_request_after_result_other",
+  "records": [
+    {
+      "key": "events up to the end",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "value 11", "upstream got back max 0", "value 12", "upstream got back max 0", "value 13", "upstream got back max 0", "value 14", "upstream got back max 0", "value 15", "upstream got back max 0", "upstream sends finished", "suffix subscribed", "suffix request unlimited"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "value 11", "upstream got back max 0", "value 12", "upstream got back max 0", "value 13", "upstream got back max 0", "value 14", "upstream got back max 0", "value 15", "upstream got back max 0", "upstream sends finished", "suffix subscribed", "suffix request unlimited", "suffix request max 1", "suffix cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebce4106c5dc5f4c1e461ff913a82e3065950f3b5d362646f66a5dff78441ffa"
+}

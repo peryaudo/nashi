@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/first_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the upstream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "First"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e73ab0f3a219091881d7cff8b46f86cef2f22048fdb129e1b9f81084f73eff9"
+}

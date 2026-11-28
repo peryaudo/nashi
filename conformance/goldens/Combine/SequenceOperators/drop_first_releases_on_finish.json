@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/drop_first_releases_on_finish",
+  "records": [
+    {
+      "key": "subscriber alive after subscribing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscriber alive after the completion",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd9a403356eb8d2d3a7a19297d123340a50018c49bcf6f23d2ef8306ab4e3e43"
+}

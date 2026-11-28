@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/prepend_publisher_cancel_before_elements",
+  "records": [
+    {
+      "key": "events up to cancel()",
+      "kind": "value",
+      "value": ["prefix subscribed", "subscription", "prefix request unlimited", "prefix cancel"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["prefix subscribed", "subscription", "prefix request unlimited", "prefix cancel", "upstream has no subscriber", "upstream has no subscriber", "upstream has no subscriber", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5f7f0128888e43d703c229a7bbbe940ae9068490b81471df923a86d63e176a7"
+}

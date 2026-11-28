@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/first_returned_demand_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream cancel", "value 11", "finished", "upstream got back max 0", "upstream got back max 0", "upstream got back max 0", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea8256be10f2fcad24e669d0cf2f96c1b25fde17362278c5da3231c7fcce19f0"
+}

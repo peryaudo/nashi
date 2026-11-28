@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/try_last_where_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the upstream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "TryLastWhere"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51bc9609e1f5cc66bb1cf3fd9ccb0558a63350067690bd913f329e35b65107d9"
+}

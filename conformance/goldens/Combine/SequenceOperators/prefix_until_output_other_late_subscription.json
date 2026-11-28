@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/prefix_until_output_other_late_subscription",
+  "records": [
+    {
+      "key": "events before the second publisher hands over a subscription",
+      "kind": "value",
+      "value": ["other subscribed", "upstream subscribed", "subscription", "upstream request unlimited"]
+    },
+    {
+      "key": "events after it handed one over",
+      "kind": "value",
+      "value": ["other subscribed", "upstream subscribed", "subscription", "upstream request unlimited", "value 1", "upstream got back max 0", "other request max 1"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["other subscribed", "upstream subscribed", "subscription", "upstream request unlimited", "value 1", "upstream got back max 0", "other request max 1", "upstream cancel", "finished", "other got back max 0", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a244c2b226ef95e7659f71be56243a0f74b609b838b156f5e2ccfc457f73ed8"
+}

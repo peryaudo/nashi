@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/prop_TryFirstWhere_predicate_throws",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "threw bang, equal to what the closure threw: true"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["predicate 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da9ba856953f2c032d691cda15be0e5a0ef643c9e5215788a84b43485b9dce0b"
+}

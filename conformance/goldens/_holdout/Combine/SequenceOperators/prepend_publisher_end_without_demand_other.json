@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/prepend_publisher_end_without_demand_other",
+  "records": [
+    {
+      "key": "events before any request",
+      "kind": "value",
+      "value": ["prefix subscribed", "subscription", "prefix got back max 0", "prefix got back max 0", "prefix sends finished", "upstream subscribed", "value 11", "upstream got back max 0", "value 12", "upstream got back max 0", "value 13", "upstream got back max 0", "value 14", "upstream got back max 0", "value 15", "upstream got back max 0", "upstream sends finished", "finished"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["prefix subscribed", "subscription", "prefix got back max 0", "prefix got back max 0", "prefix sends finished", "upstream subscribed", "value 11", "upstream got back max 0", "value 12", "upstream got back max 0", "value 13", "upstream got back max 0", "value 14", "upstream got back max 0", "value 15", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5e1ba07a59006ddca0c8703ef811523120e8adda7c7994c887b5a32b63a0699"
+}

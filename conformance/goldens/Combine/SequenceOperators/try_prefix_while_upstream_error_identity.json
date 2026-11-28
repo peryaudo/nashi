@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/try_prefix_while_upstream_error_identity",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["is Oops true", "equals what was sent true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "465ce88067aba943820efaab47e21259b8f55da457da7554832d6ce303760686"
+}

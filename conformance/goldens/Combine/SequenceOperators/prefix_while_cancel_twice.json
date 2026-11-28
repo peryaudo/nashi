@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/prefix_while_cancel_twice",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 1", "value 1", "upstream got back max 0", "upstream cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2760851b7017eaf7303ee41740e1723b57e89285ee1c2980f2d7e9a311e8499"
+}

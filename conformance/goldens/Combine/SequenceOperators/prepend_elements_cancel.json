@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/prepend_elements_cancel",
+  "records": [
+    {
+      "key": "events up to cancel()",
+      "kind": "value",
+      "value": ["subscription", "value 8", "value 9", "upstream subscribed", "upstream request unlimited", "value 1", "upstream got back max 0", "value 2", "upstream got back max 0", "upstream cancel"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 8", "value 9", "upstream subscribed", "upstream request unlimited", "value 1", "upstream got back max 0", "value 2", "upstream got back max 0", "upstream cancel", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aef5a18ed65bd2102cf96afb0dd436fb2f2dbb31ddf147cd4437ef6a03569759"
+}

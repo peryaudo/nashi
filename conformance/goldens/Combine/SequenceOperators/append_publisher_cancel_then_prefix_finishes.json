@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/append_publisher_cancel_then_prefix_finishes",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "value 1", "upstream got back max 0", "upstream cancel", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85d4724fbbe2a91eec591bd7665f4cbacc0c982b9baf4b317982df83d0ebb3aa"
+}

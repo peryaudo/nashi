@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/Concatenate_init_values",
+  "records": [
+    {
+      "key": "events before the upstream finished",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "value 1", "upstream got back max 0", "value 2", "upstream got back max 0"]
+    },
+    {
+      "key": "events after the upstream finished",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "value 1", "upstream got back max 0", "value 2", "upstream got back max 0", "upstream sends finished", "suffix subscribed", "suffix request unlimited"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "value 1", "upstream got back max 0", "value 2", "upstream got back max 0", "upstream sends finished", "suffix subscribed", "suffix request unlimited", "value 8", "suffix got back max 0", "value 9", "suffix got back max 0", "suffix sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c1732fb5a4c5ca58a351ec547903b0ba088f0884d504c842694b85eca2cb8bd"
+}

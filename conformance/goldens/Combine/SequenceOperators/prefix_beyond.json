@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/prefix_beyond",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "value 1", "upstream got back max 0", "value 2", "upstream got back max 0", "value 3", "upstream got back max 0", "value 4", "upstream got back max 0", "value 5", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7abf2f1d1a3e3541104b2d706c662c54268867fd0ea66a1536ed856bc48c45a9"
+}

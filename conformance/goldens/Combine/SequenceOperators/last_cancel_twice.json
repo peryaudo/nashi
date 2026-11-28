@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/last_cancel_twice",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream got back max 0", "upstream cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ead9a7e8ad2f262271b33896143e372bbfea68398c6f8191314aaae78d248080"
+}

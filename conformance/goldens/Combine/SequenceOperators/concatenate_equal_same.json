@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/concatenate_equal_same",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unequal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8906d24390848e1db47cb9dcfd6976d6ea2819ab9939267692d3471ed6e82efb"
+}

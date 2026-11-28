@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/compile_type_First",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7169b37444f16608d4cccf1b863464d389a0206b6cf93e05f40dadb57c5ebe03"
+}

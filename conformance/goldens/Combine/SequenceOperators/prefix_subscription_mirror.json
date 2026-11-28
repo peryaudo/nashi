@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/prefix_subscription_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5635918a0e99a20d80c739d17aa622ff068e014eda036a06a4813e15074c670b"
+}

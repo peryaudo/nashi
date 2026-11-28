@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/drop_first_second_subscription",
+  "records": [
+    {
+      "key": "events after the second subscription",
+      "kind": "value",
+      "value": ["subscription", "upstream subscribed", "upstream request unlimited", "second cancel"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "upstream subscribed", "upstream request unlimited", "second cancel", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "924b83545712816ebb5b04d2bf297fbf8d05c84c50563a572cbdd45bc3bee393"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/drop_first_failure_without_demand_other",
+  "records": [
+    {
+      "key": "events before any request",
+      "kind": "value",
+      "value": ["subscription", "upstream subscribed", "upstream request max 3", "upstream got back max 0", "upstream got back max 0", "upstream sends failure bang", "failure bang"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "upstream subscribed", "upstream request max 3", "upstream got back max 0", "upstream got back max 0", "upstream sends failure bang", "failure bang"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "777500b7bbe7959700fb44582ebf84459bf8023a6bc7caaf33f5750eadc0fd48"
+}

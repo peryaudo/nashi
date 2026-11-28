@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/prefix_while_releases_on_cancel",
+  "records": [
+    {
+      "key": "subscriber alive after subscribing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscriber alive after cancel()",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58fdf0f61ec9c43ae2f30610874b83394d85d4fe2d1e19b37585bebe88ff71e9"
+}

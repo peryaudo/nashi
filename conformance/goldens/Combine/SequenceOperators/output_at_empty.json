@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/output_at_empty",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcee35819098fdce1df4c3c376c9d0c041149ce87b024c18fa003cd030c318ac"
+}

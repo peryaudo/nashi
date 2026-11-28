@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/prop_Concatenate_suffix_subscribed_directly",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["suffix subscribed", "subscription", "suffix request unlimited", "value 1", "suffix got back max 0", "value 2", "suffix got back max 0", "suffix sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "671fdd215afd94404bf4160e19e45ea18720b4f03505895c1325b9d29dfb3114"
+}

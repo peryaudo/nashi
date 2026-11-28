@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/prop_DropWhile_predicate_from_init",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": ["predicate 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "309e0a018701ae376abc8aa60186935e7fde96c2adbac90c275ac6ae847ab77d"
+}

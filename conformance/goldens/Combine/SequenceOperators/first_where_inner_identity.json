@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/first_where_inner_identity",
+  "records": [
+    {
+      "key": "something subscribed to the upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it is the downstream subscriber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "TryFirst"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae5ebcec1602fb5521fb04be4f4d5f90f93a6d6b4151caf3fc814f5db7a4ef62"
+}

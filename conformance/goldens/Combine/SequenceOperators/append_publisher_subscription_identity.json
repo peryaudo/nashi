@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/append_publisher_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the upstream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Concatenate"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4deea4d98828800a4cf55c6333a962d02997cfda8e67eba2d1e3b7ab11e845d4"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/drop_first_equal_different_upstream",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unequal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e22e33098dc6bebb43632f82093afb11a0a7a8fd62ac29149885bbe1acff8e3"
+}

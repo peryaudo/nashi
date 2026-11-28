@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/last_equal_different_upstream",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unequal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d912745f61cdb87466f8d1e9fd9f5e376481598b5db6e9670784442ccf3dc3f"
+}

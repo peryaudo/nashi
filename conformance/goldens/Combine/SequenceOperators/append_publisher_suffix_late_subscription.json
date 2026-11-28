@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/append_publisher_suffix_late_subscription",
+  "records": [
+    {
+      "key": "events after the prefix side finished",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 2", "upstream sends finished", "suffix subscribed"]
+    },
+    {
+      "key": "events after the suffix side handed over a subscription",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 2", "upstream sends finished", "suffix subscribed", "suffix request max 3"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 2", "upstream sends finished", "suffix subscribed", "suffix request max 3", "value 2", "suffix got back max 0", "suffix sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f50b0d5e203ec533152defa5df15c2d9c4968e5a27ca9028becf334f36accfe2"
+}

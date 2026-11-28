@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/prop_DropUntilOutput_other_subscribed_directly",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["other subscribed", "subscription", "other request unlimited", "value a", "other got back max 0", "other sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8526e7fe8516333e9e56c03505b70b7284edfa068f4bdbfdc635caa45c1cc101"
+}

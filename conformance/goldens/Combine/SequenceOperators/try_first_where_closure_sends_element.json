@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/try_first_where_closure_sends_element",
+  "records": [
+    {
+      "key": "events after the element whose closure sent another",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 1", "closure sends 3", "predicate 3", "upstream cancel", "value 3", "finished", "upstream got back max 0", "closure goes on", "upstream got back max 0"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 1", "closure sends 3", "predicate 3", "upstream cancel", "value 3", "finished", "upstream got back max 0", "closure goes on", "upstream got back max 0", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3121cd4ba1bf85ce39be0af02519d33a1b7a68431611a95e8ac5737b9987d85"
+}

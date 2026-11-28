@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/last_where_inner_identity",
+  "records": [
+    {
+      "key": "something subscribed to the upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "it is the downstream subscriber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "LastWhere"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b0ced8ef9b772679dafa1f9423e28714cb85ad8c1340eab69c6545b4cfd079e"
+}

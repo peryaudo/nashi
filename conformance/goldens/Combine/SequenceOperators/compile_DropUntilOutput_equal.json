@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/compile_DropUntilOutput_equal",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a8b156bfd92c1065ce4a31ff997a855e24ef2a8d205b9954d0c203179339b64"
+}

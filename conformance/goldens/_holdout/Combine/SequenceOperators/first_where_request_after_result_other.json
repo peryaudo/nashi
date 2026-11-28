@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/first_where_request_after_result_other",
+  "records": [
+    {
+      "key": "events up to the end",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 11", "upstream got back max 0", "predicate 12", "upstream got back max 0", "predicate 13", "upstream cancel", "value 13", "finished", "upstream got back max 0", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request unlimited", "predicate 11", "upstream got back max 0", "predicate 12", "upstream got back max 0", "predicate 13", "upstream cancel", "value 13", "finished", "upstream got back max 0", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1de8c0297127c192dd2b4388b150cca5a134012c2435db996fe2cd1ccb5732df"
+}

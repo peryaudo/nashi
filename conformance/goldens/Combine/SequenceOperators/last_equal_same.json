@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/last_equal_same",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unequal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4236817c7650a1a45be5d471f7e9671745a5cdd5bbd10104f326e5841f8b3e47"
+}

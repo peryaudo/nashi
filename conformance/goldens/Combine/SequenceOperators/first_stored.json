@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/first_stored",
+  "records": [
+    {
+      "key": "events before any call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57b08a167f97f14b263d6f611375581fdbd23b3ad6c3b9e2bdcc2836265d8938"
+}

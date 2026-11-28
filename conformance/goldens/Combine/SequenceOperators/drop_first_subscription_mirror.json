@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/drop_first_subscription_mirror",
+  "records": [
+    {
+      "key": "has mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "234dc8ce4ec0c228d6c3b97bda00a275ba456c4a5f6ac90dd469fca267131c1d"
+}

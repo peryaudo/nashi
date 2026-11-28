@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/prop_Drop_count_boundary",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd94a246c0cde054c630b131bba7fb12fff73fca6c3993b90e2e02aa24db6e3f"
+}

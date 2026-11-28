@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/drop_first_more_than_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "upstream subscribed", "upstream request max 4", "upstream got back max 0", "upstream got back max 0", "value 3", "upstream got back max 0", "value 4", "upstream got back max 0", "value 5", "upstream got back max 0", "upstream sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6b4a5f47977a50cae58f1bf419b839f8a007d0dccc70c24a4d527cc2d20e99e"
+}

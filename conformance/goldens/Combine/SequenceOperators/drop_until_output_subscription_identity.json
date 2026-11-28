@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/drop_until_output_subscription_identity",
+  "records": [
+    {
+      "key": "has subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is the subscription of the upstream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "DropUntilOutput"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0475f5e31358484d0ec24841a5879953a335b6d5d284cb14abfae28a0e4d85bd"
+}

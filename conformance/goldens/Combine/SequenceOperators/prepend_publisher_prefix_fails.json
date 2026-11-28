@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/prepend_publisher_prefix_fails",
+  "records": [
+    {
+      "key": "events up to the failure",
+      "kind": "value",
+      "value": ["prefix subscribed", "subscription", "prefix request unlimited", "value 1", "prefix got back max 0", "prefix sends failure boom", "failure boom"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["prefix subscribed", "subscription", "prefix request unlimited", "value 1", "prefix got back max 0", "prefix sends failure boom", "failure boom", "upstream has no subscriber"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb6e4f511004dd5adf9d3b4a62e8c7491370af3eea5b6b304c9425a24bb44d37"
+}

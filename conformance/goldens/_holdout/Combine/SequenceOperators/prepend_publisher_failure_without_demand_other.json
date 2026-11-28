@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/prepend_publisher_failure_without_demand_other",
+  "records": [
+    {
+      "key": "events before any request",
+      "kind": "value",
+      "value": ["prefix subscribed", "subscription", "prefix got back max 0", "prefix got back max 0", "prefix sends finished", "upstream subscribed", "value 11", "upstream got back max 0", "value 12", "upstream got back max 0", "upstream sends failure bang", "failure bang"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["prefix subscribed", "subscription", "prefix got back max 0", "prefix got back max 0", "prefix sends finished", "upstream subscribed", "value 11", "upstream got back max 0", "value 12", "upstream got back max 0", "upstream sends failure bang", "failure bang"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53274efbb7c02445c4b7cb4eba06dc55767574db185e0934551d83e1573d351c"
+}

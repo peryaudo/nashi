@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/last_inner_playground",
+  "records": [
+    {
+      "key": "has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is a string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Last"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e91857b1bce021c132aa665e2e3a9bb800c23154eb3b0ffdfb34e79455f61f4e"
+}

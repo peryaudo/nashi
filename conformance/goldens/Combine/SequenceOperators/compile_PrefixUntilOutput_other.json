@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/compile_PrefixUntilOutput_other",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1acdc0fd1bd67a2a60a89df90f9a43f7355365cedec448787d6fee4d84ae57c4"
+}

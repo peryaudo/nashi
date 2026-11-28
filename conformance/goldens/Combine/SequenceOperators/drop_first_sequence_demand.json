@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/drop_first_sequence_demand",
+  "records": [
+    {
+      "key": "events after subscribing without a request",
+      "kind": "value",
+      "value": ["subscription"]
+    },
+    {
+      "key": "events after a demand of one",
+      "kind": "value",
+      "value": ["subscription", "value 3"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value 3", "value 4", "value 5", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ae6086f31338b68836c62f698a254df6e19b84a09df16e948af76274a6675ce"
+}

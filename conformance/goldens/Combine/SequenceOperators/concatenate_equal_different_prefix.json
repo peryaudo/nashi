@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/concatenate_equal_different_prefix",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unequal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bff2d130a33160a3e49a8d874b3bbab003b6fd300490bc7a99706ca717d836e0"
+}

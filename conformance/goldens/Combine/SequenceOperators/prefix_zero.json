@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/prefix_zero",
+  "records": [
+    {
+      "key": "events after subscribing without a request",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription"]
+    },
+    {
+      "key": "events after a request of one",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 1"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 1", "upstream cancel", "finished", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a82cf0f0f12a020187691121da4df0921951125ee14f32b16ad3eb82816649cb"
+}

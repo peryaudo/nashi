@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/append_publisher_request_during_suffix",
+  "records": [
+    {
+      "key": "events after the prefix side finished",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 1", "value 1", "upstream got back max 0", "upstream sends finished", "suffix subscribed"]
+    },
+    {
+      "key": "events after the request",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 1", "value 1", "upstream got back max 0", "upstream sends finished", "suffix subscribed", "suffix request max 2"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 1", "value 1", "upstream got back max 0", "upstream sends finished", "suffix subscribed", "suffix request max 2", "value 2", "suffix got back max 0", "value 3", "suffix got back max 0", "suffix sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "546f24823849764a2244ea32fa2ba3308295d0535b83b3e3603cc6ca21f69bdd"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/SequenceOperators/prefix_until_output_sequence_demand",
+  "records": [
+    {
+      "key": "events after subscribing without a request",
+      "kind": "value",
+      "value": ["finished"]
+    },
+    {
+      "key": "events after a demand of one",
+      "kind": "value",
+      "value": ["finished"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cd3990af40f7982515c43cb1cd6cb91daefa95208532cb96e9cbafd2ab73809"
+}

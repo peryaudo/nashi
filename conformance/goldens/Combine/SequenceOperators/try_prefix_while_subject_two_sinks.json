@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/SequenceOperators/try_prefix_while_subject_two_sinks",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value 1", "value 2", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["finished"]
+    },
+    {
+      "key": "closure calls with one sink",
+      "kind": "value",
+      "value": ["predicate 1", "predicate 2"]
+    },
+    {
+      "key": "closure calls with two sinks, sorted",
+      "kind": "value",
+      "value": ["predicate 3", "predicate 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eee9677b3eb00b14aaea54dd8ae5d7356448d22538ebe7e07c14984f4ba46a30"
+}

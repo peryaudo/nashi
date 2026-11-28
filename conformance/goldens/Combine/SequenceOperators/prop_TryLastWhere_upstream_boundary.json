@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/prop_TryLastWhere_upstream_boundary",
+  "records": [
+    {
+      "key": "elements of the upstream",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d48518e88d710ecb31edefbccb96943cd0284e02f8bc284253b368895e508fb"
+}

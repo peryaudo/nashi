@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/SequenceOperators/try_first_where_stored",
+  "records": [
+    {
+      "key": "events before any call",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "predicate of 1",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "predicate of 3",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "events after the calls",
+      "kind": "value",
+      "value": ["predicate 1", "predicate 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61cc5dcbf7f25b143f202e701bf6731ef09ba9b79653a67c3a1ef92960ebf18e"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/SequenceOperators/prepend_publisher_value_before_subscription",
+  "records": [
+    {
+      "key": "events after a value without a subscription",
+      "kind": "value",
+      "value": ["prefix subscribed", "subscription", "prefix request unlimited", "upstream has no subscriber"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["prefix subscribed", "subscription", "prefix request unlimited", "upstream has no subscriber", "value 8", "prefix got back max 0", "value 9", "prefix got back max 0", "prefix sends finished", "upstream subscribed", "upstream got back max 0", "upstream got back max 0", "upstream got back max 0", "upstream got back max 0", "upstream sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ad70a16c6bf8acab35a916d5f9c672713db8939d6db0323fa4dab0088ef5c55"
+}

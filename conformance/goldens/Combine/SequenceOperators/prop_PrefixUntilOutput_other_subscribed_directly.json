@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/SequenceOperators/prop_PrefixUntilOutput_other_subscribed_directly",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["other subscribed", "subscription", "other request unlimited", "value a", "other got back max 0", "other sends finished", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28cb8b11b1a2f4b174ed9ae5c33d2c94f499e6b55cdbd304441ea1d42baf9111"
+}
