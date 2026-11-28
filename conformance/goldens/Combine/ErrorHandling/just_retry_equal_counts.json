@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/just_retry_equal_counts",
+  "records": [
+    {
+      "key": "1 and 2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "other element",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "118c847d456dfedebfdb4e12bfafce528698115dac3da1ab755f09d1020a16d2"
+}

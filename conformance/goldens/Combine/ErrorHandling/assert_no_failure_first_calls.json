@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/assert_no_failure_first_calls",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3626c845cfa729da603d394cc8e2ec3c72c934f69f1a805ea983a1b2ad3a0edd"
+}

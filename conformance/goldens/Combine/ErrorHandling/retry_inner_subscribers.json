@@ -1,0 +1,118 @@
+{
+  "probe": "Combine/ErrorHandling/retry_inner_subscribers",
+  "records": [
+    {
+      "key": "to first attempt exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "to first attempt is Subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "to first attempt is Cancellable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "to first attempt is CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "to first attempt text",
+      "kind": "value",
+      "value": "Retry"
+    },
+    {
+      "key": "to first attempt has custom mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "to first attempt mirror labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "to first attempt mirror displayStyle",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "to first attempt has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "to first attempt playground text",
+      "kind": "value",
+      "value": "Retry"
+    },
+    {
+      "key": "to second attempt exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "to second attempt is Subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "to second attempt is Cancellable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "to second attempt is CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "to second attempt text",
+      "kind": "value",
+      "value": "Retry"
+    },
+    {
+      "key": "to second attempt has custom mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "to second attempt mirror labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "to second attempt mirror displayStyle",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "to second attempt has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "to second attempt playground text",
+      "kind": "value",
+      "value": "Retry"
+    },
+    {
+      "key": "same identifier",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first one is the subscription",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1aed83b9aaa77fad6430a52a85949fe7274f17ec86e4dd7ca9c8cfd87292eaa1"
+}

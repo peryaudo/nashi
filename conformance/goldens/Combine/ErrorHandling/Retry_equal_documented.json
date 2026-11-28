@@ -1,0 +1,73 @@
+{
+  "probe": "Combine/ErrorHandling/Retry_equal_documented",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1 and 2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0 and 1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "3 and Int.max",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "other upstream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nil and nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil and 0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "not same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "not 1 and 2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "not nil and 0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "just same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "just 1 and 2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "just other upstream",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "217929a31af1e1b989cc688dc958840f1cdd4047cf184ac5788124d9d76df871"
+}

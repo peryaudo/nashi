@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/ErrorHandling/just_retry_publisher_overload",
+  "records": [
+    {
+      "key": "upstream is Just(7)",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "retries",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value 7", "sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54b5f82a94c58bc0452bc72479095663578429cfda0275254b38e1627c8cd2ae"
+}

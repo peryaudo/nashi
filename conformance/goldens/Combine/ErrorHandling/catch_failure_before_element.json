@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/catch_failure_before_element",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests max 1", "up#1 request max 1", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1 sends failure a", "handler a", "new#1 subscribed", "new#1 handed over", "new#1 request max 1", "new#1 handover returned", "new#1 subscribe returned", "up#1 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e865ceb06056e4fdd5ad7a1792baada30320ac28945c519c2aa6e4078dd4c8fa"
+}

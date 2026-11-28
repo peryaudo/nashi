@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/compile_Publisher_catch_on_just",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f5c46921c19ec9124a0aedeb9ec7a2002f572feccbf8cec503fcef792c18e3f"
+}

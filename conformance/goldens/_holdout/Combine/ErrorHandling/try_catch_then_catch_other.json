@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/try_catch_then_catch_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value 1", "second handler Other.y", "sink value 8", "sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e6f2e4232d595033f19d12eb80f463f3ab86ecde0e724712c87661487fd31e9"
+}

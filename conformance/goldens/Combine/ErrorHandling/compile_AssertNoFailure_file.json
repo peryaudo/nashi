@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/compile_AssertNoFailure_file",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f604efabbfb6df38a3c4b002a5f48fb1f38d9512b41e5cc95e20a9134a70a9bf"
+}

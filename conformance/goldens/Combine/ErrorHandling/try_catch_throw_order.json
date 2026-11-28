@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/try_catch_throw_order",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests max 2", "up#1 request max 2", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1 sends 1", "subscriber value 1", "up#1 got back max 0", "up#1 sends failure a", "handler a", "handler throws c", "subscriber failure c", "up#1 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "840ff90d6dded2792e26c4e63d401c1cbd56bd51ad5df2e0b22ecc69a898f8a6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/assert_no_failure_cancel",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests max 2", "up#1 request max 2", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1 sends 1", "subscriber value 1", "up#1 got back max 0", "subscriber cancels", "up#1 cancel", "subscriber cancel returned", "subscriber cancels", "up#1 cancel", "subscriber cancel returned", "subscriber requests max 1", "up#1 request max 1", "subscriber request returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b0b465b7dda41987e28205986f42e3048318927ed9c59aadb3360c880ccf701"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/retry_try_map_limited",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber requests max 3", "subscriber value 1", "subscriber value 2", "subscriber value 1", "subscriber request returned", "subscriber attached"]
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d7a03c28577dfeb14b10289af74b7b5d717bea4d8a5bad32d3e9d018b7ec5a5"
+}

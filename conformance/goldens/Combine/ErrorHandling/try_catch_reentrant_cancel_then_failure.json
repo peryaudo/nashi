@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/try_catch_reentrant_cancel_then_failure",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests unlimited", "up#1 request unlimited", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1 sends 1", "subscriber value 1", "up#1 got back max 0", "up#1 sends 2", "subscriber value 2", "subscriber cancels", "up#1 cancel", "subscriber cancel returned", "up#1 got back max 0", "up#1 sends failure a", "up#1 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0a87e207f4867016ea9f457a44e526372d33f2535ae359b4408a93aa4ca8468"
+}

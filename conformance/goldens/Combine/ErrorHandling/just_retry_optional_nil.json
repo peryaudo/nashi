@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/just_retry_optional_nil",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "first is nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "590f10e9daf0fb8038adc5a4328ea350b6e54755359d472b291f182ac56f3191"
+}

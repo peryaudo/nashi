@@ -1,0 +1,63 @@
+{
+  "probe": "Combine/ErrorHandling/assert_no_failure_subscription_description",
+  "records": [
+    {
+      "key": "is the upstream's subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscription exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscription is Subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscription is Cancellable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscription is CustomStringConvertible",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subscription text",
+      "kind": "value",
+      "value": "<none>"
+    },
+    {
+      "key": "subscription has custom mirror",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subscription mirror labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "subscription mirror displayStyle",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "subscription has playground description",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subscription playground text",
+      "kind": "value",
+      "value": "<none>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fb0be5e66952678c5e08526824177942d56b3b4d7609afa89a1fb842837042f"
+}

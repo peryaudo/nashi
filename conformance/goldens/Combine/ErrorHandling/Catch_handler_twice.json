@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/ErrorHandling/Catch_handler_twice",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["new1", "new2"]
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["handler a", "handler b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8690c7bad323897cd4cc7552df87ee581fcf79574a70505e2069136f53b3d906"
+}

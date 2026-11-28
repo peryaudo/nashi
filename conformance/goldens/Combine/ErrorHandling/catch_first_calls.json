@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/catch_first_calls",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ef5a5ced8b336b9334396a6fa3b8ded6abe2914effd2d483bb9812118da1108"
+}

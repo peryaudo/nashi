@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/catch_replacement_sequence_partial_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests max 3", "up#1 request max 3", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1 sends 1", "subscriber value 1", "up#1 got back max 0", "up#1 sends failure a", "handler a", "subscriber value 21", "subscriber value 22", "up#1 end returned", "-- after the failure", "subscriber requests max 1", "subscriber value 23", "subscriber finished", "subscriber request returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e91426485c2fbe6b85cd427a39b031b892f9fed4a2a036b566483966eb6bace5"
+}

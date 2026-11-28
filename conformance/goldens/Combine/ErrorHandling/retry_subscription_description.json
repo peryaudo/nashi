@@ -1,0 +1,158 @@
+{
+  "probe": "Combine/ErrorHandling/retry_subscription_description",
+  "records": [
+    {
+      "key": "first attempt exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first attempt is Subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first attempt is Cancellable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first attempt is CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first attempt text",
+      "kind": "value",
+      "value": "Retry"
+    },
+    {
+      "key": "first attempt has custom mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first attempt mirror labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "first attempt mirror displayStyle",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "first attempt has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first attempt playground text",
+      "kind": "value",
+      "value": "Retry"
+    },
+    {
+      "key": "second attempt exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second attempt is Subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second attempt is Cancellable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second attempt is CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second attempt text",
+      "kind": "value",
+      "value": "Retry"
+    },
+    {
+      "key": "second attempt has custom mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second attempt mirror labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "second attempt mirror displayStyle",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "second attempt has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second attempt playground text",
+      "kind": "value",
+      "value": "Retry"
+    },
+    {
+      "key": "after the end exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after the end is Subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after the end is Cancellable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after the end is CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after the end text",
+      "kind": "value",
+      "value": "Retry"
+    },
+    {
+      "key": "after the end has custom mirror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after the end mirror labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "after the end mirror displayStyle",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "after the end has playground description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after the end playground text",
+      "kind": "value",
+      "value": "Retry"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c00bee9554b38dec75bee9d71781352f46935251c50b84dce277079bd6f87fb"
+}

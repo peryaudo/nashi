@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/try_catch_replacement_failure",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests unlimited", "up#1 request unlimited", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1 sends failure a", "handler a", "new#1 subscribed", "new#1 handed over", "new#1 request unlimited", "new#1 handover returned", "new#1 subscribe returned", "up#1 end returned", "new#1 sends failure Other.y", "subscriber failure Other.y", "new#1 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4bfea8a2cc751d699574f6a0f0236662db251751d642a8228c23a31a20e8aec2"
+}

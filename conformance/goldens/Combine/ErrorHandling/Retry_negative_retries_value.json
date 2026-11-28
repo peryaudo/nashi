@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/ErrorHandling/Retry_negative_retries_value",
+  "records": [
+    {
+      "key": "operator",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "initializer",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "subscriptions",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1a08aa8a83ab877f5d9113252d75e21b188b9639d4db3ffc7843da267571c9c"
+}

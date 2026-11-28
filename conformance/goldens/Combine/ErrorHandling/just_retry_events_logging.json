@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/just_retry_events_logging",
+  "records": [
+    {
+      "key": "retried",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber attached", "-- attached", "subscriber requests max 1", "subscriber value 7", "subscriber finished", "subscriber request returned"]
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": ["subscriber gets subscription", "subscriber attached", "-- attached", "subscriber requests max 1", "subscriber value 7", "subscriber finished", "subscriber request returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d26d00d28d7f0eea2c39f7fde4e6a73258247a9394903018b2ce7010a6ef205c"
+}

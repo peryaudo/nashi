@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/catch_upstream_failure_before_subscription",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 subscribe returned", "subscriber attached"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 subscribe returned", "subscriber attached", "up#1 sends failure a", "up#1 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17c95ddba534377d4e0fb9584fe9d5a76e209df3cbb28e2ee78a711096df8a59"
+}

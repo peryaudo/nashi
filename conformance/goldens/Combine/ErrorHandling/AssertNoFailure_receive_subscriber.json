@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/AssertNoFailure_receive_subscriber",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests max 1", "up#1 request max 1", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "up#1 sends 1", "subscriber value 1", "up#1 got back max 0", "up#1 sends finished", "subscriber finished", "up#1 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14d2765281004dfd55e9a4f33e6f71e68062fd61fd701415a0f4a8b12c8f0144"
+}

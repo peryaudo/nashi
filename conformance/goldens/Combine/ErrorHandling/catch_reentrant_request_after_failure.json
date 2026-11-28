@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/catch_reentrant_request_after_failure",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests max 1", "up#1 request max 1", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1 sends failure a", "handler a", "new#1 subscribed", "new#1 handed over", "new#1 request max 1", "new#1 handover returned", "new#1 subscribe returned", "up#1 end returned", "new#1 sends 21", "subscriber value 21", "subscriber requests max 1", "new#1 request max 1", "subscriber request returned", "new#1 got back max 0", "new#1 sends 22", "subscriber value 22", "subscriber requests max 1", "new#1 request max 1", "subscriber request returned", "new#1 got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83051842a69f7abdfc23be1f49c7f1bbeefb7331644a5bd3f5f7c4ce439bffb7"
+}

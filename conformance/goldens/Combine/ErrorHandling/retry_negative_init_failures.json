@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/retry_negative_init_failures",
+  "records": [
+    {
+      "key": "subscriptions",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests unlimited", "up#1 request unlimited", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1 sends failure a", "up#2 subscribed", "up#2 handed over", "up#2 request unlimited", "up#2 handover returned", "up#2 subscribe returned", "up#1 end returned", "up#2 sends failure b", "up#3 subscribed", "up#3 handed over", "up#3 request unlimited", "up#3 handover returned", "up#3 subscribe returned", "up#2 end returned", "up#3 sends failure c", "up#4 subscribed", "up#4 handed over", "up#4 request unlimited", "up#4 handover returned", "up#4 subscribe returned", "up#3 end returned", "up#4 sends failure a", "up#5 subscribed", "up#5 handed over", "up#5 request unlimited", "up#5 handover returned", "up#5 subscribe returned", "up#4 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "997467e859d1f947f1cfdc0b07aae1eb7a0c0083617b0a67ab10fb541b2cfcb4"
+}

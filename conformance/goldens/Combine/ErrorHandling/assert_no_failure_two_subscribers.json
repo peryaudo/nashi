@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/ErrorHandling/assert_no_failure_two_subscribers",
+  "records": [
+    {
+      "key": "upstream",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "up#1 request unlimited", "up#1 handover returned", "up#1 subscribe returned", "up#2 subscribed", "up#2 handed over", "up#2 request unlimited", "up#2 handover returned", "up#2 subscribe returned", "up#1 sends 1", "up#1 got back max 0", "up#2 sends 2", "up#2 got back max 0", "up#1 sends finished", "up#1 end returned", "up#2 sends 3", "up#2 got back max 0"]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["first gets subscription", "first requests unlimited", "first request returned", "first attached", "first value 1", "first finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["second gets subscription", "second requests unlimited", "second request returned", "second attached", "second value 2", "second value 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9452d8ab467a5d6100f13f0ae83aab49d4dbfdc207b1dba0d5cc0f47c482c6b5"
+}

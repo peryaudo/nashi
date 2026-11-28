@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/retry_over_try_catch_throwing",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["handler a", "handler a", "handler a", "sink failure b"]
+    },
+    {
+      "key": "subscriptions",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c54cf623ec2fb0a750eff2153c8b66eac9d70db721cbdbbbf8e11b2babc9157"
+}

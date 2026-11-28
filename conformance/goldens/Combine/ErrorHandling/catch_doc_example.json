@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/catch_doc_example",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink value -1", "sink finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5882f32ae9bb7aaa14b077b200d30975981842d10d8c450c6119de76c59562d3"
+}

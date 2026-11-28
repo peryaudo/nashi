@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/retry_nil_five_failures",
+  "records": [
+    {
+      "key": "subscriptions",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests unlimited", "up#1 request unlimited", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1 sends failure a", "up#2 subscribed", "up#2 handed over", "up#2 request unlimited", "up#2 handover returned", "up#2 subscribe returned", "up#1 end returned", "-- after failure 1", "up#2 sends failure b", "up#3 subscribed", "up#3 handed over", "up#3 request unlimited", "up#3 handover returned", "up#3 subscribe returned", "up#2 end returned", "-- after failure 2", "up#3 sends failure c", "up#4 subscribed", "up#4 handed over", "up#4 request unlimited", "up#4 handover returned", "up#4 subscribe returned", "up#3 end returned", "-- after failure 3", "up#4 sends failure a", "up#5 subscribed", "up#5 handed over", "up#5 request unlimited", "up#5 handover returned", "up#5 subscribe returned", "up#4 end returned", "-- after failure 4", "up#5 sends failure b", "up#6 subscribed", "up#6 handed over", "up#6 request unlimited", "up#6 handover returned", "up#6 subscribe returned", "up#5 end returned", "-- after failure 5", "up#6 sends 501", "subscriber value 501", "up#6 got back max 0", "up#6 sends finished", "subscriber finished", "up#6 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "133a64d4699f8ff885d09b26ea7cd2fc414f6a3ab3bf5cad3ae9f874b33aeeb0"
+}

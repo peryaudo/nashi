@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/retry_second_handover",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1.2 handed over", "up#1.2 cancel", "up#1.2 handover returned", "-- after the second handover", "subscriber requests max 1", "up#1 request max 1", "subscriber request returned", "up#1 sends 1", "subscriber value 1", "up#1 got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e2ffa0ac2e67fa6827f35d1e6264dc11b0cbd2ca8ef6105a8205b87631e8625"
+}

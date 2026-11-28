@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/ErrorHandling/retry_count_2_other",
+  "records": [
+    {
+      "key": "subscriptions",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests max 1", "up#1 request max 1", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1 sends failure b", "up#2 subscribed", "up#2 handed over", "up#2 request max 1", "up#2 handover returned", "up#2 subscribe returned", "up#1 end returned", "up#2 sends failure a", "up#3 subscribed", "up#3 handed over", "up#3 request max 1", "up#3 handover returned", "up#3 subscribe returned", "up#2 end returned", "up#3 sends failure c", "subscriber failure c", "up#3 end returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48fc9bec93b54ad664821d54f620a8cd4f961938a2461938dae0e3568d20b2b5"
+}

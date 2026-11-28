@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/ErrorHandling/try_catch_release_after_cancel",
+  "records": [
+    {
+      "key": "alive after attach",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alive at the end",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests unlimited", "up#1 request unlimited", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1 cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5763612eac8ae3ec39856aa30fc759e3360adb377eaace2e72c94077d9dd1a87"
+}

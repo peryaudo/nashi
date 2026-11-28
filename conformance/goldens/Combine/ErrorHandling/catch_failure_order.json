@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/ErrorHandling/catch_failure_order",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up#1 subscribed", "up#1 handed over", "subscriber gets subscription", "subscriber requests max 3", "up#1 request max 3", "subscriber request returned", "up#1 handover returned", "up#1 subscribe returned", "subscriber attached", "up#1 sends 1", "subscriber value 1", "up#1 got back max 0", "up#1 sends failure b", "handler b", "new#1 subscribed", "new#1 subscribe returned", "up#1 end returned", "-- before the replacement hands over"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "249c2b0f4b5d1c2af53414067661a545060a8df8a1aa4be1ecf9a7a68fb9d90d"
+}
