@@ -17,7 +17,7 @@ the implementation uses. Every body of this area under `Sources/Combine/` is imp
 Open since the regeneration of cycle 41 (RULEBOOK R64): the one public probe that ended the
 oracle host's process is recorded under "Ended the process" with its precondition, and the
 items B1 to B12 at the end of "Unspecified" ask the oracle for the cases around it. Those
-items have no golden yet and name no probe; nothing else of the memo changed.
+items name their public probes but have no golden yet; nothing else of the memo changed.
 
 ## Sources
 
@@ -754,7 +754,7 @@ The operator overloads of `Result.Publisher`. Probe names start with `result_op_
 `output(in:)` of `Optional.Publisher` around the case under "Ended the process". The page of
 the overload ([Opt], `output(in:)`) gives the signature alone: any `RangeExpression` over `Int`,
 and the result type `Optional<Wrapped>.Publisher`. It states no precondition and no behavior. The
-items B1 to B12 are open, and each needs a public probe of its own (RULEBOOK R59, R64). Each
+items B1 to B12 are open, and each has a public probe of its own (RULEBOOK R59, R64). Each
 makes the call with the result annotated as `Optional<Int>.Publisher`, records one value right
 after the call returns (so that a golden shows the call survived), and goes no further than the
 item says. Where an item subscribes, the subscriber logs every call it receives. A probe whose
@@ -764,41 +764,52 @@ and the precondition there is stated again as that section says.
 One step short of the recorded case (the same receiver and the same range, `Optional<Int>`
 with a value and a `PartialRangeFrom<Int>` that starts at zero):
 - B1. Whether the call alone returns: the call is made, nothing subscribes, and the probe records
-  that it returned and whether the `output` of the publisher returned is the value or `nil`.
+  that it returned and whether the `output` of the publisher returned is the value or `nil`:
+  `optional_op_output_in_from_zero_call_only`.
 - B2. Whether subscribing without demand survives: a subscriber that requests nothing in
-  `receive(subscription:)`; the log of what it received.
+  `receive(subscription:)`; the log of what it received:
+  `optional_op_output_in_from_zero_no_demand`.
 - B3. Whether a request of one survives, where the recorded case requested without limit: the
-  subscriber requests `.max(1)` in `receive(subscription:)`; the log of what it received.
+  subscriber requests `.max(1)` in `receive(subscription:)`; the log of what it received:
+  `optional_op_output_in_from_zero_request_one`.
 
 The nearest other inputs, each with a receiver that holds a value and a subscriber that
 requests without limit unless the item says otherwise; the record is the `output` of the
 publisher returned and the log of the subscriber:
 - B4. A range without an upper bound that does not hold zero: a `PartialRangeFrom<Int>` that
-  starts at one. It separates "no upper bound" from "no upper bound and position zero".
+  starts at one. It separates "no upper bound" from "no upper bound and position zero":
+  `optional_op_output_in_from_one` and a holdout probe.
 - B5. A half-open range from zero whose upper bound is the greatest `Int`. Taken relative to
   zero up to the greatest `Int` it is the same range as the recorded one, but its type has an
-  upper bound: it separates the type of the range from the bounds it resolves to.
-- B6. A half-open range from zero whose upper bound is the greatest `Int` less one, and
+  upper bound: it separates the type of the range from the bounds it resolves to:
+  `optional_op_output_in_zero_up_to_int_max`.
+- B6. A half-open range from zero whose upper bound is the greatest `Int` less one
+  (`optional_op_output_in_zero_up_to_int_max_less_one`), and
 - B7. a closed range from zero whose upper bound is the greatest `Int` less one (which ends, as
   a half-open range, at the greatest `Int`): where B5 ends the process, these two show whether
   the bound that matters is the greatest `Int` itself and whether it is the bound as written or
-  as resolved.
+  as resolved: `optional_op_output_in_zero_through_int_max_less_one`.
 - B8. A half-open range from one whose upper bound is the greatest `Int`: the bounds of B5
-  without position zero.
+  without position zero: `optional_op_output_in_one_up_to_int_max` and a holdout probe.
 - B9. A range with an upper bound only that holds zero, in both forms: through zero
   (`PartialRangeThrough<Int>`) and up to one (`PartialRangeUpTo<Int>`). Both resolve to the
   range the probes of the plain case already use; what is open is whether a range without a
-  lower bound is taken as that one.
-- B10. A closed range of zero alone.
+  lower bound is taken as that one: `optional_op_output_in_through_zero` and
+  `optional_op_output_in_up_to_one`.
+- B10. A closed range of zero alone: `optional_op_output_in_zero_through_zero` and a holdout
+  probe.
 - B11. A range without an upper bound that starts at zero, held in a value of a generic
   function's parameter type (`func f<R: RangeExpression>(_ r: R) -> Optional<Int>.Publisher
   where R.Bound == Int`), called without a subscriber as in B1: whether the answer of B1 depends
-  on the range's type being known where the call is written.
+  on the range's type being known where the call is written:
+  `optional_op_output_in_from_zero_generic`.
 
 Another receiver, the same range:
 - B12. An `Optional<Int>.Publisher` made from `nil`, with the `PartialRangeFrom<Int>` that
   starts at zero: first the call alone as in B1, and, in a second probe, with a subscriber that
-  requests without limit. It shows whether the precondition needs the receiver to hold a value.
+  requests without limit. It shows whether the precondition needs the receiver to hold a value:
+  `optional_op_output_in_nil_from_zero_call_only` and
+  `optional_op_output_in_nil_from_zero_subscribed`.
 
 A documented statement the probes also test, because the simulator decides where the two
 differ (RULEBOOK R2): [Seq] says the publisher finishes with the request after the last
@@ -1015,7 +1026,7 @@ R62).
 
 ## Probes
 
-788 probes: 630 public and 158 holdout (20.1%).
+805 probes: 644 public and 161 holdout (20.0%).
 
 - 135 compile probes, `compile_*`, all public, since `api-docs` names them under
   `compileProbe` (PROMPT.md §7.5 item 2). Each binds the member to a closure or function value
@@ -1026,7 +1037,7 @@ R62).
   its own, and the overloads that differ only in a constraint are told apart by the receiver
   (a set or a string for `Collection`, an array for `RandomAccessCollection`, a failure type
   other than `Never`).
-- 495 public behavior probes. 404 of them settle the Unspecified items
+- 509 public behavior probes. 418 of them settle the Unspecified items
   above; their header starts with "Unspecified in the documentation". Every operator overload
   has three: the plain case, a boundary (an empty sequence, `nil`, a failure, a closure that
   throws, a count of zero, a predicate nothing satisfies), and one that uses it with the
@@ -1037,13 +1048,13 @@ R62).
   uses it with another API (`sink`, `assign(to:on:)`, `PassthroughSubject`,
   `eraseToAnyPublisher()`, `Subscriptions.empty`, `JSONEncoder`, a hand-written subscriber or
   sequence).
-- 158 holdout probes. Every one is a sibling of one public probe: the same statements
+- 161 holdout probes. Every one is a sibling of one public probe: the same statements
   with other inputs of the same kind (elements of another type, another number of elements,
   another demand), chosen so that the same branch is taken (a predicate that holds in the
   public probe holds in its sibling, a tie is a tie, a failure a failure), the same record
   keys, and a header that names that public probe. No public probe is named by two holdout
   probes. No behavior is observed by the holdout alone: the holdout has a sibling for
-  127 of the 404 public probes that settle an Unspecified
+  130 of the 418 public probes that settle an Unspecified
   item, as the lists above say item by item (for an operator overload it is the sibling of its
   `_values` probe), and for 31 other public probes.
 - Types a probe needs (a logging subscriber, a subscriber that does not own its subscription,
