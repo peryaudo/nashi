@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Buffering/encode_types_other",
+  "records": [
+    {
+      "key": "Int types",
+      "kind": "value",
+      "value": ["Int"]
+    },
+    {
+      "key": "Int values",
+      "kind": "value",
+      "value": ["<3>"]
+    },
+    {
+      "key": "Int? types",
+      "kind": "value",
+      "value": ["Optional<Int>", "Optional<Int>"]
+    },
+    {
+      "key": "Int? values",
+      "kind": "value",
+      "value": ["<nil>", "<Optional(5)>"]
+    },
+    {
+      "key": "[Int] types",
+      "kind": "value",
+      "value": ["Array<Int>", "Array<Int>"]
+    },
+    {
+      "key": "[Int] values",
+      "kind": "value",
+      "value": ["<[]>", "<[4]>"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4460ec7121f131e2c9f66466e56f94380d53cf8a38f9b09e57a8279d40e9314"
+}

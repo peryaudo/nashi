@@ -1,0 +1,48 @@
+{
+  "probe": "Combine/Buffering/decode_cancel_other",
+  "records": [
+    {
+      "key": "link cancels after the first cancel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "link cancels after the second cancel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "down.subscription inner", "down.request unlimited", "link.request unlimited", "up.handed link", "down.cancel", "link.cancel", "down.cancelled", "down.cancel", "down.cancelled", "up.send 5", "up.got max(0)", "up.finished", "up.completed", "down.request max(1)", "down.requested"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["unlimited"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "decoder calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fdb28a2a57024812b42211ffd9ecdcc6688d8ef44eaba8dee8859dd7498b98e"
+}

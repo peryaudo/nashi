@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/compile_k2_decode_output",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6205af3602766767770e45a726bf538ba08d6d2c0509e04a20e306480220daf9"
+}

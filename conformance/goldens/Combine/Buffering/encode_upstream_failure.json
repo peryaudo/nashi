@@ -1,0 +1,68 @@
+{
+  "probe": "Combine/Buffering/encode_upstream_failure",
+  "records": [
+    {
+      "key": "with demand log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "down.subscription inner", "down.request unlimited", "link.request unlimited", "up.handed link", "up.failure first", "down.failure first", "up.completed"]
+    },
+    {
+      "key": "with demand values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "with demand completions",
+      "kind": "value",
+      "value": ["failure first"]
+    },
+    {
+      "key": "with demand link requests",
+      "kind": "value",
+      "value": ["unlimited"]
+    },
+    {
+      "key": "with demand link cancels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "with demand encoder calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "without demand log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "down.subscription inner", "up.handed link", "up.failure first", "down.failure first", "up.completed"]
+    },
+    {
+      "key": "without demand values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "without demand completions",
+      "kind": "value",
+      "value": ["failure first"]
+    },
+    {
+      "key": "without demand link requests",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "without demand link cancels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "without demand encoder calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7732aef4c2d27cb7e909bfa2a8066769213226b6eed5ba08d4de5f907d08e44"
+}

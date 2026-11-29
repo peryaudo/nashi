@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Buffering/buffer_cancel_before_link_by_request",
+  "records": [
+    {
+      "key": "log after the cancel",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "down.no subscription to cancel"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "down.no subscription to cancel", "up.hand link", "link.request unlimited", "down.subscription inner", "up.handed link"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["unlimited"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba6e942ac003d2da013424ee514f78c2f69f98e19d7fd6458e5a9f38bfb7317e"
+}

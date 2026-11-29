@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Buffering/buffer_custom_error_moment_keep_full",
+  "records": [
+    {
+      "key": "log before the third",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request max(2)", "down.subscription inner", "up.handed link", "up.send 7", "up.got max(0)", "up.send 8", "up.got max(0)"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request max(2)", "down.subscription inner", "up.handed link", "up.send 7", "up.got max(0)", "up.send 8", "up.got max(0)", "up.send 9", "closure", "link.cancel", "up.got max(0)"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["max(2)"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5307268ee23b73ef69b91aa5425cd3baa07872af1197d161cdec895a0bed4cc"
+}

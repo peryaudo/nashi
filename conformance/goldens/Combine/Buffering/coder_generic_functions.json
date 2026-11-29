@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Buffering/coder_generic_functions",
+  "records": [
+    {
+      "key": "encoded",
+      "kind": "value",
+      "value": "<7>"
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "138ea85b55a8eccb23263ce6bcd1e6b80d1a63556aa4ef2f1492daf69b46b64b"
+}

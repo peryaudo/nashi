@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/compile_BufferingStrategy_customError",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb62f513ed32896f451f1dbd473072b7d325a324b5447024b64a5a03302e1329"
+}

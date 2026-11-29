@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/compile_k9_existential_decoder",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60e0fb593468807ac0f04e64811895708bccf24712ee253861de489fe5c90fba"
+}

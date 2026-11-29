@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Buffering/buffer_negative_size_subscribe",
+  "records": [
+    {
+      "key": "log before",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9eb6df55f4924633a4ddbf739ec27cb0a8704ffc17a7216d8e8f6cf25b6a2c90"
+}

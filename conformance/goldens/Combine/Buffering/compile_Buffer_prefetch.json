@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/compile_Buffer_prefetch",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4af111165a2063a1595b27f95328a01816b5a0efc3363aecbced66104346c275"
+}

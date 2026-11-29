@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Buffering/decode_types_other",
+  "records": [
+    {
+      "key": "Int types",
+      "kind": "value",
+      "value": ["Int"]
+    },
+    {
+      "key": "Int values",
+      "kind": "value",
+      "value": ["42"]
+    },
+    {
+      "key": "String types",
+      "kind": "value",
+      "value": ["String"]
+    },
+    {
+      "key": "String values",
+      "kind": "value",
+      "value": ["abc"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8f3100f8f93464c6be91758f3a5225ac9faf516a18dd310451c9499c3d55f3b"
+}

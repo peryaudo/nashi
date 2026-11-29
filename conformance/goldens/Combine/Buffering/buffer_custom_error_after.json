@@ -1,0 +1,53 @@
+{
+  "probe": "Combine/Buffering/buffer_custom_error_after",
+  "records": [
+    {
+      "key": "closure calls after the third",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "log after the third",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request unlimited", "down.subscription inner", "up.handed link", "up.send 7", "up.got max(0)", "up.send 8", "up.got max(0)", "up.send 9", "closure", "link.cancel", "up.got max(0)"]
+    },
+    {
+      "key": "closure calls after the fifth",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request unlimited", "down.subscription inner", "up.handed link", "up.send 7", "up.got max(0)", "up.send 8", "up.got max(0)", "up.send 9", "closure", "link.cancel", "up.got max(0)", "up.send 10", "up.got max(0)", "up.send 11", "up.got max(0)", "up.finished", "up.completed"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["unlimited"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e604e501a4b7fd8cae7962f77bc138384bede72bbb102b685700aed4d6e22f2"
+}

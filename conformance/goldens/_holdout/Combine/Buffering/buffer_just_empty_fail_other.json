@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Buffering/buffer_just_empty_fail_other",
+  "records": [
+    {
+      "key": "just",
+      "kind": "value",
+      "value": ["sink.value 42", "sink.finished"]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": ["sink.finished"]
+    },
+    {
+      "key": "fail",
+      "kind": "value",
+      "value": ["sink.failure second"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9a08867c7ed21cf11f778b7604a0550932928944b81c37f6f3bf776b3e9af65"
+}

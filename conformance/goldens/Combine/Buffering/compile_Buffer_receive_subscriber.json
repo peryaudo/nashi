@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/compile_Buffer_receive_subscriber",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7270334152a5fd20ba3eff579cfede07e2c8e4c966152d6bdcb96c93f0f7604"
+}

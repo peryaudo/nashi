@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Buffering/buffer_subject_keep_full",
+  "records": [
+    {
+      "key": "dropNewest values",
+      "kind": "value",
+      "value": ["7", "8"]
+    },
+    {
+      "key": "dropNewest log",
+      "kind": "value",
+      "value": ["down.subscription other", "down.request unlimited", "down.value 7", "down.returns max(0)", "down.value 8", "down.returns max(0)", "down.requested"]
+    },
+    {
+      "key": "dropOldest values",
+      "kind": "value",
+      "value": ["7", "8"]
+    },
+    {
+      "key": "dropOldest log",
+      "kind": "value",
+      "value": ["down.subscription other", "down.request unlimited", "down.value 7", "down.returns max(0)", "down.value 8", "down.returns max(0)", "down.requested"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "404fb1988b770b816e0fa516338308d5b024289a640cb598123221f07d3854d3"
+}

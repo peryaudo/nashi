@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/compile_k5_custom_error_never",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c59f729679e0ab70548f098a670f59224dd77cbfd5b2268f8d4f430e874d4843"
+}

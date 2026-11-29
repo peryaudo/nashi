@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Buffering/encode_send_inside_receive",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["down.subscription other", "down.request unlimited", "enc 7", "down.value <7>", "subject.send 8", "enc 8", "down.value <8>", "subject.send 9", "enc 9", "down.value <9>", "down.returns max(0)", "subject.sent 9", "down.returns max(0)", "subject.sent 8", "down.returns max(0)"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["<7>", "<8>", "<9>"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b948dcddc71fdbeb00078c66584027c36d5529b8746c9f88004f48aed403373"
+}

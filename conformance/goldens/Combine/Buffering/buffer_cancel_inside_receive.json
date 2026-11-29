@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Buffering/buffer_cancel_inside_receive",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request max(3)", "down.subscription inner", "up.handed link", "up.send 7", "up.got max(0)", "up.send 8", "up.got max(0)", "up.send 9", "up.got max(0)", "down.request unlimited", "down.value 7", "down.cancel", "link.cancel", "down.cancelled", "down.returns max(0)", "down.value 8", "down.returns max(0)", "down.value 9", "down.returns max(0)", "link.request max(3)", "down.requested"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["7", "8", "9"]
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["max(3)", "max(3)"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a56c618530a054a67654ccf24487bda8d54dbf39f5f240f76d1639fc38f260ba"
+}

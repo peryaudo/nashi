@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Buffering/encode_request_inside_receive_other",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "down.subscription inner", "down.request max(1)", "link.request max(1)", "up.handed link", "up.send 70", "enc 70", "down.value <70>", "down.request max(1)", "link.request max(1)", "down.requested", "down.returns max(0)", "up.got max(0)", "up.send 71", "enc 71", "down.value <71>", "down.request max(1)", "link.request max(1)", "down.requested", "down.returns max(0)", "up.got max(0)"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["<70>", "<71>"]
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["max(1)", "max(1)", "max(1)"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "encoder calls",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc10ea6f183209e9105a37a71d6acccaf3e0e4cf2a283cc58dd5784ca959bedf"
+}

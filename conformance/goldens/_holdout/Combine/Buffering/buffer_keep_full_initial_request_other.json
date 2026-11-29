@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Buffering/buffer_keep_full_initial_request_other",
+  "records": [
+    {
+      "key": "size 4 link requests",
+      "kind": "value",
+      "value": ["max(4)"]
+    },
+    {
+      "key": "size 4 log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request max(4)", "down.subscription inner", "up.handed link"]
+    },
+    {
+      "key": "size 5 link requests",
+      "kind": "value",
+      "value": ["max(5)"]
+    },
+    {
+      "key": "size 5 log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request max(5)", "down.subscription inner", "up.handed link"]
+    },
+    {
+      "key": "size 7 link requests",
+      "kind": "value",
+      "value": ["max(7)"]
+    },
+    {
+      "key": "size 7 log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request max(7)", "down.subscription inner", "up.handed link"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79fecf9ebaf704198f58cb62123fdd69e7ed9a13d80ea55fadcbd0c293962c27"
+}

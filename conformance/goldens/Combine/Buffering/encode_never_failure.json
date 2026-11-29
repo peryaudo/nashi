@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/encode_never_failure",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["enc 7", "sink.value <7>", "enc 8", "sink.value <8>", "sink.finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4e4f6b2cbe80b03846a01019d0339d395889ed9c84690fc24b837a861967525"
+}

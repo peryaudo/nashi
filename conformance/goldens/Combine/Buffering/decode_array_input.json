@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Buffering/decode_array_input",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["3", "0", "3"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "down.subscription other", "down.request unlimited", "link.request unlimited", "up.handed link", "up.send [1, 2]", "down.value 3", "down.returns max(0)", "up.got max(0)", "up.send []", "down.value 0", "down.returns max(0)", "up.got max(0)", "up.send [3]", "down.value 3", "down.returns max(0)", "up.got max(0)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ccf67b52e65fc7f68bc5ffe71c6987f7d2c072cc956257cca8a2e0112c72727"
+}

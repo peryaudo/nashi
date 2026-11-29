@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Buffering/buffer_element_before_link",
+  "records": [
+    {
+      "key": "log before",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.send 7", "up.got max(0)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c79e977af7b1128dc71bc51b6eff07b09a550ab3c45fe66f0e8ed671f73785c1"
+}

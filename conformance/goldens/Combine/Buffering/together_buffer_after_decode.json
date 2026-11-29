@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Buffering/together_buffer_after_decode",
+  "records": [
+    {
+      "key": "log before the request",
+      "kind": "value",
+      "value": ["down.subscription other", "dec 7", "dec x", "down.failure coder refused"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": ["failure coder refused"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["down.subscription other", "dec 7", "dec x", "down.failure coder refused", "down.request unlimited", "down.requested"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2091e300a81260e43e43de9f959283cf499dec1d05142bc932424f5fa9db7b8"
+}

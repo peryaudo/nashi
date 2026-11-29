@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Buffering/encode_value_coder",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["<7>", "<8>", "<9>"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "down.subscription other", "down.request unlimited", "link.request unlimited", "up.handed link", "up.send 7", "enc 7", "down.value <7>", "down.returns max(0)", "up.got max(0)", "up.send 8", "enc 8", "down.value <8>", "down.returns max(0)", "up.got max(0)", "up.send 9", "enc 9", "down.value <9>", "down.returns max(0)", "up.got max(0)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9f938eab7c6562c7de3c180a020c9ab4ca8ecfb8fb746b8cbd445bc71321d01"
+}

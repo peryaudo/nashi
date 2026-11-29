@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/coder_struct_and_enum",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["encode.value s7", "encode.finished", "decode.value 42", "decode.finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "356ffa649058417bc325af31a39d8a9b9933b00523c54721288861890f20d0cf"
+}

@@ -1,0 +1,78 @@
+{
+  "probe": "Combine/Buffering/encode_one_element_other",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": ["max(0)"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "down.subscription inner", "down.request max(1)", "link.request max(1)", "up.handed link", "up.send 123", "enc 123", "down.value <123>", "down.returns max(0)", "up.got max(0)"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["<123>"]
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["max(1)"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "encoder calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "answer max(2) returned",
+      "kind": "value",
+      "value": ["max(2)"]
+    },
+    {
+      "key": "answer max(2) log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "down.subscription inner", "down.request max(1)", "link.request max(1)", "up.handed link", "up.send 123", "enc 123", "down.value <123>", "down.returns max(2)", "up.got max(2)"]
+    },
+    {
+      "key": "answer max(2) values",
+      "kind": "value",
+      "value": ["<123>"]
+    },
+    {
+      "key": "answer max(2) completions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "answer max(2) link requests",
+      "kind": "value",
+      "value": ["max(1)"]
+    },
+    {
+      "key": "answer max(2) link cancels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "answer max(2) encoder calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d551051bf128e6cb7f703284a729d414a2207ec4e07d45225113dbe62f901fd4"
+}

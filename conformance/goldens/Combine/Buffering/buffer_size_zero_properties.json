@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Buffering/buffer_size_zero_properties",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "prefetch",
+      "kind": "value",
+      "value": "byRequest"
+    },
+    {
+      "key": "whenFull",
+      "kind": "value",
+      "value": "dropNewest"
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "268787fd8d1c748f2653cc0692272281c06c72377a05b8082852e7f92bf8b68c"
+}

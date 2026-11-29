@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Buffering/decode_optional",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["Optional(7)", "nil", "Optional(9)"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "down.subscription other", "down.request unlimited", "link.request unlimited", "up.handed link", "up.send 7", "down.value Optional(7)", "down.returns max(0)", "up.got max(0)", "up.send nil", "down.value nil", "down.returns max(0)", "up.got max(0)", "up.send 9", "down.value Optional(9)", "down.returns max(0)", "up.got max(0)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfaa1e4f26f0046c6806a386840a5761433fade623c2367a29f50af73110a592"
+}

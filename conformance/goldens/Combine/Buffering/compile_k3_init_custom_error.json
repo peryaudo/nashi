@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/compile_k3_init_custom_error",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3e45e6ab2715230c7be92e3a1738adad709c7e921734a04b57f84648a542820"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "Combine/Buffering/decode_throws_other",
+  "records": [
+    {
+      "key": "log before the refused element",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "down.subscription inner", "down.request unlimited", "link.request unlimited", "up.handed link", "up.send 1", "dec 1", "down.value 1", "down.returns max(0)", "up.got max(0)", "up.send 2", "dec 2", "down.value 2", "down.returns max(0)", "up.got max(0)"]
+    },
+    {
+      "key": "log after the refused element",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "down.subscription inner", "down.request unlimited", "link.request unlimited", "up.handed link", "up.send 1", "dec 1", "down.value 1", "down.returns max(0)", "up.got max(0)", "up.send 2", "dec 2", "down.value 2", "down.returns max(0)", "up.got max(0)", "up.send three", "dec three", "link.cancel", "down.failure coder refused", "up.got max(0)"]
+    },
+    {
+      "key": "returned after the refused element",
+      "kind": "value",
+      "value": ["max(0)", "max(0)", "max(0)"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "down.subscription inner", "down.request unlimited", "link.request unlimited", "up.handed link", "up.send 1", "dec 1", "down.value 1", "down.returns max(0)", "up.got max(0)", "up.send 2", "dec 2", "down.value 2", "down.returns max(0)", "up.got max(0)", "up.send three", "dec three", "link.cancel", "down.failure coder refused", "up.got max(0)", "up.send 4", "up.got max(0)"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["1", "2"]
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": ["failure coder refused"]
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["unlimited"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "decoder calls",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9bd64182448832f4e4d200af77556757f2832191a4752a259b28371011497954"
+}

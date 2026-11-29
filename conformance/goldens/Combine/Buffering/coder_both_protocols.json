@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/coder_both_protocols",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["enc 7", "dec [7]", "sink.value 7", "enc 8", "dec [8]", "sink.value 8", "sink.finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c85a8c8918475b4324e90503b0488e5da8622fbb5e11e7b617e11617bc82a190"
+}

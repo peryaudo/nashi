@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Buffering/decode_upstream_operator",
+  "records": [
+    {
+      "key": "upstream is the manual upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "subscribers of the upstream",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "decoder calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdb57310481fd96148311a079668b6493ad127abbb2ad6e9ae0e30bc68435643"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Buffering/buffer_room_by_delivery_drop_oldest",
+  "records": [
+    {
+      "key": "values before unlimited",
+      "kind": "value",
+      "value": ["7"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request unlimited", "down.subscription inner", "up.handed link", "up.send 7", "up.got max(0)", "up.send 8", "up.got max(0)", "down.request max(1)", "down.value 7", "down.returns max(0)", "down.requested", "up.send 9", "up.got max(0)", "up.send 10", "up.got max(0)", "down.request unlimited", "down.value 9", "down.returns max(0)", "down.value 10", "down.returns max(0)", "down.requested"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["7", "9", "10"]
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["unlimited"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "456f577b22d783d16887d36234459e647ad0c7397a821c3c5551a854fb8b90fd"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Buffering/buffer_size_zero_keep_full_subscribe",
+  "records": [
+    {
+      "key": "log before",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request max(0)", "down.subscription inner", "up.handed link"]
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["max(0)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c7f8a8951a8f668c0b5dc0378625a569d1cbde73ecfaac214991840b71b435c"
+}

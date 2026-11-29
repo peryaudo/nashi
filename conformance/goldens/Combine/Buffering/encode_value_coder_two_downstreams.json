@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Buffering/encode_value_coder_two_downstreams",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "downA log",
+      "kind": "value",
+      "value": ["downA.subscription other", "downA.request unlimited", "linkA.request unlimited", "downA.value <7>", "downA.returns max(0)"]
+    },
+    {
+      "key": "downB log",
+      "kind": "value",
+      "value": ["downB.subscription other", "downB.request unlimited", "linkB.request unlimited", "downB.value <8>", "downB.returns max(0)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd611bd30db83e72b0d59d61c8ea6543765cf79caf58211b7874870c20f6a529"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Buffering/buffer_sequence_stepwise_by_request",
+  "records": [
+    {
+      "key": "log after subscribing",
+      "kind": "value",
+      "value": ["down.subscription other"]
+    },
+    {
+      "key": "values after request 1",
+      "kind": "value",
+      "value": ["1"]
+    },
+    {
+      "key": "values after request 2",
+      "kind": "value",
+      "value": ["1", "2"]
+    },
+    {
+      "key": "values after request 3",
+      "kind": "value",
+      "value": ["1", "2"]
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": ["finished"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["down.subscription other", "down.request max(1)", "down.value 1", "down.returns max(0)", "down.requested", "down.request max(1)", "down.value 2", "down.returns max(0)", "down.requested", "down.request max(1)", "down.finished", "down.requested"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22c8f56a31c5a0d331c900d848ce7f74ae56b63b953a288c60d5b9d51326a126"
+}

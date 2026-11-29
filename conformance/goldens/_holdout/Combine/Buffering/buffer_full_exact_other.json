@@ -1,0 +1,68 @@
+{
+  "probe": "Combine/Buffering/buffer_full_exact_other",
+  "records": [
+    {
+      "key": "dropNewest values",
+      "kind": "value",
+      "value": ["5", "6"]
+    },
+    {
+      "key": "dropNewest completions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dropNewest closure calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "dropNewest log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request unlimited", "down.subscription inner", "up.handed link", "up.send 5", "up.got max(0)", "up.send 6", "up.got max(0)", "down.request unlimited", "down.value 5", "down.returns max(0)", "down.value 6", "down.returns max(0)", "down.requested"]
+    },
+    {
+      "key": "dropOldest values",
+      "kind": "value",
+      "value": ["5", "6"]
+    },
+    {
+      "key": "dropOldest completions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dropOldest closure calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "dropOldest log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request unlimited", "down.subscription inner", "up.handed link", "up.send 5", "up.got max(0)", "up.send 6", "up.got max(0)", "down.request unlimited", "down.value 5", "down.returns max(0)", "down.value 6", "down.returns max(0)", "down.requested"]
+    },
+    {
+      "key": "customError values",
+      "kind": "value",
+      "value": ["5", "6"]
+    },
+    {
+      "key": "customError completions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "customError closure calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "customError log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request unlimited", "down.subscription inner", "up.handed link", "up.send 5", "up.got max(0)", "up.send 6", "up.got max(0)", "down.request unlimited", "down.value 5", "down.returns max(0)", "down.value 6", "down.returns max(0)", "down.requested"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ef53cddaab72179defd36239d69c1bd151228749431f707dc1a06e3c732e2ba"
+}

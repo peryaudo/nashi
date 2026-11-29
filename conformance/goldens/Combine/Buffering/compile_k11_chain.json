@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/compile_k11_chain",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e570e82af018c46b1dc6ff4c5852a2d2ce379af466e1ff99535eb62a47f9702"
+}

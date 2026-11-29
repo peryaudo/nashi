@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Buffering/together_buffer_between",
+  "records": [
+    {
+      "key": "encoder calls before the request",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "decoder calls before the request",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "encoder calls",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "decoder calls",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["9", "10"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "link.request unlimited", "down.subscription other", "up.handed link", "up.send 7", "enc 7", "up.got max(0)", "up.send 8", "enc 8", "up.got max(0)", "up.send 9", "enc 9", "up.got max(0)", "up.send 10", "enc 10", "up.got max(0)", "down.request unlimited", "dec <9>", "down.value 9", "down.returns max(0)", "dec <10>", "down.value 10", "down.returns max(0)", "down.requested"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fdca35c342e498e21a392fcaaed0461409e2b8cbcad231a4dfd886e83e1f731"
+}

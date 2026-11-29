@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Buffering/coder_encoder_direct",
+  "records": [
+    {
+      "key": "direct",
+      "kind": "value",
+      "value": "<7>"
+    },
+    {
+      "key": "generic",
+      "kind": "value",
+      "value": "<7>"
+    },
+    {
+      "key": "refused direct error",
+      "kind": "value",
+      "value": "coder refused"
+    },
+    {
+      "key": "refused generic error",
+      "kind": "value",
+      "value": "coder refused"
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "types",
+      "kind": "value",
+      "value": ["Int", "Int", "Int", "Int"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["enc 7", "enc 7", "enc 8", "enc 8"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3095af64a0e7107da2a3a7bd910b7c75b411bd34a135ca524f5f5390a1c03383"
+}

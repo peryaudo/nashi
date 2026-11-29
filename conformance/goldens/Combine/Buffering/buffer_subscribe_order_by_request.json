@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Buffering/buffer_subscribe_order_by_request",
+  "records": [
+    {
+      "key": "without demand log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request unlimited", "down.subscription inner", "up.handed link"]
+    },
+    {
+      "key": "with demand log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request unlimited", "down.subscription inner", "down.request unlimited", "up.handed link"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed520b0351007d7419cc83a3442d48327d54dfe5cc2145df691d662d8cb21373"
+}

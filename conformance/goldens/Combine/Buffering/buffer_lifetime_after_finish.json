@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Buffering/buffer_lifetime_after_finish",
+  "records": [
+    {
+      "key": "downstream released while the upstream holds the inner",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "captured object released while the upstream holds the inner",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "downstream released after the upstream dropped the inner",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "captured object released after the upstream dropped the inner",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "link.request max(2)", "down.subscription other", "down.request unlimited", "up.handed link", "up.finished", "down.finished", "up.completed", "up.drop"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca644a4d1741e7018585a49e9e0e9cd113b06131b1d6a208d6a2a1a9d2c5ce2d"
+}

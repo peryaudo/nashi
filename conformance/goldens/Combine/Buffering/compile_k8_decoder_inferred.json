@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/compile_k8_decoder_inferred",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa7ace2de94498af399d54818fda63359b5626e20b1ff024368ed20bc74ddec4"
+}

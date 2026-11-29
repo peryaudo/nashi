@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/compile_conformances_PrefetchStrategy",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a01a8545858f4b5aa3ce58c93446e9d257bef9a0a3ced89999a2dda66ff133bb"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Buffering/strategy_prefetch_hashing",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "contains keepFull",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains byRequest",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "keepFull hash values equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "byRequest hash values equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "the two cases' hash values differ",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d5143016942afc7ac7ca1f21f70b2a757936424c058c50e4b04ab834f5e0ee7"
+}

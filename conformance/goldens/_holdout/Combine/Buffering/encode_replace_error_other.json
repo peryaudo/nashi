@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Buffering/encode_replace_error_other",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["sink.value <17>", "sink.value none", "sink.finished"]
+    },
+    {
+      "key": "encoder calls",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25cefbc1bcbee62b55161cb60ea6de4e564cbb09746cec3589088387f399332c"
+}

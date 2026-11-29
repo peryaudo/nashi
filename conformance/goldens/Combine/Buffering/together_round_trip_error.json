@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Buffering/together_round_trip_error",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["enc 7", "dec <7>", "sink.failure coder refused"]
+    },
+    {
+      "key": "encoder calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "decoder calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b30409cbbeecff057a17df55137b5e02b1113ea02276ccb1ce358ba91b08a267"
+}

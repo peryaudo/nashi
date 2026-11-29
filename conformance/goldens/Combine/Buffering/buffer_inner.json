@@ -1,0 +1,128 @@
+{
+  "probe": "Combine/Buffering/buffer_inner",
+  "records": [
+    {
+      "key": "inner present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner is an object",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner identifier",
+      "kind": "value",
+      "value": "inner"
+    },
+    {
+      "key": "inner is a Subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner is CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner is CustomReflectable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner is CustomPlaygroundDisplayConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner description",
+      "kind": "value",
+      "value": "Buffer"
+    },
+    {
+      "key": "inner playground description",
+      "kind": "value",
+      "value": "Buffer"
+    },
+    {
+      "key": "inner display style",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "inner mirror labels",
+      "kind": "value",
+      "value": ["values", "state", "downstreamDemand", "terminal"]
+    },
+    {
+      "key": "downstream subscription present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "downstream subscription is an object",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "downstream subscription identifier",
+      "kind": "value",
+      "value": "inner"
+    },
+    {
+      "key": "downstream subscription is a Subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "downstream subscription is CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "downstream subscription is CustomReflectable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "downstream subscription is CustomPlaygroundDisplayConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "downstream subscription description",
+      "kind": "value",
+      "value": "Buffer"
+    },
+    {
+      "key": "downstream subscription playground description",
+      "kind": "value",
+      "value": "Buffer"
+    },
+    {
+      "key": "downstream subscription display style",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "downstream subscription mirror labels",
+      "kind": "value",
+      "value": ["values", "state", "downstreamDemand", "terminal"]
+    },
+    {
+      "key": "inner is the downstream subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request max(2)", "down.subscription inner", "up.handed link"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cd4bd6e6635e16a3abd278d1a650fb4340f11febb80ed2c42f4e10e117c6785"
+}

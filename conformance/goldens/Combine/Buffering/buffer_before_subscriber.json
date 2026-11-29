@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Buffering/buffer_before_subscriber",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "subscribers of the upstream",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b3074e51c928828ade8cd354dc4e77a3d8695998a6facd8bce8be6219b414d3"
+}
