@@ -699,6 +699,213 @@ and the interaction with another API are these.
   subscribed by itself, is the upstream unchanged; `scheduler` of the result is the object given
   and schedules for the probe when called directly; `customError` of the result can be called.
 
+## Probes per item
+
+Written by the probe author from the items above (PROMPT_AMENDMENTS item 27); no statement of a
+behavior above was changed. Probe names are relative to `conformance/probes/Combine/Timing/`. Each
+Unspecified item names the public probes whose goldens are to settle it (RULEBOOK R59); "and a
+holdout probe" marks an item one of whose named public probes has a sibling in the holdout, as the
+holdout files name it. Holdout probes are counted but never named here (RULEBOOK R56). The items
+asked "last step, alone" make that call after a record `before` and observe nothing else after it;
+each such probe makes one such call.
+
+How the probes realize "Means of observation": every probe that uses the clock scheduler carries it
+in its own source (`Clock`, with `PTime`, `PStride`, `Opt`, the manual upstream `Source`, and the
+downstream `Down`), and records one interleaved log under `events`, in which the scheduler's calls
+(method, date, interval, tolerance, options, and `now` at the call, numbered `#0`, `#1`, ... in
+order of arrival), the runs and cancellations of stored actions, the upstream subscription's
+requests and cancels, what the upstream got back from `receive(_:)`, and the downstream's events
+with the `now` of each stand in the order they happened; state lines `--` give the number of calls,
+the actions still stored, the cancellations, `now`, and the reads of `now` and `minimumTolerance`.
+"Advance to t" never sets `now` back: an action whose date lies before `now` (a negative length)
+runs at the `now` it finds; it runs at most 100 actions in one advance and logs that it stopped, so
+that a repeating action with a period of zero or less cannot hang the probe. Running by hand ignores
+the date and the cancellation. Where two subscribers are attached, each has its own log under its
+own key, and of the scheduler only the number of calls and the call lines sorted are recorded
+(RULEBOOK R65). D13 and H12 take a `PassthroughSubject` as the upstream, so that no element is sent
+without the operator's demand.
+
+- K1: answered by the oracle's build; the probe records only `compiles`: `compile_strides_clock`,
+  `compile_strides_immediate`.
+- K2: answered by the oracle's build; the probe records only `compiles`: `compile_timeout_never`.
+- K3: answered by the oracle's build; the probe records only `compiles`: `compile_result_types`.
+- D1: `debounce_properties_init`, `debounce_properties_no_options`, `debounce_properties_operator`.
+- D2: `debounce_subscribe`.
+- D3: `debounce_upstream_demand`.
+- D4: `debounce_one_element`, `debounce_one_element_no_options`, and a holdout probe.
+- D5: `debounce_returned_demand`, and a holdout probe.
+- D6: `debounce_due_boundary`, and a holdout probe.
+- D7: `debounce_burst`, and a holdout probe.
+- D8: `debounce_stale_action_by_hand`.
+- D9: `debounce_early_action_by_hand`, and a holdout probe.
+- D10: `debounce_action_twice`.
+- D11: `debounce_separate_elements`, and a holdout probe.
+- D12: `debounce_tie_at_due_date`, and a holdout probe.
+- D13: `debounce_no_demand_when_due`.
+- D14: `debounce_demand_one`, `debounce_demand_returned_from_receive`, and a holdout probe.
+- D15: `debounce_finished_waiting`, and a holdout probe.
+- D16: `debounce_failure_waiting`, and a holdout probe.
+- D17: `debounce_failure_after_delivery`, `debounce_failure_nothing_waiting`,
+  `debounce_finished_after_delivery`, `debounce_finished_nothing_waiting`, and a holdout probe.
+- D18: `debounce_cancel_waiting`, and a holdout probe.
+- D19: `debounce_element_after_cancel`, `debounce_element_after_finished`.
+- D20: `debounce_negative_due`, `debounce_zero_due`, and a holdout probe.
+- D21: `debounce_two_subscribers`, and a holdout probe.
+- D22: `debounce_immediate_one_send`, `debounce_immediate_three_sends`.
+- H1: `throttle_properties_init`, `throttle_properties_latest_false`,
+  `throttle_properties_operator`.
+- H2: `throttle_subscribe`, and a holdout probe.
+- H3: `throttle_upstream_demand`.
+- H4: `throttle_first_element`, and a holdout probe.
+- H5: `throttle_interval_start`, and a holdout probe.
+- H6: `throttle_latest_burst`, and a holdout probe.
+- H7: `throttle_first_burst`, and a holdout probe.
+- H8: `throttle_after_quiet`, and a holdout probe.
+- H9: `throttle_page_pattern`.
+- H10: `throttle_single_silence`, and a holdout probe.
+- H11: `throttle_action_twice`, `throttle_early_action_by_hand`.
+- H12: `throttle_no_demand_when_due`.
+- H13: `throttle_demand_one`, `throttle_demand_returned_from_receive`.
+- H14: `throttle_returned_demand`, and a holdout probe.
+- H15: `throttle_finished_held`, and a holdout probe.
+- H16: `throttle_failure_held`, and a holdout probe.
+- H17: `throttle_failure_after_delivery`, `throttle_failure_nothing_waiting`,
+  `throttle_finished_after_delivery`, `throttle_finished_nothing_waiting`.
+- H18: `throttle_cancel_held`, and a holdout probe.
+- H19: `throttle_element_after_cancel`, `throttle_element_after_finished`.
+- H20: `throttle_negative_interval`, `throttle_zero_interval`.
+- H21: `throttle_immediate_latest_false_one_send`, `throttle_immediate_latest_false_three_sends`,
+  `throttle_immediate_latest_true_one_send`, `throttle_immediate_latest_true_three_sends`,
+  `throttle_two_subscribers`.
+- L1: `delay_one_element_default_tolerance`, `delay_properties_init`, `delay_properties_operator`,
+  `delay_tolerance_default`.
+- L2: `delay_properties_no_options`.
+- L3: `delay_subscribe`.
+- L4: `delay_one_element`, `delay_one_element_default_tolerance`, and a holdout probe.
+- L5: `delay_downstream_demand_forwarded`, `delay_returned_demand`, and a holdout probe.
+- L6: `delay_request_passthrough`, and a holdout probe.
+- L7: `delay_three_instants`, and a holdout probe.
+- L8: `delay_reverse_by_hand`, and a holdout probe.
+- L9: `delay_finished_after_element`, and a holdout probe.
+- L10: `delay_failure_after_element`, and a holdout probe.
+- L11: `delay_completion_before_element_by_hand`.
+- L12: `delay_failure_alone`, `delay_finished_alone`, and a holdout probe.
+- L13: `delay_cancel_stored`, and a holdout probe.
+- L14: `delay_element_without_demand`.
+- L15: `delay_action_twice`.
+- L16: `delay_negative_interval`, `delay_zero_interval`.
+- L17: `delay_large_tolerance`, `delay_zero_tolerance`, and a holdout probe.
+- L18: `delay_just`, and a holdout probe.
+- L19: `delay_immediate_sequence`.
+- L20: `delay_two_subscribers`.
+- T1: `timeout_properties_closure`, `timeout_properties_init`, `timeout_properties_no_options`,
+  `timeout_properties_operator`.
+- T2: `timeout_first_period`, and a holdout probe.
+- T3: `timeout_subscription_demand`.
+- T4: `timeout_silence_finished`, and a holdout probe.
+- T5: `timeout_silence_closure`, and a holdout probe.
+- T6: `timeout_element_in_time`, and a holdout probe.
+- T7: `timeout_period_restarts`, and a holdout probe.
+- T8: `timeout_stale_action_by_hand`, and a holdout probe.
+- T9: `timeout_early_action_by_hand`.
+- T10: `timeout_elements_keep_coming`, and a holdout probe.
+- T11: `timeout_element_after_timeout`, `timeout_finished_after_timeout`,
+  `timeout_request_after_timeout`.
+- T12: `timeout_upstream_finishes`, and a holdout probe.
+- T13: `timeout_upstream_fails`, and a holdout probe.
+- T14: `timeout_cancel`, and a holdout probe.
+- T15: `timeout_no_demand`.
+- T16: `timeout_action_twice`.
+- T17: `timeout_negative_interval`, `timeout_zero_interval`.
+- T18: `timeout_empty`, `timeout_just`, and a holdout probe.
+- T19: `timeout_empty_never_completes`.
+- T20: `timeout_two_subscribers`.
+- T21: `timeout_closure_values`, and a holdout probe.
+- T22: `timeout_immediate_send`, `timeout_immediate_subscribe`.
+- T23: `timeout_downstream_demand`.
+- T24: `timeout_send_inside_closure`.
+- M1: `measure_properties_init`, `measure_properties_operator`.
+- M2: `measure_options_never_used`.
+- M3: `measure_first_element`, and a holdout probe.
+- M4: `measure_later_elements`, and a holdout probe.
+- M5: `measure_same_now`.
+- M6: `measure_time_back`, and a holdout probe.
+- M7: `measure_distance_calls`, and a holdout probe.
+- M8: `measure_demand`, and a holdout probe.
+- M9: `measure_returned_demand`, and a holdout probe.
+- M10: `measure_finished`, and a holdout probe.
+- M11: `measure_failure`, and a holdout probe.
+- M12: `measure_cancel`.
+- M13: `measure_just`, and a holdout probe.
+- M14: `measure_sequence_fixed_now`, `measure_sequence_growing_now`, and a holdout probe.
+- M15: `measure_immediate_sequence`.
+- M16: `measure_two_subscribers`, and a holdout probe.
+
+## Probes of each symbol
+
+The items above give each operator, structure, property, and initializer its normal case, a
+boundary, and an interaction, as "Boundaries and interactions of each symbol" assigns them. These
+probes take the cases that section names and the items do not:
+
+- Boundaries and interactions of Output and Failure: `debounce_optional_output`,
+  `delay_optional_output`, `measure_optional_output`, `throttle_optional_output`,
+  `timeout_optional_output`.
+- Boundaries and interactions of receive(subscriber:): `debounce_receive_subscriber_direct`,
+  `delay_receive_subscriber_direct`, `measure_receive_subscriber_direct`,
+  `throttle_receive_subscriber_direct`, `timeout_receive_subscriber_direct`.
+- Boundaries and interactions of the initializers: `debounce_init_from_properties`,
+  `debounce_init_same_as_operator`, `delay_init_from_properties`, `delay_init_same_as_operator`,
+  `measure_init_from_properties`, `measure_init_same_as_operator`, `throttle_init_from_properties`,
+  `throttle_init_same_as_operator`, `timeout_init_from_properties`, `timeout_init_same_as_operator`.
+- Boundaries and interactions of the operators: `debounce_just_sink`, `debounce_then_timeout`,
+  `delay_then_measure`.
+- Boundaries and interactions of the operators and the properties: `timeout_empty_with_closure`.
+- Boundaries and interactions of the properties: `debounce_properties_boundary`,
+  `debounce_properties_use`, `delay_properties_boundary`, `delay_properties_use`,
+  `measure_properties_use`, `throttle_properties_boundary`, `throttle_properties_use`,
+  `timeout_properties_boundary`, `timeout_properties_use`.
+- Boundaries and interactions of the structures: `debounce_erased`, `debounce_map_collect`,
+  `delay_erased`, `delay_map_collect`, `measure_erased`, `measure_map_collect`, `throttle_erased`,
+  `throttle_map_collect`, `timeout_erased`, `timeout_map_collect`.
+
+## Compile probes
+
+One per entry of `api-docs` for the area, named there under `compileProbe`; the conformance to
+`Publisher`, the two type aliases, and `receive(subscriber:)` of each publisher share
+`compile_conformances_<Type>`. Each refers to the symbol with the documented types (an operator
+called inside a generic function and assigned to a variable of its result type, an initializer
+assigned to a variable of its function type, a property to a key path, a type built with its
+initializer) and records `compiles`, so that a build on the Mac confirms the signature and a build
+on Linux the declaration. K1 to K3 have compile probes of their own ("Probes per item").
+
+`compile_Debounce_dueTime`, `compile_Debounce_init`, `compile_Debounce_options`,
+`compile_Debounce_scheduler`, `compile_Debounce_upstream`, `compile_Delay_init`,
+`compile_Delay_interval`, `compile_Delay_options`, `compile_Delay_scheduler`,
+`compile_Delay_tolerance`, `compile_Delay_upstream`, `compile_MeasureInterval_init`,
+`compile_MeasureInterval_scheduler`, `compile_MeasureInterval_upstream`,
+`compile_Publisher_debounce`, `compile_Publisher_delay`, `compile_Publisher_measureInterval`,
+`compile_Publisher_throttle`, `compile_Publisher_timeout`, `compile_Throttle_init`,
+`compile_Throttle_interval`, `compile_Throttle_latest`, `compile_Throttle_scheduler`,
+`compile_Throttle_upstream`, `compile_Timeout_customError`, `compile_Timeout_init`,
+`compile_Timeout_interval`, `compile_Timeout_options`, `compile_Timeout_scheduler`,
+`compile_Timeout_upstream`, `compile_conformances_Debounce`, `compile_conformances_Delay`,
+`compile_conformances_MeasureInterval`, `compile_conformances_Throttle`,
+`compile_conformances_Timeout`, `compile_type_Debounce`, `compile_type_Delay`,
+`compile_type_MeasureInterval`, `compile_type_Throttle`, `compile_type_Timeout`.
+
+## Probes and holdout
+
+230 public probes, 44 of them compile probes, and 60 holdout probes (20.7% of the 290). Every
+Unspecified item has at least one public probe ("Probes per item"); every entry of `api-docs` has at
+least three public probes besides its compile probe.
+
+Every holdout probe is the sibling of one public probe and names it in its header: the same calls in
+the same order with other inputs (other lengths, dates, start times, and demands; elements raised by
+100, options 9 in place of 3, the other error case, the other value of `latest`). The 60 siblings
+are of 60 different public probes, each named above under its item or its symbol, so no behavior is
+observed by the holdout alone (RULEBOOK R60). No holdout probe makes a call that the items ask for
+as "last step, alone".
+
 ## Not probed
 
 What a probe cannot ask, recorded so that the choice is on record as unobserved (R62).

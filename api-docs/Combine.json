@@ -21874,7 +21874,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/debounce(for:scheduler:options:)",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_Publisher_debounce"
     },
     {
       "name": "Publisher.throttle(for:scheduler:latest:)",
@@ -21892,7 +21893,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/throttle(for:scheduler:latest:)",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_Publisher_throttle"
     },
     {
       "name": "Publisher.delay(for:tolerance:scheduler:options:)",
@@ -21910,7 +21912,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/delay(for:tolerance:scheduler:options:)",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_Publisher_delay"
     },
     {
       "name": "Publisher.timeout(_:scheduler:options:customError:)",
@@ -21928,7 +21931,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/timeout(_:scheduler:options:customerror:)",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_Publisher_timeout"
     },
     {
       "name": "Publisher.measureInterval(using:options:)",
@@ -21946,7 +21950,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/measureinterval(using:options:)",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_Publisher_measureInterval"
     },
     {
       "name": "Publishers.Debounce",
@@ -21963,7 +21968,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/debounce",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_type_Debounce"
     },
     {
       "name": "Publishers.Debounce:Publisher",
@@ -21980,7 +21986,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/debounce",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_conformances_Debounce"
     },
     {
       "name": "Publishers.Debounce.Output",
@@ -21997,7 +22004,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/debounce/output",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_conformances_Debounce"
     },
     {
       "name": "Publishers.Debounce.Failure",
@@ -22014,7 +22022,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/debounce/failure",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_conformances_Debounce"
     },
     {
       "name": "Publishers.Debounce.receive(subscriber:)",
@@ -22033,7 +22042,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_conformances_Debounce"
     },
     {
       "name": "Publishers.Debounce.init(upstream:dueTime:scheduler:options:)",
@@ -22050,7 +22060,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/debounce/init(upstream:duetime:scheduler:options:)",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_Debounce_init"
     },
     {
       "name": "Publishers.Debounce.upstream",
@@ -22067,7 +22078,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/debounce/upstream",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_Debounce_upstream"
     },
     {
       "name": "Publishers.Debounce.dueTime",
@@ -22084,7 +22096,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/debounce/duetime",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_Debounce_dueTime"
     },
     {
       "name": "Publishers.Debounce.scheduler",
@@ -22101,7 +22114,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/debounce/scheduler",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_Debounce_scheduler"
     },
     {
       "name": "Publishers.Debounce.options",
@@ -22118,7 +22132,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/debounce/options",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_Debounce_options"
     },
     {
       "name": "Publishers.Throttle",
@@ -22135,7 +22150,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/throttle",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_type_Throttle"
     },
     {
       "name": "Publishers.Throttle:Publisher",
@@ -22152,7 +22168,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/throttle",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_conformances_Throttle"
     },
     {
       "name": "Publishers.Throttle.Output",
@@ -22169,7 +22186,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/throttle/output",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_conformances_Throttle"
     },
     {
       "name": "Publishers.Throttle.Failure",
@@ -22186,7 +22204,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/throttle/failure",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_conformances_Throttle"
     },
     {
       "name": "Publishers.Throttle.receive(subscriber:)",
@@ -22205,7 +22224,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_conformances_Throttle"
     },
     {
       "name": "Publishers.Throttle.init(upstream:interval:scheduler:latest:)",
@@ -22222,7 +22242,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/throttle/init(upstream:interval:scheduler:latest:)",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_Throttle_init"
     },
     {
       "name": "Publishers.Throttle.upstream",
@@ -22239,7 +22260,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/throttle/upstream",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_Throttle_upstream"
     },
     {
       "name": "Publishers.Throttle.interval",
@@ -22256,7 +22278,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/throttle/interval",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_Throttle_interval"
     },
     {
       "name": "Publishers.Throttle.scheduler",
@@ -22273,7 +22296,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/throttle/scheduler",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_Throttle_scheduler"
     },
     {
       "name": "Publishers.Throttle.latest",
@@ -22290,7 +22314,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/throttle/latest",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_Throttle_latest"
     },
     {
       "name": "Publishers.Delay",
@@ -22307,7 +22332,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/delay",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_type_Delay"
     },
     {
       "name": "Publishers.Delay:Publisher",
@@ -22324,7 +22350,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/delay",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_conformances_Delay"
     },
     {
       "name": "Publishers.Delay.Output",
@@ -22341,7 +22368,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/delay/output",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_conformances_Delay"
     },
     {
       "name": "Publishers.Delay.Failure",
@@ -22358,7 +22386,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/delay/failure",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_conformances_Delay"
     },
     {
       "name": "Publishers.Delay.receive(subscriber:)",
@@ -22377,7 +22406,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_conformances_Delay"
     },
     {
       "name": "Publishers.Delay.init(upstream:interval:tolerance:scheduler:options:)",
@@ -22394,7 +22424,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/delay/init(upstream:interval:tolerance:scheduler:options:)",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_Delay_init"
     },
     {
       "name": "Publishers.Delay.upstream",
@@ -22411,7 +22442,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/delay/upstream",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_Delay_upstream"
     },
     {
       "name": "Publishers.Delay.interval",
@@ -22428,7 +22460,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/delay/interval",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_Delay_interval"
     },
     {
       "name": "Publishers.Delay.tolerance",
@@ -22445,7 +22478,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/delay/tolerance",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_Delay_tolerance"
     },
     {
       "name": "Publishers.Delay.scheduler",
@@ -22462,7 +22496,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/delay/scheduler",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_Delay_scheduler"
     },
     {
       "name": "Publishers.Delay.options",
@@ -22479,7 +22514,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/delay/options",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_Delay_options"
     },
     {
       "name": "Publishers.Timeout",
@@ -22496,7 +22532,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/timeout",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_type_Timeout"
     },
     {
       "name": "Publishers.Timeout:Publisher",
@@ -22513,7 +22550,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/timeout",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_conformances_Timeout"
     },
     {
       "name": "Publishers.Timeout.Output",
@@ -22530,7 +22568,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/timeout/output",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_conformances_Timeout"
     },
     {
       "name": "Publishers.Timeout.Failure",
@@ -22547,7 +22586,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/timeout/failure",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_conformances_Timeout"
     },
     {
       "name": "Publishers.Timeout.receive(subscriber:)",
@@ -22566,7 +22606,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_conformances_Timeout"
     },
     {
       "name": "Publishers.Timeout.init(upstream:interval:scheduler:options:customError:)",
@@ -22583,7 +22624,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/timeout/init(upstream:interval:scheduler:options:customerror:)",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_Timeout_init"
     },
     {
       "name": "Publishers.Timeout.upstream",
@@ -22600,7 +22642,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/timeout/upstream",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_Timeout_upstream"
     },
     {
       "name": "Publishers.Timeout.interval",
@@ -22617,7 +22660,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/timeout/interval",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_Timeout_interval"
     },
     {
       "name": "Publishers.Timeout.scheduler",
@@ -22634,7 +22678,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/timeout/scheduler",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_Timeout_scheduler"
     },
     {
       "name": "Publishers.Timeout.options",
@@ -22651,7 +22696,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/timeout/options",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_Timeout_options"
     },
     {
       "name": "Publishers.Timeout.customError",
@@ -22668,7 +22714,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/timeout/customerror",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_Timeout_customError"
     },
     {
       "name": "Publishers.MeasureInterval",
@@ -22685,7 +22732,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/measureinterval",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_type_MeasureInterval"
     },
     {
       "name": "Publishers.MeasureInterval:Publisher",
@@ -22702,7 +22750,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/measureinterval",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_conformances_MeasureInterval"
     },
     {
       "name": "Publishers.MeasureInterval.Output",
@@ -22719,7 +22768,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/measureinterval/output",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_conformances_MeasureInterval"
     },
     {
       "name": "Publishers.MeasureInterval.Failure",
@@ -22736,7 +22786,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/measureinterval/failure",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_conformances_MeasureInterval"
     },
     {
       "name": "Publishers.MeasureInterval.receive(subscriber:)",
@@ -22755,7 +22806,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_conformances_MeasureInterval"
     },
     {
       "name": "Publishers.MeasureInterval.init(upstream:scheduler:)",
@@ -22772,7 +22824,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/measureinterval/init(upstream:scheduler:)",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_MeasureInterval_init"
     },
     {
       "name": "Publishers.MeasureInterval.upstream",
@@ -22789,7 +22842,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/measureinterval/upstream",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_MeasureInterval_upstream"
     },
     {
       "name": "Publishers.MeasureInterval.scheduler",
@@ -22806,7 +22860,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/measureinterval/scheduler",
-      "area": "Combine/Timing"
+      "area": "Combine/Timing",
+      "compileProbe": "Combine/Timing/compile_MeasureInterval_scheduler"
     }
   ]
 }
