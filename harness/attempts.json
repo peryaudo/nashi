@@ -51,6 +51,10 @@
   "fails": 0,
   "moved": 0
  },
+ "Combine/Timing": {
+  "fails": 0,
+  "moved": 0
+ },
  "Foundation/Calendar": {
   "fails": 0,
   "moved": 0
@@ -328,6 +332,10 @@
   "moved": 0
  },
  "M3/combine-target": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M3/coverage-audit": {
   "fails": 0,
   "moved": 0
  },
