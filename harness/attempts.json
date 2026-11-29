@@ -79,6 +79,10 @@
   "fails": 0,
   "moved": 0
  },
+ "Combine/fuzz-0": {
+  "fails": 0,
+  "moved": 0
+ },
  "Combine/fuzzer": {
   "fails": 0,
   "moved": 0
