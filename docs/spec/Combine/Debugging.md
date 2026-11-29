@@ -9,7 +9,8 @@ Spec memo for the four operators the `Publisher` page groups under "Debugging"
 (PROMPT.md §7.6 step 2). Every statement under "Documented behavior" is an own-words summary of
 the cited page; nothing is quoted. "Unspecified" marks what the pages do not say; each such item
 states the inputs that make the open answers differ and the value that tells them apart. The
-oracle has not run for this area: no statement here rests on an observation.
+oracle has run the public probes of this area; what their goldens answer is under "Answers of
+the oracle run", each with the public probe that shows it.
 
 The area is taken as far as its calls do not stop the process (`BACKLOG.md`): a breakpoint
 closure that returns `true` and a failure that reaches `breakpointOnError()` are documented and
@@ -706,6 +707,98 @@ operator that returns the type.
 | `Breakpoint.receiveOutput` | B2, B5 | B3, B10, B14 | B18, B20 |
 | `Breakpoint.receiveCompletion` | B2, B5 | B3, B14 | B5 (failure), B20 |
 
+## Answers of the oracle run
+
+Each answer names the public probe (under `conformance/probes/Combine/Debugging/`) whose golden
+shows it; the implementation follows these answers.
+
+K: the compiler
+- K2: a single trailing closure of `handleEvents` binds to `receiveSubscription`
+  (`compile_handle_events_trailing_closure`).
+- K4: the initializer is called with `receiveRequest:` given, also as an explicit `nil`
+  (`compile_handle_events_init_upstream_request_nil`, `compile_handle_events_init_upstream_and_request`);
+  the declaration keeps no default there, as [HEinit] shows.
+
+H: handleEvents
+- Nothing happens before a subscriber, and nothing is handed to the downstream before the
+  upstream's subscription (`handle_events_before_subscriber`, `handle_events_before_link`).
+- The properties hold the closures given, `nil` for those left out, and `upstream` is the
+  publisher (`handle_events_properties_all`, `_none`, `_cancel_only`). The closures are taken when
+  a subscriber is attached: a replacement before `subscribe(_:)` runs, one after it does not
+  (`handle_events_replace_before_subscribe`, `handle_events_replace_after_subscribe`).
+- The operator subscribes an object of its own, which is also the subscription the downstream
+  receives: a `Subscription`, text `HandleEvents` (also as the playground description), a mirror
+  with no display style and no children (`handle_events_inner`, `handle_events_downstream_subscription`).
+- The subscription closure is handed the upstream's subscription itself and runs before the
+  downstream's `receive(subscription:)` (`handle_events_subscription_closure_argument`,
+  `handle_events_order_subscription`); so the order of the page's example does not hold: the
+  subscription closure comes before the request closure (`handle_events_documented_example`,
+  `handle_events_request_in_receive_subscription`).
+- A request runs the request closure and then reaches the upstream unchanged, every time, `.none`
+  included (`handle_events_request_order`, `handle_events_requests_in_steps`,
+  `handle_events_request_none`). A demand above `.none` returned by the downstream for an element
+  runs the request closure too and is returned to the upstream unchanged
+  (`handle_events_returned_demand`).
+- An element runs the output closure and then is delivered, with or without demand and also
+  before the upstream's subscription (`handle_events_order_element`,
+  `handle_events_element_without_request`, `handle_events_element_before_link`).
+- A completion runs the completion closure and then is delivered; the cancel closure does not run
+  for it (`handle_events_order_finished`, `handle_events_order_failure`,
+  `handle_events_no_cancel_after_finished`, `handle_events_no_cancel_after_failure`).
+- A cancel by the downstream runs the cancel closure and then cancels the upstream; a second
+  cancel and later requests go nowhere (`handle_events_cancel_order`,
+  `handle_events_cancel_twice_then_request`).
+- After a cancel or a completion no closure runs again, the closures are released, and later
+  elements and completions are still delivered to the downstream, which the object keeps until
+  the upstream drops it (`handle_events_after_cancel`, `handle_events_after_finished`,
+  `handle_events_lifetime_after_cancel`, `handle_events_lifetime_after_finished`).
+- A second subscription from the upstream runs the subscription closure, is cancelled, and is
+  not handed on (`handle_events_second_link`).
+- Calls made directly on the subscription the closure was handed bypass the closures
+  (`handle_events_closure_cancels_subscription`, `handle_events_closure_requests_subscription`).
+
+P: print
+- Each line is written with three calls of `write(_:)`: an empty string, the line, and a line
+  feed, which is what `Swift.print(_:to:)` of one item does (`print_pieces`); each line goes to a
+  fresh copy of the stored stream, so a value stream in `stream` keeps nothing
+  (`print_value_stream`).
+- A line is the prefix, a colon and a space, and the message; with an empty prefix only the
+  message (`print_empty_prefix`, `print_default_prefix`, `print_prefix_colon`,
+  `print_prefix_line_feed`).
+- The messages: `receive subscription: (<text>)`, `request unlimited`, `request max: (<n>)`,
+  `receive value: (<text>)`, `receive finished`, `receive error: (<text>)`, `receive cancel`, and,
+  for a demand above `.none` the downstream returns, `request max: (<n>) (synchronous)`
+  (`print_subscription_line`, `print_request_lines`, `print_value_int`, `print_finished_line`,
+  `print_failure_line`, `print_cancel_line`, `print_returned_demand_lines`). Texts are
+  `String(describing:)`: the description of a `CustomStringConvertible` value or error, not the
+  debug description (`print_value_described`, `print_failure_described`, `print_value_optional`).
+- The texts of the subscriptions of other publishers: `Just`, `Empty` (also for `Empty` and
+  `Fail`), `PassthroughSubject`, `CurrentValueSubject`, `Future`, the closed range for a range's
+  sequence publisher, `Print` and `HandleEvents` for those operators (`print_just`, `print_empty`,
+  `print_fail`, `print_passthrough_failure`, `print_current_value`, `together_future_print`,
+  `print_documented_example`, `print_chain`, `together_chain`). The page's example is not literal:
+  both values get a line (`print_documented_example`).
+- The operator subscribes an object of its own, which is also the downstream's subscription, text
+  `Print` (`print_inner`, `print_downstream_subscription`). Every event is written before it is
+  passed on (`print_order`, `print_order_cancel`), and is written also after a cancel or a
+  completion, when requests and cancels no longer reach the upstream but elements and completions
+  are still delivered (`print_after_cancel`, `print_after_finished`). A second subscription is
+  written, cancelled, and not handed on (`print_second_link`). The stream and the downstream are
+  kept until the upstream drops the object (`print_stream_lifetime_cancel`,
+  `print_stream_lifetime_finished`, `print_downstream_lifetime_cancel`).
+
+B: breakpoint
+- The operator subscribes a value, not an object: not a `Subscription`, text `Breakpoint`, a
+  mirror with no display style and no children; the downstream receives the upstream's
+  subscription itself, also a second one (`breakpoint_inner`, `breakpoint_downstream_subscription`,
+  `breakpoint_second_link`).
+- Each closure is asked once per event, before the event is passed on, also after a cancel or a
+  completion; requests and cancels go straight to the upstream (`breakpoint_order_finished`,
+  `breakpoint_after_cancel`, `breakpoint_after_finished`, `breakpoint_requests_and_cancels`). The
+  closures are kept until the upstream drops the value (`breakpoint_lifetime_after_cancel`).
+- The publisher of `breakpointOnError()` has only `receiveCompletion`, which answers `false` for
+  `.finished` (`breakpoint_on_error_properties`).
+
 ## Not probed
 
 Each of these would end or stop the oracle host's process, or cannot be compared between two
@@ -742,5 +835,11 @@ the case are named.
 - Events from several threads at once (whether lines of two threads can interleave inside a line,
   whether a closure can run twice at the same time): every probe runs on one thread. Taken: one
   line is written without another event of the same subscription in between.
+- The line `print` writes when the downstream returns `.unlimited` from `receive(_:)`: no golden
+  shows it. Taken: `request unlimited (synchronous)`, the request text of P3 with the suffix of
+  `print_returned_demand_lines`. Inputs that would settle it: a downstream that returns
+  `.unlimited` for one element under `print("P", to:)`.
+- A cancel of a `HandleEvents` or `Print` subscription before the upstream handed over its own:
+  the downstream cannot reach it. Taken: it does nothing.
 - The initializer of `HandleEvents` called without `receiveRequest:` where the oracle's build
   rejects it (K4): then there is nothing to run.
