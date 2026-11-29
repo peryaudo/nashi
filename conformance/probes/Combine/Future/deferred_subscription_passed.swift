@@ -256,5 +256,12 @@ func probe_Combine_Future_deferred_subscription_passed(_ r: Recorder) {
     } else {
         r.record("subscription is named", "none")
     }
-    describe("subscription", d.subscription)
+    if let subscription = d.subscription, subscription is InnerSub {
+        // The probe's own local class: its description holds an address that differs between runs.
+        r.record("subscription is the probe's InnerSub", true)
+        r.record("subscription is an object", type(of: subscription as Any) is AnyClass)
+    } else {
+        r.record("subscription is the probe's InnerSub", false)
+        describe("subscription", d.subscription)
+    }
 }
