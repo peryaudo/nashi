@@ -1,7 +1,7 @@
 export const meta = {
   name: 'fuzz-loop',
-  description: 'Differential fuzzing: run, minimize diffs, group by root cause and area, the burndown fix loop, then the merge of the regression cases',
-  whenToUse: 'For BACKLOG items of kind fuzz. args: {milestone, shardDir, id, module, seedStart, seedEnd, critical, reviewers}. The fixes run as burndown units <id>-<slug>, each judged by the gate of the <Module>/<Area> its cases belong to, and their results are in groups, to be recorded one by one as results of burndown. The status is that of the unit <id>, the regression cases of conformance/regressions/<Module>/, which is submitted only once every group has merged. Every result that read the run carries cases, diffs, simulatorCrashes (the ids of the cases that ended the simulator host, s<seed> being the case the generator makes of that seed: queue a generator-exclusion task for them), unstable, and runOutput (the file in the shard that holds what the run printed, with those cases in full). Result statuses: clean (no case differs and the shard holds no unmerged commit of the unit); merged (the regression cases are on main, after every group); groups-unmerged (at least one group did not merge, so the unit was not submitted and its commits stay in the shard, and once the groups have merged the same id is run again, which finds no diff and submits what is left); sendback (the unit was judged and failed, counts as a failure, and reverted: when the result has reverted false, harness/item revert is not known to have succeeded, the commits of the unit may still be in the shard, and the item must not run again until what revertProblem says has been done there); lost (an agent gave no usable answer, or what it relayed contradicts itself, or regression cases are uncommitted: not judged, the item stays queued); refused (harness/merge-request refused the unit without judging it: its commits stay in the shard, it is not a failure and never recorded as merged, and running the workflow again does not clear it: follow harness/CYCLE.md step 7); waiting-for-oracle (the run or the minimizer exited with status 6: the batch stays queued and the item goes back on the queue uncounted); fuzz-failed (the run or the minimizer, named by stage, exited with a status that is no verdict, given as exitStatus with what it printed in detail: not a failure of the item, and it is not launched again until the cause is gone); not-reproduced (cases differed in the run and none differed when the minimizer ran them again, listed in notDiffering: nothing was written and nothing is fixed).',
+  description: 'Differential fuzzing: run, minimize diffs, group by root cause and area, the burndown fix loop, the run of the regression cases, then their merge',
+  whenToUse: 'For BACKLOG items of kind fuzz. args: {milestone, shardDir, id, module, seedStart, seedEnd, critical, reviewers}. The fixes run as burndown units <id>-<slug>, each judged by the gate of the <Module>/<Area> its cases belong to, and their results are in groups, to be recorded one by one as results of burndown. The status is that of the unit <id>, the regression cases of conformance/regressions/<Module>/, which is submitted only once every group has merged and tools/conform, run in the shard after those merges, has printed that every regression case of the module passes. Every result that read the run carries cases, diffs, simulatorCrashes (the ids of the cases that ended the simulator host, s<seed> being the case the generator makes of that seed: queue a generator-exclusion task for them), unstable, and runOutput (the file in the shard that holds what the run printed, with those cases in full). Result statuses: clean (no case differs and the shard holds no unmerged commit of the unit); merged (the regression cases are on main, after every group); groups-unmerged (at least one group did not merge, so the unit was not submitted and its commits stay in the shard: bring each group to main as its own burndown result says); cases-differ (every group merged and the cases listed in failing still differ in the shard, as tools/conform printed: a fix did not change what its case shows, so it counts as a failure of the item, the unit was not submitted, its commits stay in the shard, and the next run of the id finds the cases again and fixes again); cases-unmerged (no case differs in the shard, and the commits listed in commits, regression cases an earlier run of the id committed, are not on main: the run was made on the shard, whose tree holds the fixes of groups that have not merged, so it does not show that main holds them, nothing was submitted, and running the workflow again does not clear it: when the merge log shows every group of the earlier results merged, submit the unit in the shard with harness/merge-request --item <id> --reviewers 1, as harness/CYCLE.md step 7 does for a refused unit); sendback (the unit was judged and failed, counts as a failure, and reverted: when the result has reverted false, harness/item revert is not known to have succeeded, the commits of the unit may still be in the shard, and the item must not run again until what revertProblem says has been done there); lost (an agent gave no usable answer, or what it relayed contradicts itself, or regression cases are uncommitted, or tools/conform gave no verdict on the regression cases: not judged, the item stays queued); refused (harness/merge-request refused the unit without judging it: its commits stay in the shard, it is not a failure and never recorded as merged, and running the workflow again does not clear it: follow harness/CYCLE.md step 7); waiting-for-oracle (the run or the minimizer exited with status 6: the batch stays queued and the item goes back on the queue uncounted); fuzz-failed (the run or the minimizer, named by stage, exited with a status that is no verdict, given as exitStatus with what it printed in detail: not a failure of the item, and it is not launched again until the cause is gone); not-reproduced (cases differed in the run and none differed when the minimizer ran them again, listed in notDiffering: nothing was written and nothing is fixed).',
   phases: [{ title: 'Fuzz' }, { title: 'Minimize' }, { title: 'Group' }, { title: 'Implement' }, { title: 'Review' }, { title: 'Fix' }, { title: 'Judge' }],
 }
 
@@ -277,6 +277,47 @@ async function finish(unit, base, critical, reviewerCount, area) {
   return { ...base, status: 'lost', stage: 'merge', ...unmerged(merge) }
 }
 
+// What a helper relays of the plain tools/conform run that runs the regression cases: the command's
+// own exit status, the cases it printed as failing, and the count it printed of them.
+const REGRESSED = {
+  type: 'object',
+  properties: {
+    exitStatus: { type: 'integer', description: 'the number after "exit=" on the last line printed; -1 when there is no such line' },
+    failing: { type: 'array', items: { type: 'string' }, description: 'the rest of every line that starts with "FAIL regression ", exactly as printed, in order' },
+    printedCount: { type: 'boolean', description: 'false when no line of standard output starts with "conform: regression cases: "' },
+    passed: { type: 'integer' },
+    total: { type: 'integer' },
+    detail: { type: 'string' },
+  },
+  required: ['exitStatus', 'failing', 'printedCount', 'passed', 'total'],
+}
+const regressionsCommand = area => `tools/conform --no-write --filter ${area}; echo "exit=$?"`
+// The judge of the regression cases (PROMPT.md §4.1, §7.7): the gate of an area does not run them
+// (fuzz/minimize/README.md, "Regression case"), so a merged group says nothing of its cases. A plain
+// tools/conform over one area runs every case of the module after the probes. Returns {failing},
+// empty when every case passes, or {problem} with the reason of a lost run. The probes of the area
+// are not what is asked here, so the exit status 1 with every case passing is a pass.
+async function regressionsOf(area, cases) {
+  const command = regressionsCommand(area)
+  const answer = await agent(
+    `${read('PROMPT.md §7.3 and §7.7')}
+${longRun(`regressions-${unit}`, command)}cd ${args.shardDir} and run: ${command}. Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line. Set failing to the case ids of the lines of standard output that start, at the first column, with "FAIL regression ": the id is the rest of such a line, exactly as printed and in order; an empty list when there is no such line. When a line of standard output starts with "conform: regression cases: ", it goes on "<passed>/<total> PASS": set printedCount to true and passed and total to those two numbers of the last such line. Otherwise set printedCount to false and passed and total to 0. Put the last line that starts with "conform:" in detail. Do not edit anything, do not commit, and do not retry.`,
+    { label: `regressions ${unit}`, phase: 'Judge', schema: REGRESSED, ...helperFor(critical) })
+  if (!answer) return { problem: { reason: `the helper that runs ${command} gave no answer, so whether the regression cases pass is not known` } }
+  const detail = said(answer)
+  if (answer.exitStatus !== 0 && answer.exitStatus !== 1) {
+    return { problem: { reason: `tools/conform did not judge the regression cases of ${args.module} (relayed exit status ${JSON.stringify(answer.exitStatus)}; ${command})`, ...detail } }
+  }
+  const ids = answer.failing
+  const named = id => typeof id === 'string' && id.startsWith(`${args.module}/`) && /^[A-Za-z0-9_][A-Za-z0-9_.-]*$/.test(id.slice(args.module.length + 1))
+  if (answer.printedCount !== true || !Number.isInteger(answer.passed) || !Number.isInteger(answer.total) || !Array.isArray(ids) || !ids.every(named)
+    || new Set(ids).size !== ids.length || answer.passed < 0 || answer.total < cases.length || answer.passed + ids.length !== answer.total
+    || (answer.exitStatus === 0 && ids.length > 0)) {
+    return { problem: { reason: `the report of the regression cases contradicts itself, the exit status ${answer.exitStatus}, or the ${cases.length} cases of the unit, which are among those tools/conform runs (printedCount ${JSON.stringify(answer.printedCount)}, passed ${JSON.stringify(answer.passed)}, total ${JSON.stringify(answer.total)}, failing ${JSON.stringify(ids)}; ${command})`, ...detail } }
+  }
+  return { failing: ids }
+}
+
 const unit = args.id
 const critical = args.critical
 const said = answer => (typeof answer.detail === 'string' && answer.detail ? { detail: answer.detail } : {})
@@ -306,11 +347,16 @@ const base = { ...head, cases: run.cases, diffs: run.diffs, simulatorCrashes: ru
 
 if (!differs) {
   // An earlier run of this id may have left its regression cases unmerged in the shard, because a
-  // group had not merged or the merge was lost. With no diff left every fix is in, so they go now.
+  // group had not merged or the merge was lost. That no case differs here says nothing of main: the
+  // fix of a group that is refused or lost stays in the shard, where the fuzzer ran. So this run
+  // submits nothing and names the state.
   const left = await commitsOf(unit, 'left', 'Judge', critical)
   if (left.problem) return { ...base, status: 'lost', stage: 'commit-check', ...left.problem }
   if (left.commits.length === 0) return { ...base, status: 'clean' }
-  return finish(unit, { ...base, groups: [] }, critical, REVIEWERS, null)
+  return {
+    ...base, status: 'cases-unmerged', commits: left.commits,
+    reason: `no case differs in the shard, and ${left.commits.length} commits of the unit ${unit} are not on main; the shard holds the fixes of groups that have not merged, so this run does not show that main holds them, and the unit was not submitted. Once harness/state/merge-log.jsonl shows every group ${unit}-<slug> of the earlier results merged, run in the shard: harness/merge-request --item ${unit} --reviewers ${REVIEWERS}`,
+  }
 }
 
 phase('Minimize')
@@ -395,4 +441,14 @@ if (!Array.isArray(fixes) || fixes.length !== wanted.length || fixes.some((fix, 
 // The regression cases are a unit that no group's merge carries: it is submitted once every fix is
 // on main, without an area, since its files are no area's and the cases may belong to several.
 if (fixes.some(fix => fix.status !== 'merged')) return { ...found, status: 'groups-unmerged', groups: fixes }
+// Each merge took main back into the shard, so the shard now holds every fix that main holds. The
+// gates judged the areas' probes; whether the cases still differ is judged here, before the merge.
+const regressed = await regressionsOf(grouped.groups[0].area, regressionCases)
+if (regressed.problem) return { ...found, status: 'lost', stage: 'regressions', groups: fixes, ...regressed.problem }
+if (regressed.failing.length > 0) {
+  return {
+    ...found, status: 'cases-differ', groups: fixes, failing: regressed.failing,
+    reason: `every group merged and tools/conform still prints FAIL regression for ${regressed.failing.join(', ')} in the shard, so the unit ${unit} was not submitted and its commits stay in the shard`,
+  }
+}
 return finish(unit, { ...found, groups: fixes }, critical, REVIEWERS, null)
