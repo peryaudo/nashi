@@ -1,11 +1,19 @@
 # DECISIONS — architecture decision records
 
 Format: number, date, situation, decision, rationale, rejected alternatives.
-ADR-0002 is reserved for the means of realization adopted in M2 (PROMPT.md §9.1).
 
 ## ADR-0001 — Execution approach: Linux-native with an ObjC runtime
 
 - 2026-11-23. The execution approach is the one PROMPT.md §6.1 fixes (objc4 ported to ELF and glibc, swiftc and the standard library rebuilt for a custom target with ObjC interop, the frameworks on top); no other approach is considered, only the means of realization may change (§6.2).
+
+## ADR-0002 — The means of realization adopted in M2
+
+- 2026-11-28 (cycle 32). Situation: §9.1 M2 asks for a record of the means by which the approach of §6.1 was realized, once the acceptance tests pass. They passed in cycle 31 (tests 1 to 5 in one run of `toolchain/acceptance/run` on `c66ee185`; test 6 by `toolchain/rebase`).
+- Decision, the compiler: the fork is the official Swift 6.4.3 sources (pins in `toolchain/PINS.json`) with a series of 23 patches to `swiftlang/swift` alone, kept as `git format-patch` files in `toolchain/patches/swift/` and applied by `toolchain/build`; no other repository of the release is patched. The series adds a target of its own, `<arch>-nashi-linux-gnu`: an ELF and glibc target on which `os(iOS)`, `targetEnvironment(simulator)` and Objective-C interop are true, availability is answered for one iOS version, clang compiles for the Apple Objective-C runtime ABI, the driver links with lld and puts `objcrt.o` into every image, and Concurrency runs on Linux's libdispatch (ADR-0031). The standard library of the target is built from the same sources by the same job. This is the first means of §6.2, with the changes held toward the target definition, the driver and the build configuration of the standard library; the compiler proper is touched in few places.
+- Decision, the runtime: objc4-951.7 is vendored in `ThirdParty/objc4/` and ported there to ELF and glibc as a shared library of its own, `libobjc.so.A` (APSL, isolated: §2.2 item 4, ADR-0024). Apple's sources are used almost whole; what depended on Mach-O and dyld (image registration, section lookup, image notifications) is written anew in `ThirdParty/objc4/elf/`: each image registers its metadata sections from a constructor of `objcrt.o` by the linker's `__start_`/`__stop_` symbols, and the arm64 messenger is the original rewritten for an ELF assembler. The compilers emit Apple-format metadata unchanged. Blocks are objects over the toolchain's Blocks runtime. That is the first fallback of §6.2 ("rewrite the parts that depend on Mach-O and dyld for ELF"); the second (a runtime of our own) was not needed.
+- Decision, on top: the module `ObjectiveC` is `Sources/ObjCRuntime/` with headers written from the documentation (ADR-0032); Foundation has the root class with memory management on the runtime and the bridge of `String` and `Array` (with four members known from swiftlang/swift, ADR-0034); `UIKit` is an empty importable module. The build daemon builds every module of `Sources/` for the target as its second step (ADR-0036).
+- What this leaves open (all in `docs/known-gaps.md`): aarch64 only (no ELF messenger for x86_64); a closure handed to ObjC as a block needs `-lBlocksRuntime` by hand; the names of the three block classes are placeholders until `Foundation/BlockClasses`; the patch series moves mechanically over a patch release but three patches conflict over a minor release.
+- Rejected: a runtime written from scratch, a Mach-O loader, and pure Swift without a runtime (the last two are outside §6.1 and were never tried).
 
 ## ADR-0003 — Pinned oracle environment and Swift toolchain
 
@@ -72,11 +80,9 @@ M0 was recorded complete on 2026-11-23 (cycle 1): `make build` and `make check` 
 
 - 2026-11-24. After eight cycles of rules, regeneration and rework with no probe run, PROMPT_AMENDMENTS item 22 was written: a regeneration needs a concrete defect named by a finding and happens once per milestone unless a judge is wrong; `rule-amend` at most once in three cycles and not for catch-all kinds; open non-must-fix findings go to `docs/known-gaps.md`; document corrections are the supervisor's; completion-path items fill the slots first and rework takes at most one in three.
 
-
 ## ADR-0017 — One reviewer at most
 
-- 2026-11-24. By the human's instruction no unit has more than one reviewer, on critical paths and in trial runs as well; no adjudicator is launched and review yield is no longer recorded (PROMPT_AMENDMENTS item 23). The models per role are unchanged.
-
+- 2026-11-24. By the human's instruction no unit has more than one reviewer, on critical paths and in trial runs as well; no adjudicator is launched and review yield is no longer recorded (PROMPT_AMENDMENTS item 23).
 
 ## ADR-0018 — Before Nashi has its own Foundation, a value-type area is judged against a baseline
 
@@ -104,9 +110,7 @@ Decision (2026-11-25, cycle 15): completion condition (a) of M1 is read literall
 
 ## ADR-0023 — M1 completion record; M2 is decomposed with shared sources outside the worktrees
 
-- 2026-11-25 (cycle 16). M1 complete on main after `622888c`: every work item of §9.1 M1 merged; 6,639 public and 1,638 holdout value-type Foundation probes in fourteen areas, each with a golden of three agreeing runs; verifications (a), (b) and (c) hold; `area-loop` was trialled on three areas in cycle 11. `STATUS.json`: Foundation public 6,236 of 6,639 PASS (93.9%), 403 FAIL or TRAP (baseline areas, ADR-0018; queued under `## M4`), none quarantined. No newer runtime, toolchain or model at completion.
-- Decision for M2: the sources and the build tree of the Swift fork lie in `$NASHI_TOOLCHAIN_DIR` outside every worktree (`toolchain/` in git holds pins, patches and scripts), and objc4 is vendored unmodified in `ThirdParty/objc4/` and ported there. ADR-0002 is written when the acceptance tests pass.
-
+- 2026-11-25 (cycle 16). M1 complete on main after `622888c`: every work item of §9.1 M1 merged; 6,639 public and 1,638 holdout value-type Foundation probes in fourteen areas, each with a golden of three agreeing runs; verifications (a), (b) and (c) hold; `area-loop` was trialled on three areas in cycle 11.
 
 ## ADR-0024 — objc4's LLVM-derived headers stay inside the vendored directory; M2 trial record
 
@@ -117,10 +121,7 @@ Decision (2026-11-25, cycle 15): completion condition (a) of M1 is read literall
 ## ADR-0025 — Pruning past the criteria of CYCLE.md step 10 when a state file stays over its budget
 
 - Date: 2026-11-26 (cycle 20)
-- Situation: `tools/state-budget` named `docs/known-gaps.md`, `DECISIONS.md`, and `harness/review-findings.jsonl`, and the overseeing session asked that they be pruned. The criteria of `harness/CYCLE.md` step 10 removed almost nothing: every gap still holds, only the M0 ADRs predate the previous milestone and they were one sentence already, and no finding is of a unit merged before M1.
 - Decision: by the purpose of PROMPT_AMENDMENTS item 25 (what every cycle reads holds only what is live): (1) the findings of units merged in a completed milestone are deleted from the log; (2) an ADR of a completed milestone that records a one-off repair, or whose decision an amendment states in full, is cut to its heading and one sentence, and an ADR that a rule, an amendment, or `harness/CYCLE.md` cites stays whole; (3) a gap that is a list of probe names the judges can print is kept as the areas and their counts, with the way to list the names.
-- Rationale: nothing that still holds was dropped: every gap is still listed, every decision is still stated, and git history keeps the text (`git log -p -- <file>`).
-- Rejected alternatives: raising the budgets (the files would keep growing); leaving the files over budget every cycle.
 
 ## ADR-0026 — `Published` declares the two members the compiler requires of a property wrapper, though no documentation page lists them
 
@@ -155,13 +156,9 @@ Decision (2026-11-25, cycle 15): completion condition (a) of M1 is read literall
 
 ## ADR-0032 — The headers of the ObjectiveC module are written from the documentation; no header of objc4 is taken
 
-- Date: 2026-11-28 (cycle 28, `M2/objc-headers-provenance`; cycle 29, `M2/objc-headers-paraphrase`). The header-by-header record is in this file at commit `1daec88a` (`git show 1daec88a:DECISIONS.md`); cut to its main points in cycle 29 (ADR-0025).
+- Date: 2026-11-28 (cycle 28, `M2/objc-headers-provenance`; cycle 29, `M2/objc-headers-paraphrase`). The header-by-header record is in this file at commit `1daec88a` (`git show 1daec88a:DECISIONS.md`); cut to its main points in cycles 29 and 32 (ADR-0025); the judge is `Sources/ObjCRuntime/Tests/HeaderProvenanceTests.swift`.
 - Situation: reviews found that the Apache-2.0 headers in `Sources/ObjCRuntime/include/objc/` held constructs that read like the APSL headers of objc4 (§2.2 item 4), and after a first rewrite that four of them (`OBJC_EXTERN`, the expansions of `OBJC_ENUM`/`OBJC_OPTIONS`, the values of `objc_AssociationPolicy`, the fields of `objc_super`) had changed only at the level of tokens.
 - Decision: every such construct is written from its documentation page; no header is taken from `ThirdParty/objc4/`, and the include directory holds Apache-2.0 files only. Facts no page states (that Swift sees `OBJC_OLD_DISPATCH_PROTOTYPES == 1`, the values of the enumerations, that C++11 is where `OBJC_ENUM` names an enumeration) are read in objc4 (§2.1 item 4) and each header says so. `OBJC_ENUM` gives C++ and Objective-C++ one type (the enumeration from C++11 on, the integer type before); `OBJC_OPTIONS` is the integer type in every C++; `objc_AssociationPolicy` is declared as its page declares it, without `OBJC_ENUM`.
-- What still coincides with objc4, knowingly: single lines (a type, a function, a field, an enumerator, a one-line macro; of the four constructs exactly five lines: the two definitions of `OBJC_EXTERN`, `OBJC_ASSOCIATION_ASSIGN = 0,`, `OBJC_ASSOCIATION_COPY_NONATOMIC = 3,`, `struct objc_super {`), and four runs of three lines or more that the judge lists by their text: the `Class`/`objc_object`/`id` declarations (`objc.h`), the opaque types and the two small structs of `runtime.h`, the two enumerators of `objc-sync.h`, and the module map.
-- Judge: `Sources/ObjCRuntime/Tests/HeaderProvenanceTests.swift` fails when a header shares three consecutive code lines, a whole comment, or six consecutive words of a comment with a file of `ThirdParty/objc4/` ending in `.h`, `.c`, `.m`, `.mm`, `.cpp`, `.s`, `.S` or `.modulemap` (no other file is read; comments are joined only across consecutive `//` lines), and for the four constructs it compares single lines. `ObjCFrameworkTests.swift` holds the constructs to their behavior in C, C++, Objective-C, Objective-C++ and Swift.
-- Rejected: staging objc4's own headers for the module (they would be installed by `build-frameworks` and `ThirdParty/objc4/elf/build`, and declare functions the documentation does not list); comparing single lines everywhere (every documented declaration would fail).
-- Open after the review of cycle 29 (none must-fix, `docs/known-gaps.md`, `NOTES_FOR_HUMAN.md`): the two lines of `OBJC_EXTERN` are objc4's, the association values are objc4's numbers in another notation, the fields of `objc_super` differ from objc4's by the order of qualifiers, and the single-line judge passes any one-token difference. They are kept as facts of the library's interface that have one form; a probe of the `rawValue` of the five policies would replace objc4 as the source of those numbers. Not queued a third time (PROMPT_AMENDMENTS item 22 (b)).
 
 ## ADR-0033 — Four members without a documentation page in the bridge (superseded by ADR-0034)
 
@@ -172,8 +169,6 @@ Decision (2026-11-25, cycle 15): completion condition (a) of M1 is read literall
 - Date: 2026-11-28 (cycle 29)
 - Situation: ADR-0033 left open whether answering the four selectors the standard library sends is against §2.1 item 1, and queued a critical task to remove them or patch them away. While cycle 29 ran that task, the human answered in the supervising session (PROMPT_AMENDMENTS item 28, commit `78cab7f9`): official OSS is a permitted source for such an API and what is implemented stays.
 - Decision: this supersedes the open question of ADR-0033. The four members stay as merged. The run was stopped before it committed; its uncommitted files in `shard-0` (a patch 0024 that made the target's standard library send none of the four, the removal, tests) were discarded, nothing was recorded for the item, its BACKLOG line is ticked, and the shared toolchain tree it had built from 24 patches is rebuilt from main's 23. M2 completion no longer waits for it.
-- Rejected: keeping patch 0024 for its own sake (it costs the fast paths of bridged strings and is one more patch to rebase); letting the run finish and reverting it.
-- Still open from the same review, not must-fix: `NSMutableArray`, `NSDictionary`, `NSSet`, `NSEnumerator` are empty classes (`docs/known-gaps.md`) until their areas in M4.
 
 ## ADR-0035 — A spec memo does not record the text or the source file of a crash of Apple's code
 
@@ -181,4 +176,18 @@ Decision (2026-11-25, cycle 15): completion condition (a) of M1 is read literall
 - Situation: the memo of `Combine/ErrorHandling` recorded, for a second failure of the upstream of `catch` and `tryCatch`, what the host log said of the fatal error and the name of the Apple source file it came from. The oracle returns the log of a crashed probe to its author (§7.2 item 5), but §2.1 item 3 lists what may be recorded of Apple's software: values of public APIs, screenshots, compiler diagnostics. The reviewer left the choice to the supervisor.
 - Decision: by the §3 row on doubtful actions, the conservative side. A memo says of such a case only that the process ended, with the precondition and the bounding probes (R64). The sentence was cut from `docs/spec/Combine/ErrorHandling.md` by the supervisor (PROMPT_AMENDMENTS item 22 (e)). The implementation stays: one subscription type for both operators follows from their documented behavior being the same up to the throwing closure, and the precondition it traps on is the one the probes bound.
 - Rejected: keeping the sentence as an observation (a file name of Apple's sources is not a public-API value); reverting the merged unit (nothing in `Sources/` depends on the sentence).
+
+## ADR-0036 — `M2/build-with-nashi-toolchain` delivers the build of `Sources/` for the target; the probe stage follows Nashi's Foundation
+
+- 2026-11-28 (cycle 32). Situation: the item asked that the build daemon, `make check` and the probe runner build with Nashi's toolchain (§6.3). ProbeKit, the probe host and the 6,236 listed Foundation probes import the Foundation of the official toolchain (RunLoop, Timer, Date, Data, NSNumber and all the value types), and Nashi's Foundation for the target holds the root class, `NSString` and `NSArray` until M4. Building the probe stage for the target now would make every listed probe fail (§2.3 item 4). The reviewer marked the partial delivery must-fix and asked for this record; the fixer could not write it (outside the unit).
+- Decision: the unit merged as it is (`6bb74dd4`, judged by a full `make check`): a build of the daemon is the package with the official toolchain and then every module of `Sources/` for `<arch>-nashi-linux-gnu` with Nashi's compilers, and either step failing fails the build. The probes still run against the first step's build. Building ProbeKit, the host and the probes for the target and running the ratchet list against that build is queued as `M4/probe-stage-on-target` under `## M4`, to run when Nashi's Foundation provides what they import; until then a difference that exists only on the target is caught by compilation and by the acceptance tests, not by probes (`docs/known-gaps.md`, "Harness"). §6.3 ("after M2 all modules are built with Nashi's toolchain") holds for the modules of `Sources/`.
+- Rejected: building the stage for the target now (fails the ratchet); keeping M2 open for it (it is not a completion condition of §9.1, and it cannot be met before M4's Foundation).
+
+## ADR-0037 — M2 completion record; M3 continues without a new trial run
+
+- 2026-11-28 (cycle 32). M2 complete on main at `6bb74dd4`, on which a full `make check` passed. Acceptance tests of §9.1: 1 to 5 pass (one run of `toolchain/acceptance/run` with Nashi's toolchain and modules on `c66ee185`, cycle 31; the runner is also part of `make check` through `toolchain/tests/test_acceptance.py`); test 6 passes from 6.4.2 to the pinned 6.4.3, and what that run does not show and the tracking procedure are in `docs/known-gaps.md` ("Toolchain"). The means of realization are in ADR-0002. The plateau rule was not used.
+- `STATUS.json` at completion: public 12,020 PASS of 12,429 (Combine 5,784 of 5,790 with 6 quarantined and none failing, in thirteen areas; Foundation 6,236 of 6,639, the 403 baseline failures of ADR-0018 queued under `## M4`); holdout 3,008 PASS of 3,111 (Combine 1,473 of 1,473). No TRAP, no NO_GOLDEN.
+- Unmet or left open, none a completion condition: the probe stage is not built for the target (ADR-0036); aarch64 only; the block class names (`Foundation/BlockClasses`); the open harness findings of `docs/known-gaps.md`.
+- §3 rows at completion: the Mac's newest installed runtime is the pinned iOS 26.2 (Xcode 26.3; `harness/oracle-request --kind env`), the newest Swift release tag is the pinned 6.4.3, and no successor of Fable 5.2 or Opus 5.5 is available: nothing switches.
+- Decision for M3: thirteen Combine areas were merged beside M2 through `area-loop` under the rules as they stand, which is more than the trial of §4.6 measures, so M3 goes on without a separate trial run. The open lines of `## M2` move to `## M3` (Combine areas, the narrow regenerations, harness tasks) or `## M4` (what needs the ObjC-layer Foundation). M4 may now start (§9.1 M2); it is decomposed when M3's queue of areas is empty or waits on the oracle, and its first units get the trial of §4.6.
 
