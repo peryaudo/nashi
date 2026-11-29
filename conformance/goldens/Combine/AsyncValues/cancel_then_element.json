@@ -4,7 +4,7 @@
     {
       "key": "outcomes after the cancellation",
       "kind": "value",
-      "value": ["nil", "done"]
+      "value": ["nil"]
     },
     {
       "key": "upstream after the cancellation",
@@ -19,10 +19,10 @@
     {
       "key": "outcomes after the element",
       "kind": "value",
-      "value": ["nil", "done"]
+      "value": ["nil"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "9d41a576a9fa3c7104c35fe5be8e953266d0aeebfa0e9bb979ff55fe8980f9bf"
+  "source_sha256": "391c67db577aa8929f61d55cce19695490bdb313a898d368f52e4943e6e51e95"
 }

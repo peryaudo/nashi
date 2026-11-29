@@ -17,6 +17,16 @@
       "value": "max(0)"
     },
     {
+      "key": "outcomes while held",
+      "kind": "value",
+      "value": ["7", "first task done", "8"]
+    },
+    {
+      "key": "upstream while held",
+      "kind": "value",
+      "value": ["subscribe", "request max(1)", "request max(1)"]
+    },
+    {
       "key": "outcomes",
       "kind": "value",
       "value": ["7", "first task done", "8", "done"]
@@ -29,5 +39,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "bbabf942e7740b9979aecf9f7d73f1e7796e88c570d40a509d370f4d512311a8"
+  "source_sha256": "898c1f665129d18a3e0d4fd12fcf02179072797c010cd212974518a51d38bc72"
 }
