@@ -1,5 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
 
+#if canImport(Glibc)
+import Glibc
+#elseif canImport(Musl)
+import Musl
+#elseif canImport(Darwin)
+import Darwin
+#endif
+
 extension Publishers {
     /// A publisher that calls `connect()` on its upstream when a subscriber attaches while none
     /// is attached, and cancels that connection when the last attached subscriber cancels.
@@ -16,7 +24,7 @@ extension Publishers {
         private let lock = CombineLock()
         private var attached = 0
         private var connection: (any Cancellable)?
-        private var connecting = false
+        private var connectingThread: pthread_t?
 
         public init(upstream: Upstream) {
             self.upstream = upstream
@@ -24,16 +32,18 @@ extension Publishers {
 
         public func receive<S>(subscriber: S) where S: Subscriber, Upstream.Failure == S.Failure, Upstream.Output == S.Input {
             let first: Bool = lock.withLock {
-                precondition(!connecting, "Publishers.Autoconnect: a subscriber attached while its connect() to the upstream was in progress")
+                if let connectingThread {
+                    precondition(pthread_equal(connectingThread, pthread_self()) == 0, "Publishers.Autoconnect: a subscriber attached from inside its own connect() to the upstream")
+                }
                 attached += 1
                 return attached == 1
             }
             upstream.subscribe(Inner(parent: self, downstream: subscriber))
             guard first else { return }
-            lock.withLock { connecting = true }
+            lock.withLock { connectingThread = pthread_self() }
             let made = upstream.connect()
             lock.withLock {
-                connecting = false
+                connectingThread = nil
                 connection = made
             }
         }
@@ -50,7 +60,7 @@ extension Publishers {
         }
 
         /// What one subscriber is attached to the upstream through; its description is that of
-        /// the upstream's subscription.
+        /// the upstream's subscription until a cancel or a completion lets that subscription go.
         private final class Inner<Downstream>: Subscriber, Subscription, CustomStringConvertible, CustomPlaygroundDisplayConvertible
         where Downstream: Subscriber, Downstream.Input == Upstream.Output, Downstream.Failure == Upstream.Failure {
             typealias Input = Upstream.Output
@@ -61,6 +71,7 @@ extension Publishers {
             private let downstream: Downstream
             private var status = SubscriptionStatus.awaitingSubscription
             private var given: (any Subscription)?
+            private var kept: (description: String, playground: Any)?
             private var cancelled = false
 
             init(parent: Autoconnect, downstream: Downstream) {
@@ -98,6 +109,7 @@ extension Publishers {
                     return true
                 }
                 guard subscribed else { return }
+                letGiven()
                 downstream.receive(completion: completion)
             }
 
@@ -118,23 +130,45 @@ extension Publishers {
                     return previous
                 }
                 guard let previous else { return }
+                letGiven()
                 if case .subscribed(let upstream) = previous {
                     upstream.cancel()
                 }
                 parent.detach()
             }
 
-            var description: String {
-                guard let given = lock.withLock({ given }) else { return "Autoconnect" }
-                return String(describing: given)
+            /// Keeps the texts of the upstream's subscription and lets the object go, which may
+            /// hold this subscription in turn.
+            private func letGiven() {
+                guard let given = lock.withLock({ given }) else { return }
+                let shown = (Self.describe(given), Self.playground(given))
+                lock.withLock {
+                    kept = shown
+                    self.given = nil
+                }
             }
 
-            var playgroundDescription: Any {
-                guard let given = lock.withLock({ given }) else { return description }
+            private static func describe(_ given: any Subscription) -> String {
+                String(describing: given)
+            }
+
+            private static func playground(_ given: any Subscription) -> Any {
                 if let shown = given as? CustomPlaygroundDisplayConvertible {
                     return shown.playgroundDescription
                 }
-                return description
+                return describe(given)
+            }
+
+            var description: String {
+                let (given, kept) = lock.withLock { (given, kept) }
+                if let given { return Self.describe(given) }
+                return kept?.description ?? "Autoconnect"
+            }
+
+            var playgroundDescription: Any {
+                let (given, kept) = lock.withLock { (given, kept) }
+                if let given { return Self.playground(given) }
+                return kept?.playground ?? description
             }
         }
     }
