@@ -9,8 +9,10 @@ Spec memo for the operator the `Publisher` page groups under "Buffering elements
 (`TopLevelEncoder`, `TopLevelDecoder`) (PROMPT.md §7.6 step 2). Every statement under "Documented
 behavior" is an own-words summary of the cited page; nothing is quoted. "Unspecified" marks what
 the pages do not say; each such item states the inputs that make the open answers differ and the
-value that tells them apart. The oracle has not run for this area: no statement here rests on an
-observation.
+value that tells them apart. The oracle has run the public probes of this area; what their goldens
+answered is under "Answers from the oracle", each answer with the probe whose golden shows it. One
+statement under "Documented behavior" is contradicted by the simulator, and its line says so (the
+requests of `byRequest`).
 
 The coders of this area are types of the probe (`BACKLOG.md`): the conformances of Foundation's
 `JSONEncoder`, `JSONDecoder`, `PropertyListEncoder`, and `PropertyListDecoder` to the two
@@ -205,7 +207,10 @@ To be lifted into `DECISIONS.md` by the supervisor; a unit does not edit that fi
   elements equal to its size; after that it goes on asking, so as to try to keep the buffer full
   [keepFull].
 - `byRequest`: nothing is fetched ahead; requests are made on demand, and the strategy only
-  passes the downstream's requests on to the upstream [byRequest].
+  passes the downstream's requests on to the upstream [byRequest]. The simulator contradicts this:
+  the buffer asks the upstream for `unlimited` when the subscription arrives and passes none of the
+  downstream's requests on (`buffer_by_request_initial_request`, `buffer_requests_empty_by_request`);
+  the implementation does what the simulator does (R2).
 - `dropNewest`: with the buffer full, the element that has just arrived is discarded [BScases].
 - `dropOldest`: with the buffer full, the oldest element in the buffer is discarded [BScases].
 - `customError`: with the buffer full, the closure is run to supply an error [BScases]. [article]
@@ -716,6 +721,163 @@ and `10`.
   (the failure type is `any Error` there): the overflow error the downstream receives, told apart
   from an error the encoder threw (`refused`), with the encoder refusing nothing.
 
+## Answers from the oracle
+
+What the goldens of the public probes answered for the items above; each answer names the probes
+whose goldens show it. The implementation in `Sources/Combine/PublishersBuffer.swift`,
+`PublishersEncode.swift`, and `PublishersDecode.swift` follows these answers.
+
+K: every compile probe built (`compile_*`), with the change to K4 recorded there. K9 and K10:
+the existential encoder returns `<7>` as a `String` (`coder_existential_encoder`), and the generic
+functions return `<7>` and 7 (`coder_generic_functions`).
+
+S: `==` and `!=` of `PrefetchStrategy` are true exactly for equal cases
+(`strategy_prefetch_equality`); a set of the three values holds 2 and both cases, equal cases hash
+equal and the two cases differ (`strategy_prefetch_hashing`); as a dictionary key and in arrays it
+behaves as any equatable value (`strategy_prefetch_collections`). The texts are the case names
+(`keepFull`, `byRequest`, `dropNewest`, `dropOldest`), `String(reflecting:)` of a prefetch case is
+`Combine.Publishers.PrefetchStrategy.<case>`, every case mirrors with the display style `enum`, and
+only `customError` has a child (`strategy_prefetch_texts`, `strategy_buffering_texts`). Making a
+`customError` case, storing it in a publisher, and reading it back never calls the closure; the
+closure read back is the one stored (`strategy_custom_error_closure`).
+
+B, the subscription:
+- Nothing happens before a subscriber arrives (B2, `buffer_before_subscriber`); the properties
+  hold what was given, from the operator and the initializer alike, also for the sizes 0 and -1
+  (B1, B38 to B40: `buffer_properties_operator`, `buffer_properties_init`,
+  `buffer_size_zero_properties`, `buffer_size_zero_keep_full_properties`,
+  `buffer_negative_size_properties`).
+- The buffer subscribes one object of its own to the upstream, and that object is also the
+  subscription the downstream receives: a class, `Subscription`, `CustomStringConvertible`,
+  `CustomReflectable`, and `CustomPlaygroundDisplayConvertible`, with the text and playground text
+  `Buffer`, no display style, and the mirror labels `values`, `state`, `downstreamDemand`, and
+  `terminal` (B4, `buffer_inner`). Each subscriber gets one of its own (B46,
+  `buffer_two_downstreams`).
+- When the upstream's subscription arrives, the buffer first asks it for `max(size)` under
+  `keepFull` (`max(0)` for size 0, `max(Int.max)` for `Int.max`) or for `unlimited` under
+  `byRequest`, whatever the size, and only then hands itself to the downstream (B3, B5, B6, B39,
+  B40, B41: `buffer_subscribe_order_keep_full`, `buffer_subscribe_order_by_request`,
+  `buffer_keep_full_initial_request`, `buffer_by_request_initial_request`,
+  `buffer_size_zero_keep_full_subscribe`, `buffer_negative_size_hand_over`,
+  `buffer_size_max_keep_full`). A second subscription is cancelled and the first stays in use (B32,
+  `buffer_second_link`). An element or a finish before the subscription reaches nobody; the element
+  gets `max(0)` (B31, `buffer_element_before_link`, `buffer_finish_before_link`). A cancel before
+  the subscription cannot be made: the downstream has no subscription yet (B34,
+  `buffer_cancel_before_link_keep_full`, `buffer_cancel_before_link_by_request`).
+
+B, requests and delivery:
+- A request of the downstream never reaches the upstream by itself, under either strategy, and a
+  request of `.none` does nothing (B7, B12: `buffer_requests_empty_keep_full`,
+  `buffer_requests_empty_by_request`, `buffer_request_none_keep_full`,
+  `buffer_request_none_by_request`).
+- An element is stored when fewer than `size` elements are stored; then, while the downstream has
+  demand, the oldest stored elements are delivered inside the same call (B14, B15, B16:
+  `buffer_delivery_with_demand`, `buffer_stored_then_request_keep_full`,
+  `buffer_stored_then_request_by_request`, `buffer_demand_left_over_keep_full`,
+  `buffer_demand_left_over_by_request`). The demand the downstream returns from `receive(_:)` adds
+  to its demand (B11, `buffer_downstream_returned_demand_keep_full`,
+  `buffer_downstream_returned_demand_by_request`).
+- What the buffer returns to the upstream: under `byRequest` always `max(0)`; under `keepFull`
+  `max(1)` when the element was delivered inside the call, `max(0)` when it stayed stored or was
+  dropped (B9, B10: `buffer_keep_full_thereafter`, `buffer_returned_demand_keep_full`,
+  `buffer_returned_demand_by_request`).
+- Under `keepFull`, a request of the downstream that delivers stored elements asks the upstream
+  afterwards for `max` of the number delivered, after the deliveries; under `byRequest` it asks
+  nothing (B8, B23: `buffer_request_with_stored_keep_full`, `buffer_request_with_stored_by_request`,
+  `buffer_drop_newest_keep_full`, `buffer_drop_oldest_keep_full`).
+- A request made from inside `receive(_:)` adds its demand and delivers nothing by itself; the
+  delivery in progress goes on with it, and the request to the upstream counts every element that
+  delivery handed out (B13, `buffer_request_inside_receive`).
+
+B, overflow:
+- An element is an overflow when `size` or more elements are stored, also with demand left (size 0
+  with demand drops the element: `buffer_size_zero_element_with_demand`), and with a negative size
+  every element is one (`buffer_negative_size_element`). Exactly `size` elements are no overflow
+  (B17, `buffer_full_exact`).
+- `dropNewest` discards the arriving element; `dropOldest` discards the oldest stored one and
+  stores the arriving one; neither asks or cancels the upstream (B17, B18, B19, B23, B24, B37, B44:
+  `buffer_full_one_over_drop_newest`, `buffer_full_one_over_drop_oldest`,
+  `buffer_drop_newest_by_request`, `buffer_drop_oldest_by_request`,
+  `buffer_room_by_delivery_drop_newest`, `buffer_room_by_delivery_drop_oldest`,
+  `buffer_size_one_keep_full`, `buffer_size_one_by_request`, `buffer_subject_keep_full`,
+  `buffer_subject_by_request`).
+- `customError`: inside the overflowing call the closure runs once, then the upstream is cancelled;
+  the error waits behind the stored elements as a finish does and reaches the downstream only on
+  demand, after them (B20, B21, B37, B38: `buffer_custom_error_moment_keep_full`,
+  `buffer_custom_error_moment_by_request`, `buffer_custom_error_stored`,
+  `buffer_full_one_over_custom_error`, `buffer_size_zero_element_custom_error`). Later elements and
+  completions are ignored and the closure does not run again (B22, `buffer_custom_error_after`).
+
+B, completion and cancellation:
+- A finish waits behind the stored elements and goes out once nothing is stored and the downstream
+  has demand left; with the buffer empty and no demand it waits for a request (B25, B26, B27:
+  `buffer_finish_with_stored`, `buffer_finish_with_two_stored`, `buffer_finish_empty`). Under
+  `keepFull` the upstream is still asked for the elements a request delivered after the finish, and
+  after the overflow error (`buffer_finish_with_stored`, `buffer_size_one_keep_full`).
+- A failure of the upstream reaches the downstream at once, with or without demand, and the stored
+  elements are discarded (B28, B29, X4: `buffer_failure_with_stored`, `buffer_failure_empty`,
+  `together_buffer_after_decode`).
+- After a completion reached the downstream, elements, completions, and requests do nothing (B30,
+  `buffer_events_after_finish`, `buffer_events_after_failure`).
+- `cancel()` cancels the upstream once; later cancels, requests, and elements do nothing (B33,
+  `buffer_cancel_with_stored`). A cancel from inside `receive(_:)` does not stop the delivery in
+  progress: the rest of what the request released is still delivered, and under `keepFull` the
+  upstream is still asked for it (B35, `buffer_cancel_inside_receive`).
+- Neither a cancel, a finish, nor the overflow error releases the downstream or the closure while
+  the upstream holds the buffer's object (B36, `buffer_lifetime_after_cancel`,
+  `buffer_lifetime_after_finish`, `buffer_lifetime_after_overflow`).
+
+B, with other publishers: `byRequest` over a sequence takes the whole sequence while the
+subscription is handed over, keeps `size` elements, and drops the rest; `keepFull` takes it `size`
+at a time (B42, B43: `buffer_sequence_sink`, `buffer_sequence_stepwise_by_request`,
+`buffer_sequence_stepwise_keep_full`). `Just`, `Empty`, and `Fail` pass through unchanged (B45,
+`buffer_just_empty_fail`); B47 to B49 behave as the items above predict (`buffer_erased_mapped`,
+`buffer_erased_mapped_init`, `buffer_flat_map`, `buffer_custom_error_catch`).
+
+E and D (the two operators behave alike):
+- Nothing happens before a subscriber arrives, and `upstream` is the given publisher (E1, D1:
+  `encode_upstream_operator`, `encode_upstream_init`, `decode_upstream_operator`,
+  `decode_upstream_init`).
+- One object of the operator is subscribed to the upstream and is the downstream's subscription,
+  with the text `Encode` or `Decode`, no display style, and the mirror labels `downstream`,
+  `finished`, and `upstreamSubscription` (E3, D3: `encode_inner`, `decode_inner`). It is handed to
+  the downstream at once when the upstream's subscription arrives, and every request, `.none`
+  among them, is passed on unchanged (E2, E6, D2, D7: `encode_subscribe_order`, `encode_requests`,
+  `encode_request_none`, `decode_subscribe_order`, `decode_requests`, `decode_request_none`).
+- Each element is coded before it is delivered, and what the downstream returns is returned to the
+  upstream; an element beyond the demand, or before the subscription, is coded and delivered all
+  the same (E4, E7, E16, D4, D8, D14: `encode_one_element`, `encode_beyond_demand`,
+  `encode_element_before_link`, `decode_one_element`, `decode_beyond_demand`,
+  `decode_element_before_link`). Requests and sends from inside `receive(_:)` are served at once,
+  nested in the delivery (E23, `encode_request_inside_receive`, `encode_send_inside_receive`).
+- The encoder is called with the upstream's output type (E5, `encode_types`); the decoder is asked
+  for the generic parameter `Output`, not for the value given as `type` (D5, D6: `decode_types`,
+  `decode_type_value_or_parameter`). An `Output` or a decoded value that is `nil` is delivered as an
+  element (E18, D16: `encode_optional_output`, `decode_optional`).
+- When the coder throws, the upstream is cancelled first and then the downstream receives the
+  coder's error; `max(0)` is returned, and later elements, completions, and requests do nothing
+  (E8, E9, E10, D9, D10, D11: `encode_throws`, `encode_after_throw_finish`,
+  `encode_after_throw_failure`, `encode_throws_first`, `decode_throws`,
+  `decode_after_throw_finish`, `decode_after_throw_failure`, `decode_throws_first`).
+- A finish or a failure of the upstream is passed on at once, with or without demand and before the
+  subscription (E11, E12, E16, D12, D14: `encode_finish`, `encode_upstream_failure`,
+  `encode_finish_before_link`, `decode_finish`, `decode_upstream_failure`,
+  `decode_finish_before_link`).
+- `cancel()` cancels the upstream once; afterwards nothing is coded or passed on (E14, D13:
+  `encode_cancel`, `decode_cancel`); a cancel before the subscription cannot be made (E15,
+  D13: `encode_cancel_before_link`, `decode_cancel_before_link`). A second subscription is cancelled
+  (E17, `encode_second_link`, `decode_second_link`).
+- The downstream and the coder stay alive while the upstream holds the operator's object, after a
+  cancel, a finish, or a throw (E20, D18: `encode_lifetime_after_*`, `decode_lifetime_after_*`).
+- A structure as the coder shares its box across subscriptions (E19, D17: `encode_value_coder`,
+  `encode_value_coder_two_downstreams`, `decode_value_coder`, `decode_value_coder_two_downstreams`).
+  The combinations of E13, E21, E22, D15, D19, D20, T1 to T5, X1, X2, and X5 behave as the items
+  above predict: elements are coded one at a time, interleaved in a chain (`together_round_trip`),
+  and the overflow error passes through `encode`'s failure type as itself
+  (`together_custom_error_encode`). X3: with `buffer` between them, the encoder runs for every
+  element as it arrives and the decoder only as stored elements are delivered
+  (`together_buffer_between`).
+
 ## Boundaries and interactions of each symbol
 
 For each public symbol: the items that are its ordinary use, its boundaries, and its interaction
@@ -793,3 +955,23 @@ written beside each (R62); the inputs that would settle the case are named.
   downstream's `receive(_:)` (E23).
 - The hash value of a `PrefetchStrategy` as a number: it differs between runs; only S2's
   comparisons are recorded.
+- The overflow error of `customError` while the downstream has demand left and nothing is stored
+  (reachable only with a size of 0 or below): no golden shows it. Taken: the error goes out inside
+  the overflowing call, as a finish does with an empty buffer and demand (B27). Inputs that would
+  settle it: `buffer(size: 0, prefetch: .byRequest, whenFull: .customError(...))`, the downstream
+  requesting `.unlimited`, one element sent.
+- A `cancel()` by the downstream after the overflow error has already cancelled the upstream, and
+  a failure of the upstream while a finish or the overflow error waits behind stored elements: no
+  golden shows them. Taken: the cancel is passed to the upstream's subscription again, and the
+  failure is ignored like every event after the upstream ended. Inputs that would settle them: B20
+  followed by `cancel()` and the link's log; 7 sent without demand, a finish, then a failure, then
+  `.unlimited`.
+- An element or a completion that the upstream sends from inside the downstream's `receive(_:)`
+  while the buffer delivers stored elements (only a request is probed there, B13). Taken: it is
+  handled as at any other time, and the delivery in progress hands out what it stores. Inputs that
+  would settle it: the buffer over a passthrough subject with two elements stored, the downstream
+  sending a third through the subject on its first element, then `.max(3)`.
+- For `encode` and `decode`: a request after the upstream completed, and a subscription that
+  arrives after a completion passed on before any subscription (E16). Taken: the request is not
+  passed on, and the subscription is cancelled. Inputs that would settle them: E11 followed by a
+  request and the link's log; E16's finish followed by the hand-over of the link.
