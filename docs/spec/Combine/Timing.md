@@ -10,8 +10,9 @@ timing (`debounce(for:scheduler:options:)`, `throttle(for:scheduler:latest:)`,
 quoted. "Unspecified" marks what the pages do not say; each such item states the inputs that make
 the open answers differ and the value that tells them apart.
 
-The oracle has not run for this area. Nothing below is an observation: every answer to an
-"Unspecified" item is open until a golden shows it.
+The oracle ran for this area in cycle 33. The items under "Unspecified" are kept as they were
+asked; the answers the goldens give, and the public probe that shows each, are in "Answers from
+the oracle run" below.
 
 ## Sources
 
@@ -700,6 +701,139 @@ and the interaction with another API are these.
   subscribed by itself, is the upstream unchanged; `scheduler` of the result is the object given
   and schedules for the probe when called directly; `customError` of the result can be called.
 
+## Answers from the oracle run
+
+Observed in the goldens of the public probes named; the implementation follows them (R63). "Reads"
+are the counters of `now` and `minimumTolerance`.
+
+- K1 to K3: every spelling and assignment builds (`compile_strides_clock`,
+  `compile_strides_immediate`, `compile_timeout_never`, `compile_result_types`).
+- D1, H1, L2, T1, M1: the properties hold what was given; building reads nothing and calls
+  nothing (`debounce_properties_operator`, `throttle_properties_operator`,
+  `delay_properties_operator`, `timeout_properties_operator`, `measure_properties_operator`).
+- D2, D3: the downstream gets its subscription inside the upstream's hand-over, and then the
+  upstream is asked for `.unlimited`; the downstream's requests never reach the upstream and the
+  scheduler is not called (`debounce_subscribe`, `debounce_upstream_demand`).
+- D4, D5: each element reads `now` and `minimumTolerance` once and calls the repeating form with
+  the date `now + dueTime`, the interval `dueTime`, the tolerance `minimumTolerance` and the
+  operator's options (`nil` without them); `receive(_:)` returns `.none`
+  (`debounce_one_element`, `debounce_one_element_no_options`, `debounce_returned_demand`).
+- D6, D7, D11, D12: a newer element schedules its own action and then cancels the one of the
+  element it replaces; only the newest is delivered, when its action runs, and the action first
+  cancels itself (`debounce_due_boundary`, `debounce_burst`, `debounce_separate_elements`,
+  `debounce_tie_at_due_date`).
+- D8 to D10: a replaced action delivers nothing; the action of the newest element delivers when it
+  is run early, without reading `now`; a second run delivers nothing
+  (`debounce_stale_action_by_hand`, `debounce_early_action_by_hand`, `debounce_action_twice`).
+- D13, D14: the action delivers only while the downstream has demand; without it the element is
+  dropped and a later request delivers nothing; demand returned from `receive(_:)` is counted
+  (`debounce_no_demand_when_due`, `debounce_demand_one`, `debounce_demand_returned_from_receive`).
+- D15 to D17: a completion cancels the waiting element's action (the element is dropped) and is
+  delivered through `schedule(options:_:)` with `nil` options, also with nothing waiting
+  (`debounce_finished_waiting`, `debounce_failure_waiting`, `debounce_finished_nothing_waiting`,
+  `debounce_failure_nothing_waiting`, `debounce_finished_after_delivery`,
+  `debounce_failure_after_delivery`).
+- D18, D19: `cancel()` cancels the waiting action and then the upstream, once; later elements are
+  ignored and get `.none` (`debounce_cancel_waiting`, `debounce_element_after_cancel`,
+  `debounce_element_after_finished`).
+- D20: zero and negative due times are passed unchanged (dates 1000 and 990, intervals 0 and -10)
+  (`debounce_zero_due`, `debounce_negative_due`).
+- D21: each subscriber schedules for itself (`debounce_two_subscribers`).
+- D22: with `ImmediateScheduler` nothing is ever delivered: the action runs inside the call that
+  schedules it, before its element is the waiting one (`debounce_immediate_three_sends`).
+- H2, H3: the subscriber reads `now` once when it is made and once when the subscription arrives;
+  the downstream gets its subscription and then the upstream is asked for `.unlimited`; requests
+  are not passed on (`throttle_subscribe`, `throttle_upstream_demand`).
+- H4, H5, H8, H9: every element reads `now` once. The first element ever, and an element that
+  arrives one interval or more after the last emission, is emitted through
+  `schedule(options:_:)` with `nil` options; an element that arrives sooner schedules
+  `schedule(after:tolerance:options:)` at the last emission plus the interval, with
+  `minimumTolerance` and `nil` options. The emission reads `now` and that instant is the last
+  emission (`throttle_first_element`, `throttle_interval_start`, `throttle_after_quiet`,
+  `throttle_page_pattern`).
+- H6, H7, H10: while an emission is scheduled, later elements only replace the held one
+  (`latest: true`) or are dropped (`latest: false`), and nothing more is scheduled; nothing
+  repeats in silence (`throttle_latest_burst`, `throttle_first_burst`, `throttle_single_silence`).
+- H11: the emission delivers when run early; a second run delivers nothing and reads nothing
+  (`throttle_early_action_by_hand`, `throttle_action_twice`).
+- H12, H13: without demand an element is held and nothing is scheduled; a request then reads
+  `now` and schedules the emission (`throttle_no_demand_when_due`, `throttle_demand_one`,
+  `throttle_demand_returned_from_receive`).
+- H14: `receive(_:)` returns `.none` (`throttle_returned_demand`).
+- H15 to H17: a completion reads `now`; while an emission is scheduled it is delivered right after
+  that emission, in the same action and without a further read; otherwise it is scheduled by
+  itself through `schedule(options:_:)` with `nil` (`throttle_finished_held`,
+  `throttle_failure_held`, `throttle_finished_nothing_waiting`,
+  `throttle_finished_after_delivery`).
+- H18, H19: `cancel()` cancels the upstream only; a scheduled emission then runs without
+  delivering or reading; later elements get `.none` without a read (`throttle_cancel_held`,
+  `throttle_element_after_cancel`, `throttle_element_after_finished`).
+- H20, H21: with an interval of zero or below the burst behaves as one held element emitted at
+  once; with `ImmediateScheduler` every element is delivered; each subscriber has its own
+  intervals (`throttle_zero_interval`, `throttle_negative_interval`,
+  `throttle_immediate_latest_true_three_sends`, `throttle_two_subscribers`).
+- L1: the operator without a tolerance reads `minimumTolerance` once and stores it (7)
+  (`delay_tolerance_default`).
+- L3, L6: the subscription and every request pass at once and unchanged, without the scheduler
+  (`delay_subscribe`, `delay_request_passthrough`).
+- L4, L7, L16, L17: each element reads `now` once and calls `schedule(after:tolerance:options:)`
+  with `now + interval`, the stored tolerance and the options; zero, negative, and large values
+  pass unchanged (`delay_one_element`, `delay_three_instants`, `delay_zero_interval`,
+  `delay_negative_interval`, `delay_zero_tolerance`, `delay_large_tolerance`).
+- L5, L14: `receive(_:)` returns `.none`; an element is scheduled without demand; demand the
+  downstream returns is requested from the upstream (`delay_returned_demand`,
+  `delay_element_without_demand`, `delay_downstream_demand_forwarded`).
+- L8, L15: each action carries its own element and delivers it each time it runs
+  (`delay_reverse_by_hand`, `delay_action_twice`).
+- L9 to L12: the completion, also a failure, is scheduled like an element; once it is delivered,
+  element actions deliver nothing (`delay_finished_after_element`, `delay_failure_after_element`,
+  `delay_completion_before_element_by_hand`, `delay_finished_alone`, `delay_failure_alone`).
+- L13: `cancel()` cancels the upstream at once; stored actions then deliver nothing
+  (`delay_cancel_stored`).
+- L18 to L20: `Just` gives two calls; with `ImmediateScheduler` everything arrives before `sink`
+  returns; each subscriber schedules for itself (`delay_just`, `delay_immediate_sequence`,
+  `delay_two_subscribers`).
+- T2, T3: the repeating form is called with `now + interval`, the interval, `minimumTolerance`
+  and the options when the subscription arrives, before the downstream gets it, and again on every
+  request, where the new timer is scheduled before the old one is cancelled and the request then
+  passes on (`timeout_first_period`, `timeout_subscription_demand`).
+- T4, T5, T15: a timeout cancels the current timer, calls the closure once, cancels the upstream,
+  and delivers `.finished` or the closure's failure in the timer's action, demand or not
+  (`timeout_silence_finished`, `timeout_silence_closure`, `timeout_no_demand`).
+- T6, T7, T10, T23: an element cancels the timer, starts a new one, and is delivered through
+  `schedule(options:_:)` with the options; `receive(_:)` returns `.none`
+  (`timeout_element_in_time`, `timeout_period_restarts`, `timeout_elements_keep_coming`,
+  `timeout_downstream_demand`).
+- T8, T9, T16: any run of a timer action while the stream is live times out, also a stale or an
+  early one, without reading `now`; a second run does nothing (`timeout_stale_action_by_hand`,
+  `timeout_early_action_by_hand`, `timeout_action_twice`).
+- T11: after the timeout, elements, completions, and requests have no effect
+  (`timeout_element_after_timeout`, `timeout_finished_after_timeout`,
+  `timeout_request_after_timeout`).
+- T12, T13: the upstream's completion cancels the timer and is delivered through
+  `schedule(options:_:)` with the options; the closure is not called (`timeout_upstream_finishes`,
+  `timeout_upstream_fails`).
+- T14: `cancel()` cancels the timer and then the upstream (`timeout_cancel`).
+- T17 to T21, T24: zero and negative intervals pass unchanged; `Just` and `Empty` complete once;
+  each subscriber has its own timer; the downstream gets the first value the closure returns; an
+  element sent from inside the closure is not delivered (`timeout_zero_interval`, `timeout_just`,
+  `timeout_empty`, `timeout_empty_never_completes`, `timeout_two_subscribers`,
+  `timeout_closure_values`, `timeout_send_inside_closure`).
+- M2: the scheduler is never called; the options are not used (`measure_options_never_used`).
+- M3, M4, M7: `now` is read when the subscription arrives, before the downstream gets it, and at
+  each element; each element yields the earlier instant's `distance(to:)` the later one, from the
+  subscription for the first (`measure_first_element`, `measure_later_elements`,
+  `measure_distance_calls`).
+- M5, M6, M14, M15: zero and negative strides are emitted as computed; a synchronous sequence
+  yields one stride per element (`measure_same_now`, `measure_time_back`,
+  `measure_sequence_fixed_now`, `measure_sequence_growing_now`, `measure_immediate_sequence`).
+- M8, M9: requests pass unchanged; demand the downstream returns is requested from the upstream
+  and `receive(_:)` returns `.none` (`measure_demand`, `measure_returned_demand`).
+- M10 to M13, M16: completions pass at once with no stride; `cancel()` cancels the upstream and
+  later elements yield nothing; `Just` gives one stride; each subscriber measures from its own
+  subscription (`measure_finished`, `measure_failure`, `measure_cancel`, `measure_just`,
+  `measure_two_subscribers`).
+
 ## Probes per item
 
 Written by the probe author from the items above (PROMPT_AMENDMENTS item 27); no statement of a
@@ -929,3 +1063,17 @@ What a probe cannot ask, recorded so that the choice is on record as unobserved 
   `send(1)`) both ended the process on the oracle in cycle 33, both already in the call
   of `sink`, so no golden records the log. Nashi may stop the process there as well; a probe
   that settles it would have to observe the end of the process itself.
+- Choices the implementation makes where no golden decides (R62), each with the inputs that would
+  settle it:
+  - `throttle`, a completion while an element is held but no emission is scheduled (demand
+    `.none`): Nashi schedules the completion by itself and drops the element. Settled by a
+    `PassthroughSubject` upstream, no request, one element, then `.finished`.
+  - `timeout`, demand the downstream returns from `receive(_:)` when an element's action runs:
+    Nashi requests it from the upstream without restarting the timer. Settled by the manual
+    upstream, a downstream returning `.max(2)`, and advancing past the element's action.
+  - `timeout`, an element's action that runs after the timeout: it delivers nothing. Settled by
+    sending an element and running the timer action by hand before the element's action.
+  - `delay`, demand the downstream returns after the upstream completed: it is not requested.
+    Settled by an element and `.finished` before advancing, with a downstream returning `.max(1)`.
+  - A second subscription handed to any of the five subscribers is cancelled, as in the other
+    operators of Nashi. Settled only by a call the earlier memos record as ending the process.
