@@ -20,21 +20,26 @@ A build is two steps, and it is good (`build_ok`) only when both are:
 Step 2 builds the modules over the Objective-C runtime with their own tools
 (TARGET_TOOLS below) and the modules of Swift alone (TARGET_SWIFT_MODULES) with
 one compiler command each, in the language mode of the package. It fails, and
-builds nothing, when Sources/ holds an entry that neither list names: a module
-that nothing builds for the target is not left out unseen. Afterwards
+builds nothing, when Sources/ holds an entry that neither list names or a module
+of Swift alone holds what is no source: a module that nothing builds for the
+target is not left out unseen. A step that fails leaves no flags.json. Afterwards
 .build/nashi-target/flags.json (version 1, the format of
 Sources/ObjCRuntime/build-frameworks) names the compilers, the triple and the
 flags to compile against all the modules and to link and run with them.
 
-The tests, the probe host and the tools of the package are still built by step
-1 alone: ProbeKit, the probe host and the probes of the Foundation areas need
-the Foundation of the official toolchain (RunLoop, Timer, Date, Data, NSNumber),
-which Nashi's Foundation does not have before M4, and the tests need XCTest.
-Step 2 therefore runs no probe: what the ratchet judges is built by step 1
-(conformance/ProbeKit/Linux/README.md, "Not here yet").
+The probe stage, ProbeKit, the probe host and the tests of the package are built
+by step 1 alone, and step 2 runs no probe (conformance/ProbeKit/Linux/README.md,
+"Not here yet").
 
-`harness/build-daemon --self-test` runs the tests of this file; `make check`
-runs them. They build with Nashi's compilers and fail when there are none.
+The tests of this file are of two kinds. `harness/build-daemon --self-test` runs
+those that start no compiler and no tool of Sources/; `make check` runs them.
+Those that build with Nashi's compilers are run by the daemon itself, as a part
+of step 2: after the first step 2 of its life that ended well, and again when
+step 2 has used another compiler. While they fail, step 2 has failed, and the
+next build runs them again. A daemon ends when this file changes, so each
+version of the file passes them before a build of it is good. `--self-test-builds`
+is how the daemon starts them; typed by anyone else it is refused, since a build
+is made by the daemon alone (PROMPT.md §2.4, §4.5).
 """
 import fcntl
 import glob
@@ -68,15 +73,19 @@ SWIFT_VERSION = "6"  # the language mode of the package: `swift-tools-version:6.
 # what ended a build takes it for a failure and for no build that was ended from outside
 # (conformance/ProbeKit/Linux/README.md, "Builds that are ended", which states the line).
 TARGET_LINE = "harness/build-daemon: error: the modules were not built for the Nashi target: %s"
+# How the daemon tells the tests it starts that it is the one that started them: its pid.
+STARTED_BY = "NASHI_BUILD_DAEMON_SELF_TEST"
+REFUSED = "harness/build-daemon: the tests that build are run by the build daemon alone, after its first good build (harness/build-request)"
+PROVEN = set()  # the compilers with which this daemon's tests that build have passed
 FLAGS_KEYS = {"version": int, "triple": str, "swiftc": str, "clang": str, "swiftc_flags": list, "clang_flags": list, "link_flags": list}
 DIAGNOSTIC = re.compile(r"^(?P<file>[^:\s][^:]*):(?P<line>\d+):(?P<column>\d+): (?P<severity>error|warning): (?P<message>.*)$")
 
 
-def run(args, log_path):
+def run(args, log_path, env=None):
     with open(log_path, "a") as log:
         log.write("$ " + " ".join(args) + "\n")
         log.flush()
-        proc = subprocess.run([os.path.join(HARNESS, "limited")] + args, cwd=WT, stdout=log, stderr=subprocess.STDOUT)
+        proc = subprocess.run([os.path.join(HARNESS, "limited")] + args, cwd=WT, stdout=log, stderr=subprocess.STDOUT, env=env)
     return proc.returncode
 
 
@@ -123,11 +132,8 @@ def swift_sources(directory):
     return found
 
 
-def swift_module(module, sources, out, flags, log_path):
-    """Compile the module `module` for the Nashi target into `out` and add it to `flags`."""
-    files = swift_sources(sources)
-    if not files:
-        raise TargetFailed("%s holds no *.swift file" % sources)
+def swift_module(module, files, out, flags, log_path):
+    """Compile the sources `files` as the module `module` for the Nashi target into `out` and add it to `flags`."""
     include, lib = os.path.join(out, "include"), os.path.join(out, "lib")
     if os.path.lexists(out):
         if os.path.islink(out) or not os.path.isdir(out):
@@ -158,6 +164,9 @@ def target_modules(log_path, root=None, out=None):
     out = out or os.path.join(root, TARGET_OUT)
     sources = os.path.join(root, "Sources")
     try:
+        final = os.path.join(out, "flags.json")
+        if os.path.lexists(final):
+            os.remove(final)
         try:
             unbuilt = sorted(set(os.listdir(sources)) - set(TARGET_TOOLS) - set(TARGET_SWIFT_MODULES))
             missing = sorted(name for name in list(TARGET_TOOLS) + list(TARGET_SWIFT_MODULES)
@@ -169,10 +178,12 @@ def target_modules(log_path, root=None, out=None):
                                % ", ".join(os.path.join("Sources", name) for name in unbuilt))
         if missing:
             raise TargetFailed("%s is not a directory" % ", ".join(os.path.join("Sources", name) for name in missing))
+        files = {}
+        for module in TARGET_SWIFT_MODULES:
+            files[module] = swift_sources(os.path.join(sources, module))
+            if not files[module]:
+                raise TargetFailed("%s holds no *.swift file" % os.path.join(sources, module))
         frameworks, uikit = os.path.join(out, "frameworks"), os.path.join(out, "UIKit")
-        final = os.path.join(out, "flags.json")
-        if os.path.lexists(final):
-            os.remove(final)
         for command in ([os.path.join(sources, "ObjCRuntime", "build-frameworks"), "--out", frameworks],
                         [os.path.join(sources, "UIKit", "build-module"), "--frameworks", frameworks, "--out", uikit]):
             status = run(command, log_path)
@@ -180,7 +191,7 @@ def target_modules(log_path, root=None, out=None):
                 raise TargetFailed("%s ended with status %d" % (os.path.relpath(command[0], root), status))
         flags = read_flags(os.path.join(uikit, "flags.json"))
         for module in TARGET_SWIFT_MODULES:
-            swift_module(module, os.path.join(sources, module), os.path.join(out, module), flags, log_path)
+            swift_module(module, files[module], os.path.join(out, module), flags, log_path)
         with open(final + ".tmp", "w") as f:
             json.dump(flags, f, indent=1)
             f.write("\n")
@@ -235,7 +246,7 @@ def process(batch):
     filters = sorted({r["filter"] for _, r in requests if r.get("test") and r.get("filter")})
     unfiltered = any(r.get("test") and not r.get("filter") for _, r in requests)
     package_rc = run(["swift", "build"] + (["--build-tests"] if want_tests else []), log_path)
-    target_ok = target_modules(log_path) if package_rc == 0 else None
+    target_ok = (target_modules(log_path) and proven(log_path)) if package_rc == 0 else None
     build_rc = package_rc if package_rc != 0 else 0 if target_ok else 1
     test_rc = None
     if want_tests and build_rc == 0:
@@ -263,6 +274,39 @@ def process(batch):
             json.dump(result, f, indent=1)
         os.rename(tmp, os.path.join(RESULTS, req["id"] + ".json"))
         os.remove(path)
+
+
+def proven(log_path):
+    """Whether the tests of this file that build pass with the compiler step 2 has just used. The
+    daemon runs them after its first good step 2 and again for another compiler, never twice for
+    one; the log says what failed."""
+    try:
+        swiftc = read_flags(os.path.join(WT, TARGET_OUT, "flags.json"))["swiftc"]
+        if swiftc not in PROVEN:
+            status = run([sys.executable, "-B", os.path.abspath(__file__), "--self-test-builds"], log_path, dict(os.environ, **{STARTED_BY: str(os.getpid())}))
+            if status != 0:
+                raise TargetFailed("the tests of harness/build-daemon that build ended with status %d" % status)
+            PROVEN.add(swiftc)
+    except TargetFailed as error:
+        with open(log_path, "a") as log:
+            log.write(TARGET_LINE % error + "\n")
+        return False
+    return True
+
+
+def started_by_the_daemon():
+    """Whether the daemon of this worktree, which holds its lock, started this process."""
+    try:
+        with open(os.path.join(STATE, "daemon.pid")) as f:
+            pid = f.read()
+        with open(os.path.join(STATE, "lock")) as lock:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                return pid != "" and os.environ.get(STARTED_BY) == pid
+            return False
+    except OSError:
+        return False
 
 
 def own_source():
@@ -302,7 +346,7 @@ def main():
             time.sleep(0.3)
 
 
-def self_test():
+def self_test(builds):
     import tempfile
     import unittest
 
@@ -346,8 +390,9 @@ import UIKit
             self.addCleanup(self.restore)
 
         def restore(self):
-            for name in ("STATE", "REQUESTS", "RESULTS", "LOGS", "IDLE_LIMIT", "target_modules", "own_source", "process"):
+            for name in ("STATE", "REQUESTS", "RESULTS", "LOGS", "IDLE_LIMIT", "target_modules", "own_source", "process", "run", "proven", "read_flags"):
                 globals()[name] = self.saved[name]
+            PROVEN.clear()
             os.environ.clear()
             os.environ.update(self.environment)
 
@@ -363,7 +408,7 @@ import UIKit
             return root
 
     class TargetModules(Scratch):
-        """Step 2 with Nashi's compilers. These tests fail on a machine without them. That a module is compiled
+        """Step 2 with Nashi's compilers, run by the daemon alone. These tests fail on a machine without them. That a module is compiled
         for the target is shown by a source that is wrong there alone, and by one that is wrong everywhere else."""
 
         def compile(self, flags, triple, source, program):
@@ -387,10 +432,6 @@ import UIKit
             ran = subprocess.run([program], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=60)
             self.assertEqual((ran.returncode, ran.stdout, ran.stderr), (0, CLIENT_SAYS, ""))
 
-        def test_every_entry_of_the_trees_sources_is_named_once(self):
-            self.assertEqual(sorted(os.listdir(os.path.join(WT, "Sources"))), sorted(list(TARGET_TOOLS) + list(TARGET_SWIFT_MODULES)))
-            self.assertEqual(set(TARGET_TOOLS) & set(TARGET_SWIFT_MODULES), set())
-
         def test_a_source_that_is_wrong_on_the_target_alone_fails_the_step_with_its_diagnostic(self):
             root = self.tree()
             out = os.path.join(self.dir, "out")
@@ -410,6 +451,34 @@ import UIKit
             # What the good run before it left does not stand for this one.
             self.assertFalse(os.path.lexists(os.path.join(out, "flags.json")))
             self.assertFalse(os.path.lexists(os.path.join(out, module, "lib", "lib%s.so" % module)))
+
+        def test_sources_in_a_directory_of_a_module_are_built_with_it(self):
+            root = self.tree()
+            os.mkdir(os.path.join(root, "Sources", "Combine", "Nested"))
+            with open(os.path.join(root, "Sources", "Combine", "Nested", "AddedByTheTest.swift"), "w") as f:
+                f.write(ON_TARGET_ONLY)
+            self.assertFalse(target_modules(self.log, root, os.path.join(self.dir, "out")))
+            self.assertEqual([os.path.basename(d["file"]) for d in diagnostics(self.log) if d["severity"] == "error"], ["AddedByTheTest.swift"])
+
+        def test_without_nashis_compilers_the_step_fails_and_says_so(self):
+            out = os.path.join(self.dir, "out")
+            os.makedirs(out)
+            with open(os.path.join(out, "flags.json"), "w") as f:
+                f.write("{}\n")
+            os.environ["NASHI_TOOLCHAIN_DIR"] = os.path.join(self.dir, "no-toolchain")
+            os.makedirs(os.environ["NASHI_TOOLCHAIN_DIR"])
+            self.assertFalse(target_modules(self.log, WT, out))
+            self.assertIn("run toolchain/build", self.said())
+            self.assertIn(TARGET_LINE % "Sources/ObjCRuntime/build-frameworks ended with status 3", self.said())
+            self.assertNotIn("-module-name Combine", self.said())
+            self.assertFalse(os.path.lexists(os.path.join(out, "flags.json")))
+
+    class TargetStep(Scratch):
+        """What step 2 refuses before it starts a tool of Sources/ or a compiler."""
+
+        def test_every_entry_of_the_trees_sources_is_named_once(self):
+            self.assertEqual(sorted(os.listdir(os.path.join(WT, "Sources"))), sorted(list(TARGET_TOOLS) + list(TARGET_SWIFT_MODULES)))
+            self.assertEqual(set(TARGET_TOOLS) & set(TARGET_SWIFT_MODULES), set())
 
         def test_an_entry_of_sources_that_nothing_builds_fails_the_step_before_anything_is_built(self):
             for make in (lambda path: os.mkdir(path), lambda path: open(path, "w").close(), lambda path: os.symlink("Combine", path)):
@@ -448,30 +517,23 @@ import UIKit
                     make(os.path.join(root, "Sources", "Combine", name))
                     self.assertFalse(target_modules(self.log, root, os.path.join(self.dir, "out")))
                     self.assertIn(TARGET_LINE % os.path.join(root, "Sources", "Combine", name) + " ", self.said())
-                    self.assertNotIn("-module-name Combine", self.said())
+                    self.assertNotIn("$ ", self.said())
                     shutil.rmtree(root)
                     os.remove(self.log)
 
-        def test_sources_in_a_directory_of_a_module_are_built_with_it(self):
+        def test_a_step_that_fails_before_it_builds_leaves_no_flags_of_an_earlier_one(self):
             root = self.tree()
-            os.mkdir(os.path.join(root, "Sources", "Combine", "Nested"))
-            with open(os.path.join(root, "Sources", "Combine", "Nested", "AddedByTheTest.swift"), "w") as f:
-                f.write(ON_TARGET_ONLY)
-            self.assertFalse(target_modules(self.log, root, os.path.join(self.dir, "out")))
-            self.assertEqual([os.path.basename(d["file"]) for d in diagnostics(self.log) if d["severity"] == "error"], ["AddedByTheTest.swift"])
-
-        def test_without_nashis_compilers_the_step_fails_and_says_so(self):
             out = os.path.join(self.dir, "out")
-            os.makedirs(out)
-            with open(os.path.join(out, "flags.json"), "w") as f:
-                f.write("{}\n")
-            os.environ["NASHI_TOOLCHAIN_DIR"] = os.path.join(self.dir, "no-toolchain")
-            os.makedirs(os.environ["NASHI_TOOLCHAIN_DIR"])
-            self.assertFalse(target_modules(self.log, WT, out))
-            self.assertIn("run toolchain/build", self.said())
-            self.assertIn(TARGET_LINE % "Sources/ObjCRuntime/build-frameworks ended with status 3", self.said())
-            self.assertNotIn("-module-name Combine", self.said())
-            self.assertFalse(os.path.lexists(os.path.join(out, "flags.json")))
+            os.mkdir(out)
+            for make in (lambda: os.mkdir(os.path.join(root, "Sources", "CoreGraphics")), lambda: shutil.rmtree(os.path.join(root, "Sources", "Combine"))):
+                with self.subTest(make=make):
+                    with open(os.path.join(out, "flags.json"), "w") as f:
+                        f.write("{}\n")
+                    make()
+                    self.assertFalse(target_modules(self.log, root, out))
+                    self.assertNotIn("$ ", self.said())
+                    self.assertFalse(os.path.lexists(os.path.join(out, "flags.json")))
+                    shutil.rmtree(os.path.join(root, "Sources", "CoreGraphics"), True)
 
         def test_a_flags_file_that_is_not_one_is_refused(self):
             path = os.path.join(self.dir, "flags.json")
@@ -513,6 +575,7 @@ import UIKit
             os.chmod(os.path.join(bin, "swift"), 0o755)
             os.environ.update(PATH=bin + os.pathsep + os.environ["PATH"], CALLS=self.calls, BUILD_STATUS="0", TEST_STATUS="0")
             self.target = []
+            globals()["proven"] = lambda log_path: True
 
         def answer(self, target, test=False, build_status=0, test_status=0):
             def stand_in(log_path, root=None, out=None):
@@ -543,6 +606,58 @@ import UIKit
         def test_failed_tests_are_no_failed_build(self):
             result, calls = self.answer(True, test=True, test_status=1)
             self.assertEqual((result["build_ok"], result["target_ok"], result["tests_ok"], result["ok"]), (True, True, False, False))
+
+        def prove(self, statuses, compilers=("/one",)):
+            """Builds with the real `proven`, a stand-in for the tests it starts, and step 2's compilers as given, the last for every later build."""
+            ran, compilers = [], list(compilers)
+
+            def stand_in(args, log_path, env=None):
+                if args[0] == "swift":
+                    return self.saved["run"](args, log_path)
+                ran.append((args, env[STARTED_BY]))
+                return statuses.pop(0)
+            globals().update(run=stand_in, proven=self.saved["proven"], read_flags=lambda path: {"swiftc": compilers.pop(0) if len(compilers) > 1 else compilers[0]})
+            return ran
+
+        def test_the_daemon_runs_its_tests_that_build_once_after_its_first_good_step(self):
+            ran = self.prove([0])
+            for _ in range(2):
+                result, calls = self.answer(True, test=True)
+                self.assertEqual((result["build_ok"], result["target_ok"], result["tests_ok"], result["ok"]), (True, True, True, True))
+            self.assertEqual(ran, [([sys.executable, "-B", os.path.abspath(__file__), "--self-test-builds"], str(os.getpid()))])
+
+        def test_tests_that_fail_fail_the_build_and_are_run_again_by_the_next(self):
+            ran = self.prove([1, 0])
+            result, calls = self.answer(True, test=True)
+            self.assertEqual((result["build_ok"], result["target_ok"], result["tests_ok"], result["ok"]), (False, False, False, False))
+            self.assertEqual(calls, ["build"])
+            self.assertIn(TARGET_LINE % "the tests of harness/build-daemon that build ended with status 1", result["tail"])
+            for _ in range(2):
+                result, _ = self.answer(True)
+                self.assertEqual((result["build_ok"], result["target_ok"], result["ok"]), (True, True, True))
+            self.assertEqual(len(ran), 2)
+
+        def test_other_compilers_are_tried_by_the_tests_again(self):
+            ran = self.prove([0, 0, 0], compilers=("/one", "/two", "/one"))
+            for _ in range(3):
+                self.assertEqual(self.answer(True)[0]["ok"], True)
+            self.assertEqual(len(ran), 2)
+
+        def test_a_step_that_failed_is_not_followed_by_the_tests(self):
+            ran = self.prove([0])
+            self.assertEqual(self.answer(False)[0]["target_ok"], False)
+            self.assertEqual(ran, [])
+
+        def test_flags_that_cannot_be_read_after_a_good_step_fail_the_build(self):
+            ran = self.prove([0])
+
+            def unreadable(path):
+                raise TargetFailed("%s is not JSON" % path)
+            globals()["read_flags"] = unreadable
+            result, _ = self.answer(True)
+            self.assertEqual((result["build_ok"], result["target_ok"]), (False, False))
+            self.assertIn(TARGET_LINE % os.path.join(WT, TARGET_OUT, "flags.json") + " is not JSON", result["tail"])
+            self.assertEqual(ran, [])
 
         def test_modules_that_fail_for_the_target_fail_the_build_and_no_test_runs(self):
             result, calls = self.answer(False, test=True)
@@ -598,17 +713,32 @@ import UIKit
             with open(os.path.abspath(__file__), "rb") as f:
                 self.assertEqual(self.saved["own_source"](), f.read())
 
-    suite = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(case) for case in (TargetModules, Process, Restart))
+    class Refused(unittest.TestCase):
+        def test_the_tests_that_build_are_started_by_the_daemon_alone(self):
+            for environment in ({}, {STARTED_BY: str(os.getpid())}, {STARTED_BY: ""}):
+                with self.subTest(environment=environment):
+                    env = {k: v for k, v in os.environ.items() if k != STARTED_BY}
+                    done = subprocess.run([sys.executable, "-B", os.path.abspath(__file__), "--self-test-builds"], cwd=WT, env=dict(env, **environment),
+                                          stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60)
+                    self.assertEqual((done.returncode, done.stdout, done.stderr), (2, "", REFUSED + "\n"))
+
+    cases = (TargetModules,) if builds else (TargetStep, Process, Restart, Refused)
+    suite = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(case) for case in cases)
     result = unittest.TextTestRunner(verbosity=1).run(suite)
     if result.testsRun == 0 or result.skipped:
-        print("harness/build-daemon --self-test: a test did not run", file=sys.stderr)
+        print("harness/build-daemon: a test did not run", file=sys.stderr)
         return 1
     return 0 if result.wasSuccessful() else 1
 
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--self-test"]:
-        sys.exit(self_test())
+        sys.exit(self_test(False))
+    if sys.argv[1:] == ["--self-test-builds"]:
+        if not started_by_the_daemon():
+            print(REFUSED, file=sys.stderr)
+            sys.exit(2)
+        sys.exit(self_test(True))
     if sys.argv[1:]:
         print("usage: harness/build-daemon [--self-test]", file=sys.stderr)
         sys.exit(2)
