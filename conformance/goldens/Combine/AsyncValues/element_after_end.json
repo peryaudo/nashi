@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/AsyncValues/element_after_end",
+  "records": [
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned demand after the end",
+      "kind": "value",
+      "value": "max(0)"
+    },
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["nil", "nil", "done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e169e2a406997e7e888f97aa825dd23f22f39aaff11f2fee7ff753a1c146268"
+}

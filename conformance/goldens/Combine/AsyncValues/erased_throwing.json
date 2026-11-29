@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/erased_throwing",
+  "records": [
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["1", "2", "3", "loop ended", "done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b46c2437eecf3fc9d9592672824c37c7ee5683c7de6e66d60d2fdd4a8b94ac65"
+}

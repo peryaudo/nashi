@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/void_output",
+  "records": [
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["body", "done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d24252fcca83fc5111a0b8de32e4b0e8ff1e362b6728c7976374ddc3dc71c898"
+}

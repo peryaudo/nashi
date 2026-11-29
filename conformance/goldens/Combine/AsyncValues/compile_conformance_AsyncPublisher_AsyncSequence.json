@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/compile_conformance_AsyncPublisher_AsyncSequence",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcf29a0668f2ed9867e0a1a5472e55f8d92f86617099d9879543a544d2d3273d"
+}

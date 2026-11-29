@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/AsyncValues/after_failure",
+  "records": [
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["throw first", "nil", "nil", "done"]
+    },
+    {
+      "key": "upstream",
+      "kind": "value",
+      "value": ["subscribe", "request max(1)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abada4fd194862445e266eb33ecd10a273da497d0cad76d4477fd267f59e1e2c"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/AsyncValues/passthrough_burst",
+  "records": [
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["7", "10", "done"]
+    },
+    {
+      "key": "requests",
+      "kind": "value",
+      "value": ["subscription", "request max(1)", "request max(1)", "cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f8ab8816e05bf5fd0ede79d51dd882f3ae3356d9da6f21f74650a07f88c8124"
+}

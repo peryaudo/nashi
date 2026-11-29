@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/contains",
+  "records": [
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["true", "false", "done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f54b90978c2e0f3f135a4cfcb2f82cc8de45ab94bb6b4fe645287489e3b2b65b"
+}

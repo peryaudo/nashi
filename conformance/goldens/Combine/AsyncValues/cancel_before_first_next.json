@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/AsyncValues/cancel_before_first_next",
+  "records": [
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["nil", "done"]
+    },
+    {
+      "key": "upstream",
+      "kind": "value",
+      "value": ["subscribe", "cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f5c25cdb0659b70c50c492682ad2961571739691b40b1a7b433161a7de13e9c"
+}

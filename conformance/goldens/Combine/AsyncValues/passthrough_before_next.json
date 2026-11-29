@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/AsyncValues/passthrough_before_next",
+  "records": [
+    {
+      "key": "requests after makeAsyncIterator",
+      "kind": "value",
+      "value": ["subscription"]
+    },
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["8", "done"]
+    },
+    {
+      "key": "requests",
+      "kind": "value",
+      "value": ["subscription", "request max(1)", "cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2cd58bc3eb36ce8b95c88b116dc4ef24795ee0cc5b8b37f829c6a469bb55de94"
+}

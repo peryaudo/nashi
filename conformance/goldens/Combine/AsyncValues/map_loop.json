@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/map_loop",
+  "records": [
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["2", "4", "6", "done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6875cd93f258b46206507e746cc96b001841c51aa3cba2980aaeadfcfba0189a"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/AsyncValues/failure_after_finish",
+  "records": [
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "failed after the end",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["nil", "nil", "done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a0395c204299c5921c8d0e054ce08332622b8dbe8333352f167b32bbd21a197"
+}

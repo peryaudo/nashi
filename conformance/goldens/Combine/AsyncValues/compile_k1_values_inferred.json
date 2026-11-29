@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/compile_k1_values_inferred",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "945be11e20187bf00f206bb505039a4779f9935be9ce0a3bf29a51ea097e022e"
+}

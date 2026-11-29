@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/subscribe_on_make_iterator_throwing",
+  "records": [
+    {
+      "key": "upstream after makeAsyncIterator",
+      "kind": "value",
+      "value": ["subscribe"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b419ec091c33cab529e2f6a07a5849239d747d9bce465c4b869b1191e39de694"
+}

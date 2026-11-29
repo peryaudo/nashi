@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/AsyncValues/current_value_subject_other",
+  "records": [
+    {
+      "key": "first outcome",
+      "kind": "value",
+      "value": ["3"]
+    },
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["3", "2", "done"]
+    },
+    {
+      "key": "requests",
+      "kind": "value",
+      "value": ["subscription", "request max(1)", "request max(1)", "cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fded3fbf4d4b614e742dd61cae17ca16eb125e5490a413bb3f05d9a8ce54876e"
+}

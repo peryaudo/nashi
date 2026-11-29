@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/AsyncValues/task_ends_with_iterator",
+  "records": [
+    {
+      "key": "returned demand",
+      "kind": "value",
+      "value": "max(0)"
+    },
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["7", "done"]
+    },
+    {
+      "key": "upstream after the task",
+      "kind": "value",
+      "value": ["subscribe", "request max(1)", "cancel"]
+    },
+    {
+      "key": "upstream after the release",
+      "kind": "value",
+      "value": ["subscribe", "request max(1)", "cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a233dc4edb57c899f3e9dd0f963aa4fd42e80daab8d364446e041ff1233ab8dc"
+}

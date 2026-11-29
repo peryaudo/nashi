@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/AsyncValues/prefix_loop_other",
+  "records": [
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["4", "5", "done"]
+    },
+    {
+      "key": "upstream",
+      "kind": "value",
+      "value": ["subscribe", "request max(1)", "request max(1)", "cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72c3f0fd2c6c66ff3f9407006ca83d578efbe73a7766438f0be28519c2985305"
+}

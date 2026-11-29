@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/fail_twice",
+  "records": [
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["throw first", "nil", "done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2baf2b0d99f29b8f16f808c797a72c2e34d66bbd654c790a2453f192168d3aa6"
+}

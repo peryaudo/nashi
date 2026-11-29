@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/just_twice_other",
+  "records": [
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["4", "nil", "done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1538fa18a0fec177a8ee34ec6f2c48a9f3da477a0d9661ca1e563e8cb3645369"
+}

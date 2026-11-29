@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/AsyncValues/deferred_count",
+  "records": [
+    {
+      "key": "calls after values",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "calls after makeAsyncIterator",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "calls after next",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["7", "done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4129b6cf44cd37206dc1937e086e8edb92f3209c28316737f4bba6fedbfe49cf"
+}

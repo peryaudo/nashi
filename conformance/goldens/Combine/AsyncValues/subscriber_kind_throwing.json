@@ -1,0 +1,27 @@
+{
+  "probe": "Combine/AsyncValues/subscriber_kind_throwing",
+  "records": [
+    {
+      "key": "subscribed by makeAsyncIterator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscriber",
+      "kind": "value",
+      "value": [
+        {
+          "AnySubscriber": false,
+          "Cancellable": true,
+          "CustomPlaygroundDisplayConvertible": false,
+          "CustomReflectable": false,
+          "CustomStringConvertible": false,
+          "object": true
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15238ac2757f4a3f2e7e57d4b91007c39685df696b44f3d62784341db74e1be7"
+}

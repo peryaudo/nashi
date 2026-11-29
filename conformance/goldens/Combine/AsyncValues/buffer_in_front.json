@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/buffer_in_front",
+  "records": [
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["7", "8", "9", "done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f90cb2c9d49bdcbc9693f3f3b94082b107660fb14094f897407e79b0be2f348b"
+}

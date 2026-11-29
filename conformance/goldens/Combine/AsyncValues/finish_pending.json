@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/AsyncValues/finish_pending",
+  "records": [
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["nil", "done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f344ab64227f638154c9356fabf89dfcafed5faf75d4ab057eaadc7e28303868"
+}

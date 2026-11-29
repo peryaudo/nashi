@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/AsyncValues/demand_not_ahead_other",
+  "records": [
+    {
+      "key": "first returned demand",
+      "kind": "value",
+      "value": "max(0)"
+    },
+    {
+      "key": "upstream while held",
+      "kind": "value",
+      "value": ["subscribe", "request max(1)"]
+    },
+    {
+      "key": "second returned demand",
+      "kind": "value",
+      "value": "max(0)"
+    },
+    {
+      "key": "upstream",
+      "kind": "value",
+      "value": ["subscribe", "request max(1)", "request max(1)", "cancel"]
+    },
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["4", "5", "done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b8740c6b832d84fc1c7ef3e76f280f0371c7e19422f3c408d806f9220a8f7ad"
+}

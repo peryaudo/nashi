@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/reduce",
+  "records": [
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["6", "done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4431cc7d57d9d6cecdfe30f49bf46abe79c68c3313ed5a6d082799528ca98e4"
+}

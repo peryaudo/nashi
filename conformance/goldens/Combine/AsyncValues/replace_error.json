@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/AsyncValues/replace_error",
+  "records": [
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["7", "-1", "nil", "done"]
+    },
+    {
+      "key": "requests",
+      "kind": "value",
+      "value": ["subscription", "request max(1)", "request max(1)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37377ed0d9b124bcda945291958ef0f477fa22e8df6c6969d7290c901e57ec6e"
+}

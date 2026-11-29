@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/AsyncValues/iterator_between_tasks",
+  "records": [
+    {
+      "key": "first returned demand",
+      "kind": "value",
+      "value": "max(0)"
+    },
+    {
+      "key": "upstream between the tasks",
+      "kind": "value",
+      "value": ["subscribe", "request max(1)"]
+    },
+    {
+      "key": "second returned demand",
+      "kind": "value",
+      "value": "max(0)"
+    },
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["7", "first task done", "8", "done"]
+    },
+    {
+      "key": "upstream",
+      "kind": "value",
+      "value": ["subscribe", "request max(1)", "request max(1)", "cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbabf942e7740b9979aecf9f7d73f1e7796e88c570d40a509d370f4d512311a8"
+}

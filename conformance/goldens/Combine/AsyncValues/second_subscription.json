@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/AsyncValues/second_subscription",
+  "records": [
+    {
+      "key": "upstream before",
+      "kind": "value",
+      "value": ["subscribe", "request max(1)"]
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second subscription",
+      "kind": "value",
+      "value": ["cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0cb5d82c6116fa7932a0a57a7f966f7d5c10b5443976c5a918dda4ba959fb109"
+}

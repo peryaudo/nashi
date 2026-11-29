@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/AsyncValues/fail_pending",
+  "records": [
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["throw first", "done"]
+    },
+    {
+      "key": "cast equals the case sent",
+      "kind": "value",
+      "value": ["true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4dc670f355b5aca7bfc3384b35fcae3b8ce6e5ab2520178aababf8d9dc13ede8"
+}

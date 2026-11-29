@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/AsyncValues/published_property_other",
+  "records": [
+    {
+      "key": "first outcome",
+      "kind": "value",
+      "value": ["3"]
+    },
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["3", "2", "done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85eec80192a74d826331e42f8d76c80a56f1c3e16dc20e4672862e99a595c2b1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/subscribe_on_init",
+  "records": [
+    {
+      "key": "upstream after init",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee5afe8a62ce76debb967b3804dee55244430431ce60e220905d71ec3b00e44b"
+}

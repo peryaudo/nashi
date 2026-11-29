@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/erased_other",
+  "records": [
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["4", "5", "6", "done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65df08b526e19e3dfb90ff335b8a2a1e19af35eadb4d10bd99d046ae8714e2bb"
+}

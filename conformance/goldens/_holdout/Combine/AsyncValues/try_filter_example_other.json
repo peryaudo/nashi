@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/try_filter_example_other",
+  "records": [
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["8", "throw second", "done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4338b871fdc178e9ec71b810c8e70c36dc1eed5d75b51e256807f62a1eb26e7c"
+}

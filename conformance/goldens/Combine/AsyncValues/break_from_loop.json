@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/AsyncValues/break_from_loop",
+  "records": [
+    {
+      "key": "returned demand",
+      "kind": "value",
+      "value": "max(0)"
+    },
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["7", "done"]
+    },
+    {
+      "key": "upstream after the loop",
+      "kind": "value",
+      "value": ["subscribe", "request max(1)", "cancel"]
+    },
+    {
+      "key": "upstream after the release",
+      "kind": "value",
+      "value": ["subscribe", "request max(1)", "cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ff590d1ce68c990c658e95a190e7ea57fb71aa4f1e796c1ed41054e99697f2e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/generic_functions",
+  "records": [
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["sequence 3", "throwing sequence 3", "iterator 3", "throwing iterator 3", "done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3d0624d8bddfe00b559b291a6708422a437d324503875af7c8850f808f3de83"
+}

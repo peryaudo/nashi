@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/AsyncValues/cancel_pending",
+  "records": [
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["nil", "done"]
+    },
+    {
+      "key": "upstream",
+      "kind": "value",
+      "value": ["subscribe", "request max(1)", "cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f410bc70507ec12881f141372077c7c03117422e5e52d77427e06ef4af78ff5"
+}

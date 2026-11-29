@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/two_iterators_in_turn",
+  "records": [
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["5", "5", "done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0ee149ed4281246268d489656d25769bb1982dd305f679e3f912d76be1a8ed8"
+}

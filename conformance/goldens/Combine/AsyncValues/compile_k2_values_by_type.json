@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/compile_k2_values_by_type",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cdd9f1926f1bf599fddfa872e5354fe437743a10fdc6c8f49d5dc18a60abb73"
+}

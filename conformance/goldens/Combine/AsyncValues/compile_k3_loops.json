@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/compile_k3_loops",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e77a5981e0b07d2519d6d3a30bf276f4c4c8a26ab46a7cc8d772e5be06e52f0"
+}
