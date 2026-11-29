@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/handle_events_finish_without_element",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "closure.subscription link", "down.subscription other", "up.finished", "closure.completion finished", "down.finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d78a48061eecc6ae1c2ca24583f0ad014b1e858f56da39c0783a0005d922f24"
+}

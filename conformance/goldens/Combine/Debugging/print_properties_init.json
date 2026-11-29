@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Debugging/print_properties_init",
+  "records": [
+    {
+      "key": "prefix given",
+      "kind": "value",
+      "value": "P"
+    },
+    {
+      "key": "stream given is the text stream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upstream given is the publisher",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "prefix empty",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "stream left out is nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upstream left out is the publisher",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28e002c7cdd9df3e96e80c10f5044a61e336fad0eb26d3041ae6e58426f32ae4"
+}

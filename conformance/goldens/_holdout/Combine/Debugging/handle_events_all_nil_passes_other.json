@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/handle_events_all_nil_passes_other",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "down.subscription other", "down.request max(4)", "link.request max(4)", "up.send 3", "down.value 3", "up.got max(0)", "up.send 4", "down.value 4", "up.got max(0)", "up.finished", "down.finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7332bb9e2ff87256354c8959b4f008a4127a2a2aa06c47c7edee78416612319a"
+}

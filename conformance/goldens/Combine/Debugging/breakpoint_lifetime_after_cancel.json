@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Debugging/breakpoint_lifetime_after_cancel",
+  "records": [
+    {
+      "key": "downstream released while the upstream holds the inner",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "captured object released while the upstream holds the inner",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "downstream released after the upstream dropped the inner",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "captured object released after the upstream dropped the inner",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "down.subscription link", "down.request unlimited", "link.request unlimited", "up.send 7", "down.value 7", "up.got max(0)", "down.cancel", "link.cancel", "up.drop"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "950ceaa048daeaaca147c38c9f6cbf93d8760a498a93b0856f53216366afc45a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/handle_events_around_map_other",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "down.subscription other", "down.request unlimited", "link.request unlimited", "up.send 3", "nearer the upstream 3", "farther from the upstream 6", "down.value 6", "up.got max(0)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac28fecc96a672dad418a366b84ca6c89e4ce64af77ce4164cbcca87d34e5b34"
+}

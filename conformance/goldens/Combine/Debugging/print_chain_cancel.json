@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Debugging/print_chain_cancel",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["a: receive subscription: (LINK)", "b: receive subscription: (Print)", "b: receive cancel", "a: receive cancel", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52226391e3c8b2bb85f93525d911d05a4ef43497f0a3e3a06f62c769795f6290"
+}

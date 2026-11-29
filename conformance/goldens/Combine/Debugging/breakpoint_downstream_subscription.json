@@ -1,0 +1,113 @@
+{
+  "probe": "Combine/Debugging/breakpoint_downstream_subscription",
+  "records": [
+    {
+      "key": "subscription present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscription is an object",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscription identifier",
+      "kind": "value",
+      "value": "link"
+    },
+    {
+      "key": "subscription is a Subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscription is CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscription is CustomReflectable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subscription is CustomPlaygroundDisplayConvertible",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subscription description",
+      "kind": "value",
+      "value": "LINK"
+    },
+    {
+      "key": "subscription display style",
+      "kind": "value",
+      "value": "class"
+    },
+    {
+      "key": "subscription mirror labels",
+      "kind": "value",
+      "value": ["name", "text", "log", "requests", "cancels"]
+    },
+    {
+      "key": "handed present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "handed is an object",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "handed identifier",
+      "kind": "value",
+      "value": "link"
+    },
+    {
+      "key": "handed is a Subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "handed is CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "handed is CustomReflectable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "handed is CustomPlaygroundDisplayConvertible",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "handed description",
+      "kind": "value",
+      "value": "LINK"
+    },
+    {
+      "key": "handed display style",
+      "kind": "value",
+      "value": "class"
+    },
+    {
+      "key": "handed mirror labels",
+      "kind": "value",
+      "value": ["name", "text", "log", "requests", "cancels"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "check.subscription link", "down.subscription link"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6df3ad522674564291b1bc1e075a785a612b16241ddb6a00fefcfc15e6e1dce"
+}

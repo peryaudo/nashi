@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Debugging/handle_events_before_link",
+  "records": [
+    {
+      "key": "subscriptions the downstream received",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": ["subscription 0", "output 0", "completion 0", "cancel 0", "request 0"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "295fb4b0ea59919bab6e9e5ae799dc6fcf9c78bec7bdf33834e66628ee2670f2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/print_order",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "write", "write", "write", "down.subscription other", "down.request max(1)", "write", "write", "write", "link.request max(1)", "up.send 7", "write", "write", "write", "down.value 7", "up.got max(0)", "up.finished", "write", "write", "write", "down.finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08d45dd74dabda97289c100d5334811bddee7343dd23ffbe38676b2e29f01af3"
+}

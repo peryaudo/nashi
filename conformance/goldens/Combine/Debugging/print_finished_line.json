@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Debugging/print_finished_line",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["P: receive subscription: (LINK)", "P: request unlimited", "P: receive value: (7)", "P: receive finished", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15f8651c1b6cfc6c957d85d2a5e3de0b5d4713cd6be02782e4e76de73f5a9eb6"
+}

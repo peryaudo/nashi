@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Debugging/handle_events_no_cancel_after_failure",
+  "records": [
+    {
+      "key": "cancel closure calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5bd9caffe64f44e36a30451d798b5d453ddde789cd9d18e7a27f57d81363b367"
+}

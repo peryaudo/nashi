@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Debugging/breakpoint_on_error_properties",
+  "records": [
+    {
+      "key": "receiveSubscription present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receiveOutput present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receiveCompletion present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "receiveCompletion result for finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "upstream is the publisher",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c302b19e4cd3e4324d746559eeceedbbdc291961366c122fba5857d0b2f1759"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Debugging/print_just",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["P: receive subscription: (Just)", "P: request unlimited", "P: receive value: (7)", "P: receive finished", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["sink.value 7", "sink.finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21eed004331574bd42cbbd2ba2b1e1b228f3a86db3c5401cdac81b65a050c23b"
+}

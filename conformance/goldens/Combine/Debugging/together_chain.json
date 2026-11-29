@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Debugging/together_chain",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "closure.subscription link", "write", "write", "write", "check.subscription other", "down.subscription other", "down.request max(1)", "write", "write", "write", "closure.request max(1)", "link.request max(1)", "up.send 7", "closure.output 7", "write", "write", "write", "check.output 7", "down.value 7", "up.got max(0)", "up.finished", "closure.completion finished", "write", "write", "write", "check.completion finished", "down.finished"]
+    },
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["P: receive subscription: (HandleEvents)", "P: request max: (1)", "P: receive value: (7)", "P: receive finished", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26dc7bb4d3a39d43ac02b20a86491f72005091111c73db28883025f10c34a790"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/compile_Print_receive_subscriber",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5768702a6dea8404e2afe6f38c8e9543694f108cb575050cacdb8cc3479a6b7b"
+}

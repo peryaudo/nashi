@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Debugging/print_after_finished",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["P: receive subscription: (LINK)", "P: request unlimited", "P: receive finished", "P: receive value: (7)", "P: receive finished", "P: request max: (1)", "P: receive cancel", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "write", "write", "write", "down.subscription other", "down.request unlimited", "write", "write", "write", "link.request unlimited", "up.finished", "write", "write", "write", "down.finished", "up.send 7", "write", "write", "write", "down.value 7", "up.got max(0)", "up.finished", "write", "write", "write", "down.finished", "down.request max(1)", "write", "write", "write", "down.cancel", "write", "write", "write"]
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["unlimited"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14bf3611485ea3916ff97499b610e4527743981ba2f2c1012f86c163d2fb62b6"
+}

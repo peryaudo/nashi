@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Debugging/together_future_print",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["P: receive subscription: (Future)", "P: request unlimited", "P: receive value: (7)", "P: receive finished", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["sink.value 7", "sink.finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78967c4639702cc76602e74bc29038f25a1afbb01ad0026694104da1c3706783"
+}

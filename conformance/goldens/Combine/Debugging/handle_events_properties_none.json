@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Debugging/handle_events_properties_none",
+  "records": [
+    {
+      "key": "receiveSubscription present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receiveOutput present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receiveCompletion present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receiveCancel present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receiveRequest present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "upstream is the publisher",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16715f1cb0e6cab486058798f6c0174b971ab39cf8bc7dabd91fbe41e4c4dacd"
+}

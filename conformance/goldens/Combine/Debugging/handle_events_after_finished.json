@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Debugging/handle_events_after_finished",
+  "records": [
+    {
+      "key": "log before",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "closure.subscription link", "down.subscription other", "down.request unlimited", "closure.request unlimited", "link.request unlimited", "up.send 7", "closure.output 7", "down.value 7", "up.got max(0)", "up.finished", "closure.completion finished", "down.finished"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "closure.subscription link", "down.subscription other", "down.request unlimited", "closure.request unlimited", "link.request unlimited", "up.send 7", "closure.output 7", "down.value 7", "up.got max(0)", "up.finished", "closure.completion finished", "down.finished", "up.send 8", "down.value 8", "up.got max(0)", "up.finished", "down.finished", "down.request max(1)", "down.cancel"]
+    },
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": ["subscription 1", "output 1", "completion 1", "cancel 0", "request 1"]
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["unlimited"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09a92d5cf64b6596c6f2196659dfef4830f0f996bff3a3f07f617f2d93b1fe14"
+}

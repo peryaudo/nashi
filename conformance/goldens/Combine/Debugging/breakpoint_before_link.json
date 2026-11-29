@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Debugging/breakpoint_before_link",
+  "records": [
+    {
+      "key": "subscriptions the downstream received",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": ["subscription 0", "output 0", "completion 0"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b6f03d07c44ce727b7da55ce21447a098caf5307caf7cde7691eefb53f575e7"
+}

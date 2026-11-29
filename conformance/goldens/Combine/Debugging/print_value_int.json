@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Debugging/print_value_int",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["P: receive subscription: (LINK)", "P: request unlimited", "P: receive value: (7)", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "write", "write", "write", "down.subscription other", "down.request unlimited", "write", "write", "write", "link.request unlimited", "up.send 7", "write", "write", "write", "down.value 7", "up.got max(0)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cf41e2f0d26e397ede6fad9847b6cfe492fafaad74357858e3524ccc6343d43"
+}

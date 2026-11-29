@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/breakpoint_on_error_passthrough_other",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["sink.value 3", "sink.value 4", "sink.finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b23acf5dc94a478f9010c56c875ee7ff36441cc02e96712216d0f37df519678d"
+}

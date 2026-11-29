@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Debugging/print_second_link",
+  "records": [
+    {
+      "key": "lines before",
+      "kind": "value",
+      "value": ["P: receive subscription: (LINK)", ""]
+    },
+    {
+      "key": "lines before ends with a line feed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["P: receive subscription: (LINK)", "P: receive subscription: (LINK2)", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second link cancels",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "subscriptions the downstream received",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffb5016f89c6e5d7d0982bde72015f24bb6af512d0bbfdc6825178f126e47e89"
+}

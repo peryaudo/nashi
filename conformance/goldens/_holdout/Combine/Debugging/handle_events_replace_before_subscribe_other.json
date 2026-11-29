@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Debugging/handle_events_replace_before_subscribe_other",
+  "records": [
+    {
+      "key": "old closure calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "new closure calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "down.subscription other", "down.request unlimited", "link.request unlimited", "up.send 3", "down.value 3", "up.got max(0)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7f69b7027aeb35e5baec44cae4bb63114c7c08700489f770599bbb993fe0c53"
+}

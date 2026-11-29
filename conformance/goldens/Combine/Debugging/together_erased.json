@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Debugging/together_erased",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["closure.subscription other", "write", "write", "write", "check.subscription other", "write", "write", "write", "closure.request unlimited", "closure.output 7", "write", "write", "write", "check.output 7", "sink.value 7", "closure.completion finished", "write", "write", "write", "check.completion finished", "sink.finished"]
+    },
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["P: receive subscription: (HandleEvents)", "P: request unlimited", "P: receive value: (7)", "P: receive finished", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3dee59ca7b56f73b4b174c1d411d98c7ce670f900af22229848423f77d1d2b59"
+}

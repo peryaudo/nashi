@@ -1,0 +1,68 @@
+{
+  "probe": "Combine/Debugging/print_inner",
+  "records": [
+    {
+      "key": "inner present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner is an object",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner identifier",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "inner is a Subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner is CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner is CustomReflectable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner is CustomPlaygroundDisplayConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner description",
+      "kind": "value",
+      "value": "Print"
+    },
+    {
+      "key": "inner playground description",
+      "kind": "value",
+      "value": "Print"
+    },
+    {
+      "key": "inner display style",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "inner mirror labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a92e590c58ef2c845536305395386899290f733166b3f1418e5eae13afffe8b"
+}

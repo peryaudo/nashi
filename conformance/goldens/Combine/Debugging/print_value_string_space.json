@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Debugging/print_value_string_space",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["P: receive subscription: (LINK)", "P: request unlimited", "P: receive value: (a b)", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "write", "write", "write", "down.subscription other", "down.request unlimited", "write", "write", "write", "link.request unlimited", "up.send a b", "write", "write", "write", "down.value a b", "up.got max(0)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "734a48dd5fd6d9f735edf0da0729600bb2ae09a6e0008b977c15ac8af0e21963"
+}

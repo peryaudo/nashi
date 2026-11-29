@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/compile_erase_and_chain",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e40a683f0303a8c4ce9ba58312394cb7553bbafe0218d59b10b6f5d2b7699e48"
+}

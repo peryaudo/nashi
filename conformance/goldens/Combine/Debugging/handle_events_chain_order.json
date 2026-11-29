@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/handle_events_chain_order",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "a.subscription link", "b.subscription other", "down.subscription other", "down.request max(1)", "b.request max(1)", "a.request max(1)", "link.request max(1)", "up.send 7", "a.output 7", "b.output 7", "down.value 7", "up.got max(0)", "up.finished", "a.completion finished", "b.completion finished", "down.finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3c9f26c191011ce788564c3ca77d0ce0885c60e5aa3bb5b3c47d9b4dd757820"
+}

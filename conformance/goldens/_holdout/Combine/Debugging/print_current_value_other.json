@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Debugging/print_current_value_other",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["Q: receive subscription: (CurrentValueSubject)", "Q: request unlimited", "Q: receive value: (3)", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["sink.value 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2bd13f41341de339fe5604b1561aafe10aa11363cbd235d7c2f3fcd2c54c070"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "Combine/Debugging/breakpoint_inner",
+  "records": [
+    {
+      "key": "inner present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner is an object",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "inner identifier",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "inner is a Subscription",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "inner is CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner is CustomReflectable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner is CustomPlaygroundDisplayConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner description",
+      "kind": "value",
+      "value": "Breakpoint"
+    },
+    {
+      "key": "inner playground description",
+      "kind": "value",
+      "value": "Breakpoint"
+    },
+    {
+      "key": "inner display style",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "inner mirror labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca7935239ab15d864b415c676e3799cba23e572e44e54bb677ad0d8d6f0c9d39"
+}

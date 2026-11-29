@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Debugging/print_requests_in_steps_other",
+  "records": [
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["max(1)", "max(3)", "unlimited"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "write", "write", "write", "down.subscription other", "down.request max(1)", "write", "write", "write", "link.request max(1)", "down.request max(3)", "write", "write", "write", "link.request max(3)", "down.request unlimited", "write", "write", "write", "link.request unlimited", "up.send 3", "write", "write", "write", "down.value 3", "write", "write", "write", "up.got max(4)"]
+    },
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["Q: receive subscription: (LINK)", "Q: request max: (1)", "Q: request max: (3)", "Q: request unlimited", "Q: receive value: (3)", "Q: request max: (4) (synchronous)", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4faeebaad93d73560f384dbe1288fc08f03c4dec1c38ed52f9cd630347da8220"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Debugging/print_fail",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["P: receive subscription: (Empty)", "P: request unlimited", "P: receive error: (first)", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["sink.failure first"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1567f92a79a5a6ed405be766b25e10f6322e12118144ae9ca0dc7dc8a163f5e"
+}

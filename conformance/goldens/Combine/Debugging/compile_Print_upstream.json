@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/compile_Print_upstream",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5dd3ea435eb34fab8908b877fc17f72f23c39bfa71d754a51a5b34f6be570b97"
+}

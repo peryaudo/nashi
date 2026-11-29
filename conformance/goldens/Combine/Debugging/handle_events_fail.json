@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/handle_events_fail",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["closure.subscription other", "closure.request unlimited", "closure.completion failure first", "sink.failure first"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9fb6a69f73b6dd182e159879fe8ff93d5e352e6053699544f65c02efe23ab13"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Debugging/print_two_downstreams_other",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["Q: receive subscription: (LINK)", "Q: request unlimited", "Q: receive subscription: (LINK2)", "Q: request unlimited", "Q: receive value: (3)", "Q: receive value: (4)", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "down1 log",
+      "kind": "value",
+      "value": ["down1.subscription other", "down1.request unlimited", "down1.value 3"]
+    },
+    {
+      "key": "down2 log",
+      "kind": "value",
+      "value": ["down2.subscription other", "down2.request unlimited", "down2.value 4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f63d39af448bd303308f925966fab19dfda8a476c7101ef595b7d784a78a68ac"
+}

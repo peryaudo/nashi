@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/handle_events_just_other",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["closure.subscription other", "closure.request unlimited", "closure.output 3", "sink.value 3", "closure.completion finished", "sink.finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b85dced6fc1077e7ee69050dea262912cc0a958d9d0a19ca08388236534ee02"
+}

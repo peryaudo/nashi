@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Debugging/print_value_optional",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["P: receive subscription: (LINK)", "P: request unlimited", "P: receive value: (Optional(1))", "P: receive value: (nil)", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "write", "write", "write", "down.subscription other", "down.request unlimited", "write", "write", "write", "link.request unlimited", "up.send Optional(1)", "write", "write", "write", "down.value Optional(1)", "up.got max(0)", "up.send nil", "write", "write", "write", "down.value nil", "up.got max(0)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "092479dec9b4da43cf269c30258f483325c9896c963817c0a1c00dcf663bbe18"
+}

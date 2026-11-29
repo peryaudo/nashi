@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/compile_Publisher_breakpointOnError",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c92f7b47914ecd1a95a36c9bb74d339fbf8438c2030977b907da37e90dc57832"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Debugging/handle_events_sink_release",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["closure.subscription other", "closure.request unlimited", "closure.output 7", "sink.value 7", "closure.cancel", "released"]
+    },
+    {
+      "key": "cancel closure calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be4acfd7e0f9d206b61ddf2475d8e578d3d51467c1b09ce6cd622c6e969944b9"
+}

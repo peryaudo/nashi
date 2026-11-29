@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/breakpoint_order_failure_other",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "check.subscription link", "down.subscription link", "down.request unlimited", "link.request unlimited", "up.send 3", "check.output 3", "down.value 3", "up.got max(0)", "up.failure second", "check.completion failure second", "down.failure second"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8525b242352e08f030148892c3849eaf58fdd4b337b126f5e3f124204578547b"
+}

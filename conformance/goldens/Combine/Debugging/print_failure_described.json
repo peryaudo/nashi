@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Debugging/print_failure_described",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["P: receive subscription: (LINK)", "P: request unlimited", "P: receive error: (E-DESC)", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "write", "write", "write", "down.subscription other", "down.request unlimited", "write", "write", "write", "link.request unlimited", "up.failure E-DESC", "write", "write", "write", "down.failure E-DESC"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e21af33b850adbb81e0ddea0fc194206bd9c8eb54aa34d1d5973f5edfe3caacf"
+}

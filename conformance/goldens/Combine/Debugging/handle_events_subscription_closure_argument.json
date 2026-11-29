@@ -1,0 +1,68 @@
+{
+  "probe": "Combine/Debugging/handle_events_subscription_closure_argument",
+  "records": [
+    {
+      "key": "handed present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "handed is an object",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "handed identifier",
+      "kind": "value",
+      "value": "link"
+    },
+    {
+      "key": "handed is a Subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "handed is CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "handed is CustomReflectable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "handed is CustomPlaygroundDisplayConvertible",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "handed description",
+      "kind": "value",
+      "value": "LINK"
+    },
+    {
+      "key": "handed display style",
+      "kind": "value",
+      "value": "class"
+    },
+    {
+      "key": "handed mirror labels",
+      "kind": "value",
+      "value": ["name", "text", "log", "requests", "cancels"]
+    },
+    {
+      "key": "handed is what the downstream received",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "down.subscription inner"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51fd9ea89f6d5e283e9a280ebbbbdc2bda7a2f9e17e5e5802272d98ba6db8083"
+}

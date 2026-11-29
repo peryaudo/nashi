@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/handle_events_chain_cancel",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "a.subscription link", "b.subscription other", "down.subscription other", "down.cancel", "b.cancel", "a.cancel", "link.cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8d64a7fc23f962d65dda51d506b73f7037cb07d4c1f480954323b77a3a7eae3"
+}

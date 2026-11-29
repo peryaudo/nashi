@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Debugging/print_prefix_colon",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["P:: receive subscription: (LINK)", "P:: request unlimited", "P:: receive value: (7)", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "315bf9e59898705669c4c12e958f76fbb1d71ae8719118ca2bc1ceeda6d696e7"
+}

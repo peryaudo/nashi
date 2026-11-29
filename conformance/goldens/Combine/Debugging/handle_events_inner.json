@@ -1,0 +1,68 @@
+{
+  "probe": "Combine/Debugging/handle_events_inner",
+  "records": [
+    {
+      "key": "inner present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner is an object",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner identifier",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "inner is a Subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner is CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner is CustomReflectable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner is CustomPlaygroundDisplayConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner description",
+      "kind": "value",
+      "value": "HandleEvents"
+    },
+    {
+      "key": "inner playground description",
+      "kind": "value",
+      "value": "HandleEvents"
+    },
+    {
+      "key": "inner display style",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "inner mirror labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7bd28dbe93e7bb696ca5e508416a05205cf8da8d90f876fb51c5a34dd1be213b"
+}

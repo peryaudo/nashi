@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/handle_events_request_in_receive_subscription",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "closure.subscription link", "down.subscription other", "down.request unlimited", "closure.request unlimited", "link.request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "411ba9ef7157ce744854280add990dbf9c51e901399cfebb36577196b958d7ab"
+}

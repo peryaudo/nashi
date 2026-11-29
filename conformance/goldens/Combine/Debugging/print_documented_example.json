@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Debugging/print_documented_example",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["Logged a message: receive subscription: (1...2)", "Logged a message: request unlimited", "Logged a message: receive value: (1)", "Logged a message: receive value: (2)", "Logged a message: receive finished", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "778493176b86e1e557dc00866307d5c2866b1bae131f4e1c94111a4e8701d890"
+}

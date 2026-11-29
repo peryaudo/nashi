@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/breakpoint_on_error_just",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["sink.value 7", "sink.finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ad702c825731e29f6b9bc9bf6e847a7b8bb929c9bfc8e7b580b847fe3aa69b6"
+}

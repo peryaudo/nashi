@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/handle_events_order_element",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "closure.subscription link", "down.subscription other", "down.request unlimited", "closure.request unlimited", "link.request unlimited", "up.send 7", "closure.output 7", "down.value 7", "up.got max(0)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a530a73161aebcfa3e965fac11c795939ec959347d5d74763c1d7ad2da84c7a3"
+}

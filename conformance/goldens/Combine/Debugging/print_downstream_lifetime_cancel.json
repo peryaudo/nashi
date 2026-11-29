@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Debugging/print_downstream_lifetime_cancel",
+  "records": [
+    {
+      "key": "downstream released while the upstream holds the inner",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "downstream released after the upstream dropped the inner",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79a9770a069b031e63f0e4c71adf30a5bb06f00ce17b31b43cd52f7674fa2146"
+}

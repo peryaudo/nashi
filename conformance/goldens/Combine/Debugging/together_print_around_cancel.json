@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Debugging/together_print_around_cancel",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["a: receive subscription: (LINK)", "b: receive subscription: (HandleEvents)", "b: request unlimited", "a: request unlimited", "a: receive value: (7)", "b: receive value: (7)", "a: receive value: (8)", "a: receive cancel", "b: receive value: (8)", "a: receive value: (9)", "b: receive value: (9)", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "write", "write", "write", "write", "write", "write", "down.subscription other", "down.request unlimited", "write", "write", "write", "write", "write", "write", "link.request unlimited", "up.send 7", "write", "write", "write", "write", "write", "write", "down.value 7", "up.got max(0)", "up.send 8", "write", "write", "write", "closure.cancels", "write", "write", "write", "link.cancel", "write", "write", "write", "down.value 8", "up.got max(0)", "up.send 9", "write", "write", "write", "write", "write", "write", "down.value 9", "up.got max(0)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0508c35b085663d95d40033f23e08cb0c3fddd31d7776ea5bef46df706c7cfad"
+}

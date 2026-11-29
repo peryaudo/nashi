@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Debugging/handle_events_properties_cancel_only",
+  "records": [
+    {
+      "key": "receiveSubscription present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receiveOutput present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receiveCompletion present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receiveCancel present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "receiveRequest present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": ["subscription 0", "output 0", "completion 0", "cancel 1", "request 0"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["closure.cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a956cce200cc8e57e7afe2f0573094e95fc7d6aca051f830faef3f759b5798ed"
+}

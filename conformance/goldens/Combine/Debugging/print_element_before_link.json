@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Debugging/print_element_before_link",
+  "records": [
+    {
+      "key": "log before",
+      "kind": "value",
+      "value": ["up.receive other"]
+    },
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["P: receive value: (7)", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.send 7", "write", "write", "write", "down.value 7", "up.got max(0)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "faacccdfa6f47474c8a89ede837e51044fa35ba8ea7dbd67b7f0d86e9dfe8220"
+}

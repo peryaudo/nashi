@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/breakpoint_all_nil",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "down.subscription link", "down.request max(2)", "link.request max(2)", "up.send 7", "down.value 7", "up.got max(0)", "up.send 8", "down.value 8", "up.got max(0)", "up.finished", "down.finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36504184fa0d9ceff4ab65b2fe1c954d61ef276548568c87594d1325cf64fe93"
+}

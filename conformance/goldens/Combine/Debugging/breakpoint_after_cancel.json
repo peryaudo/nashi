@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Debugging/breakpoint_after_cancel",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "check.subscription link", "down.subscription link", "down.request unlimited", "link.request unlimited", "down.cancel", "link.cancel", "up.send 7", "check.output 7", "down.value 7", "up.got max(0)", "up.finished", "check.completion finished", "down.finished"]
+    },
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": ["subscription 1", "output 1", "completion 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0cb05725839c2a50ff76c36f60b9927e48d42f8619a788da870f27a96f91ad6a"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Debugging/handle_events_lifetime_after_finished",
+  "records": [
+    {
+      "key": "downstream released while the upstream holds the inner",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "captured object released while the upstream holds the inner",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "downstream released after the upstream dropped the inner",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "captured object released after the upstream dropped the inner",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "down.subscription other", "down.request unlimited", "link.request unlimited", "up.send 7", "down.value 7", "up.got max(0)", "up.finished", "down.finished", "up.drop"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c6920a67a2db87056ebf29f28464452fd8dfb8c0e89cafb375786778e6ceb61"
+}

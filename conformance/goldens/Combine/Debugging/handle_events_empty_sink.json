@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/handle_events_empty_sink",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["closure.subscription other", "closure.request unlimited", "closure.completion finished", "sink.finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "570be5c7fcb17f8bf47c964582dcf13548452d7007b081379981370143eb28ef"
+}

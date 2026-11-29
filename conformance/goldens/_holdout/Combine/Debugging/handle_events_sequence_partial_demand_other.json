@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Debugging/handle_events_sequence_partial_demand_other",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["closure.subscription other", "down.subscription other", "down.request max(2)", "closure.request max(2)", "closure.output 3", "down.value 3", "closure.output 4", "down.value 4"]
+    },
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": ["subscription 1", "output 2", "completion 0", "cancel 0", "request 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cd51cdfeb50aab0000b1daf8829881d8c7272747e081b92203930e66b198948"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/handle_events_documented_example",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscription", "request unlimited", "output 0", "output 1", "output 2", "completion finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd75ca38680f01da38a2719d337bbf54914a57613640b489c3eb84dc99a0e25c"
+}

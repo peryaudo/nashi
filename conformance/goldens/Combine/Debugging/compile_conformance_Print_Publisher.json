@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Debugging/compile_conformance_Print_Publisher",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "compiles with a failure",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45910b04a70dbf7d8a11422c4ba3b062be389753e9e5ddc61eb1d1663195ea5d"
+}
