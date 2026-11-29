@@ -14,9 +14,9 @@ were put before that run, and their answers are in "Answers of the oracle run".
 Revised in cycle 39 after the review of cycle 38: the paragraph "When an iterator goes away" under
 "Means of observation", and the steps it adds to D2, D3, D11 to D13, E4, C1, C2, C8 to C10, I4,
 and X9, say when a `cancel` of the upstream may be recorded. No documented behavior and no
-declaration changed. The answers below that speak of a `cancel` after the task ended (D1 to D3,
-D11 to D13, I4, C1, C2, X9) stand as the run of cycle 38 recorded them until the oracle has run
-the items again as revised.
+declaration changed. The oracle ran the revised probes again in cycle 39, and their goldens give
+the same answers as the run of cycle 38 for every item, including those that speak of a `cancel`
+after the task ended (D1 to D3, D11 to D13, I4, C1, C2, X9).
 
 The pages say very little: that the elements of the publisher arrive through `for await`, that
 the sequence ends when the publisher finishes, and that a failure is thrown. When the upstream is
@@ -539,8 +539,9 @@ each step.
 
 ## Answers of the oracle run
 
-Source: the goldens of the oracle run of 2026-11-29 (cycle 38); the public probe whose golden
-shows each answer is named in parentheses. The implementation follows every answer below.
+Source: the goldens of the oracle run of 2026-11-29 (cycle 38), and for the probes revised in
+cycle 39 the goldens of their run in that cycle; the public probe whose golden shows each answer
+is named in parentheses. The implementation follows every answer below.
 
 - K1 to K9: every use listed builds as written, with the types the items name (the `compile_k*`
   probes; K7 also `generic_functions`, which counts 3 for each of the four generic calls). The
