@@ -11,6 +11,13 @@ value that tells them apart. The sections "Answers of the oracle run" and "Ended
 on the oracle run of 2026-11-29 (cycle 38); the items under "Unspecified" are the questions as they
 were put before that run, and their answers are in "Answers of the oracle run".
 
+Revised in cycle 39 after the review of cycle 38: the paragraph "When an iterator goes away" under
+"Means of observation", and the steps it adds to D2, D3, D11 to D13, E4, C1, C2, C8 to C10, I4,
+and X9, say when a `cancel` of the upstream may be recorded. No documented behavior and no
+declaration changed. The answers below that speak of a `cancel` after the task ended (D1 to D3,
+D11 to D13, I4, C1, C2, X9) stand as the run of cycle 38 recorded them until the oracle has run
+the items again as revised.
+
 The pages say very little: that the elements of the publisher arrive through `for await`, that
 the sequence ends when the publisher finishes, and that a failure is thrown. When the upstream is
 subscribed, what is requested of it and when, what becomes of an element nobody is waiting for,
@@ -230,9 +237,29 @@ probe that both touch is guarded by a lock.
   its `combineIdentifier` compared with others of the probe. Never the name of its type.
 - Lifetimes are observed with weak references and deinitialization flags of objects of the probe,
   read after the strong references were dropped inside a nested scope.
+- "When an iterator goes away": the last statement of the task appends `done`, but what the
+  task holds (its iterator among them) is released only after that statement, on the thread of
+  the task. A `cancel` the upstream gets because an iterator went away is therefore not ordered
+  against `done`: a probe that waits for `done` and then records an upstream log or a request
+  log may read it before or after that `cancel`, and its golden cannot be matched in every run.
+  Every item that records such a log after the task has finished with its iterator does both of
+  the following. (a) The task holds the iterator, every copy of it, and every loop or operator
+  of `AsyncSequence` that makes one, inside a nested `do { }` scope that closes before the
+  statement that appends `done`; an iterator handed out of the task (I4) is taken out of its box
+  and dropped inside such a scope of the task that used it last. (b) After the wait for `done`
+  the probe waits for the log to end with `cancel` before it records the log; where "no
+  `cancel`" is one of the open answers this wait may run to its timeout, records `pending` for
+  the step as every timed-out wait does, and counts among the two a probe may spend. An item
+  that asks for the log while the iterator still lives says so ("while held"), and records it
+  with the task at the gate.
+- A `cancel` that follows `cancel()` of the task (C, X9) reaches the upstream from the thread of
+  the task, like the answer of the pending `next()`: the outcome log and the upstream log are two
+  logs, and the probe waits for each entry it records, the outcome and the `cancel`, with a wait
+  of its own; it never takes one for a sign of the other.
 - Never recorded: on which thread a method of the upstream was called, the order of an entry of
-  the outcome log against an entry of an upstream log unless a wait separates them, and how long
-  anything took.
+  the outcome log against an entry of an upstream log unless a wait separates them, an entry of
+  an upstream log or a request log that no wait of the probe was for (unless the probe's own
+  thread produced it, or the task is held), and how long anything took.
 
 Unless an item says otherwise: the sequence is `values` of the manual upstream (an
 `AsyncPublisher`), or of the failing manual upstream (an `AsyncThrowingPublisher`) where the item
@@ -331,9 +358,12 @@ each step.
 - D2. As D1, then the task, held at the gate after the first outcome: the upstream log while it
   is held (still one request: nothing is asked ahead; two). The gate opens, the task calls
   `next()` again, the probe waits for the second request, sends 8, waits: the upstream log (one
-  `request max(1)` per call of `next()`) and the outcome log (`7`, `8`).
+  `request max(1)` per call of `next()`) and the outcome log (`7`, `8`). Then the iterator's
+  scope closes, the task appends `done`, and the probe waits for `done` and for a `cancel`: the
+  whole upstream log (ends with `cancel`; `pending`), as "When an iterator goes away" says.
 - D3. Three calls of `next()`, each answered by the probe as in D2 with 7, 8, 9: the outcome log
-  and the whole upstream log, to show the order request, element, request, element.
+  and the whole upstream log, to show the order request, element, request, element, and, after
+  the iterator's scope closed and `done`, the awaited `cancel` (or `pending`).
 - D4. An element when nobody waits: after D1's first outcome, with the task held, the probe sends
   8 (an element beyond the demand). The call ended the process: see "Ended the process"; D2
   bounds it.
@@ -354,15 +384,19 @@ each step.
 - D10. `Just(7).values`: `next()` twice: the outcome log (`7`, `nil`).
 - D11. `CurrentValueSubject<Int, Never>(5)` with the request log: the task calls `next()`: the
   outcome (`5`, without anything sent). The task, not held, calls `next()` again; the probe waits
-  for the second request, calls `send(6)`, waits: the outcome log (`5`, `6`).
+  for the second request, calls `send(6)`, waits: the outcome log (`5`, `6`). The request log is
+  recorded after the iterator's scope closed, `done`, and the wait for `cancel`.
 - D12. `PassthroughSubject<Int, Never>` with the request log: the probe calls `send(1)` after the
   iterator was made on the thread of the probe and before the task starts: then the task calls
   `next()`, the probe waits for a request, calls `send(2)`, waits: the outcome log (`2`: the
-  first was not kept, the subject having no demand; `1`).
+  first was not kept, the subject having no demand; `1`). The iterator, made on the thread of
+  the probe, is moved into the task and dropped there in a scope that closes before `done`; the
+  request log is recorded after `done` and the wait for `cancel`.
 - D13. The same subject, the task held after its first outcome: the probe calls `send(1)`,
   `send(2)`, `send(3)` in a row with one `next()` pending, then opens the gate; the task calls
   `next()`; the probe waits for a new request, calls `send(4)`, waits: the outcome log (`1`,
-  `4`: what was sent without demand is gone; `1`, `2`).
+  `4`: what was sent without demand is gone; `1`, `2`). The request log is recorded after the
+  iterator's scope closed, `done`, and the wait for `cancel`.
 - D14. An optional output: `([1, nil, 3] as [Int?]).publisher.values` looped over with `for
   await`: the outcome log (three entries, the second `some(nil)`, then `done`: an element that is
   `nil` does not end the loop; fewer). The same read with `next()` four times.
@@ -379,8 +413,9 @@ each step.
   request).
 - E3. After a returned `nil` the task calls `next()` twice more: the outcome log (`nil`, `nil`,
   `nil`, as [AIP] requires; `pending`) and the upstream log (no request after the end; more).
-- E4. Whether the upstream is cancelled after it finished: as E1, then the task ends and the
-  iterator with it; the probe waits for `done`: the upstream log (no `cancel`; `cancel`).
+- E4. Whether the upstream is cancelled after it finished: as E1, then the iterator's scope
+  closes and the task appends `done`; the probe waits for `done` and then for a `cancel`: the
+  upstream log (the wait times out, `pending`: no `cancel`; `cancel`).
 - E5. Throwing; with one `next()` pending the probe fails the upstream with `first`: the outcome
   log (`throw first`), and whether the caught error cast to the error equals `.first`.
 - E6. Throwing; the upstream fails when nobody waits, arranged as E2: the outcome of the next
@@ -407,12 +442,15 @@ each step.
 ### C: cancellation of the task, and iterators that go away
 
 - C1. With one `next()` pending on the manual upstream the probe calls `cancel()` on the task and
-  waits for an outcome: the outcome log (`nil`: the call returns; `pending`: the cancellation is
-  not noticed until an element comes) and the upstream log (ends with `cancel`; no `cancel`).
+  waits for an outcome, and then, with a wait of its own, for a `cancel` in the upstream log:
+  the outcome log (`nil`: the call returns; `pending`: the cancellation is not noticed until an
+  element comes) and the upstream log (ends with `cancel`; `pending`). The task is held at the
+  gate after the outcome, so that the `cancel` recorded is the one of the task's cancellation
+  and not of the iterator going away.
   Where it is `pending`, a variant sends 7 after the cancellation and records the outcome (`7`;
   `nil`).
-- C2. Throwing; the same: the outcome log (`nil`; `cancelled`, a `CancellationError`; `pending`)
-  and the upstream log.
+- C2. Throwing; the same, with the same two waits and the task held after the outcome: the
+  outcome log (`nil`; `cancelled`, a `CancellationError`; `pending`) and the upstream log.
 - C3. After C1's outcome the cancelled task calls `next()` again: the outcome (`nil`; `pending`)
   and the upstream log (nothing new; a new `request`). Then the probe sends 7 to the kept
   subscriber: the returned demand.
@@ -432,12 +470,15 @@ each step.
   cancels the upstream; `pending`).
 - C8. The same through an operator of `AsyncSequence`: the task awaits
   `values.first(where: { _ in true })` on the manual upstream; the probe sends 7: the outcome
-  (`7`) and, after `done`, the upstream log (ends with `cancel`; not).
+  (`7`) and, after `done` and the wait for `cancel`, the upstream log (ends with `cancel`;
+  `pending`).
 - C9. `values.prefix(2)` over the answering manual upstream with the list 1, 2, 3, looped over:
-  the outcome log (`1`, `2`, `done`) and the upstream log (two requests or three; `cancel` or
-  not).
+  the outcome log (`1`, `2`, `done`) and, after the wait for `cancel`, the upstream log (two
+  requests or three; `cancel` or `pending`).
 - C10. The task itself finishing with a `next()` never called again: an iterator read once and
-  kept in the task until `done`: the upstream log after `done` (`cancel`; not), against C7.
+  kept by the task beyond the statement that appends `done` (the one item whose iterator is not
+  in a scope that closes before it): the probe waits for `done` and then for a `cancel`: the
+  upstream log (`cancel`; `pending`), against C7.
 - C11. Cancelling a task whose iterator already saw the end: as E1, the task held after `nil`,
   cancelled, let through, `next()`: the outcome (`nil`) and the upstream log (no `cancel`; one).
 
@@ -455,8 +496,11 @@ each step.
 - I4. An iterator made by one task and read by another, one after the other: the first task
   makes the iterator, reads one element, and hands the iterator to the probe through a
   lock-guarded box before `done`; a second task reads the next: the outcome log (`7`, `8`) and
-  the upstream log (one `subscribe`, no `cancel` between). Where the compiler refuses to send the
-  iterator across tasks, the item is closed by that diagnostic and not rewritten around it.
+  the upstream log (one `subscribe`, no `cancel` between), recorded once while the second task
+  is held after its outcome, the iterator alive, and once after that task dropped the iterator
+  in a scope that closes before its `done` and the probe waited for `cancel`. Where the compiler
+  refuses to send the iterator across tasks, the item is closed by that diagnostic and not
+  rewritten around it.
 - I5. A sequence value kept while its upstream is used by a sink: `subject.values` read by the
   task and `subject.sink` beside it, the request log on the branch of `values` only; the probe
   calls `send(1)` after the task's request: the outcome log (`1`) and the sink's own log (`1`),
@@ -490,7 +534,8 @@ each step.
   `send(completion: .failure(.first))` after the second: the outcome log of three calls (`1`,
   `-1`, `nil`).
 - X9. `handleEvents(receiveCancel:)` on a subject in front of `values`, the task cancelled with a
-  `next()` pending: whether the closure ran (as C1, through a public publisher) and the outcome.
+  `next()` pending: whether the closure ran (as C1, through a public publisher, the probe
+  waiting for the `cancel` entry itself and the task held after the outcome) and the outcome.
 
 ## Answers of the oracle run
 
