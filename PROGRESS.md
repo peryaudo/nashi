@@ -7,9 +7,10 @@ Last updated: 2026-11-29 (cycle 40)
 
 ## In progress
 
-- Cycle 40 launched `task-loop` for `Combine/fuzzer` alone in shard-0 (run
-  `wf_64c057aa-8e5`) and started the full check on `beb4812a`. A cycle that finds this
-  line reads `harness/state/merge-log.jsonl` for the unit first.
+- Cycle 40 merged `Combine/fuzzer` (`32acc5a5`, judged at scope full) and launched
+  `fuzz-loop` for the trial `Combine/fuzz-0`, seeds 0 to 999, in shard-0 (run
+  `wf_35ade116-fc9`): the first run of the fuzzer against the Mac. A cycle that finds
+  this line reads `harness/state/merge-log.jsonl` and the shard's log first.
 - The build daemon builds the package with the official toolchain and then every module
   of `Sources/` for `<arch>-nashi-linux-gnu` with Nashi's compilers; the probes still run
   against the first build (ADR-0036; `M4/probe-stage-on-target` is queued under `## M4`).
