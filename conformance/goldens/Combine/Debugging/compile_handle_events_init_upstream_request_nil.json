@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Debugging/compile_handle_events_init_upstream_request_nil",
+  "records": [
+    {
+      "key": "receiveSubscription present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receiveOutput present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receiveCompletion present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receiveCancel present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receiveRequest present",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80b985de1aadf8e20a5e53656e93f68b962698ce9848eb2ff1d8d187600c97c1"
+}
