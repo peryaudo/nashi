@@ -607,7 +607,8 @@ Publisher under test: `upstream.timeout(50, scheduler: clock, options: Options(3
   the value the downstream receives is that of the first call.
 - T22. With `ImmediateScheduler.shared`, interval 1, a subject as the upstream, into a `sink`:
   the log directly after `sink` returned (already completed, or not), then after one `send`.
-  Last step, alone, per step.
+  Last step, alone, per step. The oracle ended the process in both steps (cycle 33), so the
+  item is not probed ("Not probed").
 - T23. The demand the upstream is given back when the downstream returns `.max(2)` from
   `receive(_:)`: what `receive(_:)` of the publisher's subscriber returns, or what the upstream
   subscription is asked for.
@@ -671,7 +672,7 @@ and the interaction with another API are these.
   to H6, L4, T4 to T7, M3 and M4). Boundary: a length of zero and a negative one (D20, H20, L16,
   T17), no demand (D13, H12, L14, T15), time that does not advance or goes back (M5, M6).
   Interaction: with `Just`, `Empty`, and a sequence publisher as the upstream, with `sink` as the
-  downstream, and with `ImmediateScheduler` (D22, H21, L18, L19, T18, T19, T22, M13 to M15);
+  downstream, and with `ImmediateScheduler` (D22, H21, L18, L19, T18, T19, M13 to M15; T22 is not probed);
   one operator after another, `upstream.delay(for: 50, ...).measureInterval(using: clock)` with
   elements at 1000 and 1030 giving strides measured at 1050 and 1080, and
   `upstream.debounce(for: 50, ...).timeout(100, ...)` over the same clock, where each element
@@ -821,7 +822,7 @@ without the operator's demand.
 - T19: `timeout_empty_never_completes`.
 - T20: `timeout_two_subscribers`.
 - T21: `timeout_closure_values`, and a holdout probe.
-- T22: `timeout_immediate_send`, `timeout_immediate_subscribe`.
+- T22: none; the oracle ended the process for both probes written for it ("Not probed").
 - T23: `timeout_downstream_demand`.
 - T24: `timeout_send_inside_closure`.
 - M1: `measure_properties_init`, `measure_properties_operator`.
@@ -895,8 +896,8 @@ on Linux the declaration. K1 to K3 have compile probes of their own ("Probes per
 
 ## Probes and holdout
 
-230 public probes, 44 of them compile probes, and 60 holdout probes (20.7% of the 290). Every
-Unspecified item has at least one public probe ("Probes per item"); every entry of `api-docs` has at
+228 public probes, 44 of them compile probes, and 60 holdout probes (20.8% of the 288). Every
+Unspecified item but T22 has at least one public probe ("Probes per item"); every entry of `api-docs` has at
 least three public probes besides its compile probe.
 
 Every holdout probe is the sibling of one public probe and names it in its header: the same calls in
@@ -922,3 +923,9 @@ What a probe cannot ask, recorded so that the choice is on record as unobserved 
   runs on one thread.
 - What `options` of `measureInterval` is used for when the answer to M2 is that the scheduler is
   never called: nothing a probe can observe then depends on it.
+- T22, `timeout` with `ImmediateScheduler.shared`: the two probes written for it (a `sink`
+  subscribing to `subject.timeout(1, scheduler: ImmediateScheduler.shared)` with a
+  `PassthroughSubject<Int, _>` upstream, the log read after `sink` returned, and after one
+  `send(1)`) both ended the process on the oracle in cycle 33, both already in the call
+  of `sink`, so no golden records the log. Nashi may stop the process there as well; a probe
+  that settles it would have to observe the end of the process itself.
