@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/throttle_interval_start",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up subscription 0 request unlimited", "up handed over 0", "down requests unlimited", "down request returned", "-- subscribed: calls 0, stored 0, cancels 0, now 1000, now reads 2, tolerance reads 0", "-- advanced to 1030", "up sends 1", "clock #0 schedule options nil at now 1030", "up gets back max 0", "clock runs #0 due 1030 at now 1030", "down gets 1 at 1030", "down returns max 0", "clock ran #0", "-- advanced to 1040", "up sends 2", "clock #1 schedule after 1080 tolerance 7 options nil at now 1040", "up gets back max 0", "-- two sent: calls 2, stored 1, cancels 0, now 1040, now reads 5, tolerance reads 1", "clock runs #1 due 1080 at now 1080", "down gets 2 at 1080", "down returns max 0", "clock ran #1", "-- advanced to 2000", "-- end: calls 2, stored 0, cancels 0, now 2000, now reads 6, tolerance reads 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "792b67ac338937b048c82e47a101a54f9ad2051433d84b5b65dcd289490251f1"
+}

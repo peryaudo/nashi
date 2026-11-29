@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/compile_Publisher_throttle",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a229f6d78a410dc9ead4fd55404fb14c3e4f084bbea54551583ec261e821ce8c"
+}

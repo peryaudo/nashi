@@ -1,0 +1,20 @@
+{
+  "probe": "Combine/Timing/debounce_map_collect",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "-- advanced to 1030", "clock #1 schedule after 1080 interval 50 tolerance 7 options 3 at now 1030", "clock #0 cancelled at now 1030", "clock runs #1 due 1080 at now 1080", "clock #1 cancelled at now 1080", "clock ran #1", "-- advanced to 1100", "clock #2 schedule after 1150 interval 50 tolerance 7 options 3 at now 1100", "clock runs #2 due 1150 at now 1150", "clock #2 cancelled at now 1150", "clock ran #2", "-- advanced to 2000", "clock #3 schedule options nil at now 2000", "clock runs #3 due 2000 at now 2000", "sink gets [20, 30] at 2000", "sink gets finished at 2000", "clock ran #3", "-- advanced to 3000", "-- end: calls 4, stored 0, cancels 3, now 3000, now reads 3, tolerance reads 3"]
+    },
+    {
+      "key": "collected",
+      "kind": "value",
+      "value": [
+        [20, 30]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d30e129c636f843399cb764ec5d80cf3d3a5ab3539e79cd9997efd504d6de377"
+}

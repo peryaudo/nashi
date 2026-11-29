@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Timing/timeout_properties_closure",
+  "records": [
+    {
+      "key": "closure calls after building",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "scheduler calls after building",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "now reads after building",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "customError is nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "customError returns",
+      "kind": "value",
+      "value": "boom"
+    },
+    {
+      "key": "closure calls after calling it",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ddfb1bfbbccf241d218e1989a24be74302309f4fa153b6456dcbe569d2b5b77"
+}

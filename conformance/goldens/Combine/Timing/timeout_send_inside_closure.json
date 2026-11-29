@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Timing/timeout_send_inside_closure",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "down requests unlimited", "clock #1 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "clock #0 cancelled at now 1000", "down request returned", "-- subscribed: calls 2, stored 1, cancels 1, now 1000, now reads 2, tolerance reads 2"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "down requests unlimited", "clock #1 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "clock #0 cancelled at now 1000", "down request returned", "-- subscribed: calls 2, stored 1, cancels 1, now 1000, now reads 2, tolerance reads 2", "clock runs #1 due 1050 at now 1050", "clock #1 cancelled at now 1050", "closure sends 9", "closure returns", "down gets failure boom at 1050", "clock ran #1", "-- advanced to 2000", "-- end: calls 2, stored 0, cancels 2, now 2000, now reads 2, tolerance reads 2"]
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9738bb6817a2c4a6888dc77831de3dd24b7192a8fd5e980410049740a003322"
+}

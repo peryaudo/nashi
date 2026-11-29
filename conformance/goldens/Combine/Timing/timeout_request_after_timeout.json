@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Timing/timeout_request_after_timeout",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "down requests max 1", "clock #1 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "clock #0 cancelled at now 1000", "up subscription 0 request max 1", "down request returned", "-- subscribed: calls 2, stored 1, cancels 1, now 1000, now reads 2, tolerance reads 2", "clock runs #1 due 1050 at now 1050", "clock #1 cancelled at now 1050", "up subscription 0 cancel", "down gets finished at 1050", "clock ran #1", "-- advanced to 1100", "-- timed out: calls 2, stored 0, cancels 2, now 1100, now reads 2, tolerance reads 2"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "down requests max 1", "clock #1 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "clock #0 cancelled at now 1000", "up subscription 0 request max 1", "down request returned", "-- subscribed: calls 2, stored 1, cancels 1, now 1000, now reads 2, tolerance reads 2", "clock runs #1 due 1050 at now 1050", "clock #1 cancelled at now 1050", "up subscription 0 cancel", "down gets finished at 1050", "clock ran #1", "-- advanced to 1100", "-- timed out: calls 2, stored 0, cancels 2, now 1100, now reads 2, tolerance reads 2", "down requests max 1", "down request returned", "-- after: calls 2, stored 0, cancels 2, now 1100, now reads 2, tolerance reads 2", "-- advanced to 2000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b958c37318407aedea08fd4b6e4f78dea46a1405b19c60e7cda19a69001c097"
+}

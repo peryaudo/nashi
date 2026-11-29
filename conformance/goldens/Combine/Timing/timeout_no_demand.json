@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/timeout_no_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "-- subscribed: calls 1, stored 1, cancels 0, now 1000, now reads 1, tolerance reads 1", "clock runs #0 due 1050 at now 1050", "clock #0 cancelled at now 1050", "up subscription 0 cancel", "down gets finished at 1050", "clock ran #0", "-- advanced to 2000", "-- end: calls 1, stored 0, cancels 1, now 2000, now reads 1, tolerance reads 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2729c29d6085b3a212eecd26ff75ee26c6c53d940706f2d1ea7409465d293b77"
+}

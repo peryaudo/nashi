@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/compile_Delay_upstream",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce651aa25a14f72d2c2240941499b392fa54aca794e09731423d37e08d559bf5"
+}

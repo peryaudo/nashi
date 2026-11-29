@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/timeout_first_period_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "-- subscribed at 1000: calls 0, stored 0, cancels 0, now 1000, now reads 0, tolerance reads 0", "-- advanced to 1015", "up hands over 0", "clock #0 schedule after 1065 interval 50 tolerance 7 options 9 at now 1015", "down gets subscription at 1015", "up handed over 0", "-- handed over at 1010: calls 1, stored 1, cancels 0, now 1015, now reads 1, tolerance reads 1", "-- advanced to 1040", "down requests unlimited", "clock #1 schedule after 1090 interval 50 tolerance 7 options 9 at now 1040", "clock #0 cancelled at now 1040", "up subscription 0 request unlimited", "down request returned", "-- requested at 1020: calls 2, stored 1, cancels 1, now 1040, now reads 2, tolerance reads 2", "clock runs #1 due 1090 at now 1090", "clock #1 cancelled at now 1090", "up subscription 0 cancel", "down gets finished at 1090", "clock ran #1", "-- advanced to 2000", "-- end: calls 2, stored 0, cancels 2, now 2000, now reads 2, tolerance reads 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a549781afe3a3576d27b206cedcc76a36af42834a9892ff3b5bfc95364ee3f10"
+}

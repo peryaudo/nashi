@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/measure_just_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["down gets subscription at 1000", "-- subscribed: calls 0, stored 0, cancels 0, now 1000, now reads 1, tolerance reads 0", "down requests unlimited", "down gets stride 0 at 1000", "down returns max 0", "down gets finished at 1000", "down request returned", "-- requested: calls 0, stored 0, cancels 0, now 1000, now reads 2, tolerance reads 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdc25d742b5dd1d504cf85a7e09c37bf2839fec69ac405106a256006e66906d3"
+}

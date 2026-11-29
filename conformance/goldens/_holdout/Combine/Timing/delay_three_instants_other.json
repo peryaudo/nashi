@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/delay_three_instants_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- subscribed: calls 0, stored 0, cancels 0, now 1000, now reads 0, tolerance reads 0", "-- advanced to 1000", "up sends 21", "clock #0 schedule after 1020 tolerance 5 options 3 at now 1000", "up gets back max 0", "-- advanced to 1004", "up sends 22", "clock #1 schedule after 1024 tolerance 5 options 3 at now 1004", "up gets back max 0", "clock runs #0 due 1020 at now 1020", "down gets 21 at 1020", "down returns max 0", "clock ran #0", "clock runs #1 due 1024 at now 1024", "down gets 22 at 1024", "down returns max 0", "clock ran #1", "-- advanced to 1040", "up sends 23", "clock #2 schedule after 1060 tolerance 5 options 3 at now 1040", "up gets back max 0", "-- all sent: calls 3, stored 1, cancels 0, now 1040, now reads 3, tolerance reads 0", "clock runs #2 due 1060 at now 1060", "down gets 23 at 1060", "down returns max 0", "clock ran #2", "-- advanced to 2000", "-- end: calls 3, stored 0, cancels 0, now 2000, now reads 3, tolerance reads 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4e331227e713d74b5036085b2a37d354dd0ed7876ca31dcfddbd087a76ee41a"
+}

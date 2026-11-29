@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Timing/debounce_properties_boundary",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": -10
+    },
+    {
+      "key": "options of zero",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "now reads",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tolerance reads",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "scheduler calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "418fa87379b561ae0ca79f454c3ac40148ad7a2ab1eb3c952569d2a2af9ade89"
+}

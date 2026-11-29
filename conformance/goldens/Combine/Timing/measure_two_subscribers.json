@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Timing/measure_two_subscribers",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["a gets subscription at 1000", "a requests unlimited", "a request returned", "a gets stride 60 at 1060", "a returns max 0", "a gets stride 40 at 1100", "a returns max 0"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["b gets subscription at 1030", "b requests unlimited", "b request returned", "b gets stride 30 at 1060", "b returns max 0", "b gets stride 40 at 1100", "b returns max 0"]
+    },
+    {
+      "key": "scheduler calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aade1ba6425e48d4a217b8683db3ebf6fb631fd3c13661da7dd6caa526da7f98"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Timing/measure_options_never_used",
+  "records": [
+    {
+      "key": "scheduler call lines",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- subscribed: calls 0, stored 0, cancels 0, now 1000, now reads 1, tolerance reads 0", "-- advanced to 1010", "up sends 1", "down gets stride 10 at 1010", "down returns max 0", "up gets back max 0", "-- advanced to 1030", "up sends 2", "down gets stride 20 at 1030", "down returns max 0", "up gets back max 0", "up sends finished", "down gets finished at 1030", "up finish returned", "-- finished: calls 0, stored 0, cancels 0, now 1030, now reads 3, tolerance reads 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d21884d40cd5e3b6351ff1489cf4b8477c1f35199e2b4516a85991bf394c4e6"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Timing/delay_properties_boundary",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": -10
+    },
+    {
+      "key": "options of zero",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "now reads",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tolerance reads",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "scheduler calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65db0b44859cdbb770c247252fd175ea4948d1b315a3b34261b2d4161fd93fea"
+}

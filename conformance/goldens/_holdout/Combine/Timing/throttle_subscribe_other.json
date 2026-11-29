@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/throttle_subscribe_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "-- subscribed: calls 0, stored 0, cancels 0, now 1000, now reads 1, tolerance reads 0", "up hands over 0", "down gets subscription at 1000", "up subscription 0 request unlimited", "up handed over 0", "-- handed over: calls 0, stored 0, cancels 0, now 1000, now reads 2, tolerance reads 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b23f7aa6528d97de31161e52727c559b135c1045f19057c86f3af33b0e499a59"
+}

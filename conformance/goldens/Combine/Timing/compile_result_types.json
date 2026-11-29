@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/compile_result_types",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fddbd0e0f8548d2641664945224557ec6f47cd4686c6160a1fc372292f3f50e4"
+}

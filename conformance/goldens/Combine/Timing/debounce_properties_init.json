@@ -1,0 +1,48 @@
+{
+  "probe": "Combine/Timing/debounce_properties_init",
+  "records": [
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "scheduler is the clock",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dueTime",
+      "kind": "value",
+      "value": 50
+    },
+    {
+      "key": "options",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "now reads",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tolerance reads",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "scheduler calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cac266b9f9ec30e4ad808ff046b350d37b737a936bb03a6032716914b6cf15f4"
+}

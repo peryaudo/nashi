@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/compile_conformances_MeasureInterval",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e7a4bf876f6fd5c1270b77f3c2d6ab20892bfb044f5b668661642611b0b7fa6"
+}

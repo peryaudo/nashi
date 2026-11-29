@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Timing/timeout_downstream_demand",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": "max 0"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "down requests max 1", "clock #1 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "clock #0 cancelled at now 1000", "up subscription 0 request max 1", "down request returned", "-- subscribed: calls 2, stored 1, cancels 1, now 1000, now reads 2, tolerance reads 2", "-- advanced to 1010", "up sends 1", "clock #1 cancelled at now 1010", "clock #2 schedule after 1060 interval 50 tolerance 7 options 3 at now 1010", "clock #3 schedule options 3 at now 1010", "up gets back max 0", "-- sent: calls 4, stored 2, cancels 2, now 1010, now reads 3, tolerance reads 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27717e37d540e1829ab0b091bdf6e71455f7571b7643e01d02faaff579147022"
+}

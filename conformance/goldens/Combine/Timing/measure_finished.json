@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/measure_finished",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- subscribed: calls 0, stored 0, cancels 0, now 1000, now reads 1, tolerance reads 0", "-- advanced to 1060", "up sends 1", "down gets stride 60 at 1060", "down returns max 0", "up gets back max 0", "-- advanced to 1100", "up sends finished", "down gets finished at 1100", "up finish returned", "-- finished: calls 0, stored 0, cancels 0, now 1100, now reads 2, tolerance reads 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e922c5275fc6da4972dc5271d896b7e481f8f265016e911882fc193959a9db6"
+}

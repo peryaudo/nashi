@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/throttle_no_demand_when_due",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["down gets subscription at 1000", "-- subscribed: calls 0, stored 0, cancels 0, now 1000, now reads 2, tolerance reads 0", "subject sends 1", "-- sent: calls 0, stored 0, cancels 0, now 1000, now reads 3, tolerance reads 0", "-- advanced to 1100", "-- due passed: calls 0, stored 0, cancels 0, now 1100, now reads 3, tolerance reads 0", "down requests max 1", "clock #0 schedule options nil at now 1100", "down request returned", "-- requested: calls 1, stored 1, cancels 0, now 1100, now reads 4, tolerance reads 0", "clock runs #0 due 1100 at now 1100", "down gets 1 at 1100", "down returns max 0", "clock ran #0", "-- advanced to 2000", "-- end: calls 1, stored 0, cancels 0, now 2000, now reads 5, tolerance reads 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4256fe448a109897234c91c6d5f13aea8bac13ee9012f4712cee6fb5c69d9451"
+}

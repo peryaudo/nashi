@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Timing/timeout_element_in_time_other",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": "max 0"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "clock #1 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "clock #0 cancelled at now 1000", "up subscription 0 request unlimited", "down request returned", "-- subscribed: calls 2, stored 1, cancels 1, now 1000, now reads 2, tolerance reads 2", "-- advanced to 1045", "up sends 6", "clock #1 cancelled at now 1045", "clock #2 schedule after 1095 interval 50 tolerance 7 options 3 at now 1045", "clock #3 schedule options 3 at now 1045", "up gets back max 0", "-- sent: calls 4, stored 2, cancels 2, now 1045, now reads 3, tolerance reads 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9911ffa1d9cdf7d8f1c7ff67d6aa82d222af0097cbed7e2143b7b566782828b6"
+}

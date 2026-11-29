@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Timing/timeout_two_subscribers",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["a gets subscription at 1000", "a requests unlimited", "a request returned", "a gets failure boom at 1050"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["b gets subscription at 1020", "b requests unlimited", "b request returned", "b gets failure boom at 1070"]
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "scheduler calls",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "scheduler call lines, sorted",
+      "kind": "value",
+      "value": ["schedule after 1050 interval 50 tolerance 7 options 3", "schedule after 1050 interval 50 tolerance 7 options 3", "schedule after 1070 interval 50 tolerance 7 options 3", "schedule after 1070 interval 50 tolerance 7 options 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2a25ec7151ef19a0f59c2fa2649eea0d2c46a9deb9a5642e298c2a8bf3527f4"
+}

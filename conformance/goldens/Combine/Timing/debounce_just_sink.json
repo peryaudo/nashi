@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/debounce_just_sink",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "clock #0 cancelled at now 1000", "clock #1 schedule options nil at now 1000", "-- sink returned: calls 2, stored 1, cancels 1, now 1000, now reads 1, tolerance reads 1", "clock runs #1 due 1000 at now 1000", "sink gets finished at 1000", "clock ran #1", "-- advanced to 2000", "-- end: calls 2, stored 0, cancels 1, now 2000, now reads 1, tolerance reads 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b37de027ef48e7da5599225ca3a39cbe2b52edb550468110b76c9e7466f0e8ae"
+}

@@ -1,0 +1,20 @@
+{
+  "probe": "Combine/Timing/delay_map_collect",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["clock #0 schedule after 1050 tolerance 5 options 3 at now 1000", "-- advanced to 1030", "clock #1 schedule after 1080 tolerance 5 options 3 at now 1030", "clock runs #0 due 1050 at now 1050", "clock ran #0", "clock runs #1 due 1080 at now 1080", "clock ran #1", "-- advanced to 1100", "clock #2 schedule after 1150 tolerance 5 options 3 at now 1100", "clock runs #2 due 1150 at now 1150", "clock ran #2", "-- advanced to 2000", "clock #3 schedule after 2050 tolerance 5 options 3 at now 2000", "clock runs #3 due 2050 at now 2050", "sink gets [10, 20, 30] at 2050", "sink gets finished at 2050", "clock ran #3", "-- advanced to 3000", "-- end: calls 4, stored 0, cancels 0, now 3000, now reads 4, tolerance reads 0"]
+    },
+    {
+      "key": "collected",
+      "kind": "value",
+      "value": [
+        [10, 20, 30]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bcfd6dd72edb46ae8cf2f11fcd7f26b5204888c926c7b66ec51c1789a320967"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/timeout_erased",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "clock #1 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "clock #0 cancelled at now 1000", "up subscription 0 request unlimited", "down request returned", "-- advanced to 1010", "up sends 1", "clock #1 cancelled at now 1010", "clock #2 schedule after 1060 interval 50 tolerance 7 options 3 at now 1010", "clock #3 schedule options 3 at now 1010", "up gets back max 0", "clock runs #3 due 1010 at now 1010", "down gets 1 at 1010", "down returns max 0", "clock ran #3", "clock runs #2 due 1060 at now 1060", "clock #2 cancelled at now 1060", "up subscription 0 cancel", "down gets finished at 1060", "clock ran #2", "-- advanced to 2000", "up sends finished", "up finish returned", "-- advanced to 3000", "-- end: calls 4, stored 0, cancels 3, now 3000, now reads 3, tolerance reads 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "217603b583fc0ac7b8e4bba8c5805a6bc7178f3f780696f6589d6628369392ae"
+}

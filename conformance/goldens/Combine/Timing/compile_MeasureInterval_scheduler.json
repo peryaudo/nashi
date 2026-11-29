@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/compile_MeasureInterval_scheduler",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c2d577b8969adcddf7b5af1404eaf9e0c513ed5d372ba9fd4a77b83baecc398"
+}

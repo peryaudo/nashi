@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/compile_timeout_never",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68fe53e1484671d701da05ba76cbb413e615374c26251eb5dbc96ff672d68145"
+}

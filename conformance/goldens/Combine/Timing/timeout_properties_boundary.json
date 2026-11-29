@@ -1,0 +1,48 @@
+{
+  "probe": "Combine/Timing/timeout_properties_boundary",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": -10
+    },
+    {
+      "key": "options of zero",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "customError of zero is nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "now reads",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tolerance reads",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "scheduler calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7deefd7bf59bda5314c83fb489d21c8a5a7aeef3b243fdcddc13f04f378fd9d0"
+}

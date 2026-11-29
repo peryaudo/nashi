@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/throttle_demand_one",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up subscription 0 request unlimited", "up handed over 0", "down requests max 1", "down request returned", "-- subscribed: calls 0, stored 0, cancels 0, now 1000, now reads 2, tolerance reads 0", "up sends 1", "clock #0 schedule options nil at now 1000", "up gets back max 0", "clock runs #0 due 1000 at now 1000", "down gets 1 at 1000", "down returns max 0", "clock ran #0", "-- advanced to 1010", "up sends 2", "up gets back max 0", "-- advanced to 2000", "-- end: calls 1, stored 0, cancels 0, now 2000, now reads 5, tolerance reads 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34f82480ebf7d4a03e5650ffe5f92ce84f2fe8a9e725bed58d2a5a63c6b56955"
+}

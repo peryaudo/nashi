@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/debounce_burst",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up subscription 0 request unlimited", "up handed over 0", "down requests unlimited", "down request returned", "-- subscribed: calls 0, stored 0, cancels 0, now 1000, now reads 0, tolerance reads 0", "-- advanced to 1000", "up sends 1", "clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "up gets back max 0", "-- advanced to 1020", "up sends 2", "clock #1 schedule after 1070 interval 50 tolerance 7 options 3 at now 1020", "clock #0 cancelled at now 1020", "up gets back max 0", "-- advanced to 1040", "up sends 3", "clock #2 schedule after 1090 interval 50 tolerance 7 options 3 at now 1040", "clock #1 cancelled at now 1040", "up gets back max 0", "-- burst sent: calls 3, stored 1, cancels 2, now 1040, now reads 3, tolerance reads 3", "clock runs #2 due 1090 at now 1090", "clock #2 cancelled at now 1090", "down gets 3 at 1090", "down returns max 0", "clock ran #2", "-- advanced to 2000", "-- end: calls 3, stored 0, cancels 3, now 2000, now reads 3, tolerance reads 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e726497944f18a22673db8f0e32335e5484db5eaafd4d2296dd350deffd1b3e6"
+}

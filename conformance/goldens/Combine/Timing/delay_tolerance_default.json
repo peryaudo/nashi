@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Timing/delay_tolerance_default",
+  "records": [
+    {
+      "key": "tolerance",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "tolerance reads",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "now reads",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "scheduler calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddaefab64366fc790ddcd7080f56c9b3a58f7b2efff05ffba59bbb2d3747292b"
+}

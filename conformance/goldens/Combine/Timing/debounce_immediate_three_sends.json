@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Timing/debounce_immediate_three_sends",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["down gets subscription", "down requests unlimited", "down request returned"]
+    },
+    {
+      "key": "after send 1",
+      "kind": "value",
+      "value": ["down gets subscription", "down requests unlimited", "down request returned", "subject sends 1", "send 1 returned"]
+    },
+    {
+      "key": "after send 2",
+      "kind": "value",
+      "value": ["down gets subscription", "down requests unlimited", "down request returned", "subject sends 1", "send 1 returned", "subject sends 2", "send 2 returned"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["down gets subscription", "down requests unlimited", "down request returned", "subject sends 1", "send 1 returned", "subject sends 2", "send 2 returned", "subject sends 3", "send 3 returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "065d71af0565c7ed731a5b70da3588be455af3a634aa15dcf4707128c5127a20"
+}

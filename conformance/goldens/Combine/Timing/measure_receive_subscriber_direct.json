@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/measure_receive_subscriber_direct",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- advanced to 1010", "up sends 1", "down gets stride 10 at 1010", "down returns max 0", "up gets back max 0", "-- advanced to 2000", "up sends finished", "down gets finished at 2000", "up finish returned", "-- advanced to 3000", "-- end: calls 0, stored 0, cancels 0, now 3000, now reads 2, tolerance reads 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c48b9b314660842a7323b7259e9ca4e0f36832c5f2f570cd0b87a6e5b069e555"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Timing/delay_negative_interval",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- subscribed: calls 0, stored 0, cancels 0, now 1000, now reads 0, tolerance reads 0"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- subscribed: calls 0, stored 0, cancels 0, now 1000, now reads 0, tolerance reads 0", "up sends 1", "clock #0 schedule after 990 tolerance 5 options 3 at now 1000", "up gets back max 0", "-- sent: calls 1, stored 1, cancels 0, now 1000, now reads 1, tolerance reads 0", "clock runs #0 due 990 at now 1000", "down gets 1 at 1000", "down returns max 0", "clock ran #0", "-- advanced to 2000", "-- end: calls 1, stored 0, cancels 0, now 2000, now reads 1, tolerance reads 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e7c323085b9a18b36b938ff7fcccb6e725e773f225eaceca61a345275b188c4"
+}

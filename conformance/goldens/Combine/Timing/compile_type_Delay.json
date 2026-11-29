@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/compile_type_Delay",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78023bfde011ee3845a77cc56c1a783261260f9a2e5b27bc4231a95423a5d3f6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/timeout_elements_keep_coming",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "clock #1 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "clock #0 cancelled at now 1000", "up subscription 0 request unlimited", "down request returned", "-- subscribed: calls 2, stored 1, cancels 1, now 1000, now reads 2, tolerance reads 2", "-- advanced to 1040", "up sends 1", "clock #1 cancelled at now 1040", "clock #2 schedule after 1090 interval 50 tolerance 7 options 3 at now 1040", "clock #3 schedule options 3 at now 1040", "up gets back max 0", "clock runs #3 due 1040 at now 1040", "down gets 1 at 1040", "down returns max 0", "clock ran #3", "-- advanced to 1080", "up sends 2", "clock #2 cancelled at now 1080", "clock #4 schedule after 1130 interval 50 tolerance 7 options 3 at now 1080", "clock #5 schedule options 3 at now 1080", "up gets back max 0", "clock runs #5 due 1080 at now 1080", "down gets 2 at 1080", "down returns max 0", "clock ran #5", "-- advanced to 1120", "up sends 3", "clock #4 cancelled at now 1120", "clock #6 schedule after 1170 interval 50 tolerance 7 options 3 at now 1120", "clock #7 schedule options 3 at now 1120", "up gets back max 0", "clock runs #7 due 1120 at now 1120", "down gets 3 at 1120", "down returns max 0", "clock ran #7", "-- advanced to 1160", "up sends 4", "clock #6 cancelled at now 1160", "clock #8 schedule after 1210 interval 50 tolerance 7 options 3 at now 1160", "clock #9 schedule options 3 at now 1160", "up gets back max 0", "-- all sent: calls 10, stored 2, cancels 5, now 1160, now reads 6, tolerance reads 6", "clock runs #9 due 1160 at now 1160", "down gets 4 at 1160", "down returns max 0", "clock ran #9", "clock runs #8 due 1210 at now 1210", "clock #8 cancelled at now 1210", "up subscription 0 cancel", "down gets finished at 1210", "clock ran #8", "-- advanced to 2000", "-- end: calls 10, stored 0, cancels 6, now 2000, now reads 6, tolerance reads 6"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cf7e5488a93d940bf9b225f2e9a959342c68a1e4228b26a6e626f6052b834d6"
+}

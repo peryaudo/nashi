@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/delay_finished_after_element_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- subscribed: calls 0, stored 0, cancels 0, now 1000, now reads 0, tolerance reads 0", "up sends 1", "clock #0 schedule after 1050 tolerance 5 options 3 at now 1000", "up gets back max 0", "-- advanced to 1035", "up sends finished", "clock #1 schedule after 1085 tolerance 5 options 3 at now 1035", "up finish returned", "-- completed: calls 2, stored 2, cancels 0, now 1035, now reads 2, tolerance reads 0", "clock runs #0 due 1050 at now 1050", "down gets 1 at 1050", "down returns max 0", "clock ran #0", "clock runs #1 due 1085 at now 1085", "down gets finished at 1085", "clock ran #1", "-- advanced to 2000", "-- end: calls 2, stored 0, cancels 0, now 2000, now reads 2, tolerance reads 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec3c1fff44b2f2afc5d42c22d6fb8b5122da6b20c9044d902f8ffe22ee26305c"
+}

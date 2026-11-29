@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/debounce_finished_waiting_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up subscription 0 request unlimited", "up handed over 0", "down requests unlimited", "down request returned", "-- subscribed: calls 0, stored 0, cancels 0, now 1000, now reads 0, tolerance reads 0", "-- advanced to 1100", "up sends 1", "clock #0 schedule after 1160 interval 60 tolerance 7 options 3 at now 1100", "up gets back max 0", "-- advanced to 1130", "up sends finished", "clock #0 cancelled at now 1130", "clock #1 schedule options nil at now 1130", "up finish returned", "-- completed: calls 2, stored 1, cancels 1, now 1130, now reads 1, tolerance reads 1", "clock runs #1 due 1130 at now 1130", "down gets finished at 1130", "clock ran #1", "-- advanced to 2000", "-- end: calls 2, stored 0, cancels 1, now 2000, now reads 1, tolerance reads 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21012e8d5a9968b984eb58bc9169018a57127bcdfdffc311b0634162df6fed1d"
+}

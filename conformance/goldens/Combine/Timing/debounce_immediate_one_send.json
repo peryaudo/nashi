@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Timing/debounce_immediate_one_send",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["down gets subscription", "down requests unlimited", "down request returned"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["down gets subscription", "down requests unlimited", "down request returned", "subject sends 1", "send 1 returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8bc7c1d3223b6f973129609e439d05b5e2a91be3dd7a210cff0ce6430b7dd49"
+}

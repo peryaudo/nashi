@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/measure_same_now",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- subscribed: calls 0, stored 0, cancels 0, now 1000, now reads 1, tolerance reads 0", "-- advanced to 1040", "up sends 1", "down gets stride 40 at 1040", "down returns max 0", "up gets back max 0", "up sends 2", "down gets stride 0 at 1040", "down returns max 0", "up gets back max 0", "-- end: calls 0, stored 0, cancels 0, now 1040, now reads 3, tolerance reads 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "025a242bcfb6f0112c46f27cc94599c5e314810d9149146f4f15c7321c61821b"
+}

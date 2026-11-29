@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Timing/measure_demand_other",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "max 0"
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": "max 0"
+    },
+    {
+      "key": "third",
+      "kind": "value",
+      "value": "max 0"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up handed over 0", "-- subscribed: calls 0, stored 0, cancels 0, now 1000, now reads 1, tolerance reads 0", "down requests max 2", "up subscription 0 request max 2", "down request returned", "-- requested max 2: calls 0, stored 0, cancels 0, now 1000, now reads 1, tolerance reads 0", "-- advanced to 1010", "up sends 101", "down gets stride 10 at 1010", "down returns max 0", "up gets back max 0", "-- advanced to 1020", "up sends 102", "down gets stride 10 at 1020", "down returns max 0", "up gets back max 0", "-- advanced to 1030", "up sends 103", "down gets stride 10 at 1030", "down returns max 0", "up gets back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85a273e9bf708470e935ed5f19f00beb827315762f35b5a671a4c4597a97f5ff"
+}
