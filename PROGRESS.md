@@ -14,30 +14,32 @@ Last updated: 2026-11-29 (cycle 38)
   Swift 6.4.3). Do not start two jobs of `toolchain/build` during one `make check`. The
   runtime is objc4-951.7 as `libobjc.so.A`, aarch64 only.
 - The 20 target-app clones (1.9 GB, gitignored) exist only under `shard-0/apps/`.
-- The judges run by change (`tools/check-scope`). Cycle 37 ran the full check on
-  `b004e83d`, after the narrowed merge of `Combine/Buffering`: it passed. The last eight
+- The judges run by change (`tools/check-scope`). Cycle 38 ran the full check on
+  `66d38710`, before the narrowed merge of `Combine/AsyncValues` (`a53ef23f`), which
+  the next full run covers: it passed. The last eight
   lines of `harness/full-check.jsonl` do not yet cover the 20 narrowed merges that
   PROMPT_AMENDMENTS item 26 asks for, so the full run stays every cycle (skipped when
   main differs from `harness/state/full-check-pass` only in state files).
 - A commit on main while the merge queue judges makes its fast-forward fail and the unit
   comes back `refused` with a reason that names the root worktree: run
   `harness/merge-request --json` again in the shard (step 7).
-- M3: eighteen areas are merged (6,739 Combine probes on the ratchet list, no
+- M3: nineteen areas are merged (6847 Combine probes on the ratchet list, no
   unimplemented trap under `Sources/Combine/`, nothing quarantined).
-  `tools/api-coverage Combine` prints 96.0% (1326 of 1381): the 41 entries of
+  `tools/api-coverage Combine` prints 96.0% (1344 of 1399): the 41 entries of
   `Combine/ErrorHandling` and the 14 of `Combine/Future` name no compile probe. Queued:
-  `Combine/AsyncValues`, those two narrow lines, `Combine/fuzzer`.
-
-- Cycle 38 launched `area-loop` for `Combine/AsyncValues` alone in shard-0 (run
-  `wf_cd8c5347-2d5`); if the cycle ends without its result, the item is still queued.
+  the probe repair of `Combine/AsyncValues` (first: six public probes on the ratchet
+  list and their holdout copies can fail by a race in the probe), those two narrow
+  lines, `Combine/fuzzer`.
 
 ## Next three things
 
-1. One Combine area per cycle, `Combine/AsyncValues` first (two areas never run together:
+1. One Combine area per cycle, the probe repair of `Combine/AsyncValues` first (a probe of
+   that area that fails by its race in a merge gate is not a defect of the unit being
+   merged: request the merge again; two areas never run together:
    both edit `api-docs/Combine.json`); beside it at most one task whose paths do not
    meet it and that does not change the oracle daemon, the build daemon or the workflows
-   the area is using (cycles 34 to 37 ran the area alone for that reason). After
-   `AsyncValues`, the narrow `Combine/ErrorHandling` and `Combine/Future`
+   the area is using (cycles 34 to 38 ran the area alone for that reason). After
+   it, the narrow `Combine/ErrorHandling` and `Combine/Future`
    lines close the coverage; check with `tools/api-coverage Combine --complete`. `Combine/fuzzer` is
    critical and changes the oracle daemon: run it alone. A cycle commits its state files
    as soon as its workflows are launched.
@@ -62,6 +64,12 @@ To stop, set `STOP_AFTER_MILESTONE` or `STOP_AFTER_DAYS` in `~/.nashi.env`; to s
 kill the `nashi-supervisor` window.
 
 ## Recently completed
+- 2026-11-29 (cycle 38, no stop at a usage limit): one workflow run, one unit merged with
+  one reviewer (5 findings, 1 must-fix, in probes and so out of the fixer's scope:
+  queued first in `BACKLOG.md`). The full `make check` passed on `66d38710`.
+  `Combine/AsyncValues` (`area-loop`): 108 public and 28 holdout probes pass, none
+  quarantined; `Publisher.values`, `AsyncPublisher`, `AsyncThrowingPublisher`.
+
 - 2026-11-29 (cycle 37, no stop at a usage limit): one workflow run, one unit merged with
   one reviewer (7 findings, none must-fix, none fixed: all in `docs/known-gaps.md`). The
   full `make check` passed on `b004e83d`. `Combine/Buffering` (`area-loop`): 217 public
@@ -86,11 +94,3 @@ kill the `nashi-supervisor` window.
   51 holdout probes pass, none quarantined; the fixer broke a retain cycle of `share()`
   and narrowed a trap to the thread inside `connect()`. The supervisor discarded the six
   quarantined Combine probes with `tools/conform --discard`.
-
-- 2026-11-28 (cycle 33, no stop at a usage limit): two workflow runs, two units merged
-  with one reviewer each (17 findings, 4 must-fix: three fixed before the merge, one out
-  of scope and queued). The full `make check` passed on `c9131cfa`. `Combine/Timing`
-  (`area-loop`; 6, 2): 228 public probes pass; first `refused` because main moved under
-  the merge queue, merged on the second request. `M3/coverage-audit` (`task-loop`,
-  critical; 11, 2): `tools/api-coverage`. Queued: `Combine/AsyncValues`, the compile
-  probes of `Combine/ErrorHandling`, the bounding probes of `timeout`.

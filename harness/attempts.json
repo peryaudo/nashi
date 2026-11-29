@@ -1,4 +1,8 @@
 {
+ "Combine/AsyncValues": {
+  "fails": 0,
+  "moved": 0
+ },
  "Combine/Buffering": {
   "fails": 0,
   "moved": 0
