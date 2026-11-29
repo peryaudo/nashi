@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Buffering/buffer_lifetime_after_overflow",
+  "records": [
+    {
+      "key": "downstream released while the upstream holds the inner",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "captured object released while the upstream holds the inner",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "downstream released after the upstream dropped the inner",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "captured object released after the upstream dropped the inner",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "link.request unlimited", "down.subscription other", "up.handed link", "up.send 7", "up.got max(0)", "up.send 8", "closure", "link.cancel", "up.got max(0)", "up.drop"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de163e309efacc80a0accf247f7078358356f949b77e86bf654eaada767eb5d4"
+}

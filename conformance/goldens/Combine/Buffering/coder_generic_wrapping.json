@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/coder_generic_wrapping",
+  "records": [
+    {
+      "key": "received",
+      "kind": "value",
+      "value": ["count 1", "under 1: 7", "completion finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39b6d6cac62404b2291ce08ff57f89ad483c5826b06b7b2c26377ae843f92d9c"
+}

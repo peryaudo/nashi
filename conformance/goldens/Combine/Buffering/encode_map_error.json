@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/encode_map_error",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["sink.value <7>", "sink.failure coder refused"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b16ccdb5bc054e249d0b2e13b615b79f2d2931fe24e9b9a62706763e5dd03ade"
+}

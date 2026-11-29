@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Buffering/decode_type_value_or_parameter",
+  "records": [
+    {
+      "key": "type is Base",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type is Sub",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "T is Base",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "T is Sub",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "received",
+      "kind": "value",
+      "value": ["a Base that is not a Sub"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "310bda61a533e7608f0acbf2aa58c7d296ffe63b88b8da2a0ee21978011418bd"
+}

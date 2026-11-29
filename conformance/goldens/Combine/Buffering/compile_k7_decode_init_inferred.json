@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/compile_k7_decode_init_inferred",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6715dcc840c84bba574a7400c184c1291a0590fe3848ed642343fd65e4a86b7"
+}

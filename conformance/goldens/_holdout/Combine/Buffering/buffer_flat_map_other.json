@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Buffering/buffer_flat_map_other",
+  "records": [
+    {
+      "key": "reached before the finish",
+      "kind": "value",
+      "value": [14]
+    },
+    {
+      "key": "reached after the first inner finished",
+      "kind": "value",
+      "value": [14, 16]
+    },
+    {
+      "key": "reached after the second inner finished",
+      "kind": "value",
+      "value": [14, 16, 17]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "898895900b5d36a1149c57767f90a016583cdd09d421c84873c8a8409d42831c"
+}

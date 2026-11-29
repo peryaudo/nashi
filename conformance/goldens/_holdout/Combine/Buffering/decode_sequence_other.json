@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Buffering/decode_sequence_other",
+  "records": [
+    {
+      "key": "sequence",
+      "kind": "value",
+      "value": ["sink.value 1", "sink.value 22", "sink.value 333", "sink.finished"]
+    },
+    {
+      "key": "sequence with an element that does not decode",
+      "kind": "value",
+      "value": ["sink.failure coder refused"]
+    },
+    {
+      "key": "sequence with an element that does not decode decoder calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "just",
+      "kind": "value",
+      "value": ["sink.value -4", "sink.finished"]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": ["sink.finished"]
+    },
+    {
+      "key": "fail",
+      "kind": "value",
+      "value": ["sink.failure second"]
+    },
+    {
+      "key": "initializer",
+      "kind": "value",
+      "value": ["sink.value 1", "sink.value 22", "sink.value 333", "sink.finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23c7175e59f9d35a4c5be9cd1e8f331495eb26685c8d285e3f20500cd5a1fc6a"
+}

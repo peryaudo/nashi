@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Buffering/encode_sequence",
+  "records": [
+    {
+      "key": "sequence",
+      "kind": "value",
+      "value": ["sink.value <7>", "sink.value <8>", "sink.value <9>", "sink.finished"]
+    },
+    {
+      "key": "sequence with a refused element",
+      "kind": "value",
+      "value": ["sink.value <7>", "sink.failure coder refused"]
+    },
+    {
+      "key": "sequence with a refused element encoder calls",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "just",
+      "kind": "value",
+      "value": ["sink.value <7>", "sink.finished"]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": ["sink.finished"]
+    },
+    {
+      "key": "fail",
+      "kind": "value",
+      "value": ["sink.failure first"]
+    },
+    {
+      "key": "initializer",
+      "kind": "value",
+      "value": ["sink.value <7>", "sink.value <8>", "sink.value <9>", "sink.finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03eb5f68abd3ce8ecec41d2c7b912ecfb50377399a84a602a8fbf48b6690373e"
+}

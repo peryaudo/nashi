@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Buffering/buffer_failure_with_stored_other",
+  "records": [
+    {
+      "key": "log after the failure",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request max(2)", "down.subscription inner", "up.handed link", "up.send 17", "up.got max(0)", "up.failure second", "down.failure second", "up.completed"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request max(2)", "down.subscription inner", "up.handed link", "up.send 17", "up.got max(0)", "up.failure second", "down.failure second", "up.completed", "down.request unlimited", "down.requested"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": ["failure second"]
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["max(2)"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c3f4b422f8313ff7b45e55522a50dea22eed6b55538fd297ae8b2ba57059a1c"
+}

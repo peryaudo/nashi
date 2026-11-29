@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Buffering/buffer_keep_full_thereafter_other",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": ["max(1)", "max(1)", "max(1)", "max(1)"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request max(3)", "down.subscription inner", "down.request unlimited", "up.handed link", "up.send 3", "down.value 3", "down.returns max(0)", "up.got max(1)", "up.send 1", "down.value 1", "down.returns max(0)", "up.got max(1)", "up.send 4", "down.value 4", "down.returns max(0)", "up.got max(1)", "up.send 1", "down.value 1", "down.returns max(0)", "up.got max(1)"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["3", "1", "4", "1"]
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["max(3)"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c15d07d8db3e377687374e3d99ae42e1701e7606b00456350c7c478626bbda9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/compile_PrefetchStrategy_keepFull",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fdfd2d67025f159f3fbeff5c354116c9a9846e5616a4d6f3e7dc25139175cfb"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Buffering/buffer_by_request_initial_request",
+  "records": [
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["unlimited"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request unlimited", "down.subscription inner", "up.handed link"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb7969378e7d4fa25e52dd3f30db24ed274c605ad50cb7667aec184084da22ea"
+}

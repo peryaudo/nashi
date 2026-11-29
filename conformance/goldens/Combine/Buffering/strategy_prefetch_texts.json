@@ -1,0 +1,48 @@
+{
+  "probe": "Combine/Buffering/strategy_prefetch_texts",
+  "records": [
+    {
+      "key": "keepFull describing",
+      "kind": "value",
+      "value": "keepFull"
+    },
+    {
+      "key": "keepFull reflecting",
+      "kind": "value",
+      "value": "Combine.Publishers.PrefetchStrategy.keepFull"
+    },
+    {
+      "key": "keepFull display style",
+      "kind": "value",
+      "value": "enum"
+    },
+    {
+      "key": "keepFull children",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "byRequest describing",
+      "kind": "value",
+      "value": "byRequest"
+    },
+    {
+      "key": "byRequest reflecting",
+      "kind": "value",
+      "value": "Combine.Publishers.PrefetchStrategy.byRequest"
+    },
+    {
+      "key": "byRequest display style",
+      "kind": "value",
+      "value": "enum"
+    },
+    {
+      "key": "byRequest children",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbfc11796eda680ac2058ce8ab55b4555471bde1300b71408bc4ab8657719825"
+}

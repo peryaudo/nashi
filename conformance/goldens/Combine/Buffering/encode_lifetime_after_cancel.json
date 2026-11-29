@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Buffering/encode_lifetime_after_cancel",
+  "records": [
+    {
+      "key": "downstream released while the upstream holds the inner",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "encoder released while the upstream holds the inner",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "downstream released after the upstream dropped the inner",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "encoder released after the upstream dropped the inner",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "down.subscription other", "down.request unlimited", "link.request unlimited", "up.handed link", "down.cancel", "link.cancel", "down.cancelled", "up.drop"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3849224a78a164e26c4ee8a762846359911d3b64a60fe54dd9a4dfe3f38efcfc"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "Combine/Buffering/decode_second_link",
+  "records": [
+    {
+      "key": "log before",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "down.subscription inner", "up.handed link"]
+    },
+    {
+      "key": "log after the second link",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "down.subscription inner", "up.handed link", "up.hand link2", "link2.cancel", "up.handed link2"]
+    },
+    {
+      "key": "second link requests",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "second link cancels",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "down.subscription inner", "up.handed link", "up.hand link2", "link2.cancel", "up.handed link2", "down.request max(1)", "link.request max(1)", "down.requested"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["max(1)"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "decoder calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64bf0367dd2d99a3fd6fb459b0a0be43e794807c941e9b664b3de5ef9e497ff2"
+}

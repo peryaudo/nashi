@@ -1,0 +1,58 @@
+{
+  "probe": "Combine/Buffering/buffer_second_link",
+  "records": [
+    {
+      "key": "log before",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request max(2)", "down.subscription inner", "up.handed link"]
+    },
+    {
+      "key": "log after the second link",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request max(2)", "down.subscription inner", "up.handed link", "up.hand link2", "link2.cancel", "up.handed link2"]
+    },
+    {
+      "key": "second link requests",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "second link cancels",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request max(2)", "down.subscription inner", "up.handed link", "up.hand link2", "link2.cancel", "up.handed link2", "down.request max(1)", "down.requested"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["max(2)"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc303d22a0cdebb16e0082993ec8ede17cde41a51d73caaefe4b8b8bcc9ebc42"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Combine/Buffering/strategy_prefetch_equality",
+  "records": [
+    {
+      "key": "keepFull == keepFull",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "keepFull != keepFull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "keepFull == byRequest",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "keepFull != byRequest",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "byRequest == keepFull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "byRequest != keepFull",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "byRequest == byRequest",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "byRequest != byRequest",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db4701ba8880c8f6e3c50ccf01725a199b7c9598ed7e6a8e0ea8eedc661c5702"
+}

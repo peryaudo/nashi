@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Buffering/encode_upstream_init",
+  "records": [
+    {
+      "key": "upstream is the manual upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "subscribers of the upstream",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "encoder calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfeb42c3d71a3e948b7a6ce49d67b9a07efff7ada6e1acd62b7ac6e19e9267a9"
+}

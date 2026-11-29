@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Buffering/buffer_size_max_keep_full",
+  "records": [
+    {
+      "key": "link requests after the hand-over",
+      "kind": "value",
+      "value": ["max(9223372036854775807)"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request max(9223372036854775807)", "down.subscription inner", "up.handed link", "down.request unlimited", "down.requested", "up.send 7", "down.value 7", "down.returns max(0)", "up.got max(1)", "up.send 8", "down.value 8", "down.returns max(0)", "up.got max(1)", "up.send 9", "down.value 9", "down.returns max(0)", "up.got max(1)", "up.send 10", "down.value 10", "down.returns max(0)", "up.got max(1)"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["7", "8", "9", "10"]
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["max(9223372036854775807)"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b9a439fd37842599921965f56a0832b3fe8c15ecf62b8130fe818d04a4d90b4"
+}

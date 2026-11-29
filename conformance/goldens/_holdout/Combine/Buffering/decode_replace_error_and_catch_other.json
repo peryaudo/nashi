@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Buffering/decode_replace_error_and_catch_other",
+  "records": [
+    {
+      "key": "replaceError",
+      "kind": "value",
+      "value": ["sink.value 3", "sink.value 4", "sink.value -1", "sink.finished"]
+    },
+    {
+      "key": "catch",
+      "kind": "value",
+      "value": ["sink.value 3", "sink.value 4", "sink.value -2", "sink.finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78c8ceb12b06217658b7e95989d1d15d75893315d78b6bc595fd3761274a181f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/decode_never_failure",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["dec 7", "sink.value 7", "dec 8", "sink.value 8", "sink.finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd905706550b3696314f83ab1b399fe681caa3325e44c118793bfdfa15a7f856"
+}

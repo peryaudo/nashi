@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Buffering/buffer_custom_error_stored_other",
+  "records": [
+    {
+      "key": "log before the request",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request unlimited", "down.subscription inner", "up.handed link", "up.send 90", "up.got max(0)", "up.send 80", "up.got max(0)", "up.send 70", "closure", "link.cancel", "up.got max(0)"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request unlimited", "down.subscription inner", "up.handed link", "up.send 90", "up.got max(0)", "up.send 80", "up.got max(0)", "up.send 70", "closure", "link.cancel", "up.got max(0)", "down.request unlimited", "down.value 90", "down.returns max(0)", "down.value 80", "down.returns max(0)", "down.failure second", "down.requested"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["90", "80"]
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": ["failure second"]
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["unlimited"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "404197e2e9d7f15902e6acd893f74569c5262e73c861b13f09d770a3e0354e9c"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Buffering/together_custom_error_encode",
+  "records": [
+    {
+      "key": "log before the request",
+      "kind": "value",
+      "value": ["down.subscription other", "enc 7", "enc 8", "closure"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["<7>"]
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": ["failure coder other"]
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "encoder calls",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["down.subscription other", "enc 7", "enc 8", "closure", "down.request unlimited", "down.value <7>", "down.returns max(0)", "down.failure coder other", "down.requested"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75e639309f1e230bf9f1c590ef2894bd0c1cf7e7ddbe3312ef98d9319625abb0"
+}

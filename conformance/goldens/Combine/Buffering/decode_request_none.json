@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Buffering/decode_request_none",
+  "records": [
+    {
+      "key": "log before",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "down.subscription inner", "up.handed link"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "down.subscription inner", "up.handed link", "down.request max(0)", "link.request max(0)", "down.requested"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc1c215fc43728b28d72b40d17e29d99502831c4cdb22382731dd8d389122c9c"
+}

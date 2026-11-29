@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Buffering/encode_catch",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["sink.value <7>", "sink.value caught", "sink.finished"]
+    },
+    {
+      "key": "encoder calls",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "569e49b1b9211b0853d280f959700d70a78111d8c063d9a967469b7a103cc1fd"
+}

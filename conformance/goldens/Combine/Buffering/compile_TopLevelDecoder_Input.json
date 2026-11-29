@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/compile_TopLevelDecoder_Input",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "166265ef19afa0c2ca0067f19b91a32c1a0562c76d9be548d445e58c6e74974d"
+}

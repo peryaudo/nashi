@@ -1,0 +1,53 @@
+{
+  "probe": "Combine/Buffering/strategy_buffering_texts",
+  "records": [
+    {
+      "key": "dropNewest describing",
+      "kind": "value",
+      "value": "dropNewest"
+    },
+    {
+      "key": "dropNewest display style",
+      "kind": "value",
+      "value": "enum"
+    },
+    {
+      "key": "dropNewest children",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "dropOldest describing",
+      "kind": "value",
+      "value": "dropOldest"
+    },
+    {
+      "key": "dropOldest display style",
+      "kind": "value",
+      "value": "enum"
+    },
+    {
+      "key": "dropOldest children",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "customError display style",
+      "kind": "value",
+      "value": "enum"
+    },
+    {
+      "key": "customError children",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50e6d90bced1b8e323a21fd05e2a377b1c607af2a37b2c4f55c8a2d7ef070aa7"
+}

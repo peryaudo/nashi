@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Buffering/decode_lifetime_after_finish",
+  "records": [
+    {
+      "key": "downstream released while the upstream holds the inner",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "decoder released while the upstream holds the inner",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "downstream released after the upstream dropped the inner",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoder released after the upstream dropped the inner",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "down.subscription other", "down.request unlimited", "link.request unlimited", "up.handed link", "up.finished", "down.finished", "up.completed", "up.drop"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8df17842a9f6b40947d125cac929f6d5d2f7c1d68d1315276835d010ecff8ac"
+}

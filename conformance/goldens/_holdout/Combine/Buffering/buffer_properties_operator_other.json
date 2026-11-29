@@ -1,0 +1,108 @@
+{
+  "probe": "Combine/Buffering/buffer_properties_operator_other",
+  "records": [
+    {
+      "key": "a size",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "a prefetch",
+      "kind": "value",
+      "value": "keepFull"
+    },
+    {
+      "key": "a prefetch == keepFull",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a prefetch == byRequest",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "a whenFull",
+      "kind": "value",
+      "value": "dropNewest"
+    },
+    {
+      "key": "a upstream is the manual upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b size",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "b prefetch",
+      "kind": "value",
+      "value": "byRequest"
+    },
+    {
+      "key": "b prefetch == keepFull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "b prefetch == byRequest",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b whenFull",
+      "kind": "value",
+      "value": "dropOldest"
+    },
+    {
+      "key": "b upstream is the manual upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "c size",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "c prefetch",
+      "kind": "value",
+      "value": "keepFull"
+    },
+    {
+      "key": "c prefetch == keepFull",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "c prefetch == byRequest",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "c whenFull",
+      "kind": "value",
+      "value": "customError"
+    },
+    {
+      "key": "c upstream is the manual upstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6068cc45d97529581bb96ed2108180938628f4e0719b1e5dd422b7cc243da6cd"
+}

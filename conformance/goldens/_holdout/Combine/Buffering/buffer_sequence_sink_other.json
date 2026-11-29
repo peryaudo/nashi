@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Buffering/buffer_sequence_sink_other",
+  "records": [
+    {
+      "key": "keepFull log",
+      "kind": "value",
+      "value": ["sink.value 3", "sink.value 4", "sink.value 5", "sink.value 6", "sink.value 7", "sink.value 8", "sink.value 9", "sink.finished"]
+    },
+    {
+      "key": "byRequest log",
+      "kind": "value",
+      "value": ["sink.value 3", "sink.value 4", "sink.finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51b405bae10b75af32708544ed5b4ece441cdc22f16b396c1934917888129659"
+}

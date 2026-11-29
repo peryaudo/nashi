@@ -1,0 +1,48 @@
+{
+  "probe": "Combine/Buffering/buffer_cancel_with_stored_other",
+  "records": [
+    {
+      "key": "link cancels after the first cancel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "link cancels after the second cancel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request max(2)", "down.subscription inner", "up.handed link", "up.send 11", "up.got max(0)", "up.send 22", "up.got max(0)", "down.cancel", "link.cancel", "down.cancelled", "down.cancel", "down.cancelled", "down.request max(1)", "down.requested", "up.send 33", "up.got max(0)"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["max(2)"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5362fb455f33e9dd06f53e0f09fd01392bfe1b080332b9ea53781707189f0b8d"
+}

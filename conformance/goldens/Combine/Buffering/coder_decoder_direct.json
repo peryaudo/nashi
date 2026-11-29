@@ -1,0 +1,53 @@
+{
+  "probe": "Combine/Buffering/coder_decoder_direct",
+  "records": [
+    {
+      "key": "Int direct",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "String direct",
+      "kind": "value",
+      "value": "7"
+    },
+    {
+      "key": "Int generic",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "String generic",
+      "kind": "value",
+      "value": "7"
+    },
+    {
+      "key": "refused direct error",
+      "kind": "value",
+      "value": "coder refused"
+    },
+    {
+      "key": "refused generic error",
+      "kind": "value",
+      "value": "coder refused"
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "types",
+      "kind": "value",
+      "value": ["Int", "String", "Int", "String", "Int", "Int"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["dec 7", "dec 7", "dec 7", "dec 7", "dec x", "dec x"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ccf5c47fd87dd3866642d167f5391c14c57e394311caafd5a325173a53537ef"
+}

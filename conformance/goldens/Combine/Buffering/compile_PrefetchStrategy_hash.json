@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/compile_PrefetchStrategy_hash",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ac5eebe45c815629e898342d3cb055abbe9c864479064de78abfcfcc594c573"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Buffering/decode_after_throw_failure",
+  "records": [
+    {
+      "key": "log after the refused element",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "down.subscription inner", "down.request unlimited", "link.request unlimited", "up.handed link", "up.send x", "dec x", "link.cancel", "down.failure coder refused", "up.got max(0)"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "down.subscription inner", "down.request unlimited", "link.request unlimited", "up.handed link", "up.send x", "dec x", "link.cancel", "down.failure coder refused", "up.got max(0)", "up.failure first", "up.completed", "down.request max(1)", "down.requested"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": ["failure coder refused"]
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["unlimited"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "decoder calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cfb186135df70ca321d1a69c9f959fb3acaa0bb096c12a80768c33c14b605cc"
+}

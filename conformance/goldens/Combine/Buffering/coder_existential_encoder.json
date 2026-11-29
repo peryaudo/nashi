@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Buffering/coder_existential_encoder",
+  "records": [
+    {
+      "key": "result is a String",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "<7>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23360b65154a23c0b36f2f7461707ad1b7bb286f5ed65d8daaee5a4cd924b7d0"
+}

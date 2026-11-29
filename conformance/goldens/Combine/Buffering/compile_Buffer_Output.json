@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/compile_Buffer_Output",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c28c6e3d5db24dbf97853b53f40b5993917fd35f21ed1df33841a66b2fd2068"
+}

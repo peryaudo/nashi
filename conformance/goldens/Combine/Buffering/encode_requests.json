@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Buffering/encode_requests",
+  "records": [
+    {
+      "key": "after the hand-over",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "after max(2)",
+      "kind": "value",
+      "value": ["max(2)"]
+    },
+    {
+      "key": "after max(1)",
+      "kind": "value",
+      "value": ["max(2)", "max(1)"]
+    },
+    {
+      "key": "after unlimited",
+      "kind": "value",
+      "value": ["max(2)", "max(1)", "unlimited"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "down.subscription inner", "up.handed link", "down.request max(2)", "link.request max(2)", "down.requested", "down.request max(1)", "link.request max(1)", "down.requested", "down.request unlimited", "link.request unlimited", "down.requested"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ef5ca86e366a3586751f59407c16a277850edd08aa52e4eb2fd1fbdfd1bc16f"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "Combine/Buffering/encode_throws_other",
+  "records": [
+    {
+      "key": "log before the refused element",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "down.subscription inner", "down.request unlimited", "link.request unlimited", "up.handed link", "up.send 4", "enc 4", "down.value <4>", "down.returns max(0)", "up.got max(0)"]
+    },
+    {
+      "key": "log after the refused element",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "down.subscription inner", "down.request unlimited", "link.request unlimited", "up.handed link", "up.send 4", "enc 4", "down.value <4>", "down.returns max(0)", "up.got max(0)", "up.send 5", "enc 5", "link.cancel", "down.failure coder refused", "up.got max(0)"]
+    },
+    {
+      "key": "returned after the refused element",
+      "kind": "value",
+      "value": ["max(0)", "max(0)"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "down.subscription inner", "down.request unlimited", "link.request unlimited", "up.handed link", "up.send 4", "enc 4", "down.value <4>", "down.returns max(0)", "up.got max(0)", "up.send 5", "enc 5", "link.cancel", "down.failure coder refused", "up.got max(0)", "up.send 6", "up.got max(0)"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["<4>"]
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": ["failure coder refused"]
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["unlimited"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "encoder calls",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68eb5b608d876e2f010e5c8c65b7548ef0127ef82088015577b4b2996e23fac6"
+}

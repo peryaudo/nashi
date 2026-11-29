@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/compile_BufferingStrategy_dropOldest",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7237120ee329f98158be535a0ba2d200d6798dbd01315811738e8bbbd4a6fdcc"
+}

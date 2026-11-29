@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Buffering/buffer_downstream_returned_demand_by_request",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": ["max(0)", "max(0)", "max(0)", "max(0)"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request unlimited", "down.subscription inner", "up.handed link", "down.request max(1)", "down.requested", "up.send 7", "down.value 7", "down.returns max(1)", "up.got max(0)", "up.send 8", "down.value 8", "down.returns max(1)", "up.got max(0)", "up.send 9", "down.value 9", "down.returns max(1)", "up.got max(0)", "up.send 10", "down.value 10", "down.returns max(1)", "up.got max(0)"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["7", "8", "9", "10"]
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["unlimited"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00da6097df65d778673661b1026509a14a457720b9a24870e68d108c1b0744b0"
+}

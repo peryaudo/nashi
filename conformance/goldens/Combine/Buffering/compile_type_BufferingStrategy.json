@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/compile_type_BufferingStrategy",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7f869e706a07c178ed80ad60b6a85e66720da4a07da92dac90e373f4d0af1db"
+}

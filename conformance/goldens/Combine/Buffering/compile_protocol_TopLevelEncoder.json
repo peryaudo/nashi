@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/compile_protocol_TopLevelEncoder",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8682094eba8febcf3ab563dfe279bfac7c0aaefc15b4e15e606badf95f3ff6b0"
+}

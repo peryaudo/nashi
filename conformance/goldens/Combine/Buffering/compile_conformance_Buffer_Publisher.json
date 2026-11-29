@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/compile_conformance_Buffer_Publisher",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cab1bab708325cea23d92ac3c33e0e7ced6c11e89d3cdab35547ad2ee173aa2f"
+}

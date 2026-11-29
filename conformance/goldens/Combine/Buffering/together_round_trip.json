@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/together_round_trip",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["enc 7", "dec <7>", "sink.value 7", "enc 8", "dec <8>", "sink.value 8", "enc 9", "dec <9>", "sink.value 9", "sink.finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "080104d19e52d2ba8dd15895a3e0d7463c9a3f922d72a21a9b3f3e578de013ce"
+}

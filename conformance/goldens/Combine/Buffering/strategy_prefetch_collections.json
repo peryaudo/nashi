@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Buffering/strategy_prefetch_collections",
+  "records": [
+    {
+      "key": "keepFull",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "byRequest",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "equal arrays",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reversed arrays",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd58d0a060ecffa8a4b77094c2899eea5150df8674701b733fbb2e2b263f06f1"
+}

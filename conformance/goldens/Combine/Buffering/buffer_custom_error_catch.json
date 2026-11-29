@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Buffering/buffer_custom_error_catch",
+  "records": [
+    {
+      "key": "log before the request",
+      "kind": "value",
+      "value": ["down.subscription other", "closure"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["7", "-1"]
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": ["finished"]
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["down.subscription other", "closure", "down.request unlimited", "down.value 7", "down.returns max(0)", "down.value -1", "down.returns max(0)", "down.finished", "down.requested"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e808b4768ec2be4b36341038dfa1f381e46cd1e14a966dd0584017fe91206352"
+}

@@ -1,0 +1,83 @@
+{
+  "probe": "Combine/Buffering/buffer_size_one_by_request_other",
+  "records": [
+    {
+      "key": "dropNewest values",
+      "kind": "value",
+      "value": ["6"]
+    },
+    {
+      "key": "dropNewest completions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dropNewest closure calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "dropNewest link requests",
+      "kind": "value",
+      "value": ["unlimited"]
+    },
+    {
+      "key": "dropNewest log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request unlimited", "down.subscription inner", "up.handed link", "up.send 6", "up.got max(0)", "up.send 5", "up.got max(0)", "down.request unlimited", "down.value 6", "down.returns max(0)", "down.requested"]
+    },
+    {
+      "key": "dropOldest values",
+      "kind": "value",
+      "value": ["5"]
+    },
+    {
+      "key": "dropOldest completions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dropOldest closure calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "dropOldest link requests",
+      "kind": "value",
+      "value": ["unlimited"]
+    },
+    {
+      "key": "dropOldest log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request unlimited", "down.subscription inner", "up.handed link", "up.send 6", "up.got max(0)", "up.send 5", "up.got max(0)", "down.request unlimited", "down.value 5", "down.returns max(0)", "down.requested"]
+    },
+    {
+      "key": "customError values",
+      "kind": "value",
+      "value": ["6"]
+    },
+    {
+      "key": "customError completions",
+      "kind": "value",
+      "value": ["failure second"]
+    },
+    {
+      "key": "customError closure calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "customError link requests",
+      "kind": "value",
+      "value": ["unlimited"]
+    },
+    {
+      "key": "customError log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request unlimited", "down.subscription inner", "up.handed link", "up.send 6", "up.got max(0)", "up.send 5", "closure", "link.cancel", "up.got max(0)", "down.request unlimited", "down.value 6", "down.returns max(0)", "down.failure second", "down.requested"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0621aed34f79460cb172a7944a78ff0f5d77840bb5c7e25e473cd718091e68e"
+}

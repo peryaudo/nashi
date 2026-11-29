@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/compile_PrefetchStrategy_byRequest",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42abe3cafd8d27d97fbb80393efb181f1eb3dde65316384ccac07652cb303a66"
+}

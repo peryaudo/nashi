@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Buffering/buffer_erased_mapped_other",
+  "records": [
+    {
+      "key": "values after the first request",
+      "kind": "value",
+      "value": ["6"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["6", "10"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["down.subscription other", "down.request max(1)", "down.value 6", "down.returns max(0)", "down.requested", "down.request max(1)", "down.value 10", "down.returns max(0)", "down.requested"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f0900e15b198097687dde30e753c84aea217da72a38adbc2c395d846cb1b785"
+}

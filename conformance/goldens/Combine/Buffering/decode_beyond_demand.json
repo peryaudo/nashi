@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Buffering/decode_beyond_demand",
+  "records": [
+    {
+      "key": "log before",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "down.subscription inner", "down.request max(1)", "link.request max(1)", "up.handed link", "up.send 7", "dec 7", "down.value 7", "down.returns max(0)", "up.got max(0)"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "down.subscription inner", "down.request max(1)", "link.request max(1)", "up.handed link", "up.send 7", "dec 7", "down.value 7", "down.returns max(0)", "up.got max(0)", "up.send 8", "dec 8", "down.value 8", "down.returns max(0)", "up.got max(0)"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["7", "8"]
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["max(1)"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "decoder calls",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "257513c820807a04bc918c580e03b1f5dd21ab5ff6c63f59637d3573fd01c5d3"
+}

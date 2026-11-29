@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Buffering/buffer_events_after_failure",
+  "records": [
+    {
+      "key": "log after the failure",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request max(2)", "down.subscription inner", "down.request unlimited", "up.handed link", "up.failure first", "down.failure first", "up.completed"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request max(2)", "down.subscription inner", "down.request unlimited", "up.handed link", "up.failure first", "down.failure first", "up.completed", "up.send 7", "up.got max(0)", "up.finished", "up.completed", "up.failure second", "up.completed", "down.request max(1)", "down.requested"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": ["failure first"]
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["max(2)"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9d98501c7a5e3bea93e0b2df4adf7a6565a76dd2a5331c67be0a47ea516206d"
+}

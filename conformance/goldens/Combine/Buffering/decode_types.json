@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Buffering/decode_types",
+  "records": [
+    {
+      "key": "Int types",
+      "kind": "value",
+      "value": ["Int"]
+    },
+    {
+      "key": "Int values",
+      "kind": "value",
+      "value": ["7"]
+    },
+    {
+      "key": "String types",
+      "kind": "value",
+      "value": ["String"]
+    },
+    {
+      "key": "String values",
+      "kind": "value",
+      "value": ["x"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8711403bad7f575e62f5ad34470a3d8c475905d2f95cac41eb0044eb7fdeaba4"
+}

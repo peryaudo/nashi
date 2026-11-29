@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Buffering/buffer_finish_before_link",
+  "records": [
+    {
+      "key": "log before",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.finished", "up.completed"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d0eb2b40bd00cd689b94734fc2f97d41fafd87d055185dc3eca3a865e10039a"
+}

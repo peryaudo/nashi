@@ -1,0 +1,98 @@
+{
+  "probe": "Combine/Buffering/encode_finish",
+  "records": [
+    {
+      "key": "with demand log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "down.subscription inner", "down.request unlimited", "link.request unlimited", "up.handed link", "up.send 7", "enc 7", "down.value <7>", "down.returns max(0)", "up.got max(0)", "up.finished", "down.finished", "up.completed"]
+    },
+    {
+      "key": "with demand values",
+      "kind": "value",
+      "value": ["<7>"]
+    },
+    {
+      "key": "with demand completions",
+      "kind": "value",
+      "value": ["finished"]
+    },
+    {
+      "key": "with demand link requests",
+      "kind": "value",
+      "value": ["unlimited"]
+    },
+    {
+      "key": "with demand link cancels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "with demand encoder calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "without demand log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "down.subscription inner", "up.handed link", "up.finished", "down.finished", "up.completed"]
+    },
+    {
+      "key": "without demand values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "without demand completions",
+      "kind": "value",
+      "value": ["finished"]
+    },
+    {
+      "key": "without demand link requests",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "without demand link cancels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "without demand encoder calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "before any element log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "down.subscription inner", "down.request unlimited", "link.request unlimited", "up.handed link", "up.finished", "down.finished", "up.completed"]
+    },
+    {
+      "key": "before any element values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "before any element completions",
+      "kind": "value",
+      "value": ["finished"]
+    },
+    {
+      "key": "before any element link requests",
+      "kind": "value",
+      "value": ["unlimited"]
+    },
+    {
+      "key": "before any element link cancels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "before any element encoder calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c50dd9ebef2a19e7d56e11ca52b043bba046728b77283ae5d569b90e68b688c"
+}

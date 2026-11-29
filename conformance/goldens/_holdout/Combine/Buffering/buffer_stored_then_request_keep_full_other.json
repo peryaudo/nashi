@@ -1,0 +1,48 @@
+{
+  "probe": "Combine/Buffering/buffer_stored_then_request_keep_full_other",
+  "records": [
+    {
+      "key": "values after max(1)",
+      "kind": "value",
+      "value": ["70"]
+    },
+    {
+      "key": "values after max(5)",
+      "kind": "value",
+      "value": ["70", "60"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request max(2)", "down.subscription inner", "up.handed link", "up.send 70", "up.got max(0)", "up.send 60", "up.got max(0)", "down.request max(1)", "down.value 70", "down.returns max(0)", "link.request max(1)", "down.requested", "down.request max(5)", "down.value 60", "down.returns max(0)", "link.request max(1)", "down.requested", "up.send 50", "down.value 50", "down.returns max(0)", "up.got max(1)"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["70", "60", "50"]
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["max(2)", "max(1)", "max(1)"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2af6bec8538e8bb0ae62e4e3a20c9cb0f4543e9579e3ad914ab2f89eb179347"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Buffering/strategy_custom_error_closure",
+  "records": [
+    {
+      "key": "calls after the case was made",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "calls after the publisher was made",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "read back a closure",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls after the case was read back",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "error of the call",
+      "kind": "value",
+      "value": "second"
+    },
+    {
+      "key": "calls after one call",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59e80569c136166ca9752fb609729f7d34cf392b9dc6e353b2e2ba32e03b826c"
+}

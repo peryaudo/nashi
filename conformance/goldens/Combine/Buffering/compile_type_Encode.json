@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/compile_type_Encode",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f884005032a0c7f744d21b89a8f9008bde1429a159d45a068e4aa036f5d6613"
+}

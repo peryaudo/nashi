@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Buffering/buffer_two_downstreams_other",
+  "records": [
+    {
+      "key": "downA log",
+      "kind": "value",
+      "value": ["linkA.request max(2)", "downA.subscription other", "downA.request unlimited", "downA.value 101", "downA.returns max(0)", "downA.value 102", "downA.returns max(0)", "linkA.request max(2)", "downA.requested"]
+    },
+    {
+      "key": "downB log",
+      "kind": "value",
+      "value": ["linkB.request max(2)", "downB.subscription other", "downB.request unlimited", "downB.value 103", "downB.returns max(0)", "downB.value 104", "downB.returns max(0)", "linkB.request max(2)", "downB.requested"]
+    },
+    {
+      "key": "downA values",
+      "kind": "value",
+      "value": ["101", "102"]
+    },
+    {
+      "key": "downB values",
+      "kind": "value",
+      "value": ["103", "104"]
+    },
+    {
+      "key": "inner objects differ",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c749610399e3d57a72e6797d7a55b0c3fa68e954ef30d82eb40b3cf32c418f1"
+}
