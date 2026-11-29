@@ -13,7 +13,6 @@ import hashlib
 import json
 import os
 import re
-import shutil
 import stat
 import subprocess
 import sys
@@ -298,12 +297,27 @@ class Sides:
             return self.settled(cases, fuzz)
         if status == "build_error":
             raise Failed("fuzz/%s/Interpreter.swift does not build for the simulator:\n%s" % (self.module, detail))
-        if status not in ("crash", "timeout", "quarantined"):
+        if status not in MAC_ENDED + ("quarantined",):
             raise Failed("the oracle could not run the batch (%s): %s" % (status, detail))
+        if status in MAC_ENDED:
+            self.ended_in_a_case(cases, status, detail)
         if len(cases) == 1:
             return {cases[0]["id"]: {"status": UNSTABLE if status == "quarantined" else status, "detail": detail}}
         half = len(cases) // 2
         return dict(self.simulator(cases[:half]), **self.simulator(cases[half:]))
+
+    def ended_in_a_case(self, cases, status, detail):
+        """Failed unless the host that ended for the batch as a whole ended in one of its cases.
+        The oracle isolates a case that ends the host, so the batch as a whole is `crash` or
+        `timeout` only when more cases did so than one run isolates, and then the last marker of
+        the log names one of them (oracle/OracleHost/README.md, "Input"). A host that refused
+        its input, or ended in no case, is a failure of the fuzzer and never the outcome of a
+        case: halving such a batch would call every case a crash of the simulator."""
+        refusal = [line for line in detail.splitlines() if UNUSABLE_INPUT in line]
+        if refusal:
+            raise Failed("fuzz/%s/Interpreter.swift refused its input in the simulator: %s" % (self.module, refusal[-1].strip()[:1000]))
+        if last_case(detail) not in {case["id"] for case in cases}:
+            raise Failed("the simulator's host ended (%s) in no case of the batch:\n%s" % (status, detail[-4000:]))
 
     def settled(self, cases, fuzz):
         try:
@@ -577,12 +591,30 @@ def regression(module, origin, finding, sides):
             "interpreter_sha256": sides.interpreter, "oracle_env_sha256": sides.environment}
 
 
+ROUND_FILE = re.compile(r"(input|linux)-round-[0-9]+\.json\Z")
+
+
+def clear_rounds(work):
+    """Makes the minimizer's scratch directory ready: it is there, a real directory, and holds
+    no file of a round of an earlier run. Nothing else in it is touched: the directory may be
+    one that holds other things, the records of a fuzz run among them."""
+    if os.path.lexists(work) and (os.path.islink(work) or not os.path.isdir(work)):
+        raise Unusable("the work directory %s is not a directory" % work)
+    os.makedirs(work, exist_ok=True)
+    for name in sorted(os.listdir(work)):
+        path = os.path.join(work, name)
+        if ROUND_FILE.match(name):
+            if os.path.isdir(path) and not os.path.islink(path):
+                raise Unusable("%s is a directory, where the minimizer writes the file of a round; remove it" % path)
+            os.remove(path)
+
+
 def main_minimize(argv, root=REPO):
     """fuzz/minimize/minimize: minimizes differing cases and writes them as regression cases."""
     command = "fuzz/minimize/minimize"
     parser = argparse.ArgumentParser(prog=command, description="Minimize differing fuzz cases by delta debugging (PROMPT.md §7.7).", allow_abbrev=False)
     parser.add_argument("--module", required=True)
-    parser.add_argument("--work", help="scratch directory (default: .build/fuzz/<Module>/minimize)")
+    parser.add_argument("--work", help="directory for the files of the rounds; nothing else in it is touched (default: .build/fuzz/<Module>/minimize)")
     parser.add_argument("diffs", nargs="+", help="diff files of fuzz/<Module>/run")
     args = parser.parse_args(argv)
 
@@ -601,9 +633,7 @@ def main_minimize(argv, root=REPO):
                 raise Unusable("%s has a case id that is longer than 60 characters, or that another diff file has too" % what)
             origins[case["id"]] = case
         work = os.path.abspath(args.work) if args.work else os.path.join(root, ".build", "fuzz", module, "minimize")
-        if os.path.isdir(work) and not os.path.islink(work):
-            shutil.rmtree(work)
-        os.makedirs(work)
+        clear_rounds(work)
         sides = Sides(root, module, work)
         say = lambda line: sys.stderr.write("%s: %s\n" % (command, line))
         counter = [0]
