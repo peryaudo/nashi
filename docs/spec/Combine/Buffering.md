@@ -928,8 +928,7 @@ written beside each (R62); the inputs that would settle the case are named.
   settle it: `buffer(size: -1, prefetch: .keepFull, whenFull: .dropNewest)` over the manual
   upstream, subscribed, the link handed over.
 - One element sent without demand to a buffer of size 0 under `byRequest` and `dropOldest`
-  (B38): on the oracle the send ended the process with the standard library's fatal error for
-  removing the first element of an empty collection. Taken: that send is a precondition failure;
+  (B38): on the oracle the send ended the process. Taken: that send is a precondition failure;
   nothing else is assumed of it. Inputs that would settle it: `buffer(size: 0, prefetch:
   .byRequest, whenFull: .dropOldest)` over the manual upstream, the link handed over, one element
   sent without demand.

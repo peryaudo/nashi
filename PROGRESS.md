@@ -7,9 +7,6 @@ Last updated: 2026-11-29 (cycle 37)
 
 ## In progress
 
-- Cycle 37 launched `area-loop` for `Combine/Buffering` alone in shard-0 (run
-  `wf_1836c2f3-5c7`). If no record of it follows below, read the item's last line of
-  `harness/state/merge-log.jsonl` before launching it again (step 7).
 - The build daemon builds the package with the official toolchain and then every module
   of `Sources/` for `<arch>-nashi-linux-gnu` with Nashi's compilers; the probes still run
   against the first build (ADR-0036; `M4/probe-stage-on-target` is queued under `## M4`).
@@ -17,27 +14,27 @@ Last updated: 2026-11-29 (cycle 37)
   Swift 6.4.3). Do not start two jobs of `toolchain/build` during one `make check`. The
   runtime is objc4-951.7 as `libobjc.so.A`, aarch64 only.
 - The 20 target-app clones (1.9 GB, gitignored) exist only under `shard-0/apps/`.
-- The judges run by change (`tools/check-scope`). Cycle 36 ran the full check on
-  `192595c7`, after the narrowed merge of `Combine/Debugging`: it passed. The last eight
-  lines of `harness/full-check.jsonl` cover 9 narrowed merges of the 20 that
+- The judges run by change (`tools/check-scope`). Cycle 37 ran the full check on
+  `b004e83d`, after the narrowed merge of `Combine/Buffering`: it passed. The last eight
+  lines of `harness/full-check.jsonl` do not yet cover the 20 narrowed merges that
   PROMPT_AMENDMENTS item 26 asks for, so the full run stays every cycle (skipped when
   main differs from `harness/state/full-check-pass` only in state files).
 - A commit on main while the merge queue judges makes its fast-forward fail and the unit
   comes back `refused` with a reason that names the root worktree: run
   `harness/merge-request --json` again in the shard (step 7).
-- M3: seventeen areas are merged (6,522 Combine probes on the ratchet list, no
+- M3: eighteen areas are merged (6,739 Combine probes on the ratchet list, no
   unimplemented trap under `Sources/Combine/`, nothing quarantined).
-  `tools/api-coverage Combine` prints 95.8% (1283 of 1338): the 41 entries of
+  `tools/api-coverage Combine` prints 96.0% (1326 of 1381): the 41 entries of
   `Combine/ErrorHandling` and the 14 of `Combine/Future` name no compile probe. Queued:
-  `Combine/Buffering`, `Combine/AsyncValues`, those two narrow lines, `Combine/fuzzer`.
+  `Combine/AsyncValues`, those two narrow lines, `Combine/fuzzer`.
 
 ## Next three things
 
-1. One Combine area per cycle, `Combine/Buffering` first (two areas never run together:
+1. One Combine area per cycle, `Combine/AsyncValues` first (two areas never run together:
    both edit `api-docs/Combine.json`); beside it at most one task whose paths do not
    meet it and that does not change the oracle daemon, the build daemon or the workflows
-   the area is using (cycles 34 to 36 ran the area alone for that reason). After
-   `Buffering` and `AsyncValues`, the narrow `Combine/ErrorHandling` and `Combine/Future`
+   the area is using (cycles 34 to 37 ran the area alone for that reason). After
+   `AsyncValues`, the narrow `Combine/ErrorHandling` and `Combine/Future`
    lines close the coverage; check with `tools/api-coverage Combine --complete`. `Combine/fuzzer` is
    critical and changes the oracle daemon: run it alone. A cycle commits its state files
    as soon as its workflows are launched.
@@ -45,7 +42,8 @@ Last updated: 2026-11-29 (cycle 37)
    are done or wait on the oracle; its first three units are the trial of section 4.6.
    `Combine/FoundationIntegration`, `Foundation/BlockClasses`, `M4/probe-stage-on-target`
    and `M4/objc4-x86_64` are already there. `tools/next-work` reads only `## M3`.
-3. Rework takes at most one slot in three: the four narrow regenerations under R64, the
+3. Rework takes at most one slot in three: the five narrow regenerations under R64
+   (`Combine/Buffering` among them since cycle 37), the
    bounding probes of `Combine/Timing`, `M2/quarantine-holdout-path`, the three `M1/*`
    tasks. A run cut off by a usage limit is `lost`: resume it with `resumeFromRunId`.
    The task output file of a workflow is JSON with the items under `result`. A Bash
@@ -61,6 +59,14 @@ To stop, set `STOP_AFTER_MILESTONE` or `STOP_AFTER_DAYS` in `~/.nashi.env`; to s
 kill the `nashi-supervisor` window.
 
 ## Recently completed
+- 2026-11-29 (cycle 37, no stop at a usage limit): one workflow run, one unit merged with
+  one reviewer (7 findings, none must-fix, none fixed: all in `docs/known-gaps.md`). The
+  full `make check` passed on `b004e83d`. `Combine/Buffering` (`area-loop`): 217 public
+  and 57 holdout probes pass, none quarantined; `buffer`, `encode`, `decode`, the two
+  coder protocols. One probe that ended the simulator's process was deleted: a narrow
+  regeneration under R64 is queued; the supervisor cut the crash text from the memo
+  (ADR-0035). The Foundation coders' conformances are named under `## M4`.
+
 - 2026-11-29 (cycle 36, no stop at a usage limit): one workflow run, one unit merged with
   one reviewer (5 findings, none must-fix; the fixer brought the memo up to date). The
   full `make check` passed on `192595c7`. `Combine/Debugging` (`area-loop`): 186 public
@@ -85,10 +91,3 @@ kill the `nashi-supervisor` window.
   the merge queue, merged on the second request. `M3/coverage-audit` (`task-loop`,
   critical; 11, 2): `tools/api-coverage`. Queued: `Combine/AsyncValues`, the compile
   probes of `Combine/ErrorHandling`, the bounding probes of `timeout`.
-
-- 2026-11-28 (cycle 32, no stop at a usage limit): one workflow run, one unit merged with
-  one reviewer (10 findings, 2 must-fix: one fixed, one answered by ADR-0036). M2 is
-  complete (ADR-0002, ADR-0037). The full `make check` passed on `fbb9ab6e` and, in the
-  merge queue, on `6bb74dd4`. `M2/build-with-nashi-toolchain` (`task-loop`, critical):
-  the build daemon builds every module of `Sources/` for the target as a second step.
-  BACKLOG is now `## M3` and `## M4`; no newer runtime, Swift release or model.
