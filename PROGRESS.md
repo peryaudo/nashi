@@ -3,13 +3,14 @@
 Current milestone: M3 (Combine)
 Completed milestones: M0, M1, M2
 Last preflight: 2026-11-28
-Last updated: 2026-11-28 (cycle 32)
+Last updated: 2026-11-28 (cycle 33)
 
 ## In progress
 
-- Nothing is in flight. Cycle 32 merged `M2/build-with-nashi-toolchain` and completed M2
-  (ADR-0002 the means of realization, ADR-0037 the completion record); `shard-0` is level
-  with main.
+- Cycle 33 launched two runs in `shard-0`: `area-loop` on `Combine/Timing` (run
+  `wf_9faa38d4-809`) and `task-loop` on `M3/coverage-audit` (run `wf_92a73ec9-d8a`,
+  critical). If this line is still here when a cycle starts, neither result was recorded:
+  read `harness/state/merge-log.jsonl` and the shard before launching either again.
 - The build daemon builds the package with the official toolchain and then every module
   of `Sources/` for `<arch>-nashi-linux-gnu` with Nashi's compilers; the probes still run
   against the first build (ADR-0036; `M4/probe-stage-on-target` is queued under `## M4`).
