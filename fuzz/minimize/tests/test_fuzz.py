@@ -90,9 +90,18 @@ values = {case["id"]: [op.get("value", op["op"]) for op in case["ops"]] for case
 whole = [name for name in ("mac-hang", "mac-crash", "mac-unstable") if any(name in found for found in values.values())]
 if mode == "build-error":
     fuzz.update(status="build_error", detail="Interpreter.swift:3:9: error: cannot find 'x' in scope")
+elif mode in ("refusing", "outside", "outside-hang"):
+    # The host ended outside every case: the outcome is the interpreter's own (oracle/OracleHost/README.md, "Input").
+    fuzz.update(status="timeout" if mode == "outside-hang" else "crash",
+                detail={"refusing": "OracleHost: start Model/Fuzz/Interpreter\nFatal error: NashiFuzz: unusable input: no NASHI_PROBE_INPUT\n",
+                        "outside": "OracleHost: start Model/Fuzz/Interpreter\nNashiFuzz: case gone\nFatal error: after the cases",
+                        "outside-hang": "the host did not finish in 120 s"}[mode])
 elif whole and mode != "isolating":
-    # A host that cannot say which case ended it: the batch as a whole gets no document.
-    fuzz.update(status={"mac-hang": "timeout", "mac-crash": "crash", "mac-unstable": "quarantined"}[whole[0]], detail="the batch got no document")
+    # More cases ended the host than one run isolates: the batch as a whole gets no document,
+    # and the log ends in the case that ended the host last.
+    last = [case["id"] for case in cases if whole[0] in values[case["id"]]][-1]
+    fuzz.update(status={"mac-hang": "timeout", "mac-crash": "crash", "mac-unstable": "quarantined"}[whole[0]],
+                detail="the batch got no document" if whole[0] == "mac-unstable" else "more cases ended the host than one run isolates; the last one:\nNashiFuzz: case %s\nFatal error" % last)
 else:
     records = [{"key": "fuzz", "kind": "value", "value": {"cases": len(cases)}}]
     for case in cases:
@@ -340,6 +349,31 @@ class BothSides(SidesCase):
                 self.assertEqual({key: value for key, value in outcomes.items() if key != "c5"}, {"c%d" % index: ok([index]) for index in range(8) if index != 5})
         self.assertEqual(self.batches(), [])
 
+    def test_a_simulator_host_that_ended_outside_every_case_is_a_failure_and_no_crash_of_a_case(self):
+        cases = [{"id": "c%d" % index, "ops": sends(index)} for index in range(8)]
+        for mode, said in (("refusing", "refused its input in the simulator: Fatal error: NashiFuzz: unusable input: no NASHI_PROBE_INPUT"),
+                           ("outside", "ended (crash) in no case of the batch"), ("outside-hang", "ended (timeout) in no case of the batch")):
+            for batch in (cases, cases[:1]):
+                with self.subTest(mode=mode, cases=len(batch)):
+                    self.mode("oracle", mode)
+                    before = len(self.lines("oracle"))
+                    with self.assertRaises(fuzzlib.Failed) as caught:
+                        self.sides.simulator(batch)
+                    self.assertIn(said, str(caught.exception))
+                    self.assertEqual(len(self.lines("oracle")), before + 1)  # never halved
+        self.assertEqual(self.batches(), [])
+
+    def test_a_refusal_in_the_simulator_fails_the_run_command(self):
+        FuzzRun.git_tree(self)
+        self.mode("oracle", "refusing")
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            status = fuzzlib.main_run("Model", ["--seeds", "0", "7", "--work", self.work], self.root)
+        self.assertEqual((status, out.getvalue()), (4, ""))
+        self.assertIn("refused its input in the simulator", err.getvalue())
+        self.assertEqual(len(self.lines("oracle")), 1)
+        self.assertEqual([name for name in os.listdir(self.work) if name.startswith("batch-")], [])
+
     def test_an_unreachable_mac_keeps_the_batch_for_the_queued_job(self):
         self.mode("oracle", "unreachable")
         with self.assertRaises(fuzzlib.Unreachable):
@@ -490,6 +524,62 @@ class FuzzRun(SidesCase):
         self.assertEqual(os.listdir(os.path.join(self.root, "conformance", "regressions", "Model")), ["s77.json"])
         # What the minimizer wrote is a regression case as the Linux side reads it.
         self.assertEqual(set(fuzzlinux.regression_modules(self.root)["Model"]), {"s77"})
+
+    def test_the_minimizer_keeps_what_its_work_directory_holds_but_the_files_of_its_rounds(self):
+        self.git_tree()
+        status, out, _ = self.command(fuzzlib.main_run, "Model", ["--seeds", "5", "8", "--work", self.work], self.root)
+        self.assertEqual(status, 1)
+        os.makedirs(os.path.join(self.work, "kept", "deep"))
+        for name in ("linux-round-99.json", "input-round-99.json", "linux-round-x.json", os.path.join("kept", "deep", "input-round-1.json")):
+            with open(os.path.join(self.work, name), "w") as f:
+                f.write("{}")
+
+        def held():
+            found = {}
+            for directory, _, names in os.walk(self.work):
+                for name in names:
+                    with open(os.path.join(directory, name), "rb") as f:
+                        found[os.path.relpath(os.path.join(directory, name), self.work)] = f.read()
+            return found
+
+        before = {name: data for name, data in held().items() if not fuzzlib.ROUND_FILE.match(name)}
+        self.assertIn("batch-5-4.json", before)
+        self.assertIn(os.path.join("diffs", "s7.json"), before)
+        diff = os.path.join(self.work, "diffs", "s7.json")
+        status, out, err = self.command(fuzzlib.main_minimize, ["--module", "Model", "--work", self.work, diff], self.root)
+        self.assertEqual(status, 0, err)
+        self.assertEqual(json.loads(out)["regressions"], ["conformance/regressions/Model/s7.json"])
+        after = held()
+        self.assertEqual({name: data for name, data in after.items() if not fuzzlib.ROUND_FILE.match(name)}, before)
+        self.assertNotIn("linux-round-99.json", after)
+        self.assertNotIn("input-round-99.json", after)
+        self.assertIn("linux-round-1.json", after)
+        # The fuzz run goes on from the records the minimizer left.
+        requests = len(self.lines("oracle"))
+        status, _, _ = self.command(fuzzlib.main_run, "Model", ["--seeds", "5", "8", "--work", self.work], self.root)
+        self.assertEqual((status, len(self.lines("oracle"))), (1, requests))
+
+    def test_the_minimizer_refuses_a_work_directory_that_is_no_directory(self):
+        good = self.diff_file("s1", sends(3, 7))
+        plain = os.path.join(self.root, "plain")
+        with open(plain, "w") as f:
+            f.write("kept")
+        link = os.path.join(self.root, "link")
+        os.symlink(self.work, link)
+        with open(os.path.join(self.work, "input-round-1.json"), "w") as f:
+            f.write("kept")
+        holding = os.path.join(self.root, "holding")
+        os.makedirs(os.path.join(holding, "linux-round-7.json"))
+        for work in (plain, link, holding):
+            with self.subTest(work=work):
+                status, out, err = self.command(fuzzlib.main_minimize, ["--module", "Model", "--work", work, good], self.root)
+                self.assertEqual((status, out), (2, ""), err)
+                self.assertIn("is a directory, where" if work == holding else "is not a directory", err)
+        self.assertTrue(os.path.isdir(os.path.join(holding, "linux-round-7.json")))
+        with open(plain) as f:
+            self.assertEqual(f.read(), "kept")
+        self.assertTrue(os.path.isfile(os.path.join(self.work, "input-round-1.json")))
+        self.assertEqual(self.lines("conform"), [])
 
     def test_the_minimizer_refuses_what_is_no_diff_file(self):
         good = self.diff_file("s1", sends(3, 7))

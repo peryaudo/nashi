@@ -75,6 +75,14 @@ The outcome of a case on one side is `{"status": "ok", "record": {"kind", "value
 `{"status": "crash" | "timeout" | "trap", "detail"}` (`trap` on Linux only, with `trap`, the API),
 or in the simulator `{"status": "unstable", "detail"}` when three runs did not record the same.
 
+The oracle isolates up to 100 cases that end the simulator's host (`oracle/OracleHost/README.md`,
+"Input"). A batch that is `crash` or `timeout` as a whole is halved, down to single cases, only
+when the last line `NashiFuzz: case <id>` of its `detail` names a case of the batch: more cases
+ended the host than one run isolates. When the `detail` holds `NashiFuzz: unusable input`, or its
+last such line names no case of the batch, the host ended outside every case, and the run fails
+(status 4) with no outcome for any case. A batch that is `quarantined` as a whole is halved
+until the case whose runs disagree stands alone, which is `unstable`.
+
 A finding compares the two: `same`; `diff`, when the records differ by the rules of PROMPT.md
 §7.3 (`tools/comparator/compare.py`) or the case ended the host on Linux only; `simulator_crash`,
 when the case ended the simulator's host, whatever Linux did: there is nothing to compare with,
@@ -115,7 +123,11 @@ with smaller parts whenever none of those still differs, until no single operati
 out), all cases together, one batch on both sides for each round. Writes
 `conformance/regressions/<Module>/<case id>.json` for each, in place of what an earlier run wrote
 there, and prints `{"module", "regressions": [paths], "not_differing": [case ids]}`. A candidate
-that ends the simulator's host does not count as differing.
+that ends the simulator's host does not count as differing. In the work directory (default
+`.build/fuzz/<Module>/minimize`) it writes `input-round-<n>.json` and `linux-round-<n>.json`,
+removes those an earlier run left, and touches nothing else, so the directory may be the one of
+a fuzz run; a `--work` that is there and is no directory, or that holds a directory under the
+name of such a file, is refused (status 2).
 
 | Exit status | `run` | `minimize` |
 |---|---|---|
