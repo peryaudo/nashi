@@ -22878,7 +22878,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/connectablepublisher",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_protocol_ConnectablePublisher"
     },
     {
       "name": "ConnectablePublisher.connect()",
@@ -22895,7 +22896,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/connectablepublisher/connect()",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_ConnectablePublisher_connect"
     },
     {
       "name": "ConnectablePublisher.autoconnect()",
@@ -22912,7 +22914,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/connectablepublisher/autoconnect()",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_ConnectablePublisher_autoconnect"
     },
     {
       "name": "Publisher.makeConnectable()",
@@ -22930,7 +22933,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/makeconnectable()",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_Publisher_makeConnectable"
     },
     {
       "name": "Publisher.multicast(_:)",
@@ -22948,7 +22952,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/multicast(_:)",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_Publisher_multicast_closure"
     },
     {
       "name": "Publisher.multicast(subject:)",
@@ -22966,7 +22971,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/multicast(subject:)",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_Publisher_multicast_subject"
     },
     {
       "name": "Publisher.share()",
@@ -22983,7 +22989,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/share()",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_Publisher_share"
     },
     {
       "name": "Publishers.MakeConnectable",
@@ -23000,7 +23007,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/makeconnectable",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_type_MakeConnectable"
     },
     {
       "name": "Publishers.MakeConnectable:Publisher",
@@ -23017,7 +23025,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/makeconnectable",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_conformances_MakeConnectable"
     },
     {
       "name": "Publishers.MakeConnectable:ConnectablePublisher",
@@ -23034,7 +23043,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/makeconnectable",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_MakeConnectable_connect"
     },
     {
       "name": "Publishers.MakeConnectable.Output",
@@ -23051,7 +23061,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/makeconnectable/output",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_conformances_MakeConnectable"
     },
     {
       "name": "Publishers.MakeConnectable.Failure",
@@ -23068,7 +23079,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/makeconnectable/failure",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_conformances_MakeConnectable"
     },
     {
       "name": "Publishers.MakeConnectable.init(upstream:)",
@@ -23085,7 +23097,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/makeconnectable/init(upstream:)",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_MakeConnectable_init"
     },
     {
       "name": "Publishers.MakeConnectable.receive(subscriber:)",
@@ -23104,7 +23117,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_conformances_MakeConnectable"
     },
     {
       "name": "Publishers.MakeConnectable.connect()",
@@ -23122,7 +23136,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/connectablepublisher/connect()",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_MakeConnectable_connect"
     },
     {
       "name": "Publishers.Multicast",
@@ -23139,7 +23154,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/multicast",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_type_Multicast"
     },
     {
       "name": "Publishers.Multicast:Publisher",
@@ -23156,7 +23172,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/multicast",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_conformances_Multicast"
     },
     {
       "name": "Publishers.Multicast:ConnectablePublisher",
@@ -23173,7 +23190,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/multicast",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_Multicast_connect"
     },
     {
       "name": "Publishers.Multicast.Output",
@@ -23190,7 +23208,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/multicast/output",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_conformances_Multicast"
     },
     {
       "name": "Publishers.Multicast.Failure",
@@ -23207,7 +23226,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/multicast/failure",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_conformances_Multicast"
     },
     {
       "name": "Publishers.Multicast.upstream",
@@ -23224,7 +23244,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/multicast/upstream",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_Multicast_upstream"
     },
     {
       "name": "Publishers.Multicast.createSubject",
@@ -23241,7 +23262,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/multicast/createsubject",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_Multicast_createSubject"
     },
     {
       "name": "Publishers.Multicast.init(upstream:createSubject:)",
@@ -23258,7 +23280,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/multicast/init(upstream:createsubject:)",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_Multicast_init"
     },
     {
       "name": "Publishers.Multicast.receive(subscriber:)",
@@ -23277,7 +23300,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_conformances_Multicast"
     },
     {
       "name": "Publishers.Multicast.connect()",
@@ -23295,7 +23319,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/connectablepublisher/connect()",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_Multicast_connect"
     },
     {
       "name": "Publishers.Share",
@@ -23312,7 +23337,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/share",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_type_Share"
     },
     {
       "name": "Publishers.Share:Publisher",
@@ -23329,7 +23355,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/share",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_conformances_Share"
     },
     {
       "name": "Publishers.Share:Equatable",
@@ -23346,7 +23373,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/share",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_Share_equatable"
     },
     {
       "name": "Publishers.Share.Output",
@@ -23363,7 +23391,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/share/output",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_conformances_Share"
     },
     {
       "name": "Publishers.Share.Failure",
@@ -23380,7 +23409,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/share/failure",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_conformances_Share"
     },
     {
       "name": "Publishers.Share.upstream",
@@ -23397,7 +23427,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/share/upstream",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_Share_upstream"
     },
     {
       "name": "Publishers.Share.init(upstream:)",
@@ -23414,7 +23445,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/share/init(upstream:)",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_Share_init"
     },
     {
       "name": "Publishers.Share.receive(subscriber:)",
@@ -23433,7 +23465,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_conformances_Share"
     },
     {
       "name": "Publishers.Share.==(_:_:)",
@@ -23450,7 +23483,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/share/==(_:_:)",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_Share_equatable"
     },
     {
       "name": "Publishers.Autoconnect",
@@ -23467,7 +23501,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/autoconnect",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_type_Autoconnect"
     },
     {
       "name": "Publishers.Autoconnect:Publisher",
@@ -23484,7 +23519,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/autoconnect",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_conformances_Autoconnect"
     },
     {
       "name": "Publishers.Autoconnect.Output",
@@ -23501,7 +23537,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/autoconnect/output",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_conformances_Autoconnect"
     },
     {
       "name": "Publishers.Autoconnect.Failure",
@@ -23518,7 +23555,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/autoconnect/failure",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_conformances_Autoconnect"
     },
     {
       "name": "Publishers.Autoconnect.upstream",
@@ -23535,7 +23573,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/autoconnect/upstream",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_Autoconnect_upstream"
     },
     {
       "name": "Publishers.Autoconnect.init(upstream:)",
@@ -23552,7 +23591,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/autoconnect/init(upstream:)",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_Autoconnect_init"
     },
     {
       "name": "Publishers.Autoconnect.receive(subscriber:)",
@@ -23571,7 +23611,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
-      "area": "Combine/Connectable"
+      "area": "Combine/Connectable",
+      "compileProbe": "Combine/Connectable/compile_conformances_Autoconnect"
     }
   ]
 }
