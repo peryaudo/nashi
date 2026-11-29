@@ -60,7 +60,11 @@ extension Publisher where Failure == Never {
 /// publisher is asked for `.unlimited` while the downstream's demand is unlimited and for one
 /// element otherwise; an element that finds demand is passed on, and the inner publisher handed
 /// back one more under finite demand; one that finds none is kept, in the order of arrival, until
-/// a request passes it on and asks its publisher for one more. An inner publisher counts as live
+/// a request passes it on. While a request passes kept elements on, an element that arrives is
+/// kept behind them. Under finite demand the request asks the publisher of each element for one
+/// more as soon as it has passed the element on; under unlimited demand it passes on everything
+/// kept first and then asks those publishers for `.unlimited`, in the order they were made. An
+/// inner publisher counts as live
 /// from its subscribing until its completion, and again once it hands over a subscription after
 /// that; an inner completion asks the upstream for one more only while the upstream has not
 /// finished. The downstream is finished once the upstream has finished, no inner publisher is
@@ -88,6 +92,7 @@ where NewPublisher: Publisher, Upstream: Publisher, NewPublisher.Failure == Upst
     private var live: Set<Int> = []
     private var nextIndex = 0
     private var kept: [(index: Int, element: NewPublisher.Output)] = []
+    private var draining = false
 
     init(downstream: Downstream, maxPublishers: Subscribers.Demand, transform: @escaping (Upstream.Output) -> NewPublisher) {
         self.downstream = downstream
@@ -173,11 +178,11 @@ where NewPublisher: Publisher, Upstream: Publisher, NewPublisher.Failure == Upst
 
     fileprivate func receive(_ input: NewPublisher.Output, from index: Int) -> Subscribers.Demand {
         let outcome = lock.withLock { () -> MergeElementOutcome in
-            if demand == .unlimited { return .unlimited }
-            guard demand > 0 else {
+            guard !draining, demand > 0 else {
                 kept.append((index, input))
                 return .kept
             }
+            if demand == .unlimited { return .unlimited }
             demand -= 1
             return .counted
         }
@@ -226,25 +231,40 @@ where NewPublisher: Publisher, Upstream: Publisher, NewPublisher.Failure == Upst
 
     func request(_ demand: Subscribers.Demand) {
         precondition(demand > 0, "FlatMap: a subscription request must be for at least one value")
-        let open = lock.withLock { () -> Bool in
+        let drains = lock.withLock { () -> Bool in
             guard !cancelled, !terminated else { return false }
             self.demand += demand
+            guard !draining else { return false }
+            draining = true
             return true
         }
-        guard open else { return }
-        while let next = lock.withLock({ () -> (index: Int, element: NewPublisher.Output)? in
-            guard !terminated, self.demand > 0, !kept.isEmpty else { return nil }
-            if self.demand != .unlimited {
+        guard drains else { return }
+        var drained: Set<Int> = []
+        while let next = lock.withLock({ () -> (index: Int, element: NewPublisher.Output, unlimited: Bool)? in
+            guard !terminated, self.demand > 0, !kept.isEmpty else {
+                draining = false
+                return nil
+            }
+            let unlimited = self.demand == .unlimited
+            if !unlimited {
                 self.demand -= 1
             }
-            return kept.removeFirst()
+            let first = kept.removeFirst()
+            return (first.index, first.element, unlimited)
         }) {
             let more = downstream.receive(next.element)
+            if next.unlimited {
+                drained.insert(next.index)
+                continue
+            }
             let inner = lock.withLock { () -> (any Subscription)? in
                 self.demand += more
                 return inners[next.index]
             }
             inner?.request(.max(1))
+        }
+        for index in drained.sorted() {
+            lock.withLock { inners[index] }?.request(.unlimited)
         }
         if lock.withLock({ takeFinish() }) {
             downstream.receive(completion: .finished)

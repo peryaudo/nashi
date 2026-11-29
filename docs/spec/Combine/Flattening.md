@@ -717,6 +717,23 @@ flatMap
   one per unit of demand (`flat_map_value_without_demand`, `flat_map_two_held_values`).
 - F14: held elements are delivered in the order of arrival, not of subscribing
   (`flat_map_held_order`).
+- F42 (asked by the fuzzer, not by a probe: the regression case
+  `conformance/regressions/Combine/s234.json` and batches of `fuzz/Combine/Interpreter.swift` run through the oracle on 2026-11-29; each inner
+  publisher is the sequence of `values` plus the element, the subscriber requests nothing at
+  first and returns `.max(0)`): a request that delivers held elements serves them in the order
+  of arrival, and an element that an inner publisher sends in answer to that request waits behind
+  those still held. Under finite demand each inner publisher is asked for its next element as
+  soon as its held one was delivered, so the publishers take turns: with `values` 1, 2, 3 and the
+  elements 10 and 20, `request(.max(6))` gives 11, 21, 12, 22, 13, 23, and `request(.max(1))`
+  followed by `request(.max(4))` gives 11 and then 21, 12, 22, 13. Under `request(.unlimited)`
+  every held element is delivered first and each of their publishers then delivers all it has
+  left: 11, 21, and then 12, 13 and 22, 23. Which publisher goes first after the held elements
+  differed between runs of the simulator, with two publishers as with three (the same batch gave
+  11, 21, 12, 13, 22, 23 in one job and 11, 21, 22, 23, 12, 13 in another, and cases of three
+  publishers were reported unstable), as "Reported by the run of cycle 28" says of every event
+  that reaches several inner publishers; the implementation takes them in the order they were
+  made, which is the order `s234` records. One inner publisher of three elements held at its
+  first delivers all three on `request(.unlimited)`.
 - F15: elements beyond finite demand are held and delivered by the next request
   (`flat_map_finite_demand`).
 - F16: the demand the subscriber returns is added to its outstanding demand
@@ -1210,15 +1227,26 @@ What the items above leave out, with the inputs that would settle each (RULEBOOK
 - `request(.none)` after `cancel()`, after a completion, or after a failure, for both operators.
   The implementation traps on the stated precondition in these states too, reached only by
   analogy. Inputs: F21, F26, S17, and S22, then `request(.none)`.
-- flatMap: a finite demand made unlimited by `request(.unlimited)` while inner publishers are
-  active. The implementation does not ask the inner subscriptions already asked for `.max(1)`
-  again, hands back `.max(0)` for each later element, and asks for `.max(1)` for each held element
-  it drains. Inputs: `request(.max(1))`, one inner publisher asked for `.max(1)`, then
-  `request(.unlimited)` and three elements; and the same with no request and one element held.
+- flatMap: a finite demand made unlimited by `request(.unlimited)` while an inner publisher that
+  was asked for `.max(1)` holds nothing. The implementation does not ask it again and hands back
+  `.max(0)` for each later element. Inputs: `request(.max(1))`, one inner publisher asked for
+  `.max(1)`, then `request(.unlimited)` and three elements. What the request asks the publishers
+  of the held elements it delivers (F42) is not seen directly either: sequence publishers go on
+  to their end, which `.max(1)` with `.max(0)` handed back would not allow, so the implementation
+  asks for `.unlimited`. Inputs: no request, `in1` sends 11, then `request(.unlimited)`, with a
+  log per inner publisher.
 - flatMap: `request(_:)` re-entered from the subscriber's `receive(_:)` while held elements are
-  drained, with an inner publisher that sends from its request; the implementation lets the new
-  element overtake those still held. Inputs: no demand, `in1` sends 11 and 12, then
-  `request(.max(3))` with `in1` sending 13 from its request.
+  delivered, and an element that an inner publisher sends on its own during that delivery under
+  unlimited demand. The implementation adds the demand of the nested request and lets the
+  request that is delivering serve it, and keeps the element behind those still held, as F42
+  shows for an element sent in answer to the request under finite demand. Inputs: no demand,
+  `in1` sends 11 and 12, then `request(.max(3))` with `in1` sending 13 from its request; no
+  demand, `in1` sends 11, then `request(.unlimited)` with a subscriber that makes `in2` send 21
+  from `receive(_:)`.
+- flatMap: the subscriber returns `.unlimited` for a held element that a finite request
+  delivers. The implementation asks that element's publisher for `.max(1)` as under finite demand
+  and the publishers of the elements delivered after it for `.unlimited` at the end. Inputs: F42
+  with `request(.max(1))` and a subscriber that returns `.unlimited`.
 - switchToLatest: the latest inner publisher completes before handing over its subscription
   after `cancel()` or after the upstream failed. The implementation traps on the stated
   precondition in these states too, reached only by analogy. Inputs: S22 and S19 with an inner
