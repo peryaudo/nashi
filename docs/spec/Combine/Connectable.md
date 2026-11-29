@@ -130,7 +130,7 @@ To be lifted into `DECISIONS.md` by the supervisor; a unit does not edit that fi
 - `Publishers.MakeConnectable` gets no public `upstream` property: its page lists none and the
   request for one answered 404, unlike the three other publishers.
 - `Publishers.Autoconnect` is declared `public class`, neither `final` nor `open`: the page shows
-  `class` without `final`, and whether it can be subclassed outside the module is item K5.
+  `class` without `final`, and the oracle's build refused a subclass outside the module (K5).
 - No conformance other than those the pages list is declared (no `Sendable`, no `Equatable` for
   `Publishers.Multicast` or `Publishers.Autoconnect`), and `Publishers.Share` gets `==` only; `!=`
   comes from `Equatable`.
@@ -324,7 +324,10 @@ does not return.
 - K5. Whether a class of the probe can inherit from `Publishers.Autoconnect<U>` (a subclass that
   adds nothing). The build decides: a diagnostic that the class is not open leaves Nashi's
   `public class` as it is; a build that passes means the declaration becomes `open` and the
-  entries of the class, its initializer, and `receive(subscriber:)` are corrected.
+  entries of the class, its initializer, and `receive(subscriber:)` are corrected. Answered by
+  the oracle's build of 2026-11-28 (cycle 34): the compiler refused the subclass because the
+  class is not open outside the module that defines it, so the declaration stays `public class`.
+  A probe that builds on neither side cannot be kept, so the item has no probe.
 - K6. Whether `multicast(_:)` builds with a trailing closure whose subject type is inferred from
   the closure's body alone, and `multicast(subject:)` with a `CurrentValueSubject` and with the
   logging subject. The build decides.
@@ -654,7 +657,9 @@ stated.
   subscription's log.
 - A16. A downstream attached while the connection is being made: the manual connectable, inside
   its `connect()`, lets the probe attach a second downstream to the autoconnect publisher (last
-  step, alone): the count of `connect()` where that call returned.
+  step, alone): the count of `connect()` where that call returned. Answered by the oracle run of
+  2026-11-28 (cycle 34): the call ended the process ("Ended the process"); the same arrangement
+  with the second downstream attached to the connectable itself bounds it.
 
 ### X: together
 
@@ -751,8 +756,7 @@ sorted`), so that no recorded value depends on which subscriber was served first
   `compile_existential_connectable`.
 - K4: answered by the oracle's build; the probe records only `compiles`:
   `compile_share_not_equatable_upstream`.
-- K5: answered by the oracle's build; the probe records only `compiles`:
-  `compile_autoconnect_subclass`.
+- K5: answered by the diagnostic of the oracle's build (K5); no probe remains.
 - K6: answered by the oracle's build; the probe records only `compiles`: `compile_multicast_forms`.
 - M1: `make_connectable_build`.
 - M2: `make_connectable_subscribe_before_connect`.
@@ -861,7 +865,8 @@ sorted`), so that no recorded value depends on which subscriber was served first
 - A13: `autoconnect_two_publishers`, `autoconnect_two_references`.
 - A14: `autoconnect_receive_subscriber_direct`.
 - A15: `autoconnect_multicast`, and a holdout probe.
-- A16: `autoconnect_subscribe_inside_connect`.
+- A16: answered by the end of the process ("Ended the process"); bounded by
+  `autoconnect_first_subscriber` and `autoconnect_connectable_subscribe_inside_connect`.
 - X1: `together_just_share_make_connectable`, and a holdout probe.
 - X2: `together_just_share`, and a holdout probe.
 - X3: `together_sink_release_make_connectable`, `together_sink_release_multicast`,
@@ -900,9 +905,8 @@ of `Publishers.Share` share `compile_Share_equatable`. Each refers to the symbol
 types (an operator called inside a generic function or assigned to a variable of its function type,
 an initializer assigned to a variable of its function type, a property to a key path, a type passed
 to a generic function that constrains it) and records `compiles`, so that a build on the Mac
-confirms the signature and a build on Linux the declaration. K1 to K6 have compile probes of their
-own ("Probes per item"). The probe of K5 does not build on Linux, where `Publishers.Autoconnect` is
-declared `public class`; the build on the Mac decides the item as K5 says.
+confirms the signature and a build on Linux the declaration. K1 to K4 and K6 have compile probes of
+their own ("Probes per item"); K5 was answered by a diagnostic of the build on the Mac and has none.
 
 `compile_Autoconnect_init`, `compile_Autoconnect_upstream`,
 `compile_ConnectablePublisher_autoconnect`, `compile_ConnectablePublisher_connect`,
@@ -917,14 +921,33 @@ declared `public class`; the build on the Mac decides the item as K5 says.
 
 ## Probes and holdout
 
-205 public probes, 32 of them compile probes, and 51 holdout probes (19.9% of the 256). Every
-Unspecified item has at least one public probe ("Probes per item").
+204 public probes, 31 of them compile probes, and 51 holdout probes (20.0% of the 255). Every
+Unspecified item has at least one public probe ("Probes per item"), except K5, which the
+diagnostic of the oracle's build answered, and A16, whose call ended the process and which public
+probes bound ("Ended the process").
 
 Every holdout probe is the sibling of one public probe and names it in its header: the same calls in
 the same order with other inputs (elements raised by 100, the other error case, other strings). The
 51 siblings are of 51 different public probes, each named above under its item or its symbol, so no
 behavior is observed by the holdout alone (RULEBOOK R60). No holdout probe makes a call that the
 items ask for as "last step, alone".
+
+## Ended the process
+
+Source: the oracle run of 2026-11-28 (cycle 34) of this area. The public probe below ended the
+oracle host's process; it was removed, and the probes named beside it bound the case (RULEBOOK
+R64).
+
+- `subscribe(_:)` of `Publishers.Autoconnect` called while that same autoconnect publisher's call
+  of its upstream's `connect()` has not returned: the manual connectable, inside the `connect()`
+  the autoconnect publisher made for its first downstream (one `receive(subscriber:)` already in
+  the connectable's log, no connection returned yet), attaches a second downstream of the probe
+  to the autoconnect publisher (probe `autoconnect_subscribe_inside_connect`, removed).
+  Precondition: a subscriber is attached to a `Publishers.Autoconnect` while its own call of the
+  upstream's `connect()` is in progress. Bounded by `autoconnect_first_subscriber` (the same
+  state, `connect()` returns without the attach) and
+  `autoconnect_connectable_subscribe_inside_connect` (the same state, the second downstream
+  attached to the connectable itself instead of to the autoconnect publisher).
 
 ## Not probed
 
