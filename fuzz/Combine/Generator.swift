@@ -7,7 +7,8 @@
 // fuzz/Combine/README.md states the operations and what "valid" and "boundary" hold.
 //
 // Exclusion rules. An input that ends the simulator's process is not generated (§7.7); each rule
-// names where the precondition is recorded.
+// names where the precondition is recorded. `breaksRule` decides X4 and X6 to X11 for a whole
+// case; the others hold by the numbers a case is made of.
 //   X1  no demand below zero, as an initial demand, a returned demand, or a request
 //       (docs/spec/Combine/Protocols.md: `Subscribers.Demand.max(_:)` with a negative count).
 //   X2  no count below zero for prefix, dropFirst, outputAt, collect, or buffer
@@ -18,6 +19,19 @@
 //       (docs/spec/Combine/Flattening.md F27, ErrorHandling.md C19).
 //   X5  no count of retry below zero: such a retry never runs out (ErrorHandling.md), and a
 //       subject that has failed fails every new subscriber, so the case would not end.
+//   X6  no request of zero that reaches a subscription which does not take one
+//       (fuzz/Combine/README.md, "A demand of zero": the fuzz run of the seeds 0 to 999).
+//   X7  no collect with a count of zero that is asked for a number of arrays, unless the
+//       operators before it take a request of zero (README.md, the same section).
+//   X8  no flatMap with a count of zero, unless the operators before it take a request of zero
+//       (README.md, the same section).
+//   X9  no buffer with a count of zero that drops the oldest element
+//       (docs/spec/Combine/Buffering.md, B38; README.md, the same section).
+//   X10 no buffer with a count of zero that keeps itself full, unless the operators before it
+//       take a request of zero (Buffering.md: it asks the upstream for its size; README.md).
+//   X11 no replaceEmpty before replaceError or catch under a limited demand: it hands on
+//       elements that were not asked for (docs/spec/Combine/Filtering.md and ErrorHandling.md,
+//       an element without demand; README.md, "An element without demand").
 import Foundation
 import ProbeKit
 
@@ -198,17 +212,19 @@ private enum CombineFuzzGenerator {
         if random.chance(15) {
             ops.append(["op": "source", "kind": "current", "value": random.between(-3, 9)])
         }
+        var sides = 0
+        let chain = (0..<random.between(0, 4)).map { _ in validOperator(&random, side: &sides) }
         if random.chance(40) {
             var demand: Op = ["op": "demand", "each": random.between(0, 2)]
             if random.chance(70) {
                 demand["initial"] = random.between(1, 4)
             }
-            ops.append(demand)
+            if !breaksRule(chain + [demand]) {  // X11
+                ops.append(demand)
+            }
         }
-        var sides = 0
-        for _ in 0..<random.between(0, 4) {
-            ops.append(validOperator(&random, side: &sides))
-        }
+        ops += chain
+        var events: [Op] = []
         for _ in 0..<random.between(1, 10) {
             let roll = random.below(100)
             var event: Op
@@ -227,15 +243,22 @@ private enum CombineFuzzGenerator {
             } else {
                 event = ["op": "send", "value": random.between(-5, 20)]
             }
-            ops.append(event)
+            events.append(event)
         }
-        // A valid case ends at most once, and nothing follows its end.
+        // The upstream ends at most once and the subscriber cancels at most once; half of the
+        // time each is the last event so far, otherwise it stands anywhere among them.
         if random.chance(70) {
-            ops.append(random.chance(75) ? ["op": "finish"] : ["op": "fail", "code": random.between(1, 3)])
-        } else if random.chance(15) {
-            ops.append(["op": "cancel"])
+            let end: Op = random.chance(75) ? ["op": "finish"] : ["op": "fail", "code": random.between(1, 3)]
+            events.insert(end, at: place(&random, in: events))
         }
-        return ops
+        if random.chance(25) {
+            events.insert(["op": "cancel"], at: place(&random, in: events))
+        }
+        return ops + events
+    }
+
+    static func place(_ random: inout CombineFuzzRandom, in events: [Op]) -> Int {
+        random.chance(50) ? events.count : random.between(0, events.count)
     }
 
     // ---- boundary cases ----
@@ -265,19 +288,143 @@ private enum CombineFuzzGenerator {
         ops.insert(op, at: firstEvent(ops))
     }
 
-    /// X4: a request of zero is not sent through flatMap or catch.
-    static func takesRequestOfZero(_ ops: [Op]) -> Bool {
-        operators(ops, among: ["flatMap", "catch"]).isEmpty
+    static func count(_ op: Op) -> Int? {
+        op["count"] as? Int
     }
 
+    static func isUpstreamEnd(_ op: Op) -> Bool {
+        ["finish", "fail"].contains(kind(op)) && op["to"] == nil
+    }
+
+    // ---- exclusion rules ----
+
+    /// Operators that hand a request of the subscriber to the operator before them as it is.
+    static let passing = ["map", "scale", "filter", "compactMap", "scan"]
+    /// Operators that do so until the subscriber cancels, and take every request afterwards.
+    static let passingUntilCancelled = ["tryMap", "prefix", "outputAt", "retry", "append", "prepend"]
+    /// Operators whose subscription takes a request of zero.
+    static let taking = ["buffer", "merge"]
+
+    /// Whether a request of zero made of the subscription of these operators over a subject ends
+    /// the process (README.md, "A demand of zero").
+    static func zeroEnds(_ operators: ArraySlice<Op>, cancelled: Bool) -> Bool {
+        for op in operators.reversed() {
+            let name = name(op)
+            if taking.contains(name) || (cancelled && passingUntilCancelled.contains(name)) {
+                return false
+            }
+            if !passing.contains(name) && !passingUntilCancelled.contains(name) {
+                return true
+            }
+        }
+        return true
+    }
+
+    /// X4 and X6 to X11.
+    static func breaksRule(_ ops: [Op]) -> Bool {
+        let chain = ops.filter { kind($0) == "operator" }
+        var attached = !ops.contains { kind($0) == "subscribe" }
+        var cancelled = false
+        var zero = false
+        var counted = false
+        for op in ops {
+            switch kind(op) {
+            case "subscribe":
+                attached = true
+            case "cancel":
+                cancelled = cancelled || attached
+            case "request":
+                guard let count = count(op) else { continue }
+                if count == 0 {
+                    zero = true
+                    if attached && zeroEnds(chain[...], cancelled: cancelled) {
+                        return true  // X6
+                    }
+                } else if attached && !cancelled {
+                    counted = true
+                }
+            case "demand":
+                counted = counted || (op["initial"] as? Int ?? 0) > 0
+            default:
+                break
+            }
+        }
+        if zero && !operators(ops, among: ["flatMap", "catch"]).isEmpty {
+            return true  // X4
+        }
+        if chain.contains(where: { name($0) == "buffer" && count($0) == 0 && $0["whenFull"] as? String == "dropOldest" }) {
+            return true  // X9
+        }
+        if ops.contains(where: { kind($0) == "demand" }), let replacing = chain.firstIndex(where: { name($0) == "replaceEmpty" }),
+           chain[replacing...].contains(where: { ["replaceError", "catch"].contains(name($0)) }) {
+            return true  // X11
+        }
+        for (index, op) in chain.enumerated() where count(op) == 0 && zeroEnds(chain[..<index], cancelled: false) {
+            if name(op) == "flatMap" || (name(op) == "buffer" && op["prefetch"] as? String == "keepFull") {
+                return true  // X8, X10
+            }
+            if name(op) == "collect" && (counted || chain[(index + 1)...].contains { !passing.contains(name($0)) }) {
+                return true  // X7
+            }
+        }
+        return false
+    }
+
+    // ---- mutations ----
+
+    static func validBuffer(_ random: inout CombineFuzzRandom) -> Op {
+        [
+            "op": "operator", "name": "buffer", "count": random.between(1, 3),
+            "prefetch": random.pick(["keepFull", "byRequest"]), "whenFull": random.pick(["dropNewest", "dropOldest"]),
+        ]
+    }
+
+    /// Where a request of zero can stand in the case without breaking a rule.
+    static func placesOfRequestOfZero(_ ops: [Op]) -> [Int] {
+        (firstEvent(ops)...ops.count).filter { place in
+            var with = ops
+            with.insert(["op": "request", "count": 0], at: place)
+            return !breaksRule(with)
+        }
+    }
+
+    /// Puts one thing into the case that no valid case holds. The kind the seed chooses is tried
+    /// first, then the kinds after it, until one applies and breaks no exclusion rule; a huge
+    /// value (kind 1) always does.
     static func mutate(_ ops: inout [Op], _ random: inout CombineFuzzRandom) {
-        switch random.below(8) {
-        case 0:  // a count of zero
+        let first = random.below(8)
+        for step in 0..<8 {
+            var changed = ops
+            if apply((first + step) % 8, to: &changed, &random) && !breaksRule(changed) {
+                ops = changed
+                return
+            }
+        }
+        fatalError("NashiFuzz: no mutation applies to a case")
+    }
+
+    /// False when the mutation has nothing to put in.
+    static func apply(_ mutation: Int, to ops: inout [Op], _ random: inout CombineFuzzRandom) -> Bool {
+        switch mutation {
+        case 0:  // a count of zero, and before the operator a buffer where a rule asks for one (X7, X8, X10)
             let found = operators(ops, among: zeroCounted)
+            var index: Int
             if found.isEmpty {
-                insertOperator(["op": "operator", "name": random.pick(["prefix", "dropFirst", "collect"]), "count": 0], into: &ops)
+                index = firstEvent(ops)
+                var op: Op = ["op": "operator", "name": random.pick(zeroCounted), "count": 0]
+                if name(op) == "flatMap" {
+                    op["values"] = values(&random)
+                } else if name(op) == "buffer" {
+                    op["prefetch"] = random.pick(["keepFull", "byRequest"])
+                    op["whenFull"] = "dropNewest"  // X9
+                }
+                ops.insert(op, at: index)
             } else {
-                ops[random.pick(found)]["count"] = 0
+                index = random.pick(found)
+                ops[index]["count"] = 0
+            }
+            if breaksRule(ops) && ["collect", "flatMap", "buffer"].contains(name(ops[index])) {
+                ops.insert(validBuffer(&random), at: index)
             }
         case 1:  // a huge value, sent or as an operand
             let sends = ops.indices.filter { kind(ops[$0]) == "send" }
@@ -307,34 +454,38 @@ private enum CombineFuzzGenerator {
             if random.chance(50) {
                 ops.insert(["op": "request", "count": random.between(1, 2)], at: random.between(firstEvent(ops), ops.count))
             }
-        case 5:  // events after the end
-            if !ops.contains(where: { ["finish", "fail"].contains(kind($0)) && $0["to"] == nil }) {
-                ops.append(random.chance(50) ? ["op": "finish"] : ["op": "fail", "code": 7])
+        case 5:  // a second end of the upstream, or a second cancel, after the first
+            let end: Op
+            let isSame: (Op) -> Bool
+            switch random.below(3) {
+            case 0: (end, isSame) = (["op": "finish"], isUpstreamEnd)
+            case 1: (end, isSame) = (["op": "fail", "code": random.between(7, 9)], isUpstreamEnd)
+            default: (end, isSame) = (["op": "cancel"], { kind($0) == "cancel" })
             }
-            for _ in 0..<random.between(1, 3) {
-                switch random.below(4) {
-                case 0: ops.append(["op": "send", "value": random.between(-5, 20)])
-                case 1: ops.append(["op": "finish"])
-                case 2: ops.append(["op": "fail", "code": 9])
-                default: ops.append(["op": "request", "count": 1])
-                }
+            if !ops.contains(where: isSame) {
+                ops.insert(end, at: random.between(firstEvent(ops), ops.count))
             }
-        case 6:  // events before the subscriber is attached, or a second attachment asked for
-            if !ops.contains(where: { kind($0) == "subscribe" }) {
+            let earliest = ops.firstIndex(where: isSame) ?? ops.count - 1
+            ops.insert(end, at: random.between(earliest + 1, ops.count))
+        case 6:  // events before the subscriber is attached, and sometimes a second attachment asked for
+            for _ in 0..<(random.chance(40) ? 2 : 1) {
                 ops.insert(["op": "subscribe"], at: random.between(firstEvent(ops), ops.count))
             }
-        default:  // a request of zero (X4), or a cancel with an event after it
-            let at = random.between(firstEvent(ops), ops.count)
-            if random.chance(50) && takesRequestOfZero(ops) {
-                ops.insert(["op": "request", "count": 0], at: at)
-            } else {
-                ops.insert(["op": "cancel"], at: at)
-                switch random.below(3) {
-                case 0: ops.append(["op": "cancel"])
-                case 1: ops.append(["op": "request", "count": 1])
-                default: ops.append(["op": "send", "value": random.between(-5, 20)])
+        default:  // a request of zero where a subscription takes it (X4, X6)
+            guard operators(ops, among: ["flatMap", "catch"]).isEmpty else { return false }
+            var places = placesOfRequestOfZero(ops)
+            if places.isEmpty {
+                let chain = ops.filter { kind($0) == "operator" }
+                if !zeroEnds(chain[...], cancelled: true) && !ops.contains(where: { kind($0) == "cancel" }) && random.chance(50) {
+                    ops.insert(["op": "cancel"], at: random.between(firstEvent(ops), ops.count))
+                } else {
+                    insertOperator(validBuffer(&random), into: &ops)
                 }
+                places = placesOfRequestOfZero(ops)
             }
+            guard !places.isEmpty else { return false }
+            ops.insert(["op": "request", "count": 0], at: random.pick(places))
         }
+        return true
     }
 }
