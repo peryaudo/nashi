@@ -22862,6 +22862,716 @@
       "url": "https://developer.apple.com/documentation/combine/publishers/measureinterval/scheduler",
       "area": "Combine/Timing",
       "compileProbe": "Combine/Timing/compile_MeasureInterval_scheduler"
+    },
+    {
+      "name": "ConnectablePublisher",
+      "kind": "protocol",
+      "declaration": "protocol ConnectablePublisher<Output, Failure> : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/connectablepublisher",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "ConnectablePublisher.connect()",
+      "kind": "method",
+      "declaration": "func connect() -> any Cancellable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/connectablepublisher/connect()",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "ConnectablePublisher.autoconnect()",
+      "kind": "method",
+      "declaration": "func autoconnect() -> Publishers.Autoconnect<Self>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/connectablepublisher/autoconnect()",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publisher.makeConnectable()",
+      "kind": "method",
+      "declaration": "func makeConnectable() -> Publishers.MakeConnectable<Self>",
+      "where": "Self.Failure == Never",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/makeconnectable()",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publisher.multicast(_:)",
+      "kind": "method",
+      "declaration": "func multicast<S>(_ createSubject: @escaping () -> S) -> Publishers.Multicast<Self, S>",
+      "where": "S : Subject, Self.Failure == S.Failure, Self.Output == S.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/multicast(_:)",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publisher.multicast(subject:)",
+      "kind": "method",
+      "declaration": "func multicast<S>(subject: S) -> Publishers.Multicast<Self, S>",
+      "where": "S : Subject, Self.Failure == S.Failure, Self.Output == S.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/multicast(subject:)",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publisher.share()",
+      "kind": "method",
+      "declaration": "func share() -> Publishers.Share<Self>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/share()",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.MakeConnectable",
+      "kind": "struct",
+      "declaration": "struct MakeConnectable<Upstream> where Upstream : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/makeconnectable",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.MakeConnectable:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.MakeConnectable : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/makeconnectable",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.MakeConnectable:ConnectablePublisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.MakeConnectable : ConnectablePublisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/makeconnectable",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.MakeConnectable.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Upstream.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/makeconnectable/output",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.MakeConnectable.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/makeconnectable/failure",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.MakeConnectable.init(upstream:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/makeconnectable/init(upstream:)",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.MakeConnectable.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Upstream.Failure == S.Failure, Upstream.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.MakeConnectable.connect()",
+      "kind": "method",
+      "declaration": "func connect() -> any Cancellable",
+      "requirementOf": "ConnectablePublisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/connectablepublisher/connect()",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.Multicast",
+      "kind": "class",
+      "declaration": "final class Multicast<Upstream, SubjectType> where Upstream : Publisher, SubjectType : Subject, Upstream.Failure == SubjectType.Failure, Upstream.Output == SubjectType.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/multicast",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.Multicast:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Multicast : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/multicast",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.Multicast:ConnectablePublisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Multicast : ConnectablePublisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/multicast",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.Multicast.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Upstream.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/multicast/output",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.Multicast.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/multicast/failure",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.Multicast.upstream",
+      "kind": "property",
+      "declaration": "final let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/multicast/upstream",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.Multicast.createSubject",
+      "kind": "property",
+      "declaration": "final let createSubject: () -> SubjectType",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/multicast/createsubject",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.Multicast.init(upstream:createSubject:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream, createSubject: @escaping () -> SubjectType)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/multicast/init(upstream:createsubject:)",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.Multicast.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "final func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Upstream.Failure == S.Failure, Upstream.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.Multicast.connect()",
+      "kind": "method",
+      "declaration": "final func connect() -> any Cancellable",
+      "requirementOf": "ConnectablePublisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/connectablepublisher/connect()",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.Share",
+      "kind": "class",
+      "declaration": "final class Share<Upstream> where Upstream : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/share",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.Share:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Share : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/share",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.Share:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Share : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/share",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.Share.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Upstream.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/share/output",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.Share.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/share/failure",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.Share.upstream",
+      "kind": "property",
+      "declaration": "final let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/share/upstream",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.Share.init(upstream:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/share/init(upstream:)",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.Share.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "final func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Upstream.Failure == S.Failure, Upstream.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.Share.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Publishers.Share<Upstream>, rhs: Publishers.Share<Upstream>) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/share/==(_:_:)",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.Autoconnect",
+      "kind": "class",
+      "declaration": "class Autoconnect<Upstream> where Upstream : ConnectablePublisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/autoconnect",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.Autoconnect:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Autoconnect : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/autoconnect",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.Autoconnect.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Upstream.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/autoconnect/output",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.Autoconnect.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/autoconnect/failure",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.Autoconnect.upstream",
+      "kind": "property",
+      "declaration": "final let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/autoconnect/upstream",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.Autoconnect.init(upstream:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/autoconnect/init(upstream:)",
+      "area": "Combine/Connectable"
+    },
+    {
+      "name": "Publishers.Autoconnect.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Upstream.Failure == S.Failure, Upstream.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Connectable"
     }
   ]
 }
