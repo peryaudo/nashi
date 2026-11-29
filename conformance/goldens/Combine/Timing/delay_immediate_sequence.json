@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Timing/delay_immediate_sequence",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["sink gets 1", "sink gets 2", "sink gets 3", "sink gets finished", "sink returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3c9d1f850da0fa1d6c432f8501b74d4eb1bb938b1febece75d4ec92918f59b6"
+}

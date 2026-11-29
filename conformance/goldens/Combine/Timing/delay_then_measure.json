@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/delay_then_measure",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- subscribed: calls 0, stored 0, cancels 0, now 1000, now reads 1, tolerance reads 0", "up sends 1", "clock #0 schedule after 1050 tolerance 5 options 3 at now 1000", "up gets back max 0", "-- advanced to 1030", "up sends 2", "clock #1 schedule after 1080 tolerance 5 options 3 at now 1030", "up gets back max 0", "clock runs #0 due 1050 at now 1050", "down gets stride 50 at 1050", "down returns max 0", "clock ran #0", "clock runs #1 due 1080 at now 1080", "down gets stride 30 at 1080", "down returns max 0", "clock ran #1", "-- advanced to 2000", "-- end: calls 2, stored 0, cancels 0, now 2000, now reads 5, tolerance reads 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b024b465ced90495cd08138c080f67d9292f034135d2c58e1a64573c7a482f8"
+}

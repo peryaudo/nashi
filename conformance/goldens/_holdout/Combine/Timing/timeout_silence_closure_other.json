@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Timing/timeout_silence_closure_other",
+  "records": [
+    {
+      "key": "closure calls before",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1030 interval 30 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "clock #1 schedule after 1030 interval 30 tolerance 7 options 3 at now 1000", "clock #0 cancelled at now 1000", "up subscription 0 request unlimited", "down request returned", "-- subscribed: calls 2, stored 1, cancels 1, now 1000, now reads 2, tolerance reads 2", "-- advanced to 1029", "-- one before: calls 2, stored 1, cancels 1, now 1029, now reads 2, tolerance reads 2", "clock runs #1 due 1030 at now 1030", "clock #1 cancelled at now 1030", "closure called 1", "up subscription 0 cancel", "down gets failure bang at 1030", "clock ran #1", "-- advanced to 2000", "-- end: calls 2, stored 0, cancels 2, now 2000, now reads 2, tolerance reads 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fd4722cdf388bddffaedd748c1a60c3c64ac32e1f81e707707c74f289347826"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "Combine/Timing/delay_properties_no_options",
+  "records": [
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "scheduler is the clock",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": 50
+    },
+    {
+      "key": "options",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tolerance",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "initializer without options: options",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "now reads",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tolerance reads",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "scheduler calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3a6c8aaee7d503bc442aa39142f9e0b2c4f57632e53470efc780ea0e9586a8b"
+}

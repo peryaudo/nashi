@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/throttle_init_from_properties",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up subscription 0 request unlimited", "up handed over 0", "down requests unlimited", "down request returned", "-- advanced to 1010", "up sends 1", "clock #0 schedule options nil at now 1010", "up gets back max 0", "clock runs #0 due 1010 at now 1010", "down gets 1 at 1010", "down returns max 0", "clock ran #0", "-- advanced to 2000", "up sends finished", "clock #1 schedule options nil at now 2000", "up finish returned", "clock runs #1 due 2000 at now 2000", "down gets finished at 2000", "clock ran #1", "-- advanced to 3000", "-- end: calls 2, stored 0, cancels 0, now 3000, now reads 5, tolerance reads 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "078be2f30a07fca51575b37b1dea33381f5de41893ed93115d7ba05944556ef6"
+}

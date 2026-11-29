@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Timing/timeout_cancel_other",
+  "records": [
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "clock #1 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "clock #0 cancelled at now 1000", "up subscription 0 request unlimited", "down request returned", "-- subscribed: calls 2, stored 1, cancels 1, now 1000, now reads 2, tolerance reads 2", "-- advanced to 1040", "down cancels", "clock #1 cancelled at now 1040", "up subscription 0 cancel", "down cancel returned", "-- cancelled: calls 2, stored 0, cancels 2, now 1040, now reads 2, tolerance reads 2", "-- advanced to 2000", "-- end: calls 2, stored 0, cancels 2, now 2000, now reads 2, tolerance reads 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b6d23fd58a9c762f21b2ef029342404a9d3343425b2f990e756d2d647c16d2f"
+}

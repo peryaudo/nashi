@@ -1,0 +1,48 @@
+{
+  "probe": "Combine/Timing/throttle_properties_operator",
+  "records": [
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "scheduler is the clock",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": 50
+    },
+    {
+      "key": "latest",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "now reads",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tolerance reads",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "scheduler calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e060d0444f60b4fc75381f3c097491d86079a00f23da8af47c4dc8ed2669eac4"
+}

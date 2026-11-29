@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/compile_Debounce_init",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "beb9e71184cbe1a8e69d71773240fa5ae92fed926811971229fe01a026f447d3"
+}

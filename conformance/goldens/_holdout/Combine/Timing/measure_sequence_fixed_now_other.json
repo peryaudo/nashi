@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/measure_sequence_fixed_now_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["down gets subscription at 1000", "down requests unlimited", "down gets stride 0 at 1000", "down returns max 0", "down gets stride 0 at 1000", "down returns max 0", "down gets stride 0 at 1000", "down returns max 0", "down gets stride 0 at 1000", "down returns max 0", "down gets finished at 1000", "down request returned", "-- requested: calls 0, stored 0, cancels 0, now 1000, now reads 5, tolerance reads 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39394402bc28b09b3092de441618057a99907d430566238ef33d9ccf3cc1bdb4"
+}

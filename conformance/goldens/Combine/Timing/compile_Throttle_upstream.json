@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/compile_Throttle_upstream",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6566772d6110e5f8ab51b3c9067546f9a685e556959545bd8ea8a81e48c6cf5d"
+}

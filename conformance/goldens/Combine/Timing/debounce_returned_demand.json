@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Timing/debounce_returned_demand",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": "max 0"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up subscription 0 request unlimited", "up handed over 0", "down requests unlimited", "down request returned", "-- subscribed: calls 0, stored 0, cancels 0, now 1000, now reads 0, tolerance reads 0", "up sends 1", "clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "up gets back max 0", "-- sent: calls 1, stored 1, cancels 0, now 1000, now reads 1, tolerance reads 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a9a907b04db2dd96d8033eccc162783cbcd80484ac023d251118c2229edb105"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "Combine/Timing/timeout_properties_no_options",
+  "records": [
+    {
+      "key": "upstream is the source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "scheduler is the clock",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": 50
+    },
+    {
+      "key": "options",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "customError is nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "now reads",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tolerance reads",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "scheduler calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47325e5c7d1f79a81cdf72b5728a0e014ffdf95e32bb480e807625b789b51a7a"
+}

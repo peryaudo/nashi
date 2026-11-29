@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/timeout_elements_keep_coming_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1030 interval 30 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "clock #1 schedule after 1030 interval 30 tolerance 7 options 3 at now 1000", "clock #0 cancelled at now 1000", "up subscription 0 request unlimited", "down request returned", "-- subscribed: calls 2, stored 1, cancels 1, now 1000, now reads 2, tolerance reads 2", "-- advanced to 1025", "up sends 1", "clock #1 cancelled at now 1025", "clock #2 schedule after 1055 interval 30 tolerance 7 options 3 at now 1025", "clock #3 schedule options 3 at now 1025", "up gets back max 0", "clock runs #3 due 1025 at now 1025", "down gets 1 at 1025", "down returns max 0", "clock ran #3", "-- advanced to 1050", "up sends 2", "clock #2 cancelled at now 1050", "clock #4 schedule after 1080 interval 30 tolerance 7 options 3 at now 1050", "clock #5 schedule options 3 at now 1050", "up gets back max 0", "clock runs #5 due 1050 at now 1050", "down gets 2 at 1050", "down returns max 0", "clock ran #5", "-- advanced to 1075", "up sends 3", "clock #4 cancelled at now 1075", "clock #6 schedule after 1105 interval 30 tolerance 7 options 3 at now 1075", "clock #7 schedule options 3 at now 1075", "up gets back max 0", "-- all sent: calls 8, stored 2, cancels 4, now 1075, now reads 5, tolerance reads 5", "clock runs #7 due 1075 at now 1075", "down gets 3 at 1075", "down returns max 0", "clock ran #7", "clock runs #6 due 1105 at now 1105", "clock #6 cancelled at now 1105", "up subscription 0 cancel", "down gets finished at 1105", "clock ran #6", "-- advanced to 2000", "-- end: calls 8, stored 0, cancels 5, now 2000, now reads 5, tolerance reads 5"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20ddedf20a41f082f6d88ab0f7d23eab6d588948e58fb0a3e90a97c9e83ee4c7"
+}

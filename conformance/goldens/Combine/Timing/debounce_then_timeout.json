@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/debounce_then_timeout",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1100 interval 100 tolerance 7 options 4 at now 1000", "down gets subscription at 1000", "up subscription 0 request unlimited", "up handed over 0", "down requests unlimited", "clock #1 schedule after 1100 interval 100 tolerance 7 options 4 at now 1000", "clock #0 cancelled at now 1000", "down request returned", "-- subscribed: calls 2, stored 1, cancels 1, now 1000, now reads 2, tolerance reads 2", "up sends 1", "clock #2 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "up gets back max 0", "clock runs #2 due 1050 at now 1050", "clock #2 cancelled at now 1050", "clock #1 cancelled at now 1050", "clock #3 schedule after 1150 interval 100 tolerance 7 options 4 at now 1050", "clock #4 schedule options 4 at now 1050", "clock ran #2", "clock runs #4 due 1050 at now 1050", "down gets 1 at 1050", "down returns max 0", "clock ran #4", "-- advanced to 1080", "up sends 2", "clock #5 schedule after 1130 interval 50 tolerance 7 options 3 at now 1080", "up gets back max 0", "clock runs #5 due 1130 at now 1130", "clock #5 cancelled at now 1130", "clock #3 cancelled at now 1130", "clock #6 schedule after 1230 interval 100 tolerance 7 options 4 at now 1130", "clock #7 schedule options 4 at now 1130", "clock ran #5", "clock runs #7 due 1130 at now 1130", "down gets 2 at 1130", "down returns max 0", "clock ran #7", "clock runs #6 due 1230 at now 1230", "clock #6 cancelled at now 1230", "up subscription 0 cancel", "down gets finished at 1230", "clock ran #6", "-- advanced to 3000", "-- end: calls 8, stored 0, cancels 6, now 3000, now reads 6, tolerance reads 6"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14e4551a843b22444cd6553099172cafdfaf612ab6a017a1f8d95099528edd58"
+}

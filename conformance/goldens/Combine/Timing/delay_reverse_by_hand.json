@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/delay_reverse_by_hand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- subscribed: calls 0, stored 0, cancels 0, now 1000, now reads 0, tolerance reads 0", "up sends 1", "clock #0 schedule after 1050 tolerance 5 options 3 at now 1000", "up gets back max 0", "up sends 2", "clock #1 schedule after 1050 tolerance 5 options 3 at now 1000", "up gets back max 0", "up sends 3", "clock #2 schedule after 1050 tolerance 5 options 3 at now 1000", "up gets back max 0", "-- sent: calls 3, stored 3, cancels 0, now 1000, now reads 3, tolerance reads 0", "clock runs #2 by hand at now 1000", "down gets 3 at 1000", "down returns max 0", "clock ran #2", "clock runs #1 by hand at now 1000", "down gets 2 at 1000", "down returns max 0", "clock ran #1", "clock runs #0 by hand at now 1000", "down gets 1 at 1000", "down returns max 0", "clock ran #0", "-- run in reverse: calls 3, stored 0, cancels 0, now 1000, now reads 3, tolerance reads 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9de6b7e7e083b64fca9fdd06d46564b0621c7d120d05c0f4e82c6752c5720d0c"
+}

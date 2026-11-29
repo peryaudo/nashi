@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Timing/measure_immediate_sequence",
+  "records": [
+    {
+      "key": "magnitudes",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": ["finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fd5079df8825e63c66475184730f3613a746df5f837bc619474768f59f84f16"
+}

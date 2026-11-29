@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Timing/throttle_immediate_latest_true_one_send",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["down gets subscription", "down requests unlimited", "down request returned"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["down gets subscription", "down requests unlimited", "down request returned", "subject sends 1", "down gets 1", "down returns max 0", "send 1 returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da4f6597ff59a7489d23c4bb48bc745d064e0ee4281f90cada66d2f5927f32a7"
+}

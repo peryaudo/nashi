@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/delay_action_twice",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- subscribed: calls 0, stored 0, cancels 0, now 1000, now reads 0, tolerance reads 0", "up sends 1", "clock #0 schedule after 1050 tolerance 5 options 3 at now 1000", "up gets back max 0", "clock runs #0 by hand at now 1000", "down gets 1 at 1000", "down returns max 0", "clock ran #0", "-- run once: calls 1, stored 0, cancels 0, now 1000, now reads 1, tolerance reads 0", "clock runs #0 by hand at now 1000", "down gets 1 at 1000", "down returns max 0", "clock ran #0", "-- run twice: calls 1, stored 0, cancels 0, now 1000, now reads 1, tolerance reads 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6faa3a00506e7e6274ebe285ff78ba6043ddcd98cdc14f23ab46dd922e6eddf8"
+}

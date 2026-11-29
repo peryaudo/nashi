@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Timing/throttle_immediate_latest_true_three_sends",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["down gets subscription", "down requests unlimited", "down request returned"]
+    },
+    {
+      "key": "after send 1",
+      "kind": "value",
+      "value": ["down gets subscription", "down requests unlimited", "down request returned", "subject sends 1", "down gets 1", "down returns max 0", "send 1 returned"]
+    },
+    {
+      "key": "after send 2",
+      "kind": "value",
+      "value": ["down gets subscription", "down requests unlimited", "down request returned", "subject sends 1", "down gets 1", "down returns max 0", "send 1 returned", "subject sends 2", "down gets 2", "down returns max 0", "send 2 returned"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["down gets subscription", "down requests unlimited", "down request returned", "subject sends 1", "down gets 1", "down returns max 0", "send 1 returned", "subject sends 2", "down gets 2", "down returns max 0", "send 2 returned", "subject sends 3", "down gets 3", "down returns max 0", "send 3 returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8290797725d2cfdb87bc2347b6055081b368fc92e770bbbbba5de44f3852e3a9"
+}

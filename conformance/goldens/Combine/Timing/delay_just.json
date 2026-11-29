@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/delay_just",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["down gets subscription at 1000", "-- subscribed: calls 0, stored 0, cancels 0, now 1000, now reads 0, tolerance reads 0", "down requests unlimited", "clock #0 schedule after 1050 tolerance 5 options 3 at now 1000", "clock #1 schedule after 1050 tolerance 5 options 3 at now 1000", "down request returned", "-- requested: calls 2, stored 2, cancels 0, now 1000, now reads 2, tolerance reads 0", "clock runs #0 due 1050 at now 1050", "down gets 1 at 1050", "down returns max 0", "clock ran #0", "clock runs #1 due 1050 at now 1050", "down gets finished at 1050", "clock ran #1", "-- advanced to 2000", "-- end: calls 2, stored 0, cancels 0, now 2000, now reads 2, tolerance reads 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a8bb53a1be57bf0235187958331269320a52fe7d81d757bbe85ec154909d771"
+}

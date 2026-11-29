@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/measure_optional_output",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- subscribed: calls 0, stored 0, cancels 0, now 1000, now reads 1, tolerance reads 0", "up sends nil", "down gets stride 0 at 1000", "down returns max 0", "up gets back max 0", "-- advanced to 1100", "up sends Optional(2)", "down gets stride 100 at 1100", "down returns max 0", "up gets back max 0", "-- advanced to 2000", "-- end: calls 0, stored 0, cancels 0, now 2000, now reads 3, tolerance reads 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7100f1ee5c775a4b133738e80483623d06186f7f595b7c0bac57027eca32956"
+}

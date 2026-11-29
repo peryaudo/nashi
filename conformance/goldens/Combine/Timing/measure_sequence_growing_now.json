@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/measure_sequence_growing_now",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["down gets subscription at 1010", "down requests unlimited", "down gets stride 10 at 1020", "down returns max 0", "down gets stride 10 at 1030", "down returns max 0", "down gets stride 10 at 1040", "down returns max 0", "down gets finished at 1040", "down request returned", "-- requested: calls 0, stored 0, cancels 0, now 1040, now reads 4, tolerance reads 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "365000bdaeb53d1fcd0662fc622d7df0cb67bff442413e3d10c313dadf4a46dd"
+}

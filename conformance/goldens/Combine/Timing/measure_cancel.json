@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Timing/measure_cancel",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- subscribed: calls 0, stored 0, cancels 0, now 1000, now reads 1, tolerance reads 0", "-- advanced to 1040", "up sends 1", "down gets stride 40 at 1040", "down returns max 0", "up gets back max 0", "down cancels", "up subscription 0 cancel", "down cancel returned", "-- cancelled: calls 0, stored 0, cancels 0, now 1040, now reads 2, tolerance reads 0"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- subscribed: calls 0, stored 0, cancels 0, now 1000, now reads 1, tolerance reads 0", "-- advanced to 1040", "up sends 1", "down gets stride 40 at 1040", "down returns max 0", "up gets back max 0", "down cancels", "up subscription 0 cancel", "down cancel returned", "-- cancelled: calls 0, stored 0, cancels 0, now 1040, now reads 2, tolerance reads 0", "-- advanced to 1080", "up sends 2", "up gets back max 0", "-- sent after cancel: calls 0, stored 0, cancels 0, now 1080, now reads 2, tolerance reads 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7239f75eba83ad641175f1e947827445eaa9159139932518b053d06943b85361"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Timing/throttle_properties_boundary",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": -10
+    },
+    {
+      "key": "latest of zero",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "now reads",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tolerance reads",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "scheduler calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68534276025bd1a7d71971561e28c118c68771cff73f09429ee1fc1a5ce3f6d0"
+}

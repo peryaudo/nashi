@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Timing/measure_init_same_as_operator",
+  "records": [
+    {
+      "key": "operator",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- advanced to 1010", "up sends 1", "down gets stride 10 at 1010", "down returns max 0", "up gets back max 0", "-- advanced to 2000", "up sends finished", "down gets finished at 2000", "up finish returned", "-- advanced to 3000", "-- end: calls 0, stored 0, cancels 0, now 3000, now reads 2, tolerance reads 0"]
+    },
+    {
+      "key": "initializer",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- advanced to 1010", "up sends 1", "down gets stride 10 at 1010", "down returns max 0", "up gets back max 0", "-- advanced to 2000", "up sends finished", "down gets finished at 2000", "up finish returned", "-- advanced to 3000", "-- end: calls 0, stored 0, cancels 0, now 3000, now reads 2, tolerance reads 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29e5f696f9d34ff48091189b5e0af9dbb05186acc9c33c0c17959e7a2df5be42"
+}

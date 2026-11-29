@@ -1,0 +1,20 @@
+{
+  "probe": "Combine/Timing/measure_map_collect",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["-- advanced to 1030", "-- advanced to 1100", "-- advanced to 2000", "sink gets [0, 300, 700] at 2000", "sink gets finished at 2000", "-- advanced to 3000", "-- end: calls 0, stored 0, cancels 0, now 3000, now reads 4, tolerance reads 0"]
+    },
+    {
+      "key": "collected",
+      "kind": "value",
+      "value": [
+        [0, 300, 700]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97998fd0817becc2b548934d9562ebcbfbe7a4bc7a13b4e858d230cac7e3ead3"
+}

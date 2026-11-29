@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Timing/measure_distance_calls",
+  "records": [
+    {
+      "key": "time calls",
+      "kind": "value",
+      "value": ["-- subscribed", "distance from 1000 to 1040", "-- first sent", "distance from 1040 to 1070", "-- second sent"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- advanced to 1040", "up sends 1", "down gets stride 40 at 1040", "down returns max 0", "up gets back max 0", "-- advanced to 1070", "up sends 2", "down gets stride 30 at 1070", "down returns max 0", "up gets back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "becabb42a0163002c102b4c06d399c01eadfed6311f3b087dedc4dcc48d5c70b"
+}

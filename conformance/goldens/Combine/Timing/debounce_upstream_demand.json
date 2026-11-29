@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/debounce_upstream_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up subscription 0 request unlimited", "up handed over 0", "-- handed over: calls 0, stored 0, cancels 0, now 1000, now reads 0, tolerance reads 0", "down requests max 1", "down request returned", "-- requested max 1: calls 0, stored 0, cancels 0, now 1000, now reads 0, tolerance reads 0", "down requests max 2", "down request returned", "-- requested max 2: calls 0, stored 0, cancels 0, now 1000, now reads 0, tolerance reads 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "478b8fc6601f13688148819c591c8c47667818949c15d392626e6799661be6f5"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/debounce_early_action_by_hand_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up subscription 0 request unlimited", "up handed over 0", "down requests unlimited", "down request returned", "-- subscribed: calls 0, stored 0, cancels 0, now 1000, now reads 0, tolerance reads 0", "up sends 101", "clock #0 schedule after 1050 interval 50 tolerance 7 options 9 at now 1000", "up gets back max 0", "-- sent: calls 1, stored 1, cancels 0, now 1000, now reads 1, tolerance reads 1", "clock runs #0 by hand at now 1000", "clock #0 cancelled at now 1000", "down gets 101 at 1000", "down returns max 0", "clock ran #0", "-- run early: calls 1, stored 0, cancels 1, now 1000, now reads 1, tolerance reads 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb2970971b867bb29500ec8a5ec7ac3eb4796a81d8a204428d5e1f6aaf1f6207"
+}

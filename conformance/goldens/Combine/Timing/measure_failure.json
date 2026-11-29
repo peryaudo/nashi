@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/measure_failure",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- subscribed: calls 0, stored 0, cancels 0, now 1000, now reads 1, tolerance reads 0", "up sends failure boom", "down gets failure boom at 1000", "up fail returned", "-- failed: calls 0, stored 0, cancels 0, now 1000, now reads 1, tolerance reads 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7ba4b8778255e6a9f92cd87453644ac63402bcace0ae0c81432d145fd5c091c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/debounce_tie_at_due_date",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up subscription 0 request unlimited", "up handed over 0", "down requests unlimited", "down request returned", "-- subscribed: calls 0, stored 0, cancels 0, now 1000, now reads 0, tolerance reads 0", "up sends 1", "clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "up gets back max 0", "up sends 2", "clock #1 schedule after 1100 interval 50 tolerance 7 options 3 at now 1050", "clock #0 cancelled at now 1050", "up gets back max 0", "-- second sent at the due date: calls 2, stored 1, cancels 1, now 1050, now reads 2, tolerance reads 2", "clock runs #1 due 1100 at now 1100", "clock #1 cancelled at now 1100", "down gets 2 at 1100", "down returns max 0", "clock ran #1", "-- advanced to 2000", "-- end: calls 2, stored 0, cancels 2, now 2000, now reads 2, tolerance reads 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67aa68c0af76ae12fb2ee6c2a3a2a8311048c0489c30747dfeba108fe1f143ed"
+}

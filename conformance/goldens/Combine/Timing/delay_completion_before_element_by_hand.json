@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/delay_completion_before_element_by_hand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- subscribed: calls 0, stored 0, cancels 0, now 1000, now reads 0, tolerance reads 0", "up sends 1", "clock #0 schedule after 1050 tolerance 5 options 3 at now 1000", "up gets back max 0", "up sends finished", "clock #1 schedule after 1050 tolerance 5 options 3 at now 1000", "up finish returned", "-- sent: calls 2, stored 2, cancels 0, now 1000, now reads 2, tolerance reads 0", "clock runs #1 by hand at now 1000", "down gets finished at 1000", "clock ran #1", "-- last action run: calls 2, stored 1, cancels 0, now 1000, now reads 2, tolerance reads 0", "clock runs #0 by hand at now 1000", "clock ran #0", "-- first action run: calls 2, stored 0, cancels 0, now 1000, now reads 2, tolerance reads 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29c0edbbc66e3bfa00e2733f9ccdfe10c93452819209e145e225d316d744a8b5"
+}

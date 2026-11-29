@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/delay_receive_subscriber_direct",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- advanced to 1010", "up sends 1", "clock #0 schedule after 1060 tolerance 5 options 3 at now 1010", "up gets back max 0", "clock runs #0 due 1060 at now 1060", "down gets 1 at 1060", "down returns max 0", "clock ran #0", "-- advanced to 2000", "up sends finished", "clock #1 schedule after 2050 tolerance 5 options 3 at now 2000", "up finish returned", "clock runs #1 due 2050 at now 2050", "down gets finished at 2050", "clock ran #1", "-- advanced to 3000", "-- end: calls 2, stored 0, cancels 0, now 3000, now reads 2, tolerance reads 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc2843bb2c79ce1dbcb30ef2e407b4c2464e545b8184387db8c1c67418a74d5c"
+}

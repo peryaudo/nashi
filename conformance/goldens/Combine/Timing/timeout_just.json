@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/timeout_just",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "-- subscribed: calls 1, stored 1, cancels 0, now 1000, now reads 1, tolerance reads 1", "down requests unlimited", "clock #1 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "clock #0 cancelled at now 1000", "clock #1 cancelled at now 1000", "clock #2 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "clock #3 schedule options 3 at now 1000", "clock #2 cancelled at now 1000", "clock #4 schedule options 3 at now 1000", "down request returned", "-- requested: calls 5, stored 2, cancels 3, now 1000, now reads 3, tolerance reads 3", "clock runs #3 due 1000 at now 1000", "down gets 1 at 1000", "down returns max 0", "clock ran #3", "clock runs #4 due 1000 at now 1000", "down gets finished at 1000", "clock ran #4", "-- advanced to 2000", "-- end: calls 5, stored 0, cancels 3, now 2000, now reads 3, tolerance reads 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ceac76b140c601b53b88cf2c2dc8987a83185404680aa88489c0ef24e5573cbf"
+}

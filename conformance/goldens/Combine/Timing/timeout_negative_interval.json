@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Timing/timeout_negative_interval",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 990 interval -10 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "clock #1 schedule after 990 interval -10 tolerance 7 options 3 at now 1000", "clock #0 cancelled at now 1000", "up subscription 0 request unlimited", "down request returned", "-- subscribed: calls 2, stored 1, cancels 1, now 1000, now reads 2, tolerance reads 2", "clock runs #1 due 990 at now 1000", "clock #1 cancelled at now 1000", "up subscription 0 cancel", "down gets finished at 1000", "clock ran #1", "-- advanced to 2000", "-- end: calls 2, stored 0, cancels 2, now 2000, now reads 2, tolerance reads 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dad737dc0ca3d21a976693ed4093b393c8e38acf52912d2a7cd1926de2497289"
+}

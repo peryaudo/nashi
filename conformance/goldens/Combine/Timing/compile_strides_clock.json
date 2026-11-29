@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Timing/compile_strides_clock",
+  "records": [
+    {
+      "key": "lengths",
+      "kind": "value",
+      "value": [1000, 1500, 500, 1, 1, 0]
+    },
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b36c3fabc787fe47a772ec7bc669f239e0ef5d51aff060fd6e439a4f7eaea235"
+}

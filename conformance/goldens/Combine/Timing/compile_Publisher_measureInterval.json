@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/compile_Publisher_measureInterval",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c264994f1e47fe78371969f278d5646d2c4ef6a50d75475f4d4e1bde93718a7"
+}

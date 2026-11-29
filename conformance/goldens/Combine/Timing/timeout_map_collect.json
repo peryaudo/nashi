@@ -1,0 +1,20 @@
+{
+  "probe": "Combine/Timing/timeout_map_collect",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "clock #1 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "clock #0 cancelled at now 1000", "clock #1 cancelled at now 1000", "clock #2 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "clock #3 schedule options 3 at now 1000", "clock runs #3 due 1000 at now 1000", "clock ran #3", "-- advanced to 1030", "clock #2 cancelled at now 1030", "clock #4 schedule after 1080 interval 50 tolerance 7 options 3 at now 1030", "clock #5 schedule options 3 at now 1030", "clock runs #5 due 1030 at now 1030", "clock ran #5", "clock runs #4 due 1080 at now 1080", "clock #4 cancelled at now 1080", "sink gets [10, 20] at 1080", "sink gets finished at 1080", "clock ran #4", "-- advanced to 1100", "-- advanced to 2000", "-- advanced to 3000", "-- end: calls 6, stored 0, cancels 4, now 3000, now reads 4, tolerance reads 4"]
+    },
+    {
+      "key": "collected",
+      "kind": "value",
+      "value": [
+        [10, 20]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9cac482d0ddf22736c4ddb76c618cc8642aacc20c7aeb5e584a8c559794679cd"
+}

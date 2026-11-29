@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/compile_strides_immediate",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd2c8398d191505a7d84f72deea768c6158f932de7be67608e65abda58f45964"
+}

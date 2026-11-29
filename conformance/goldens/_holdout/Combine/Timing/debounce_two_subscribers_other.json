@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Timing/debounce_two_subscribers_other",
+  "records": [
+    {
+      "key": "scheduler calls after two elements",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["a gets subscription at 1000", "a requests unlimited", "a request returned", "a gets 102 at 1095", "a returns max 0"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["b gets subscription at 1000", "b requests unlimited", "b request returned", "b gets 102 at 1095", "b returns max 0"]
+    },
+    {
+      "key": "scheduler calls at subscribing",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "scheduler calls",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "scheduler call lines, sorted",
+      "kind": "value",
+      "value": ["schedule after 1050 interval 50 tolerance 7 options 9", "schedule after 1050 interval 50 tolerance 7 options 9", "schedule after 1095 interval 50 tolerance 7 options 9", "schedule after 1095 interval 50 tolerance 7 options 9"]
+    },
+    {
+      "key": "cancels",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91aaf2981bbb89e3b2151e2ed31cf28f64545c7ea3e063e0f428fd12a46e3899"
+}

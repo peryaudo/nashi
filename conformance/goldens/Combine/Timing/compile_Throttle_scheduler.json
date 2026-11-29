@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/compile_Throttle_scheduler",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebe4059260072c83be74e078508818a6932ce2abff5e54340bdd8c55437328f1"
+}

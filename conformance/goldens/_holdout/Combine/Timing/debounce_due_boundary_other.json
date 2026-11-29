@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/debounce_due_boundary_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up subscription 0 request unlimited", "up handed over 0", "down requests unlimited", "down request returned", "-- subscribed: calls 0, stored 0, cancels 0, now 1000, now reads 0, tolerance reads 0", "up sends 1", "clock #0 schedule after 1030 interval 30 tolerance 7 options 3 at now 1000", "up gets back max 0", "-- advanced to 1029", "-- one before: calls 1, stored 1, cancels 0, now 1029, now reads 1, tolerance reads 1", "clock runs #0 due 1030 at now 1030", "clock #0 cancelled at now 1030", "down gets 1 at 1030", "down returns max 0", "clock ran #0", "-- advanced to 1030", "-- at due: calls 1, stored 0, cancels 1, now 1030, now reads 1, tolerance reads 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7804e99c97f97dc4973c08b89ae641e67a7c8d5e9eec8ab65aec64c10ca4998f"
+}

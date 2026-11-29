@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/debounce_stale_action_by_hand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up subscription 0 request unlimited", "up handed over 0", "down requests unlimited", "down request returned", "-- subscribed: calls 0, stored 0, cancels 0, now 1000, now reads 0, tolerance reads 0", "up sends 1", "clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "up gets back max 0", "-- advanced to 1020", "up sends 2", "clock #1 schedule after 1070 interval 50 tolerance 7 options 3 at now 1020", "clock #0 cancelled at now 1020", "up gets back max 0", "-- two sent: calls 2, stored 1, cancels 1, now 1020, now reads 2, tolerance reads 2", "clock runs #0 by hand at now 1020", "clock ran #0", "-- first action run: calls 2, stored 1, cancels 1, now 1020, now reads 2, tolerance reads 2", "clock runs #1 by hand at now 1020", "clock #1 cancelled at now 1020", "down gets 2 at 1020", "down returns max 0", "clock ran #1", "-- last action run: calls 2, stored 0, cancels 2, now 1020, now reads 2, tolerance reads 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c42ff8a7d47dd16f5c8d3e10ad8637d7fd2081b094d21d355bfbaba7de4a5c1a"
+}
