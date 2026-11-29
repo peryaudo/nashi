@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-// Unspecified in the documentation: a second downstream attached from inside the connectable's connect() (last step): the count of connect() where the call returned (memo item A16).
+// Bounds a case that ended the process (memo item A16, "Ended the process"): inside the connectable's connect(), called by the autoconnect publisher for its first downstream, a second downstream is attached to the connectable itself rather than to the autoconnect publisher.
 import Combine
 import ProbeKit
 
-func probe_Combine_Connectable_autoconnect_subscribe_inside_connect(_ r: Recorder) {
+func probe_Combine_Connectable_autoconnect_connectable_subscribe_inside_connect(_ r: Recorder) {
     enum Oops: Error, Equatable {
         case boom
         case bang
@@ -347,9 +347,9 @@ func probe_Combine_Connectable_autoconnect_subscribe_inside_connect(_ r: Recorde
     let down1 = Down<Int, Oops>(log1, "down1", names)
     let down2 = Down<Int, Oops>(log2, "down2", names)
     let a = conn.autoconnect()
-    conn.onConnect = {
-        log.add("attaching down2 inside connect")
-        a.subscribe(down2)
+    conn.onConnect = { [unowned conn] in
+        log.add("attaching down2 to conn inside connect")
+        conn.subscribe(down2)
     }
     r.record("before", conn.connects)
     a.subscribe(down1)
