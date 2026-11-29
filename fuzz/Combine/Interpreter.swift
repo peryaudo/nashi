@@ -1,0 +1,333 @@
+// SPDX-License-Identifier: Apache-2.0
+// The interpreter of the Combine fuzzer (PROMPT.md §7.7): a probe built on both sides. It reads a
+// batch of cases from the file the environment variable NASHI_PROBE_INPUT names, builds each
+// case's operator chain, plays its events, and records the log of what the subscriber received.
+// fuzz/Combine/README.md states the operations; fuzz/minimize/README.md the batch and the records.
+import Combine
+import Foundation
+import ProbeKit
+
+func probe_Combine_Fuzz_Interpreter(_ r: Recorder) {
+    let batch = CombineFuzzInterpreter.batch()
+    r.record("fuzz", ["format": 1, "module": "Combine", "cases": batch.cases.count])
+    for item in batch.cases {
+        // On standard error before the case runs: the last such line of a host that ended names
+        // the case that ended it.
+        FileHandle.standardError.write(Data("NashiFuzz: case \(item.id)\n".utf8))
+        r.record("case " + item.id, CombineFuzzInterpreter.run(item))
+    }
+}
+
+private struct CombineFuzzFailure: Error {
+    let code: Int
+}
+
+private struct CombineFuzzOp: Decodable {
+    var op: String
+    var name: String?
+    var kind: String?
+    var value: Int?
+    var k: Int?
+    var pred: String?
+    var code: Int?
+    var count: Int?
+    var values: [Int]?
+    var initial: Int?
+    var each: Int?
+    var side: Int?
+    var to: Int?
+    var prefetch: String?
+    var whenFull: String?
+}
+
+private struct CombineFuzzCase: Decodable {
+    var id: String
+    var ops: [CombineFuzzOp]
+}
+
+private struct CombineFuzzBatch: Decodable {
+    var fuzz: Int
+    var module: String
+    var cases: [CombineFuzzCase]
+}
+
+private final class CombineFuzzSubscriber: Subscriber {
+    typealias Input = Int
+    typealias Failure = CombineFuzzFailure
+
+    var log: [String] = []
+    var subscription: (any Subscription)?
+    let initial: Subscribers.Demand?
+    let each: Subscribers.Demand
+
+    init(initial: Subscribers.Demand?, each: Subscribers.Demand) {
+        self.initial = initial
+        self.each = each
+    }
+
+    func receive(subscription: any Subscription) {
+        log.append("subscription")
+        self.subscription = subscription
+        if let initial {
+            subscription.request(initial)
+        }
+    }
+
+    func receive(_ input: Int) -> Subscribers.Demand {
+        log.append("value \(input)")
+        return each
+    }
+
+    func receive(completion: Subscribers.Completion<CombineFuzzFailure>) {
+        switch completion {
+        case .finished: log.append("finished")
+        case .failure(let failure): log.append("failure \(failure.code)")
+        }
+    }
+}
+
+private enum CombineFuzzInterpreter {
+    typealias Stream = AnyPublisher<Int, CombineFuzzFailure>
+    typealias Side = PassthroughSubject<Int, CombineFuzzFailure>
+
+    /// An input the interpreter cannot run is a failure of the fuzzer, not a result of a case.
+    static func unusable(_ message: String) -> Never {
+        fatalError("NashiFuzz: unusable input: \(message)")
+    }
+
+    static func batch() -> CombineFuzzBatch {
+        guard let path = ProcessInfo.processInfo.environment["NASHI_PROBE_INPUT"] else {
+            unusable("NASHI_PROBE_INPUT is not set")
+        }
+        guard let data = FileManager.default.contents(atPath: path) else {
+            unusable("the file NASHI_PROBE_INPUT names cannot be read")
+        }
+        let batch: CombineFuzzBatch
+        do {
+            batch = try JSONDecoder().decode(CombineFuzzBatch.self, from: data)
+        } catch {
+            unusable("the batch cannot be decoded: \(error)")
+        }
+        guard batch.fuzz == 1, batch.module == "Combine" else {
+            unusable("the batch is not of format 1 for the module Combine")
+        }
+        return batch
+    }
+
+    /// A count that is absent asks for everything.
+    static func demand(_ count: Int?) -> Subscribers.Demand {
+        guard let count else { return .unlimited }
+        return .max(count)
+    }
+
+    static func predicate(_ op: CombineFuzzOp) -> (Int) -> Bool {
+        let k = op.k ?? 0
+        switch op.pred ?? "always" {
+        case "lt": return { $0 < k }
+        case "even": return { $0 & 1 == 0 }
+        case "always": return { _ in true }
+        case "never": return { _ in false }
+        default: unusable("the predicate \(op.pred ?? "")")
+        }
+    }
+
+    static func shifted(_ values: [Int], by amount: Int) -> Stream {
+        values.map { $0 &+ amount }.publisher.setFailureType(to: CombineFuzzFailure.self).eraseToAnyPublisher()
+    }
+
+    static func recovered(_ value: Int) -> Stream {
+        Just(value).setFailureType(to: CombineFuzzFailure.self).eraseToAnyPublisher()
+    }
+
+    static func sum(_ values: [Int]) -> Int {
+        var total = 0
+        for value in values {
+            total = total &+ value
+        }
+        return total
+    }
+
+    static func apply(_ op: CombineFuzzOp, to up: Stream, sides: inout [Int: Side]) -> Stream {
+        let k = op.k ?? 0
+        let test = predicate(op)
+        func side() -> Side {
+            let subject = Side()
+            let number = op.side ?? 1
+            if sides[number] == nil {
+                sides[number] = subject
+            }
+            return subject
+        }
+        switch op.name ?? "" {
+        case "map":
+            return up.map { $0 &+ k }.eraseToAnyPublisher()
+        case "scale":
+            return up.map { $0 &* k }.eraseToAnyPublisher()
+        case "filter":
+            return up.filter(test).eraseToAnyPublisher()
+        case "compactMap":
+            return up.compactMap { test($0) ? $0 : nil }.eraseToAnyPublisher()
+        case "tryMap":
+            let code = op.code ?? 0
+            return up.tryMap { value -> Int in
+                if test(value) {
+                    throw CombineFuzzFailure(code: code)
+                }
+                return value
+            }
+            .mapError { ($0 as? CombineFuzzFailure) ?? CombineFuzzFailure(code: -1) }
+            .eraseToAnyPublisher()
+        case "removeDuplicates":
+            return up.removeDuplicates().eraseToAnyPublisher()
+        case "dropFirst":
+            return up.dropFirst(op.count ?? 1).eraseToAnyPublisher()
+        case "dropWhile":
+            return up.drop(while: test).eraseToAnyPublisher()
+        case "prefix":
+            return up.prefix(op.count ?? 1).eraseToAnyPublisher()
+        case "prefixWhile":
+            return up.prefix(while: test).eraseToAnyPublisher()
+        case "first":
+            return up.first().eraseToAnyPublisher()
+        case "firstWhere":
+            return up.first(where: test).eraseToAnyPublisher()
+        case "last":
+            return up.last().eraseToAnyPublisher()
+        case "lastWhere":
+            return up.last(where: test).eraseToAnyPublisher()
+        case "outputAt":
+            return up.output(at: op.count ?? 0).eraseToAnyPublisher()
+        case "count":
+            return up.count().eraseToAnyPublisher()
+        case "min":
+            return up.min().eraseToAnyPublisher()
+        case "max":
+            return up.max().eraseToAnyPublisher()
+        case "reduce":
+            return up.reduce(k) { $0 &+ $1 }.eraseToAnyPublisher()
+        case "scan":
+            return up.scan(k) { $0 &+ $1 }.eraseToAnyPublisher()
+        case "replaceEmpty":
+            return up.replaceEmpty(with: k).eraseToAnyPublisher()
+        case "replaceError":
+            return up.replaceError(with: k).setFailureType(to: CombineFuzzFailure.self).eraseToAnyPublisher()
+        case "catch":
+            return up.catch { failure in recovered(failure.code &+ k) }.eraseToAnyPublisher()
+        case "append":
+            return up.append(op.values ?? []).eraseToAnyPublisher()
+        case "prepend":
+            return up.prepend(op.values ?? []).eraseToAnyPublisher()
+        case "collect":
+            if let count = op.count {
+                return up.collect(count).map { sum($0) }.eraseToAnyPublisher()
+            }
+            return up.collect().map { sum($0) }.eraseToAnyPublisher()
+        case "flatMap":
+            let values = op.values ?? []
+            return up.flatMap(maxPublishers: demand(op.count)) { value in shifted(values, by: value) }.eraseToAnyPublisher()
+        case "buffer":
+            return up.buffer(
+                size: op.count ?? 1,
+                prefetch: op.prefetch == "keepFull" ? .keepFull : .byRequest,
+                whenFull: op.whenFull == "dropOldest" ? .dropOldest : .dropNewest
+            ).eraseToAnyPublisher()
+        case "retry":
+            return up.retry(op.count ?? 0).eraseToAnyPublisher()
+        case "allSatisfy":
+            return up.allSatisfy(test).map { $0 ? 1 : 0 }.eraseToAnyPublisher()
+        case "contains":
+            return up.contains(k).map { $0 ? 1 : 0 }.eraseToAnyPublisher()
+        case "merge":
+            return up.merge(with: side()).eraseToAnyPublisher()
+        case "zip":
+            return up.zip(side()).map { $0.0 &+ $0.1 }.eraseToAnyPublisher()
+        case "combineLatest":
+            return up.combineLatest(side()).map { $0.0 &+ $0.1 }.eraseToAnyPublisher()
+        default:
+            unusable("the operator \(op.name ?? "")")
+        }
+    }
+
+    /// Plays one case and returns the log: a line `> <op>` before each event of the case, and
+    /// between them what the subscriber received.
+    static func run(_ item: CombineFuzzCase) -> [String] {
+        let source = item.ops.first { $0.op == "source" }
+        let demands = item.ops.first { $0.op == "demand" }
+        let passthrough = PassthroughSubject<Int, CombineFuzzFailure>()
+        let current = CurrentValueSubject<Int, CombineFuzzFailure>(source?.value ?? 0)
+        let isCurrent: Bool
+        switch source?.kind ?? "passthrough" {
+        case "passthrough": isCurrent = false
+        case "current": isCurrent = true
+        default: unusable("the source \(source?.kind ?? "")")
+        }
+        var stream: Stream = isCurrent ? current.eraseToAnyPublisher() : passthrough.eraseToAnyPublisher()
+        var sides: [Int: Side] = [:]
+        for op in item.ops where op.op == "operator" {
+            stream = apply(op, to: stream, sides: &sides)
+        }
+
+        // An initial demand of 0 requests nothing; an absent one requests everything.
+        let initial: Subscribers.Demand?
+        if let demands, let count = demands.initial {
+            initial = count == 0 ? nil : .max(count)
+        } else {
+            initial = .unlimited
+        }
+        let subscriber = CombineFuzzSubscriber(initial: initial, each: .max(demands?.each ?? 0))
+        var attached = false
+        func attach() {
+            if !attached {
+                attached = true
+                stream.subscribe(subscriber)
+            }
+        }
+        // Without a `subscribe` among the events the subscriber is attached before the first.
+        if !item.ops.contains(where: { $0.op == "subscribe" }) {
+            attach()
+        }
+        for op in item.ops {
+            switch op.op {
+            case "source", "demand", "operator":
+                continue
+            case "subscribe", "send", "finish", "fail", "request", "cancel":
+                subscriber.log.append("> " + op.op)
+            default:
+                unusable("the operation \(op.op)")
+            }
+            let target = op.to ?? 0
+            let side = sides[target]
+            if target != 0 && side == nil {
+                continue  // an event for a side that no operator of the chain has
+            }
+            switch op.op {
+            case "subscribe":
+                attach()
+            case "send":
+                let value = op.value ?? 0
+                if let side {
+                    side.send(value)
+                } else if isCurrent {
+                    current.send(value)
+                } else {
+                    passthrough.send(value)
+                }
+            case "finish", "fail":
+                let completion: Subscribers.Completion<CombineFuzzFailure> =
+                    op.op == "finish" ? .finished : .failure(CombineFuzzFailure(code: op.code ?? 0))
+                if let side {
+                    side.send(completion: completion)
+                } else if isCurrent {
+                    current.send(completion: completion)
+                } else {
+                    passthrough.send(completion: completion)
+                }
+            case "request":
+                subscriber.subscription?.request(demand(op.count))
+            default:
+                subscriber.subscription?.cancel()
+            }
+        }
+        return subscriber.log
+    }
+}

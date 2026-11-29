@@ -27,13 +27,13 @@ unit of work as the code. The result document, the place of a golden, and the li
 | `Sources/Core/` | the host without UIKit: plan, journal, watchdog, running a probe; the target `OracleHostCore` of `Package.swift`, tested on Linux by `Tests/` |
 | `Sources/App/main.swift` | the UIKit entry point, compiled only on the Mac |
 | `Tests/` | XCTest cases for `Sources/Core` (`HostPlanTests`, `HostRunTests`), run by `make test` |
-| `pytests/` | tests of `oracle/run.sh` against stand-ins for Xcode's tools (`test_run.py`), and of the daemon's run job (`test_daemon.py`, contract in `oracle/README.md`), both run by `make lint` through `test_run.py` |
+| `pytests/` | tests of `oracle/run.sh` against stand-ins for Xcode's tools (`test_run.py`), of the daemon's run job (`test_daemon.py`, contract in `oracle/README.md`), and of `--input` and the daemon's fuzz batches (`test_fuzz.py`, which `test_daemon.py` loads with its own), all run by `make lint` through `test_run.py` |
 
 ## Command line
 
 ```
 oracle/run.sh [--root <dir>] [--out <dir>] [--work <dir>] [--timeout <seconds>]
-              [--ids-file <file>] [<probe-id>...]
+              [--ids-file <file>] [--input <file>] [<probe-id>...]
 ```
 
 - `--root`: the tree to read: `oracle/ORACLE_ENV.json`, `tools/gen-registry`, `api-docs/`,
@@ -50,6 +50,8 @@ oracle/run.sh [--root <dir>] [--out <dir>] [--work <dir>] [--timeout <seconds>]
 - The probes to run are the ids on the command line and the ids in `--ids-file`, one per line.
   An id that is not `<Module>/<Area>/<name>`, an id given twice, an id that no probe of the tree
   has, and no id at all are refused before anything runs.
+- `--input`: a batch of cases that the one probe asked for reads at run time ("Input"). With
+  more or fewer probes than one, or a file that is not such a batch, nothing runs (status 2).
 - There is no other option: `--help` and `-h` are refused like any option the run does not have,
   and the refusal carries the usage line.
 
@@ -88,6 +90,35 @@ of the refusal; otherwise the report is on standard output only and nothing is t
 6. A probe whose three documents are the same bytes gets that document as its golden. A probe
    whose documents differ gets no golden and a line in `quarantine.txt`.
 7. Removes the plan and the output of the last launch from the app's data container.
+
+## Input
+
+The interpreter of a differential fuzzer (PROMPT.md §7.7) is a probe that reads its cases at run
+time, so that no case needs a build. `--input <file>` names them: a JSON object with a list
+`cases` of objects that each have an `id` of 1 to 80 letters, digits, `_`, `.`, and `-`, no id
+twice; `fuzz/minimize/README.md` ("Batch") states the rest, which the run passes on unread.
+
+- Before every launch the run writes the batch, less the cases that have ended the host, to
+  `Documents/oracle/input.json` in the app's data container and launches the app with the
+  environment variable `NASHI_PROBE_INPUT` set to that file's path. A launch of a run without
+  `--input` has neither: what is there under that name is removed first.
+- The probe prints `NashiFuzz: case <id>` before it runs a case. When the host ends in the probe
+  (`crash`, `timeout`), the id on the last such line of the probe's log names the case that ended
+  it: the case is kept with that status and the log, and the host is launched again with the
+  input less that case, in this run and the later ones, so that a case which ends the host takes
+  no other case with it.
+- The three documents are compared as for any probe, so they must be of the same cases: when a
+  case first ends the host in a later run than the first, the three runs begin again without it.
+- A host that ends in the probe outside every case (no such line, or an id that is no case of the
+  launch) is the probe's own `crash` or `timeout`. So is the one after 100 cases have ended the
+  host, or after more than 5 of them did so by running past `--timeout`: a batch like that is
+  not isolated case by case, and the `detail` says so.
+- The entry of the probe in the report has `cases`, an object that gives each case that ended the
+  host its `status` (`crash` or `timeout`) and `detail`; it is there exactly when the runs were
+  completed with `--input`, empty when no case ended the host.
+- The golden is written as for any probe, below `--out`. Whoever asks with `--input` decides what
+  becomes of it: the oracle daemon gives a fuzz batch an `--out` of its own and writes nothing
+  into a worktree (`oracle/README.md`, "Fuzz batches").
 
 ## Holdout probes
 
@@ -152,7 +183,8 @@ written through), the report on standard output says so in `error` and the statu
 
 `error` is the message of a run that stopped (statuses 2, 3, 4), otherwise `null`. `probes` is
 sorted by id and is empty when the run stopped before the probes were read. `golden` is there only
-for the status `golden` and is relative to `--out`; `screenshots` are relative to `--work`.
+for the status `golden` and is relative to `--out`; `screenshots` are relative to `--work`. An
+entry has `cases` only in a run with `--input` ("Input").
 
 When the run names the holdout, that report is also `<work>/conformance/holdout/report.json`
 (with the traceback at the end of `error` when the run failed in a way nobody foresaw), and
@@ -216,8 +248,10 @@ What an earlier run left (RULEBOOK R57):
   is not a directory (a link, a file, a FIFO) ends the run with status 4 and is neither removed
   nor written through; the others are cleared all the same. A report is written to
   `report.json.tmp` and renamed, and that file is removed when the report cannot be written.
-- In the app's data container: `Documents/oracle/out` is removed before every launch, and the plan
-  and the output of the last launch when the run ends; anything else there stays.
+- In the app's data container: `Documents/oracle/out` and `Documents/oracle/input.json` are
+  removed before every launch, and the plan, the input, and the output of the last launch when
+  the run ends; anything else there stays. An `input.json` that is not a regular file ends the
+  run with status 4 and is neither removed nor written through.
 - A golden is replaced only by the golden of a run whose three runs agreed. When a run gives a
   probe no golden (`quarantined`, `build_error`, `crash`, `timeout`) and a golden of an earlier run
   is in `--out`, the golden stays as it is, no quarantine line is appended, and the probe is
@@ -296,7 +330,8 @@ this form.
   digest, for every probe journaled as `done`.
 - `Documents/oracle/out/shots/<id>/<key>.png`: the probe's screenshots.
 
-`run.py` removes `Documents/oracle/plan.json` and `Documents/oracle/out` when the run ends.
+`run.py` removes `Documents/oracle/plan.json`, `Documents/oracle/input.json`, and
+`Documents/oracle/out` when the run ends.
 
 ## What has not been observed
 

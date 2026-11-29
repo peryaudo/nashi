@@ -15,7 +15,10 @@ every role may read only says where it is (PROMPT.md §7.4).
 Job kinds:
   ping  check that the Mac answers
   env   report the Xcode version and the installed simulator runtimes and device types
-  run   run probes of the requesting worktree with oracle/run.sh
+  run   run probes of the requesting worktree with oracle/run.sh; or, when the one id of the job
+        is a batch file fuzz/<Module>/batches/<name>.json of that worktree, run the batch through
+        fuzz/<Module>/Interpreter.swift (PROMPT.md §7.7). A fuzz batch writes nothing into the
+        worktree: its document is in the result.
 
 oracle/README.md states the job, the result, the cache, and what is done on the Mac.
 
@@ -68,6 +71,18 @@ SYNCED = ("oracle/ORACLE_ENV.json", "oracle/run.sh", "oracle/OracleHost/run.py",
           "tools/gen-registry", "api-docs", "conformance/ProbeKit/Sources", "conformance/probes",
           "conformance/holdout", "conformance/fonts")
 IDS_FILE = "oracle/job-ids.txt"
+# A fuzz batch (PROMPT.md §7.7; oracle/README.md, "Fuzz batches"). The interpreter is sent as the
+# one probe of the tree, and the batch beside the list of ids.
+FUZZ_BATCH = re.compile(r"fuzz/([A-Za-z][A-Za-z0-9_]*)/batches/([A-Za-z0-9_-]{1,80})\.json\Z")
+FUZZ_SYNCED = tuple(relative for relative in SYNCED if relative not in ("conformance/probes", "conformance/holdout"))
+FUZZ_INPUT = "oracle/fuzz-input.json"
+FUZZ_AREA, FUZZ_PROBE = "Fuzz", "Interpreter"
+FUZZ_CASE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,79}\Z")
+FUZZ_TIMEOUT = 120
+FUZZ_BUDGET = 3 * 3600
+FUZZ_ENDED = ("crash", "timeout")
+FUZZ_VERSION = 1
+CACHE_FUZZ = os.path.join(ROOT, "oracle", "cache", "fuzz")
 MAX_SHOT = 64 * 1024 * 1024
 SHOT_KEY = r"[A-Za-z0-9_-][A-Za-z0-9._-]*"
 BUSY_STATUS = 75
@@ -77,6 +92,7 @@ REMOTE_BUSY = ("pid=$(cat run.pid 2>/dev/null); case \"$pid\" in ''|*[!0-9]*) pi
                "if [ -n \"$pid\" ] && ps -p \"$pid\" -o command= 2>/dev/null | grep -q 'OracleHost/run\\.py'; then exit %d; fi" % BUSY_STATUS)
 REMOTE_SEND = "rm -rf ./tree ./out ./work/shots && mkdir -p tree out work/shots && tar -xf - -C tree"
 REMOTE_RUN = "echo $$ > run.pid && exec tree/oracle/run.sh --root tree --out out --work work --ids-file tree/" + IDS_FILE
+REMOTE_RUN_FUZZ = REMOTE_RUN + " --input tree/%s --timeout %d" % (FUZZ_INPUT, FUZZ_TIMEOUT)
 REMOTE_FETCH = "tar -cf - out work/shots && rm -rf ./out ./work/shots ./run.pid"
 
 
@@ -211,7 +227,7 @@ def worktrees():
 
 
 def request(run, job):
-    ids, worktree = job.get("probes"), job.get("worktree")
+    ids = job.get("probes")
     if not isinstance(ids, list) or not ids:
         raise Refused(EXIT_UNUSABLE, "the job names no probe")
     for identifier in ids:
@@ -220,14 +236,19 @@ def request(run, job):
     twice = sorted({identifier for identifier in ids if ids.count(identifier) > 1})
     if twice:
         raise Refused(EXIT_UNUSABLE, "the probe %s was asked for twice" % twice[0])
+    return sorted(ids), asking_worktree(job)
+
+
+def asking_worktree(job):
+    worktree = job.get("worktree")
     if not isinstance(worktree, str) or not os.path.isabs(worktree):
         raise Refused(EXIT_UNUSABLE, "the job does not name the worktree that asks")
     if os.path.realpath(worktree) not in worktrees():
         raise Refused(EXIT_UNUSABLE, "%s is not a worktree of this repository" % worktree)
-    return sorted(ids), os.path.realpath(worktree)
+    return os.path.realpath(worktree)
 
 
-def snapshot(run, worktree, archive_path):
+def snapshot(run, worktree, archive_path, synced=SYNCED):
     """Writes the files the Mac needs into one archive and returns the SHA-256 of each, so that
     what is hashed is what is sent. Only directories and regular files are taken."""
     digests = {}
@@ -258,7 +279,7 @@ def snapshot(run, worktree, archive_path):
             add(archive, relative, data, 0o755 if info.st_mode & 0o100 else 0o644)
             digests[relative] = run.sha256(data)
 
-        for relative in SYNCED:
+        for relative in synced:
             parts = relative.split("/")
             for depth in range(1, len(parts)):
                 parent = os.path.join(worktree, *parts[:depth])
@@ -400,7 +421,7 @@ def upload(body, key, scratch):
         raise ValueError("tools/r2 put did not store %s (status %s): %s" % (key, status, output))
 
 
-def on_mac(run, probes, archive_path, scratch):
+def on_mac(run, probes, archive_path, scratch, script=None, budget=None):
     """Sends the tree, runs oracle/run.sh for the probes, and brings back what it wrote; the Mac
     keeps neither goldens nor screenshots. Returns the report and the archive brought back."""
     status, _, err = remote_raw(REMOTE_BUSY, timeout=60)
@@ -415,7 +436,7 @@ def on_mac(run, probes, archive_path, scratch):
         status, _, err = remote_raw(REMOTE_SEND, timeout=900, stdin=f)
     if status != 0:
         raise Refused(EXIT_FAILED, "the tree could not be put on the Mac (status %d): %s" % (status, err[-500:]))
-    status, out, err = remote_raw(REMOTE_RUN, timeout=1800 + 60 * len(probes), timeout_fails=True)
+    status, out, err = remote_raw(script or REMOTE_RUN, timeout=budget or 1800 + 60 * len(probes), timeout_fails=True)
     try:
         report = run.strict_json(out, "the report of the run")
         if not isinstance(report, dict) or report.get("report") != run.REPORT_VERSION or report.get("exit") != status \
@@ -539,6 +560,159 @@ def run_probes(run, job, scratch, seen):
             "oracle_env_sha256": environment, "probes": [probe.entry() for probe in probes]}
 
 
+# ---- A fuzz batch ----
+
+def is_fuzz(job):
+    """Whether the job names a file below fuzz/: no probe id holds a dot, so none is taken for one."""
+    ids = job.get("probes")
+    return isinstance(ids, list) and any(isinstance(identifier, str) and identifier.startswith("fuzz/") and identifier.endswith(".json")
+                                         for identifier in ids)
+
+
+def worktree_file(run, worktree, relative, what):
+    """The bytes of a regular file of the worktree, reached through real directories only."""
+    parts = relative.split("/")
+    for depth in range(1, len(parts)):
+        parent = os.path.join(worktree, *parts[:depth])
+        if os.path.islink(parent) or not os.path.isdir(parent):
+            raise Refused(EXIT_UNUSABLE, "%s is not a directory of the worktree, so %s cannot be read" % ("/".join(parts[:depth]), what))
+    try:
+        return run.read_regular(os.path.join(worktree, relative), what)
+    except ValueError as error:
+        raise Refused(EXIT_UNUSABLE, str(error).replace(os.path.join(worktree, relative), relative))
+
+
+def fuzz_batch(run, data, module):
+    """The ids of the cases of a batch (fuzz/minimize/README.md, "Batch")."""
+    try:
+        batch = run.strict_json(data, "the batch")
+    except ValueError as error:
+        raise Refused(EXIT_UNUSABLE, str(error))
+    cases = batch.get("cases") if isinstance(batch, dict) else None
+    if type(batch.get("fuzz") if isinstance(batch, dict) else None) is not int or batch["fuzz"] != 1 or batch.get("module") != module \
+            or not isinstance(cases, list):
+        raise Refused(EXIT_UNUSABLE, "the batch is not {\"fuzz\": 1, \"module\": \"%s\", \"cases\": [...]}" % module)
+    ids = []
+    for case in cases:
+        if not isinstance(case, dict) or not isinstance(case.get("id"), str) or not FUZZ_CASE.match(case["id"]) or not isinstance(case.get("ops"), list):
+            raise Refused(EXIT_UNUSABLE, "the batch has a case without an id of at most 80 letters, digits, `_`, `.`, and `-`, or without a list `ops`")
+        if case["id"] in ids:
+            raise Refused(EXIT_UNUSABLE, "the batch has the case %s twice" % case["id"])
+        ids.append(case["id"])
+    return ids
+
+
+def fuzz_cache_path(module, source, given, environment):
+    key = json.dumps([FUZZ_VERSION, "fuzz", module, source, given, environment])
+    return os.path.join(CACHE_FUZZ, hashlib.sha256(key.encode()).hexdigest() + ".json")
+
+
+def fuzz_check(run, probe, ids, status, detail, document, ended):
+    """Holds an outcome of a batch, new or cached, to the batch: the document is the probe's and
+    has the header and one record for each case that did not end the host."""
+    if status not in run.STATUSES or status == "error" or not isinstance(detail, str):
+        raise ValueError("the outcome of the batch is not one the run documents")
+    if not isinstance(ended, dict) or any(identifier not in ids or not isinstance(how, dict) or how.get("status") not in FUZZ_ENDED
+                                           or not isinstance(how.get("detail"), str) or set(how) != {"status", "detail"}
+                                           for identifier, how in ended.items()):
+        raise ValueError("the outcome of the batch names cases that ended the host and are not cases of the batch, or does not say how they ended it")
+    if status != "golden":
+        if document is not None:
+            raise ValueError("the outcome of the batch has a document without the status golden")
+        return
+    if not isinstance(document, bytes):
+        raise ValueError("the outcome of the batch has no document")
+    run.check_document(document, probe)
+    keys = [record.get("key") if isinstance(record, dict) else None for record in run.strict_json(document, "the document")["records"]]
+    if keys != ["fuzz"] + ["case " + identifier for identifier in ids if identifier not in ended]:
+        raise ValueError("the document of the batch does not hold the header and then one record for each case that did not end the host")
+
+
+def run_fuzz(run, job, scratch):
+    ids = job["probes"]
+    found = FUZZ_BATCH.match(ids[0]) if len(ids) == 1 and isinstance(ids[0], str) else None
+    if found is None:
+        raise Refused(EXIT_UNUSABLE, "a fuzz batch is asked for alone, as fuzz/<Module>/batches/<name>.json with a name of letters, digits, `_`, and `-`")
+    relative, module = ids[0], found.group(1)
+    worktree = asking_worktree(job)
+    given = worktree_file(run, worktree, relative, "the batch")
+    cases = fuzz_batch(run, given, module)
+    source = worktree_file(run, worktree, "fuzz/%s/%s.swift" % (module, FUZZ_PROBE), "the interpreter of the module's fuzzer")
+    os.makedirs(scratch)
+    archive_path = os.path.join(scratch, "tree.tar")
+    digests = snapshot(run, worktree, archive_path, FUZZ_SYNCED)
+    environment = digests["oracle/ORACLE_ENV.json"]
+    probe = Probe("%s/%s/%s" % (module, FUZZ_AREA, FUZZ_PROBE), False, run.sha256(source))
+    fuzz = {"batch": relative, "module": module, "input_sha256": run.sha256(given), "source_sha256": probe.digest, "cached": False,
+            "status": None, "detail": "", "document": None, "cases": {}}
+
+    def result(status, error=None):
+        return {"ok": status == EXIT_GOLDENS, "exit": status, "error": error, "oracle_env_sha256": environment, "probes": [], "fuzz": fuzz}
+
+    def settle(status, detail, document, ended):
+        fuzz_check(run, probe, cases, status, detail, document, ended)
+        fuzz.update(status=status, detail=detail, cases=ended, document=None if document is None else document.decode("utf-8"))
+
+    cache = fuzz_cache_path(module, probe.digest, fuzz["input_sha256"], environment)
+    if os.path.lexists(cache):
+        fuzz["cached"] = True
+        try:
+            entry = run.strict_json(run.read_regular(cache, "the cache entry"), "the cache entry")
+            expected = {"fuzz-batch": FUZZ_VERSION, "module": module, "source_sha256": probe.digest, "input_sha256": fuzz["input_sha256"], "oracle_env_sha256": environment}
+            if not isinstance(entry, dict) or any(key not in entry or entry[key] != value or type(entry[key]) is not type(value) for key, value in expected.items()):
+                raise ValueError("the cache entry is of another batch, interpreter, environment, or version")
+            if not (entry.get("document") is None or isinstance(entry["document"], str)):
+                raise ValueError("the cache entry has a document that is no text")
+            settle(entry.get("status"), entry.get("detail"), None if entry.get("document") is None else entry["document"].encode("utf-8"), entry.get("cases"))
+        except ValueError as error:
+            fuzz.update(status="error", detail="%s; remove oracle/cache/%s to run the batch again"
+                        % (str(error).replace(cache, "the entry"), os.path.relpath(cache, os.path.join(ROOT, "oracle", "cache"))))
+            return result(EXIT_FAILED)
+        return result(EXIT_GOLDENS if fuzz["status"] == "golden" else EXIT_NO_GOLDEN)
+
+    # The Mac gets the interpreter as the one probe of the tree, and no probe of either set.
+    with tarfile.open(archive_path, "a") as archive:
+        for directory in ("conformance/probes", "conformance/holdout", "conformance/probes/%s" % module, "conformance/probes/%s/%s" % (module, FUZZ_AREA)):
+            info = tarfile.TarInfo(directory)
+            info.type, info.mode = tarfile.DIRTYPE, 0o755
+            archive.addfile(info)
+        add(archive, "conformance/probes/%s.swift" % probe.id, source)
+        add(archive, FUZZ_INPUT, given)
+    report, fetched = on_mac(run, [probe], archive_path, scratch, REMOTE_RUN_FUZZ, FUZZ_BUDGET)
+    if report.get("oracle_env_sha256") not in (None, environment):
+        raise Refused(EXIT_FAILED, "the run read another ORACLE_ENV.json than the one sent")
+    entries = [entry for entry in report["probes"] if isinstance(entry, dict) and entry.get("id") == probe.id]
+    if len(entries) != 1:
+        if report["error"] is not None:
+            return result(report["exit"], report["error"])
+        raise Refused(EXIT_FAILED, "the report of the run does not have the interpreter once")
+    entry = entries[0]
+    try:
+        if entry.get("source_sha256") != probe.digest or entry.get("holdout") is not False:
+            raise ValueError("the run was of another source than the interpreter sent")
+        if entry.get("status") == "error":
+            raise ValueError(entry.get("detail") or "the run reported an error")
+        document = None
+        if entry.get("status") == "golden":
+            with tarfile.open(fetched, "r:") as archive:
+                members = {os.path.normpath(info.name): info for info in archive}
+                document = member(archive, members, "out/" + probe.golden_path(), run.MAX_FILE, "the document of the batch")
+        settle(entry.get("status"), entry.get("detail"), document, entry.get("cases", {}))
+    except tarfile.TarError as error:
+        raise Refused(EXIT_FAILED, "what the Mac sent back is not an archive (%s)" % type(error).__name__)
+    except ValueError as error:
+        fuzz.update(status="error", detail=str(error), document=None, cases={})
+        return result(report["exit"] if report["error"] is not None else EXIT_FAILED, report["error"])
+    os.makedirs(CACHE_FUZZ, exist_ok=True)
+    temporary = "%s.%d.tmp" % (cache, os.getpid())
+    with open(temporary, "w", encoding="utf-8") as f:
+        json.dump({"fuzz-batch": FUZZ_VERSION, "module": module, "source_sha256": probe.digest, "input_sha256": fuzz["input_sha256"],
+                   "oracle_env_sha256": environment, "status": fuzz["status"], "detail": fuzz["detail"], "document": fuzz["document"],
+                   "cases": fuzz["cases"]}, f, indent=1, sort_keys=True)
+    os.replace(temporary, cache)
+    return result(EXIT_GOLDENS if fuzz["status"] == "golden" else EXIT_NO_GOLDEN)
+
+
 def held_back(job, result):
     """Writes the result of a job that names a holdout probe where the hooks keep implementers
     from reading, and returns what every role may read of it (PROMPT.md §7.4): the probes' ids
@@ -566,7 +740,7 @@ def job_run(job):
     try:
         shutil.rmtree(scratch, ignore_errors=True)
         os.makedirs(os.path.dirname(scratch), exist_ok=True)
-        result = run_probes(run_module(), job, scratch, seen)
+        result = run_fuzz(run_module(), job, scratch) if is_fuzz(job) else run_probes(run_module(), job, scratch, seen)
     except Refused as refused:
         result = {"ok": False, "exit": refused.status, "error": str(refused), "oracle_env_sha256": None, "probes": []}
     except Unreachable:
