@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Debugging/print_empty",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["P: receive subscription: (Empty)", "P: request unlimited", "P: receive finished", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["sink.finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16c89465d1aa467b1dee468762e3a40d5392f4b20e58073715a736294df2ef27"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Debugging/print_properties_operator_other",
+  "records": [
+    {
+      "key": "prefix given",
+      "kind": "value",
+      "value": "Q"
+    },
+    {
+      "key": "stream given is the text stream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upstream given is the publisher",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "prefix by default",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "stream by default is nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upstream by default is the publisher",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pieces",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c42cf8aa23a5131f2742e2f410c4674d498b2a38e0f6bb33076149231d1207c7"
+}

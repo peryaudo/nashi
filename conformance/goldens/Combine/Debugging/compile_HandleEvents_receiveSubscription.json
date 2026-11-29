@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/compile_HandleEvents_receiveSubscription",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f931634f59f460384669b3302b4eb41ce2907df94925e809d7be936e5cc2fb7"
+}

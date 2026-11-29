@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/compile_HandleEvents_receiveOutput",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c669533253dcb391173b11bbaf352486e31185b084e54d31f94b8feea12bd128"
+}

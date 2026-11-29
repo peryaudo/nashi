@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Debugging/breakpoint_on_error_manual_cancel",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "down.subscription link", "down.request max(3)", "link.request max(3)", "up.send 7", "down.value 7", "up.got max(0)", "down.cancel", "link.cancel"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52611908bd79c591c6a227aebd32d34d52963e735d4389f90c893064c3db193d"
+}

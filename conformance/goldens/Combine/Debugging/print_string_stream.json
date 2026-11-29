@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Debugging/print_string_stream",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "down.subscription other", "down.request unlimited", "link.request unlimited", "up.send 7", "down.value 7", "up.got max(0)"]
+    },
+    {
+      "key": "stream of the publisher",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3155ba4cbbcfe53c447f7dbfe19050dc29558f0f1231e88ee817c4f4e8a3618"
+}

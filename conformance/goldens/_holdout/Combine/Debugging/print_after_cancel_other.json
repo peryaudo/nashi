@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Debugging/print_after_cancel_other",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["Q: receive subscription: (LINK)", "Q: receive cancel", "Q: receive cancel", "Q: request max: (1)", "Q: receive value: (3)", "Q: receive finished", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "write", "write", "write", "down.subscription other", "down.cancel", "write", "write", "write", "link.cancel", "down.cancel", "write", "write", "write", "down.request max(1)", "write", "write", "write", "up.send 3", "write", "write", "write", "down.value 3", "up.got max(0)", "up.finished", "write", "write", "write", "down.finished"]
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0694682026e5a45d0ecf6e8778da5fc16e126e8cc4b1c59cd9f4b579df989967"
+}

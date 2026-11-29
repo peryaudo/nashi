@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Debugging/breakpoint_second_link",
+  "records": [
+    {
+      "key": "log before",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "check.subscription link", "down.subscription link"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "check.subscription link", "down.subscription link", "up.hand link2", "check.subscription link2", "down.subscription link2"]
+    },
+    {
+      "key": "second link cancels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "subscriptions the downstream received",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": ["subscription 2", "output 0", "completion 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1e65c5f494e5a6c2d442f8d59ff9bccbc0eb0148ed432d3a585a8b6c8660ee3"
+}

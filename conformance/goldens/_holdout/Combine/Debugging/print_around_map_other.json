@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/print_around_map_other",
+  "records": [
+    {
+      "key": "value lines",
+      "kind": "value",
+      "value": ["a: receive value: (3)", "b: receive value: (6)", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a36a823c4785225733caf0ceeb82d8cea746b4e8dc5f85deb1b724f8b5f95697"
+}

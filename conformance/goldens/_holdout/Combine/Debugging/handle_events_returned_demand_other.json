@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Debugging/handle_events_returned_demand_other",
+  "records": [
+    {
+      "key": "request closure calls before the element",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "request closure calls after the element",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "closure.subscription link", "down.subscription other", "down.request max(1)", "closure.request max(1)", "link.request max(1)", "up.send 3", "closure.output 3", "down.value 3", "closure.request max(4)", "up.got max(4)"]
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["max(1)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc0615ecdfcf45014312a18663ae3b511f6a61f1931150c62ee00c76a4e88926"
+}

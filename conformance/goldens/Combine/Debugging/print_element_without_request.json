@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Debugging/print_element_without_request",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["P: receive subscription: (LINK)", "P: receive value: (7)", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "write", "write", "write", "down.subscription other", "up.send 7", "write", "write", "write", "down.value 7", "up.got max(0)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "026a6dd9ccbc3625e18ecaaba2e71688f495a7f91405c0e3f5614af1f95fb76f"
+}

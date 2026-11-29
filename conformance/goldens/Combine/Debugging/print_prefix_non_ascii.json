@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Debugging/print_prefix_non_ascii",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["ü: receive subscription: (LINK)", "ü: request unlimited", "ü: receive value: (7)", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8bf9617840f16a556f36b9989265ff178457cdb525a494de8633e403e7ed2e1"
+}

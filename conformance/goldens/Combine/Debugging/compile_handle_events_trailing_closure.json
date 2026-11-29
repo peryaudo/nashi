@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Debugging/compile_handle_events_trailing_closure",
+  "records": [
+    {
+      "key": "receiveSubscription present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "receiveOutput present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receiveCompletion present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receiveCancel present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receiveRequest present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "received",
+      "kind": "value",
+      "value": [7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "377f6413a937b5d93b476ff59ddca3ff8d91666c27e1f8b69111c9e03f52282b"
+}

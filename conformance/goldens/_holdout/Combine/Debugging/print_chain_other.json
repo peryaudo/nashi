@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Debugging/print_chain_other",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["a: receive subscription: (LINK)", "b: receive subscription: (Print)", "b: request max: (1)", "a: request max: (1)", "a: receive value: (3)", "b: receive value: (3)", "a: receive finished", "b: receive finished", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "894129d63ee74df70b75ec61ed8e32e0c32a3d16cd2cd677bc65339316a70d6b"
+}

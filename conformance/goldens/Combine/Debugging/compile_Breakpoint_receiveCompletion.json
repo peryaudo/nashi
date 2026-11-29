@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/compile_Breakpoint_receiveCompletion",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f853c4416bdfedf40d91e44be96e9301cf931e24a4cafec38cbfb59aa6add4a5"
+}

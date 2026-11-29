@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Debugging/print_pieces",
+  "records": [
+    {
+      "key": "pieces after the subscription",
+      "kind": "value",
+      "value": ["", "P: receive subscription: (LINK)", "\n"]
+    },
+    {
+      "key": "pieces of the element",
+      "kind": "value",
+      "value": ["", "P: receive value: (7)", "\n"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01ec47e79a73663851b7e2d38508324023bbe865486512a4179e8a71d94c8c49"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/print_no_stream_prefix",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "down.subscription other", "down.request max(1)", "link.request max(1)", "up.send 7", "down.value 7", "up.got max(0)", "up.finished", "down.finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6982ad3e552f23ee84fc84e3c9bb15d1dae417a467868ddcf6f7668af8d92072"
+}

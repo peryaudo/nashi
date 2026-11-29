@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Debugging/handle_events_two_downstreams",
+  "records": [
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": ["subscription 2", "output 2", "completion 2", "cancel 0", "request 2"]
+    },
+    {
+      "key": "down1 log",
+      "kind": "value",
+      "value": ["down1.subscription other", "down1.request unlimited", "down1.value 7", "down1.finished"]
+    },
+    {
+      "key": "down2 log",
+      "kind": "value",
+      "value": ["down2.subscription other", "down2.request unlimited", "down2.value 8", "down2.finished"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.receive other", "up.hand link1", "closure.subscription link1", "closure.request unlimited", "link1.request unlimited", "up.hand link2", "closure.subscription link2", "closure.request unlimited", "link2.request unlimited", "up.send 7", "closure.output 7", "up.got max(0)", "up.send 8", "closure.output 8", "up.got max(0)", "up.finished", "closure.completion finished", "up.finished", "closure.completion finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e5eb0eda7d8c49245755b6799216b99673cbb1370f06d10ff74681f01dba6be"
+}

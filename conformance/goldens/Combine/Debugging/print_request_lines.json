@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Debugging/print_request_lines",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["P: receive subscription: (LINK)", "P: request unlimited", "P: request max: (1)", "P: request max: (3)", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["unlimited", "max(1)", "max(3)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c0ca991afd3cb4685082b053fb6d20d9f6263022b157345352cc8715b544ae8"
+}

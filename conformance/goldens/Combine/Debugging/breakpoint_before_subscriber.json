@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Debugging/breakpoint_before_subscriber",
+  "records": [
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": ["subscription 0", "output 0", "completion 0"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b90c61d550deecf439bb70786d8c41572b07e50daecd4b772cbffa7093ee1a6"
+}

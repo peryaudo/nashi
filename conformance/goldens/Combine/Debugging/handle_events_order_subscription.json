@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/handle_events_order_subscription",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "closure.subscription link", "down.subscription other"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69c98e83445b983965e16f477ed86efc573899ed90c4b01f9f587cbb9b65ac60"
+}

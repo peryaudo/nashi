@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Debugging/compile_conformance_Breakpoint_Publisher",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "compiles with a failure",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee5ed38c63c3bbd76fe3d95ae359ca4460cc4a317a69373af33e03beab72d369"
+}

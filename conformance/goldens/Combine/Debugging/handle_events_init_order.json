@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Debugging/handle_events_init_order",
+  "records": [
+    {
+      "key": "initializer log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "closure.subscription link", "down.subscription other", "down.request max(1)", "closure.request max(1)", "link.request max(1)", "up.send 7", "closure.output 7", "down.value 7", "up.got max(0)", "up.finished", "closure.completion finished", "down.finished"]
+    },
+    {
+      "key": "operator log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "closure.subscription link", "down.subscription other", "down.request max(1)", "closure.request max(1)", "link.request max(1)", "up.send 7", "closure.output 7", "down.value 7", "up.got max(0)", "up.finished", "closure.completion finished", "down.finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f508bbc11662b3386ae02173536b1e001321b3f8a264420935c7eaee0ff0e518"
+}

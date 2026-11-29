@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Debugging/breakpoint_two_downstreams_other",
+  "records": [
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": ["subscription 2", "output 2", "completion 0"]
+    },
+    {
+      "key": "down1 log",
+      "kind": "value",
+      "value": ["down1.subscription link1", "down1.request unlimited", "down1.value 3"]
+    },
+    {
+      "key": "down2 log",
+      "kind": "value",
+      "value": ["down2.subscription link2", "down2.request unlimited", "down2.value 4"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.receive other", "up.hand link1", "check.subscription link1", "link1.request unlimited", "up.hand link2", "check.subscription link2", "link2.request unlimited", "up.send 3", "check.output 3", "up.got max(0)", "up.send 4", "check.output 4", "up.got max(0)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "976d2a8324ec65afd00abe7f026d81ca4e13921d9096ac3a5d7b8dc2b2536e17"
+}

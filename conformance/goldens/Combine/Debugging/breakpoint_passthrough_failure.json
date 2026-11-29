@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/breakpoint_passthrough_failure",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["check.subscription other", "check.output 7", "sink.value 7", "check.output 8", "sink.value 8", "check.completion failure second", "sink.failure second"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d026420ed7e0c4d70e124377cd7453f097e9c04189c3aeba8b646aa549d53a61"
+}

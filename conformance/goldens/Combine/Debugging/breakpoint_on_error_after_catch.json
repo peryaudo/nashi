@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/breakpoint_on_error_after_catch",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["sink.value 7", "sink.finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8ef1ff8587f1a69b54a891f42f2c305a1a4aefccd9daf0be3f58ab2d3abdaac"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Debugging/print_passthrough_cancel",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["P: receive subscription: (PassthroughSubject)", "P: request unlimited", "P: receive value: (7)", "P: receive cancel", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["sink.value 7"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7118fb1cc4fcd8adf5862a4e3317219c1ea42e9de9adb6b618c4c83c86e39586"
+}

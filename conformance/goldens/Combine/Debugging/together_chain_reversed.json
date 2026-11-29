@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Debugging/together_chain_reversed",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "check.subscription link", "write", "write", "write", "closure.subscription other", "down.subscription other", "down.request max(1)", "closure.request max(1)", "write", "write", "write", "link.request max(1)", "up.send 7", "check.output 7", "write", "write", "write", "closure.output 7", "down.value 7", "up.got max(0)", "up.finished", "check.completion finished", "write", "write", "write", "closure.completion finished", "down.finished"]
+    },
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["P: receive subscription: (LINK)", "P: request max: (1)", "P: receive value: (7)", "P: receive finished", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d96412c97b7b879672d43823394033a2991ac0bc835faca04cbf0ffd14f5024c"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Debugging/handle_events_after_cancel",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "closure.subscription link", "down.subscription other", "down.request unlimited", "closure.request unlimited", "link.request unlimited", "down.cancel", "closure.cancel", "link.cancel", "up.send 7", "down.value 7", "up.got max(0)", "up.finished", "down.finished"]
+    },
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": ["subscription 1", "output 0", "completion 0", "cancel 1", "request 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28a570b9c8aae1dd8e47d43983f36bb1b5346a06f7ebff3aa99d4af156d643af"
+}

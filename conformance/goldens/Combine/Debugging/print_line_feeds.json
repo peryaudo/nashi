@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Debugging/print_line_feeds",
+  "records": [
+    {
+      "key": "ends with a line feed after the subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ends with a line feed after the request",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ends with a line feed after the element",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["P: receive subscription: (LINK)", "P: request max: (1)", "P: receive value: (7)", "P: receive finished", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf896d54be1c1d7f3b32b3862754ef055ae1412788a4ba95e1c508bf0dd5a297"
+}

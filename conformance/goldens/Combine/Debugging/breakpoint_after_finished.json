@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Debugging/breakpoint_after_finished",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "check.subscription link", "down.subscription link", "down.request unlimited", "link.request unlimited", "up.finished", "check.completion finished", "down.finished", "up.send 7", "check.output 7", "down.value 7", "up.got max(0)", "up.finished", "check.completion finished", "down.finished"]
+    },
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": ["subscription 1", "output 1", "completion 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a939e374f0df5d186a65821b7ad9edff758fbcff7e7675b5af2a95d6ca3b3ae"
+}

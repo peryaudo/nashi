@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/compile_print_forms",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78e5cd4d59e7164fdc998815da21c958e202cdc37045d2fa9aacb66a49d33fdd"
+}

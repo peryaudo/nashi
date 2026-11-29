@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Debugging/print_before_subscriber",
+  "records": [
+    {
+      "key": "pieces",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c1ad0cda1bd4bef992b8ee2b7b32c40927e0b1ef66dfdb435090dbc24985282"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/handle_events_current_value",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["closure.subscription other", "closure.request unlimited", "closure.output 7", "sink.value 7"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4d8f1536f24887bed244f0ca8191cd34fc72b6d8f15a0c19732cacaebd54ce2"
+}

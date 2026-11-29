@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Debugging/print_downstream_lifetime_finished",
+  "records": [
+    {
+      "key": "downstream released while the upstream holds the inner",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "downstream released after the upstream dropped the inner",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "649185958287924701ba27b4e578de99132b9c55387c5689f281ad205aa055ce"
+}

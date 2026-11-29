@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Debugging/breakpoint_element_without_request",
+  "records": [
+    {
+      "key": "log before",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "check.subscription link", "down.subscription link"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "check.subscription link", "down.subscription link", "up.send 7", "check.output 7", "down.value 7", "up.got max(0)"]
+    },
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": ["subscription 1", "output 1", "completion 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2e83942f37049b31142c6b7e0e3db76ae25bd660e144cc1cc6c355a42d551cb"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Debugging/print_stream_lifetime_cancel",
+  "records": [
+    {
+      "key": "released with a subscription open",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "released after the end",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "released after the upstream dropped the inner",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "down.subscription other", "down.request unlimited", "link.request unlimited", "down.cancel", "link.cancel", "up.drop"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94f4dc760f023f5dae8649bf305e4b9269777265067305dbd79cddbd1a5214ac"
+}

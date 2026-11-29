@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/breakpoint_counts",
+  "records": [
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": ["subscription 1", "output 3", "completion 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75ba1f87119dc3350a3c209a37d31960ddcc5651530697f68dad14fcb042fdfd"
+}

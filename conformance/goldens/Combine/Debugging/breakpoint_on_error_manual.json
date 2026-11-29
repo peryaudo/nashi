@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Debugging/breakpoint_on_error_manual",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "down.subscription link", "down.request max(3)", "link.request max(3)", "up.send 7", "down.value 7", "up.got max(0)", "up.send 8", "down.value 8", "up.got max(0)", "up.send 9", "down.value 9", "up.got max(0)", "up.finished", "down.finished"]
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["max(3)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c0c1f7771afc6ea6a499573d4484970f246192d5b8bd7d6e940cdbb311953fb"
+}

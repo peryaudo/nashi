@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Debugging/print_prefix_space",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": [" : receive subscription: (LINK)", " : request unlimited", " : receive value: (7)", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "838318cf947f5dacc2c56e625dc8030865ade16aab46f9f2f7ea439f245e2694"
+}

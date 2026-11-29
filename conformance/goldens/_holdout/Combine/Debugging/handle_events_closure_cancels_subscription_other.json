@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Debugging/handle_events_closure_cancels_subscription_other",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "closure.subscription", "down.subscription other", "down.request unlimited", "link.request unlimited", "up.send 3", "closure.output 3", "down.value 3", "up.got max(0)", "up.send 4", "closure.output 4", "link.cancel", "down.value 4", "up.got max(0)", "up.send 5", "closure.output 5", "down.value 5", "up.got max(0)"]
+    },
+    {
+      "key": "cancel closure calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13011b580be37dbacf971228d6484ae1c3434268607e635867bec79a58d87f1d"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Debugging/handle_events_closure_requests_subscription",
+  "records": [
+    {
+      "key": "request closure calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["max(1)"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "closure.subscription", "down.subscription other", "probe.request max(1)", "link.request max(1)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6986dcc41f03961ed314c47a15658730c6e8a80c69d7b7c21037e1be7bf53a25"
+}

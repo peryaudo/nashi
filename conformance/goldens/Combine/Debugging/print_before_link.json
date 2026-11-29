@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Debugging/print_before_link",
+  "records": [
+    {
+      "key": "subscriptions the downstream received",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "pieces",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d6d70b9e01b2eceb1fee6b952576cb89790025d0dfc4e880e8e983293b22281"
+}

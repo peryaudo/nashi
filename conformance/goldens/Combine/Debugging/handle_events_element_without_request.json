@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Debugging/handle_events_element_without_request",
+  "records": [
+    {
+      "key": "log before",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "closure.subscription link", "down.subscription other"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "closure.subscription link", "down.subscription other", "up.send 7", "closure.output 7", "down.value 7", "up.got max(0)"]
+    },
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": ["subscription 1", "output 1", "completion 0", "cancel 0", "request 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "190190bd51154d0a27bc7a378bc322202ba0bbca9ffd4de9f67a1fd31e44c8af"
+}

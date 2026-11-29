@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Debugging/print_cancel_line",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["P: receive subscription: (LINK)", "P: receive cancel", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "write", "write", "write", "down.subscription other", "down.cancel", "write", "write", "write", "link.cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "997ca457c5b19e867e18ddddf0036e0366b40c3d23e0cf2b3bbdc0052c35331e"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Debugging/print_empty_prefix_other",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["receive subscription: (LINK)", "request unlimited", "receive value: (3)", "receive finished", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16af74a244203828d7254e9f6b31655b037b4acad6fce448f0a5b128f288b357"
+}

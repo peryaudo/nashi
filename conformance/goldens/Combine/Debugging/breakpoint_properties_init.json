@@ -1,0 +1,73 @@
+{
+  "probe": "Combine/Debugging/breakpoint_properties_init",
+  "records": [
+    {
+      "key": "receiveSubscription present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "receiveOutput present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "receiveCompletion present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "receiveSubscription result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receiveOutput result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receiveCompletion result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": ["subscription 1", "output 1", "completion 1"]
+    },
+    {
+      "key": "upstream is the publisher",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upstream alone: receiveSubscription present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "upstream alone: receiveOutput present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "upstream alone: receiveCompletion present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "upstream alone: upstream is the publisher",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["check.subscription link", "check.output 7", "check.completion finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ae9008ae20ff636ff7b1dd58bffb98d4a74e1f845cab0f5e2b05bd75c146b4e"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Debugging/print_failure_line",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["P: receive subscription: (LINK)", "P: request unlimited", "P: receive error: (first)", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "write", "write", "write", "down.subscription other", "down.request unlimited", "write", "write", "write", "link.request unlimited", "up.failure first", "write", "write", "write", "down.failure first"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94b2e84c8f995ebfbb0eb44a21c06d9e8b27223adb0ee526ea72451f6556ab5a"
+}

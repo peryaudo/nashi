@@ -1,0 +1,48 @@
+{
+  "probe": "Combine/Debugging/handle_events_properties_all",
+  "records": [
+    {
+      "key": "receiveSubscription present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "receiveOutput present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "receiveCompletion present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "receiveCancel present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "receiveRequest present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": ["subscription 1", "output 1", "completion 1", "cancel 1", "request 1"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["closure.subscription link", "closure.output 7", "closure.completion finished", "closure.cancel", "closure.request max(2)"]
+    },
+    {
+      "key": "upstream is the publisher",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fee9baad6f3c3c4e01e0cd1d380fc78973e03becac567ceb0f4290a85aeee33e"
+}

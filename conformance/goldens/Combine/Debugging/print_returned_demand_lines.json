@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Debugging/print_returned_demand_lines",
+  "records": [
+    {
+      "key": "lines returning max(2)",
+      "kind": "value",
+      "value": ["P: receive subscription: (LINK)", "P: request max: (1)", "P: receive value: (7)", "P: request max: (2) (synchronous)", ""]
+    },
+    {
+      "key": "lines returning max(2) ends with a line feed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lines returning none",
+      "kind": "value",
+      "value": ["P: receive subscription: (LINK)", "P: request max: (1)", "P: receive value: (7)", ""]
+    },
+    {
+      "key": "lines returning none ends with a line feed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log returning max(2)",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "write", "write", "write", "down.subscription other", "down.request max(1)", "write", "write", "write", "link.request max(1)", "up.send 7", "write", "write", "write", "down.value 7", "write", "write", "write", "up.got max(2)"]
+    },
+    {
+      "key": "log returning none",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "write", "write", "write", "down.subscription other", "down.request max(1)", "write", "write", "write", "link.request max(1)", "up.send 7", "write", "write", "write", "down.value 7", "up.got max(0)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79ec1df9df622bd35fb73cdb1b82d8c80cae46c9e5cc28740cff9f4a585954e4"
+}

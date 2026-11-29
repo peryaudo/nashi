@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/breakpoint_passes_unchanged",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "check.subscription link", "down.subscription link", "down.request max(3)", "link.request max(3)", "up.send 7", "check.output 7", "down.value 7", "up.got max(2)", "up.send 8", "check.output 8", "down.value 8", "up.got max(2)", "up.send 9", "check.output 9", "down.value 9", "up.got max(2)", "up.finished", "check.completion finished", "down.finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37de5f6b5debc59d275f248a41e334e1b899ac9970beb789f3d8069bf28deb23"
+}

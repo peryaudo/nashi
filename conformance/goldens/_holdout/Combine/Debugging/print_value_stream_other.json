@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Debugging/print_value_stream_other",
+  "records": [
+    {
+      "key": "box",
+      "kind": "value",
+      "value": ["0: ", "1: Q: receive subscription: (LINK)", "2: \n", "0: ", "1: Q: request unlimited", "2: \n", "0: ", "1: Q: receive value: (3)", "2: \n", "0: ", "1: Q: receive finished", "2: \n"]
+    },
+    {
+      "key": "pieces in the stream of the publisher",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "down.subscription other", "down.request unlimited", "link.request unlimited", "up.send 3", "down.value 3", "up.got max(0)", "up.finished", "down.finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "972c45e5ed8c314214e7f71a1021e9988665a363831b48625c93b17d948e79ab"
+}

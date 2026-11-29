@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/handle_events_passthrough_failure",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["closure.subscription other", "closure.request unlimited", "closure.output 7", "sink.value 7", "closure.output 8", "sink.value 8", "closure.completion failure second", "sink.failure second"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b2460a99406101394bf5223ab00aaf7dccdbeba2129a319cfb1f4ae352a983a"
+}

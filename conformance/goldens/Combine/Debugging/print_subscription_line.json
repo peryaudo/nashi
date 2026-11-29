@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Debugging/print_subscription_line",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["P: receive subscription: (LINK)", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1e012b29e1d746602ea8724a7806c9ed1304100e83751d60fd87ef80acc2e9d"
+}

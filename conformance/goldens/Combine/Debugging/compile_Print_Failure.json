@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/compile_Print_Failure",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "352fd574ea5697afc0aac70f758fe88ad2a4e8e7dc3c5b566abc5b3aefedfd4e"
+}

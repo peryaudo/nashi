@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Debugging/print_request_none",
+  "records": [
+    {
+      "key": "lines before",
+      "kind": "value",
+      "value": ["P: receive subscription: (LINK)", ""]
+    },
+    {
+      "key": "lines before ends with a line feed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["P: receive subscription: (LINK)", "P: request max: (0)", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["max(0)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5d0f4b69bbe3b4ea5cba0dd8ab2f6ef28fe07e20096cd7f9e84ebc613e07389"
+}

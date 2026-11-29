@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Debugging/compile_conformance_HandleEvents_Publisher",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "compiles with a failure",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "882b4e44de5553b05f8b619061b6d162e261d9982f98a9194d71eb67669aa2b5"
+}

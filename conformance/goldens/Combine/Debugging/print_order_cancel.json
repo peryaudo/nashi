@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Debugging/print_order_cancel",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "write", "write", "write", "down.subscription other", "down.cancel", "write", "write", "write", "link.cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99f700f76d09ce1b182e5011724fe2c96367bcdfa6120f9ada391948360e19d9"
+}

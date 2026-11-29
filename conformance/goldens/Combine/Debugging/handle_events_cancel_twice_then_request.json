@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Debugging/handle_events_cancel_twice_then_request",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "closure.subscription link", "down.subscription other", "down.cancel", "closure.cancel", "link.cancel", "down.cancel", "down.request max(2)"]
+    },
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": ["subscription 1", "output 0", "completion 0", "cancel 1", "request 0"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfc065e2282871ff0a15fb9a602f113ab768b88d6c8edf5d0865b0e528dd4ba6"
+}

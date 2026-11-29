@@ -1,0 +1,68 @@
+{
+  "probe": "Combine/Debugging/print_downstream_subscription",
+  "records": [
+    {
+      "key": "subscription present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscription is an object",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscription identifier",
+      "kind": "value",
+      "value": "inner"
+    },
+    {
+      "key": "subscription is a Subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscription is CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscription is CustomReflectable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscription is CustomPlaygroundDisplayConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscription description",
+      "kind": "value",
+      "value": "Print"
+    },
+    {
+      "key": "subscription playground description",
+      "kind": "value",
+      "value": "Print"
+    },
+    {
+      "key": "subscription display style",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "subscription mirror labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "write", "write", "write", "down.subscription inner"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a79bec1381607e179a2bf9f3bf568a100fdf493bb99c43f3ccb3f709d9ec3bf9"
+}

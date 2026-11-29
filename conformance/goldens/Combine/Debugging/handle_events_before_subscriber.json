@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Debugging/handle_events_before_subscriber",
+  "records": [
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": ["subscription 0", "output 0", "completion 0", "cancel 0", "request 0"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c45b41fd5553b5c473d2a3aba97298332212aa59a7cb9b9e5192afb03921ff5"
+}

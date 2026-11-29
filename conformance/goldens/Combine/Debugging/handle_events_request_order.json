@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Debugging/handle_events_request_order",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["up.receive other", "up.hand link", "closure.subscription link", "down.subscription other", "down.request max(2)", "closure.request max(2)", "link.request max(2)"]
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["max(2)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f69ed2c8d20c76844f30687ed3fb702843ec0733698c7eb8d3378083ad517b39"
+}

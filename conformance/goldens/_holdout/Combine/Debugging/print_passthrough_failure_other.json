@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Debugging/print_passthrough_failure_other",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["Q: receive subscription: (PassthroughSubject)", "Q: request unlimited", "Q: receive value: (3)", "Q: receive value: (4)", "Q: receive error: (second)", ""]
+    },
+    {
+      "key": "lines ends with a line feed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["sink.value 3", "sink.value 4", "sink.failure second"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56023a79510b8e89fc9b2c7aab891ee84fa1c87eb9c77fe37c8ff456ad5aeca3"
+}
