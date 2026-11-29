@@ -581,3 +581,30 @@ What a probe cannot ask, recorded so that the choice is on record as unobserved 
   a probe has one second.
 - The examples of the pages over `DispatchQueue.main.asyncAfter`: real time, and out of this
   area.
+- `request(.none)` on the subscription of a future in a state no probe reaches: after the value
+  and the completion were delivered, after `cancel()`, or with demand already outstanding
+  (inputs: `request(.max(1))`, the promise called with 7, then `request(.none)`; the same after
+  `cancel()`). Taken by analogy with the two cases under "Ended the process": the process ends,
+  on the same precondition (RULEBOOK R64).
+
+## Ended the process
+
+Source: the oracle run of 2026-11-28 (cycle 35) of this area. Each public probe below ended the
+oracle host's process; the oracle keeps no record of a probe that ends, so the call that ended it
+is the one its prefix does not share with a probe that has a golden (both probes recorded their
+first marker before the call, and nothing of them came back). The probes were removed, and the
+probes named beside each case bound it (RULEBOOK R64). This answers item F29.
+
+- `request(.none)` on the subscription of a pending future: the downstream of a
+  `Future<Int, TheError>` whose promise has not been called, having requested nothing, calls
+  `request(.none)` on the subscription it received (probe `future_request_none_pending`,
+  removed). Precondition: the demand passed to `request(_:)` of the subscription a future hands
+  over is zero. Bounded by `future_subscription_pending` (the same state, one step short),
+  `future_extra_requests` (the same state, then `request(.unlimited)`), and
+  `future_pending_without_demand_then_success`.
+- `request(.none)` on the subscription of a fulfilled future: the downstream of a future
+  fulfilled inside the closure with a success of 7, having requested nothing, calls
+  `request(.none)` on the subscription it received (probe `future_request_none_fulfilled`,
+  removed). Precondition: as above. Bounded by `future_subscription_fulfilled` (the same state,
+  one step short) and `future_fulfilled_inside_without_demand` (the same state, then
+  `request(.max(1))`).
