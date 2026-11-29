@@ -25295,7 +25295,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/values-1dm9r",
-      "area": "Combine/AsyncValues"
+      "area": "Combine/AsyncValues",
+      "compileProbe": "Combine/AsyncValues/compile_Publisher_values_never"
     },
     {
       "name": "Publisher.values",
@@ -25312,7 +25313,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/values-v7nz",
-      "area": "Combine/AsyncValues"
+      "area": "Combine/AsyncValues",
+      "compileProbe": "Combine/AsyncValues/compile_Publisher_values_throwing"
     },
     {
       "name": "AsyncPublisher",
@@ -25329,7 +25331,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/asyncpublisher",
-      "area": "Combine/AsyncValues"
+      "area": "Combine/AsyncValues",
+      "compileProbe": "Combine/AsyncValues/compile_type_AsyncPublisher"
     },
     {
       "name": "AsyncPublisher:AsyncSequence",
@@ -25346,7 +25349,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/asyncpublisher",
-      "area": "Combine/AsyncValues"
+      "area": "Combine/AsyncValues",
+      "compileProbe": "Combine/AsyncValues/compile_conformance_AsyncPublisher_AsyncSequence"
     },
     {
       "name": "AsyncPublisher.Element",
@@ -25363,7 +25367,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/asyncpublisher/element",
-      "area": "Combine/AsyncValues"
+      "area": "Combine/AsyncValues",
+      "compileProbe": "Combine/AsyncValues/compile_AsyncPublisher_Element"
     },
     {
       "name": "AsyncPublisher.init(_:)",
@@ -25380,7 +25385,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/asyncpublisher/init(_:)",
-      "area": "Combine/AsyncValues"
+      "area": "Combine/AsyncValues",
+      "compileProbe": "Combine/AsyncValues/compile_AsyncPublisher_init"
     },
     {
       "name": "AsyncPublisher.makeAsyncIterator()",
@@ -25397,7 +25403,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/asyncpublisher/makeasynciterator()",
-      "area": "Combine/AsyncValues"
+      "area": "Combine/AsyncValues",
+      "compileProbe": "Combine/AsyncValues/compile_AsyncPublisher_makeAsyncIterator"
     },
     {
       "name": "AsyncPublisher.Iterator",
@@ -25414,7 +25421,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/asyncpublisher/iterator",
-      "area": "Combine/AsyncValues"
+      "area": "Combine/AsyncValues",
+      "compileProbe": "Combine/AsyncValues/compile_type_AsyncPublisher_Iterator"
     },
     {
       "name": "AsyncPublisher.Iterator:AsyncIteratorProtocol",
@@ -25431,7 +25439,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/asyncpublisher/iterator",
-      "area": "Combine/AsyncValues"
+      "area": "Combine/AsyncValues",
+      "compileProbe": "Combine/AsyncValues/compile_conformance_AsyncPublisher_Iterator_AsyncIteratorProtocol"
     },
     {
       "name": "AsyncPublisher.Iterator.next()",
@@ -25448,7 +25457,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/asyncpublisher/iterator/next()",
-      "area": "Combine/AsyncValues"
+      "area": "Combine/AsyncValues",
+      "compileProbe": "Combine/AsyncValues/compile_AsyncPublisher_Iterator_next"
     },
     {
       "name": "AsyncThrowingPublisher",
@@ -25465,7 +25475,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/asyncthrowingpublisher",
-      "area": "Combine/AsyncValues"
+      "area": "Combine/AsyncValues",
+      "compileProbe": "Combine/AsyncValues/compile_type_AsyncThrowingPublisher"
     },
     {
       "name": "AsyncThrowingPublisher:AsyncSequence",
@@ -25482,7 +25493,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/asyncthrowingpublisher",
-      "area": "Combine/AsyncValues"
+      "area": "Combine/AsyncValues",
+      "compileProbe": "Combine/AsyncValues/compile_conformance_AsyncThrowingPublisher_AsyncSequence"
     },
     {
       "name": "AsyncThrowingPublisher.Element",
@@ -25499,7 +25511,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/asyncthrowingpublisher/element",
-      "area": "Combine/AsyncValues"
+      "area": "Combine/AsyncValues",
+      "compileProbe": "Combine/AsyncValues/compile_AsyncThrowingPublisher_Element"
     },
     {
       "name": "AsyncThrowingPublisher.init(_:)",
@@ -25516,7 +25529,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/asyncthrowingpublisher/init(_:)",
-      "area": "Combine/AsyncValues"
+      "area": "Combine/AsyncValues",
+      "compileProbe": "Combine/AsyncValues/compile_AsyncThrowingPublisher_init"
     },
     {
       "name": "AsyncThrowingPublisher.makeAsyncIterator()",
@@ -25533,7 +25547,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/asyncthrowingpublisher/makeasynciterator()",
-      "area": "Combine/AsyncValues"
+      "area": "Combine/AsyncValues",
+      "compileProbe": "Combine/AsyncValues/compile_AsyncThrowingPublisher_makeAsyncIterator"
     },
     {
       "name": "AsyncThrowingPublisher.Iterator",
@@ -25550,7 +25565,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/asyncthrowingpublisher/iterator",
-      "area": "Combine/AsyncValues"
+      "area": "Combine/AsyncValues",
+      "compileProbe": "Combine/AsyncValues/compile_type_AsyncThrowingPublisher_Iterator"
     },
     {
       "name": "AsyncThrowingPublisher.Iterator:AsyncIteratorProtocol",
@@ -25567,7 +25583,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/asyncthrowingpublisher/iterator",
-      "area": "Combine/AsyncValues"
+      "area": "Combine/AsyncValues",
+      "compileProbe": "Combine/AsyncValues/compile_conformance_AsyncThrowingPublisher_Iterator_AsyncIteratorProtocol"
     },
     {
       "name": "AsyncThrowingPublisher.Iterator.next()",
@@ -25584,7 +25601,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/asyncthrowingpublisher/iterator/next()",
-      "area": "Combine/AsyncValues"
+      "area": "Combine/AsyncValues",
+      "compileProbe": "Combine/AsyncValues/compile_AsyncThrowingPublisher_Iterator_next"
     }
   ]
 }
