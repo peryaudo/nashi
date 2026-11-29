@@ -21857,6 +21857,956 @@
       "url": "https://developer.apple.com/documentation/combine/publishers/subscribeon/options",
       "area": "Combine/Schedulers",
       "compileProbe": "Combine/Schedulers/compile_SubscribeOn_options"
+    },
+    {
+      "name": "Publisher.debounce(for:scheduler:options:)",
+      "kind": "method",
+      "declaration": "func debounce<S>(for dueTime: S.SchedulerTimeType.Stride, scheduler: S, options: S.SchedulerOptions? = nil) -> Publishers.Debounce<Self, S>",
+      "where": "S : Scheduler",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/debounce(for:scheduler:options:)",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publisher.throttle(for:scheduler:latest:)",
+      "kind": "method",
+      "declaration": "func throttle<S>(for interval: S.SchedulerTimeType.Stride, scheduler: S, latest: Bool) -> Publishers.Throttle<Self, S>",
+      "where": "S : Scheduler",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/throttle(for:scheduler:latest:)",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publisher.delay(for:tolerance:scheduler:options:)",
+      "kind": "method",
+      "declaration": "func delay<S>(for interval: S.SchedulerTimeType.Stride, tolerance: S.SchedulerTimeType.Stride? = nil, scheduler: S, options: S.SchedulerOptions? = nil) -> Publishers.Delay<Self, S>",
+      "where": "S : Scheduler",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/delay(for:tolerance:scheduler:options:)",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publisher.timeout(_:scheduler:options:customError:)",
+      "kind": "method",
+      "declaration": "func timeout<S>(_ interval: S.SchedulerTimeType.Stride, scheduler: S, options: S.SchedulerOptions? = nil, customError: (() -> Self.Failure)? = nil) -> Publishers.Timeout<Self, S>",
+      "where": "S : Scheduler",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/timeout(_:scheduler:options:customerror:)",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publisher.measureInterval(using:options:)",
+      "kind": "method",
+      "declaration": "func measureInterval<S>(using scheduler: S, options: S.SchedulerOptions? = nil) -> Publishers.MeasureInterval<Self, S>",
+      "where": "S : Scheduler",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/measureinterval(using:options:)",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Debounce",
+      "kind": "struct",
+      "declaration": "struct Debounce<Upstream, Context> where Upstream : Publisher, Context : Scheduler",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/debounce",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Debounce:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Debounce : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/debounce",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Debounce.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Upstream.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/debounce/output",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Debounce.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/debounce/failure",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Debounce.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Upstream.Failure == S.Failure, Upstream.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Debounce.init(upstream:dueTime:scheduler:options:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream, dueTime: Context.SchedulerTimeType.Stride, scheduler: Context, options: Context.SchedulerOptions?)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/debounce/init(upstream:duetime:scheduler:options:)",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Debounce.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/debounce/upstream",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Debounce.dueTime",
+      "kind": "property",
+      "declaration": "let dueTime: Context.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/debounce/duetime",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Debounce.scheduler",
+      "kind": "property",
+      "declaration": "let scheduler: Context",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/debounce/scheduler",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Debounce.options",
+      "kind": "property",
+      "declaration": "let options: Context.SchedulerOptions?",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/debounce/options",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Throttle",
+      "kind": "struct",
+      "declaration": "struct Throttle<Upstream, Context> where Upstream : Publisher, Context : Scheduler",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/throttle",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Throttle:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Throttle : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/throttle",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Throttle.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Upstream.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/throttle/output",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Throttle.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/throttle/failure",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Throttle.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Upstream.Failure == S.Failure, Upstream.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Throttle.init(upstream:interval:scheduler:latest:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream, interval: Context.SchedulerTimeType.Stride, scheduler: Context, latest: Bool)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/throttle/init(upstream:interval:scheduler:latest:)",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Throttle.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/throttle/upstream",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Throttle.interval",
+      "kind": "property",
+      "declaration": "let interval: Context.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/throttle/interval",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Throttle.scheduler",
+      "kind": "property",
+      "declaration": "let scheduler: Context",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/throttle/scheduler",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Throttle.latest",
+      "kind": "property",
+      "declaration": "let latest: Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/throttle/latest",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Delay",
+      "kind": "struct",
+      "declaration": "struct Delay<Upstream, Context> where Upstream : Publisher, Context : Scheduler",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/delay",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Delay:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Delay : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/delay",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Delay.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Upstream.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/delay/output",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Delay.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/delay/failure",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Delay.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Upstream.Failure == S.Failure, Upstream.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Delay.init(upstream:interval:tolerance:scheduler:options:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream, interval: Context.SchedulerTimeType.Stride, tolerance: Context.SchedulerTimeType.Stride, scheduler: Context, options: Context.SchedulerOptions? = nil)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/delay/init(upstream:interval:tolerance:scheduler:options:)",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Delay.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/delay/upstream",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Delay.interval",
+      "kind": "property",
+      "declaration": "let interval: Context.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/delay/interval",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Delay.tolerance",
+      "kind": "property",
+      "declaration": "let tolerance: Context.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/delay/tolerance",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Delay.scheduler",
+      "kind": "property",
+      "declaration": "let scheduler: Context",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/delay/scheduler",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Delay.options",
+      "kind": "property",
+      "declaration": "let options: Context.SchedulerOptions?",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/delay/options",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Timeout",
+      "kind": "struct",
+      "declaration": "struct Timeout<Upstream, Context> where Upstream : Publisher, Context : Scheduler",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/timeout",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Timeout:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Timeout : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/timeout",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Timeout.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Upstream.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/timeout/output",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Timeout.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/timeout/failure",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Timeout.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Upstream.Failure == S.Failure, Upstream.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Timeout.init(upstream:interval:scheduler:options:customError:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream, interval: Context.SchedulerTimeType.Stride, scheduler: Context, options: Context.SchedulerOptions?, customError: (() -> Publishers.Timeout<Upstream, Context>.Failure)?)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/timeout/init(upstream:interval:scheduler:options:customerror:)",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Timeout.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/timeout/upstream",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Timeout.interval",
+      "kind": "property",
+      "declaration": "let interval: Context.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/timeout/interval",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Timeout.scheduler",
+      "kind": "property",
+      "declaration": "let scheduler: Context",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/timeout/scheduler",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Timeout.options",
+      "kind": "property",
+      "declaration": "let options: Context.SchedulerOptions?",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/timeout/options",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.Timeout.customError",
+      "kind": "property",
+      "declaration": "let customError: (() -> Publishers.Timeout<Upstream, Context>.Failure)?",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/timeout/customerror",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.MeasureInterval",
+      "kind": "struct",
+      "declaration": "struct MeasureInterval<Upstream, Context> where Upstream : Publisher, Context : Scheduler",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/measureinterval",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.MeasureInterval:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.MeasureInterval : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/measureinterval",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.MeasureInterval.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Context.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/measureinterval/output",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.MeasureInterval.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/measureinterval/failure",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.MeasureInterval.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Upstream.Failure == S.Failure, S.Input == Context.SchedulerTimeType.Stride",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.MeasureInterval.init(upstream:scheduler:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream, scheduler: Context)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/measureinterval/init(upstream:scheduler:)",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.MeasureInterval.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/measureinterval/upstream",
+      "area": "Combine/Timing"
+    },
+    {
+      "name": "Publishers.MeasureInterval.scheduler",
+      "kind": "property",
+      "declaration": "let scheduler: Context",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/measureinterval/scheduler",
+      "area": "Combine/Timing"
     }
   ]
 }

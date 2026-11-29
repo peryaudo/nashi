@@ -1,0 +1,717 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Combine/Timing
+
+Spec memo for the five operators of `Publisher` that the documentation groups as controlling
+timing (`debounce(for:scheduler:options:)`, `throttle(for:scheduler:latest:)`,
+`delay(for:tolerance:scheduler:options:)`, `timeout(_:scheduler:options:customError:)`,
+`measureInterval(using:options:)`) and the publishers they return (`Publishers.Debounce`,
+`Publishers.Throttle`, `Publishers.Delay`, `Publishers.Timeout`, `Publishers.MeasureInterval`)
+(PROMPT.md §7.6 step 2). Every statement is an own-words summary of the cited page; nothing is
+quoted. "Unspecified" marks what the pages do not say; each such item states the inputs that make
+the open answers differ and the value that tells them apart.
+
+The oracle has not run for this area. Nothing below is an observation: every answer to an
+"Unspecified" item is open until a golden shows it.
+
+## Sources
+
+Fetched 2026-11-28, one page at a time, 1.5 seconds apart. The developer.apple.com pages were read
+as the page data the documentation site renders
+(`https://developer.apple.com/tutorials/data/documentation/<path>.json` for the page
+`https://developer.apple.com/documentation/<path>`). The exact URL of each symbol is in
+`api-docs/Combine.json` under `url`.
+
+| Tag | Page |
+|---|---|
+| [debounce] | https://developer.apple.com/documentation/combine/publisher/debounce(for:scheduler:options:) |
+| [throttle] | https://developer.apple.com/documentation/combine/publisher/throttle(for:scheduler:latest:) |
+| [delay] | https://developer.apple.com/documentation/combine/publisher/delay(for:tolerance:scheduler:options:) |
+| [timeout] | https://developer.apple.com/documentation/combine/publisher/timeout(_:scheduler:options:customerror:) |
+| [measure] | https://developer.apple.com/documentation/combine/publisher/measureinterval(using:options:) |
+| [Debounce] | https://developer.apple.com/documentation/combine/publishers/debounce and its member pages `init(upstream:duetime:scheduler:options:)`, `output`, `failure`, `upstream`, `duetime`, `scheduler`, `options` |
+| [Throttle] | https://developer.apple.com/documentation/combine/publishers/throttle and its member pages `init(upstream:interval:scheduler:latest:)`, `output`, `failure`, `upstream`, `interval`, `scheduler`, `latest` |
+| [Delay] | https://developer.apple.com/documentation/combine/publishers/delay and its member pages `init(upstream:interval:tolerance:scheduler:options:)`, `output`, `failure`, `upstream`, `interval`, `tolerance`, `scheduler`, `options` |
+| [Timeout] | https://developer.apple.com/documentation/combine/publishers/timeout and its member pages `init(upstream:interval:scheduler:options:customerror:)`, `output`, `failure`, `upstream`, `interval`, `scheduler`, `options`, `customerror` |
+| [MeasureInterval] | https://developer.apple.com/documentation/combine/publishers/measureinterval and its member pages `init(upstream:scheduler:)`, `output`, `failure`, `upstream`, `scheduler` |
+| [Publisher] | https://developer.apple.com/documentation/combine/publisher (only the list of the topic "Controlling timing", which names the five operators and no other) |
+| [Processing] | https://developer.apple.com/documentation/combine/processing-published-elements-with-subscribers (the list of buffering and timing operators under back pressure) |
+| [Article] | https://developer.apple.com/documentation/combine/receiving-and-handling-events-with-combine (the one paragraph on `debounce`) |
+
+Requests that answered 404, so that no page exists for the name: `receive(subscriber:)` under each
+of `publishers/debounce`, `publishers/throttle`, `publishers/delay`, `publishers/timeout`, and
+`publishers/measureinterval`.
+
+Statements about `Publisher`, `Subscriber`, `Subscription`, `Cancellable`, and
+`Subscribers.Demand` rest on `docs/spec/Combine/Protocols.md`; about `sink` and `Just` on
+`docs/spec/Combine/Sink.md`; about `PassthroughSubject` on `docs/spec/Combine/Subjects.md`; about
+`Scheduler`, `SchedulerTimeIntervalConvertible`, and `ImmediateScheduler` on
+`docs/spec/Combine/Schedulers.md`. What earlier oracle runs recorded of calls that end the process
+(a request for no elements, an element before the subscription, a demand below zero, arithmetic of
+`ImmediateScheduler`'s stride outside the range of `Int`) is in the sections "Ended the process"
+and "Not probed" of those memos; the items below that come near such a call say so.
+
+## Scope
+
+- In: the 55 entries `api-docs/Combine.json` lists under the area `Combine/Timing`: 5 structures,
+  5 conformances, 10 type aliases, 20 properties, 5 initializers, and 10 methods (the five
+  operators and `receive(subscriber:)` of each publisher).
+- Availability: everything from iOS 13 (iPadOS 13, Mac Catalyst 13, macOS 10.15, tvOS 13,
+  watchOS 6, visionOS 1). Nothing is deprecated and nothing is marked beta.
+- Out: `collect(_:options:)` by time and `Publishers.TimeGroupingStrategy`; `Timer` publishers;
+  `buffer(size:prefetch:whenFull:)`; the schedulers of Foundation and Dispatch (`RunLoop`,
+  `DispatchQueue`, `OperationQueue`). Every example of the five operator pages uses one of those
+  schedulers, a `Timer`, or the current date; nothing here depends on them, and the outputs the
+  examples print are used only as the pages' account of the order of events.
+
+### The declarations
+
+The five operators, each an instance method of `Publisher` generic over `S`, a `Scheduler`:
+
+| Page | Parameters, in order | Defaults | Result type |
+|---|---|---|---|
+| [debounce] | `for dueTime: S.SchedulerTimeType.Stride`, `scheduler: S`, `options: S.SchedulerOptions?` | `options` is `nil` | `Publishers.Debounce<Self, S>` |
+| [throttle] | `for interval: S.SchedulerTimeType.Stride`, `scheduler: S`, `latest: Bool` | none | `Publishers.Throttle<Self, S>` |
+| [delay] | `for interval: S.SchedulerTimeType.Stride`, `tolerance: S.SchedulerTimeType.Stride?`, `scheduler: S`, `options: S.SchedulerOptions?` | `tolerance` and `options` are `nil` | `Publishers.Delay<Self, S>` |
+| [timeout] | unlabelled `interval: S.SchedulerTimeType.Stride`, `scheduler: S`, `options: S.SchedulerOptions?`, `customError: (() -> Self.Failure)?` | `options` and `customError` are `nil` | `Publishers.Timeout<Self, S>` |
+| [measure] | `using scheduler: S`, `options: S.SchedulerOptions?` | `options` is `nil` | `Publishers.MeasureInterval<Self, S>` |
+
+The five publishers. Each is a structure nested in `Publishers` with the generic parameters
+`Upstream`, a publisher, and `Context`, a scheduler; each lists `Publisher` as its only
+conformance, whatever the upstream and the scheduler. "Stride" stands for
+`Context.SchedulerTimeType.Stride` and "Options?" for `Context.SchedulerOptions?`.
+
+| Type | `Output` | `Failure` | Stored properties, all `let` | Initializer |
+|---|---|---|---|---|
+| `Publishers.Debounce` | the upstream's | the upstream's | `upstream`, `dueTime` (Stride), `scheduler`, `options` (Options?) | `init(upstream:dueTime:scheduler:options:)`, no default value |
+| `Publishers.Throttle` | the upstream's | the upstream's | `upstream`, `interval` (Stride), `scheduler`, `latest` (`Bool`) | `init(upstream:interval:scheduler:latest:)`, no default value |
+| `Publishers.Delay` | the upstream's | the upstream's | `upstream`, `interval` (Stride), `tolerance` (Stride, not optional), `scheduler`, `options` (Options?) | `init(upstream:interval:tolerance:scheduler:options:)`; `tolerance` is not optional here; `options` has the default `nil` |
+| `Publishers.Timeout` | the upstream's | the upstream's | `upstream`, `interval` (Stride), `scheduler`, `options` (Options?), `customError` (an optional closure without parameters that returns the publisher's `Failure`) | `init(upstream:interval:scheduler:options:customError:)`, no default value |
+| `Publishers.MeasureInterval` | Stride | the upstream's | `upstream`, `scheduler` | `init(upstream:scheduler:)` |
+
+What follows from the types alone, and a compile probe can show:
+- For any publisher `p` and scheduler `s` the five calls `p.debounce(for: d, scheduler: s)`,
+  `p.throttle(for: d, scheduler: s, latest: true)`, `p.delay(for: d, scheduler: s)`,
+  `p.timeout(d, scheduler: s)`, and `p.measureInterval(using: s)` build and have the result types
+  of the first table, with `Self` the type of `p` and `S` the type of `s`.
+- The length of time is a stride of the scheduler's time type, so it can be written with the five
+  conversions of `SchedulerTimeIntervalConvertible` (`.seconds(2)`, `.milliseconds(500)`); for
+  `ImmediateScheduler` it can be written as an integer or a floating-point literal.
+- `throttle` takes no options and has no default for `latest`; `Publishers.Throttle` has no
+  `options` property.
+- `measureInterval` takes options, but `Publishers.MeasureInterval` has neither a parameter of
+  its initializer nor a property for them.
+- The `tolerance` of the operator `delay` is optional with the default `nil`; the parameter of
+  the initializer and the property are not optional.
+- Of the five initializers only that of `Publishers.Delay` has a default value (`options`); the
+  call `Publishers.Delay(upstream: p, interval: d, tolerance: d, scheduler: s)` builds.
+- `Publishers.MeasureInterval<P, S>.Output` is `S.SchedulerTimeType.Stride`, so a subscriber of
+  it has that stride as its `Input`; for the four others `Output` is `P.Output`. `Failure` is
+  `P.Failure` for all five.
+- `customError` of the operator is spelled with `Self.Failure`, and the parameter and the
+  property of `Publishers.Timeout` with the publisher's own `Failure`; both are the upstream's
+  failure type. For an upstream that cannot fail the closure type is `(() -> Never)?`.
+- For `ImmediateScheduler` the options are `Never?`, so the only value that can be passed is
+  `nil`.
+
+### Decisions taken from the pages
+
+To be lifted into `DECISIONS.md` by the supervisor; a unit does not edit that file.
+
+- `receive(subscriber:)` of the five publishers has no page; the entries cite the requirement of
+  `Publisher`, with a `where` clause written from the two type aliases (for
+  `Publishers.MeasureInterval` the subscriber's `Input` is the stride, not the upstream's
+  output).
+- No conformance other than `Publisher` is declared for the five publishers, and no `Sendable`:
+  no page lists one.
+- Each publisher is declared in a file of its own, `Sources/Combine/Publishers<Name>.swift`,
+  together with its operator. The five operators, the five initializers, and the five
+  `receive(subscriber:)` have the body `nashiUnimplemented("<Type.member>")`; the stored
+  properties and the type aliases have no body.
+- The default value of `options` in the initializer of `Publishers.Delay` is declared because
+  its page shows it, although the four other initializers show none.
+- `Publishers.MeasureInterval` gets no stored options: no page gives it one. What the operator
+  does with the options it is given is M2.
+
+## Documented behavior
+
+### debounce(for:scheduler:options:) and Publishers.Debounce
+
+- The returned publisher republishes an element only once a given length of time has gone by
+  without a further event from the upstream. [debounce], [Debounce]
+- It serves to bound how many values reach the downstream and how closely they follow each
+  other, for upstreams that send in bursts or in great number. [debounce]
+- `dueTime` is how long the publisher waits before it publishes an element; `scheduler` is the
+  scheduler on which it delivers elements; `options` customizes that delivery. [debounce],
+  [Debounce]
+- The example of [debounce] sends six numbered elements through a subject at 0, 0.25, 1, 1.25,
+  1.5, and 2 seconds with a due time of half a second, and the downstream receives the second,
+  the fifth, and the sixth: an element that is still waiting when the next one arrives is
+  discarded, and an element is published once the due time has passed after it with nothing
+  newer. In the page's timeline the fifth element (sent at 1.5) is published at 2, the instant at
+  which the sixth is sent, and the sixth at 2.5. [debounce]
+- It publishes only when the upstream has stopped publishing for the given time. Because it
+  limits how many elements the subscriber gets, a subscriber that asks for an unlimited number
+  can be attached to it; the page lists it among the ways to apply back pressure without writing
+  a subscriber. [Processing]
+- It sets a least length of time that must pass before the publisher emits an event, for example
+  to wait until a user has stopped typing. [Article]
+- `upstream` is the publisher the elements come from; `dueTime`, `scheduler`, and `options` hold
+  what the descriptions of the parameters say. `Output` and `Failure` are the upstream's.
+  [Debounce]
+
+The pages say nothing of the completion, of a failure, of cancelling, of the demand, of which
+method of the scheduler is used and with which date and tolerance, or of what becomes of the
+waiting element when the upstream ends: see D1 to D22.
+
+### throttle(for:scheduler:latest:) and Publishers.Throttle
+
+- The returned publisher republishes, for each interval of the given length, either the newest or
+  the first element the upstream published in it; the other elements the upstream sent during
+  the interval are not republished. [throttle], [Throttle]
+- `interval` is the length, in the time system of the scheduler, at which the element to emit is
+  looked for and emitted. `scheduler` is the scheduler on which the elements are published.
+  `latest` says whether the most recent element is published; when it is `false`, the first
+  element received during the interval is. [throttle], [Throttle]
+- The example of [throttle] has an upstream that sends every 3 seconds and an interval of 10
+  seconds with `latest: true`. Its prose says that the operator delivers the first event and then
+  republishes only the latest event in each of the following ten-second intervals. Its listing
+  shows five elements entering the operator; the downstream receives the first as soon as it is
+  sent, and the next element it is shown to receive is the fifth (sent 12 seconds after the
+  first), again directly after it was sent; the second, third, and fourth are not shown as
+  received. A reading in which the newest element is emitted when each interval ends would have
+  delivered the fourth (sent 9 seconds after the first) before the fifth was sent, which the
+  listing does not show: H5 to H9 ask for the rule. [throttle]
+- It yields elements at no more than a given rate: of several elements that arrive within one
+  interval only the newest or the oldest is sent on. It is listed with `debounce` among the
+  operators after which a subscriber may ask for an unlimited number. [Processing]
+- `upstream`, `interval`, `scheduler`, and `latest` hold what the initializer was given. `Output`
+  and `Failure` are the upstream's. [Throttle]
+
+The operator takes no scheduler options. The pages say nothing of where an interval begins, of
+the completion, of a failure, of cancelling, or of the demand: see H1 to H21.
+
+### delay(for:tolerance:scheduler:options:) and Publishers.Delay
+
+- The returned publisher holds back everything the upstream sends to the downstream by the given
+  length of time, on the given scheduler. Elements and the completion are delayed; the original
+  subscription is not. [delay], [Delay]
+- `interval` is how long to delay. `tolerance` is the leeway allowed in delivering a delayed
+  event: the publisher may deliver that much sooner or later than the interval says. `scheduler`
+  is the scheduler that delivers the delayed events. `options` are options that bear on the
+  scheduler's behavior. [delay], [Delay]
+- The example of [delay] has an upstream that sends the current date every second and a delay of
+  3 seconds: each element reaches the downstream 3 seconds after it was sent, in the order sent,
+  and elements sent in the meantime do not wait for earlier ones (the fourth is sent before the
+  first is received). The prose of the example speaks of a tolerance of half a second, while its
+  code passes no tolerance. [delay]
+- `upstream`, `interval`, `tolerance`, `scheduler`, and `options` hold what the descriptions of
+  the parameters say; the page of `tolerance` calls it the leeway in firing delayed events.
+  `Output` and `Failure` are the upstream's. [Delay]
+
+The pages do not say what tolerance the publisher has when the operator is given none, whether a
+failure is delayed like a normal completion, which method of the scheduler is used, or what a
+cancellation does to events already held back: see L1 to L20.
+
+### timeout(_:scheduler:options:customError:) and Publishers.Timeout
+
+- The returned publisher ends publishing when the upstream lets more than the given length of
+  time go by without producing an element. [timeout], [Timeout]
+- `interval` is the longest time the publisher may go without emitting an element, in the time
+  system of the scheduler. `scheduler` is the scheduler on which events are delivered. `options`
+  customizes the delivery of elements. [timeout], [Timeout]
+- `customError` is a closure that is executed when the publisher times out; the failure it
+  returns is sent to the subscriber as the reason for the termination. When it is `nil`, the
+  publisher completes normally on a timeout; when a closure is given, the upstream is terminated
+  at the timeout and the error goes to the downstream. [timeout], [Timeout]
+- The example of [timeout] has an interval of 5 seconds and no closure; the upstream sends one
+  element after 2 seconds and nothing more. The downstream receives the element at 2 seconds and
+  a normal completion at 7 seconds: the time is counted anew from the element, not from the
+  subscription. [timeout]
+- The description of the result of [timeout] speaks of an interval that passes with no events
+  from the upstream, where the summary speaks of elements; the upstream's own completion is the
+  only event that is not an element, and T12 and T13 cover it.
+- `upstream`, `interval`, `scheduler`, `options`, and `customError` hold what the initializer was
+  given. `Output` and `Failure` are the upstream's. [Timeout]
+
+The pages do not say when the first period begins, whether elements and the upstream's completion
+pass through the scheduler, how often and when the closure is called, or what happens to the
+upstream at a timeout without a closure: see T1 to T24.
+
+### measureInterval(using:options:) and Publishers.MeasureInterval
+
+- The returned publisher measures the time between the events it receives from the upstream and
+  emits it: its elements stand for the time between the elements it received. [measure],
+  [MeasureInterval]
+- `scheduler` is the scheduler used to track the timing of events; the operator reads the
+  scheduler's `now` to measure. `options` is described as customizing the delivery of elements.
+  [measure]
+- The output type is the stride of the scheduler's time type; the failure type is the
+  upstream's. [measure], [MeasureInterval]
+- The example of [measure] has an upstream that sends every second on the main run loop and
+  prints two elements of the result, each a stride close to one second. The listing does not
+  show how many elements the upstream had sent when the first was printed. [measure]
+- `upstream` is the publisher the elements come from and `scheduler` the scheduler used to track
+  timing. [MeasureInterval]
+
+The pages do not say whether the first element of the upstream yields an interval and from which
+instant, how the interval is computed, or what the options are used for: see M1 to M16.
+
+## Means of observation
+
+No scheduler of Foundation or Dispatch is used and no time passes: the probe owns the clock.
+Everything below except the items that name `ImmediateScheduler` is observed with a scheduler
+written in the probe, called "the clock scheduler":
+
+- Its time type is a structure of the probe that wraps an `Int` (ticks) and is `Strideable`; the
+  stride is a structure of the probe that wraps an `Int`, is `Comparable` and `SignedNumeric`,
+  and conforms to `SchedulerTimeIntervalConvertible` with conversions the probe chooses (they are
+  not under test). A standard-library type is not made to conform to a protocol of Combine.
+- Its options type is a structure of the probe that holds an `Int`, so that the options one call
+  was given can be told from those of another and from `nil`.
+- It is a class. `now` is a stored value only the probe changes; it starts at a value that is not
+  zero (the items below use 1000) so that a date can be told from a length of time.
+  `minimumTolerance` is a fixed stride that is not zero and equals no interval or tolerance a
+  probe passes (the items use 7). Both count how often they are read.
+- Each of its three required methods appends a record to a log: which method, the options or
+  `nil`, the date, the interval and the tolerance where the method has them, and the value of
+  `now` at the call. It stores the action without running it. The repeating form returns an
+  object of the probe that records each `cancel()`; a cancelled repeating action is marked in the
+  store and not removed, so that the probe can still run it.
+- The probe drives the stored actions in one of two ways and says which. "Advance to t": the
+  actions whose date is not after t are run in the order of their dates, those of one date in the
+  order of arrival, `now` being set to each action's date before it runs and to t at the end; an
+  action scheduled by a running action is taken into account in the same advance; the one-shot
+  form with no date (`schedule(options:_:)`) counts as due at once; a repeating action is run
+  once per period that fits and is skipped once cancelled. "By hand": the probe runs one stored
+  action it picks, without changing `now`, also before its date, also out of order, also twice,
+  also after it was cancelled.
+- Everything runs on the thread of the probe. No wall clock is read and nothing sleeps (R20,
+  R21).
+
+The upstream is a `PassthroughSubject`, or "the manual upstream": a publisher of the probe that
+keeps the subscriber it was given, hands it a subscription of the probe that logs `request(_:)`
+and `cancel()`, and lets the probe call the subscriber's three methods directly and record what
+`receive(_:)` returns (as the description of the `Subscribers.Demand`). The downstream is a
+subscriber of the probe that logs its three methods together with the value of the scheduler's
+`now` at each, keeps the subscription, requests only when the probe tells it to, and returns from
+`receive(_:)` the demand the probe set (`.none` unless an item says otherwise). Where more than
+one subscriber is attached, each has its own log and is recorded under its own key (R65).
+
+What a probe records of a step is: the log of the scheduler (how many calls, which method, which
+options, date, interval, tolerance), how many stored actions there are, the counters of `now` and
+`minimumTolerance`, the log of the upstream subscription, and the log of the downstream, each
+taken before and after stored actions are run.
+
+Unless an item says otherwise: `now` is 1000 at the start; the length of time given to the
+operator is 50 ticks; the options, where the operator takes them, are `Options(3)`; the downstream
+has requested `.unlimited` before the first element; elements are the integers 1, 2, 3 in that
+order; the failure is a value of an error enumeration of the probe.
+
+A call that came near an end of the process in another area (a second subscription, an element
+before the subscription, a request of `.none`, an element after the completion) is, where an item
+asks for it, the last statement of a probe that observes nothing else after it; such items say
+"last step, alone" (R64). The same is asked for every item that gives a negative length of time or
+uses `ImmediateScheduler` with an operator that waits, since the pages do not exclude that such a
+call ends the process or does not return.
+
+## Unspecified: confirm with a probe
+
+### K: what the compiler decides
+
+- K1. Whether the stride of the operators can be given in every documented spelling: with the
+  clock scheduler `.seconds(1)`, `.seconds(1.5)`, `.milliseconds(500)`, `.microseconds(1)`,
+  `.nanoseconds(1)`; with `ImmediateScheduler.shared` an integer literal and a floating-point
+  literal. The build decides; `api-docs` is corrected from a diagnostic (R28).
+- K2. Whether `timeout` on an upstream whose failure is `Never` builds without `customError`,
+  with `customError: nil`, and with a closure whose body is a call that never returns
+  (`{ fatalError() }` written but never run). The build decides.
+- K3. Whether the result of each operator can be assigned to a variable of the type the table
+  gives, written out in full, and whether `eraseToAnyPublisher()` of each has the `Output` and
+  `Failure` of the table (for `measureInterval` the stride). The build decides.
+
+### D: debounce
+
+Publisher under test: `upstream.debounce(for: 50, scheduler: clock, options: Options(3))`.
+
+- D1. The properties: `upstream` and `scheduler` are what was given (`scheduler` by `===`),
+  `dueTime` is 50, `options` holds 3 when given through the operator and through the
+  initializer, and is `nil` when the operator is called without `options`. Whether building the
+  publisher reads `now` or `minimumTolerance` or calls the scheduler (counters and log directly
+  after the operator returned, before any subscriber).
+- D2. Subscribing, manual upstream: after `subscribe(downstream)`, whether the upstream has
+  received a subscriber and the scheduler's log is empty; after the upstream handed over its
+  subscription, whether the downstream has received `receive(subscription:)` at once (before any
+  stored action is run) and whether the scheduler's log grew.
+- D3. What the upstream subscription is asked for, and when: its log directly after it was handed
+  over, with a downstream that has requested nothing (nothing; `.unlimited`; another amount), and
+  again after the downstream requested `.max(1)` (unchanged; `request(.max(1))`;
+  `request(.unlimited)`).
+- D4. One element at 1000: which method of the scheduler is called and how often; the options it
+  received (3, or `nil` in the form without options); the date (1050, or another); the tolerance
+  (7, that is `minimumTolerance`; zero; another); for the repeating form the interval; the
+  counters of `now` and `minimumTolerance` after the call. The downstream has not received the
+  element before the action is run.
+- D5. The demand the upstream is given back: what `receive(_:)` of the subscriber the upstream
+  holds returns for that element, while the action is still stored.
+- D6. One element at 1000, then advance to 1049: the downstream's log is empty. Advance to 1050:
+  the downstream has the element, and the `now` its log shows.
+- D7. The burst: element 1 at 1000, element 2 at 1020, element 3 at 1040, then advance to 2000.
+  The downstream's log with the `now` of each entry (3 alone at 1090; or others). The scheduler's
+  log shows whether each element caused a call of its own, and the log of the cancellables
+  whether an earlier action was cancelled when a newer element arrived (if the repeating form is
+  used) or was left to run.
+- D8. The stale action, by hand: element 1 at 1000, element 2 at 1020; the action scheduled for
+  element 1 is run by hand first: whether the downstream receives nothing, element 1, or element
+  2. Then the action of element 2: the final log.
+- D9. The early action, by hand: one element at 1000; its action is run by hand with `now` still
+  1000: whether the element is delivered (the operator trusts the scheduler) or not (it compares
+  with `now`), and whether `now` was read (counter).
+- D10. The action twice, by hand: one element, its action run twice: one delivery or two.
+- D11. Separate elements: element 1 at 1000, advance to 1050, element 2 at 1100, advance to 1150:
+  both delivered, with their `now`; the number of scheduler calls.
+- D12. The tie of the page's timeline: element 1 at 1000; `now` set to 1050 by the probe without
+  running anything; element 2 sent; then advance to 2000: whether element 1 is delivered (its
+  action runs although a newer element arrived at its very date) or only element 2.
+- D13. No demand when due: the downstream has requested nothing; one element at 1000, advance to
+  1050: nothing delivered. Then `request(.max(1))`: whether the element is delivered now
+  (kept), never (dropped), and whether the scheduler's log grew.
+- D14. Demand of one: the downstream requested `.max(1)`; element 1 at 1000, advance to 1050,
+  element 2 at 1100, advance to 1150: whether element 2 is delivered. In a second probe the
+  downstream returns `.max(1)` from `receive(_:)` for element 1: whether element 2 is then
+  delivered, and what the upstream subscription's log shows.
+- D15. `.finished` with an element waiting: element 1 at 1000, `.finished` at 1020 (manual
+  upstream or subject). Directly after: the downstream's log (nothing; the completion alone; the
+  element and then the completion) and the scheduler's log (did the completion cause a call:
+  which method, date, options). Then advance to 2000: the final log, with the `now` of each
+  entry. The answers to tell apart: the waiting element is dropped; it is delivered at once
+  before the completion; it is delivered at its date and the completion after it.
+- D16. As D15 with `.failure(e)`.
+- D17. `.finished`, and in another probe `.failure(e)`, with nothing waiting (no element sent, and
+  after an element was delivered): whether the downstream receives it before any stored action
+  is run, and whether the scheduler was called.
+- D18. `cancel()` of the downstream with an element waiting: the upstream subscription's log (one
+  `cancel()`, at once or only after an action ran), the log of the cancellables, and, after
+  advance to 2000, that the downstream received nothing. A second `cancel()` adds nothing.
+- D19. After the end: an element sent by the manual upstream after `.finished` was delivered, and
+  after the downstream cancelled: the scheduler's log does not grow and the downstream receives
+  nothing; what `receive(_:)` returns. Last step, alone.
+- D20. A due time of zero: one element at 1000: whether the scheduler is still called (date 1000)
+  and the downstream has nothing before the action runs, or the element is delivered inside the
+  upstream's call. A due time of -10: the date the scheduler receives (990). Last step, alone,
+  for the negative case.
+- D21. Two subscribers of one debounce publisher over one subject (each with its own log): each
+  element causes one scheduler call per subscriber, and each subscriber receives the last element
+  of a burst once.
+- D22. With `ImmediateScheduler.shared`, due time 1: three elements sent through a subject one
+  after another: the downstream's log after each send (each element at once, or none). Last step,
+  alone, per send.
+
+### H: throttle
+
+Publisher under test: `upstream.throttle(for: 50, scheduler: clock, latest: true)` unless the item
+says `latest: false`.
+
+- H1. The properties: `upstream`, `scheduler` (`===`), `interval` 50, and `latest` as given,
+  through the operator and through the initializer, for both values of `latest`; counters and log
+  directly after the operator returned.
+- H2. Subscribing, manual upstream: as D2 (the subscriber reaches the upstream at once; whether
+  the downstream gets its subscription at once; whether the scheduler is called at subscribing,
+  which would show an interval that begins with the subscription).
+- H3. What the upstream subscription is asked for, and when: as D3.
+- H4. The first element, at 1010 after subscribing at 1000: whether the downstream receives it
+  inside the upstream's call (its log before any stored action is run) or only through the
+  scheduler; in either case which method the scheduler's log shows, with which options (`nil`
+  is expected, the operator having none; the log decides), date, tolerance, and interval, and
+  the counters of `now` and `minimumTolerance`.
+- H5. Where the interval begins: subscribe at 1000, element 1 at 1030, element 2 at 1040. The
+  date of the action that will deliver element 2 tells the readings apart: 1050 (intervals
+  counted from the subscription), 1080 (from the delivery of element 1), 1090 (from the arrival
+  of element 2), or no action at all.
+- H6. `latest: true`, several in one interval: element 1 at 1000, elements 2, 3, 4 at 1010, 1020,
+  1030, then advance to 2000: which of them the downstream receives and at which `now` (4 at
+  1050; or others), and how many scheduler calls the three caused (one, or one each).
+- H7. As H6 with `latest: false`: whether the element delivered for the interval is 2 (the first
+  that arrived after the delivery of 1), or another.
+- H8. An element after a quiet interval: element 1 at 1000, advance to 1200 (nothing waiting),
+  element 2 at 1200: delivered inside the upstream's call or through the scheduler, and the date.
+  Then element 3 at 1210 and advance to 2000: the date at which 3 is delivered (1250, 1260, or
+  another) shows whether the interval restarted at 1200.
+- H9. The pattern of the page's example in ticks: interval 100, elements 1 to 5 at 1030, 1060,
+  1090, 1120, 1150, advancing to each instant before sending, then advance to 2000: the
+  downstream's log with the `now` of each entry.
+- H10. A single element and silence: element 1 at 1000, advance to 2000: delivered once only (no
+  repetition at 1050, 1100, ...), and the number of stored actions and scheduler calls after the
+  advance (whether the operator keeps scheduling while nothing arrives).
+- H11. The stale and the early action, by hand: element 1 at 1000, element 2 at 1010; the action
+  that is to deliver element 2 is run by hand with `now` still 1010: delivered or not, and
+  whether `now` was read. The same action run a second time: nothing more, or element 2 again.
+- H12. No demand when due: the downstream has requested nothing; element 1 at 1000, advance to
+  1100: nothing delivered; then `request(.max(1))`: delivered now, at a later date through a new
+  scheduler call, or never.
+- H13. Demand of one: the downstream requested `.max(1)`; element 1 at 1000, element 2 at 1010,
+  advance to 2000: whether element 2 is delivered. In a second probe the downstream returns
+  `.max(1)` from `receive(_:)` for element 1.
+- H14. The demand the upstream is given back: what `receive(_:)` returns for the first element
+  and for an element that is held.
+- H15. `.finished` with an element held: element 1 at 1000, element 2 at 1010, `.finished` at
+  1020. Directly after: the downstream's log and the scheduler's log. Then advance to 2000: the
+  final log with the `now` of each entry. The answers to tell apart: element 2 dropped and the
+  completion at once; element 2 and the completion at once; element 2 at its date (1050) and the
+  completion after it; the completion scheduled by itself.
+- H16. As H15 with `.failure(e)`.
+- H17. `.finished`, and in another probe `.failure(e)`, with nothing held (before any element,
+  and after element 1 was delivered at once): at once or through the scheduler (method, date).
+- H18. `cancel()` of the downstream with an element held: the upstream subscription's log, the
+  log of the cancellables, and, after advance to 2000, that nothing was delivered.
+- H19. After the end: an element from the manual upstream after the completion was delivered and
+  after a cancel: nothing delivered, the scheduler's log unchanged. Last step, alone.
+- H20. An interval of zero: elements 1, 2, 3 at 1000 without advancing: how many the downstream
+  has before any action is run, and after advance to 1000. An interval of -10: the same, last
+  step, alone.
+- H21. With `ImmediateScheduler.shared`, interval 1, for both values of `latest`: three elements
+  through a subject: the downstream's log after each send. Last step, alone, per send. Two
+  subscribers of one throttle publisher over one subject, clock scheduler: each has its own
+  intervals and receives element 1 once.
+
+### L: delay
+
+Publisher under test:
+`upstream.delay(for: 50, tolerance: 5, scheduler: clock, options: Options(3))` unless the item
+says otherwise.
+
+- L1. The tolerance when none is given: `upstream.delay(for: 50, scheduler: clock)`: the value
+  of the property `tolerance` (7, that is the scheduler's `minimumTolerance`; zero; another) and
+  the counter of `minimumTolerance` directly after the operator returned (read when the publisher
+  is built, or not at all).
+- L2. The properties: `upstream`, `scheduler` (`===`), `interval` 50, `tolerance` 5, `options` 3
+  through the operator and through the initializer; `options` is `nil` when the operator or the
+  initializer is called without it.
+- L3. Subscribing, manual upstream: the subscriber reaches the upstream at once; when the
+  upstream hands over its subscription, the downstream has received `receive(subscription:)`
+  before any stored action is run and the scheduler's log is empty (the page says the
+  subscription is not delayed).
+- L4. One element at 1000: which method of the scheduler is called and how often; the options
+  (3; `nil` in the form without); the date (1050); the tolerance (5 as given; in the form of L1
+  the value L1 found); the counters of `now` and `minimumTolerance`. The downstream has not
+  received the element before advance to 1050 and has it after, at `now` 1050; at 1049 it has
+  not.
+- L5. The demand the upstream is given back: what `receive(_:)` returns for the element while
+  its action is stored. Then the downstream returns `.max(2)` from its own `receive(_:)` when
+  the action runs: whether the upstream subscription receives `request(.max(2))`, another
+  amount, or nothing.
+- L6. `request(_:)` of the downstream, `.max(2)` and then `.unlimited`: what the upstream
+  subscription's log shows and whether the scheduler was called for it (requests pass at once
+  and unchanged, or are delayed).
+- L7. Elements at different instants: 1 at 1000, 2 at 1010, 3 at 1030, then advance to 2000: one
+  scheduler call per element with the dates 1050, 1060, 1080, and the downstream's log with the
+  `now` of each entry.
+- L8. Out of order, by hand: three elements at 1000; the stored actions are run in the reverse
+  order: whether the downstream receives 3, 2, 1 (each action carries its element) or 1, 2, 3
+  (the actions drain a queue); if there is one action only, it is run once.
+- L9. `.finished` at 1020 after element 1 at 1000: whether the scheduler is called for the
+  completion (method, date 1070, tolerance, options); the downstream has nothing before the
+  advance; after advance to 2000 it has the element at 1050 and the completion at 1070.
+- L10. `.failure(e)` in place of `.finished` in L9: whether the failure is held back like the
+  normal completion (date 1070) or delivered at once, and whether the element still stored is
+  then delivered at 1050, or never.
+- L11. The completion before its element, by hand: element 1 and `.finished` at 1000; the action
+  of the completion is run first, then that of the element: the downstream's log (completion
+  alone; completion and then the element; the element and then the completion).
+- L12. A completion alone: `.finished`, and in another probe `.failure(e)`, with no element: the
+  scheduler call and the `now` at which the downstream receives it.
+- L13. `cancel()` of the downstream with an element stored: the upstream subscription receives
+  `cancel()` at once or through the scheduler (its log, and the scheduler's log); after advance
+  to 2000 the downstream has received nothing. A second `cancel()` adds nothing.
+- L14. An element without demand: the downstream has requested nothing and the manual upstream
+  sends an element all the same: whether it is scheduled and delivered. Last step, alone.
+- L15. The action twice, by hand: one element, its action run twice: one delivery or two.
+- L16. An interval of zero: one element at 1000: the scheduler is still called (date 1000) and
+  the downstream has nothing before the action runs, or the element is delivered inside the
+  upstream's call. An interval of -10: the date received (990). Last step, alone, for the
+  negative case.
+- L17. A tolerance of zero and a tolerance larger than the interval (80): the tolerance the
+  scheduler receives is the one given, unchanged.
+- L18. `Just(1).delay(...)` with the clock scheduler and a downstream that requests
+  `.unlimited`: how many scheduler calls there are (one for the element and one for the
+  completion, or one), their dates, and the downstream's log after advance to 2000.
+- L19. With `ImmediateScheduler.shared`, interval 1: `[1, 2, 3].publisher.delay(...)` into a
+  `sink`: the elements and the completion in order, received before `sink` returns.
+- L20. Two subscribers of one delay publisher over one subject: each element causes one
+  scheduler call per subscriber and each subscriber receives each element once.
+
+### T: timeout
+
+Publisher under test: `upstream.timeout(50, scheduler: clock, options: Options(3))`, and with
+`customError: { calls += 1; return e }` where the item says "with the closure".
+
+- T1. The properties: `upstream`, `scheduler` (`===`), `interval` 50, `options` 3 through the
+  operator and through the initializer, `nil` without; `customError` is `nil` when the operator
+  is called without it, and with the closure the stored closure, called by the probe, returns
+  `e` and raises the probe's counter. Building the publisher does not call the closure (the
+  counter is 0) and does not call the scheduler.
+- T2. When the first period begins, manual upstream, subscribing at 1000, the upstream handing
+  over its subscription at 1010, the downstream requesting at 1020: the scheduler's log after
+  each of the three steps shows the step at which the first call is made, which method (the
+  one-shot or the repeating form), its date (1050, 1060, 1070), its tolerance, its interval, and
+  its options (3, or `nil`).
+- T3. The downstream's subscription and the demand: whether `receive(subscription:)` reaches the
+  downstream at once, and what the upstream subscription is asked for before and after the
+  downstream requested `.max(1)` (as D3).
+- T4. Silence without the closure: subscribe at 1000, advance to 1049: the downstream has
+  nothing. Advance to the date T2 found: the downstream receives `.finished`, and the upstream
+  subscription's log shows whether it was cancelled, and how often.
+- T5. Silence with the closure: as T4: the downstream receives `.failure(e)`; the counter of the
+  closure is 0 before the timeout and 1 after; the upstream subscription's log.
+- T6. An element in time: element 1 at 1020: whether the downstream receives it inside the
+  upstream's call or only when a stored action runs (and then the method, the options, and the
+  date of that call); what `receive(_:)` returns to the upstream.
+- T7. The period starts anew: element 1 at 1020; the scheduler's log shows whether a new action
+  was scheduled (date 1070) and the log of the cancellables whether the earlier one was
+  cancelled. Advance to 1069: no completion. Advance to 1070: the completion, at `now` 1070.
+- T8. The stale action, by hand: element 1 at 1020; the action scheduled before it is run by
+  hand: whether the downstream receives a completion (the action times out whatever arrived) or
+  nothing.
+- T9. The early action, by hand: no element; the first action is run by hand with `now` still
+  1000: whether the publisher times out (it trusts the scheduler) or not (it compares with
+  `now`), and whether `now` was read.
+- T10. Elements that keep coming: elements at 1040, 1080, 1120, 1160, advancing to each instant
+  before sending: no timeout, all four delivered; then advance to 2000: the completion at 1210.
+- T11. After the timeout: an element and a completion from the manual upstream, and
+  `request(.max(1))` from the downstream: nothing more reaches the downstream, the upstream
+  subscription's log, the scheduler's log unchanged. Each a last step, alone.
+- T12. The upstream finishes in time: `.finished` at 1020: whether the downstream receives it at
+  once or through the scheduler (method, date, options); the log of the cancellables; after
+  advance to 2000 the downstream has exactly one completion and, with the closure, the counter
+  is 0.
+- T13. As T12 with `.failure(f)`, `f` another value than `e`: the downstream receives
+  `.failure(f)` and the closure is not called.
+- T14. `cancel()` of the downstream at 1020: the upstream subscription's log, the log of the
+  cancellables; after advance to 2000 the downstream has received nothing and the closure was
+  not called.
+- T15. No demand: the downstream never requests; advance to 2000: whether the timeout still
+  ends the stream (a completion needs no demand), and at which `now`.
+- T16. The timeout action twice, by hand: after the timeout the same action is run again: one
+  completion; the closure's counter stays 1.
+- T17. An interval of zero: the date of the first call (equal to `now`) and whether the
+  downstream is completed before any stored action is run. An interval of -10: last step,
+  alone.
+- T18. An upstream that completes while subscribing: `Just(1).timeout(...)` and
+  `Empty<Int, Never>().timeout(...)` into the downstream, clock scheduler: the downstream's log
+  before any stored action is run and after advance to 2000 (the element and one `.finished`,
+  no second completion from the timer), and the scheduler's log.
+- T19. An upstream that never sends: `Empty<Int, Never>(completeImmediately: false)` with the
+  clock scheduler: `.finished` after the advance, without the closure.
+- T20. Two subscribers of one timeout publisher with the closure, each with its own log: each
+  has its own period, and the counter of the closure is 2 after both timed out.
+- T21. The closure returns a different value at each call (the counter is part of the error):
+  the value the downstream receives is that of the first call.
+- T22. With `ImmediateScheduler.shared`, interval 1, a subject as the upstream, into a `sink`:
+  the log directly after `sink` returned (already completed, or not), then after one `send`.
+  Last step, alone, per step.
+- T23. The demand the upstream is given back when the downstream returns `.max(2)` from
+  `receive(_:)`: what `receive(_:)` of the publisher's subscriber returns, or what the upstream
+  subscription is asked for.
+- T24. An element sent from inside the closure through the subject the publisher is subscribed
+  to: whether the downstream receives it before the failure, after it, or not at all. Last
+  step, alone.
+
+### M: measureInterval
+
+Publisher under test: `upstream.measureInterval(using: clock)`. The downstream's elements are
+strides; it records their ticks.
+
+- M1. The properties: `upstream` and `scheduler` (`===`) through the operator and through the
+  initializer. Building the publisher does not read `now` (counter) and does not call the
+  scheduler.
+- M2. The options: `measureInterval(using: clock, options: Options(3))` over a whole exchange
+  (subscription, two elements, completion): whether any method of the scheduler is ever called
+  (the log is empty, or shows calls with 3); the elements and the completion reach the downstream
+  inside the upstream's calls.
+- M3. The first element: manual upstream, subscribing at 1000, the upstream handing over its
+  subscription at 1010, the downstream requesting at 1025, element at 1060: what the downstream
+  receives (60, 50, 35, or nothing), and the counter of `now` after each of the four steps.
+- M4. Later elements: elements at 1060, 1090, 1150: the strides for the second and third (30 and
+  60: each from the element before; or 80 and 140: each from the start).
+- M5. No time between: two elements at the same `now`: a stride of zero is emitted (or nothing).
+- M6. Time going back: `now` set from 1090 to 1070 between two elements: the stride is -20
+  (computed as it is), zero, or 20.
+- M7. How the stride is computed: the probe's time type logs its `distance(to:)` and
+  `advanced(by:)`: for one interval, which is called, on which receiver, with which argument (the
+  earlier instant's `distance(to:)` the later, or another form).
+- M8. The demand: the downstream requests `.max(2)`: what the upstream subscription is asked
+  for. If M3 found that the first element yields nothing: whether the upstream is asked for one
+  more, at subscription or when the first element arrives (what `receive(_:)` returns for it),
+  so that two strides can still arrive from three elements.
+- M9. The demand given back: the downstream returns `.max(2)` from `receive(_:)` for a stride:
+  what `receive(_:)` returns to the upstream for that element.
+- M10. `.finished` at 1100 after an element at 1060: the downstream receives the completion
+  inside the upstream's call and no stride for the 40 ticks before it (the completion is an
+  event; the abstract speaks of events and the result of elements).
+- M11. `.failure(e)`: passed on unchanged, at once; with no element before it.
+- M12. `cancel()` of the downstream: the upstream subscription receives one `cancel()`; an
+  element the manual upstream sends afterwards yields nothing (last step, alone).
+- M13. A single element: `Just(7).measureInterval(using: clock)`: the downstream's log (a stride
+  and the completion, or the completion alone).
+- M14. A synchronous sequence: `[1, 2, 3].publisher.measureInterval(using: clock)`, `now`
+  fixed: how many strides (two or three) and that each is zero. With a scheduler of the probe
+  whose `now` grows by 10 at each read: the strides, which show how many reads lie between two
+  elements.
+- M15. With `ImmediateScheduler.shared`: `[1, 2, 3].publisher.measureInterval(using:)` into a
+  `sink`: how many strides and their `magnitude` (0 is what `distance(to:)` of that scheduler's
+  time type is documented to give).
+- M16. Two subscribers of one publisher over one subject, subscribed at 1000 and at 1030, element
+  at 1060 and at 1100: each has its own reference instant (its own log shows it).
+
+## Boundaries and interactions of each symbol
+
+The items above are grouped by behavior; for each of the 55 symbols the normal case, the boundary,
+and the interaction with another API are these.
+
+- The five operators. Normal: one element, or one period, with the clock scheduler (D4 to D6, H4
+  to H6, L4, T4 to T7, M3 and M4). Boundary: a length of zero and a negative one (D20, H20, L16,
+  T17), no demand (D13, H12, L14, T15), time that does not advance or goes back (M5, M6).
+  Interaction: with `Just`, `Empty`, and a sequence publisher as the upstream, with `sink` as the
+  downstream, and with `ImmediateScheduler` (D22, H21, L18, L19, T18, T19, T22, M13 to M15);
+  one operator after another, `upstream.delay(for: 50, ...).measureInterval(using: clock)` with
+  elements at 1000 and 1030 giving strides measured at 1050 and 1080, and
+  `upstream.debounce(for: 50, ...).timeout(100, ...)` over the same clock, where each element
+  delivered at its debounce date restarts the timeout.
+- The five structures and their conformance to `Publisher`. Normal: subscribing a subscriber of
+  the probe with `subscribe(_:)` and through `receive(subscriber:)` directly gives the same logs.
+  Boundary: a publisher value subscribed twice, and a copy of the value subscribed, behave as
+  two independent subscriptions (D21, H21, L20, T20, M16). Interaction: `eraseToAnyPublisher()`
+  of each behaves as the publisher itself, and each can be the upstream of `map` and `collect()`.
+- `Output` and `Failure`. Normal: a subscriber whose `Input` and `Failure` are the upstream's
+  (the stride, for `Publishers.MeasureInterval`) can be attached (K3). Boundary: an upstream
+  whose failure is `Never` (K2) and one whose output is `Void` or an optional. Interaction: the
+  failure passes through unchanged (D16, D17, H16, H17, L10, L12, T13, M11).
+- `receive(subscriber:)`. Normal, boundary, and interaction as for the structures; the subscriber
+  receives exactly one subscription per call (D2, H2, L3, T3).
+- The five initializers. Normal: the publisher built with the initializer has the properties
+  given (D1, H1, L2, T1, M1) and behaves as the one the operator returns with the same
+  arguments (one element through each). Boundary: `options: nil`, `customError: nil`, a length
+  of zero, and for `Publishers.Delay` the form without `options`. Interaction: the initializer
+  given the properties of an operator's result (`upstream`, the length, `scheduler`, and the
+  rest) yields a publisher that behaves the same.
+- The 20 properties. Normal: the value given (D1, H1, L1, L2, T1, M1). Boundary: `nil` options
+  and closure, a zero and a negative length stored unchanged (reading a property calls nothing),
+  both values of `latest`, the tolerance left out (L1). Interaction: `upstream` of the result,
+  subscribed by itself, is the upstream unchanged; `scheduler` of the result is the object given
+  and schedules for the probe when called directly; `customError` of the result can be called.
+
+## Not probed
+
+What a probe cannot ask, recorded so that the choice is on record as unobserved (R62).
+
+- Whether the five publishers have conformances the pages do not list (`Equatable`, `Sendable`),
+  and whether the four initializers shown without default values have any: a probe must build on
+  both sides, so a use that the pages say does not exist cannot be asked. Nashi declares what
+  the pages show.
+- The operators over the schedulers of Foundation and Dispatch, with real time, and how far a
+  delivery may lie from its date within a tolerance: out of this area, and not reproducible
+  without a clock the probe owns. The tolerance is observed only as the value handed to the
+  scheduler.
+- Elements, requests, and cancellations that arrive from several threads at once: every probe
+  runs on one thread.
+- What `options` of `measureInterval` is used for when the answer to M2 is that the scheduler is
+  never called: nothing a probe can observe then depends on it.
