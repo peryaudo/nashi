@@ -1,0 +1,991 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Tests of the differential fuzzers' machinery (PROMPT.md §7.7): fuzzlib.py (batches, records,
+comparison, the fuzz run, the minimizer) against stand-ins for `tools/conform --fuzz` and
+`harness/oracle-request`, and fuzzlinux.py (the Linux side, the regression cases, the self-check)
+against the stand-ins of the Linux probe runner's own tests for the build gateway and the host.
+What is expected is what fuzz/minimize/README.md says. No test builds or reaches the Mac; the real
+generator and interpreter are checked by `tools/conform --fuzz <Module> --check`.
+
+Run by `tools/conform --ratchet`, and so by `make check` in a full run.
+"""
+import importlib.machinery
+import importlib.util
+import io
+import contextlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+import unittest.mock
+
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+sys.path.insert(0, os.path.dirname(HERE))
+sys.path.insert(0, os.path.join(REPO, "conformance", "ProbeKit", "Linux"))
+import fuzzlib  # noqa: E402
+import fuzzlinux  # noqa: E402
+import runner  # noqa: E402
+import test_runner  # noqa: E402
+
+# The stand-ins model a framework by one rule: a case records the values of its operations in
+# order. On Linux the model has a bug: a sequence that holds both 3 and 7 records "bug" as well.
+# An operation named `mac-crash`, `mac-hang`, or `mac-unstable` does that to the simulator's host,
+# and `linux-crash` or `linux-trap` to the one on Linux.
+CONFORM = r'''#!/usr/bin/env python3
+import json, os, sys
+state = os.environ["FAKE_FUZZ"]
+args = sys.argv[1:]
+with open(os.path.join(state, "conform.jsonl"), "a") as f:
+    f.write(json.dumps(args) + "\n")
+mode = open(os.path.join(state, "conform.mode")).read().strip() if os.path.exists(os.path.join(state, "conform.mode")) else ""
+if mode == "fail":
+    sys.stderr.write("conform: the build daemon did not answer\n")
+    sys.exit(3)
+module, output = args[args.index("--fuzz") + 1], args[args.index("--output") + 1]
+if "--seeds" in args:
+    start, count = int(args[args.index("--seeds") + 1]), int(args[args.index("--seeds") + 2])
+    cases = [{"id": "s%d" % seed, "seed": seed, "class": "valid", "ops": [{"op": "send", "value": value} for value in range(seed % 10 + 1)]}
+             for seed in range(start, start + count)]
+    if mode == "other-ids":
+        cases[0]["id"] = "t0"
+else:
+    cases = json.load(open(args[args.index("--input") + 1]))["cases"]
+outcomes = {}
+for case in cases:
+    values = [op.get("value", op["op"]) for op in case["ops"]]
+    if "linux-crash" in values:
+        outcomes[case["id"]] = {"status": "crash", "detail": "the host ended by signal 11"}
+    elif "linux-trap" in values:
+        outcomes[case["id"]] = {"status": "trap", "trap": "Fake.api()", "detail": "nashi: unimplemented API reached"}
+    else:
+        outcomes[case["id"]] = {"status": "ok", "record": {"kind": "value", "value": values + (["bug"] if 3 in values and 7 in values else [])}}
+if mode == "drop-outcome":
+    outcomes.pop(cases[0]["id"])
+with open(output, "w") as f:
+    json.dump({"fuzz": 1, "module": module, "source_sha256": "a" * 64, "batch": {"fuzz": 1, "module": module, "cases": cases}, "cases": outcomes}, f)
+'''
+
+ORACLE = r'''#!/usr/bin/env python3
+import json, os, sys
+state = os.environ["FAKE_FUZZ"]
+args = sys.argv[1:]
+relative = args[0]
+mode = open(os.path.join(state, "oracle.mode")).read().strip() if os.path.exists(os.path.join(state, "oracle.mode")) else ""
+cases = json.load(open(relative))["cases"]
+with open(os.path.join(state, "oracle.jsonl"), "a") as f:
+    f.write(json.dumps({"args": args, "ids": [case["id"] for case in cases]}) + "\n")
+if mode == "unreachable":
+    print(json.dumps({"id": "j", "ok": False, "queued": True, "error": "the Mac has been unreachable for 300s"}))
+    sys.exit(6)
+if mode == "refused":
+    print(json.dumps({"ok": False, "exit": 2, "error": "the worktree is of another repository", "result": 1, "probes": []}))
+    sys.exit(2)
+fuzz = {"batch": relative, "module": "Model", "cached": False, "status": "golden", "detail": "", "document": None, "cases": {}}
+values = {case["id"]: [op.get("value", op["op"]) for op in case["ops"]] for case in cases}
+whole = [name for name in ("mac-hang", "mac-crash", "mac-unstable") if any(name in found for found in values.values())]
+if mode == "build-error":
+    fuzz.update(status="build_error", detail="Interpreter.swift:3:9: error: cannot find 'x' in scope")
+elif whole and mode != "isolating":
+    # A host that cannot say which case ended it: the batch as a whole gets no document.
+    fuzz.update(status={"mac-hang": "timeout", "mac-crash": "crash", "mac-unstable": "quarantined"}[whole[0]], detail="the batch got no document")
+else:
+    records = [{"key": "fuzz", "kind": "value", "value": {"cases": len(cases)}}]
+    for case in cases:
+        if "mac-crash" in values[case["id"]]:
+            fuzz["cases"][case["id"]] = {"status": "crash", "detail": "Fatal error in the case"}
+        else:
+            records.append({"key": "case " + case["id"], "kind": "value", "value": values[case["id"]]})
+    fuzz["document"] = json.dumps({"probe": "Model/Fuzz/Interpreter", "schema": 1, "source_sha256": "a" * 64, "screenshots": [], "records": records}) + "\n"
+status = 0 if fuzz["status"] == "golden" else 1
+print(json.dumps({"ok": status == 0, "exit": status, "error": None, "result": 1, "kind": "run", "oracle_env_sha256": "e" * 64, "probes": [], "fuzz": fuzz}))
+sys.exit(status)
+'''
+
+
+def sends(*values):
+    return [{"op": "send", "value": value} for value in values]
+
+
+def ok(value):
+    return {"status": "ok", "record": {"kind": "value", "value": value}}
+
+
+class Documents(unittest.TestCase):
+    def test_a_batch_is_what_the_readme_says(self):
+        good = {"fuzz": 1, "module": "Combine", "cases": [{"id": "s1", "ops": [{"op": "send"}]}, {"id": "a.b-c_d", "ops": []}]}
+        self.assertIs(fuzzlib.check_batch(good, "Combine"), good)
+        for change in ({"fuzz": 2}, {"fuzz": True}, {"fuzz": 1.0}, {"module": "Other"}, {"module": 3}, {"cases": {}},
+                       {"cases": [{"id": "s1", "ops": []}, {"id": "s1", "ops": []}]}, {"cases": [{"id": "", "ops": []}]},
+                       {"cases": [{"id": "a/b", "ops": []}]}, {"cases": [{"id": "x" * 81, "ops": []}]}, {"cases": [{"id": "s1"}]},
+                       {"cases": [{"id": "s1", "ops": [{"name": "map"}]}]}, {"cases": [{"id": "s1", "ops": ["send"]}]}, {"cases": ["s1"]}):
+            with self.subTest(change=change), self.assertRaises(fuzzlib.Unusable):
+                fuzzlib.check_batch(dict(good, **change), "Combine")
+        with self.assertRaises(fuzzlib.Unusable):
+            fuzzlib.check_batch([good], "Combine")
+
+    def document(self, records):
+        return json.dumps({"probe": "M/Fuzz/Interpreter", "schema": 1, "source_sha256": "0" * 64, "records": records}).encode()
+
+    def test_the_records_of_a_document_are_its_cases_after_the_header(self):
+        header = {"key": "fuzz", "kind": "value", "value": {"cases": 2}}
+        records = fuzzlib.case_records(self.document([header, {"key": "case s1", "kind": "value", "value": ["a"]}, {"key": "case s2", "value": [2 ** 62]}]), "it")
+        self.assertEqual(records, {"s1": {"kind": "value", "value": ["a"]}, "s2": {"kind": "value", "value": [2 ** 62]}})
+        for bad in ([], [{"key": "case s1", "kind": "value", "value": 1}], [header, {"key": "other", "kind": "value", "value": 1}],
+                    [header, {"key": "case a/b", "kind": "value", "value": 1}], [header, {"key": "case s1", "value": 1}, {"key": "case s1", "value": 1}],
+                    [dict(header, value=3)]):
+            with self.subTest(bad=bad), self.assertRaises(fuzzlib.Unusable):
+                fuzzlib.case_records(self.document(bad), "it")
+        for text in (b"not json", b'{"schema": 1, "records": [], "records": []}', b'{"schema": 1, "records": NaN}', b"\xff"):
+            with self.subTest(text=text), self.assertRaises(fuzzlib.Unusable):
+                fuzzlib.case_records(text, "it")
+
+    def test_the_last_marker_names_the_case_a_host_ended_in(self):
+        self.assertEqual(fuzzlib.last_case("ProbeHost: start X\nNashiFuzz: case s1\nvalue\n  NashiFuzz: case s2  \nFatal error"), "s2")
+        self.assertIsNone(fuzzlib.last_case("ProbeHost: start X\nFatal error: NashiFuzz: unusable input"))
+
+    def test_cases_are_compared_by_the_rules_of_the_comparator(self):
+        self.assertEqual(fuzzlib.differences(ok(["value 1"]), ok(["value 1"])), [])
+        self.assertNotEqual(fuzzlib.differences(ok(["value 1"]), ok(["value 2"])), [])
+        self.assertNotEqual(fuzzlib.differences(ok(["value 1"]), ok(["value 1", "finished"])), [])
+        # Integers match exactly, also beyond what a binary float holds; floats within 1e-6.
+        self.assertEqual(fuzzlib.differences(ok(2 ** 62 + 1), ok(2 ** 62 + 1)), [])
+        self.assertNotEqual(fuzzlib.differences(ok(2 ** 62 + 1), ok(2 ** 62)), [])
+        self.assertNotEqual(fuzzlib.differences(ok(1), ok(1.0)), [])
+        self.assertEqual(fuzzlib.differences(ok(0.5), ok(0.5000005)), [])
+        self.assertNotEqual(fuzzlib.differences(ok(0.5), ok(0.50001)), [])
+        self.assertNotEqual(fuzzlib.differences(ok(1), {"status": "ok", "record": {"kind": "color", "value": 1}}), [])
+        ended = fuzzlib.differences(ok(1), {"status": "trap", "trap": "Publisher.map(_:)", "detail": "x"})
+        self.assertEqual(len(ended), 1)
+        self.assertIn("Publisher.map(_:)", ended[0])
+
+    def test_a_finding_is_same_diff_simulator_crash_or_unstable(self):
+        cases = [{"id": name, "ops": []} for name in ("a", "b", "c", "d", "e")]
+        mac = {"a": ok(1), "b": ok(1), "c": {"status": "crash", "detail": "x"}, "d": {"status": "unstable", "detail": "x"}, "e": {"status": "timeout", "detail": "x"}}
+        linux = {"a": ok(1), "b": ok(2), "c": ok(1), "d": ok(1), "e": {"status": "crash", "detail": "y"}}
+        findings = fuzzlib.judge(cases, linux, mac)
+        self.assertEqual([finding["result"] for finding in findings], ["same", "diff", "simulator_crash", "unstable", "simulator_crash"])
+        self.assertEqual([bool(finding["differences"]) for finding in findings], [False, True, False, False, False])
+        with self.assertRaises(fuzzlib.Failed):
+            fuzzlib.judge(cases, linux, {key: value for key, value in mac.items() if key != "c"})
+        with self.assertRaises(fuzzlib.Failed):
+            fuzzlib.judge(cases, {key: value for key, value in linux.items() if key != "a"}, mac)
+
+
+def reduce(ops, differs):
+    """Runs one reduction to its end against a predicate; returns the sequence and what was tried."""
+    reduction = fuzzlib.Reduction({"id": "x", "ops": list(ops)})
+    asked = []
+    for _ in range(1000):
+        tried = reduction.candidates()
+        if not tried:
+            return reduction.ops, asked
+        for candidate in tried:
+            assert candidate != reduction.ops and tried.count(candidate) == 1
+        asked += tried
+        reduction.advance([differs(candidate) for candidate in tried])
+    raise AssertionError("the reduction did not end")
+
+
+class Minimizer(unittest.TestCase):
+    def test_chunks_are_consecutive_and_as_equal_as_can_be(self):
+        self.assertEqual(fuzzlib.chunks(list(range(7)), 3), [[0, 1, 2], [3, 4], [5, 6]])
+        self.assertEqual(fuzzlib.chunks([1, 2], 2), [[1], [2]])
+        self.assertEqual(fuzzlib.chunks([1], 1), [[1]])
+
+    def test_two_operations_that_differ_together_are_what_is_left(self):
+        for size in (2, 8, 20, 33):
+            ops, _ = reduce(range(size) if size > 7 else [3, 7], lambda candidate: 3 in candidate and 7 in candidate)
+            self.assertEqual(ops, [3, 7])
+
+    def test_the_result_is_minimal_and_keeps_the_order(self):
+        predicates = {
+            "one": lambda c: 5 in c,
+            "three apart": lambda c: {0, 9, 17} <= set(c),
+            "order": lambda c: 4 in c and 11 in c and c.index(4) < c.index(11),
+            "any two": lambda c: len(c) >= 2,
+            "all": lambda c: len(c) == 18,
+            "always": lambda c: True,
+        }
+        for name, differs in predicates.items():
+            with self.subTest(name=name):
+                ops, asked = reduce(range(18), differs)
+                self.assertTrue(differs(ops) or name == "always" and ops == [])
+                self.assertEqual(ops, sorted(ops))
+                for index in range(len(ops)):  # 1-minimal: no single operation can be left out
+                    self.assertFalse(differs(ops[:index] + ops[index + 1:]), ops)
+                self.assertLess(len(asked), 400)
+
+    def test_a_sequence_that_never_differs_again_is_kept_whole(self):
+        ops, asked = reduce(range(6), lambda candidate: False)
+        self.assertEqual(ops, list(range(6)))
+        self.assertTrue(asked)
+
+    def test_an_empty_sequence_and_a_single_operation_end_at_once(self):
+        self.assertEqual(reduce([], lambda candidate: True)[0], [])
+        self.assertEqual(reduce([1], lambda candidate: bool(candidate))[0], [1])
+        self.assertEqual(reduce([1], lambda candidate: True), ([], [[]]))
+
+    def test_cases_are_minimized_together_one_batch_a_round(self):
+        batches = []
+
+        def test(cases):
+            batches.append([case["id"] for case in cases])
+            findings = []
+            for case in cases:
+                values = [op["value"] for op in case["ops"]]
+                differs = (3 in values and 7 in values) if case["id"].startswith("a.") else 12 in values
+                findings.append({"id": case["id"], "case": case, "result": "diff" if differs else "same", "mark": values})
+            return findings
+
+        start = [{"id": name, "case": {"id": name, "ops": sends(*range(16))}, "result": "diff", "mark": "original"} for name in ("a", "b")]
+        best = fuzzlib.minimize(start, test)
+        self.assertEqual(best["a"]["mark"], [3, 7])
+        self.assertEqual(best["b"]["mark"], [12])
+        self.assertEqual(best["a"]["case"]["ops"], sends(3, 7))
+        self.assertTrue(all(any(name.startswith("a.") for name in batch) for batch in batches[:3]))
+        self.assertTrue(all(any(name.startswith("b.") for name in batch) for batch in batches[:3]))
+        for batch in batches:
+            self.assertEqual(len(batch), len(set(batch)))
+            self.assertTrue(all(fuzzlib.CASE_ID.match(name) for name in batch))
+        # A case that nothing reduces keeps the finding it came with.
+        kept = fuzzlib.minimize([dict(start[0], id="c", case={"id": "c", "ops": sends(1, 2, 3)})], lambda cases: [
+            {"id": case["id"], "case": case, "result": "same"} for case in cases])
+        self.assertEqual(kept["c"]["mark"], "original")
+        with self.assertRaises(fuzzlib.Failed):
+            fuzzlib.minimize(start, lambda cases: [])
+
+
+class SidesCase(unittest.TestCase):
+    def setUp(self):
+        self.root = os.path.realpath(tempfile.mkdtemp(prefix="nashi-fuzz-"))
+        self.addCleanup(shutil.rmtree, self.root, True)
+        self.state = os.path.join(self.root, "state")
+        self.work = os.path.join(self.root, "work")
+        os.makedirs(self.state)
+        os.makedirs(self.work)
+        for name, text in (("conform", CONFORM), ("oracle", ORACLE)):
+            with open(os.path.join(self.root, name), "w") as f:
+                f.write(text)
+            os.chmod(os.path.join(self.root, name), 0o755)
+        os.environ["FAKE_FUZZ"] = self.state
+        self.addCleanup(os.environ.pop, "FAKE_FUZZ", None)
+        self.sides = fuzzlib.Sides(self.root, "Model", self.work, conform=[os.path.join(self.root, "conform")], oracle=[os.path.join(self.root, "oracle")])
+
+    def mode(self, name, value):
+        with open(os.path.join(self.state, name + ".mode"), "w") as f:
+            f.write(value)
+
+    def lines(self, name):
+        try:
+            with open(os.path.join(self.state, name + ".jsonl")) as f:
+                return [json.loads(line) for line in f]
+        except FileNotFoundError:
+            return []
+
+    def batches(self):
+        directory = os.path.join(self.root, "fuzz", "Model", "batches")
+        return sorted(os.listdir(directory)) if os.path.isdir(directory) else []
+
+
+class BothSides(SidesCase):
+    def test_a_batch_is_run_on_both_sides_and_judged_case_by_case(self):
+        cases = [{"id": "a", "ops": sends(1, 2)}, {"id": "b", "ops": sends(3, 5, 7)}, {"id": "c", "ops": sends(1) + [{"op": "linux-trap"}]}]
+        findings = self.sides.both("one", cases=cases)
+        self.assertEqual([(finding["id"], finding["result"]) for finding in findings], [("a", "same"), ("b", "diff"), ("c", "diff")])
+        self.assertEqual(findings[1]["mac"], ok([3, 5, 7]))
+        self.assertEqual(findings[1]["linux"], ok([3, 5, 7, "bug"]))
+        self.assertEqual(self.sides.interpreter, "a" * 64)
+        self.assertEqual(self.sides.environment, "e" * 64)
+        request = self.lines("oracle")[0]
+        self.assertRegex(request["args"][0], r"\Afuzz/Model/batches/[0-9a-f]{40}\.json\Z")
+        self.assertEqual(request["ids"], ["a", "b", "c"])
+        self.assertEqual(self.batches(), [])  # the batch file goes when its result is there
+
+    def test_generated_cases_are_those_the_linux_side_made_of_the_seeds(self):
+        findings = self.sides.both("seeds", seeds=(8, 3))
+        self.assertEqual([finding["id"] for finding in findings], ["s8", "s9", "s10"])
+        self.assertEqual(self.lines("conform")[0][:5], ["--fuzz", "Model", "--output", os.path.join(self.work, "linux-seeds.json"), "--seeds"])
+        self.assertEqual(self.lines("oracle")[0]["ids"], ["s8", "s9", "s10"])
+
+    def test_a_linux_run_that_fails_is_no_verdict(self):
+        for mode, said in (("fail", "status 3"), ("drop-outcome", "other cases")):
+            with self.subTest(mode=mode):
+                self.mode("conform", mode)
+                with self.assertRaises(fuzzlib.Failed) as caught:
+                    self.sides.both("x", cases=[{"id": "a", "ops": sends(1)}])
+                self.assertIn(said, str(caught.exception))
+                self.assertEqual(self.lines("oracle"), [])
+
+    def test_a_case_that_ended_the_simulators_host_is_reported_as_that(self):
+        self.mode("oracle", "isolating")
+        cases = [{"id": "a", "ops": sends(1)}, {"id": "b", "ops": [{"op": "mac-crash"}]}, {"id": "c", "ops": sends(2)}]
+        outcomes = self.sides.simulator(cases)
+        self.assertEqual(outcomes["b"], {"status": "crash", "detail": "Fatal error in the case"})
+        self.assertEqual(outcomes["a"], ok([1]))
+        self.assertEqual(len(self.lines("oracle")), 1)
+        self.assertEqual(fuzzlib.judge(cases, {name: ok([1]) for name in "abc"}, outcomes)[1]["result"], "simulator_crash")
+
+    def test_a_batch_without_a_document_is_halved_until_the_case_stands_alone(self):
+        for name, status in (("mac-crash", "crash"), ("mac-hang", "timeout"), ("mac-unstable", "unstable")):
+            with self.subTest(name=name):
+                cases = [{"id": "c%d" % index, "ops": sends(index)} for index in range(8)]
+                cases[5]["ops"] = [{"op": name}]
+                outcomes = self.sides.simulator(cases)
+                self.assertEqual(outcomes["c5"]["status"], status)
+                self.assertEqual({key: value for key, value in outcomes.items() if key != "c5"}, {"c%d" % index: ok([index]) for index in range(8) if index != 5})
+        self.assertEqual(self.batches(), [])
+
+    def test_an_unreachable_mac_keeps_the_batch_for_the_queued_job(self):
+        self.mode("oracle", "unreachable")
+        with self.assertRaises(fuzzlib.Unreachable):
+            self.sides.simulator([{"id": "a", "ops": sends(1)}])
+        self.assertEqual(len(self.batches()), 1)
+        with open(os.path.join(self.root, self.lines("oracle")[0]["args"][0])) as f:
+            self.assertEqual(json.load(f), {"fuzz": 1, "module": "Model", "cases": [{"id": "a", "ops": sends(1)}]})
+
+    def test_an_oracle_that_does_not_run_the_batch_is_a_failure(self):
+        for mode, said in (("refused", "another repository"), ("build-error", "does not build for the simulator")):
+            with self.subTest(mode=mode):
+                self.mode("oracle", mode)
+                with self.assertRaises(fuzzlib.Failed) as caught:
+                    self.sides.simulator([{"id": "a", "ops": sends(1)}])
+                self.assertIn(said, str(caught.exception))
+                self.assertEqual(self.batches(), [])
+
+
+class FuzzRun(SidesCase):
+    def run_seeds(self, first, last, size=4, signature="tree-1"):
+        said = []
+        return fuzzlib.run_seeds(self.sides, first, last, size, signature, said.append), said
+
+    def test_the_run_counts_writes_the_diffs_and_names_what_ended_the_simulator(self):
+        # The stand-in generator gives the seed s the operations 0...s mod 10: 3 and 7 from s7 on.
+        summary, said = self.run_seeds(0, 9)
+        self.assertEqual((summary["cases"], summary["same"], summary["diffs"]), (10, 7, 3))
+        self.assertEqual(summary["seeds"], [0, 9])
+        self.assertEqual(summary["diff_files"], ["work/diffs/s7.json", "work/diffs/s8.json", "work/diffs/s9.json"])
+        self.assertEqual(summary["simulator_crashes"], [])
+        self.assertTrue(summary["oracle_reachable"])
+        self.assertEqual(len(self.lines("conform")), 3)  # 4 + 4 + 2 cases
+        self.assertEqual(self.lines("conform")[2][-3:], ["--seeds", "8", "2"])
+        with open(os.path.join(self.work, "diffs", "s7.json")) as f:
+            diff = json.load(f)
+        self.assertEqual(diff["case"]["ops"], sends(*range(8)))
+        self.assertEqual(diff["mac"], ok(list(range(8))))
+        self.assertEqual(diff["linux"], ok(list(range(8)) + ["bug"]))
+        self.assertTrue(diff["differences"])
+        self.assertEqual((diff["fuzz"], diff["module"], diff["interpreter_sha256"], diff["oracle_env_sha256"]), (1, "Model", "a" * 64, "e" * 64))
+        self.assertEqual(sorted(os.listdir(os.path.join(self.work, "diffs"))), ["s7.json", "s8.json", "s9.json"])
+
+    def test_a_batch_judged_on_the_same_tree_is_kept_and_on_another_judged_again(self):
+        self.run_seeds(0, 7)
+        calls = len(self.lines("conform"))
+        summary, said = self.run_seeds(0, 7)
+        self.assertEqual(len(self.lines("conform")), calls)
+        self.assertEqual((summary["cases"], summary["diffs"], summary["diff_files"]), (8, 1, ["work/diffs/s7.json"]))
+        self.assertTrue(all("kept" in line for line in said))
+        # Another tree: nothing an earlier judgment left stands, a diff file included.
+        stale = os.path.join(self.work, "diffs", "s2.json")
+        shutil.copy(os.path.join(self.work, "diffs", "s7.json"), stale)
+        summary, said = self.run_seeds(0, 7, signature="tree-2")
+        self.assertEqual(len(self.lines("conform")), 2 * calls)
+        self.assertFalse(os.path.exists(stale))
+        self.assertEqual(summary["diff_files"], ["work/diffs/s7.json"])
+
+    def test_the_generator_must_give_the_seeds_it_was_asked_for(self):
+        self.mode("conform", "other-ids")
+        with self.assertRaises(fuzzlib.Failed):
+            self.run_seeds(0, 3)
+
+    def command(self, function, *arguments):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            status = function(*arguments)
+        return status, out.getvalue(), err.getvalue()
+
+    def git_tree(self):
+        """Makes the root a git work tree with the stand-ins where the commands look for them."""
+        for relative, source in (("tools/conform", "conform"), ("harness/oracle-request", "oracle")):
+            os.makedirs(os.path.dirname(os.path.join(self.root, relative)), exist_ok=True)
+            shutil.copy(os.path.join(self.root, source), os.path.join(self.root, relative))
+        with open(os.path.join(self.root, ".gitignore"), "w") as f:
+            f.write("state/\nwork/\n.build/\n")
+        environment = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+        for arguments in (["init", "-q"], ["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "core.hooksPath=/dev/null",
+                                                        "commit", "-q", "-m", "base"]):
+            subprocess.run(["git", "-C", self.root] + arguments, check=True, env=environment, stdout=subprocess.DEVNULL)
+
+    def test_the_run_command_exits_by_what_it_found(self):
+        self.git_tree()
+        status, out, _ = self.command(fuzzlib.main_run, "Model", ["--seeds", "0", "5", "--batch", "3"], self.root)
+        self.assertEqual(status, 0)
+        self.assertEqual((json.loads(out)["cases"], json.loads(out)["diffs"]), (6, 0))
+        self.assertTrue(os.path.isfile(os.path.join(self.root, ".build", "fuzz", "Model", "seeds-0-5", "batch-0-3.json")))
+        status, out, _ = self.command(fuzzlib.main_run, "Model", ["--seeds", "5", "8", "--work", self.work], self.root)
+        self.assertEqual(status, 1)
+        self.assertEqual(json.loads(out)["diffs"], 2)
+        self.mode("oracle", "unreachable")
+        status, out, err = self.command(fuzzlib.main_run, "Model", ["--seeds", "20", "21"], self.root)
+        self.assertEqual(status, 6)
+        self.assertEqual(json.loads(out)["oracle_reachable"], False)
+        self.mode("oracle", "")
+        self.mode("conform", "fail")
+        status, out, err = self.command(fuzzlib.main_run, "Model", ["--seeds", "30", "31"], self.root)
+        self.assertEqual((status, out), (4, ""))
+        self.assertIn("the Linux run failed", err)
+
+    def test_the_run_command_refuses_seeds_it_cannot_use(self):
+        for arguments in (["--seeds", "5", "4"], ["--seeds", "-1", "4"], ["--seeds", "a", "4"], ["--seeds", "1"], [], ["--seeds", "1", "2", "--batch", "0"],
+                          ["--seeds", "1", "2", "--batch", "1001"]):
+            with self.subTest(arguments=arguments), self.assertRaises(SystemExit) as caught:
+                self.command(fuzzlib.main_run, "Model", arguments, self.root)
+            self.assertEqual(caught.exception.code, 2)
+        self.assertEqual(self.lines("conform"), [])
+
+    def test_the_tree_signature_follows_the_sources(self):
+        self.git_tree()
+        first = fuzzlib.tree_signature(self.root, "Model")
+        self.assertEqual(first, fuzzlib.tree_signature(self.root, "Model"))
+        os.makedirs(os.path.join(self.root, "Sources", "Model"))
+        with open(os.path.join(self.root, "Sources", "Model", "a.swift"), "w") as f:
+            f.write("one")
+        second = fuzzlib.tree_signature(self.root, "Model")
+        with open(os.path.join(self.root, "Sources", "Model", "a.swift"), "w") as f:
+            f.write("two")
+        third = fuzzlib.tree_signature(self.root, "Model")
+        with open(os.path.join(self.root, "tools", "conform"), "a") as f:
+            f.write("# changed\n")
+        self.assertEqual(len({first, second, third, fuzzlib.tree_signature(self.root, "Model")}), 4)
+
+    def diff_file(self, name, ops):
+        path = os.path.join(self.root, name + ".diff.json")
+        with open(path, "w") as f:
+            json.dump({"fuzz": 1, "module": "Model", "case": {"id": name, "seed": 5, "class": "valid", "ops": ops}, "differences": ["old"]}, f)
+        return path
+
+    def test_the_minimizer_writes_the_smallest_case_with_what_the_simulator_recorded(self):
+        differing = self.diff_file("s77", sends(*range(12)))
+        gone = self.diff_file("s78", sends(1, 2))
+        crashing = self.diff_file("s79", sends(3, 7) + [{"op": "mac-crash"}])
+        self.git_tree()
+        self.mode("oracle", "isolating")
+        status, out, err = self.command(fuzzlib.main_minimize, ["--module", "Model", "--work", self.work, differing, gone, crashing], self.root)
+        self.assertEqual(status, 0, err)
+        self.assertEqual(json.loads(out), {"module": "Model", "regressions": ["conformance/regressions/Model/s77.json"], "not_differing": ["s78", "s79"]})
+        with open(os.path.join(self.root, "conformance", "regressions", "Model", "s77.json")) as f:
+            regression = json.load(f)
+        self.assertEqual(regression["regression"], 1)
+        self.assertEqual(regression["module"], "Model")
+        self.assertEqual(regression["case"], {"id": "s77", "ops": sends(3, 7)})
+        self.assertEqual(regression["expected"], {"kind": "value", "value": [3, 7]})
+        self.assertEqual(regression["linux"], ok([3, 7, "bug"]))
+        self.assertTrue(regression["differences"])
+        self.assertEqual(regression["origin"], {"id": "s77", "seed": 5, "class": "valid"})
+        self.assertEqual((regression["origin_ops"], regression["interpreter_sha256"], regression["oracle_env_sha256"]), (12, "a" * 64, "e" * 64))
+        self.assertEqual(os.listdir(os.path.join(self.root, "conformance", "regressions", "Model")), ["s77.json"])
+        # What the minimizer wrote is a regression case as the Linux side reads it.
+        self.assertEqual(set(fuzzlinux.regression_modules(self.root)["Model"]), {"s77"})
+
+    def test_the_minimizer_refuses_what_is_no_diff_file(self):
+        good = self.diff_file("s1", sends(3, 7))
+        with open(os.path.join(self.root, "other.json"), "w") as f:
+            json.dump({"fuzz": 1, "module": "Other", "case": {"id": "s2", "ops": []}}, f)
+        with open(os.path.join(self.root, "long.json"), "w") as f:
+            json.dump({"fuzz": 1, "module": "Model", "case": {"id": "s" * 61, "ops": []}}, f)
+        for arguments in ([good, good], [os.path.join(self.root, "other.json")], [os.path.join(self.root, "long.json")], [os.path.join(self.root, "missing.json")],
+                          [self.root]):
+            with self.subTest(arguments=arguments):
+                status, out, err = self.command(fuzzlib.main_minimize, ["--module", "Model", "--work", self.work] + arguments, self.root)
+                self.assertEqual((status, out), (2, ""), err)
+        self.assertFalse(os.path.exists(os.path.join(self.root, "conformance")))
+        self.assertEqual(self.lines("conform"), [])
+
+
+# The stand-in host of the runner's tests, taught the two probes of a fuzzer: the generator
+# records for each seed a case of one `send`, and the interpreter the operations of each case,
+# after the marker line; an operation `crash`, `trap`, `hang`, or `unknown` does what it says.
+FUZZ_HOST = '''
+    if behavior in ("fuzz-generate", "fuzz-interpret"):
+        with open(os.environ["NASHI_PROBE_INPUT"]) as f:
+            given = json.load(f)
+        with open(os.path.join(ROOT, "fuzz.inputs"), "a") as f:
+            f.write(json.dumps(given) + "\\n")
+        records = [{"key": "fuzz", "kind": "value", "value": {"format": 1}}]
+        if behavior == "fuzz-generate":
+            for seed in range(given["generate"]["start"], given["generate"]["start"] + given["generate"]["count"]):
+                name = "s%d" % (seed + 1 if mode == "wrong-seeds" else seed)
+                records.append({"key": "case s%d" % seed, "kind": "value", "value": {"id": name, "seed": seed, "ops": [{"op": "send", "value": seed}]}})
+        for case in given.get("cases", []):
+            sys.stderr.write("NashiFuzz: case %s\\n" % case["id"])
+            kinds = [op["op"] for op in case["ops"]]
+            if "unknown" in kinds:
+                sys.stderr.write("Fatal error: NashiFuzz: unusable input: the operation unknown\\n")
+                die(signal.SIGILL)
+            if "crash" in kinds:
+                sys.stderr.write("boom in the case\\n")
+                die(signal.SIGSEGV)
+            if "trap" in kinds:
+                sys.stderr.write("Fatal error: nashi: unimplemented API reached: Publisher.fake() (declared at Combine/Fake.swift:3)\\n")
+                die(signal.SIGILL)
+            if "hang" in kinds:
+                note("timeout " + identifier)
+                os._exit(70)
+            if mode == "drop-case" and case is given["cases"][0]:
+                continue
+            records.append({"key": "case " + case["id"], "kind": "value", "value": [op.get("value", op["op"]) for op in case["ops"]]})
+        RECORDS[behavior] = records
+'''
+ANCHOR = '    if behavior != "no-document":\n'
+
+
+def fuzzer_source(name, behave, extra=""):
+    return "// SPDX-License-Identifier: Apache-2.0\nimport ProbeKit\n// behave: %s\n%s\nfunc probe_Model_Fuzz_%s(_ r: Recorder) {}\n" % (behave, extra, name)
+
+
+class LinuxCase(unittest.TestCase):
+    def setUp(self):
+        self.tree = test_runner.Tree(self)
+        assert test_runner.HOST.count(ANCHOR) == 1
+        self.tree.write("host.py", test_runner.HOST.replace(ANCHOR, FUZZ_HOST + ANCHOR))
+        self.tree.write("fuzz/Model/Interpreter.swift", fuzzer_source("Interpreter", "fuzz-interpret"))
+        self.tree.write("fuzz/Model/Generator.swift", fuzzer_source("Generator", "fuzz-generate"))
+        self.options = {"gateway": [self.tree.path("gateway")], "registry": [sys.executable, "-B", os.path.join(REPO, "tools", "gen-registry")], "limiter": []}
+
+    def batch(self, *cases):
+        return {"fuzz": 1, "module": "Model", "cases": [{"id": name, "ops": ops} for name, ops in cases]}
+
+    def run_batch(self, *cases, **more):
+        return fuzzlinux.run(self.tree.root, "Model", batch=self.batch(*cases), **dict(self.options, **more))
+
+    def inputs(self):
+        with open(self.tree.path("fuzz.inputs")) as f:
+            return [json.loads(line) for line in f]
+
+    def stop(self, status, said, call):
+        with self.assertRaises(runner.Stop) as caught:
+            call()
+        self.assertEqual(caught.exception.status, status, caught.exception.message)
+        self.assertIn(said, caught.exception.message)
+
+
+class LinuxSide(LinuxCase):
+    def test_a_batch_is_run_by_the_interpreter_built_as_a_probe_of_the_stage(self):
+        result = self.run_batch(("a", sends(1, 2)), ("b", sends(5)))
+        with open(self.tree.path("fuzz", "Model", "Interpreter.swift"), "rb") as f:
+            digest = runner.sha256(f.read())
+        self.assertEqual(result, {"fuzz": 1, "module": "Model", "source_sha256": digest, "batch": self.batch(("a", sends(1, 2)), ("b", sends(5))),
+                                  "cases": {"a": ok([1, 2]), "b": ok([5])}})
+        staged = self.tree.gateway_calls()[0]
+        self.assertIn("probes/probe_Model_Fuzz_Interpreter.swift", staged)
+        self.assertIn("probes/probe_Model_Fuzz_Generator.swift", staged)
+        self.assertEqual(len(self.tree.gateway_calls()), 1)
+        self.assertEqual(self.inputs(), [self.batch(("a", sends(1, 2)), ("b", sends(5)))])
+        # The stage is taken away again, and the host was the one the self-check passed.
+        self.assertEqual(sorted(os.listdir(self.tree.path("conformance", "ProbeKit", "Linux", "Stage"))), [])
+        self.assertGreater(len(self.tree.launches()), 1)
+
+    def test_the_seeds_are_generated_and_then_run_in_the_same_build(self):
+        result = fuzzlinux.run(self.tree.root, "Model", seed_range=(40, 3), **self.options)
+        cases = [{"id": "s%d" % seed, "seed": seed, "ops": sends(seed)} for seed in (40, 41, 42)]
+        self.assertEqual(result["batch"], {"fuzz": 1, "module": "Model", "cases": cases})
+        self.assertEqual(result["cases"], {"s%d" % seed: ok([seed]) for seed in (40, 41, 42)})
+        self.assertEqual(self.inputs()[0], {"fuzz": 1, "module": "Model", "generate": {"start": 40, "count": 3}})
+        self.assertEqual(len(self.tree.gateway_calls()), 1)
+
+    def test_a_case_that_ends_the_host_takes_no_other_case_with_it(self):
+        result = self.run_batch(("a", sends(1)), ("b", [{"op": "crash"}]), ("c", sends(3)), ("d", [{"op": "trap"}]), ("e", [{"op": "hang"}]), ("f", sends(6)))
+        cases = result["cases"]
+        self.assertEqual({name: cases[name] for name in "acf"}, {"a": ok([1]), "c": ok([3]), "f": ok([6])})
+        self.assertEqual(cases["b"]["status"], "crash")
+        self.assertIn("boom in the case", cases["b"]["detail"])
+        self.assertEqual((cases["d"]["status"], cases["d"]["trap"]), ("trap", "Publisher.fake()"))
+        self.assertEqual(cases["e"]["status"], "timeout")
+        self.assertEqual(set(cases["b"]), {"status", "detail"})
+        # Each launch after a case ended the host is given the batch without that case.
+        self.assertEqual([[case["id"] for case in given["cases"]] for given in self.inputs()],
+                         [list("abcdef"), list("acdef"), list("acef"), list("acf")])
+
+    def test_a_batch_whose_every_case_ends_the_host_still_ends(self):
+        result = self.run_batch(("a", [{"op": "crash"}]), ("b", [{"op": "crash"}]))
+        self.assertEqual({name: outcome["status"] for name, outcome in result["cases"].items()}, {"a": "crash", "b": "crash"})
+        self.assertEqual(self.inputs()[-1]["cases"], [])
+
+    def test_an_input_the_interpreter_refuses_is_a_failure_of_the_run(self):
+        self.stop(runner.FAILED, "refused its input", lambda: self.run_batch(("a", sends(1)), ("b", [{"op": "unknown"}])))
+
+    def test_a_document_of_other_cases_than_the_batch_is_a_failure(self):
+        self.tree.mode("host", "drop-case")
+        self.stop(runner.FAILED, "recorded other cases", lambda: self.run_batch(("a", sends(1)), ("b", sends(2))))
+
+    def test_a_generator_that_gives_other_cases_than_the_seeds_is_a_failure(self):
+        self.tree.mode("host", "wrong-seeds")
+        self.stop(runner.FAILED, "another id than its seed", lambda: fuzzlinux.run(self.tree.root, "Model", seed_range=(1, 2), **self.options))
+
+    def test_a_fuzzer_that_does_not_compile_or_is_not_there_stops_the_run(self):
+        self.tree.write("fuzz/Model/Interpreter.swift", fuzzer_source("Interpreter", "fuzz-interpret", "// DOES_NOT_COMPILE"))
+        self.stop(runner.FAILED, "fuzz/Model/Interpreter.swift does not compile", lambda: self.run_batch(("a", sends(1))))
+        os.remove(self.tree.path("fuzz", "Model", "Interpreter.swift"))
+        self.stop(runner.UNUSABLE, "fuzz/Model/Interpreter.swift", lambda: self.run_batch(("a", sends(1))))
+        self.tree.write("fuzz/Model/Interpreter.swift", fuzzer_source("Interpreter", "fuzz-interpret"))
+        os.remove(self.tree.path("fuzz", "Model", "Generator.swift"))
+        self.assertEqual(self.run_batch(("a", sends(1)))["cases"], {"a": ok([1])})
+        self.stop(runner.UNUSABLE, "fuzz/Model/Generator.swift is not there", lambda: fuzzlinux.run(self.tree.root, "Model", seed_range=(1, 2), **self.options))
+        os.symlink(self.tree.path("fuzz", "Model", "Interpreter.swift"), self.tree.path("fuzz", "Model", "Generator.swift"))
+        self.stop(runner.UNUSABLE, "not a regular file", lambda: self.run_batch(("a", sends(1))))
+
+    def test_a_request_that_is_no_fuzz_run_is_refused_before_anything_is_built(self):
+        requests = [
+            lambda: fuzzlinux.run(self.tree.root, "Model", **self.options),
+            lambda: fuzzlinux.run(self.tree.root, "Model", batch=self.batch(("a", [])), seed_range=(1, 1), **self.options),
+            lambda: fuzzlinux.run(self.tree.root, "no/module", batch=self.batch(("a", [])), **self.options),
+            lambda: fuzzlinux.run(self.tree.root, "Other", batch=self.batch(("a", [])), **self.options),
+            lambda: fuzzlinux.run(self.tree.root, "Model", seed_range=(-1, 1), **self.options),
+            lambda: fuzzlinux.run(self.tree.root, "Model", seed_range=(0, 0), **self.options),
+            lambda: fuzzlinux.run(self.tree.root, "Model", seed_range=(0, 1001), **self.options),
+            lambda: fuzzlinux.run(self.tree.root, "Model", seed_range=(0, True), **self.options),
+        ]
+        for index, request in enumerate(requests):
+            with self.subTest(index=index), self.assertRaises(fuzzlib.Unusable):
+                request()
+        self.assertFalse(os.path.exists(self.tree.path("gateway.calls")))
+
+    def test_a_fuzz_run_leaves_what_the_runner_keeps_of_the_probes_of_the_tree(self):
+        self.tree.probe("Foundation/Data/count")
+        self.tree.probe("Foundation/Data/broken", extra="// DOES_NOT_COMPILE")
+        self.tree.run()
+        kept = {}
+        for name in ("excluded.json", "table.json"):
+            with open(self.tree.path(".build", "conform", "conformance", "holdout", name), "rb") as f:
+                kept[name] = f.read()
+        result = self.tree.result("Foundation/Data/count")
+        self.run_batch(("a", sends(1)))
+        for name, data in kept.items():
+            with open(self.tree.path(".build", "conform", "conformance", "holdout", name), "rb") as f:
+                self.assertEqual(f.read(), data, name)
+        self.assertEqual(self.tree.result("Foundation/Data/count"), result)
+        self.assertEqual(self.tree.result("Foundation/Data/count", public=True), result)
+        # No probe of the tree was built or run for the batch.
+        self.assertFalse(any("Foundation" in name for name in self.tree.gateway_calls()[-1]))
+
+    def test_a_session_of_the_merge_queue_does_not_keep_a_batch_from_running(self):
+        os.environ[runner.SESSION] = "0123456789abcdef"
+        self.addCleanup(os.environ.pop, runner.SESSION, None)
+        self.assertEqual(self.run_batch(("a", sends(1)))["cases"], {"a": ok([1])})
+        self.assertEqual(self.run_batch(("a", sends(1)))["cases"], {"a": ok([1])})
+        self.assertEqual(len(self.inputs()), 2)
+        self.assertEqual(os.environ[runner.SESSION], "0123456789abcdef")
+
+
+class Regressions(LinuxCase):
+    def regression(self, name, ops, value, **changed):
+        document = dict({"regression": 1, "module": "Model", "case": {"id": "s9", "ops": ops}, "expected": {"kind": "value", "value": value}}, **changed)
+        return self.tree.write("conformance/regressions/Model/%s.json" % name, json.dumps(document))
+
+    def test_every_case_is_run_and_held_to_what_the_simulator_recorded(self):
+        self.regression("s1", sends(1, 2), [1, 2])
+        self.regression("s2", sends(4), [4, "more"])
+        self.regression("s3", [{"op": "crash"}], ["crash"])
+        entries = fuzzlinux.judge_regressions(self.tree.root, **self.options)
+        self.assertEqual([(entry["id"], entry["result"]) for entry in entries], [("Model/s1", "PASS"), ("Model/s2", "FAIL"), ("Model/s3", "FAIL")])
+        self.assertEqual(entries[0]["details"], [])
+        self.assertTrue(entries[1]["details"])
+        self.assertIn("ended the host (crash)", entries[2]["details"][0])
+        self.assertEqual(len(self.tree.gateway_calls()), 1)
+
+    def test_a_filter_takes_the_cases_of_its_module_only(self):
+        self.regression("s1", sends(1), [1])
+        self.assertEqual(fuzzlinux.judge_regressions(self.tree.root, "Other/Area", **self.options), [])
+        self.assertFalse(os.path.exists(self.tree.path("gateway.calls")))
+        for prefix in ("Model", "Model/Area", "Model/Area/name"):
+            self.assertEqual([entry["result"] for entry in fuzzlinux.judge_regressions(self.tree.root, prefix, **self.options)], ["PASS"])
+
+    def test_a_tree_without_regression_cases_builds_nothing(self):
+        self.assertEqual(fuzzlinux.judge_regressions(self.tree.root, **self.options), [])
+        os.makedirs(self.tree.path("conformance", "regressions", "Model"))
+        self.tree.write("conformance/regressions/.gitkeep", "")
+        self.assertEqual(fuzzlinux.judge_regressions(self.tree.root, **self.options), [])
+        self.assertFalse(os.path.exists(self.tree.path("gateway.calls")))
+
+    def test_an_entry_that_is_no_regression_case_is_refused_and_never_passed_over(self):
+        def cases():
+            yield "another format", lambda: self.regression("s1", [], [], regression=2)
+            yield "another module", lambda: self.regression("s1", [], [], module="Other")
+            yield "no expected record", lambda: self.regression("s1", [], [], expected=[1])
+            yield "no case", lambda: self.regression("s1", [], [], case={"id": "s1"})
+            yield "not json", lambda: self.tree.write("conformance/regressions/Model/s1.json", "{")
+            yield "another suffix", lambda: self.tree.write("conformance/regressions/Model/s1.JSON", "{}")
+            yield "a name that is no case id", lambda: self.tree.write("conformance/regressions/Model/a b.json", "{}")
+            yield "a directory", lambda: os.makedirs(self.tree.path("conformance", "regressions", "Model", "s1.json"))
+            yield "a link", lambda: os.symlink(self.tree.write("elsewhere.json", json.dumps({"regression": 1, "module": "Model", "case": {"id": "s1", "ops": []},
+                                                                                             "expected": {"kind": "value", "value": []}})),
+                                               self.tree.path("conformance", "regressions", "Model", "s1.json"))
+            yield "a name that differs only in letter case", lambda: self.regression("S5", sends(1), [1])
+            yield "a module without a fuzzer", lambda: self.tree.write("conformance/regressions/Other/s1.json", json.dumps(
+                {"regression": 1, "module": "Other", "case": {"id": "s1", "ops": []}, "expected": {"kind": "value", "value": []}}))
+            yield "a FIFO", lambda: os.mkfifo(self.tree.path("conformance", "regressions", "Model", "s1.json"))
+            yield "a file where a module is", lambda: self.tree.write("conformance/regressions/Stray", "x")
+            yield "a module that is no name", lambda: self.tree.write("conformance/regressions/no-module/s1.json", "{}")
+
+        for name, make in cases():
+            with self.subTest(name=name):
+                shutil.rmtree(self.tree.path("conformance", "regressions"), ignore_errors=True)
+                os.makedirs(self.tree.path("conformance", "regressions", "Model"))
+                self.regression("s5", sends(1), [1])
+                make()
+                with self.assertRaises(fuzzlib.Unusable):
+                    fuzzlinux.judge_regressions(self.tree.root, **self.options)
+        self.assertFalse(os.path.exists(self.tree.path("gateway.calls")))
+
+
+CHECK = '''
+TASKS = [{"seeds": (3, 2)}, {"batch": {"fuzz": 1, "module": "Model", "cases": [{"id": "a", "ops": [{"op": "send", "value": 1}]}]}},
+         {"batch": {"fuzz": 1, "module": "Model", "cases": [{"id": "b", "ops": [{"op": "%s"}]}]}, "refused": True}]
+
+
+def verify(answers):
+    (generated, outcomes), (_, fixed), (_, refused) = answers
+    problems = []
+    if [case["id"] for case in generated["cases"]] != ["s3", "s4"] or sorted(outcomes) != ["s3", "s4"]:
+        problems.append("the seeds gave other cases")
+    if fixed != {"a": {"status": "ok", "record": {"kind": "value", "value": [%d]}}}:
+        problems.append("the fixed case recorded %%r" %% (fixed,))
+    if not isinstance(refused, dict) or "refused its input" not in refused.get("refused", ""):
+        problems.append("the batch was not refused: %%r" %% (refused,))
+    return problems
+'''
+
+
+class SelfCheck(LinuxCase):
+    def test_the_tasks_of_a_modules_check_run_in_one_build_and_its_verdict_is_returned(self):
+        self.tree.write("fuzz/Model/check.py", CHECK % ("unknown", 1))
+        self.assertEqual(fuzzlinux.check(self.tree.root, "Model", **self.options), [])
+        self.assertEqual(len(self.tree.gateway_calls()), 1)
+        self.tree.write("fuzz/Model/check.py", CHECK % ("unknown", 2))
+        self.assertEqual(len(fuzzlinux.check(self.tree.root, "Model", **self.options)), 1)
+        # A batch that was to be refused and ran is reported, not passed.
+        self.tree.write("fuzz/Model/check.py", CHECK % ("send", 1))
+        problems = fuzzlinux.check(self.tree.root, "Model", **self.options)
+        self.assertEqual(len(problems), 1)
+        self.assertIn("was not refused", problems[0])
+
+    def test_a_check_that_cannot_be_used_is_refused(self):
+        with self.assertRaises(fuzzlib.Unusable):
+            fuzzlinux.check(self.tree.root, "Model", **self.options)
+        for text in ("TASKS = [", "TASKS = [{'seeds': (0, 0)}]\nverify = len", "TASKS = [{'batch': {}}]\nverify = len", "import nothing_there"):
+            with self.subTest(text=text):
+                self.tree.write("fuzz/Model/check.py", text)
+                with self.assertRaises(fuzzlib.Unusable):
+                    fuzzlinux.check(self.tree.root, "Model", **self.options)
+        self.assertFalse(os.path.exists(self.tree.path("gateway.calls")))
+
+
+def load_conform():
+    loader = importlib.machinery.SourceFileLoader("nashi_conform_for_fuzz_tests", os.path.join(REPO, "tools", "conform"))
+    spec = importlib.util.spec_from_loader(loader.name, loader)
+    module = importlib.util.module_from_spec(spec)
+    loader.exec_module(module)
+    return module
+
+
+class Conform(unittest.TestCase):
+    """tools/conform: the --fuzz command line, and what a plain run says of the regression cases."""
+
+    def conform(self, *arguments):
+        environment = dict(os.environ, NASHI_CONFORM_SELFTEST="1")
+        return subprocess.run([sys.executable, "-B", os.path.join(REPO, "tools", "conform")] + list(arguments), stdin=subprocess.DEVNULL,
+                              capture_output=True, text=True, env=environment, timeout=120)
+
+    def test_a_fuzz_command_line_that_cannot_be_used_is_refused(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bad = os.path.join(directory, "bad.json")
+            with open(bad, "w") as f:
+                f.write('{"fuzz": 1, "module": "Combine", "cases": [{"id": "a"}]}')
+            for arguments in (["--fuzz", "Combine"], ["--fuzz", "Combine", "--seeds", "0", "1", "--input", bad], ["--fuzz", "Combine", "--seeds", "0", "1", "--ratchet"],
+                              ["--fuzz", "Combine", "--seeds", "0", "1", "--filter", "Combine"], ["--fuzz", "Combine", "--check", "--seeds", "0", "1"],
+                              ["--seeds", "0", "1"], ["--input", bad], ["--check"], ["--output", bad], ["--fuzz", "Combine", "--input", bad],
+                              ["--fuzz", "Combine", "--input", directory], ["--fuzz", "Combine", "--seeds", "0", "1001"], ["--fuzz", "Com/bine", "--seeds", "0", "1"],
+                              ["--fuzz", "NoSuchModuleOfNashi", "--check"]):
+                with self.subTest(arguments=arguments):
+                    done = self.conform(*arguments)
+                    self.assertEqual(done.returncode, 2, done.stderr)
+                    self.assertEqual(done.stdout, "")
+
+    def test_a_test_of_the_judges_builds_no_fuzzer_of_the_tree(self):
+        done = self.conform("--fuzz", "Combine", "--seeds", "0", "1")
+        self.assertEqual(done.returncode, 3, done.stderr)
+        self.assertIn("a test of the judges asked for a build", done.stderr)
+
+    def test_a_plain_run_prints_the_regression_cases_that_fail(self):
+        conform = load_conform()
+        entries = [{"id": "Combine/s1", "result": "PASS", "details": []}, {"id": "Combine/s2", "result": "FAIL", "details": ["case.value[1]: expected \"a\", got \"b\""]}]
+        calls = []
+
+        def judged(root, prefix):
+            calls.append((root, prefix))
+            return entries
+
+        with unittest.mock.patch.object(conform.fuzzlinux, "judge_regressions", judged):
+            self.assertEqual(conform.regressions("/tree", "Combine/Area"), entries)
+        self.assertEqual(calls, [("/tree", "Combine/Area")])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            conform.print_regressions(entries)
+            conform.print_regressions([])
+        self.assertEqual(out.getvalue(), "FAIL regression Combine/s2\n    case.value[1]: expected \"a\", got \"b\"\n"
+                                         "conform: regression cases: 1/2 PASS; not everything passes\n")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            conform.print_regressions(entries[:1])
+        self.assertEqual(out.getvalue(), "conform: regression cases: 1/1 PASS\n")
+        for error, status in ((fuzzlib.Unusable("not a regression case"), 2), (runner.Stop(runner.FAILED, "the build daemon did not answer"), 3),
+                              (runner.Stop(runner.LIMITED, "ended"), 6)):
+            def fails(root, prefix, error=error):
+                raise error
+            with unittest.mock.patch.object(conform.fuzzlinux, "judge_regressions", fails), contextlib.redirect_stderr(io.StringIO()) as err:
+                self.assertEqual(conform.regressions("/tree", None), status)
+            self.assertIn(error.message if isinstance(error, runner.Stop) else str(error), err.getvalue())
+
+    def plain(self, conform, entries, *arguments):
+        """A run of this tree with the probes' run and the judge stood in for."""
+        calls = []
+
+        class Session:
+            results, left_out = "/results", frozenset()
+
+            def close(self):
+                calls.append("close")
+
+        class Report:
+            entries, areas, ratchet, overfit, problems, gate, baseline, listed = [], {}, [], [], [], [], False, 0
+
+            def ok(self):
+                return True
+
+        def regressed(root, prefix):
+            calls.append(("regressions", root, prefix))
+            return entries
+
+        out = io.StringIO()
+        with unittest.mock.patch.object(conform, "run_probes", lambda *a, **k: (Session(), None)), \
+                unittest.mock.patch.object(conform.judge, "run", lambda *a, **k: Report()), \
+                unittest.mock.patch.object(conform, "judge_modules", lambda *a, **k: Report()), \
+                unittest.mock.patch.object(conform.verify, "run", lambda *a, **k: None), \
+                unittest.mock.patch.object(conform, "regressions", regressed), unittest.mock.patch.object(conform, "record_is_tracked", lambda root: True), \
+                unittest.mock.patch.object(sys, "argv", ["conform"] + list(arguments)), contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            status = conform.main()
+        return status, out.getvalue(), calls
+
+    def test_a_plain_run_runs_the_regression_cases_after_the_probes_and_fails_with_them(self):
+        conform = load_conform()
+        passing = [{"id": "Combine/s1", "result": "PASS", "details": []}]
+        failing = passing + [{"id": "Combine/s2", "result": "FAIL", "details": ["case.value: differs"]}]
+        status, out, calls = self.plain(conform, passing)
+        self.assertEqual((status, calls), (0, ["close", ("regressions", REPO, None)]))  # after the probes' run gave up its lock
+        self.assertIn("conform: regression cases: 1/1 PASS\n", out)
+        status, out, calls = self.plain(conform, failing, "--filter", "Combine/Subjects/")
+        self.assertEqual((status, calls), (1, ["close", ("regressions", REPO, "Combine/Subjects")]))
+        self.assertIn("FAIL regression Combine/s2\n    case.value: differs\n", out)
+        status, out, calls = self.plain(conform, failing, "--json")
+        document = json.loads(out)
+        self.assertEqual((status, document["ok"], document["regressions"]), (1, False, failing))
+        self.assertEqual(self.plain(conform, 3)[0], 3)  # the cases could not be run: no verdict
+        # The ratchet, the record, and a run for modules do not run them (the docstring of tools/conform).
+        for arguments in (["--record", "--holdout"], ["--modules", "Combine"], ["--ratchet", "--modules", "Combine"]):
+            with self.subTest(arguments=arguments):
+                status, out, calls = self.plain(conform, failing, *arguments)
+                self.assertEqual((status, calls), (0, ["close"]))
+
+    def test_the_ratchet_runs_the_tests_and_the_self_check_of_every_fuzzer_of_the_tree(self):
+        conform = load_conform()
+        with tempfile.TemporaryDirectory() as root:
+            for module, name in (("Beta", "check.py"), ("Alpha", "check.py"), ("Gamma", "Interpreter.swift")):
+                os.makedirs(os.path.join(root, "fuzz", module))
+                open(os.path.join(root, "fuzz", module, name), "w").close()
+            os.makedirs(os.path.join(root, "fuzz", "minimize"))
+            calls, answers, tests = [], {}, []
+
+            class Done:
+                returncode = 0
+
+            def run(argv, **options):
+                tests.append((argv, options["env"].get("NASHI_CONFORM_SELFTEST"), options["env"].get(runner.SESSION)))
+                return Done()
+
+            def check(tree, module):
+                calls.append((tree, module))
+                answer = answers.get(module, [])
+                if isinstance(answer, Exception):
+                    raise answer
+                return answer
+
+            with unittest.mock.patch.object(conform.subprocess, "run", run), unittest.mock.patch.object(conform.fuzzlinux, "check", check), \
+                    unittest.mock.patch.dict(os.environ, {runner.SESSION: "0123456789abcdef"}), contextlib.redirect_stderr(io.StringIO()) as err:
+                self.assertEqual(conform.fuzzer_checks(root), 0)
+                # The tests of this directory, told that they are tests and outside any session; then each fuzzer.
+                self.assertEqual(len(tests), 1)
+                argv, under_test, session = tests[0]
+                self.assertEqual(argv[1:5] + argv[7:], ["-B", "-m", "unittest", "discover", "-p", "test_*.py"])
+                self.assertEqual(os.path.abspath(argv[argv.index("-s") + 1]), os.path.dirname(os.path.abspath(__file__)))
+                self.assertEqual((under_test, session), ("1", None))
+                self.assertEqual(calls, [(root, "Alpha"), (root, "Beta")])
+                self.assertEqual(err.getvalue(), "")
+                answers["Beta"] = ["the fixed case x gave another log"]
+                self.assertEqual(conform.fuzzer_checks(root), 1)
+                self.assertIn("the fuzzer of Beta: the fixed case x gave another log", err.getvalue())
+                answers["Alpha"] = runner.Stop(runner.FAILED, "the build daemon did not answer")
+                self.assertEqual(conform.fuzzer_checks(root), 3)
+                answers["Alpha"] = fuzzlib.Unusable("check.py cannot be used")
+                self.assertEqual(conform.fuzzer_checks(root), 2)
+                # Tests that fail: no fuzzer is built, and the ratchet does not pass.
+                Done.returncode = 1
+                del calls[:]
+                self.assertEqual(conform.fuzzer_checks(root), 1)
+                self.assertEqual(calls, [])
+                self.assertIn("the tests of the differential fuzzers fail", err.getvalue())
+        self.assertTrue(os.path.basename(__file__).startswith("test_"))
+        self.assertTrue(os.path.isfile(os.path.join(REPO, "fuzz", "Combine", "check.py")))
+
+    def test_the_ratchet_of_this_tree_proves_the_fuzzers_before_it_runs_a_probe(self):
+        conform = load_conform()
+        calls = []
+
+        class Stopped(Exception):
+            pass
+
+        def checks(root):
+            calls.append(("fuzzers", root))
+            return 1
+
+        def probes(*arguments, **options):
+            calls.append(("probes",))
+            raise Stopped()
+
+        def ratchet(*arguments, **environment):
+            del calls[:]
+            with unittest.mock.patch.object(conform, "selftest", lambda: 0), unittest.mock.patch.object(conform, "fuzzer_checks", checks), \
+                    unittest.mock.patch.object(conform, "run_probes", probes), unittest.mock.patch.object(sys, "argv", ["conform", "--ratchet"] + list(arguments)), \
+                    unittest.mock.patch.dict(os.environ, environment):
+                if not environment:
+                    os.environ.pop("NASHI_CONFORM_SELFTEST", None)  # patch.dict puts it back
+                try:
+                    return conform.main()
+                except Stopped:
+                    return "ran the probes"
+
+        self.assertEqual(ratchet(), 1)
+        self.assertEqual(calls, [("fuzzers", REPO)])
+        # A change that reaches no judge is given modules, and the fuzzers stand as main's run
+        # judged them; a test of the judges builds nothing of the tree.
+        self.assertEqual(ratchet("--modules", "Combine"), "ran the probes")
+        self.assertEqual(calls, [("probes",)])
+        self.assertEqual(ratchet(NASHI_CONFORM_SELFTEST="1"), "ran the probes")
+        self.assertEqual(calls, [("probes",)])
+
+
+if __name__ == "__main__":
+    unittest.main()

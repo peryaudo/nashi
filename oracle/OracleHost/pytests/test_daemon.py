@@ -27,6 +27,14 @@ import unittest.mock
 import test_run
 from test_run import HELD, REPO, document
 
+
+def load_tests(loader, tests, pattern):
+    """test_run.py, which `make lint` names, runs the tests of this module by its name; the
+    tests of the fuzzers' part in the run and in the daemon (test_fuzz.py) are run with them."""
+    import test_fuzz
+    tests.addTests(loader.loadTestsFromModule(test_fuzz))
+    return tests
+
 FAKE_SSH = r"""#!/usr/bin/env python3
 import json, os, sys
 state = os.environ["FAKE_ORACLE"]

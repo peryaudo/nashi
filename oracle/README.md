@@ -16,6 +16,7 @@ golden, and the line format of `quarantine.txt` in `tools/comparator/README.md`.
 |---|---|---|
 | Job and result | "Job", "Result", "Exit statuses" | `result` 1 |
 | Cache | "Cache" | `cache` 1 |
+| Fuzz batch | "Fuzz batches" | `fuzz-batch` 1 |
 
 ## One queue
 
@@ -31,6 +32,8 @@ its process id.
 ```json
 {"id": "<letters, digits, _ and ->", "kind": "run", "probes": ["Foundation/Data/count"], "worktree": "/absolute/path"}
 ```
+
+`probes` is a list of probe ids, or the one path of a fuzz batch ("Fuzz batches").
 
 `worktree` must be a worktree of this repository. The probes are looked up there, in
 `conformance/probes` and `conformance/holdout`, when the job runs, not when it was queued.
@@ -135,9 +138,60 @@ The `exit` of the result and the exit status of `harness/oracle-request <probe-i
 | 5 | `harness/oracle-request` could not do its work, or the daemon it started ended with a failure while no daemon holds the lock; the job is then taken off the queue, and the message carries the end of `harness/state/oracle-daemon.log` (not a status of a result) |
 | 6 | no result in time: the Mac is unreachable or busy, and the job stays queued (not a status of a result) |
 
+## Fuzz batches
+
+A run job whose one id is `fuzz/<Module>/batches/<name>.json` (a name of 1 to 80 letters, digits,
+`_`, and `-`) runs a batch of a differential fuzzer (PROMPT.md §7.7), so that
+`harness/oracle-request fuzz/<Module>/batches/<name>.json` puts a batch into the oracle queue.
+The file is a batch of that module as `fuzz/minimize/README.md` ("Batch") states it, in the
+worktree that asks, and `fuzz/<Module>/Interpreter.swift` of that worktree is the probe that runs
+it. Such an id beside any other id, a path of another form, a file that is not such a batch, and a
+file or an interpreter that is not a regular file reached through real directories are refused
+with status 2, and nothing is sent.
+
+What the daemon does differs from a run of probes in this:
+
+1. The Mac gets no probe of either set: the tree it is sent holds the interpreter as its one
+   probe, `conformance/probes/<Module>/Fuzz/Interpreter.swift`, an empty holdout, and the batch
+   as `oracle/fuzz-input.json`; `oracle/run.sh` is given `--input` for it and `--timeout 120`,
+   the time one launch of the whole batch may take (`oracle/OracleHost/README.md`, "Input").
+2. Nothing is written into the worktree: no golden, no quarantine line. The document the three
+   runs agreed on is in the result.
+3. The outcome is held to the batch: the document is the interpreter's, with the header record
+   and then one record `case <id>` for each case that did not end the host, in the batch's order,
+   and the cases named as having ended the host are cases of the batch. An outcome that fails
+   this is `error`.
+4. The cache entry is `oracle/cache/fuzz/<key>.json`, where `<key>` is the SHA-256 of the JSON
+   array `[1, "fuzz", "<Module>", "<source_sha256>", "<input_sha256>", "<oracle_env_sha256>"]`
+   (the first member is the number of this convention) as
+   Python's `json.dumps` writes it: the bytes of the interpreter, of the batch file, and of
+   `ORACLE_ENV.json`. The same batch is never run twice, whatever its file is called. The entry
+   holds `fuzz-batch` (the number of this convention), `module`, the three digests, `status`, `detail`, `document`, and `cases`; the
+   statuses cached are those of "Cache", and an entry that is not this makes the batch `error`
+   until the file is removed.
+
+The result has an empty `probes` and the member `fuzz`:
+
+```json
+{
+ "ok": true, "exit": 0, "error": null, "result": 1, "id": "<job id>", "kind": "run",
+ "oracle_env_sha256": "<64 hexadecimal digits>", "probes": [],
+ "fuzz": {"batch": "fuzz/Combine/batches/b1.json", "module": "Combine", "input_sha256": "<of the batch file>",
+          "source_sha256": "<of the interpreter>", "status": "golden", "detail": "", "cached": false,
+          "document": "<the result document's text, or null>",
+          "cases": {"s4": {"status": "crash", "detail": "<what the host printed>"}}}
+}
+```
+
+`status` and `detail` are those of the interpreter in the report of `oracle/run.sh`, and `cases`
+its cases that ended the host, each `crash` or `timeout`. The exit statuses are those of the
+table above with "the batch has a document" for "every probe has a golden": 0 for `golden`, 1 for
+`quarantined`, `build_error`, `crash`, and `timeout`, which are of the batch as a whole, 4 for
+`error`. A job that is refused, or that stopped before the batch was read, has no `fuzz`.
+
 ## Not here yet
 
 - The whole-screen capture with `xcrun simctl io` and the scenario screenshots of §7.8.
-- The fuzzers' batches (§7.7).
+- No fuzz batch has run against the Mac yet: the tests run it against the stand-ins named below.
 - Nothing here has run against the Mac: the tests run the daemon against a stand-in `ssh` that
   runs the same commands on Linux, and against the stand-ins of `oracle/OracleHost/pytests`.

@@ -56,7 +56,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 WITHHELD_LINE = "[a line that names a holdout probe is in the whole report]"
 WITHHELD_LOG = "[this log is the whole console of a launch that also ran a holdout probe; it is in the whole report]"
 WITHHELD_EARLIER = "what an earlier run left for this id says the opposite of this run's outcome (%s); the whole report names it"
-USAGE = "oracle/run.sh [--root <dir>] [--out <dir>] [--work <dir>] [--timeout <seconds>] [--ids-file <file>] [<probe-id>...]"
+USAGE = "oracle/run.sh [--root <dir>] [--out <dir>] [--work <dir>] [--timeout <seconds>] [--ids-file <file>] [--input <file>] [<probe-id>...]"
+# A probe that is given --input reads it from the file this variable names (README.md, "Input").
+INPUT_VARIABLE = "NASHI_PROBE_INPUT"
+INPUT_NAME = "input.json"
+CASE_MARKER = "NashiFuzz: case "
+CASE_ID = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,79}\Z")
+MAX_ENDED = 100
+MAX_CASE_TIMEOUTS = 5
 
 
 class Stop(Exception):
@@ -435,6 +442,7 @@ class Probe:
         self.documents = []
         self.screenshots = []
         self.golden = None
+        self.cases = None  # with --input: the cases that ended the host, each with its status and log
 
     def settle(self, status, detail="", shared=False):
         if self.status is None:
@@ -741,6 +749,7 @@ class Runner:
         self.timeout = timeout
         self.log = log
         self.launches = 0
+        self.input = None  # the bytes the probe of this launch reads, with --input
 
     def launch(self, probes, run):
         """One launch of the host for the probes, in order. Returns the journal's events and the
@@ -762,6 +771,16 @@ class Runner:
             json.dump(plan, f)
         environment = dict(os.environ)
         environment["SIMCTL_CHILD_TZ"] = self.pin["timezone"]
+        environment.pop("SIMCTL_CHILD_" + INPUT_VARIABLE, None)
+        given = os.path.join(self.directory, INPUT_NAME)
+        if os.path.lexists(given):
+            if os.path.islink(given) or not os.path.isfile(given):
+                raise Stop(EXIT_FAILED, "%s is in the way and is not a regular file" % given)
+            os.remove(given)
+        if self.input is not None:
+            with open(given, "wb") as f:
+                f.write(self.input)
+            environment["SIMCTL_CHILD_" + INPUT_VARIABLE] = given
         language = re.split(r"[_-]", self.pin["locale"])[0]
         argv = ["xcrun", "simctl", "launch", "--console", "--terminate-running-process", self.udid, BUNDLE_ID,
                 "-AppleLocale", self.pin["locale"], "-AppleLanguages", "(%s)" % language]
@@ -786,8 +805,9 @@ class Runner:
         plan, out = os.path.join(self.directory, "plan.json"), os.path.join(self.directory, "out")
         if os.path.islink(self.directory) or not os.path.isdir(self.directory):
             return
-        if os.path.isfile(plan) and not os.path.islink(plan):
-            os.remove(plan)
+        for path in (plan, os.path.join(self.directory, INPUT_NAME)):
+            if os.path.isfile(path) and not os.path.islink(path):
+                os.remove(path)
         if os.path.isdir(out) and not os.path.islink(out):
             shutil.rmtree(out)
         if not os.listdir(self.directory):
@@ -872,6 +892,66 @@ class Runner:
             remaining = remaining[settled:]
             if ended and remaining:
                 raise Stop(EXIT_FAILED, "the host ended with %d planned probes not run" % len(remaining))
+
+
+def read_input(path):
+    """The batch of --input: an object with a list `cases` of objects that each have an `id`."""
+    try:
+        data = read_regular(path, "the input")
+        batch = strict_json(data, "the input")
+    except ValueError as error:
+        raise Stop(EXIT_UNUSABLE, str(error))
+    cases = batch.get("cases") if isinstance(batch, dict) else None
+    if not isinstance(cases, list) or not all(isinstance(case, dict) and isinstance(case.get("id"), str) and CASE_ID.match(case["id"]) for case in cases):
+        raise Stop(EXIT_UNUSABLE, "the input is not an object with a list `cases` of objects that each have an `id` of at most 80 "
+                                  "letters, digits, `_`, `.`, and `-`")
+    if len({case["id"] for case in cases}) != len(cases):
+        raise Stop(EXIT_UNUSABLE, "the input has a case twice")
+    return batch
+
+
+def last_case(log):
+    """The case the probe was in when the host ended: the id on the last marker line it printed."""
+    for line in reversed(log.splitlines()):
+        line = line.strip()
+        if line.startswith(CASE_MARKER):
+            return line[len(CASE_MARKER):]
+    return None
+
+
+def run_cases(runner, probe, batch):
+    """The runs of one probe that reads --input (README.md, "Input"). A case that ends the host
+    takes no other case with it: the host is launched again with the input less that case, in
+    this run and the later ones. The documents the runs are compared by are of the same cases,
+    so when a case first ends the host in a later run than the first, the runs begin again."""
+    ended = {}
+    timeouts = 0
+    again = True
+    while again:
+        again = False
+        probe.documents, probe.screenshots = [], []
+        for run in range(1, RUNS + 1):
+            while True:
+                pending = [case for case in batch["cases"] if case["id"] not in ended]
+                runner.input = (json.dumps(dict(batch, cases=pending), sort_keys=True) + "\n").encode("utf-8")
+                runner.run([probe], run)
+                if probe.status not in ("crash", "timeout"):
+                    break
+                identifier = last_case(probe.body)
+                timeouts += probe.status == "timeout"
+                if probe.shared or identifier not in {case["id"] for case in pending}:
+                    return  # the probe ended the host outside every case: the outcome is the probe's
+                if len(ended) >= MAX_ENDED or timeouts > MAX_CASE_TIMEOUTS:
+                    probe.head = "more cases ended the host than one run isolates (%d, or %d by running too long); the last one:" % (MAX_ENDED, MAX_CASE_TIMEOUTS)
+                    return
+                ended[identifier] = {"status": probe.status, "detail": probe.detail}
+                probe.status, probe.body, probe.shared = None, "", False
+                again = again or run > 1
+            if probe.status is not None or again:
+                break
+        if probe.status is not None:
+            break
+    probe.cases = ended
 
 
 def since_start(console, identifier):
@@ -1024,7 +1104,7 @@ def command_line(argv, held):
         return parser
 
     places = options(argparse.ArgumentParser(add_help=False, allow_abbrev=False), ("--root", "--out", "--work"))
-    parser = options(Refusing(add_help=False, allow_abbrev=False), ("--root", "--out", "--work", "--timeout", "--ids-file"))
+    parser = options(Refusing(add_help=False, allow_abbrev=False), ("--root", "--out", "--work", "--timeout", "--ids-file", "--input"))
     parser.add_argument("probes", nargs="*")
     args, refusal = None, None
     try:
@@ -1097,6 +1177,11 @@ def clear_work(work):
 def execute(args, probes_out, held):
     pin, pin_digest = load_pin(args.root)
     ids = requested_ids(args, held)
+    batch = None
+    if args.input is not None:
+        if len(ids) != 1:
+            raise Stop(EXIT_UNUSABLE, "--input is read by one probe; %d were asked for" % len(ids))
+        batch = read_input(args.input)
     differences = environment_differences(args.root, pin)
     if differences:
         raise Stop(EXIT_ENVIRONMENT, "\n".join(differences))
@@ -1136,7 +1221,9 @@ def execute(args, probes_out, held):
         udid, container = prepare_device(pin, app)
         runner = Runner(pin, args.work, udid, container, args.timeout, log)
         try:
-            for run in range(1, RUNS + 1):
+            if batch is not None:
+                run_cases(runner, probes[0], batch)
+            for run in range(1, RUNS + 1 if batch is None else 1):
                 running = [probe for probe in probes if probe.status is None]
                 if running:
                     runner.run(running, run)
@@ -1271,6 +1358,8 @@ def main(argv):
                  "detail": probe.detail, "screenshots": probe.screenshots}
         if probe.golden is not None:
             entry["golden"] = probe.golden
+        if probe.cases is not None:
+            entry["cases"] = probe.cases
         report["probes"].append(entry)
     report["exit"] = status
 

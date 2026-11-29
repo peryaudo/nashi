@@ -97,6 +97,38 @@ def document(identifier, digest, value, keys):
                        "records": [{"key": "v", "kind": "value", "value": value}]}, indent=2, sort_keys=True) + "\n"
 
 
+def cases_document(machine, identifier, digest, behavior, timeout):
+    """What a probe that reads its input records (README.md, "Input"): the header, then one
+    record for each case, after the marker line of the case. `cases` of the probe's behavior says
+    by case id what a case does: `crash` or `timeout` (always), `crash_on` (the numbers of the
+    times the case is run on which it ends the host), `values` (what it records, by the time it
+    is run; otherwise the number of its operations)."""
+    path = os.environ.get("SIMCTL_CHILD_NASHI_PROBE_INPUT")
+    if path is None:
+        sys.stderr.write("Fatal error: NashiFuzz: unusable input: NASHI_PROBE_INPUT is not set\n")
+        sys.exit(134)
+    with open(path) as f:
+        batch = json.load(f)
+    with open(os.path.join(STATE, "inputs.jsonl"), "a") as f:
+        f.write(json.dumps({"path": path, "ids": [case["id"] for case in batch["cases"]], "module": batch.get("module")}) + "\n")
+    counts = load("case-counts.json", {})
+    records = [{"key": "fuzz", "kind": "value", "value": {"cases": len(batch["cases"]), "format": 1}}]
+    for case in batch["cases"]:
+        sys.stderr.write("NashiFuzz: case %s\n" % case["id"])
+        how = behavior["cases"].get(case["id"], {})
+        attempt = counts.get(case["id"], 0) + 1
+        counts[case["id"]] = attempt
+        save("case-counts.json", counts)
+        if how.get("crash") or attempt in how.get("crash_on", []):
+            sys.stderr.write("Fatal error: boom in the case %s\n" % case["id"])
+            sys.exit(134)
+        if how.get("timeout"):
+            timeout()
+        values = how.get("values", [len(case.get("ops", []))])
+        records.append({"key": "case " + case["id"], "kind": "value", "value": values[min(attempt, len(values)) - 1]})
+    return json.dumps({"probe": identifier, "schema": 1, "source_sha256": digest, "screenshots": [], "records": records}, indent=2, sort_keys=True) + "\n"
+
+
 def host(machine, args):
     """The host app, as README.md describes it."""
     directory = os.path.join(STATE, "container", "Documents", "oracle")
@@ -163,6 +195,11 @@ def host(machine, args):
         values = behavior.get("values", [1])
         keys = behavior.get("screenshots", [])
         text = document(identifier, entry["source_sha256"], values[min(attempt, len(values)) - 1], keys)
+        if "cases" in behavior:
+            def timeout():
+                line("timeout " + identifier)
+                sys.exit(70)
+            text = cases_document(machine, identifier, entry["source_sha256"], behavior, timeout)
         if "raw" in behavior:
             text = behavior["raw"]
         if "replace" in behavior:
@@ -261,7 +298,8 @@ def simctl(machine, args):
 def main():
     name, args = sys.argv[1], sys.argv[2:]
     with open(os.path.join(STATE, "calls.jsonl"), "a") as f:
-        f.write(json.dumps({"tool": name, "args": args, "tz": os.environ.get("SIMCTL_CHILD_TZ")}) + "\n")
+        f.write(json.dumps({"tool": name, "args": args, "tz": os.environ.get("SIMCTL_CHILD_TZ"),
+                            "input": os.environ.get("SIMCTL_CHILD_NASHI_PROBE_INPUT")}) + "\n")
     machine = load("machine.json", None)
     if name in machine.get("absent_tools", []):
         sys.exit(127)

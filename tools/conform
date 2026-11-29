@@ -14,7 +14,9 @@ Usage:
       the merge queue passes. A tree in which git tracks none of them is written as before.
   tools/conform --ratchet
       The check of `make check` (§2.3.4): the comparator's own tests, which build and run no
-      probe of this tree, then one build and one run of every probe, on whose results every
+      probe of this tree, then the tests of the differential fuzzers' machinery
+      (fuzz/minimize/tests) and the self-check of every fuzzer (--fuzz <Module> --check,
+      below), then one build and one run of every probe, on whose results every
       probe listed as passing must still pass and the verification of the judges (below) is
       made, of which (b) and (c) must hold. Writes nothing.
   tools/conform --gate --holdout --filter <Module>/<Area>
@@ -53,6 +55,24 @@ Usage:
   tools/conform --selftest
       Run the comparator's own tests, those of the Linux probe runner, and those of the
       verification of the judges.
+  tools/conform --fuzz <Module> --check
+      The self-check of the module's fuzzer, which --ratchet runs for every module that has a
+      fuzz/<Module>/check.py unless it is given --modules: one build, then the tasks
+      of fuzz/<Module>/check.py, whose `verify` says what is wrong with what the generator and
+      the interpreter gave. Exits 0 only when nothing is.
+  tools/conform --fuzz <Module> (--seeds <start> <count> | --input <batch file>) [--output <file>] [--timeout <seconds>]
+      The Linux side of a differential fuzzer (PROMPT.md §7.7; fuzz/minimize/README.md): builds
+      fuzz/<Module>/Interpreter.swift, and Generator.swift, as probes of the stage through the
+      build daemon and runs the batch, or the cases the generator makes of the seeds, which are
+      then part of what is printed: {"fuzz", "module", "source_sha256", "batch", "cases"}, on
+      standard output or into --output. Judges nothing and writes nothing else. --timeout is the
+      time one launch of the whole batch may take (default 120 seconds).
+
+A plain run that built and ran probes of this tree (no --root, --results, --record, or --modules)
+then runs the regression cases under conformance/regressions/ of every module, or of the filter's
+module, in a second build that holds that module's interpreter alone (PROMPT.md §7.7: `make
+conform` always runs them). Each case is printed as it fails, and a case that fails makes the exit
+code 1. --ratchet and --gate do not run them: no record says which of them have passed.
 
 Unless --root or --results says that the results come from somewhere else, every mode first has
 the Linux probe runner (conformance/ProbeKit/Linux/README.md) build the probes through the build
@@ -88,6 +108,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "comparator"))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "conformance", "ProbeKit", "Linux"))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "conformance", "verification"))
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "fuzz", "minimize"))
+import fuzzlib  # noqa: E402
+import fuzzlinux  # noqa: E402
 import judge  # noqa: E402
 import runner  # noqa: E402
 import verify  # noqa: E402
@@ -334,6 +357,103 @@ def run_probes(root, args, mode, modules=None):
         raise runner.Stop(runner.FAILED, "the probe runner failed on a file of its own (%s: %s)" % (type(error).__name__, error.strerror))
 
 
+def fuzz(args, root):
+    """The --fuzz command. Returns its exit code."""
+    try:
+        if args.check:
+            problems = fuzzlinux.check(root, args.fuzz, timeout=fuzzlinux.DEFAULT_TIMEOUT if args.timeout is None else args.timeout)
+            for problem in problems:
+                print("conform: the fuzzer of %s: %s" % (args.fuzz, one_line(problem)))
+            print("conform: the self-check of the fuzzer of %s %s" % (args.fuzz, "found %d problems" % len(problems) if problems else "passed"))
+            return 1 if problems else 0
+        batch = None
+        if args.input is not None:
+            batch = fuzzlib.loads(fuzzlib.read_regular(args.input, "the batch file"), "the batch file")
+        result = fuzzlinux.run(root, args.fuzz, batch=batch, seed_range=None if args.seeds is None else tuple(args.seeds),
+                               timeout=fuzzlinux.DEFAULT_TIMEOUT if args.timeout is None else args.timeout)
+        data = fuzzlib.encode(result)
+        if args.output is not None:
+            fuzzlib.write_file(os.path.abspath(args.output), data)
+        else:
+            sys.stdout.buffer.write(data)
+            sys.stdout.flush()
+        return 0
+    except fuzzlib.Unusable as error:
+        print("conform: %s" % one_line(error), file=sys.stderr)
+        return 2
+    except runner.Stop as error:
+        print("conform: %s" % error.message, file=sys.stderr)
+        return error.status
+    except (fuzzlib.Failed, OSError) as error:
+        print("conform: the fuzz run failed on a file of its own (%s)" % one_line(error), file=sys.stderr)
+        return runner.FAILED
+
+
+def fuzzer_checks(root):
+    """What the ratchet requires of the differential fuzzers (PROMPT.md §7.7), which no oracle
+    judges either: the tests of their machinery (fuzz/minimize/tests), run as the judges' own
+    tests are, and then the self-check of every fuzzer of the tree (fuzz/<Module>/check.py),
+    which builds it. Returns the exit code: 0 only when all of it passed."""
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", **{runner.SELFTEST: "1"})
+    env.pop(runner.SESSION, None)
+    tests = os.path.join(os.path.dirname(fuzzlib.__file__), "tests")
+    status = subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", tests, "-p", "test_*.py"],
+                            env=env, stdout=subprocess.DEVNULL if "--json" in sys.argv else None, preexec_fn=limit_memory).returncode
+    if status != 0:
+        print("conform: the tests of the differential fuzzers fail, so no result of a fuzzer can be trusted", file=sys.stderr)
+        return 1
+    directory = os.path.join(root, "fuzz")
+    try:
+        modules = sorted(name for name in os.listdir(directory) if os.path.lexists(os.path.join(directory, name, "check.py")))
+    except FileNotFoundError:
+        modules = []
+    for module in modules:
+        try:
+            problems = fuzzlinux.check(root, module)
+        except fuzzlib.Unusable as error:
+            print("conform: %s" % one_line(error), file=sys.stderr)
+            return 2
+        except runner.Stop as error:
+            print("conform: the self-check of the fuzzer of %s could not be run: %s" % (module, error.message), file=sys.stderr)
+            return error.status
+        for problem in problems:
+            print("conform: the fuzzer of %s: %s" % (module, one_line(problem)), file=sys.stderr)
+        if problems:
+            print("conform: the self-check of the fuzzer of %s found %d problems, so no result of that fuzzer can be trusted" % (module, len(problems)),
+                  file=sys.stderr)
+            return 1
+    return 0
+
+
+def regressions(root, prefix):
+    """Runs the regression cases under the filter. Returns the entries, or the exit code of a
+    run that judged none."""
+    try:
+        entries = fuzzlinux.judge_regressions(root, prefix)
+    except fuzzlib.Unusable as error:
+        print("conform: %s" % one_line(error), file=sys.stderr)
+        return 2
+    except runner.Stop as error:
+        print("conform: the regression cases could not be run: %s" % error.message, file=sys.stderr)
+        return error.status
+    except (fuzzlib.Failed, OSError) as error:
+        print("conform: the regression cases could not be run (%s)" % one_line(error), file=sys.stderr)
+        return runner.FAILED
+    return entries
+
+
+def print_regressions(entries):
+    """The regression cases that fail, each with its differences, and the count."""
+    for entry in entries:
+        if entry["result"] != "PASS":
+            print("%s regression %s" % (entry["result"], entry["id"]))
+            for line in entry["details"][:5]:
+                print("    " + one_line(line))
+    if entries:
+        passed = len([entry for entry in entries if entry["result"] == "PASS"])
+        print("conform: regression cases: %d/%d PASS%s" % (passed, len(entries), "" if passed == len(entries) else "; not everything passes"))
+
+
 def main():
     parser = argparse.ArgumentParser(description="Judge probes against goldens (PROMPT.md §7.3).")
     parser.add_argument("--filter")
@@ -351,9 +471,29 @@ def main():
     parser.add_argument("--record", action="store_true", help="write STATUS.json and the lists of passing probes even where git tracks them; the merge queue's run")
     parser.add_argument("--verbose", action="store_true")
     parser.add_argument("--json", action="store_true")
-    parser.add_argument("--timeout", type=float, default=runner.DEFAULT_TIMEOUT, help="seconds one probe may run on Linux")
+    parser.add_argument("--timeout", type=float, help="seconds one probe may run on Linux (default %g; with --fuzz, the batch: %g)"
+                        % (runner.DEFAULT_TIMEOUT, fuzzlinux.DEFAULT_TIMEOUT))
+    parser.add_argument("--fuzz", metavar="MODULE", help="run a batch of the module's differential fuzzer on Linux (PROMPT.md §7.7)")
+    parser.add_argument("--seeds", nargs=2, type=int, metavar=("START", "COUNT"), help="with --fuzz: generate the cases of these seeds and run them")
+    parser.add_argument("--input", metavar="FILE", help="with --fuzz: the batch to run")
+    parser.add_argument("--output", metavar="FILE", help="with --fuzz: where the result is written, in place of standard output")
+    parser.add_argument("--check", action="store_true", help="with --fuzz: the self-check of the module's fuzzer (fuzz/<Module>/check.py)")
     parser.add_argument("--modules", metavar="MODULE[,MODULE...]", help="run and judge the probes of these modules only: what a change reaches (tools/check-scope)")
     args = parser.parse_args()
+    if args.fuzz is not None:
+        others = [name for name in ("filter", "results", "root", "modules", "discard", "oracle_daemon") if getattr(args, name) is not None]
+        others += [name for name in ("holdout", "ratchet", "gate", "baseline", "verify_judges", "selftest", "no_write", "record", "verbose", "json") if getattr(args, name)]
+        if others:
+            parser.error("--fuzz runs one batch and judges nothing; it does not go with --%s" % others[0].replace("_", "-"))
+        if args.check and (args.seeds is not None or args.input is not None or args.output is not None):
+            parser.error("--fuzz --check runs the tasks of fuzz/<Module>/check.py; it takes no --seeds, --input, or --output")
+        if not args.check and (args.seeds is None) == (args.input is None):
+            parser.error("--fuzz takes either --seeds <start> <count> or --input <batch file>, or --check")
+        return fuzz(args, os.path.dirname(HERE))
+    if args.seeds is not None or args.input is not None or args.output is not None or args.check:
+        parser.error("--seeds, --input, --output, and --check belong to --fuzz")
+    if args.timeout is None:
+        args.timeout = runner.DEFAULT_TIMEOUT
     if args.modules is not None and (args.selftest or args.verify_judges or args.discard is not None):
         parser.error("--modules belongs to --ratchet, --gate, and a plain run; not to --selftest, --verify-judges, or --discard")
     if sum((args.ratchet, args.gate, args.selftest, args.verify_judges)) > 1:
@@ -387,6 +527,13 @@ def main():
         print("conform: the comparator's own tests fail, so its verdicts cannot be trusted", file=sys.stderr)
         return 1
     root = os.path.abspath(args.root) if args.root else os.path.dirname(HERE)
+    if mode == "ratchet" and args.root is None and args.modules is None and not os.environ.get(runner.SELFTEST):
+        # No oracle judges a generator or an interpreter either: each fuzzer is held to its own
+        # check, which builds it. A test of the judges builds nothing of this tree (the runner
+        # refuses it), so the fuzzers are proven by the check itself, as the probes are run by it.
+        status = fuzzer_checks(root)
+        if status != 0:
+            return status
     results = args.results and os.path.abspath(args.results)
     session = refused = report = verification = modules = None
     kept = False
@@ -444,6 +591,13 @@ def main():
         # passes, and the verdict it reached on what earlier runs left is neither shown nor kept.
         print("conform: %s" % refused.message, file=sys.stderr)
         return refused.status
+    regressed = None
+    if mode == "plain" and session is not None and not args.record and modules is None:
+        # After the probes' run has given up its lock: the regression cases are a build of their own.
+        prefix = args.filter[:-1] if args.filter is not None and args.filter.endswith("/") else args.filter
+        regressed = regressions(root, prefix)
+        if not isinstance(regressed, list):
+            return regressed
     if kept:
         print("conform: STATUS.json and the lists of passing probes are tracked here and were left as they are; "
               "harness/merge-request records them on main", file=sys.stderr)
@@ -454,6 +608,9 @@ def main():
             document["ok"] = document["ok"] and verification.ok()
         if modules is not None:
             document["modules"] = sorted(modules)
+        if regressed is not None:
+            document["regressions"] = regressed
+            document["ok"] = document["ok"] and all(entry["result"] == "PASS" for entry in regressed)
         print(json.dumps(document, indent=1, sort_keys=True))
     else:
         if report is not None:
@@ -467,7 +624,9 @@ def main():
                       % (", ".join(sorted(modules)), "" if mode == "plain" else ", and of the other modules the listed probes that no longer compile"))
         for line in verification.lines() if verification is not None else ():
             print(line)
-    return 0 if (report is None or report.ok()) and (verification is None or verification.ok()) else 1
+        print_regressions(regressed or [])
+    return 0 if (report is None or report.ok()) and (verification is None or verification.ok()) \
+        and all(entry["result"] == "PASS" for entry in regressed or ()) else 1
 
 
 if __name__ == "__main__":
