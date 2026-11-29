@@ -3,7 +3,7 @@
 Current milestone: M3 (Combine)
 Completed milestones: M0, M1, M2
 Last preflight: 2026-11-29
-Last updated: 2026-11-29 (cycle 37)
+Last updated: 2026-11-29 (cycle 38)
 
 ## In progress
 
@@ -27,6 +27,9 @@ Last updated: 2026-11-29 (cycle 37)
   `tools/api-coverage Combine` prints 96.0% (1326 of 1381): the 41 entries of
   `Combine/ErrorHandling` and the 14 of `Combine/Future` name no compile probe. Queued:
   `Combine/AsyncValues`, those two narrow lines, `Combine/fuzzer`.
+
+- Cycle 38 launched `area-loop` for `Combine/AsyncValues` alone in shard-0 (run
+  `wf_cd8c5347-2d5`); if the cycle ends without its result, the item is still queued.
 
 ## Next three things
 
