@@ -79,6 +79,10 @@
   "fails": 0,
   "moved": 0
  },
+ "Combine/fuzzer": {
+  "fails": 0,
+  "moved": 0
+ },
  "Foundation/Calendar": {
   "fails": 0,
   "moved": 0
