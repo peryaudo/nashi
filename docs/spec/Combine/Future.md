@@ -6,8 +6,9 @@ two asynchronous `value` properties, and for the structure `Deferred` with its i
 type aliases, and its property `createPublisher` (PROMPT.md §7.6 step 2). Every statement under
 "Documented behavior" is an own-words summary of the cited page; nothing is quoted. "Unspecified"
 marks what the pages do not say; each such item states the inputs that make the open answers
-differ and the value that tells them apart. The oracle has not run for this area: no statement
-here rests on an observation.
+differ and the value that tells them apart. The only statements that rest on an observation are
+those of the section "Ended the process" (the oracle run of 2026-11-28, which answers item F29)
+and the entry of "Not probed" that follows from it; every other item is still open.
 
 ## Sources
 
@@ -342,7 +343,8 @@ Cancelling
   were delivered: the log is unchanged.
 - F29. `request(.none)` on the subscription of a pending future, and on one of a fulfilled
   future whose downstream has no demand: last step, alone, one probe for each state, each
-  recording a marker before the call and one after it (R64).
+  recording a marker before the call and one after it (R64). Answered: the process ends in both
+  states; see "Ended the process".
 
 The subscription and lifetimes
 - F30. What the subscription a future hands over is: whether it is an object;
