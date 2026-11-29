@@ -7,8 +7,8 @@ and `AsyncThrowingPublisher`, each with its initializer, its `makeAsyncIterator(
 and its nested `Iterator` with `next()` (PROMPT.md §7.6 step 2). Every statement under "Documented
 behavior" is an own-words summary of the cited page; nothing is quoted. "Unspecified" marks what
 the pages do not say; each such item states the inputs that make the open answers differ and the
-value that tells them apart. The oracle has not run for this area: no statement here rests on an
-observation.
+value that tells them apart. Only the section "Ended the process" rests on an observation (the
+oracle run of 2026-11-29, cycle 38); every other statement was written before the oracle ran.
 
 The pages say very little: that the elements of the publisher arrive through `for await`, that
 the sequence ends when the publisher finishes, and that a failure is thrown. When the upstream is
@@ -334,19 +334,16 @@ each step.
 - D3. Three calls of `next()`, each answered by the probe as in D2 with 7, 8, 9: the outcome log
   and the whole upstream log, to show the order request, element, request, element.
 - D4. An element when nobody waits: after D1's first outcome, with the task held, the probe sends
-  8 (an element beyond the demand; last step, alone): the returned demand, and that the call
-  returned.
-- D5. As D4, and then, if D4 did not end the process, the gate opens and the task calls `next()`:
-  the probe waits for an outcome or a new request: the outcome log (`7`, `8`: the element was
-  kept; `7` and a new request in the upstream log: it was dropped), then, where it was dropped,
-  the probe sends 9 and waits: the outcome log.
+  8 (an element beyond the demand). The call ended the process: see "Ended the process"; D2
+  bounds it.
+- D5. As D4, and then the held task calls `next()`: not reached, since D4 ended the process.
 - D6. Two elements for one request: with one `next()` pending the probe sends 7 and 8 one after
-  the other, the task held after its first outcome (near an element beyond the demand; last
-  step of the sending, alone as in D4 if D4 ended the process): both returned demands; then the
-  gate opens and the task calls `next()`: the outcome log and the upstream log, as in D5.
+  the other. The second call ended the process: see "Ended the process"; D1 and D2 bound it.
 - D7. An element before any `next()`: with an iterator made and the task held before its first
-  `next()`, the probe sends 7 (beyond the demand if S3 shows no request; last step, alone): the
-  returned demand and that the call returned.
+  `next()`, the probe sends 7. The call ended the process: see "Ended the process". The probe
+  `held_before_first_next` stops one step short: the upstream log while the task is held, then
+  the gate opens and the task calls `next()`; the probe waits for a request and records the
+  upstream log, sends 7 and records the returned demand, and records the outcome log.
 - D8. The answering manual upstream with the list 1, 2, 3, read by three calls of `next()` and a
   fourth: the outcome log (`1`, `2`, `3`, `nil`) and the upstream log (how many requests: three
   or four, and of what demand). Elements arrive inside `request(_:)` here, not later.
@@ -509,8 +506,38 @@ it; an iterator and its conformance share the items of `next()`.
 | `AsyncPublisher.Element`, `AsyncThrowingPublisher.Element` | K5 | D14 (an optional output), D15 (`Void`) | K7 (through a generic function) |
 | `AsyncPublisher.makeAsyncIterator()` | K6, S3, D1 | S6, S7, S8, S9, S11, I1, I2 | S4, X3, C4 |
 | `AsyncThrowingPublisher.makeAsyncIterator()` | K6, S3, E5 | S4, S6, S7 for the throwing structure | E9, X2 |
-| `AsyncPublisher.Iterator`, its conformance to `AsyncIteratorProtocol`, `next()` | K6, D1, D2, D3, D8 | D4 to D7, E1 to E4, E12, C1, C3 to C5, C11, I3, I4 | K7, C7 to C10, D11 to D13, I5, X4, X5, X8, X9 |
+| `AsyncPublisher.Iterator`, its conformance to `AsyncIteratorProtocol`, `next()` | K6, D1, D2, D3, D8 | D4, D6, D7 (ended the process), D7's bounding probe, E1 to E4, E12, C1, C3 to C5, C11, I3, I4 | K7, C7 to C10, D11 to D13, I5, X4, X5, X8, X9 |
 | `AsyncThrowingPublisher.Iterator`, its conformance to `AsyncIteratorProtocol`, `next()` | K6, E5, E10 | E6, E7, E12, E13, C2, and C3 to C5 for the throwing iterator | K7, K8, E9, X2, X7 |
+
+## Ended the process
+
+Source: the oracle run of 2026-11-29 (cycle 38) of this area. Each public probe below ended the
+oracle host's process; the oracle keeps no record of a probe that ends, so the call that ended
+it is the one its prefix does not share with a probe that has a golden. The probes were removed,
+and the probes named beside each case bound it (RULEBOOK R64).
+
+Precondition, for every case: the manual upstream calls `receive(_:)` on the subscriber of an
+`AsyncPublisher` iterator while that subscriber's outstanding demand (what it requested, plus
+what its `receive(_:)` calls returned, less the elements already delivered) is zero. The
+precondition is taken from the three recorded cases, which all meet it; no golden of this area
+contradicts it, since every golden that delivers an element to the iterator's subscriber does so
+with a demand outstanding.
+
+- An element when nobody waits (D4): the iterator made inside the task, one `next()` answered
+  with 7 (returned demand `max(0)`), the task held before its second `next()`; the upstream log
+  holds one `request max(1)`; the probe sends 8 (probe `element_without_waiter`, removed; D5's
+  probe `element_without_waiter_then_next`, which makes the same call first, removed with it).
+  Bounded by `demand_not_ahead` (the same state, recorded while held, then the second `next()`
+  and its request before 8 is sent).
+- Two elements for one request (D6): one `next()` pending and its `request max(1)` logged, the
+  probe sends 7 (returned demand `max(0)`) and at once 8 (probe `two_elements_one_request`,
+  removed). Bounded by `demand_first_next` (the same state and the one element) and
+  `demand_not_ahead` (8 sent after a second request).
+- An element before any `next()` (D7): the iterator made inside the task, the task held before
+  its first `next()`, the upstream log as `held_before_first_next` records it while held; the
+  probe sends 7 (probe `element_before_next`, removed). Bounded by `held_before_first_next` (the same state, recorded
+  while held, then the first `next()` and its request before 7 is sent) and
+  `subscribe_on_make_iterator` (no request after `makeAsyncIterator()` alone).
 
 ## Not probed
 

@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
-// Unspecified in the documentation: an element sent to the manual upstream's subscriber after makeAsyncIterator() and before any next(), the task held before its first call (beyond the demand if no request was made; last step, alone): the upstream log, the returned demand and that the call returned (memo item D7).
+// Unspecified in the documentation: the manual upstream's log while the task that made an AsyncPublisher iterator is held before its first next(), then the request that call makes, the demand returned for the element sent after it, and the outcome (memo item D7, one step short of the call that ended the process).
 import Combine
 import Foundation
 import ProbeKit
 
-func probe_Combine_AsyncValues_element_before_next(_ r: Recorder) {
+func probe_Combine_AsyncValues_held_before_first_next(_ r: Recorder) {
     enum TheError: Error, Equatable {
         case first
         case second
@@ -320,7 +320,15 @@ func probe_Combine_AsyncValues_element_before_next(_ r: Recorder) {
     guard run.wait({ gate.arrivals >= 1 }) else {
         return halt("the task at the gate", [("upstream", up.log)])
     }
+    r.record("upstream while held", up.log.entries)
+    gate.open()
+    guard run.wait({ up.log.count("request") >= 1 }) else {
+        return halt("the first request", [("upstream", up.log), ("outcomes", out)])
+    }
     r.record("upstream before the element", up.log.entries)
-    let demand = up.send(7)
-    r.record("returned demand", demand)
+    r.record("returned demand", up.send(7))
+    guard run.wait({ out.count >= 2 }) else {
+        return halt("the outcome", [("outcomes", out)])
+    }
+    r.record("outcomes", out.entries)
 }
