@@ -20,7 +20,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 ## Combine
 
 - 2026-11-29 API coverage (`tools/api-coverage Combine`, `b004e83d`): 96.0%, 1326 of 1381, no trap; `Combine/ErrorHandling` (41) and `Combine/Future` (14) name no compile probe (queued).
-- 2026-11-29 `Combine/Buffering` (cycle 37, seven open): no golden decides a completion after a cancel inside `receive(_:)` or a failure inside the buffer's first request; the `dropOldest` trap is queued (R64).
+- 2026-11-29 `Combine/Buffering` (cycle 37, 7 open): no golden decides a completion after a cancel inside `receive(_:)` or a failure inside the buffer's first request; `dropOldest` trap queued (R64).
 - 2026-11-29 `Combine/Debugging` (cycle 36, five open): no golden decides a subscription handed to `handleEvents` or `print` after a completion or a cancel, a completion before any subscription, or the description of `Subscriptions.empty` (Nashi answers "Empty"); the oracle's diagnostic for `HandleEvents.init` without `receiveRequest:` is not on record.
 - 2026-11-29 `Combine/Future` (cycle 35, seven open): no golden decides a settled future's hold on a waiting subscriber without demand, a promise called inside `receive(subscription:)`, or `request(.none)` after a cancel or a delivery (Nashi traps); memo items D5, F34 (R63).
 - 2026-11-29 `Combine/Connectable` (cycle 34, seven open): no golden decides a cancel during `connect()` of `autoconnect()`, a `multicast` closure reaching its publisher, the mirror children of a `PassthroughSubject` subscription, or that `Autoconnect` cannot be subclassed; the memo keeps "Unspecified" items as worded before the run (R63).
