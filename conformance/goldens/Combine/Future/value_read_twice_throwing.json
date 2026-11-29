@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Future/value_read_twice_throwing",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["4", "4"]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1777b7cd8084871cb59dfa8ab7777fc9fa69b2d6e65eaed9306d8fca81c18bdc"
+}
