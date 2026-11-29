@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Connectable/share_second_subscriber",
+  "records": [
+    {
+      "key": "after first",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw sorted",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events sorted",
+      "kind": "value",
+      "value": ["[second subscribes] up has no subscriber to hand a subscription to", "[start] up gets subscriber #0", "[start] up hands over subscription 0"]
+    },
+    {
+      "key": "down1 events",
+      "kind": "value",
+      "value": ["[start] down1 gets subscription"]
+    },
+    {
+      "key": "down2 events",
+      "kind": "value",
+      "value": ["[second subscribes] down2 gets subscription"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b50e04a80d522435f05eb52164f44d8fa68b27408097f9e0bf7e71a2dd1dd90"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/share_receive_subscriber_direct_other",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[start] down requests unlimited", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] up subscription 0 request unlimited", "[start] up sends 101 to #0", "[start] down gets 101", "[start] up gets back max 0 from #0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fea916dc5c67cb963016c87e8ead6af7e9358d2953655231ad5a34d0ebff3da"
+}

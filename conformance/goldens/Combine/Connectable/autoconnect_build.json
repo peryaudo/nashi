@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Connectable/autoconnect_build",
+  "records": [
+    {
+      "key": "operator upstream is conn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initializer upstream is conn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "connects",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "receives",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "connection released",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df75b0bcd9b7da766c9217b1c9d460fd634c8ecd67b5a7b67f30c9143dae9bc6"
+}

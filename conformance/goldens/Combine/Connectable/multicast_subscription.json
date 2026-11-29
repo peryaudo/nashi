@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Connectable/multicast_subscription",
+  "records": [
+    {
+      "key": "subscription present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscription is empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subscription description",
+      "kind": "value",
+      "value": "Multicast"
+    },
+    {
+      "key": "subscription mirror labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "subscription mirror style",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "subscription playground",
+      "kind": "value",
+      "value": "Multicast"
+    },
+    {
+      "key": "identifiers differ",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da969ce7aa60f5fc12b4eddb126532ed0f6ceb87b744f9cb38f058e4266bedb0"
+}

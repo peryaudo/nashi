@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Connectable/autoconnect_passes_through",
+  "records": [
+    {
+      "key": "connects",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "receives",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "connection released",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] conn gets subscriber #1", "[start] down gets subscription", "[start] down requests max 1", "[start] conn connect #1", "[start] conn connect #1 returns", "[values] down gets 1", "[finish] down gets finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9797f5216709904d2eeee78c50a43a7fb585875a468d2eb5b2859632fd26113"
+}

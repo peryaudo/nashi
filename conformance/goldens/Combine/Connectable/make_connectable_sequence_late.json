@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/make_connectable_sequence_late",
+  "records": [
+    {
+      "key": "subscriptions after connect",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "subscriptions",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[late subscribes] late gets subscription", "[late subscribes] late requests unlimited", "[late subscribes] late gets 1", "[late subscribes] late gets 2", "[late subscribes] late gets 3", "[late subscribes] late gets finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d842f7c517a1f710b7da9606ef193bed2160029072075942bb2b793f950dc52d"
+}

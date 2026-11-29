@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Connectable/autoconnect_subscriber_identity",
+  "records": [
+    {
+      "key": "conn saw",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a98ab6bd3162c49346a8015563e37cac6216d8dcc0c577e598122ca0c117dd9f"
+}

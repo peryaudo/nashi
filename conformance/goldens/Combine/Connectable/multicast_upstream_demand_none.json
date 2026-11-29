@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/multicast_upstream_demand_none",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] subject gets subscriber: not AnySubscriber, other", "[start] down gets subscription", "[start] up gets subscriber #0", "[hand over] up hands over subscription 0", "[hand over] subject send subscription"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cce46a8ca76b9243728631055d3a095d5eecd120a220dcfd06fa610b47ca32f2"
+}

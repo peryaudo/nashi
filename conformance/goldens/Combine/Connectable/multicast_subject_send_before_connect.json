@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/multicast_subject_send_before_connect",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "upstream saw",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[start] down requests unlimited", "[send into subject] down gets 9"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbad2baf11c3ab35a4e0e8c91027aaff0503535cbfd09ffb498057d96cacd896"
+}

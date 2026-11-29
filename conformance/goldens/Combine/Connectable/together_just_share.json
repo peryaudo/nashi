@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Connectable/together_just_share",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["Sent", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98b91e25141093630f603880c7ff89715af0f75b9c482136cc17504c2fb8dd3a"
+}

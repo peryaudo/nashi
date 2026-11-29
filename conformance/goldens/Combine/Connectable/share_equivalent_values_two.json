@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Connectable/share_equivalent_values_two",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw sorted",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events sorted",
+      "kind": "value",
+      "value": ["[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] up subscription 0 request unlimited", "[values] up gets back max 0 from #0", "[values] up gets back max 0 from #0", "[values] up gets back max 0 from #0", "[values] up sends 1 to #0", "[values] up sends 2 to #0", "[values] up sends 3 to #0"]
+    },
+    {
+      "key": "down1 events",
+      "kind": "value",
+      "value": ["[start] down1 gets subscription", "[start] down1 requests unlimited", "[values] down1 gets 1", "[values] down1 gets 2", "[values] down1 gets 3"]
+    },
+    {
+      "key": "down2 events",
+      "kind": "value",
+      "value": ["[start] down2 gets subscription", "[start] down2 requests unlimited", "[values] down2 gets 1", "[values] down2 gets 2", "[values] down2 gets 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "587407e295adc3882d4231c570b0b87c84cfe1309d28b650f48da7108c429438"
+}

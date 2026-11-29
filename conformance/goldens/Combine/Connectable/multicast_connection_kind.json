@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Connectable/multicast_connection_kind",
+  "records": [
+    {
+      "key": "connection is AnyCancellable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "connection is an object",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "204a02aeb7563e813b90111f4ca6c1404f4c71262b9aea543bfd356408be884f"
+}

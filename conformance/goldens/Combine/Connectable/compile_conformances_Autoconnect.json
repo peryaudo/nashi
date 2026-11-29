@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Connectable/compile_conformances_Autoconnect",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ace9dbb3a712562c2e6998dcee5a0fe749caef6c155b3a1d29335e4e58d90183"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/make_connectable_upstream_demand_unlimited",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[request] down requests unlimited", "[connect] up gets subscriber #0", "[hand over] up hands over subscription 0", "[hand over] up subscription 0 request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bc6f4b1dc51f5cab4dfc95d84e61d32ed1361567ebf8401e74facea685740b5"
+}

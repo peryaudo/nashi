@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/make_connectable_upstream_demand_late_request",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[request after connect] down requests max 1", "[request after connect] up subscription 0 request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59c69d68aea4110aad083f3ba69a56dd3743c1cf666c4275c6da226dffbdd88f"
+}

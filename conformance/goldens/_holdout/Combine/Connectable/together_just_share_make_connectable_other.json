@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Connectable/together_just_share_make_connectable_other",
+  "records": [
+    {
+      "key": "first before connect",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "second before connect",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["Other", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["Other", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b0852f39ab5efa1a8600051c894ef7db0fc1881a64efb948f3fbf6e6918e579"
+}

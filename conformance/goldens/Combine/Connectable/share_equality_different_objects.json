@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Connectable/share_equality_different_objects",
+  "records": [
+    {
+      "key": "two over one upstream ==",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "two over one upstream !=",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two over equal Just ==",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "two over equal Just !=",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea8829bb2cf20454ad7e1a15acbd489000f4f07f6cfd85d9fdcae5b5656ed370"
+}

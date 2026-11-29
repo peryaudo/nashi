@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/make_connectable_connect_without_downstream",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[connect] up gets subscriber #0", "[hand over] up hands over subscription 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dabc57c8b746de87faf115bdc7c95c1d81cd70a1f2fe1557a8663e36ad206ee3"
+}

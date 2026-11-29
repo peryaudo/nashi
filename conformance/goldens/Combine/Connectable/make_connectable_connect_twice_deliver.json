@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/make_connectable_connect_twice_deliver",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "upstream saw",
+      "kind": "value",
+      "value": ["not AnySubscriber, other", "not AnySubscriber, other"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[start] down requests unlimited", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] up subscription 0 request unlimited", "[second connect] up gets subscriber #1", "[second connect] up hands over subscription 1", "[second connect] up subscription 1 request unlimited", "[value to each] up sends 1 to #0", "[value to each] down gets 1", "[value to each] up gets back max 0 from #0", "[value to each] up sends 1 to #1", "[value to each] down gets 1", "[value to each] up gets back max 0 from #1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4ea9a5d0f784deaee6151ee1904680b15e7e38d588b99fcde1d0b4cb6305b07"
+}

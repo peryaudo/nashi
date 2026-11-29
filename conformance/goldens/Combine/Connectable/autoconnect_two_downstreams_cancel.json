@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Connectable/autoconnect_two_downstreams_cancel",
+  "records": [
+    {
+      "key": "released after first",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "connects",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "receives",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "connection released",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "events sorted",
+      "kind": "value",
+      "value": ["[second cancels] connection 1 cancel", "[start] conn connect #1", "[start] conn connect #1 returns", "[start] conn gets subscriber #1", "[start] conn gets subscriber #2"]
+    },
+    {
+      "key": "down1 events",
+      "kind": "value",
+      "value": ["[start] down1 gets subscription", "[first cancels] down1 cancels"]
+    },
+    {
+      "key": "down2 events",
+      "kind": "value",
+      "value": ["[start] down2 gets subscription", "[second cancels] down2 cancels"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e8e8ebe6b47850ae70818f66fe77ebcaaaf5145d1185555f7b30b3f2d72c036"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/multicast_properties_subject",
+  "records": [
+    {
+      "key": "upstream is up",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first is the subject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second is the subject",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9375f51b70f788befe1590a8a3140bcfdf6d97bd688b03d32c91fe2de359c721"
+}

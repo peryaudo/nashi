@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Connectable/make_connectable_subscription_identity",
+  "records": [
+    {
+      "key": "both present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identifiers differ",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first is empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "second is empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d11781bd4f75d4a61cc2c98563275e146293f78374a1cac69a9654006d17af3"
+}

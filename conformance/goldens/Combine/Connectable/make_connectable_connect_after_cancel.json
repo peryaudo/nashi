@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/make_connectable_connect_after_cancel",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "upstream saw",
+      "kind": "value",
+      "value": ["not AnySubscriber, other", "not AnySubscriber, other"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[start] down requests unlimited", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] up subscription 0 request unlimited", "[cancel] up subscription 0 cancel", "[connect again] up gets subscriber #1", "[connect again] up hands over subscription 1", "[connect again] up subscription 1 request unlimited", "[value to the second] up sends 1 to #1", "[value to the second] down gets 1", "[value to the second] up gets back max 0 from #1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e242ee35c5f11380f07c1c0aa6760d0a0a9e20a195f23a0d53ac2a3d84fbcb7"
+}

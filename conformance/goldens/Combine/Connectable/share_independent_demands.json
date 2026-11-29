@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Connectable/share_independent_demands",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw sorted",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events sorted",
+      "kind": "value",
+      "value": ["[fourth] up gets back max 0 from #0", "[fourth] up sends 4 to #0", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] up subscription 0 request unlimited", "[values] up gets back max 0 from #0", "[values] up gets back max 0 from #0", "[values] up gets back max 0 from #0", "[values] up sends 1 to #0", "[values] up sends 2 to #0", "[values] up sends 3 to #0"]
+    },
+    {
+      "key": "down1 events",
+      "kind": "value",
+      "value": ["[start] down1 gets subscription", "[start] down1 requests max 1", "[values] down1 gets 1", "[first requests again] down1 requests max 1", "[fourth] down1 gets 4"]
+    },
+    {
+      "key": "down2 events",
+      "kind": "value",
+      "value": ["[start] down2 gets subscription", "[start] down2 requests unlimited", "[values] down2 gets 1", "[values] down2 gets 2", "[values] down2 gets 3", "[fourth] down2 gets 4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "892329c7f8199ae025948966940a680fe3547e1f2c736aba789a07176d3cc3b9"
+}

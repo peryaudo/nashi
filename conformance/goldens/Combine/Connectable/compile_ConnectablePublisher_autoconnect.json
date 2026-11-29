@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Connectable/compile_ConnectablePublisher_autoconnect",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ab56b2ab8ca745a331ccc8fd23032e93990c956f128b77e8886e13e4239cd23"
+}

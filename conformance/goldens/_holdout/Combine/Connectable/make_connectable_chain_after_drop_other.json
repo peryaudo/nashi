@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/make_connectable_chain_after_drop_other",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[start] down requests unlimited", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] up subscription 0 request unlimited", "[publisher dropped] up sends 101 to #0", "[publisher dropped] down gets 101", "[publisher dropped] up gets back max 0 from #0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce2ba559105f17120a8ea37fc5d9dac0a520fa2470bb8039fdc344d5f9964a13"
+}

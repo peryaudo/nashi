@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Connectable/make_connectable_sequence_other",
+  "records": [
+    {
+      "key": "before connect",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[start] down requests unlimited"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[start] down requests unlimited", "[connect] down gets 101", "[connect] down gets 102", "[connect] down gets 103", "[connect] down gets finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8885539f57e59691732dd10498e6b34e4d9af7576474c3c02c0376d7a700c980"
+}

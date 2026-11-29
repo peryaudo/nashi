@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Connectable/share_equivalent_last_cancels_two",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw sorted",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events sorted",
+      "kind": "value",
+      "value": ["[second cancels] up subscription 0 cancel", "[start] up gets subscriber #0", "[start] up hands over subscription 0"]
+    },
+    {
+      "key": "down1 events",
+      "kind": "value",
+      "value": ["[start] down1 gets subscription", "[first cancels] down1 cancels"]
+    },
+    {
+      "key": "down2 events",
+      "kind": "value",
+      "value": ["[start] down2 gets subscription", "[second cancels] down2 cancels"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8eba455ef754870f7e46774d8cf0372f851543b98f0fd01a6e51f43308eb2da8"
+}

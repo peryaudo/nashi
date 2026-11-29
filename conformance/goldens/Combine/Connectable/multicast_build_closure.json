@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Connectable/multicast_build_closure",
+  "records": [
+    {
+      "key": "subjects made",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f14fe2cae6435a62940657e1f1392f5120087ef96c4273a5e573023a95c71cf"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/together_sink_release_autoconnect",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["1"]
+    },
+    {
+      "key": "connection released",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] conn gets subscriber #1", "[start] conn connect #1", "[start] conn connect #1 returns", "[release] connection 1 cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae31f03df0b64cdb7e8d8a3262e284304bf91b5abe52c4f3a4f3fbf7a7302ecb"
+}

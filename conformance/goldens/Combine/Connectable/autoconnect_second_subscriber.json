@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Connectable/autoconnect_second_subscriber",
+  "records": [
+    {
+      "key": "connects",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "receives",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "connection released",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "events sorted",
+      "kind": "value",
+      "value": ["[second subscribes] conn gets subscriber #2", "[start] conn connect #1", "[start] conn connect #1 returns", "[start] conn gets subscriber #1"]
+    },
+    {
+      "key": "down1 events",
+      "kind": "value",
+      "value": ["[start] down1 gets subscription"]
+    },
+    {
+      "key": "down2 events",
+      "kind": "value",
+      "value": ["[second subscribes] down2 gets subscription"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9baaf37df7979b855eeb5791cdfc2106647705e4ea2dac2139107f1a881033aa"
+}

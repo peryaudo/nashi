@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/make_connectable_connection_never_bound",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[start] down requests unlimited", "[start] up gets subscriber #0", "[after connect] up hands over subscription 0", "[after connect] up subscription 0 cancel", "[after connect] up sends 1 to #0", "[after connect] up gets back max 0 from #0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92f745cd9226d075251e47c849eb0838af62dace56117da9a0bf946aaf2bcb7e"
+}

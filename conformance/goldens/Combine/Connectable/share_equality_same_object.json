@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/share_equality_same_object",
+  "records": [
+    {
+      "key": "a == a",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a == b",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a != b",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "640995d856d78912a0b2a1c5bf7b4a3a3bfa481b279b80e50a2bb08db56470c4"
+}

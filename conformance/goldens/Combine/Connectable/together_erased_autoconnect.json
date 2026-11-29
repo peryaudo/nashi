@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Connectable/together_erased_autoconnect",
+  "records": [
+    {
+      "key": "connects",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "receives",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "events sorted",
+      "kind": "value",
+      "value": ["[start] conn connect #1", "[start] conn connect #1 returns", "[start] conn gets subscriber #1", "[start] conn gets subscriber #2"]
+    },
+    {
+      "key": "down1 events",
+      "kind": "value",
+      "value": ["[start] down1 gets subscription", "[start] down1 requests unlimited", "[value] down1 gets 1"]
+    },
+    {
+      "key": "down2 events",
+      "kind": "value",
+      "value": ["[start] down2 gets subscription", "[start] down2 requests unlimited", "[value] down2 gets 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a7228c17fc2f78f316d89e20369c0be55b857316beb9c087bc81542dbd77e4f"
+}

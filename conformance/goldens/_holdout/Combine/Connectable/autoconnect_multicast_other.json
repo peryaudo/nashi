@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Connectable/autoconnect_multicast_other",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[start] down requests unlimited", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] up subscription 0 request unlimited", "[value] up sends 101 to #0", "[value] down gets 101", "[value] up gets back max 0 from #0", "[down cancels] down cancels", "[down cancels] up subscription 0 cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95a9ff4cb212b6cf3f47c8501c5012e7a7ce15a1430e411c1376a7d7d2acc757"
+}

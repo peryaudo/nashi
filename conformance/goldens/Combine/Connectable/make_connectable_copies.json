@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/make_connectable_copies",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[start] down requests unlimited", "[connect b] up gets subscriber #0", "[connect b] up hands over subscription 0", "[connect b] up subscription 0 request unlimited", "[value] up sends 1 to #0", "[value] down gets 1", "[value] up gets back max 0 from #0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7a5c73812316a3e864d4c7440524b0692561207c48585233e94e608d6832ef1"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/share_after_publisher_dropped",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[start] down requests unlimited", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] up subscription 0 request unlimited", "[publisher dropped] up sends 1 to #0", "[publisher dropped] down gets 1", "[publisher dropped] up gets back max 0 from #0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92c7e1d6099b08f85a84ed146d23f47c1a5dd7e2de22217b175414574862316a"
+}

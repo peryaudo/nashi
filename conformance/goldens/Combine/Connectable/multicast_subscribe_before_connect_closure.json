@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Connectable/multicast_subscribe_before_connect_closure",
+  "records": [
+    {
+      "key": "down subscriptions",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "upstream saw",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] subject 1 gets subscriber: not AnySubscriber, other", "[start] down gets subscription"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd68c74cd923c7564d2a67e9dd213a592943db76a2b1bd0d2ec499e99d277512"
+}

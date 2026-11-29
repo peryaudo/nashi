@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Connectable/together_subject_make_connectable_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[start] down requests unlimited", "[send after connect] down gets 102"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2fc442977850ca33c3d7a891efd866aaa8edec40b20936470e27c9b970ec836d"
+}

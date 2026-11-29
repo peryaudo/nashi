@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Connectable/autoconnect_make_connectable_sequence_other",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["101", "102", "103", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52637641f214c1cfca55b46b62c0b0268ac9d8f9d22942654797a1b85a5e2678"
+}

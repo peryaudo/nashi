@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Connectable/multicast_releases_given_subject",
+  "records": [
+    {
+      "key": "subject released",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] subject send subscription", "[start] subject requests unlimited", "[start] up subscription 0 request unlimited", "[start] up subscription 0 cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aaa69f86bd7a9f29775893ddea9c1a1f6bcac8dbe3c5686deb5fb080e54011b3"
+}

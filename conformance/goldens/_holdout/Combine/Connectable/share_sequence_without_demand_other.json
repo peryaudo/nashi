@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Connectable/share_sequence_without_demand_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[request] down requests unlimited", "[request] down gets 101", "[request] down gets 102", "[request] down gets 103", "[request] down gets finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b5379db3c722a032920126f5221bcc1ba12c3a3602b56945a0a18827bf05cda"
+}

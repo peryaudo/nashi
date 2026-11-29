@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Connectable/share_late_subscriber",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events sorted",
+      "kind": "value",
+      "value": ["[first value] up gets back max 0 from #0", "[first value] up sends 1 to #0", "[late subscribes] up has no subscriber to hand a subscription to", "[second value] up gets back max 0 from #0", "[second value] up sends 2 to #0", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] up subscription 0 request unlimited"]
+    },
+    {
+      "key": "early events",
+      "kind": "value",
+      "value": ["[start] early gets subscription", "[start] early requests unlimited", "[first value] early gets 1", "[second value] early gets 2"]
+    },
+    {
+      "key": "late events",
+      "kind": "value",
+      "value": ["[late subscribes] late gets subscription", "[late subscribes] late requests unlimited", "[second value] late gets 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd69e7a5b72bc82f5166c65b6295e998b61f7aa98d9cbc61982dc940496de38a"
+}

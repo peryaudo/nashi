@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/multicast_two_references",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[start] down requests unlimited", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] up subscription 0 request unlimited", "[value] up sends 1 to #0", "[value] down gets 1", "[value] up gets back max 0 from #0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "914b2a94322a3a0b36e9d2ed973f8a30f0caf3ebabd29bb5797d86b1c7d5ab42"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/multicast_build_subject",
+  "records": [
+    {
+      "key": "subjects made",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fd35f83e0616d6b722ca171b6053252bd155ad0ec1b20a4199968b2943be65a"
+}

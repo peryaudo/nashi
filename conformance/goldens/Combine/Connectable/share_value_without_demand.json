@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/share_value_without_demand",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[value without demand] up sends 1 to #0", "[value without demand] up gets back max 0 from #0", "[down requests] down requests unlimited", "[down requests] up subscription 0 request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfd8064fd3a4c9215cf6c7c11b8f834cbae87d1823fec74e6b4b35a34e7001a1"
+}

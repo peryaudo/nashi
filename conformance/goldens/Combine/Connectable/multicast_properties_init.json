@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Connectable/multicast_properties_init",
+  "records": [
+    {
+      "key": "upstream is up",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls before",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "calls after two",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "same subject twice",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f8d5cb000f53091de2f65a549a597b9c8b2973e6d5e64dc73e77429ead34649"
+}

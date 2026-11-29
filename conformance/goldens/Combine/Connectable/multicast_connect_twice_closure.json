@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Connectable/multicast_connect_twice_closure",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["[start] subject 1 gets subscriber: not AnySubscriber, other", "[start] down gets subscription", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] subject 1 send subscription", "[start] subject 1 requests unlimited", "[start] up subscription 0 request unlimited"]
+    },
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "subjects",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "subscriptions sent to subjects",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92a0dd68d1d2c0a7286a38c5b8b44789f79b3dba509e26df2514cad4fa2698b9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Connectable/autoconnect_optional_output_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[start] down requests unlimited", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] up subscription 0 request unlimited", "[start] up sends nil to #0", "[start] down gets nil", "[start] up gets back max 0 from #0", "[start] up sends Optional(101) to #0", "[start] down gets Optional(101)", "[start] up gets back max 0 from #0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9dcd8899176280e619db5d24a70b5829f027f485eb0e7c373ddd10188e70c4a1"
+}

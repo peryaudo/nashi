@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Connectable/autoconnect_first_subscriber",
+  "records": [
+    {
+      "key": "connects",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "receives",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "connection released",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[subscribe] conn gets subscriber #1", "[subscribe] down gets subscription", "[subscribe] conn connect #1", "[subscribe] conn connect #1 returns"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ecf1c9ee0ab818bce95a567d2808ed48059a31467920294ec433e602d871b09"
+}

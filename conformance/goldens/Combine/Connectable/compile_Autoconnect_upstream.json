@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Connectable/compile_Autoconnect_upstream",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84e45a54af80099201a1af391d041e12a68e74f721707a2568a32e9336bf45a1"
+}

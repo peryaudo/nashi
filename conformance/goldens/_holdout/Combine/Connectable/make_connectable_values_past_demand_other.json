@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/make_connectable_values_past_demand_other",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[start] down requests max 1", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] up subscription 0 request unlimited", "[values] up sends 101 to #0", "[values] down gets 101", "[values] up gets back max 0 from #0", "[values] up sends 102 to #0", "[values] up gets back max 0 from #0", "[values] up sends 103 to #0", "[values] up gets back max 0 from #0", "[request again] down requests max 1", "[fourth] up sends 104 to #0", "[fourth] down gets 104", "[fourth] up gets back max 0 from #0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9aeb2b3ade11aae0ad3d0e79206e3b7d318906f72e75595d07ecd50f3465679c"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/multicast_two_publishers_one_subject",
+  "records": [
+    {
+      "key": "up1 subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "up2 subscribers",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[start] down requests unlimited", "[start] up1 gets subscriber #0", "[start] up1 hands over subscription 0", "[start] up1 subscription 0 request unlimited", "[value from up1] up1 sends 1 to #0", "[value from up1] down gets 1", "[value from up1] up1 gets back max 0 from #0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74475d66be42e8bd7467d0e5982f32a09d5e0186ff4abcb8fe3357a03a83ec00"
+}

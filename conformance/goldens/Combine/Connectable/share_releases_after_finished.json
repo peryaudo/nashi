@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/share_releases_after_finished",
+  "records": [
+    {
+      "key": "alive before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alive after",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[start] down requests unlimited", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] up subscription 0 request unlimited", "[start] up sends 1 to #0", "[start] down gets 1", "[start] up gets back max 0 from #0", "[step] up sends finished to #0", "[step] down gets finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8105ba67b021504dae983a8c2f949f3a00aa26952f9f30692cfd71f6375d4dc0"
+}

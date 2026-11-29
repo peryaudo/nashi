@@ -1,0 +1,45 @@
+{
+  "probe": "Combine/Connectable/multicast_subject_per_subscriber_other",
+  "records": [
+    {
+      "key": "subjects",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "subject logs",
+      "kind": "value",
+      "value": [
+        ["[start] subject 1 gets subscriber: not AnySubscriber, other", "[start] subject 1 gets subscriber: not AnySubscriber, other", "[start] subject 1 requests unlimited", "[start] subject 1 send subscription", "[value] subject 1 send 101"]
+      ]
+    },
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw sorted",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events sorted",
+      "kind": "value",
+      "value": ["[start] subject 1 gets subscriber: not AnySubscriber, other", "[start] subject 1 gets subscriber: not AnySubscriber, other", "[start] subject 1 requests unlimited", "[start] subject 1 send subscription", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] up subscription 0 request unlimited", "[value] subject 1 send 101", "[value] up gets back max 0 from #0", "[value] up sends 101 to #0"]
+    },
+    {
+      "key": "down1 events",
+      "kind": "value",
+      "value": ["[start] down1 gets subscription", "[start] down1 requests unlimited", "[value] down1 gets 101"]
+    },
+    {
+      "key": "down2 events",
+      "kind": "value",
+      "value": ["[start] down2 gets subscription", "[start] down2 requests unlimited", "[value] down2 gets 101"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29644e7e803317802277187e93c3fb5db79871f37783c157608b69453d100c89"
+}

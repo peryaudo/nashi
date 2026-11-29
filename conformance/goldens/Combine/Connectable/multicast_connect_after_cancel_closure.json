@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Connectable/multicast_connect_after_cancel_closure",
+  "records": [
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "upstream saw",
+      "kind": "value",
+      "value": ["not AnySubscriber, other", "not AnySubscriber, other"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] subject 1 gets subscriber: not AnySubscriber, other", "[start] down gets subscription", "[start] down requests unlimited", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] subject 1 send subscription", "[start] subject 1 requests unlimited", "[start] up subscription 0 request unlimited", "[cancel] up subscription 0 cancel", "[connect again] up gets subscriber #1", "[connect again] up hands over subscription 1", "[connect again] subject 1 send subscription", "[connect again] subject 1 requests unlimited", "[connect again] up subscription 1 request unlimited", "[value to the second] up sends 1 to #1", "[value to the second] subject 1 send 1", "[value to the second] down gets 1", "[value to the second] up gets back max 0 from #1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f980c3906dda6ce3cae40ce11a98bd134b39cbb97dc3011ab7565fdac0eafc1"
+}

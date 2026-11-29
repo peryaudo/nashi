@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Connectable/share_subscribe_inside_receive",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw sorted",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events sorted",
+      "kind": "value",
+      "value": ["[first value] up gets back max 0 from #0", "[first value] up has no subscriber to hand a subscription to", "[first value] up sends 1 to #0", "[second value] up gets back max 0 from #0", "[second value] up sends 2 to #0", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] up subscription 0 request unlimited"]
+    },
+    {
+      "key": "down1 events",
+      "kind": "value",
+      "value": ["[start] down1 gets subscription", "[start] down1 requests unlimited", "[first value] down1 gets 1", "[second value] down1 gets 2"]
+    },
+    {
+      "key": "down2 events",
+      "kind": "value",
+      "value": ["[first value] down2 gets subscription", "[first value] down2 requests unlimited", "[second value] down2 gets 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "421fedaad54e5bd521b4d35c76aa4620a35207f9df91257da68128e8278fdf78"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/make_connectable_cancel_twice",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[first cancel] up subscription 0 cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e4fbc7179ab722e4218d459f3ef5e0fbdb2b8b31a2e56243683c89587885ce1"
+}

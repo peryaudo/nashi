@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Connectable/autoconnect_failure",
+  "records": [
+    {
+      "key": "released after completion",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "connects",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "receives",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "connection released",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] conn gets subscriber #1", "[start] first gets subscription", "[start] first requests unlimited", "[start] conn connect #1", "[start] conn connect #1 returns", "[completion] first gets failure boom", "[next subscribes] conn gets subscriber #2", "[next subscribes] next gets subscription", "[next subscribes] next gets failure boom"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "276feff2bc56ed63826908c4d7747cee02a57cb485e56a8890cd38542a920cb7"
+}

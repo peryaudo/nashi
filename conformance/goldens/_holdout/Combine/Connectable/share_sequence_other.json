@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/share_sequence_other",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["101", "102", "103", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["finished"]
+    },
+    {
+      "key": "subscriptions",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cba0cf337c9892628dac1c9e432b7bf8184ad67690a275a9a0a08a79e7e55732"
+}

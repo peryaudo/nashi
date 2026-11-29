@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/make_connectable_keeps_downstream",
+  "records": [
+    {
+      "key": "alive before connect",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alive after connect",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[start] down requests unlimited", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] up subscription 0 request unlimited", "[value] up sends 1 to #0", "[value] down gets 1", "[value] up gets back max 0 from #0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ada931625f3f934227d41c97ad6d2705d4d77e777b9f9b12d7d9f155183ee97b"
+}

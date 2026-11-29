@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Connectable/compile_result_types",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4df3814aeedf7e519707bd2cc86082e58efd416aa24b841ae0e7e97ae34ea186"
+}

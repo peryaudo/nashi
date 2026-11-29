@@ -1,0 +1,68 @@
+{
+  "probe": "Combine/Connectable/autoconnect_subscription",
+  "records": [
+    {
+      "key": "through present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "through is empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "through description",
+      "kind": "value",
+      "value": "PassthroughSubject"
+    },
+    {
+      "key": "through mirror labels",
+      "kind": "value",
+      "value": "not CustomReflectable"
+    },
+    {
+      "key": "through playground",
+      "kind": "value",
+      "value": "PassthroughSubject"
+    },
+    {
+      "key": "direct present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "direct is empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "direct description",
+      "kind": "value",
+      "value": "PassthroughSubject"
+    },
+    {
+      "key": "direct mirror labels",
+      "kind": "value",
+      "value": ["parent", "downstream", "demand", "subject"]
+    },
+    {
+      "key": "direct mirror style",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "direct playground",
+      "kind": "value",
+      "value": "PassthroughSubject"
+    },
+    {
+      "key": "descriptions equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73d56404d575efaa8ed72702036e1ce8d994a790ecc8d542e399d88b49d79bef"
+}

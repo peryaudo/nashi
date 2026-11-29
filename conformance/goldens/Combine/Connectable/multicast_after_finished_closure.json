@@ -1,0 +1,58 @@
+{
+  "probe": "Combine/Connectable/multicast_after_finished_closure",
+  "records": [
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "late subscription present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "late subscription is empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "late subscription description",
+      "kind": "value",
+      "value": "Multicast"
+    },
+    {
+      "key": "late subscription mirror labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "late subscription mirror style",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "late subscription playground",
+      "kind": "value",
+      "value": "Multicast"
+    },
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] first gets subscription", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] up sends finished to #0", "[start] first gets finished", "[late subscribes] late gets subscription", "[late subscribes] late requests unlimited", "[late subscribes] late gets finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01ebe3a1cd8f6c63bd93559f822584bfb771b44fa1b20e78f068c21df7b8775e"
+}
