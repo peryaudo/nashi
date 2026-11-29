@@ -42,7 +42,7 @@ Operators, applied in the order they stand in, each `{"op": "operator", "name": 
 | `append`, `prepend` | `values` | the sequence overloads |
 | `collect` | `count` (absent: all) | `collect`, then the sum of each array |
 | `flatMap` | `values`, `count` | each element becomes the publisher of `values` plus the element; `count` is `maxPublishers` (absent: unlimited) |
-| `buffer` | `count`, `prefetch`: `keepFull` or `byRequest`, `whenFull`: `dropNewest` or `dropOldest` | `buffer(size:prefetch:whenFull:)` |
+| `buffer` | `count`, `prefetch`: `keepFull` or `byRequest` (absent: `byRequest`), `whenFull`: `dropNewest` or `dropOldest` (absent: `dropNewest`) | `buffer(size:prefetch:whenFull:)` |
 | `merge`, `zip`, `combineLatest` | `side` | with a second `PassthroughSubject` of the operator's own, known to the events by the number `side`; `zip` and `combineLatest` give the sum of the pair |
 
 A predicate is `pred`: `lt` (the element is below `k`), `even`, `always`, or `never`.
@@ -57,7 +57,12 @@ Events, played in order:
 | `request` | `count` (absent: unlimited) | calls `request(_:)` on the subscription the subscriber got, if it got one |
 | `cancel` | | calls `cancel()` on it, if it got one |
 
-An event for a side subject no operator of the chain has does nothing.
+The interpreter refuses, as `fuzz/minimize/README.md` ("Input") says of an operation it does not
+know, an `op`, an operator `name`, a `pred`, a source `kind`, a `prefetch`, and a `whenFull` that
+is none of those above. One thing is no such refusal: an event whose `to` names a side subject
+that no operator of the chain has is logged and does nothing else. The minimizer leaves operations
+out one by one, the operator that made a side subject among them, and what is left must still be
+a case the interpreter runs.
 
 The record of a case is its log, an array of strings: `> <op>` before each event, and between
 those lines what the subscriber received: `subscription`, `value <element>`, `finished`,
@@ -71,20 +76,120 @@ says which in `class`.
 A valid case has: no `subscribe`; an initial demand that is absent or 1 to 4 and a returned
 demand of 0 to 2; counts of 1 to 3 (`outputAt` 0 to 3, `flatMap` 1 to 2, `retry` 0 to 2, or
 absent where that is allowed); arrays of 1 to 3 values; requests that are unlimited or 1 to 3; no
-number beyond 20 in magnitude; and nothing after the upstream's `finish` or `fail` or after a
-`cancel`.
+number beyond 20 in magnitude; at most one `finish` or `fail` of the upstream; and at most one
+`cancel`. The end of the upstream and the cancel stand anywhere among the events, each of them
+last of the events made before it half of the time, so sends, requests, a cancel, and an end of
+the upstream follow them: about a third of the valid cases hold an event after the end of the
+upstream and about a tenth one after a cancel.
 
 A boundary case is a valid one with one or two of these put in: a count of zero; a huge value
 (the greatest and the least `Int`, 2^62, 2^53) sent or as an operand; a huge count; an empty
-array; no initial demand; events after the end; events before the subscriber is attached; a
-request of zero; a `cancel` with events after it.
+array; no initial demand; a second end of the upstream or a second cancel after the first; one
+`subscribe` or two, so that events come before the subscriber is attached and an attachment is
+asked for twice; a request of zero. The seed chooses which of them; when that one would break an
+exclusion rule, the next of the list is taken.
 
 ## Exclusion rules
 
 An input that ends the simulator's process is not generated (§7.7). The rules are listed at the
-head of `Generator.swift`, each with the memo that records the precondition; `check.py` holds
+head of `Generator.swift`, each with the place that records the precondition; `check.py` holds
 every generated case to them. A fuzz run reports further such inputs as `simulator_crashes`, and
 each becomes a rule there.
+
+## A demand of zero
+
+The rules X6 to X10 come from the fuzz run of the seeds 0 to 999 (2026-11-29, the
+interpreter `bab20bde…`, the oracle environment `549b1811…`). Fifteen of its cases ended the
+simulator's host, and each held exactly one of three inputs:
+
+| Input | Cases that ended the host | Cases with the input that ran to their end |
+|---|---|---|
+| a `request` with `count` 0 | s54, s134, s154, s159, s539, s569, s589, s799, s919, s924, s949 | s114, s549, s959 |
+| `collect` with `count` 0 | s359, s544, s744 | s149, s264, s519, s789, s859, s874, s954 |
+| `flatMap` with `count` 0 | s454 | none |
+
+The three are one: a request of `.max(0)` that reaches a subscription which does not take one.
+`collect` with a count of zero passes every request for a number of arrays on as a request of
+zero (`docs/spec/Combine/Reducing.md`, `collect_by_count_count_zero`), and `flatMap` with
+`maxPublishers` of zero asks its upstream for zero when it gets its subscription
+(`docs/spec/Combine/Flattening.md` F8). To find which subscriptions take such a request, 176
+further cases were run in the simulator that day: for each operator the four cases
+`[operator, send, request 0, send]`, `[operator, send, cancel, request 0]`,
+`[operator, send, finish, request 0]`, and the first with a `buffer` before the operator; 26
+others; and 8 of a `buffer` with a count of zero, which the changed generator makes more often
+and which ended the host on Linux. `check.py` holds all of them and the 25 above, each with what
+the simulator did (`TRIAL`, `ZERO_BY_OPERATOR`, `OBSERVED`). What they show:
+
+- The subscription of a subject ends the host on a request of zero in every state: with demand
+  outstanding or none, after a `cancel`, and after the subject finished or failed.
+- `buffer` and `merge` take the request in every state, and with them every chain whose last
+  operator they are.
+- `map`, `scale`, `filter`, `compactMap`, and `scan` end the host over a subject in every state
+  and not over a `buffer`: the request reaches the operator before them.
+- `tryMap`, `prefix`, `outputAt`, `retry`, `append`, and `prepend` do the same until the
+  subscriber cancels or gets its completion, and take the request afterwards.
+- Every other operator ends the host in all four cases, the one over a `buffer` too.
+- `collect` with a count of zero passes nothing on after the subscriber cancelled or got its
+  completion, and an unlimited request stays unlimited.
+- A `buffer` with a count of zero over a subject ends the host under `keepFull`, where it asks
+  the upstream for its size (`docs/spec/Combine/Buffering.md`), and under `byRequest` with
+  `dropOldest` once elements are sent (Buffering.md B38); under `byRequest` with `dropNewest` the
+  case runs to its end.
+
+So the rules walk the chain from the subscriber towards the subject. A request of zero is taken
+at `buffer` or `merge`; after the subscriber's `cancel` also at `tryMap`, `prefix`, `outputAt`,
+`retry`, `append`, or `prepend`; it goes on through those six and through `map`, `scale`,
+`filter`, `compactMap`, and `scan`; and at any other operator, or at the subject, it ends the
+host.
+
+- X6. No `request` with `count` 0 that, by this walk from the last operator, ends the host. One
+  that comes before the subscriber is attached calls nothing and is generated.
+- X7. No `collect` with `count` 0, when a request of zero made of the operators before it ends
+  the host by this walk, unless nothing asks it for a number of arrays: the initial demand is
+  absent or 0, every `request` that has a count comes before the subscriber is attached or after
+  its `cancel`, and only `map`, `scale`, `filter`, `compactMap`, and `scan` stand after it.
+- X8. No `flatMap` with `count` 0, when a request of zero made of the operators before it ends
+  the host by this walk.
+- X9. No `buffer` with `count` 0 and `dropOldest`.
+- X10. No `buffer` with `count` 0 and `keepFull`, when a request of zero made of the operators
+  before it ends the host by this walk.
+
+A boundary case that sets such a count puts a `buffer` with a valid count before the operator
+where X7, X8, or X10 asks for one, and one that makes a request of zero in a chain that does not
+take it appends a `buffer` or cancels first.
+
+The rules keep out more than what ends the host in two respects, because the generator does not
+run the case: it cannot tell that the subscriber has got its completion (s114 and s959, where
+`prefix` with a count of zero had finished; s874; a request of zero after the upstream's `finish`
+through the six operators above; one of a subject that had finished before the subscriber was
+attached), and it does not know what an operator other than the five after a `collect` with a
+count of zero asks it for (s149). `check.py` names these cases in `KEPT_OUT`. X4 stays as it
+was: it also keeps out a request of zero that a `buffer` after `flatMap` or `catch` would take.
+
+Not observed, and generated: a request of zero through `append` or `prepend` while the sequence
+is still being delivered (under a limited demand); a chain in which several of the operators
+above stand between the subscriber and the `buffer` or `merge` that takes the request (each was
+observed alone); and a `buffer` with a count of zero under `keepFull` over a `buffer` or a
+`merge`. X9 keeps out a `buffer` with a count of zero and `dropOldest` that is sent no element,
+which was not observed either.
+
+## An element without demand
+
+A run of the seeds 0 to 5999 as the generator made them with the rules up to X8 (2026-11-29, the
+interpreter `f37a2645…`) had no case that differed and ten that ended the simulator's host:
+eight held a `buffer` with a count of zero (X9, X10), and two, s1084 and s4234, held
+`replaceEmpty` directly before `replaceError` or `catch` under a limited demand; `check.py` holds
+the two (`OBSERVED`). `replaceError` and `catch` end the process on an element they have no
+demand for (`docs/spec/Combine/Filtering.md`, `docs/spec/Combine/ErrorHandling.md`), and
+`replaceEmpty` handed them one: the value of a `CurrentValueSubject` before anything was
+requested, and a second element after a demand of one.
+
+- X11. No `replaceEmpty` before a `replaceError` or a `catch` in a case that has a `demand`
+  operation. A valid case whose operators are such is given no `demand`.
+
+The rule keeps out the chains where another operator stands between the two, which were not
+observed, and the cases whose demand is never used up. Whether another operator hands on
+elements that were not asked for is not known; a fuzz run reports it.
 
 ## The self-check
 
@@ -92,9 +197,15 @@ each becomes a rule there.
 requires: the same cases both times, a case that depends on its seed alone, exactly one boundary
 case in five, every valid case within the bounds above and every boundary case beyond them, no
 case that breaks an exclusion rule, and every operator and event of the tables above in some
-case. It has the interpreter run those cases and a set of fixed cases whose logs are written
-out, and requires those logs; and it requires the interpreter to refuse an operator and an
-operation it does not know.
+case. It requires what the bounds leave open to be there: a least share of the valid cases with
+an event after a cancel, with one after the end of the upstream (and a send, a request, and the
+other of the two among them), with either as the last event, and with neither; and some case
+with two `subscribe` events, with a request of zero, with a `collect`, a `flatMap`, and a `buffer`
+whose count is zero, with a second end of the upstream, and with a second cancel. It requires its
+own statement of the rules X4 and X6 to X11 to keep out every case of the two sections above that
+ended the simulator's host and none of the others but those of `KEPT_OUT`. It has the interpreter
+run the generated cases and a set of fixed cases whose logs are written out, and requires those
+logs; and it requires the interpreter to refuse each of the six things it does not know.
 
 ## Not here yet
 

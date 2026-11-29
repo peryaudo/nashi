@@ -226,11 +226,20 @@ private enum CombineFuzzInterpreter {
             let values = op.values ?? []
             return up.flatMap(maxPublishers: demand(op.count)) { value in shifted(values, by: value) }.eraseToAnyPublisher()
         case "buffer":
-            return up.buffer(
-                size: op.count ?? 1,
-                prefetch: op.prefetch == "keepFull" ? .keepFull : .byRequest,
-                whenFull: op.whenFull == "dropOldest" ? .dropOldest : .dropNewest
-            ).eraseToAnyPublisher()
+            let prefetch: Publishers.PrefetchStrategy
+            switch op.prefetch ?? "byRequest" {
+            case "keepFull": prefetch = .keepFull
+            case "byRequest": prefetch = .byRequest
+            default: unusable("the prefetch \(op.prefetch ?? "")")
+            }
+            switch op.whenFull ?? "dropNewest" {
+            case "dropNewest":
+                return up.buffer(size: op.count ?? 1, prefetch: prefetch, whenFull: .dropNewest).eraseToAnyPublisher()
+            case "dropOldest":
+                return up.buffer(size: op.count ?? 1, prefetch: prefetch, whenFull: .dropOldest).eraseToAnyPublisher()
+            default:
+                unusable("the whenFull \(op.whenFull ?? "")")
+            }
         case "retry":
             return up.retry(op.count ?? 0).eraseToAnyPublisher()
         case "allSatisfy":
@@ -298,7 +307,7 @@ private enum CombineFuzzInterpreter {
             let target = op.to ?? 0
             let side = sides[target]
             if target != 0 && side == nil {
-                continue  // an event for a side that no operator of the chain has
+                continue  // a side that no operator of the chain has: README.md, "A case"
             }
             switch op.op {
             case "subscribe":
