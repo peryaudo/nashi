@@ -24492,6 +24492,749 @@
       "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
       "area": "Combine/Debugging",
       "compileProbe": "Combine/Debugging/compile_Breakpoint_receive_subscriber"
+    },
+    {
+      "name": "Publisher.buffer(size:prefetch:whenFull:)",
+      "kind": "method",
+      "declaration": "func buffer(size: Int, prefetch: Publishers.PrefetchStrategy, whenFull: Publishers.BufferingStrategy<Self.Failure>) -> Publishers.Buffer<Self>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/buffer(size:prefetch:whenfull:)",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.Buffer",
+      "kind": "struct",
+      "declaration": "struct Buffer<Upstream> where Upstream : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/buffer",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.Buffer:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Buffer : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/buffer",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.Buffer.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Upstream.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/buffer/output",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.Buffer.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/buffer/failure",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.Buffer.init(upstream:size:prefetch:whenFull:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream, size: Int, prefetch: Publishers.PrefetchStrategy, whenFull: Publishers.BufferingStrategy<Publishers.Buffer<Upstream>.Failure>)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/buffer/init(upstream:size:prefetch:whenfull:)",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.Buffer.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/buffer/upstream",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.Buffer.size",
+      "kind": "property",
+      "declaration": "let size: Int",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/buffer/size",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.Buffer.prefetch",
+      "kind": "property",
+      "declaration": "let prefetch: Publishers.PrefetchStrategy",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/buffer/prefetch",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.Buffer.whenFull",
+      "kind": "property",
+      "declaration": "let whenFull: Publishers.BufferingStrategy<Publishers.Buffer<Upstream>.Failure>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/buffer/whenfull",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.Buffer.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Upstream.Failure == S.Failure, Upstream.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.PrefetchStrategy",
+      "kind": "enum",
+      "declaration": "enum PrefetchStrategy",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/prefetchstrategy",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.PrefetchStrategy:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Publishers.PrefetchStrategy : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/prefetchstrategy",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.PrefetchStrategy:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Publishers.PrefetchStrategy : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/prefetchstrategy",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.PrefetchStrategy.byRequest",
+      "kind": "case",
+      "declaration": "case byRequest",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/prefetchstrategy/byrequest",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.PrefetchStrategy.keepFull",
+      "kind": "case",
+      "declaration": "case keepFull",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/prefetchstrategy/keepfull",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.PrefetchStrategy.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Publishers.PrefetchStrategy, rhs: Publishers.PrefetchStrategy) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.PrefetchStrategy.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.BufferingStrategy",
+      "kind": "enum",
+      "declaration": "enum BufferingStrategy<Failure> where Failure : Error",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/bufferingstrategy",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.BufferingStrategy.dropNewest",
+      "kind": "case",
+      "declaration": "case dropNewest",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/bufferingstrategy/dropnewest",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.BufferingStrategy.dropOldest",
+      "kind": "case",
+      "declaration": "case dropOldest",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/bufferingstrategy/dropoldest",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.BufferingStrategy.customError(_:)",
+      "kind": "case",
+      "declaration": "case customError(() -> Failure)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/bufferingstrategy/customerror(_:)",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publisher.encode(encoder:)",
+      "kind": "method",
+      "declaration": "func encode<Coder>(encoder: Coder) -> Publishers.Encode<Self, Coder>",
+      "where": "Coder : TopLevelEncoder, Self.Output : Encodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/encode(encoder:)",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.Encode",
+      "kind": "struct",
+      "declaration": "struct Encode<Upstream, Coder> where Upstream : Publisher, Coder : TopLevelEncoder, Upstream.Output : Encodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/encode",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.Encode:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Encode : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/encode",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.Encode.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = Coder.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/encode/output",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.Encode.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Error",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/encode/failure",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.Encode.init(upstream:encoder:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream, encoder: Coder)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/encode/init(upstream:encoder:)",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.Encode.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/encode/upstream",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.Encode.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Coder.Output == S.Input, S.Failure == any Error",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publisher.decode(type:decoder:)",
+      "kind": "method",
+      "declaration": "func decode<Item, Coder>(type: Item.Type, decoder: Coder) -> Publishers.Decode<Self, Item, Coder>",
+      "where": "Item : Decodable, Coder : TopLevelDecoder, Self.Output == Coder.Input",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/decode(type:decoder:)",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.Decode",
+      "kind": "struct",
+      "declaration": "struct Decode<Upstream, Output, Coder> where Upstream : Publisher, Output : Decodable, Coder : TopLevelDecoder, Upstream.Output == Coder.Input",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/decode",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.Decode:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.Decode : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/decode",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.Decode.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Error",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/decode/failure",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.Decode.init(upstream:decoder:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream, decoder: Coder)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/decode/init(upstream:decoder:)",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.Decode.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/decode/upstream",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "Publishers.Decode.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Output == S.Input, S.Failure == any Error",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "TopLevelEncoder",
+      "kind": "protocol",
+      "declaration": "protocol TopLevelEncoder",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/toplevelencoder",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "TopLevelEncoder.Output",
+      "kind": "associatedtype",
+      "declaration": "associatedtype Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/toplevelencoder/output",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "TopLevelEncoder.encode(_:)",
+      "kind": "method",
+      "declaration": "func encode<T>(_ value: T) throws -> Self.Output",
+      "where": "T : Encodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/toplevelencoder/encode(_:)",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "TopLevelDecoder",
+      "kind": "protocol",
+      "declaration": "protocol TopLevelDecoder",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/topleveldecoder",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "TopLevelDecoder.Input",
+      "kind": "associatedtype",
+      "declaration": "associatedtype Input",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/topleveldecoder/input",
+      "area": "Combine/Buffering"
+    },
+    {
+      "name": "TopLevelDecoder.decode(_:from:)",
+      "kind": "method",
+      "declaration": "func decode<T>(_ type: T.Type, from: Self.Input) throws -> T",
+      "where": "T : Decodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/topleveldecoder/decode(_:from:)",
+      "area": "Combine/Buffering"
     }
   ]
 }
