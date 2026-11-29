@@ -15,3 +15,4 @@
 {"cycle": 34, "commit": "b64145d2cdf538e30957ad5c5fa09c4a4f94bd26", "result": "pass", "narrowed_merges": 0, "missed": false}
 {"cycle": 34, "commit": "d04b063ee2c9752eb39dbe6ed2cd85dbc3032018", "result": "pass", "narrowed_merges": 1, "missed": false}
 {"cycle": 35, "commit": "bac22a72a2d5f4cc78debc0274fd9fd1bb1d0562", "result": "pass", "narrowed_merges": 1, "missed": false}
+{"cycle": 36, "commit": "192595c73608d9e25f0d2391bdb90256904ccd14", "result": "pass", "narrowed_merges": 1, "missed": false}

@@ -7,7 +7,7 @@ Only the section of the current milestone is read. Order is priority.
 
 M2 is complete (ADR-0037). One area runs at a time: every area edits `api-docs/Combine.json`. Completion conditions are PROMPT.md §9.1 M3; `Combine/FoundationIntegration` is under `## M4`.
 
-- [ ] area Combine/Debugging -- M3: `handleEvents`, `print(_:to:)` into a stream of the probe, `breakpoint` and `breakpointOnError` as far as they do not stop the process
+- [x] area Combine/Debugging -- M3: `handleEvents`, `print(_:to:)` into a stream of the probe, `breakpoint` and `breakpointOnError` as far as they do not stop the process
 - [ ] area Combine/Buffering -- M3: `buffer` with each prefetch and overflow strategy, `encode(encoder:)`, `decode(type:decoder:)`, `TopLevelEncoder`, `TopLevelDecoder` with coders written in the probe
 - [ ] area Combine/AsyncValues -- M3, named by `tools/api-coverage` (cycle 33) as in no queued area: `Publisher.values` with `AsyncPublisher` and `AsyncThrowingPublisher`, after their pages are confirmed; elements, the end and a failure through `for await`, cancellation of the task, demand of one element at a time
 - [ ] area Combine/ErrorHandling sendback -- coverage (cycle 33, `tools/api-coverage Combine`), narrow: all 41 entries of the area in `api-docs/Combine.json` name no `compileProbe`, though the area has 32 compile probes that pass, so the area counts as uncovered (96.7%); the probe author names the compile probe of each entry and writes any that is missing; nothing else of the area is rewritten
