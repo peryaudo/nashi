@@ -3,9 +3,14 @@
 Current milestone: M3 (Combine)
 Completed milestones: M0, M1, M2
 Last preflight: 2026-11-29
-Last updated: 2026-11-29 (cycle 40)
+Last updated: 2026-11-29 (cycle 41)
 
 ## In progress
+
+- Cycle 41 launched `task-loop` (`Combine/fuzz-exclusions`, `M3/fuzz-loop-area`) and
+  `area-loop` (`Combine/Sequence`, the R64 regeneration) in shard-0, and started the full
+  check on `887b54da`. A session that finds this line and no result: the items are `lost`
+  unless `harness/state/merge-log.jsonl` shows their merges.
 
 - The build daemon builds the package with the official toolchain and then every module
   of `Sources/` for `<arch>-nashi-linux-gnu` with Nashi's compilers; the probes still run
