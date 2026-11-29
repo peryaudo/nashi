@@ -6,9 +6,9 @@ two asynchronous `value` properties, and for the structure `Deferred` with its i
 type aliases, and its property `createPublisher` (PROMPT.md §7.6 step 2). Every statement under
 "Documented behavior" is an own-words summary of the cited page; nothing is quoted. "Unspecified"
 marks what the pages do not say; each such item states the inputs that make the open answers
-differ and the value that tells them apart. The only statements that rest on an observation are
-those of the section "Ended the process" (the oracle run of 2026-11-28, which answers item F29)
-and the entry of "Not probed" that follows from it; every other item is still open.
+differ and the value that tells them apart. The oracle run of 2026-11-28 answered them: the
+section "Answered by the oracle run" gives each answer with the public probe whose golden shows
+it, and "Ended the process" holds the calls that ended the host's process (item F29).
 
 ## Sources
 
@@ -103,17 +103,15 @@ To be lifted into `DECISIONS.md` by the supervisor; a unit does not edit that fi
   `Failure == Never`. The second has no `where` clause: the condition its page shows is the one
   the class itself already has. Nashi declares the first in an extension of `Future` where
   `Failure == Never` and the second in an unconstrained extension, so that for a `Future` that
-  cannot fail the compiler picks the more constrained, non-throwing one (K2 asks the oracle's
-  build whether that reading holds).
+  cannot fail the compiler picks the more constrained, non-throwing one (the oracle's build
+  of `compile_Future_value_never` and `compile_Future_value_throws` bears that reading out, K2).
 - No availability attribute is written on the two `value` declarations: Nashi's Combine has one
   deployment and the availability is recorded in `api-docs` only.
 - No conformance other than `Publisher` is declared for either type (no `Sendable`, no
   `Equatable`), and no member the pages do not list (no `retry`, `catch`, or other operator of
   its own on `Future` or `Deferred`; the type pages list none).
-- `Future` is declared in `Sources/Combine/Future.swift` and `Deferred` in
-  `Sources/Combine/Deferred.swift`. Every initializer, method, and getter has the body
-  `nashiUnimplemented("<Type.member>")`; both getters name `Future.value`. The stored property
-  `createPublisher` and the type aliases have no body.
+- `Future` is declared and implemented in `Sources/Combine/Future.swift` and `Deferred` in
+  `Sources/Combine/Deferred.swift`.
 
 ## Documented behavior
 
@@ -563,6 +561,107 @@ and the interaction with another API are these.
   D18). Interaction: `eraseToAnyPublisher()` and `setFailureType(to:)` over a `Deferred` (K4,
   X13 with a `Deferred { Just(1) }` in place of the future).
 
+## Answered by the oracle run
+
+Source: the goldens of the public probes of this area (oracle run of 2026-11-28). Every probe
+named here passes on Linux; the implementation follows these answers. No documented statement
+was contradicted; the reading of [init] that has the publisher call the promise is not borne out
+(F1).
+
+K: every compile probe built on the oracle, so the declarations of the table above stand (K1 to
+K5: `compile_future_trailing_closure`, `compile_future_promise_stored`,
+`compile_Future_value_never`, `compile_Future_value_throws`, `compile_deferred_inferred`,
+`compile_deferred_multi_statement`, `compile_erase_types`, `compile_existential`).
+
+F: Future
+- F1. The closure runs inside the initializer, once (`future_closure_runs_in_init`: 1).
+- F2. Once for the life of the future, whatever the number of subscribers
+  (`future_closure_run_count`: 1 throughout; `future_late_downstream`: 1).
+- F3. The closure is not kept: an object only it captured is gone while the future is still held
+  (`future_keeps_closure`).
+- F4. A promise dropped uncalled does nothing: the downstream has its subscription only
+  (`future_promise_dropped`).
+- F5, F8. A settled future hands a later subscriber with demand the subscription, the value, and
+  `.finished` before `subscribe(_:)` returns, whether it was fulfilled inside the closure or
+  after it (`future_fulfilled_inside_then_demand`, `future_fulfilled_after_init_then_demand`).
+- F6. Without demand only the subscription arrives; the value and `.finished` come inside the
+  first request (`future_fulfilled_inside_without_demand`).
+- F7, F8, F11. A failure is delivered at once, without demand, both to a later subscriber and to
+  one that was waiting (`future_failed_inside_without_demand`,
+  `future_failed_after_init_without_demand`, `future_pending_without_demand_then_failure`).
+- F9. A waiting subscriber with demand receives the value and `.finished` inside the promise call
+  (`future_pending_demand_then_success`).
+- F10. Without demand a success waits for the first request, which delivers the value and
+  `.finished`; a later request delivers nothing (`future_pending_without_demand_then_success`).
+- F12, F13. The demand returned from `receive(_:)` changes nothing, and `.finished` follows the
+  value without a further request (`future_returned_demand`, `future_demand_one_completion`).
+- F14 to F18. The first call of the promise settles the future and every later call is ignored,
+  through any copy of the promise and from inside the delivery
+  (`future_two_successes_before_subscriber`, `future_success_then_failure`,
+  `future_failure_then_success`, `future_extra_calls_after_delivery`,
+  `future_promise_in_receive`, `future_two_promise_copies`).
+- F19 to F21. Every subscriber receives the one result, attached before or after the settlement
+  (`future_two_downstreams_before`, `future_late_downstream`, `future_three_after_failure`).
+- F22. Each subscriber gets a subscription of its own, whose identifier is neither the
+  downstream's nor another's (`future_subscriptions_distinct`).
+- F23 to F25, F27, F28. After `cancel()` nothing more arrives; further cancels and requests, and
+  requests after the delivery, do nothing (`future_cancel_before_fulfil`,
+  `future_cancel_then_request`, `future_cancel_twice_and_after_completion`,
+  `future_one_of_two_cancels`, `future_extra_requests`).
+- F26. `cancel()` inside `receive(_:)` of the value does not stop `.finished`
+  (`future_cancel_in_receive`).
+- F30. The subscription is an object described as `Future`, conforms to the three protocols, and
+  its mirror has the labels `parent`, `downstream`, `hasAnyDemand`, `subject`, pending or settled
+  (`future_subscription_pending`, `future_subscription_fulfilled`).
+- F31. `receive(subscription:)` is called once, before `subscribe(_:)` returns
+  (`future_subscription_once`).
+- F32, F33. A waiting subscriber is kept until the result is delivered to it or it cancels, and
+  let go then (`future_keeps_downstream`, `future_releases_cancelled`).
+- F34. The promise keeps the future alive, and calling it after the probe dropped the future
+  returns (`future_promise_keeps_future`).
+- F35. A subscriber holding its subscription keeps the future alive, and nothing is delivered on
+  that account (`future_downstream_keeps_future`).
+- F36 to F39. `Void` and `nil` outputs are one element each; `sink` sees the value; the failure is
+  the case passed (`future_void`, `future_optional_nil`, `future_sink`, `future_second_case`).
+
+V: value
+- V1 to V4, V10, V11. The awaited value is the first result, thrown where it is a failure
+  (`value_fulfilled_inside`, `value_fulfilled_later`, `value_throwing_success`,
+  `value_throwing_failure`, `value_void`, `value_optional_nil`, `value_temporary_future`).
+- V5. Reading twice gives the same value and does not run the closure again (`value_read_twice`,
+  `value_read_twice_throwing`).
+- V6, V7. A subscriber beside the task gets the value too; a second fulfilment is ignored
+  (`value_with_downstream`, `value_fulfilled_twice`).
+- V8, V9. Cancelling the awaiting task does nothing: it stays pending and gets the value when the
+  promise is called, throwing or not (`value_cancelled_throwing`, `value_cancelled_never`).
+
+D: Deferred
+- D1, D2, D14. The initializer does not run the closure; each subscription runs it once, also
+  through a copy (`deferred_init_does_not_run`, `deferred_runs_per_subscriber`,
+  `deferred_copy`).
+- D3, D4. The closure runs, then the publisher it returned receives the downstream itself (not an
+  `AnySubscriber`, the same identifier); the downstream receives nothing until that publisher
+  hands it something (`deferred_inner_subscriber`, `deferred_before_inner_subscription`).
+- D5 to D10. `Deferred` stands nowhere between them: the downstream gets the inner's own
+  subscription, requests, returned demands, cancels, completions, and a second subscription
+  travel unchanged, and a value sent after a cancel still arrives
+  (`deferred_subscription_handed_over`, `deferred_requests`, `deferred_values_finished`,
+  `deferred_values_failure`, `deferred_cancel`, `deferred_inner_finishes_early`,
+  `deferred_inner_fails_early`, `deferred_inner_second_subscription`).
+- D11, D12, D16, D17. One run of the closure per subscription, also for the same publisher, the
+  same downstream twice, and a subscription made inside the closure (`deferred_two_subscribers`,
+  `deferred_same_publisher`, `deferred_same_downstream_twice`, `deferred_reentrant`).
+- D13. Calling `createPublisher` runs the closure and attaches nothing
+  (`deferred_create_publisher_call`).
+- D15. Neither the returned publisher nor the closure's captures outlive what holds them
+  (`deferred_inner_lifetime`, `deferred_captured_lifetime`).
+- D18. Over `Just`, a sequence, `Empty`, and `Fail` the downstream sees what those publishers
+  deliver directly (`deferred_just`, `deferred_sequence`, `deferred_empty`, `deferred_fail`).
+
+X: the `together_*` probes show each operator over a future or a `Deferred` as the operators'
+own memos describe; X2 runs a bare future's closure once under `retry`
+(`together_retry_future`) and a `Deferred`'s once per attempt (`together_retry_deferred_future`).
+
 ## Not probed
 
 What a probe cannot ask, recorded so that the choice is on record as unobserved (R62).
@@ -588,6 +687,14 @@ What a probe cannot ask, recorded so that the choice is on record as unobserved 
   (inputs: `request(.max(1))`, the promise called with 7, then `request(.none)`; the same after
   `cancel()`). Taken by analogy with the two cases under "Ended the process": the process ends,
   on the same precondition (RULEBOOK R64).
+- The values of the four mirror children of a future's subscription: only the labels are
+  recorded (F30). Nashi gives the future (or nothing once let go) for `parent` and `subject`, the
+  downstream (or nothing), and a Boolean for `hasAnyDemand`. Inputs that would settle it: the
+  description of each child's value, pending, after a request, and after the delivery.
+- Whether a settled future delivers to a subscriber that requests inside `receive(subscription:)`
+  before or after that method returns: the probes' labels cannot tell (F5). Nashi delivers after
+  it returns. Inputs: a downstream that requests `.unlimited` and then logs a marker inside
+  `receive(subscription:)`, on a future fulfilled inside its closure.
 
 ## Ended the process
 
