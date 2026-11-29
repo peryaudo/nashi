@@ -3,10 +3,13 @@
 Current milestone: M3 (Combine)
 Completed milestones: M0, M1, M2
 Last preflight: 2026-11-29
-Last updated: 2026-11-29 (cycle 39)
+Last updated: 2026-11-29 (cycle 40)
 
 ## In progress
 
+- Cycle 40 launched `task-loop` for `Combine/fuzzer` alone in shard-0 (run
+  `wf_64c057aa-8e5`) and started the full check on `beb4812a`. A cycle that finds this
+  line reads `harness/state/merge-log.jsonl` for the unit first.
 - The build daemon builds the package with the official toolchain and then every module
   of `Sources/` for `<arch>-nashi-linux-gnu` with Nashi's compilers; the probes still run
   against the first build (ADR-0036; `M4/probe-stage-on-target` is queued under `## M4`).
