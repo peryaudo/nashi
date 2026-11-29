@@ -126,7 +126,9 @@ extension Optional.Publisher {
     }
 
     public func output<R>(in range: R) -> Optional<Wrapped>.Publisher where R: RangeExpression, R.Bound == Int {
-        range.contains(0) ? self : .init(nil)
+        let positions = range.relative(to: Int.min..<Int.max)
+        precondition(positions.upperBound < Int.max - 1, "Optional.Publisher.output(in:) requires a range that ends before Int.max - 1")
+        return range.contains(0) ? self : .init(nil)
     }
 
     public func prefix(_ maxLength: Int) -> Optional<Wrapped>.Publisher {
