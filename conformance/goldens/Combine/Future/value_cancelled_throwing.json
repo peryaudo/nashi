@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Future/value_cancelled_throwing",
+  "records": [
+    {
+      "key": "before cancel",
+      "kind": "value",
+      "value": ["pending"]
+    },
+    {
+      "key": "after cancel",
+      "kind": "value",
+      "value": ["pending"]
+    },
+    {
+      "key": "after the fulfilment",
+      "kind": "value",
+      "value": ["7"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83b97452edd0bcaf1329f8c793172aab5214e485cf0c99787e024e970e18e20d"
+}

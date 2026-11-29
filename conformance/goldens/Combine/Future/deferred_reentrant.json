@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Future/deferred_reentrant",
+  "records": [
+    {
+      "key": "before subscribe",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["[start] create 1 begins", "[start] create 1 begins", "[start] create 1 returns", "[start] inner 1 receive(subscriber:) not AnySubscriber, other", "[start] create 1 returns", "[start] inner 1 receive(subscriber:) not AnySubscriber, down"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c241638348e8c9f609266bb870fff53da250c10a8512299b32fa7876b7fa325c"
+}

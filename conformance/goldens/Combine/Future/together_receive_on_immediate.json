@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/together_receive_on_immediate",
+  "records": [
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[start] subscription", "[start] request unlimited", "[promise 7] value 7", "[promise 7] finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d358560927607bb98b9ce80d9ef77cc1bb8eb2579011717118c7987b54ec4c29"
+}

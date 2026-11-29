@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/future_returned_demand_other",
+  "records": [
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[subscribe] subscription", "[subscribe] request max 2", "[promise 4] value 4", "[promise 4] finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8b724c130e380113c443a5bd16518cf37c6b861c80f1eda15aae7b5bae0a1a1"
+}

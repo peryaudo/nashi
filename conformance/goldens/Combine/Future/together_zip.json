@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/together_zip",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["[first 1] value 1, 2", "[first 1] finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe1af9800a817668c022ef544554eac73d214be75a276629bbe5718de3423432"
+}

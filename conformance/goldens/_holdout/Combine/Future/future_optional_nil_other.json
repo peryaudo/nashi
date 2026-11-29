@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/future_optional_nil_other",
+  "records": [
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[start] subscription", "[start] request unlimited", "[start] value nil", "[start] finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9abece600f4474cc234f22d1807f4d02a29109aeb6e3f46513a6e4837b401c05"
+}

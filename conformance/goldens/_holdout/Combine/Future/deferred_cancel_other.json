@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Future/deferred_cancel_other",
+  "records": [
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[start] subscription", "[start] request unlimited", "[cancel] cancel", "[send 4] value 4"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["[start] create", "[start] inner 1 receive(subscriber:) not AnySubscriber, down", "[start] inner 1 hands over inner 1 subscription 0", "[start] inner 1 subscription 0 request unlimited", "[cancel] inner 1 subscription 0 cancel", "[send 4] inner 1 sends 4", "[send 4] inner 1 gets back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "245ec2945f588ce1afb5b9fa4cbdc700978c92bd6c35834ea9cb6070a2515cb0"
+}

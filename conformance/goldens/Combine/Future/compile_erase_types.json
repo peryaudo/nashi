@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/compile_erase_types",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7fd46fd5a6cce0ea9667505a3a00a627c567ca27949dc7ba4d283b663a054390"
+}

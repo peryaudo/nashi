@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Future/value_read_twice",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["7", "7"]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d753c054528e63ffb46c20b78e91518bd84783cd30de68beeafd125ccc5fd22c"
+}

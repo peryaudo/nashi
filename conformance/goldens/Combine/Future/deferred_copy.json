@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Future/deferred_copy",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["[original] create", "[original] inner 1 receive(subscriber:) not AnySubscriber, a", "[copy] create", "[copy] inner 2 receive(subscriber:) not AnySubscriber, b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e7417354fcc575b1130612dcc14da7355b257060e810dd73049430d56ac04c9"
+}

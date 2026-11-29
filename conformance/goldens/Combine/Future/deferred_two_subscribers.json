@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Future/deferred_two_subscribers",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["[start] subscription", "[start] request unlimited", "[start] value 1"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["[start] subscription", "[start] request unlimited", "[start] value 2", "[start] failure first"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "168e32898371a7ad5bdb62449285d60ffb90609de41dea2fb122c92070818daf"
+}

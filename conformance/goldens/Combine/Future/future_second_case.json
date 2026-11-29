@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/future_second_case",
+  "records": [
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[start] subscription", "[start] request unlimited", "[start] failure second"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6d4ef7f3cd07f28cebab3033be8ed74039716f697b60e8d1839cecc9b7651ce"
+}

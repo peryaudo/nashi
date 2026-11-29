@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/future_extra_requests",
+  "records": [
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[subscribe] subscription", "[first request unlimited] request unlimited", "[second request unlimited] request unlimited", "[promise 7] value 7", "[promise 7] finished", "[request max 1] request max 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce87fa64b060fc63bd6b2bfb97e9d27e955fd9866e2d4ef59dc7bbd261c69614"
+}

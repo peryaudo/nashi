@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/value_temporary_future",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["7"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c76ea9542704492c0eccbc34efe794ad5bb8e83ffdf3fffd2276836ff0f5681"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/compile_Deferred_Failure",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36aa9e681277394db520db9aa18ff98d52ab7dcd0c92e8d3e0e70e6ecd6e8f0c"
+}

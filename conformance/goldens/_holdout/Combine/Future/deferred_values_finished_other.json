@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Future/deferred_values_finished_other",
+  "records": [
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[start] subscription", "[start] request max 1", "[send] value 5", "[send] value 6", "[send] value 7", "[send] finished"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["[start] create", "[start] inner 1 receive(subscriber:) not AnySubscriber, down", "[start] inner 1 hands over inner 1 subscription 0", "[start] inner 1 subscription 0 request max 1", "[send] inner 1 sends 5", "[send] inner 1 gets back max 1", "[send] inner 1 sends 6", "[send] inner 1 gets back max 1", "[send] inner 1 sends 7", "[send] inner 1 gets back max 1", "[send] inner 1 sends finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e78befce681f52698e32f31cd8263d4e9d1dba1b0f414ad30b8a2e190ad0c1db"
+}

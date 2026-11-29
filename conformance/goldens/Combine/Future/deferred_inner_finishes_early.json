@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Future/deferred_inner_finishes_early",
+  "records": [
+    {
+      "key": "before the completion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[finished] finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef1efa4580d130b236d1b3a6083b2caf60492b54631aa9753a7bc786b5d9eccd"
+}

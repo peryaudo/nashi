@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Future/future_promise_keeps_future",
+  "records": [
+    {
+      "key": "promise kept",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "future alive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned from the promise",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b42dbecf5bd2b19cab417cdafae3ca045bf4b846105a82ca76454b872b552a8b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/compile_Deferred_createPublisher",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60eee055a4354e8a5ea92a7f0cad92e0aec0ce3144cd511f586369167203be9f"
+}

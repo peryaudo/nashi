@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Future/future_subscriptions_distinct",
+  "records": [
+    {
+      "key": "both have a subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same identifier",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "first is named",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "second is named",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "first equals a new identifier",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a90dbd1bfbf9edaabfe3be4faec074c65e79a4ca4180bac62cec934570bf506d"
+}

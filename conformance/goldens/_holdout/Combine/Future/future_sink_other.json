@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/future_sink_other",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["[sink inside] inside 5", "[promise 5] later 5"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73a5ad136089d08d7243da9a35906c1909f968d1015eb8c45cd6f2acafd6e927"
+}

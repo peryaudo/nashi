@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Future/together_sink_dropped",
+  "records": [
+    {
+      "key": "dropped",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "kept",
+      "kind": "value",
+      "value": ["[promises 7] value 7", "[promises 7] finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb3b3ed6361ffb703adca779b29424a36efa8a35bf44deb5938afb3f79ce7f45"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Future/future_late_downstream_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["[start] subscription", "[start] request max 1", "[promise 11] value 11", "[promise 11] finished"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["[subscribe b] subscription", "[subscribe b] request max 1", "[subscribe b] value 11", "[subscribe b] finished"]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e8096136d0934abfdb2a24e80e29c80245afe263c99809521d7a7e529375759"
+}

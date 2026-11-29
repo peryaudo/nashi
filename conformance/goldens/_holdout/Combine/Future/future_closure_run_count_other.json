@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Future/future_closure_run_count_other",
+  "records": [
+    {
+      "key": "calls with no subscriber",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "calls after one subscriber",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "calls after two subscribers",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34de16cba36e6e74ac1cac838fb22e4f404d529f989f5982bdfb7d8a1f1f87bb"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Future/future_closure_runs_in_init",
+  "records": [
+    {
+      "key": "calls after init",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "promise kept after init",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03354762dd4674e2656a8930bf7adb37210a1c82f438da8708b7b2fea667a540"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Future/together_value_create_publisher",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["7"]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20f257062539775232c1136931269753000ab84a13366c13d682ba10dd6badb2"
+}

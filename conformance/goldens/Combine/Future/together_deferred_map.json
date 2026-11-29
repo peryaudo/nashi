@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/together_deferred_map",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e157d690fba96b518b7fb2438c1755a10eb0cd711d4e44a97065481b531068f"
+}

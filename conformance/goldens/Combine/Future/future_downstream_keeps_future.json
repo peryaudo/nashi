@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Future/future_downstream_keeps_future",
+  "records": [
+    {
+      "key": "future alive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "down has a subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[subscribe] subscription", "[subscribe] request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77ff06bb4e107b22d4d866472b38643e32521dc23660435b3c853588f08eccd5"
+}

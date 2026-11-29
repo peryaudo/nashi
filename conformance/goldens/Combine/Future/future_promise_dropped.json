@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Future/future_promise_dropped",
+  "records": [
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[subscribe] subscription", "[subscribe] request unlimited"]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b728f5336314fc4d3673ba605e7c3dc99dafd2c2c449ba40a77ae72836c45e9a"
+}

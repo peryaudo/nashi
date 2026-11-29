@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Future/deferred_before_inner_subscription",
+  "records": [
+    {
+      "key": "down",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "down has a subscription",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a484cb145579d92e0ef8701216cdddfb8cba78dc4b233658643af67e4166592b"
+}

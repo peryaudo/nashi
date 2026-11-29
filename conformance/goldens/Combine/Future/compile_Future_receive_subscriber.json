@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/compile_Future_receive_subscriber",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47339ee6e2791dd3975868b5ca11616f9d33436c9aabc8d60494bd0dbce3fe59"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Future/deferred_inner_second_subscription",
+  "records": [
+    {
+      "key": "before the second hand over",
+      "kind": "value",
+      "value": ["[start] create", "[start] inner 1 receive(subscriber:) not AnySubscriber, down", "[first hand over] inner 1 hands over inner 1 subscription 0", "[first hand over] inner 1 subscription 0 request max 1"]
+    },
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[first hand over] subscription", "[first hand over] request max 1", "[second hand over] subscription", "[second hand over] request max 1"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["[start] create", "[start] inner 1 receive(subscriber:) not AnySubscriber, down", "[first hand over] inner 1 hands over inner 1 subscription 0", "[first hand over] inner 1 subscription 0 request max 1", "[second hand over] inner 1 hands over inner 1 subscription 1", "[second hand over] inner 1 subscription 1 request max 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8398887b82fa18ba24bd1db576dd0d038fdc7539f7d6570ae1f23b1c3153d6b7"
+}

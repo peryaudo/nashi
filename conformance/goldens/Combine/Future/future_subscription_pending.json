@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Future/future_subscription_pending",
+  "records": [
+    {
+      "key": "subscription present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscription is an object",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscription description",
+      "kind": "value",
+      "value": "Future"
+    },
+    {
+      "key": "subscription is CustomStringConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscription is CustomPlaygroundDisplayConvertible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscription is CustomReflectable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscription mirror labels",
+      "kind": "value",
+      "value": ["parent", "downstream", "hasAnyDemand", "subject"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94356abf928cad1cd5640015a44f1487c6b0a412d777960e31cf01408193f289"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Future/future_subscription_once",
+  "records": [
+    {
+      "key": "subscriptions after subscribe returned",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[subscribe] subscription"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "daf5d6afa588386ba5c9749446daede26bd20573801c39c2e03b8e31ff0a43f7"
+}

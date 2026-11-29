@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/value_optional_nil",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["nil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de8cab89bdab41b8332ad1eb45f0b6bda8f345619d4fe40e918a1ac831be5079"
+}

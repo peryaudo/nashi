@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Future/deferred_captured_lifetime",
+  "records": [
+    {
+      "key": "captured alive while held",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "captured alive after drop",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "captured deinitialized",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54ea22447c80bb0d20ec35ca867e9c8dd1ccc7908d212be5c416c82af7b1c5bc"
+}

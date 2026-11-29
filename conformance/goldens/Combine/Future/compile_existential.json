@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/compile_existential",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54bf213fce4b54bed15d86fdbe65c547a96a9fb1b68d651d14d1b0cd565d15d0"
+}

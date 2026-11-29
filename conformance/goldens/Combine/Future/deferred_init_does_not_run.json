@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Future/deferred_init_does_not_run",
+  "records": [
+    {
+      "key": "count after init",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03b66458cb702e0895706fd923879348cda450296471982cff36ddb4bd27ab93"
+}

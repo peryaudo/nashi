@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/future_fulfilled_inside_without_demand",
+  "records": [
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[subscribe] subscription", "[request max 1] request max 1", "[request max 1] value 7", "[request max 1] finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b30445a76289dd59dd9002608db7755a953845e1ac3ec096c75d3b83776f45f"
+}

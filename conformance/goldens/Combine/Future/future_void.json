@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Future/future_void",
+  "records": [
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[start] subscription", "[start] request unlimited", "[start] value ()", "[start] finished"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7a8d2dc186fb425479f37a09754715b8bfe05f1132716055e4b1217a863581c"
+}

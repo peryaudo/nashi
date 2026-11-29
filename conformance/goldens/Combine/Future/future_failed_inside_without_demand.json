@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/future_failed_inside_without_demand",
+  "records": [
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[subscribe] subscription", "[subscribe] failure first", "[request max 1] request max 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12e4e79fa3ba060e31fb7ea80a319843a84f61cbf4eed7f83e545981ef4eff33"
+}

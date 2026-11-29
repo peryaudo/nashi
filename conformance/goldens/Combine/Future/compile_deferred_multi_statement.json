@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/compile_deferred_multi_statement",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e07dff77beabc4174f183629695c2030f6391e7c848f1ca3619c8d49cc86aab9"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Future/together_multicast",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["[promise 7] value 7", "[promise 7] finished"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["[promise 7] value 7", "[promise 7] finished"]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "265de68c7a62599601f06e407a1303f30af8a9ec50bd6c0e1849ff9953726523"
+}

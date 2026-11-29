@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/together_deferred_share",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b28d93876457e0387fc0cca8157389e85cdeef8586a58f4cc0c2424b6d76b63"
+}

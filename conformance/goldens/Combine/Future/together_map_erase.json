@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Future/together_map_erase",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["[start] subscription", "[start] request unlimited", "[promises 7] value 14", "[promises 7] finished"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["[start] subscription", "[b requests max 1] request max 1", "[b requests max 1] value 14", "[b requests max 1] finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3822cc35ec9b0e08f33d3222a1a975f4b2a67aa013f577a29a67b0ce6dc12c0"
+}

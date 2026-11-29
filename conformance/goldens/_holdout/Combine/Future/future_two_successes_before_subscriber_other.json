@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Future/future_two_successes_before_subscriber_other",
+  "records": [
+    {
+      "key": "promise kept before the subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[subscribe] subscription", "[subscribe] request max 3", "[subscribe] value 3", "[subscribe] finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c739219bc73d364d267e43eeefe1459fc5b748b1b212048e6ce64dbf8cd4df1"
+}
