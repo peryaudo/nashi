@@ -134,9 +134,9 @@ To be lifted into `DECISIONS.md` by the supervisor; a unit does not edit that fi
 - `receive(subscriber:)` of the three structures has no page; the entries cite the requirement of
   `Publisher`, with a `where` clause written from the two type aliases.
 - The initializer of `HandleEvents` is entered and declared as [HEinit] shows it, with no default
-  for `receiveRequest`, although the operator and the four parameters before it have one. K4 asks
-  the oracle's build whether a call without that argument is accepted; `api-docs` and the
-  declaration are corrected from the answer (R28).
+  for `receiveRequest`, although the operator and the four parameters before it have one. The
+  oracle's build settled K4 (see "Answers of the oracle run"): the declaration and `api-docs`
+  keep no default there (R28).
 - The five closures of `HandleEvents` are declared `var` and those of `Breakpoint` `let`, as the
   pages show them.
 - No conformance other than `Publisher` is declared for any of the three structures (no
@@ -144,8 +144,8 @@ To be lifted into `DECISIONS.md` by the supervisor; a unit does not edit that fi
 - No closure parameter is marked `@escaping`: each is an optional of a function type, which is
   escaping already, and the pages show none marked.
 - Declared in `Sources/Combine/PublishersHandleEvents.swift`, `PublishersPrint.swift`, and
-  `PublishersBreakpoint.swift`. Every initializer and method has the body
-  `nashiUnimplemented("<Type.member>")`; the stored properties and the type aliases have none.
+  `PublishersBreakpoint.swift`, and implemented there from the answers of the oracle run; no
+  member of the three structures or their operators is left as `nashiUnimplemented`.
 
 ## Documented behavior
 
@@ -715,9 +715,13 @@ shows it; the implementation follows these answers.
 K: the compiler
 - K2: a single trailing closure of `handleEvents` binds to `receiveSubscription`
   (`compile_handle_events_trailing_closure`).
-- K4: the initializer is called with `receiveRequest:` given, also as an explicit `nil`
-  (`compile_handle_events_init_upstream_request_nil`, `compile_handle_events_init_upstream_and_request`);
-  the declaration keeps no default there, as [HEinit] shows.
+- K4: the oracle's build rejected a call of the initializer with `upstream` alone (the probe
+  `compile_handle_events_init_upstream_only`, which failed to build and so never had a golden;
+  commit 063860c1 records the rejection and replaces it). So `receiveRequest` has no default, as
+  [HEinit] shows. The call builds with `receiveRequest:` given, also as an explicit `nil`
+  (`compile_handle_events_init_upstream_request_nil`, `compile_handle_events_init_upstream_and_request`).
+  The text of the diagnostic is not kept in the repository; a new compile probe calling
+  `Publishers.HandleEvents(upstream: Just(7))` would put it on record again.
 
 H: handleEvents
 - Nothing happens before a subscriber, and nothing is handed to the downstream before the
@@ -841,5 +845,26 @@ the case are named.
   `.unlimited` for one element under `print("P", to:)`.
 - A cancel of a `HandleEvents` or `Print` subscription before the upstream handed over its own:
   the downstream cannot reach it. Taken: it does nothing.
-- The initializer of `HandleEvents` called without `receiveRequest:` where the oracle's build
-  rejects it (K4): then there is nothing to run.
+- The initializer of `HandleEvents` called without `receiveRequest:`: the oracle's build rejected
+  it (K4), so there is nothing to run.
+- A subscription the upstream hands over after a completion or after a cancel of a `HandleEvents`
+  subscription: no golden shows it (`handle_events_second_link` covers a second subscription only
+  while the first is live). Taken: the closures are released by then, so no closure runs, the
+  subscription is cancelled, and it is not handed on. Inputs that would settle it: a manual
+  upstream that hands over `link`, sends `.finished` (or the downstream cancels), then hands over
+  `link2`, recording the closure calls and whether `link2` is cancelled.
+- A completion a `HandleEvents` subscription receives before any subscription, followed by a first
+  subscription: no golden shows it. Taken: the completion runs the completion closure and is
+  delivered, and the later subscription is cancelled without running the subscription closure and
+  is not handed downstream. Inputs that would settle it: a manual upstream that sends `.finished`
+  and then hands over `link`.
+- The same two cases under `print`: no golden shows them (`print_second_link` covers a second
+  subscription only while the first is live). Taken: the `receive subscription` line is written,
+  the subscription is cancelled, and it is not handed on. Inputs that would settle it: a manual
+  upstream that hands over `link`, sends `.finished`, then hands over `link2` under
+  `print("P", to: s)`, and one that sends `.finished` before any subscription.
+- The text of `Subscriptions.empty`: `print_empty` and `print_fail` show `Empty` only for the
+  subscriptions that `Empty` and `Fail` hand over, which in Nashi are the same value as
+  `Subscriptions.empty`; no golden shows `String(describing: Subscriptions.empty)`. Taken:
+  `Empty`, the text those goldens show. Inputs that would settle it: recording
+  `String(describing: Subscriptions.empty)`.
